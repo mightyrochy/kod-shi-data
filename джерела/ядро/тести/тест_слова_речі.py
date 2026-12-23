@@ -6,15 +6,16 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from читання_запису import прочитати
-from ядро import запит, картка, назва_речі, питання_речі, примірка, силует, ситуація, факти_речі
+from ядро import запит, картка, назва_речі, питання_речі, примірка, силует, ситуація, слова_запису, факти_речі
 from ядро.поняття import Річ, Ситуація, Факт
 from ядро.річ_таблиці import Волокно, КОДИ_КРАМНИЦІ, Крамниця
+from ядро.тести.записи_проб import РЕДАКЦІЇ
 
 _ПРОБА = Path(__file__).parent / "фікстури"
 
 
 def _річ(рядки, **крамниця):
-    return прочитати(рядки, 3, Крамниця(**крамниця))
+    return прочитати(рядки, питання_речі.РЕДАКЦІЯ, Крамниця(**крамниця))
 
 
 def _назва(рядки):
@@ -31,85 +32,101 @@ class Назва(unittest.TestCase):
             self.assertEqual((len(форми), all(форми)), (6, True), слово)
 
     def test_колір_узгоджено_з_видом(self):
-        н = _назва("к основа, основний, синій, синій, темний, чистий, холодний: темно-синій\nмісце верх | вид сорочка")
+        н = _назва("c base, main, blue, blue, dark, clear, cool: deep blue\nplace top | kind shirt")
         self.assertEqual((н["н"], н["р"], н["з"], н["о"]),
                          ("синя сорочка", "синьої сорочки", "синю сорочку", "синьою сорочкою"))
-        self.assertEqual(_назва("к основа, основний, чорний, чорний: чорний\nмісце низ | вид штани")["р"], "чорних штанів")
+        self.assertEqual(_назва("c base, main, black, black: black\nplace bottom | kind trousers")["р"], "чорних штанів")
 
     def test_колір_не_прикметник_стоїть_після_речі(self):
-        н = _назва("к основа, основний, хакі, оливковий: хакі\nмісце верхній шар | вид пальто")
+        н = _назва("c base, main, khaki, olive: khaki\nplace outer layer | kind coat")
         self.assertEqual((н["н"], н["м"]), ("пальто кольору хакі", "пальті кольору хакі"))
 
+    def test_колір_поза_переліком_зветься_родиною(self):
+        річ = _річ("c base, main, other: oxblood, red, dark: oxblood\nplace top | kind shirt")
+        self.assertEqual((назва_речі.назва(річ)["н"], факти_речі.кольори(річ)), ("червона сорочка", "червоний"))
+
     def test_колір_речі_каже_основа(self):
-        рядки = ("к підошва, основний, білий, білий: біла\nк рисунок, помітний, червоний, червоний: червоні літери\n"
-                 "к основа, основний, бежевий, бежевий: пісочний\nмісце взуття | вид кеди")
+        рядки = ("c sole, main, white, white: white\nc pattern, noticeable, red, red: red letters\n"
+                 "c base, main, beige, beige: sand\nplace shoes | kind plimsolls")
         self.assertEqual(_назва(рядки)["н"], "бежеві кеди")
 
     def test_рисунок_усієї_речі_йде_за_кольором(self):
-        основа = "к основа, основний, синій, синій: синій\nмісце сукня | вид сукня | рисунок "
-        self.assertEqual(_назва(основа + "горох; де по всій речі")["н"], "синя сукня в горох")
-        for інший in ("меланж; де по всій речі", "напис; де одне місце; місце груди"):
+        основа = "c base, main, blue, blue: blue\nplace dress | kind dress | pattern "
+        self.assertEqual(_назва(основа + "dots; where all over")["н"], "синя сукня в горох")
+        for інший in ("melange; where all over", "lettering; where one spot; spot bust"):
             self.assertEqual(_назва(основа + інший)["н"], "синя сукня")
-        self.assertEqual(_назва("к основа, основний, синій, синій: синій\nмісце верхній шар | вид жакет | "
-                                "рисунок смуга; де по всій речі")["н"], "синій жакет у смужку")
+        self.assertEqual(_назва("c base, main, blue, blue: blue\nplace outer layer | kind blazer | "
+                                "pattern stripe; where all over")["н"], "синій жакет у смужку")
 
     def test_виду_нема_в_переліку_річ_зветься_місцем(self):
-        self.assertEqual(_назва("к основа, основний, чорний, чорний: чорний\nмісце взуття | вид інше: гетри")["н"],
+        self.assertEqual(_назва("c base, main, black, black: black\nplace shoes | kind other: leg warmers")["н"],
                          "чорне взуття")
-        self.assertIsNone(_назва("к основа, основний, чорний, чорний: чорний"))
+        self.assertIsNone(_назва("c base, main, black, black: black"))
 
     def test_прикраса_без_кольору(self):
-        self.assertEqual(_назва("к основа, основний, золотий, жовтий: золотий\nмісце сережки | вид кільця")["н"],
+        self.assertEqual(_назва("c base, main, gold, yellow: gold\nplace earrings | kind hoops")["н"],
                          "сережки-кільця")
 
     def test_комплект_називає_речі_а_колір_лише_спільний(self):
         def комплект(другий):
-            return _назва("місце комплект | вид комплект\n+\nк основа, основний, сірий, сірий: сірий\nмісце верх | "
-                          f"вид светр\n+\nк основа, основний, {другий}, {другий}: він\nмісце низ | вид легінси")["н"]
-        self.assertEqual(комплект("сірий"), "сірий комплект зі светра й легінсів")
-        self.assertEqual(комплект("чорний"), "комплект зі светра й легінсів")
+            return _назва("place set | kind matching set\n+\nc base, main, grey, grey: grey\nplace top | "
+                          f"kind sweater\n+\nc base, main, {другий}, {другий}: it\nplace bottom | kind leggings")["н"]
+        self.assertEqual(комплект("grey"), "сірий комплект зі светра й легінсів")
+        self.assertEqual(комплект("black"), "комплект зі светра й легінсів")
 
-    def test_кожна_пробна_річ_має_назву_кирилицею(self):
-        for файл, редакція in (("записи_300.json", 1), ("записи_40.json", 2)):
-            for номер, р in json.loads((_ПРОБА / файл).read_text(encoding="utf-8")).items():
-                with self.subTest(файл=файл, річ=номер):
-                    назва = назва_речі.назва(прочитати(р["запис"], редакція))
-                    self.assertEqual(set(назва), set(назва_речі.ВІДМІНКИ))
-                    self.assertIsNone(re.search("[A-Za-z]|  ", " ".join(назва.values())))
+    def test_назви_340_записів_ті_самі_що_за_українським_записом(self):
+        """`назви_340.json` — назви, які код давав цим речам, доки запис був українською (редакція 5)."""
+        for файл, назви in json.loads((_ПРОБА / "назви_340.json").read_text(encoding="utf-8")).items():
+            записи = json.loads((_ПРОБА / файл).read_text(encoding="utf-8"))
+            self.assertEqual({н: назва_речі.назва(прочитати(р["запис"], РЕДАКЦІЇ[файл]))["н"] for н, р in записи.items()},
+                             назви)
+
+
+class Словник(unittest.TestCase):
+    def test_кожне_слово_питань_має_українське(self):
+        for ключ, опис in питання_речі.ВІДПОВІДІ.items():
+            for код in опис["слова"]:
+                with self.subTest(ключ=ключ, код=код):
+                    self.assertIsNone(re.search("[a-z]", слова_запису.українською(ключ, код)))
+
+    def test_кожен_колір_відмінюється_або_стоїть_після_речі(self):
+        незмінні = {слово for код in питання_речі.слова("colours.plain name")
+                    if назва_речі._прикметник(слово := слова_запису.українською("colours.plain name", код), "ж") is None}
+        self.assertEqual(незмінні, {"марсала", "фуксія", "хакі", "кемел"})
 
 
 class Факти(unittest.TestCase):
     def test_чого_запис_не_каже_того_у_фактах_нема(self):
-        річ = _річ("місце взуття | вид туфлі | гріє ?")
+        річ = _річ("place shoes | kind pumps | warms ?")
         self.assertEqual((факти_речі.силует(річ), факти_речі.вигляд(річ), факти_речі.підбор(річ)), ({}, {}, None))
         self.assertNotIn("warmth", факти_речі.для_погоди(річ))
 
     def test_силует_і_край_словами_таблиці(self):
-        річ = _річ("місце сукня | вид сукня | край коліно / під коліном | обсяг верх облягає; стегна просторо | "
-                   "донизу розширюється | лінія талії нема")
+        річ = _річ("place dress | kind dress | hem knee / below knee | fit top fitted; hips loose | toward hem flares | "
+                   "waistline none")
         self.assertEqual(факти_речі.силует(річ), {"cut": "верх облягає, стегна просторо; донизу розширюється",
                                                   "length": "коліно / під коліном"})
 
     def test_деталі_лише_ті_що_видно_одразу(self):
-        річ = _річ("д комір, бант, головна: великий бант під шиєю\nд низ, строчка, зблизька: подвійна строчка\n"
-                   "місце верх | вид блуза")
-        self.assertEqual(факти_речі.вигляд(річ)["details"], "великий бант під шиєю")
+        річ = _річ("d bow at collar, main: big bow under the neck\nd topstitching at bottom edge, up close: double seam\n"
+                   "place top | kind blouse")
+        self.assertEqual(факти_речі.вигляд(річ)["details"], "big bow under the neck")
 
     def test_точне_від_крамниці_а_висоту_сходинкою_картка_не_каже(self):
-        рядки = "місце взуття | вид туфлі | взуття підбор стійкий; висота підбора 5–8"
+        рядки = "place shoes | kind pumps | shoe heel block; heel height 5–8"
         self.assertEqual(факти_речі.підбор(_річ(рядки)), "стійкий")
         self.assertEqual(факти_речі.підбор(_річ(рядки, підбор_см=6.5)), "стійкий, 6.5 см")
         self.assertEqual(факти_речі.підбор(_річ(рядки, підбор_до_см=4)), "стійкий, до 4 см")
-        self.assertEqual(факти_речі.підбор(_річ("місце взуття | вид туфлі", підбор_см=0)), "без підбора")
+        self.assertEqual(факти_речі.підбор(_річ("place shoes | kind pumps", підбор_см=0)), "без підбора")
 
     def test_кожен_код_крамниці_має_слово(self):
         for поле in ("волокно", "наповнювач", "підошва"):
             self.assertEqual(set(факти_речі._КРАМНИЦЯ[поле]), set(КОДИ_КРАМНИЦІ[поле]) - {"none"})
-        self.assertEqual(факти_речі.підбор(_річ("місце взуття | вид кеди | взуття підбор нема")), "без підбора")
+        self.assertEqual(факти_речі.підбор(_річ("place shoes | kind plimsolls | shoe heel none")), "без підбора")
 
     def test_матеріал_волокно_й_утеплення(self):
-        рядки = ("місце верхній шар | вид пальто | матеріал вовна пальтова; де зверху | матеріал утеплювач; де всередині | "
-                 "справжнє вовна натуральне | гріє добре")
+        рядки = ("place outer layer | kind coat | material wool coating; where outside | material padding; where inside | "
+                 "origin wool natural | warms well")
         річ = _річ(рядки, склад=(Волокно("shell", "polyamide", 20), Волокно("shell", "wool", 80),
                                  Волокно("lining", "viscose", 100)), наповнювач="down")
         self.assertEqual(факти_речі.для_погоди(річ), {
@@ -117,24 +134,28 @@ class Факти(unittest.TestCase):
         self.assertEqual(факти_речі.для_погоди(_річ(рядки))["insulation"], "утеплювач")
 
     def test_дві_сходинки_тепла_ще_не_слово_про_річ(self):
-        self.assertNotIn("warmth", факти_речі.для_погоди(_річ("місце верх | вид светр | гріє помірно / добре")))
+        self.assertNotIn("warmth", факти_речі.для_погоди(_річ("place top | kind sweater | warms moderately / well")))
+
+    def test_гладка_поверхня_сама_не_факт_а_поруч_з_іншою_факт(self):
+        def поверхня(слова):
+            return факти_речі.для_погоди(_річ(f"place bag | kind tote | surface {слова}")).get("surface")
+        self.assertEqual((поверхня("smooth"), поверхня("smooth / grained")), (None, "гладка / зерниста"))
 
     def test_факти_комплекту_кажуть_про_яку_річ(self):
-        річ = _річ("місце комплект | вид брючний костюм\n+\nмісце верхній шар | вид жакет | край талія\n+\n"
-                   "місце низ | вид штани | край щиколотка")
+        річ = _річ("place set | kind trouser suit\n+\nplace outer layer | kind blazer | hem waist\n+\n"
+                   "place bottom | kind trousers | hem ankle")
         self.assertEqual(факти_речі.силует(річ)["length"], "жакет: талія; штани: щиколотка")
 
     def test_кольори_без_дрібного_й_споду(self):
-        річ = _річ("к основа, основний, синій, синій: синій\nк рисунок, помітний, білий, білий: білий\n"
-                   "к оздоба, дрібний, червоний, червоний: червоний\nк підошва, помітний, чорний, чорний: чорна\n"
-                   "місце взуття | вид кеди")
+        річ = _річ("c base, main, blue, blue: blue\nc pattern, noticeable, white, white: white\n"
+                   "c trim, small, red, red: red\nc sole, noticeable, black, black: black\nplace shoes | kind plimsolls")
         self.assertEqual(факти_речі.кольори(річ), "синій, білий")
-        self.assertEqual(факти_речі.кольори(_річ("місце кольє | вид кулон | метал срібний")), "срібний")
+        self.assertEqual(факти_речі.кольори(_річ("place necklace | kind pendant | metal silver")), "срібний")
 
 
 def _проба(номер):
     записи = json.loads((_ПРОБА / "записи_300.json").read_text(encoding="utf-8"))
-    return прочитати(записи[номер]["запис"], 1)
+    return прочитати(записи[номер]["запис"], РЕДАКЦІЇ["записи_300.json"])
 
 
 class Картка(unittest.TestCase):
@@ -156,12 +177,12 @@ class Картка(unittest.TestCase):
         self.assertNotIn("material", факти["р1"])     # погоди в її дні нема
         вигляд = {межа.факти[н]["field"]: межа.факти[н]["value"] for н in межа.вигляд}
         self.assertEqual({п: вигляд[п] for п in ("cut", "length")}, факти_речі.силует(сукня.запис))
-        self.assertIsNone(re.search("[a-z]", "".join(вигляд.values())))
+        self.assertIsNone(re.search("[a-z]", вигляд["cut"] + вигляд["length"]))
 
     def test_про_погоду_картка_каже_матеріал_і_тепло(self):
         мороз = Ситуація(1, {"смуга_погоди": Факт("мороз", "її_слова", "мороз")}, {})
-        рядки = ("місце взуття | вид чоботи | матеріал шкіра; де зверху | матеріал хутро; де всередині | гріє дуже | "
-                 "взуття підошва глибокий протектор")
+        рядки = ("place shoes | kind tall boots | material leather; where outside | material fur; where inside | warms strongly | "
+                 "shoe sole deep tread")
         _, факти = self._межа(мороз, р1=Річ("ч", "взуття", запис=_річ(рядки)))
         self.assertEqual({п: факти["р1"].get(п) for п in ("material", "insulation", "sole", "warmth")},
                          {"material": "шкіра", "insulation": "хутро", "sole": "глибокий протектор", "warmth": "дуже"})
@@ -176,20 +197,20 @@ class Картка(unittest.TestCase):
     def test_примірка_убору_що_тримає_форму(self):
         def речення(вид, форма):
             return примірка.речення(Річ("у", "головний_убір", запис=_річ(
-                f"місце убір | вид {вид} | тримає форму {форма}")), ())
-        self.assertIsNotNone(речення("берет", "тримає"))
-        self.assertIsNotNone(речення("капелюх", "тримає / між"))
-        self.assertIsNone(речення("шапка", "між"))
-        self.assertIsNone(речення("капелюх", "спадає"))
+                f"place headwear | kind {вид} | holds shape {форма}")), ())
+        self.assertIsNotNone(речення("beret", "holds"))
+        self.assertIsNotNone(речення("brimmed hat", "holds / between"))
+        self.assertIsNone(речення("knit hat", "between"))
+        self.assertIsNone(речення("brimmed hat", "drapes"))
 
     def test_невідоме_за_записом(self):
         вирок = SimpleNamespace(брак_полів={})
         def невідоме(рядки):
             річ = Річ("ч", "взуття", запис=_річ(рядки))
             return {з["поле"] for з in картка._невідомі_ознаки(річ, вирок, {"каблук", "підошва", "колір"}, False)}
-        self.assertEqual(невідоме("місце взуття | вид туфлі"), {"колір", "каблук", "підошва"})
-        self.assertEqual(невідоме("к основа, основний, чорний, чорний: чорний\nмісце взуття | вид туфлі | взуття підбор "
-                                  "шпилька; підошва гладка"), set())
+        self.assertEqual(невідоме("place shoes | kind pumps"), {"колір", "каблук", "підошва"})
+        self.assertEqual(невідоме("c base, main, black, black: black\nplace shoes | kind pumps | shoe heel stiletto; "
+                                  "sole smooth"), set())
 
 
 if __name__ == "__main__":
