@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is going to work. She is going there on foot. It will rain all day. For shoes she will wear her suede boots.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"boots\"], \"material\": [\"suede\"]}, \"name\": \"замшеві чоботи\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": true, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": {\"value\": \"worker\", \"source\": \"вивела\"}, \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"cool\", \"source\": \"форма\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"rain\", \"source\": \"її_слова\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"10 to below 18 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}], \"place\": \"office\", \"unknown\": [\"month\", \"weekday\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-gauge turtleneck sweater, close but not tight, hip length, warm cream (#EDE3D0), merino wool\\nStraight-leg tailored trousers with a pressed crease, ankle length so the hems stay clear of puddles, deep chocolate (#4A3228), water-resistant wool blend\\nSingle-breasted trench coat, relaxed straight cut with a storm flap and belt, knee length, dark olive (#55563A), water-repellent cotton gabardine\\nYour suede boots, worn with the trouser hems falling just over the tops, treated with a water-repellent spray before you leave\\nWool-blend crew socks, mid-calf, chocolate (#4A3228), merino blend\\nStructured top-handle bag with a shoulder strap and zip closure, medium size, dark brown (#3B2A20), coated leather\\nFull-size umbrella with a curved handle, long stick shape, deep burgundy (#5E1F2D), water-repellent polyester\\nSmall hoop earrings, slim, short drop, gold (#C9A24A), gold-plated metal\\n\\nThe cream knit and chocolate trousers look polished and calm for the office, while the merino keeps you comfortable on a cool, damp walk. The trench and large umbrella take the rain, and the shorter trouser hem helps keep water from wicking up the fabric. Suede dislikes wet weather, so spray your boots ahead of time, step around puddles and let them dry naturally, away from heat. Olive and burgundy add quiet color that sits well with the warm browns.\"}],\"usage\":{\"input_tokens\":2198,\"output_tokens\":509},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.988
+ }
+}
