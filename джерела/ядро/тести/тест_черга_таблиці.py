@@ -6,6 +6,7 @@ import json
 import re
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -130,6 +131,7 @@ class Черга(unittest.TestCase):
 
         def відповісти(номер, назва):
             if len(self.запити) > 1:
+                time.sleep(0.1)  # тим часом фото третьої порції готові, і вона вже чекає в потоці
                 raise В.КрокСпинився("вичерпано ліміт")
             return ЧОБОТИ
         підсумок = self.запуск(каталог, відповісти)
