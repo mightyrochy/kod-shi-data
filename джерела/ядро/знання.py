@@ -816,7 +816,9 @@ def опис_закріпленої(річ, без_кадрів=True):
         опис["description"] = річ.опис
     if "name" not in опис and "record" not in опис and річ.назва != НЕВІДОМО:
         опис["name"] = річ.назва
-    if "description" not in опис and (річ.фото_ід or "record" not in опис):
+    if річ.запис is not None:  # повний запис словами: стилістка читає його, а не коди
+        опис["record"] = "\n".join(filter(None, (річ.запис.рядки, річ.запис.доповнення)))
+    elif "description" not in опис and (річ.фото_ід or "record" not in опис):
         факти = без_наслідків({к: для_слів(к, ф) for к, ф in річ.код.items()
                                if ф.значення not in (НЕВІДОМО, НЕ_ПЕВНИЙ) and ф.джерело != "код"})
         if факти:
