@@ -2268,9 +2268,10 @@ def _опис_keep_by():
                                    "noticeable or quiet, what she wants today). A fact to weigh, nothing to repair",
     "scheme_colour_roles": "how the outfit shares out the accent colour of the day's scheme (values: accent — small: the "
                            "accent sits only on small items while every visible large item is mainly another colour, so "
-                           "base and accent keep their roles, a support; dominant: every visible large item is mainly the "
-                           "accent colour, so it reads as the base and the outfit has no small accent, a fact to weigh, "
-                           "nothing to repair)",
+                           "base and accent keep their roles, a support; one_large: the accent is the main colour of one "
+                           "large item beside large items of other colours, one deliberate accent, a support; dominant: "
+                           "each of several visible large items is mainly the accent colour, so it reads as the base and no "
+                           "longer as an accent, a fact to weigh, nothing to repair)",
     "outfit_colour_families_over_three": "the visible colours that are not neutral belong to more than three colour families "
                                          "(values: families — their codes); up to three read as one palette. A soft "
                                          "convention, not a fault: keep it if the mix is meant",
