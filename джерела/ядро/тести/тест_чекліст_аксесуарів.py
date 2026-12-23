@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from ядро import запит, знання, картка, пул, річ, розбір, суд
+from ядро import знання, картка, пул, річ, розбір, суд
 from ядро.поняття import Збій, Ситуація
 from ядро.тести.тест_н2 import _збір
 
