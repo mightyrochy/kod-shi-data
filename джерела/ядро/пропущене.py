@@ -28,11 +28,32 @@ _МІСЦЯ = tuple(dict.fromkeys(СЛОТИ[місце] for місце, _ in З
     "name hers in left_out too: its exact n in item, and in why what the shop item does better here for her and her day. "
     "Three such things at most, the likeliest to be missed.")
 
+# Вона не хоче купувати всього нового (`купівля = own_first`): своє сильніше, докуповують лише те, чого бракує, та
+# строкатий образ зі свого гірший за гарний із двома покупками (менеджер 23.12, #7033).
+_НЕ_КУПУВАТИ = "She has things of her own and does not want to buy everything new. "
+_ЛИШЕ_ПОТРІБНЕ = "Take from the shops only what her day needs and she does not have; leave out extras she could do without. "
+СВОЄ_ПЕРШЕ = {
+    "складання": _НЕ_КУПУВАТИ + (
+        "Rows priced hers come first: build each outfit around them, and wherever one of hers suits her day and goes with "
+        "the rest of the outfit, she wears it, not a shop item of the same kind. ") + _ЛИШЕ_ПОТРІБНЕ + (
+        "Hers still has to belong: an outfit that clashes serves her worse than one with two purchases."),
+    "ремонт": _НЕ_КУПУВАТИ + (
+        "Among the offered outfits weigh how much of it is already hers. Where a row priced hers can stand and goes with "
+        "the rest, put it in place of the shop item; that a shop item is calmer, neater or roomier is not reason enough. "
+        ) + _ЛИШЕ_ПОТРІБНЕ.strip()}
+
+
+def своє_перше(ситуація):
+    """Чи сказала вона, що не хоче купувати всього нового."""
+    return ситуація is not None and ситуація.сказала["купівля"].значення == "own_first"
+
+
 # Чому день не пустив її речі: вісь суду дня → слова факту. Осі, якої тут нема, картка не пояснює.
 _ВІДМОВА, _НАГОДА = "she asked not to wear things like this", "it does not suit where she goes that day"
 _ЧОМУ = {"її_відмова": _ВІДМОВА, **dict.fromkeys(
     ("K-OCC-01", "K-OCC-01-M", "K-KOH-05", "K-KOH-10", "K-KOH-07"), _НАГОДА), **dict.fromkeys(
-    ("K-WEA-05", "K-WEA-08", "K-WEA-01-M", "K-WEA-06", "K-OUT-20"), "it does not suit that day's weather")}
+    ("K-WEA-05", "K-WEA-08", "K-WEA-01-M", "K-WEA-06", "K-OUT-20"), "it does not suit that day's weather"),
+         "R-PRN-07": "its pattern sits right where she wants no attention"}
 
 
 def чому_знято(вирок, погода):
@@ -77,7 +98,7 @@ def докуплене(речі, пул, ситуація):
     """Ід товарів, на місце яких серед її речей на цей день нічого нема, — коли вона не хоче купувати всього нового.
     Замінити товар може її річ того самого місця (в «іншому» — того самого виду), а вид, якого вимагає день, — лише та,
     що його закриває (`Пул.допустимі`): кардиган пальта в мороз не замінить."""
-    if ситуація is None or not (пул.гардероб or пул.знято_її) or ситуація.сказала["купівля"].значення != "own_first":
+    if not своє_перше(ситуація) or not (пул.гардероб or пул.знято_її):
         return ()
     її = [пул.записи[н] for н in пул.гардероб]
 
