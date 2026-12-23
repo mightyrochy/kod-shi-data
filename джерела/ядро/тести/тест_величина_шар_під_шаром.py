@@ -90,7 +90,7 @@ class Обсяг(TestCase):
     def test_обʼємний_шар_над_широким_низом(self):
         self.assertEqual(self._над(), (({"bulk": "cut"}, ("п", "н")), "суджено"))
         self.assertEqual(self._над(fit="relaxed"), (({"bulk": "filling"}, ("п", "н")), "суджено"))
-        self.assertEqual(self._над(fit="relaxed", surface="fluffy", surface_prominence="distinct"), (({"bulk": "pile"}, ("п", "н")), "суджено"))
+        self.assertEqual(self._над(fit="relaxed", surface="fluffy", surface_prominence="dominant"), (({"bulk": "pile"}, ("п", "н")), "суджено"))
 
     def test_ворс_обʼємний_за_звичайної_посадки(self):
         """K-OUT-22: ширина — крій плюс ворс. Оздоба ворсом, приталений контур і гладке пальто об'єму не дають."""
@@ -98,6 +98,8 @@ class Обсяг(TestCase):
         ворс, нема, не_знаємо = (({"bulk": "pile"}, ("п", "н")), "суджено"), (None, "суджено"), (None, "немає_входу")
         for назва, зміни, очікуємо in (
                 ("шуба", {}, ворс), ("букле", {"surface": "looped", "surface_prominence": "distinct"}, ворс),
+                ("хутро", {"material": "faux_fur", "surface_prominence": "distinct"}, ворс),
+                ("начісана вовна", {"material": "textile", "surface_prominence": "distinct"}, не_знаємо),
                 ("хутряний комір", {"surface_zone": "neckline"}, нема),
                 ("комір на вільному пальті", {"surface_zone": "neckline", "fit": "relaxed", "thickness": "medium"}, нема),
                 ("ворс на спині й рукавах", {"surface_zone": ["back", "sleeves"]}, не_знаємо),

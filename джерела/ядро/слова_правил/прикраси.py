@@ -4,7 +4,8 @@
 
 Пул несе всі види прикрас щодня, тож вузькі умови — це день, її слово чи склад образу (`запити` без складання), а не сама
 наявність речі. Окуляри й годинник бувають лише на її прохання — у пулі чи доповненням, яке назвала стилістка.
-K-ACC-01 складання — разом із K-MEN-19 (робочий день), K-ACC-12 (однобічний акцент) і K-JEW-03 (тихий камінь); у холод
+K-ACC-01 складання — разом із K-MEN-19 (робочий день), K-ACC-12 (однобічний акцент) і K-JEW-03 (тихий камінь: робочий,
+жалобний чи її тихий день); у холод
 шарф у ньому не згадано, бо там він тепло, а не прикраса (K-WEA-02, `верхній_шар`). K-CRA-07 — разом із K-PAL-11: метал її
 підтону названо. K-JEW-01 до складання не йде: збіг країв бачить суд (`величини/край_кольє`), і ремонт його знімає.
 Чого тут нема: K-INT-04 — у `нагода`; K-SCL-01 і K-JEW-02 чекають масштабу рис, якого ми не питаємо й не
@@ -14,7 +15,7 @@ from ..величини.схема import її_обране
 from ..правила_речі import основа
 from ..придатність import ТЕПЛО_СМУГИ
 from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
-from .умови import будь, є, нагода, намір, погода, сказала, усі
+from .умови import будь, жалоба, є, нагода, намір, погода, сказала, тихо, усі
 
 _ПРИКРАСИ = ("прикраси", "сережки", "кольє", "браслет", "каблучка", "брошка")
 _З_МЕТАЛОМ = (*_ПРИКРАСИ, "пояс", "сумка")
@@ -65,13 +66,17 @@ def _метал_проти_підтону(д, річ):
 
 
 _ДІЛОВА = будь(нагода("work", "job_interview"), сказала("письмовий_код", "business_casual", "business_formal"))
+# K-JEW-03: тихий великий камінь найпотрібніший, коли вона просить тихого чи в жалобу.
+_ТИХА_ПРИКРАСА = будь(тихо, жалоба)
 
 
 def _аксесуар(д):
     шарф = "" if погода(*ТЕПЛО_СМУГИ)(д, ()) else " Scarf last."
-    робота = " Work: few, a watch counts; a clear stone on a thin band is quiet." if _ДІЛОВА(д, ()) else ""
-    return ("An accessory fills one gap: colour by her face, waist, focus, a one-sided accent. A weighty bag balances a full "
-            f"hem; a belt needs a fitted or tucked line, not a short torso with no waist.{шарф}{робота}")
+    робота = " Work: few, a watch counts;" if _ДІЛОВА(д, ()) else ""
+    камінь = " a clear stone on a thin band is quiet." if робота else (
+        " A clear stone on a thin band is quiet." if _ТИХА_ПРИКРАСА(д, ()) else "")
+    return ("An accessory fills one gap: colour by her face, waist, focus, one-sided accent. A heavy bag balances a full "
+            f"hem; belts need a fitted or tucked line, not a short torso with no waist.{шарф}{робота}{камінь}")
 
 
 def _її_акцент(д, _речі):
