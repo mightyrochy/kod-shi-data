@@ -179,12 +179,14 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
                             "description": "ids from found_items: the items of the cards she sees now or attached to her "
                                            "message that she asks about, e.g. which of them to buy first; send "
                                            "several to judge them together"},
+            "her_things": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
+                           "description": "ids from her_things: her own things she asks about; no photo is needed"},
             "for_day": {"type": "boolean", "description": "true only when she asks about it for her day"},
             # Про що питання, крім самої речі: слова корпусу цих тем дістає друга відповідь ходу (#6864)
             "topics": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": list(_ТЕМИ_ПИТАННЯ)},
                        "description": "only when she asks about it, not for how an item suits her: "
                                       + "; ".join(f"{код} ({про})" for код, про in _ТЕМИ_ПИТАННЯ.items())}}},
-        "переліки": {"screen_items": "looks_on_screen", "found_items": "found_items"},
+        "переліки": {"screen_items": "looks_on_screen", "found_items": "found_items", "her_things": "her_things"},
         "вихід": {"type": "object", "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи річ прочитано й оцінено"}}},
         "показ": "без картки: відповідь моделі з результату суду",
@@ -305,6 +307,9 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
                                     "its result), the items your advice named and those of the searches before the last "
                                     "one (ids p1, p2 …, the same as in result of that message) and the items she attached "
                                     "to her messages (ids a1, a2 …; hers — she already has it)"},
+            "her_things": {"вхід": "гардероб", "поля": {"id": "ід", "name": "name", "kind": "kind", "colour": "hue",
+                                                         "fit": "fit"},
+                           "опис": "her own things in the app (name — her words; fit no — it does not fit her)"},
             "palette_options": {"вхід": "палітра", "поля": {"id": "ід", "part": "частина", "name": "мітка",
                                                              "advised": "радимо", "chosen": "обрано"},
                                 "опис": "gamuts and available bases"}}
@@ -319,8 +324,13 @@ def _без_посилань(схема):
     return схема
 
 
-def _вхід(ім, підготувати_основи, з_записом=False):
+def _вхід(ім, підготувати_основи, з_записом=False, порожні=frozenset()):
+    """Аргументи інструмента. `порожні` — переліки, у яких цього ходу нічого нема: необов'язкового аргументу-посилання на
+    такий перелік модель не бачить — ід для нього взяти нізвідки, а місце у вікні він займає."""
     вхід = ІНСТРУМЕНТИ[ім]["вхід"]
+    зайві = {арг for арг, перелік in (ІНСТРУМЕНТИ[ім].get("переліки") or {}).items() if перелік in порожні}
+    if зайві := зайві.difference(вхід.get("required", ())):
+        вхід = {**вхід, "properties": {к: з for к, з in вхід["properties"].items() if к not in зайві}}
     if not з_записом:
         вхід = _без_посилань(вхід)
     if ім != "set_palette" or not підготувати_основи:
@@ -331,12 +341,12 @@ def _вхід(ім, підготувати_основи, з_записом=False
     return {**вхід, "properties": {**вхід["properties"], "prepare_base": підготовка}}
 
 
-def схема_виклику(*, підготувати_основи=False, з_записом=False):
+def схема_виклику(*, підготувати_основи=False, з_записом=False, порожні=frozenset()):
     """JSON Schema частини `tool` відповіді ходу: один виклик інструмента з переліку з його аргументами. `з_записом` —
     схема ядра, що несе `$defs.item_record` і посилається на нього (запис речі в аргументі `judge_item.item`)."""
     return {"type": "object", "additionalProperties": False, "required": ["name"],
             "description": "one call of a tool listed under Tools in codes, only when her new message asks the app to do it",
-            "oneOf": [{"properties": {"name": {"const": ім}, "args": copy.deepcopy(_вхід(ім, підготувати_основи, з_записом))}}
+            "oneOf": [{"properties": {"name": {"const": ім}, "args": copy.deepcopy(_вхід(ім, підготувати_основи, з_записом, порожні))}}
                       for ім in ІНСТРУМЕНТИ],
             "properties": {"name": {"enum": list(ІНСТРУМЕНТИ)}, "args": {"type": "object"}}}
 
@@ -346,14 +356,14 @@ def скелет():
     return {"name": "a tool from codes", "args": {"<argument>": "its value"}}
 
 
-def коди_для_промпту(*, підготувати_основи=False):
+def коди_для_промпту(*, підготувати_основи=False, порожні=frozenset()):
     """Рядки переліку для сталого словника кодів ходу: ім'я, що робить, коли кликати, аргументи з їхніх описів.
     Тип і коди аргументу — у схемі виклику (`схема_виклику`), тож аргумент із переліком кодів — лише назвою."""
     р = ["Tools (results below your reply):"]
     for ім, о in ІНСТРУМЕНТИ.items():
         # аргументи з тим самим описом поспіль — одним рядком: «gamut, base, scheme — from palette»
         групи = []
-        for к, с in _вхід(ім, підготувати_основи)["properties"].items():
+        for к, с in _вхід(ім, підготувати_основи, порожні=порожні)["properties"].items():
             опис = None if "enum" in с else с["description"]
             if групи and опис is not None and групи[-1][1] == опис:
                 групи[-1][0].append(к)
@@ -509,10 +519,12 @@ def для_ядра(d):
                                     "деталі": str(з.get("деталі") or "")}
     # знайдене пошуком, назване в пораді й вкладене нею: ід у переліку (номер у результаті пошуку, `pN`, `aN`) → запис
     речі_знайденого = {з["ід"]: з_картки(з) for з in _перелік(d, "found_items") if isinstance(з.get("річ"), str) and з["річ"]}
-    return {"перелік": list(коди_для_промпту(підготувати_основи=підготувати_основи)[1:]),
+    переліки = переліки_промпту(d)
+    порожні = frozenset(ПЕРЕЛІКИ).difference(переліки)
+    return {"перелік": list(коди_для_промпту(підготувати_основи=підготувати_основи, порожні=порожні)[1:]),
             "палітра_підготовлена": підготовлено,
-            "схема": схема_виклику(підготувати_основи=підготувати_основи, з_записом=True),
-            "переліки": переліки_промпту(d), "ід": ід, "речі_екрана": речі_екрана,
+            "схема": схема_виклику(підготувати_основи=підготувати_основи, з_записом=True, порожні=порожні),
+            "переліки": переліки, "ід": ід, "речі_екрана": речі_екрана,
             "речі_знайденого": речі_знайденого,
             # список «Мої речі»; None — не прочитано
             "гардероб": d.get("гардероб") if isinstance(d, dict) else None}

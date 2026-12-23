@@ -207,7 +207,7 @@ _ПОЛЯ = {
                                     "colour": _перелік(_РІЧ["color_name"]), "hers": _перелік(_РІЧ["hers"]),
                                     "item": _рядок(description="The id of the exact thing she means, from "
                                                                "situation_so_far.items_from_photos, found_items, "
-                                                               "looks_on_screen or an item already recorded"),
+                                                               "looks_on_screen, her_things or an item already recorded"),
                                     "words": _СЛОВА}, "words")),
     "story_ended": _список({"type": "integer", "minimum": 1}),
     "story": _список(_обʼєкт({"text": _рядок(maxLength=400, description="One short English sentence"),
