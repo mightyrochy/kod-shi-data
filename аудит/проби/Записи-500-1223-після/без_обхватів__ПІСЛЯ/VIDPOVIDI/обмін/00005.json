@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"It is an ordinary working day at the office. Outside it is frosty, minus twelve degrees.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": {\"value\": \"worker\", \"source\": \"вивела\"}, \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"deep_frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"below -8 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}], \"place\": \"office\", \"unknown\": [\"month\", \"weekday\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#caa38d\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#472911\"}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-knit turtleneck sweater, slim but not tight, hip length, worn tucked in, soft ivory (#EDE6D6), merino wool\\nTailored trousers, high rise, straight leg with a pressed crease, full length, charcoal (#3A3A3E), wool flannel with a thin thermal layer worn underneath\\nSingle-breasted blazer, softly structured, hip length, deep burgundy (#5E1F2D), wool blend\\nLong coat for outdoors, straight cut with a high closing collar, mid-calf length, dark camel (#9A7048), wool and cashmere over a light insulating lining\\nAnkle boots for the commute and the office, round-almond toe, low block heel, lug sole, lined, black (#1C1B1B), leather with shearling\\nSocks, mid-calf, charcoal (#3A3A3E), thick merino wool\\nScarf, long and wide, deep burgundy (#5E1F2D), cashmere\\nHat, close-fitting ribbed beanie, charcoal (#3A3A3E), wool\\nGloves, wrist length, black (#1C1B1B), lined leather\\nBelt, narrow with a small gold-tone buckle, black (#1C1B1B), smooth leather\\nEarrings, small hoops, warm gold (#C9A24A), gold-plated metal\\nBag, structured tote with room for documents, medium size, black (#1C1B1B), grained leather\\n\\nThis outfit layers warm wool for a minus twelve commute, and the coat, hat and gloves come off at the office to leave a neat, businesslike set. The ivory turtleneck brings light to your face and contrasts crisply with your dark hair. Burgundy and camel add warmth that flatters your skin and brown eyes, while charcoal and black keep the base calm. The straight, clean lines look polished all day without feeling stiff.\"}],\"usage\":{\"input_tokens\":2203,\"output_tokens\":616},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.564
+ }
+}
