@@ -198,6 +198,21 @@ class ПрийманняВідповіді(unittest.TestCase):
         р = _крок2(_вхід(), scheme="neutrals_plus_accent", base="black", accent="red", scheme_reasons=["why_her_eyes"])
         self.assertEqual(р["вибір"]["причини"]["scheme"], [])
 
+    def test_очі_причина_лише_для_барви_з_їхньою_назвою(self):
+        """#7072: ж2 стилістка пояснила жовтий акцент оливковими очима; сім'я кола в них спільна, а назва — ні."""
+        def причина(очі, сім_ї, **обране):
+            return ВД._очі("scheme", обране, {"особа": {"eyes": {"family": очі, "families": сім_ї}}})[0]
+        for очі, сім_ї, обране, так in (
+                ("olive", ["yellow"], {"id": "grayish_yellowish_brown", "accent": "grayish_yellow"}, False),
+                ("olive", ["yellow"], {"id": "moderate_olive"}, True),
+                ("brown", ["orange"], {"id": "black", "accent": "deep_reddish_brown"}, False),
+                ("brown", ["orange"], {"id": "black", "accent": "dark_reddish_brown", "accent_family": "red"}, True),
+                ("brown", ["orange"], {"id": "black", "accent_family": "orange"}, False),
+                ("blue", ["blue"], {"id": "black", "accent_family": "blue"}, True),
+                ("turquoise", ["blue_green"], {"accent_family": "blue_green"}, True),
+                ("grey", [], {"id": "black"}, False), (None, ["blue"], {"id": "strong_blue"}, True)):
+            self.assertEqual(причина(очі, сім_ї, **обране), так, (очі, обране))
+
     def test_без_моделі_нічого_не_обрано_а_не_вгадано(self):
         р = ВД.вибір_палітри(dict(_вхід(), без_моделі="мережа"))
         в = р["вибір"]
