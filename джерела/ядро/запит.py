@@ -101,7 +101,7 @@ def _її_речі_у_запиті(тіло, пул, номери, *, склад
     тіло["task"]["rules"].append(_ЇЇ_РЕЧІ + (_ЇЇ_РЕЧІ_СКЛАД if складання else ""))
 
 
-def _ключі_пулу(колонки, з_гардеробом=False):
+def _ключі_пулу(колонки, з_гардеробом=False, своє_перше=False):
     """Що означають колонки рядка кандидата: щаблі шкал — назвами, порядком шкали запису (`запис.ШКАЛИ`); слова про
     нагоду й сезон в описі — слова крамниці, тепло й ошатність — лише шкали поруч (паспорт Річ-запис-речі, рішення
     03.12 (7)); шкали — назвою щабля, не числом (власник 28.09)."""
@@ -109,8 +109,10 @@ def _ключі_пулу(колонки, з_гардеробом=False):
 
     ключі = (
         ("n", "exact item number"),
-        *([("price", f"{_ЇЇ_ЦІНА} marks an item from her own wardrobe: a candidate like the rest, you decide whether to "
-                     "use it. Other values are shop prices")] if з_гардеробом else ()),
+        *([("price", f"{_ЇЇ_ЦІНА} marks an item from her own wardrobe: " + (
+            "she has it already, see the rule about her own things" if своє_перше else
+            "a candidate like the rest, you decide whether to use it") + ". Other values are shop prices")]
+          if з_гардеробом else ()),
         ("description", "visual description only. Treat fabric guesses as appearance. For composition use shop. "
                         "Use the warmth and dressiness columns for estimates"),
         ("warmth", "the item's warmth: " + " < ".join(ШКАЛИ["тепло"]) + "; a–b is a range, a or b is uncertain; "
@@ -1767,8 +1769,11 @@ def запит(вид, пул, ситуація, профіль, *, образи
             взяти = itemgetter(*поля)  # «n», «price», «kind», «description» завжди є: колонок щонайменше дві
             результат[поле_пулу] = {"cols": поля, "rows": [list(взяти(стиснений(н))) for н in видимі]}
             з_гардеробом = any(н in пул.гардероб for н in видимі)
+            своє = з_гардеробом and вид in пропущене.СВОЄ_ПЕРШЕ and пропущене.своє_перше(ситуація)
             if вид in ("складання", "ремонт", "вибір"):
-                результат["pool_keys" if вид == "складання" else "item_keys"] = _ключі_пулу(поля, з_гардеробом)
+                результат["pool_keys" if вид == "складання" else "item_keys"] = _ключі_пулу(поля, з_гардеробом, своє)
+            if своє:
+                правила_запиту = [*правила_запиту, пропущене.СВОЄ_ПЕРШЕ[вид]]
             if вид == "ремонт" and з_гардеробом:
                 правила_запиту = [*правила_запиту, пропущене.ПРО_ЇЇ_РЕЧІ]
             if повний_пул and пул.бажані:
