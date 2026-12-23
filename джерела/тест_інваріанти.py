@@ -2777,7 +2777,7 @@ class Купівля_РічВаріант(unittest.TestCase):
 
             вхід = {"профіль": _профіль_стенда(), "каталог": фід_каталог.каталог_на_диску(КАТАЛОГ),
                     "дата": "2026-11-13"}
-            результат, картка, _ = інструменти_розмови._пошук({"item_type": "outer_jacket"},
+            результат, картка, _ = інструменти_розмови._пошук({"record": {"kind": ["outer_jacket"]}},
                                                               ситуація.порожня(вхід["дата"]), вхід)
             cls._пошук = json.loads(json.dumps({"результат": результат, "картка": картка}, ensure_ascii=False))
         return cls._пошук
@@ -3015,10 +3015,10 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
             каталог.append({"id": f"{ід}@shop.example", "назва": назва, "слот": "низ",
                             "фото": [f"https://shop.example/{ід}.jpg"], "мітки_речі": self._запис(код)})
         запити = (
-            ({"item_type": "skirt", "trim": "sequins"}, [0, 1]),
-            ({"item_type": "skirt", "colour": "black", "length": "ankle"}, [3]),
-            ({"item_type": "skirt", "colour": "orange"}, [4]),
-            ({"item_type": "skirt", "trim": "rhinestones"}, [2]),
+            ({"record": {"kind": ["skirt"], "details": ["sequins"]}}, [0, 1]),
+            ({"record": {"kind": ["skirt"], "length": ["ankle"]}, "colour": "black"}, [3]),
+            ({"record": {"kind": ["skirt"]}, "colour": "orange"}, [4]),
+            ({"record": {"kind": ["skirt"], "details": ["rhinestones"]}}, [2]),
         )
         for опис, очікувані in запити:
             with (self.subTest(опис=опис),
@@ -3044,8 +3044,8 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
                 # #6770: номер картки («Варіант N») — у кожній речі результату, тим самим числом, що на картці
                 self.assertEqual([р.get("catalogue_position") for р in дані["items"]],
                                  [в["номер"] for в in картка["варіанти"]])
-                if "trim" in опис:
-                    self.assertEqual(журнал["без_коду"], {"trim": 1})
+                if "details" in опис["record"]:
+                    self.assertEqual(журнал["без_коду"], {"details": 1})
 
     @staticmethod
     def _пальта():
@@ -3060,12 +3060,12 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
                                 "код": {**({"kind": вид} if вид else {}), **({"colour": [{"shade": колір}]} if колір else {})}}}
                 for ід, вид, колір, ціна in речі]
 
-    def _знайти_пальто(self, каталог=None, **опис):
+    def _знайти_пальто(self, каталог=None, запис=None, **опис):
         """→ (результат моделі, назви карток, назви найближчих рядком)."""
         from conversation_tools import прийняти_виклик
         from ядро import інструменти_розмови, ситуація
 
-        інструмент, вади = прийняти_виклик({"name": "find_item", "args": {"item_type": "coat", **опис}})
+        інструмент, вади = прийняти_виклик({"name": "find_item", "args": {"record": {"kind": ["coat"], **(запис or {})}, **опис}})
         self.assertFalse(вади)
         вхід = {"дата": self._ДАТА, "каталог": каталог or self._пальта(), "профіль": {"мірки": self._ТІЛА[0]}}
         дані, картка, _ = інструменти_розмови._пошук(інструмент["args"], ситуація.порожня(self._ДАТА), вхід)
@@ -3091,13 +3091,13 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
         товари = []
         вхід = {"дата": self._ДАТА, "каталог": self._пальта(), "профіль": {"мірки": self._ТІЛА[0]}}
         с = ситуація.порожня(self._ДАТА)
-        дані, *_ = інструменти_розмови._пошук({"item_type": "coat", "colour": "caramel"}, с, вхід, товари)
+        дані, *_ = інструменти_розмови._пошук({"record": {"kind": ["coat"]}, "colour": "caramel"}, с, вхід, товари)
         for річ in дані["closest"]:
             (рядок,) = інструменти_розмови.названі_картки(товари, [річ[КАРТКА]], с)
             self.assertEqual(рядок["id"], f"{річ['name']}@shop.example")
 
     def test_нема_лише_коли_речей_цього_виду_нема_зовсім(self):
-        дані, картки, найближчі = self._знайти_пальто(item_type="skirt", colour="black")
+        дані, картки, найближчі = self._знайти_пальто(запис={"kind": ["skirt"]}, colour="black")
         self.assertEqual((дані["search"]["result"], картки, найближчі), ("catalogue_has_none", [], []))
 
     def test_давній_запис_знаходить_його_звична_назва_а_сусідня_ставить_найближчим(self):
@@ -3115,18 +3115,19 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
                     "фото": [f"https://shop.example/{і}.jpg"],
                     "мітки_речі": self._запис({"colour": колір, "details": оздоба})}
                    for і, (назва, колір, оздоба) in enumerate(ознаки)]
-        *_, найближчі = self._знайти_пальто(каталог, item_type="skirt", colour="black", trim="sequins")
+        *_, найближчі = self._знайти_пальто(каталог, {"kind": ["skirt"], "details": ["sequins"]}, colour="black")
         self.assertEqual(найближчі[0], "паєтки6")
 
     def test_вужчий_вид_якого_запис_не_каже_обирає_модель(self):
         # у каталозі 102 тренчі, а кодом тренча записано 5: решті бракує в записі пояса чи тканини
-        for вужчий in ("trench", "other"):
-            with self.subTest(вужчий=вужчий):
-                дані, картки, найближчі = self._знайти_пальто(exact_type=вужчий, max_price=3000)
+        for ознака, опис in (("nickname", {"запис": {"nickname": ["trench"]}}),
+                             ("type_without_code", {"type_without_code": True})):
+            with self.subTest(ознака=ознака):
+                дані, картки, найближчі = self._знайти_пальто(max_price=3000, **опис)
                 self.assertEqual(картки, [])
                 self.assertCountEqual(найближчі[:2], ["т1", "т3"], "спершу в її ціні")
                 self.assertCountEqual(найближчі[2:], ["т2", "т4"], "далі — від якої ціни є інші")
-                self.assertTrue(all("exact_type" in р["not_stated"] for р in дані["closest"]))
+                self.assertTrue(all(ознака in р["not_stated"] for р in дані["closest"]))
 
     def test_річ_проти_її_відмови_не_пропонується_й_серед_найближчих(self):
         from dataclasses import replace
@@ -3161,7 +3162,7 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
 
         for погана in (0, -5, "3000", True):
             виклик, вади = прийняти_виклик({"name": "find_item",
-                                            "args": {"item_type": "coat", "max_price": погана}})
+                                            "args": {"record": {"kind": ["coat"]}, "max_price": погана}})
             self.assertNotIn("max_price", виклик["args"], repr(погана))
             self.assertTrue(вади, repr(погана))
 

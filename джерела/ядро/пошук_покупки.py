@@ -9,63 +9,68 @@ from functools import lru_cache
 from math import log
 from typing import NamedTuple
 
-from . import запис, відтінки, картка_речі
+from . import запис, відтінки, картка_речі, придатність, річ
+from .договір_розмови import (БУДЬ_ЯКЕ, ЗАПИС_ПОСИЛАННЯ as ЗАПИС, ПОЛЯ_З_НЕМА, ЧАСТИНИ_ЗАПИСУ, види_слова_місця,
+                               коди_поля_запису)
 from .вимір_кольору import de00
 from .поняття import НЕВІДОМО, НЕ_ПЕВНИЙ, НЕ_СТОСУЄТЬСЯ
+from .правила_речі import основа
 
 
 def _значення(поле):
     return запис.ПОЛЯ[поле]["значення"]
 
 
-_ВИДИ_МІСЦЯ = {місце: frozenset(види["коди"]) for місце, види in _значення("kind")["за_місцем"].items()}
-_ПОЛЯ = {
-    "item_type": ("kind", "Garment or accessory kind."),
-    "exact_type": ("nickname", "Narrower type she names; other: no code for it."),
-    "colour": ("colour", "Main colour. brown, red, orange, yellow, olive, green, blue, violet and pink mean any shade of it; "
-                         "every other name is that colour alone."),
-    "length": ("length", "Landmark on the body at which the hem ends."),
-    "cut": ("silhouette", "Shape of the garment."),
-    "pattern": ("print", "Motif in the fabric, or none if she expressly asks for a solid item."),
-    "texture": ("surface", "Surface relief of the material."),
-    "shine": ("shine", "How much light the surface reflects."),
-    "trim": ("details", "Construction detail or added embellishment. Use its exact code even when it also reflects light."),
-    "material": ("material", "Main material."),
-    "fabric_type": ("fabric_type", "Specific kind of fabric."),
-}
+# Ознаки, за якими річ видно: їх несе рядок найближчої речі, і ними різняться картки знайденого (`вигляд`).
+_ВИГЛЯД = ("colour", "length", "silhouette", "print", "surface", "shine", "details", "material", "fabric_type")
 # Колір шукають звичною назвою, як його й записано, або цілою родиною, коли відтінку вона не назвала. Родин, яких жінка
 # словом не каже, серед них нема: на сіре, чорне, бірюзове й лаймове є назви.
 _ЦІЛІ_РОДИНИ = відтінки.РОДИНИ - {"achromatic", "blue_green", "yellow_green"}
-ІНШИЙ_ТИП = "other"   # вужчий вид, якого жоден код не каже (бомбер): запис мовчить про нього в кожній речі
-_ЧАСТИНИ = {"print": "motif", "details": "what"}
+_ЧАСТИНИ = {**ЧАСТИНИ_ЗАПИСУ, "details": "what"}
+_ВИДИ_СЛОВА = види_слова_місця()
 
 
-def _коди(поле):
-    if поле == "kind":
-        return sorted(frozenset().union(*_ВИДИ_МІСЦЯ.values()))
-    if поле == "nickname":
-        return [*sorted(_значення(поле)["виведено"]), ІНШИЙ_ТИП]
-    if поле == "colour":
-        return [*картка_речі.КОЛЬОРИ, *sorted(_ЦІЛІ_РОДИНИ - картка_речі.КОЛЬОРИ.keys())]
+def _переліком(поле, опис, *ще):
     сп = _значення(поле)
-    if поле in _ЧАСТИНИ:
-        return ["none", *сп["частини"][_ЧАСТИНИ[поле]]["коди"]]
-    return сп["коди"]
+    коди = ["none", *сп["частини"][_ЧАСТИНИ[поле]]["коди"]] if _ЧАСТИНИ.get(поле) else сп["коди"]
+    return {"type": "array", "items": {"type": "string", "enum": [*коди, *ще]}, "minItems": 1, "description": опис}
 
 
-ПАРАМЕТРИ = {ключ: {"type": "string", "enum": _коди(поле), "description": опис}
-             for ключ, (поле, опис) in _ПОЛЯ.items()}
-# Межа ціни — не код запису, а число з її слів: відбирається за ціною картки, а не за записом речі.
-ПАРАМЕТРИ["max_price"] = {"type": "integer", "minimum": 1,
-                          "description": "Highest price in hryvnias, only when she names a limit; for cheaper than a "
-                                         "shown item, below that item's price"}
+# Річ, яку вона шукає, модель описує тим самим частковим записом, що й названу, бажану чи відмовлену річ розмови: другого
+# словника для пошуку нема, його поля стоять посиланнями. Пошук додає лише ознаки, яких той запис не має.
+# Рисунок — свій перелік: запис розмови має лише мотиви, а шукають і річ без рисунка.
+_ДОДАНІ = {
+    "print": _переліком("print", "none — a plain item; any — with a print, whatever it is.", БУДЬ_ЯКЕ),
+    "silhouette": _переліком("silhouette", "Shape of the garment."),
+    "details": _переліком("details", "Construction detail or added embellishment. Use its exact code even when it also "
+                                     "reflects light."),
+    "warmth": _переліком("warmth", "How warm the item is: warm for a winter or insulated one."),
+    "collar": _переліком("collar", "Kind of collar."),
+    "hood": _переліком("hood", "Whether it has a hood."),
+}
+ПАРАМЕТРИ = {
+    "record": {"type": "object", "additionalProperties": False, "required": ["kind"],
+               "properties": {**{поле: {"$ref": f"{ЗАПИС['$ref']}/properties/{поле}"} for поле in ЧАСТИНИ_ЗАПИСУ}, **_ДОДАНІ},
+               "description": "the item she looks for, with every quality she names that has a code. "
+                              "Several codes in one field are alternatives: when her word fits several "
+                              "kinds, give them all"},
+    "colour": {"type": "string",
+               "enum": [*картка_речі.КОЛЬОРИ, *sorted(_ЦІЛІ_РОДИНИ - картка_речі.КОЛЬОРИ.keys())],
+               "description": "Main colour. brown, red, orange, yellow, olive, green, blue, violet and pink mean any shade "
+                              "of it; every other name is that colour alone."},
+    "type_without_code": {"type": "boolean", "description": "true when she names a narrower type (a bomber) that no "
+                                                            "nickname code says"},
+    # Межа ціни — не код запису, а число з її слів: відбирається за ціною картки, а не за записом речі.
+    "max_price": {"type": "integer", "minimum": 1,
+                  "description": "Highest price in hryvnias, only when she names a limit; for cheaper than a "
+                                 "shown item, below that item's price"}}
 
 
 def _коди_ознаки(поле, значення):
     """Записане значення поля → коди, за якими річ шукають: колір — родиною, частини рисунка й деталей — кожна."""
     if поле == "colour" and isinstance(значення, (list, tuple)):
         return (відтінки.ВІДТІНКИ[значення[0]["shade"]]["родина"],)
-    if поле in _ЧАСТИНИ and isinstance(значення, (list, tuple)):
+    if _ЧАСТИНИ.get(поле) and isinstance(значення, (list, tuple)):
         return tuple(частина.get(_ЧАСТИНИ[поле]) for частина in значення)
     return (значення,)
 
@@ -94,17 +99,6 @@ def _назви(колір):
     return (колір["name"],) if колір.get("name") in картка_речі.КОЛЬОРИ else _назви_відтінка(колір["shade"])
 
 
-def _відповідає(поле, значення, шукане):
-    """Чи код дає запитану ознаку напевне. Колір — та сама назва; сусідню показує відстань (`_звірити`)."""
-    if поле == "colour" and isinstance(значення, list):
-        if шукане in _ЦІЛІ_РОДИНИ:
-            return відтінки.ВІДТІНКИ[значення[0]["shade"]]["родина"] == шукане
-        return шукане in _назви(значення[0])
-    if поле in _ЧАСТИНИ and isinstance(значення, list):
-        return any(частина.get(_ЧАСТИНИ[поле]) == шукане for частина in значення)
-    return значення == шукане
-
-
 def _прочитати(код, поле, місце):
     значення, збій = запис.поле_запису(поле, код[поле], місце) if поле in код else (None, None)
     if збій or значення in (НЕВІДОМО, НЕ_ПЕВНИЙ, НЕ_СТОСУЄТЬСЯ) or isinstance(значення, dict) and НЕ_ПЕВНИЙ in значення:
@@ -125,46 +119,91 @@ class Знахідка(NamedTuple):
     не_сказано: tuple      # названі ознаки, про які запис мовчить
 
 
-_ПОПЕРЕДУ = ("max_price", "exact_type")
+_ПОПЕРЕДУ = ("max_price", "nickname", "type_without_code")
 
 
-def _перевірити(опис):
-    if not isinstance(опис, dict) or not опис.get("item_type"):
-        raise ValueError("find_item: item_type is required")
-    for ключ, значення in опис.items():
-        параметр = ПАРАМЕТРИ.get(ключ)
-        if параметр is None:
-            придатне = False
-        elif "enum" in параметр:
-            придатне = isinstance(значення, str) and значення in параметр["enum"]
+def _прочитати_опис(опис):
+    """Аргументи `find_item` → (види, {ознака: коди чи число}). Код поза словником чи опис без виду — `ValueError`."""
+    частковий = опис.get("record") if isinstance(опис, dict) else None
+    if not isinstance(частковий, dict) or not частковий.get("kind"):
+        raise ValueError("find_item: record.kind is required")
+    ознаки = {}
+    for ключ, значення in {**частковий, **{к: в for к, в in опис.items() if к != "record"}}.items():
+        if ключ in ЧАСТИНИ_ЗАПИСУ or ключ in _ДОДАНІ:
+            коди = _ДОДАНІ[ключ]["items"]["enum"] if ключ in _ДОДАНІ else коди_поля_запису(ключ)
+            if ключ == "kind":
+                коди = (*коди, *_ВИДИ_СЛОВА)
+            значення = (значення,) if isinstance(значення, str) else значення
+            if ключ in ПОЛЯ_З_НЕМА and значення and БУДЬ_ЯКЕ in значення:   # «сукня з принтом» — хоч яким
+                значення = [к for к in коди if к not in ("none", БУДЬ_ЯКЕ)]
+            придатне = isinstance(значення, (list, tuple)) and значення and all(к in коди for к in значення)
+            значення = frozenset(значення) if придатне else значення
+        elif ключ == "colour":
+            придатне = значення in ПАРАМЕТРИ["colour"]["enum"]
+        elif ключ == "type_without_code":
+            придатне = type(значення) is bool
+            if значення is False:
+                continue
         else:
-            придатне = type(значення) is int and значення >= параметр["minimum"]
+            придатне = ключ == "max_price" and type(значення) is int and значення >= 1
         if not придатне:
             raise ValueError(f"find_item: unsupported value for {ключ}")
+        ознаки[ключ] = значення
+    види = frozenset(в for к in ознаки.pop("kind") for в in _ВИДИ_СЛОВА.get(к, (к,)))
+    return види, ознаки
 
 
-def _звірити(код, місце, опис, ціна):
+def _має(р, поле, коди):
+    """Чи річ така, як названо: так, ні чи None — запис мовчить або не певний. Одна звірка з бажаннями й відмовами
+    розмови (`основа.збіг`); тепло взуття й головних уборів каже їхнє утеплення (`придатність.свідчення_тепла`)."""
+    if поле == "warmth":
+        відомі = придатність.свідчення_тепла(р)[1]
+    else:
+        факт = (р.код or {}).get(поле)
+        if факт is not None and факт.значення == "none":
+            return "none" in коди
+        if поле in ЧАСТИНИ_ЗАПИСУ and основа.збіг(р, {поле: коди}):
+            return True
+        відомі = основа.кандидати(р, поле, _ЧАСТИНИ.get(поле))
+    if not відомі:
+        return None
+    є = [bool(коди.intersection(основа.коди_проміжку(в))) for в in відомі]
+    if all(є) or _ЧАСТИНИ.get(поле) and any(є):
+        return True
+    return None if any(є) else False
+
+
+def _колір(код, місце, шукане):
+    """(чи колір той; різниця для ока, коли ні). Ціла родина відстані не має."""
+    значення = _прочитати(код, "colour", місце)
+    if значення is None:
+        return None, 0
+    if шукане in _ЦІЛІ_РОДИНИ:
+        return відтінки.ВІДТІНКИ[значення[0]["shade"]]["родина"] == шукане, 0
+    if шукане in _назви(значення[0]):
+        return True, 0
+    return False, round(_різниця(_lab(значення[0]), шукане))
+
+
+def _звірити(рядок, код, місце, ознаки, ціна):
     """Одна річ проти названих ознак → ({ознака: чи така; None — запис мовчить}, різниця кольору)."""
-    стан, різниця = {}, 0
-    for ключ, шукане in опис.items():
-        if ключ == "item_type":
-            continue
+    стан, різниця, прочитана = {}, 0, None
+    for ключ, шукане in ознаки.items():
         if ключ == "max_price":
             стан[ключ] = None if ціна is None else ціна <= шукане
-            continue
-        if ключ == "exact_type":
+        elif ключ == "type_without_code":
+            стан[ключ] = None
+        elif ключ == "nickname":
             # прізвисько виводиться лише з повного запису: нема його — запис мовчить, а не «це не тренч»
-            прізвисько = None if шукане == ІНШИЙ_ТИП else запис.прізвисько(код)
-            стан[ключ] = None if прізвисько is None else прізвисько == шукане
-            continue
-        поле = _ПОЛЯ[ключ][0]
-        if місце in запис.МІСЦЯ and not запис.діє(поле, місце):
+            прізвисько = запис.прізвисько(код)
+            стан[ключ] = None if прізвисько is None else прізвисько in шукане
+        elif ключ != "warmth" and місце in запис.МІСЦЯ and not запис.діє(ключ, місце):
             стан[ключ] = False
-            continue
-        значення = _прочитати(код, поле, місце)
-        стан[ключ] = None if значення is None else _відповідає(поле, значення, шукане)
-        if ключ == "colour" and стан[ключ] is False and шукане not in _ЦІЛІ_РОДИНИ:
-            різниця = round(_різниця(_lab(значення[0]), шукане))
+        elif ключ == "colour":
+            стан[ключ], різниця = _колір(код, місце, шукане)
+        else:
+            прочитана = прочитана or річ.читати(рядок)
+            стан[ключ] = _має(прочитана, ключ, шукане)
     return стан, різниця
 
 
@@ -175,8 +214,7 @@ def знайти(каталог, опис):
     Близькість: спершу ціна в межі, далі вужчий вид (тренч іншого кольору, а не червоне пальто замість червоного
     тренча), далі решта названого — що рідша ознака серед речей цього виду, то дорожче її втратити (чорних спідниць
     багато, з паєтками мало); мовчання запису коштує половину; інший колір тим ближчий, чим менша різниця для ока."""
-    _перевірити(опис)
-    вид = опис["item_type"]
+    види, ознаки = _прочитати_опис(опис)
     речі, без_коду, мають = [], Counter(), Counter()
     for р in каталог:
         if not isinstance(р, dict) or р.get("без_показу") or not р.get("id"):
@@ -187,11 +225,11 @@ def знайти(каталог, опис):
         код = код if isinstance(код, dict) else {}
         місце = мітки.get("місце") or р.get("слот")
         вид_речі = _прочитати(код, "kind", місце)
-        if вид_речі != вид:
-            без_коду["item_type"] += вид_речі is None
+        if вид_речі not in види:
+            без_коду["kind"] += вид_речі is None
             continue
         ціна = _ціна(р)
-        стан, різниця = _звірити(код, місце, опис, ціна)
+        стан, різниця = _звірити(р, код, місце, ознаки, ціна)
         мають.update(к for к, так in стан.items() if так)
         без_коду.update(к for к, так in стан.items() if так is None)
         речі.append((р, ціна, стан, різниця))
@@ -208,30 +246,34 @@ def знайти(каталог, опис):
     return точні, ближчі, {"of_kind": len(речі), "без_коду": dict(+без_коду)}
 
 
-def вигляд(річ):
-    """Ознаки, за якими річ видно й шукають, — {(поле, код)} з її запису; колір — родиною. Чого запис не каже, того нема."""
-    вих = set()
-    for поле, _ in _ПОЛЯ.values():
-        факт = (річ.код or {}).get(поле)
-        значення = факт.значення if факт is not None else None
-        if поле in ("kind", "nickname") or значення in (None, НЕВІДОМО, НЕ_ПЕВНИЙ):
-            continue
-        вих.update((поле, str(к)) for к in _коди_ознаки(поле, значення))
-    return frozenset(вих)
+def вигляд(р):
+    """Ознаки, за якими річ видно, — {(поле, код)} з її запису; колір — родиною. Чого запис не каже, того нема."""
+    return frozenset((поле, str(к)) for поле in _ВИГЛЯД for к in _коди_ознаки(поле, _відоме(р.код, поле))
+                     if к is not None)
 
 
-def коди_вигляду(код):
-    """Ознаки запису, за якими шукають, — {параметр: код} без мовчання: рядок речі, яку модель зважує серед найближчих."""
+def _відоме(код, поле):
+    факт = (код or {}).get(поле)
+    return None if факт is None or факт.значення in (НЕВІДОМО, НЕ_ПЕВНИЙ) else факт.значення
+
+
+def коди_вигляду(код, названі=()):
+    """Ознаки запису без мовчання — {поле: код}: рядок речі, яку модель зважує серед найближчих. Крім вигляду — ті, які
+    вона назвала (`названі`)."""
     вих = {}
-    for ключ, (поле, _) in _ПОЛЯ.items():
-        факт = (код or {}).get(поле)
-        значення = факт.значення if факт is not None else None
-        if поле in ("kind", "nickname") or значення in (None, НЕВІДОМО, НЕ_ПЕВНИЙ):
+    for поле in dict.fromkeys((*_ВИГЛЯД, *названі)):
+        значення = _відоме(код, поле)
+        if значення is None or поле == "nickname":
             continue
         if поле == "colour" and isinstance(значення, (list, tuple)):
-            вих[ключ] = list(dict.fromkeys(_назви(к)[0] for к in значення))
+            вих[поле] = list(dict.fromkeys(_назви(к)[0] for к in значення))
         else:
             коди = [str(к) for к in _коди_ознаки(поле, значення) if к not in (None, НЕВІДОМО, "none")]
             if коди:
-                вих[ключ] = коди if поле in _ЧАСТИНИ else коди[0]
+                вих[поле] = коди if _ЧАСТИНИ.get(поле) else коди[0]
     return вих
+
+
+def названі(опис):
+    """Поля запису, які вона назвала в пошуку."""
+    return tuple(к for к in _прочитати_опис(опис)[1] if к not in _ПОПЕРЕДУ)
