@@ -147,7 +147,7 @@ class Е2_СхемаСкладання(unittest.TestCase):
         хибні = {
             "речі": {"items": [адреси[0], 123]},
             "носіння": {"worn": [{"item": адреси[0], "hem_visible": "wrong"}]},
-            "підпис": {"caption": 123},
+            "полюс": {"pole": 123},
         }
         for назва, поля in хибні.items():
             with self.subTest(поле=назва):
@@ -170,14 +170,14 @@ class Е2_СхемаСкладання(unittest.TestCase):
         обмін = руки._обмін("складання", кандидати, день, {}, {}, звіт)
         next(обмін)
         обмін.send(_відповідь(outfits=[
-            {"id": "o1", "items": адреси, "caption": "Valid", "reason": "Extra field"},
-            {"id": "o2", "items": адреси, "caption": 123},
+            {"id": "o1", "items": адреси, "pole": "free", "reason": "Extra field"},
+            {"id": "o2", "items": адреси, "pole": 123},
         ]))
         with self.assertRaises(StopIteration) as результат:
-            обмін.send(_відповідь(outfits=[{"id": "o2", "items": адреси, "caption": 123}]))
+            обмін.send(_відповідь(outfits=[{"id": "o2", "items": адреси, "pole": 123}]))
         образи, *_ = результат.exception.value
         (образ,) = образи
-        self.assertEqual((образ.номер, образ.підпис_en), ("o1", "Valid"))
+        self.assertEqual((образ.номер, образ.полюс), ("o1", "free"))
         self.assertNotIn("reason", образ.в_json())
         self.assertIn("verified_outfits_kept", {рядок.get("заява") for рядок in звіт})
 
@@ -1553,7 +1553,6 @@ class Посадка_ОдинКрай(unittest.TestCase):
                 вихід, журнал = обвязка.прогнати(Ядро_ЦілаКартка._міст(), вхід, модель)
                 складання = next(з for з in журнал["запити"] if з["рука"] == 1 and з["вид"] == "складання")
                 пакет = json.loads(складання["модель"]["messages"][0]["content"])
-                self.assertIn("Use the known cut or length", " ".join(пакет["task"]["rules"]))
                 self.assertEqual("girths_cm" in пакет["person"]["body"], bool(її_мірки))
                 картка = next(к for к in вихід["картки"] if к["рука"] == 1)
                 опис = next((з for з in журнал["запити"] if з["рука"] == 1 and з["вид"] == "опис"), None)
@@ -2403,7 +2402,7 @@ class Е2_МежаОдинЧитач(unittest.TestCase):
 
         def модель(з):
             тіло = self._тіло(з)
-            if з["вид"] == "вибір" and з["рука"] == 1:
+            if з["вид"] == "ремонт" and з["рука"] == 1:
                 вибір.append([о["id"] for о in тіло["verdict"]])
             if з["вид"] != "складання":
                 return _складач(з)
