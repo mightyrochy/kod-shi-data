@@ -279,7 +279,7 @@ class ВибірЗаЇЇПроханням(TestCase):
                 дані = {"outfits": [{"id": "o1", "items": [нн[0] for нн in пари]},
                                     {"id": "o2", "items": [нн[1] for нн in пари] + [одна]}]}
                 return {"текст": json.dumps({"version": "1", **дані}, ensure_ascii=False)}
-            if з["вид"] == "вибір":
+            if з["вид"] == "ремонт":
                 на_вибір[з["рука"]] = [(о["id"], sorted(з["code"] for з in о["findings"]
                                                          if з["code"] == "she_asked_jewellery_none_in_outfit"))
                                        for о in тіло["verdict"]]
