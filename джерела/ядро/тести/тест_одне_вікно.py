@@ -20,17 +20,17 @@ from ядро.поняття import Збій
 СУКНЯ = "ж-00514@dolcedonna"   # зелена сукня міді Гуера — запис каталогу давнім кодом
 # та сама сукня так, як її записує модель за таблицею питань (`запис_покупки`)
 ЗАПИС_СУКНІ = """назва Зелена сукня
-на фото ця річ
-д талія, відрізний шов, зблизька: шов по талії
-к основа, основний, зелений, зелений, середній, чистий, нейтральний: насичений зелений
-місце сукня | вид сукня | край найширше місце литки | рукав під ліктем | рукав обсяг розширений донизу
-виріз форма V; низ ключиці | комір вид сорочковий | спина закрита | просвічує ні | ще видно тіло нема
-лінія талії на талії
-обсяг верх прямо; талія прямо; живіт просторо; стегна просторо | донизу розширюється
-плече на місці | тримає форму між | тягнеться ні | додає ширини ніде | прямовисні лінії нема | знімається нема
-матеріал креп; де зверху | товщина тонка | рельєф гладке | блиск скільки матове | рисунок нема | метал нема
-голос наскільки помітна; погляд іде вся річ | рівень охайне / ошатне | характер звичайне | гріє трохи | пора будь-яка
-стиль класика ясно | склад нема"""
+photos show this item
+d panel seam at waist, up close: шов по талії
+c base, main, green, green, medium, clear, neutral: насичений зелений
+place dress | kind dress | hem widest calf | sleeve below elbow | sleeve volume flared to wrist
+neckline shape V; lowest collarbones | collar type shirt | back closed | see-through no | skin shown none
+waistline at waist
+fit top straight; waist straight; belly loose; hips loose | toward hem flares
+shoulder natural | holds shape between | stretch no | adds width nowhere | vertical lines none | removable none
+material crepe; where outside | thickness thin | relief flat | shine amount matte | pattern none | metal none
+presence strength noticeable; eye goes to whole item | dressiness neat / smart | character ordinary | warms slightly | season any
+style classic clearly | composition none"""
 
 
 def запис(номер, рядки=ЗАПИС_СУКНІ, **заміни):
@@ -276,9 +276,9 @@ def _каталог_стенда(копій=1):
 
 
 # Сумки стенда записані давнім кодом, а пошук шукає за записом таблиці: вид і родина кольору — з того самого коду.
-_ВИДИ_СУМОК = {"bag": "сумка", "backpack": "рюкзак", "clutch": "клатч"}
-_РОДИНИ = {"black": "чорний", "gray": "сірий", "brown": "коричневий", "blue": "синій", "white": "білий",
-           "green": "зелений", "pink": "рожевий", "yellow": "жовтий", "purple": "фіолетовий", "red": "червоний"}
+_ВИДИ_СУМОК = {"bag": "bag", "backpack": "backpack", "clutch": "clutch"}
+_РОДИНИ = {"black": "black", "gray": "grey", "brown": "brown", "blue": "blue", "white": "white",
+           "green": "green", "pink": "pink", "yellow": "yellow", "purple": "purple", "red": "red"}
 
 
 def _із_записами(рядки):
@@ -288,8 +288,8 @@ def _із_записами(рядки):
             return р
         код = decode(р["мітки_речі"])["код"]
         родина = _РОДИНИ[код["colour"][0]["shade"].rpartition("_")[2]]
-        return {**р, "запис": {"редакція": РЕДАКЦІЯ, "рядки": f"місце сумка | вид {_ВИДИ_СУМОК[код['kind']]}\n"
-                f"к основа, основний, {родина}, {родина}, середній, чистий, нейтральний: {родина}"}}
+        return {**р, "запис": {"редакція": РЕДАКЦІЯ, "рядки": f"place bag | kind {_ВИДИ_СУМОК[код['kind']]}\n"
+                f"c base, main, {родина}, {родина}, medium, clear, neutral: {родина}"}}
 
     return [запис(р) for р in рядки]
 
@@ -533,7 +533,7 @@ class РезультатУВікні(unittest.TestCase):
                          "сім однакових копій кожної речі стоять у каталозі, а картки — різні речі")
 
     def test_заборонене_її_відмовою_не_стоїть_перед_дозволеним(self):
-        модель, _, ч = self._пошук(1, відмови={"речі": [{"кольори.родина": ["чорний"]}]})
+        модель, _, ч = self._пошук(1, відмови={"речі": [{"colours.family": ["black"]}]})
         _, _, вільний = self._пошук(1)
         чорні = {р["id"] for р in _каталог_стенда() if р["слот"] == "сумка"
                  and р["мітки_речі"]["код"]["colour"][0]["shade"] == "black"}

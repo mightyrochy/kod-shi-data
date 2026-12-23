@@ -20,14 +20,14 @@ _ПРИКРАСИ = ("прикраси", "сережки", "кольє", "бра
 _З_МЕТАЛОМ = (*_ПРИКРАСИ, "пояс", "сумка")
 _ПІД_КОЛЬЄ = ("верх", "сукня", "комплект")
 _ПОРАДА = (ОПИС,)
-_ХУСТКИ = ("хустка", "бандана")
+_ХУСТКИ = ("square scarf", "bandana")
 # Метал запису → метал портрета (`її_барви.МЕТАЛИ_ПРИКРАС`); рожевого, мідного й темного корпус підтонові не приписує.
-_МЕТАЛ_ПОРТРЕТА = {"золотий": "gold", "срібний": "silver"}
+_МЕТАЛ_ПОРТРЕТА = {"gold": "gold", "silver": "silver"}
 
 
 def _два_тони(_д, речі):
     """Серед прикрас, поясів і сумок є два певні тони металу: є що повторити чи змішати."""
-    return len({тон for річ in речі if річ.слот in _З_МЕТАЛОМ for тон in запис(річ)["метал"].слова}) >= 2
+    return len({тон for річ in речі if річ.слот in _З_МЕТАЛОМ for тон in запис(річ)["metal"].слова}) >= 2
 
 
 def _на_місці(місце):
@@ -36,7 +36,7 @@ def _на_місці(місце):
 
 
 def _металева_брошка(_д, речі):
-    return any(р.слот == "брошка" and є_пункт(запис(р).матеріали, "метал", де=("зверху",)) for р in речі)
+    return any(р.слот == "брошка" and є_пункт(запис(р).матеріали, "metal", де=("outside",)) for р in речі)
 
 
 def _метал_портрета(д):
@@ -56,7 +56,7 @@ def _метал_портрета(д):
 def _метал_проти_підтону(д, річ):
     if річ.слот not in _ПРИКРАСИ:
         return False
-    свої = {_МЕТАЛ_ПОРТРЕТА.get(тон) for тон in запис(річ)["метал"].слова}
+    свої = {_МЕТАЛ_ПОРТРЕТА.get(тон) for тон in запис(річ)["metal"].слова}
     if not свої or None in свої:
         return False
     метали = _метал_портрета(д)
@@ -109,11 +109,11 @@ def _метали(д):
           "A scarf's size decides the tie: 90 cm wraps the head, 70 ties at the hairline, 100 covers shoulders, narrow "
           "suits neck, hair, wrist, bag. Offer options with trade-offs; one knot is quiet, two bold. Size unknown: a neck "
           "knot.",
-          є("шарф", "вид", *_ХУСТКИ), (РЕМОНТ,)),
+          є("шарф", "kind", *_ХУСТКИ), (РЕМОНТ,)),
     Слово("K-ACC-09",
           "Pin a metal brooch through a seam, fold, lapel or second layer, so it does not drag thin cloth; on thin knit use a "
           "magnet.",
-          усі(_металева_брошка, є(_ПІД_КОЛЬЄ, "товщина", "тонка")), (РЕМОНТ, ОПИС)),
+          усі(_металева_брошка, є(_ПІД_КОЛЬЄ, "thickness", "thin")), (РЕМОНТ, ОПИС)),
     Слово("K-ACC-13",
           "If she wants her accent to read clearer, move or drop the piece that competes with it and say what changes. A repeat "
           "may be deliberate; there is no minus-one rule.",
@@ -121,22 +121,22 @@ def _метали(д):
     Слово("K-HAT-02",
           "A brim wider than her cheekbones is a strong horizontal by the face: check in a mirror. Stiff brims read "
           "dressier.",
-          є("головний_убір", "доповнення.криси", "широкі"), (РЕМОНТ,)),
+          є("головний_убір", "accessory.brim", "wide"), (РЕМОНТ,)),
     Слово("K-MEN-19",
           "Business: spare jewellery; a watch counts as a piece, a wedding ring does not.",
-          усі(_ДІЛОВА, будь(є(_ПРИКРАСИ), _на_місці("годинник"))), (РЕМОНТ,)),
+          усі(_ДІЛОВА, будь(є(_ПРИКРАСИ), _на_місці("watch"))), (РЕМОНТ,)),
     # K-EYE-01 з K-EYE-02 і K-EYE-04 — що їй звірити на собі: це порада картки, а не вибір речі.
     Слово("K-EYE-01",
           "Glasses: tell her to check frame width, bridge and temple length when trying on, sunglasses also for coverage; leave "
           "lenses to an optician. Frame shape is her taste, echoing or contrasting her features, never advice by face shape.",
-          _на_місці("окуляри"), _ПОРАДА),
+          _на_місці("glasses"), _ПОРАДА),
     Слово("K-WCH-01",
           "A watch fits by the length between its lugs, not the diameter: she checks they stay within her wrist and the case "
           "slides under her cuff.",
-          _на_місці("годинник"), _ПОРАДА),
+          _на_місці("watch"), _ПОРАДА),
     Слово("K-WCH-02",
           "A watch on a steel bracelet suits satin and crepe, on a leather strap linen and cotton.",
-          _на_місці("годинник"), (СКЛАДАННЯ,)),
+          _на_місці("watch"), (СКЛАДАННЯ,)),
 )
 
 ПОЗНАЧКИ = (Позначка("K-PAL-11", "metal against her undertone", _метал_проти_підтону),)

@@ -17,15 +17,15 @@ from колір_тон import тепло_кольору
 from .відтінки import ВІДТІНКИ, центр
 from .кольори_схеми import тон_коду
 
-РОДИНИ = ("червоний", "рожевий", "помаранчевий", "жовтий", "оливковий", "зелений", "бірюзовий", "синій",
-          "фіолетовий", "коричневий", "бежевий", "сірий", "чорний", "білий")
-СВІТЛОТИ = ("дуже темний", "темний", "середній", "світлий", "дуже світлий")
-ЧИСТОТИ = ("сіруватий", "приглушений", "чистий", "кричущий")
-ТЕПЛОТИ = ("холодний", "нейтральний", "теплий")
+РОДИНИ = ("red", "pink", "orange", "yellow", "olive", "green", "turquoise", "blue",
+          "purple", "brown", "beige", "grey", "black", "white")
+СВІТЛОТИ = ("very dark", "dark", "medium", "light", "very light")
+ЧИСТОТИ = ("greyish", "muted", "clear", "vivid")
+ТЕПЛОТИ = ("cool", "neutral", "warm")
 # Тканина з металевим полиском: барва під полиском — цієї родини.
-_ПІД_ПОЛИСКОМ = {"сріблястий": "сірий", "золотистий": "жовтий"}
+_ПІД_ПОЛИСКОМ = {"silver": "grey", "gold": "yellow"}
 # Чорному, білому й сірому чистоти не дають («Чорному, білому й сірому чистоти не давай»).
-БЕЗ_ЧИСТОТИ = frozenset(("сірий", "чорний", "білий"))
+БЕЗ_ЧИСТОТИ = frozenset(("grey", "black", "white"))
 
 _МЕЖІ_L = (15.0, 32.0, 66.0, 85.0)
 _МЕЖІ_C = (10.0, 35.0, 62.0)
@@ -34,13 +34,13 @@ _СУМНІВ = 3.0
 _ЛЕДЬ_ВИДНО = _МЕЖІ_C[0]
 
 # Родина блоку, коли її слово — те саме.
-_ПРЯМО = {"red": "червоний", "pink": "рожевий", "orange": "помаранчевий", "yellow": "жовтий", "olive": "оливковий",
-          "yellow_green": "зелений", "green": "зелений", "blue_green": "бірюзовий", "blue": "синій",
-          "violet": "фіолетовий", "brown": "коричневий"}
+_ПРЯМО = {"red": "red", "pink": "pink", "orange": "orange", "yellow": "yellow", "olive": "olive",
+          "yellow_green": "green", "green": "green", "blue_green": "turquoise", "blue": "blue",
+          "violet": "purple", "brown": "brown"}
 # Тон на стику двох її слів: правильні обидва.
-_ЗА_ТОНОМ = {"brownish_pink": ("бежевий",), "brownish_orange": ("помаранчевий", "коричневий"),
-             "olive_green": ("оливковий", "зелений"), "greenish_blue": ("бірюзовий", "синій"),
-             "reddish_purple": ("фіолетовий", "рожевий")}
+_ЗА_ТОНОМ = {"brownish_pink": ("beige",), "brownish_orange": ("orange", "brown"),
+             "olive_green": ("olive", "green"), "greenish_blue": ("turquoise", "blue"),
+             "reddish_purple": ("purple", "pink")}
 _БІЛІ = frozenset(("white", "pinkish_white", "yellowish_white", "greenish_white", "bluish_white", "purplish_white"))
 # Блоки сірого ряду, які вона зве й бежевими: молочний, тауп.
 _КРЕМОВІ = frozenset(("yellowish_white", "yellowish_gray", "light_brownish_gray", "pinkish_gray"))
@@ -80,19 +80,19 @@ def _родини(код, L, C):
     """Родина блоку. Бежевого словник ISCC окремо не має: це світле буре, бляклі жовте й жовтувато-рожеве."""
     тон = тон_коду(код)
     if ВІДТІНКИ[код]["родина"] == "achromatic":
-        слово = "білий" if код in _БІЛІ else "чорний" if L < _МЕЖІ_L[0] else "сірий"
-        return (слово, "бежевий") if код in _КРЕМОВІ else (слово,)
+        слово = "white" if код in _БІЛІ else "black" if L < _МЕЖІ_L[0] else "grey"
+        return (слово, "beige") if код in _КРЕМОВІ else (слово,)
     слово = _ПРЯМО[ВІДТІНКИ[код]["родина"]]
-    if слово == "коричневий":
-        return ("бежевий",) if L >= 60 else ("бежевий", слово) if L >= 50 and C < 30 else (слово,)
-    if слово == "жовтий" and C < 35:
-        return "бежевий", слово
+    if слово == "brown":
+        return ("beige",) if L >= 60 else ("beige", слово) if L >= 50 and C < 30 else (слово,)
+    if слово == "yellow" and C < 35:
+        return "beige", слово
     if тон == "yellowish_pink":
-        return (слово, "бежевий") if C < 20 else (слово, "помаранчевий")
+        return (слово, "beige") if C < 20 else (слово, "orange")
     if тон == "reddish_purple" and L < 40:
         return (слово,)
     if L < _МЕЖІ_L[0] and C < _ЛЕДЬ_ВИДНО + _СУМНІВ:
-        return слово, "чорний"
+        return слово, "black"
     return _ЗА_ТОНОМ.get(тон) or (слово,)
 
 
@@ -102,8 +102,8 @@ def клітинка(код):
     L, C, _ = центр(код)
     родина = _родини(код, L, C)
     т = тепло_кольору(tuple(ВІДТІНКИ[код]["lab"]))
-    бік = None if т is None or not т else "теплий" if т > 0 else "холодний"
-    тепло = ("нейтральний",) if бік is None else (бік, "нейтральний") if C < _ЛЕДЬ_ВИДНО + _СУМНІВ else (бік,)
+    бік = None if т is None or not т else "warm" if т > 0 else "cool"
+    тепло = ("neutral",) if бік is None else (бік, "neutral") if C < _ЛЕДЬ_ВИДНО + _СУМНІВ else (бік,)
     return Клітинка(родина, _сходинки(L, _МЕЖІ_L, СВІТЛОТИ),
                     () if БЕЗ_ЧИСТОТИ.issuperset(родина) else _сходинки(C, _МЕЖІ_C, ЧИСТОТИ), тепло)
 

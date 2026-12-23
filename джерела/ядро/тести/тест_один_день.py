@@ -63,7 +63,7 @@ class ОдинДеньНазваноїРечі(TestCase):
         from ядро.річ import читати
 
         пара = читати(_запис(_ІД, "взуття", мітки_речі={"місце": "взуття", "код": {"kind": "pumps", "heel_cm": 9}},
-                             запис=збережений("місце взуття | вид туфлі | взуття підошва гладка")))
+                             запис=збережений("place shoes | kind pumps | shoe sole smooth")))
         for поле, факт, код, причина in (("рух", "stand", "K-SHO-16", "heel_cost_long_day"),
                                         ("поверхня", "ice", "K-WEA-06", "smooth_sole_on_ice")):
             with self.subTest(поле=поле):

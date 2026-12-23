@@ -1,0 +1,21 @@
+.F.........
+======================================================================
+FAIL: test_власні_чоботи_закривають_місце_того_самого_дня (ядро.тести.тест_вимоги_дня.ВимогиДоКартки.test_власні_чоботи_закривають_місце_того_самого_дня)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/w/zam/джерела/ядро/тести/тест_вимоги_дня.py", line 336, in test_власні_чоботи_закривають_місце_того_самого_дня
+    self.assertEqual(свідчення, ("так", "pile_on_wet_road", {"precipitation": "rain"}))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('мовчить', 'wet_protection_unknown', {'precipitation': 'rain'}) != ('так', 'pile_on_wet_road', {'precipitation': 'rain'})
+
+First differing element 0:
+'мовчить'
+'так'
+
+- ('мовчить', 'wet_protection_unknown', {'precipitation': 'rain'})
++ ('так', 'pile_on_wet_road', {'precipitation': 'rain'})
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.110s
+
+FAILED (failures=1)

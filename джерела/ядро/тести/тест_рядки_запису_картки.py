@@ -29,8 +29,8 @@ def _з_барвами(річ, *барви):
     """`річ` із записом кольорів: (родина, тепло) на кожен основний колір; родина «?» — запис її не каже."""
     from ядро.тести.записи_проб import місце_слота, річ_запису
 
-    рядки = [f"к основа, основний, {р}, {р}, середній, чистий, {т}: {р}" for р, т in барви]
-    return replace(річ, запис=річ_запису("\n".join((f"місце {місце_слота(річ.слот)}", *рядки))).запис)
+    рядки = [f"c base, main, {р}, {р}, medium, clear, {т}: {р}" for р, т in барви]
+    return replace(річ, запис=річ_запису("\n".join((f"place {місце_слота(річ.слот)}", *рядки))).запис)
 
 
 def _день():
@@ -88,16 +88,16 @@ class РядкиЗаписуКартки(unittest.TestCase):
                 self.assertEqual({_назва(р["record"]): (р["id"], р["quote"]) for р in запит},
                                  {к: (р["поле"], р["уривок"]) for к, р in рядки.items()})
                 чорний = _з_барвами(_річ("top", "верх", kind="top", colour=[{"shade": "black", "share": 1}]),
-                                    ("чорний", "нейтральний"))
+                                    ("black", "neutral"))
                 _, заява = _для_прохання([чорний], день)["outfit_contains_refused_item"]
                 self.assertEqual(заява["факти"]["request_words"], ("без чорного",))
                 self.assertEqual(заява["факти"]["refusal_ids"], (рядки["black"]["поле"],))
                 self.assertEqual(заява["факти"]["refusals"], {"речі": [ЧОРНИЙ]})
                 молочний = _з_барвами(_річ("skirt", "низ", kind="skirt",
-                                           colour=[{"shade": "yellowish_white", "share": 1}]), ("білий", "теплий"))
+                                           colour=[{"shade": "yellowish_white", "share": 1}]), ("white", "warm"))
                 двоколірний = _з_барвами(_річ("tied", "верх", kind="top", colour=[
                     {"shade": "black", "share": 0.5}, {"shade": "yellowish_white", "share": 0.5}]),
-                    ("чорний", "нейтральний"), ("білий", "теплий"))
+                    ("black", "neutral"), ("white", "warm"))
                 for речі, номери in (([чорний, молочний], ("n1", "n2")), ([двоколірний], ("n1",))):
                     адреси, обидва = _для_прохання(речі, день)["outfit_contains_refused_item"]
                     self.assertEqual(адреси, номери)

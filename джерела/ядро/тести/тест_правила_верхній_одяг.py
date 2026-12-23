@@ -101,9 +101,9 @@ class ЛишеЗахист(unittest.TestCase):
     БАВОВНА = {"склад": (Волокно("shell", "cotton", 100),)}
 
     @staticmethod
-    def _рядки(вид="тренч", матеріал="плащова; де зверху", гріє="помірно"):
-        return (f"місце верхній шар | вид {вид} | матеріал {матеріал} | гріє {гріє} | рукав зап'ясток | край під коліном | "
-                "застібка поли двобортна")
+    def _рядки(вид="trench", матеріал="raincoat fabric; where outside", гріє="moderately"):
+        return (f"place outer layer | kind {вид} | material {матеріал} | warms {гріє} | sleeve wrist | hem below knee | "
+                "closure front double-breasted")
 
     def _захист(self, *рядки, крамниця=БАВОВНА, **зміни):
         return придатність.лише_захист(річ_запису(self._рядки(*рядки, **зміни), дані_крамниці=Крамниця(**крамниця)))
@@ -112,31 +112,31 @@ class ЛишеЗахист(unittest.TestCase):
         self.assertTrue(self._захист())
         self.assertTrue(self._захист(крамниця={}))   # «склад без вовни або не оголошений»
         self.assertTrue(self._захист(матеріал="?"))
-        self.assertTrue(self._захист(вид="дощовик"))
-        self.assertTrue(self._захист(вид="пальто"))
-        self.assertTrue(self._захист(гріє="помірно / добре", крамниця={**self.БАВОВНА, "наповнювач": "none"}))
+        self.assertTrue(self._захист(вид="raincoat"))
+        self.assertTrue(self._захист(вид="coat"))
+        self.assertTrue(self._захист(гріє="moderately / well", крамниця={**self.БАВОВНА, "наповнювач": "none"}))
 
     def test_вовна_утеплення_й_пальтова_тканина_гріють(self):
         for крамниця, зміни in (({"склад": (Волокно("shell", "wool", 70),)}, {}),
                                 ({"наповнювач": "down"}, {}), ({"наповнювач": "synthetic"}, {}),
-                                (self.БАВОВНА, {"матеріал": "вовна пальтова; де зверху"}),
-                                (self.БАВОВНА, {"матеріал": "плащова; де зверху | матеріал утеплювач; де всередині"}),
-                                (self.БАВОВНА, {"гріє": "добре"}), (self.БАВОВНА, {"вид": "куртка"})):
+                                (self.БАВОВНА, {"матеріал": "wool coating; where outside"}),
+                                (self.БАВОВНА, {"матеріал": "raincoat fabric; where outside | material padding; where inside"}),
+                                (self.БАВОВНА, {"гріє": "well"}), (self.БАВОВНА, {"вид": "jacket"})):
             with self.subTest(крамниця=крамниця, зміни=зміни):
                 self.assertFalse(self._захист(крамниця=крамниця, **зміни))
 
     def test_пальто_з_іншої_чи_невідомої_тканини_не_плащ(self):
-        for матеріал in ("гладка костюмна; де зверху", "?"):
-            self.assertFalse(self._захист(вид="пальто", матеріал=матеріал))
+        for матеріал in ("smooth suiting; where outside", "?"):
+            self.assertFalse(self._захист(вид="coat", матеріал=матеріал))
 
     def test_у_холод_доступний_без_закриття_потреби_а_в_мороз_його_знімає_тепло(self):
-        тренч = рядок_запису("тренч", self._рядки(матеріал="бавовна чи віскоза, ткана; де зверху"))
-        пальто = рядок_запису("пальто", self._рядки("пальто", "вовна пальтова; де зверху", "добре"))
-        for смуга, видно in (("cold", {"тренч", "пальто"}), ("frost", {"пальто"})):
+        тренч = рядок_запису("тренч", self._рядки(матеріал="woven cotton or viscose; where outside"))
+        пальто = рядок_запису("coat", self._рядки("coat", "wool coating; where outside", "well"))
+        for смуга, видно in (("cold", {"тренч", "coat"}), ("frost", {"coat"})):
             with self.subTest(смуга=смуга):
                 добір = пул.зібрати(Ситуація(1, {"смуга_погоди": Факт(смуга, "форма")}), 1, 31, [тренч, пальто])
                 self.assertEqual({р["ід"] for р in добір.речі}, видно)
-                self.assertEqual(добір.виконання.групи["outerwear"], (frozenset({"пальто"}),))
+                self.assertEqual(добір.виконання.групи["outerwear"], (frozenset({"coat"}),))
 
 
 class ОтвориОверсайзу(unittest.TestCase):
@@ -202,9 +202,9 @@ class Сіль(unittest.TestCase):
 
     def test_вовняна_тканина_без_записаного_складу(self):
         д = _день("ж8_зима", {"смуга_погоди": "frost"})
-        for тканина, склад, очікувано in (("вовна пальтова", None, True), ("твід", None, True),
-                                          ("гладка костюмна", None, False), ("вовна пальтова", "polyester", False)):
-            річ = річ_запису(f"місце верхній шар | вид пальто | матеріал {тканина}; де зверху", дані_крамниці=Крамниця(
+        for тканина, склад, очікувано in (("wool coating", None, True), ("tweed", None, True),
+                                          ("smooth suiting", None, False), ("wool coating", "polyester", False)):
+            річ = річ_запису(f"place outer layer | kind coat | material {тканина}; where outside", дані_крамниці=Крамниця(
                 склад=(Волокно("shell", склад, 100),) if склад else ()))
             with self.subTest(тканина=тканина, склад=склад):
                 self.assertEqual(ПРАВИЛА["K-OUT-44"](річ, д) is not None, очікувано)
@@ -251,20 +251,20 @@ class Ворс(unittest.TestCase):
 
     def test_злива_виняток_лише_для_прохання_про_замшу_чи_ворс(self):
         запис = {"місце": "верхній_шар", "код": {"kind": "coat", "material": "suede"}}
-        пальто = _запис("пальто", "верхній_шар", мітки_речі=запис, запис=_нова("пальто", "матеріал замша; де зверху"))
-        for бажання, лишається in (({}, False), ({"вид": ("пальто",)}, False),
-                                  ({"матеріал.що": ("замша",)}, True),
-                                  ({"матеріал.що": ("замша", "оксамит", "вельвет")}, True)):
+        пальто = _запис("coat", "верхній_шар", мітки_речі=запис, запис=_нова("coat", "material suede; where outside"))
+        for бажання, лишається in (({}, False), ({"kind": ("coat",)}, False),
+                                  ({"material.what": ("suede",)}, True),
+                                  ({"material.what": ("suede", "velvet", "corduroy")}, True)):
             with self.subTest(бажання=бажання):
                 поля = {"опади": Факт("downpour", "форма"), **({"бажання": Факт((бажання,), "форма")} if бажання else {})}
                 добір = пул.зібрати(Ситуація(1, поля), 1, 31, [пальто])
                 self.assertEqual(([р["ід"] for р in добір.речі], [р["причина"] for р in добір.відкинуто]),
-                                 (["пальто"], []) if лишається else ([], ["pile_on_wet_road"]))
+                                 (["coat"], []) if лишається else ([], ["pile_on_wet_road"]))
 
 
 def _шар(чия=None, **код):
     запис = {п: Факт(в, "крамниця") for п, в in код.items() if в != "невідомо"}
-    новий = річ_запису("місце верхній шар | вид пальто").запис if код.get("kind") == "coat" else None
+    новий = річ_запису("place outer layer | kind coat").запис if код.get("kind") == "coat" else None
     return Річ(ід="шар", слот="верхній_шар", чия=чия, код=запис, запис=новий)
 
 
@@ -333,7 +333,7 @@ class ЗаЇїЗоною(unittest.TestCase):
         for джерело, вирок in (("named_items", ТАК), ("wishes", НЕ)):
             for код, зона, запис in (("K-OUT-12", "bust", self.ГЛУХЕ), ("K-OUT-39", "shoulders", self.ПЛЕЧИКИ),
                                      ("K-OUT-46", "hips", self.КИШЕНІ)):
-                д = під_день.День(бажання=((джерело, {"вид": ("пальто",)}, None),), частини=_зона(зона).частини)
+                д = під_день.День(бажання=((джерело, {"kind": ("coat",)}, None),), частини=_зона(зона).частини)
                 self.assertEqual(self._вирок(код, д, kind="coat", **запис), вирок)
 
     def test_черга_пулу_міняється_лише_за_її_зоною(self):

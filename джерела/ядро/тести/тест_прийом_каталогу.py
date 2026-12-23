@@ -206,14 +206,14 @@ class ФільтрПередРанжуванням(unittest.TestCase):
         день = ситуація.скласти(1, {"опади": Факт("downpour", "форма")}, None)
         каталог = [_запис(ід, слот, мітки_речі={"місце": слот, "код": {"kind": вид}}, запис=збережений(рядки))
                    for ід, слот, вид, рядки in (
-                       ("замша", "взуття", "shoes", "місце взуття | вид туфлі | матеріал замша; де зверху"),
-                       ("гума", "взуття", "shoes", "місце взуття | вид туфлі | матеріал гума; де зверху | дощ і сніг захищає"),
-                       ("сукня", "сукня", "dress", "місце сукня | вид сукня | край коліно | рукав без рукава | гріє помірно"))]
+                       ("suede", "взуття", "shoes", "place shoes | kind pumps | material suede; where outside"),
+                       ("rubber", "взуття", "shoes", "place shoes | kind pumps | material rubber; where outside | rain and snow protects"),
+                       ("dress", "dress", "dress", "place dress | kind dress | hem knee | sleeve sleeveless | warms moderately"))]
         with patch.object(пул, "_жереб", wraps=пул._жереб) as жереб:
             добір = пул.зібрати(день, 1, 37, каталог)
-        self.assertEqual([(р["ід"], р["межа"]) for р in добір.відкинуто], [("замша", "K-WEA-05")])
+        self.assertEqual([(р["ід"], р["межа"]) for р in добір.відкинуто], [("suede", "K-WEA-05")])
         self.assertNotIn("замша", {a[0][2] for a in жереб.call_args_list})
-        self.assertIn("гума", {a[0][2] for a in жереб.call_args_list})
+        self.assertIn("rubber", {a[0][2] for a in жереб.call_args_list})
 
 
 if __name__ == "__main__":

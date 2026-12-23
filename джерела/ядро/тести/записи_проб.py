@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 from читання_запису import прочитати
 
-from ядро import записи_таблиці
+from ядро import записи_таблиці, питання_речі
 from ядро.місце_речі import _СЛОТ_МІСЦЯ, за_записом
 from ядро.питання_речі import РЕДАКЦІЯ
 from ядро.поняття import Річ
@@ -18,6 +18,9 @@ from ядро.річ_таблиці import Крамниця
 РЕДАКЦІЇ = {"записи_300.json": 1, "записи_40.json": 2}
 # Записано з фото чужої речі.
 НЕДІЙСНІ = frozenset(("ж-00023@sezone.ua", "ж-01674@onebyone.ua"))
+with (Path(питання_речі.__file__).with_name("дані") / "слова_запису.json").open(encoding="utf-8") as _файл:
+    _СЛОВНИК = json.load(_файл)
+_КЛЮЧІ = {**_СЛОВНИК["питання"], **_СЛОВНИК["частини"]}
 _МІСЦЕ_СЛОТА = {слот: місце for місце, слот in reversed(_СЛОТ_МІСЦЯ.items())}
 
 
@@ -28,12 +31,12 @@ def місце_слота(слот):
 
 def питання_поля(поле):
     """Назва аргументу тесту → ключ питання запису."""
-    return поле.replace("_", " ")
+    return _КЛЮЧІ[поле.replace("_", " ")]
 
 
-def деталь(що, де="спереду", помітно="одразу"):
+def деталь(що, де="front", помітно="at once"):
     """Рядок деталі запису."""
-    return f"д {де}, {що}, {помітно}: {що}\n"
+    return f"d {що} at {де}, {помітно}: {що}\n"
 
 
 def річ_запису(рядки, ід="р", *, редакція=РЕДАКЦІЯ, дані_крамниці=Крамниця(), **поля):
@@ -67,22 +70,22 @@ def день_прохання(день, **запис):
 
 # Звичайна річ кожного виду — з його кодом, за яким пул ще збирає вимоги дня.
 ЗВИЧАЙНІ = {
-    "dress": "місце сукня | вид сукня | край коліно | рукав зап'ясток | гріє помірно",
-    "blouse": "місце верх | вид блуза | край стегно | рукав зап'ясток | гріє помірно",
-    "shirt": "місце верх | вид сорочка | край стегно | рукав зап'ясток | гріє трохи",
-    "trousers": "місце низ | вид штани | край щиколотка | гріє помірно",
-    "jeans": "місце низ | вид джинси | край щиколотка | гріє помірно",
-    "coat": "місце верхній шар | вид пальто | край коліно | рукав зап'ясток | гріє добре | застібка поли однобортна",
-    "jacket": "місце верхній шар | вид жакет | край стегно | рукав зап'ясток | гріє помірно | застібка поли однобортна",
-    "cardigan": "місце верхній шар | вид кардиган | край стегно | рукав зап'ясток | гріє помірно | застібка поли однобортна\n"
-                "к основа, основний, чорний, чорний, дуже темний, ?, нейтральний: чорний",
-    "boots": "місце взуття | вид чоботи | взуття верх кінчається під коліном; підошва глибокий протектор | гріє помірно",
-    "shoes": "місце взуття | вид туфлі | взуття верх кінчається стопа; п'ята закрита | гріє не гріє",
-    "sneakers": "місце взуття | вид кросівки | взуття верх кінчається стопа; п'ята закрита | гріє трохи",
-    "sandals": "місце взуття | вид сандалі | взуття верх кінчається стопа; пальці відкриті; п'ята відкрита | гріє не гріє",
-    "bag": "місце сумка | вид сумка",
-    "beanie": "місце убір | вид шапка | гріє добре",
-    "studs": "місце сережки | вид пусети",
+    "dress": "place dress | kind dress | hem knee | sleeve wrist | warms moderately",
+    "blouse": "place top | kind blouse | hem стегно | sleeve wrist | warms moderately",
+    "shirt": "place top | kind shirt | hem стегно | sleeve wrist | warms slightly",
+    "trousers": "place bottom | kind trousers | hem ankle | warms moderately",
+    "jeans": "place bottom | kind jeans | hem ankle | warms moderately",
+    "coat": "place outer layer | kind coat | hem knee | sleeve wrist | warms well | closure front single-breasted",
+    "jacket": "place outer layer | kind blazer | hem стегно | sleeve wrist | warms moderately | closure front single-breasted",
+    "cardigan": "place outer layer | kind cardigan | hem стегно | sleeve wrist | warms moderately | closure front single-breasted\n"
+                "c base, main, black, black, very dark, ?, neutral: чорний",
+    "boots": "place shoes | kind tall boots | shoe top ends at below knee; sole deep tread | warms moderately",
+    "shoes": "place shoes | kind pumps | shoe top ends at foot; heel back closed | warms not at all",
+    "sneakers": "place shoes | kind sneakers | shoe top ends at foot; heel back closed | warms slightly",
+    "sandals": "place shoes | kind flat sandals | shoe top ends at foot; toes open; heel back open | warms not at all",
+    "bag": "place bag | kind bag",
+    "beanie": "place headwear | kind knit hat | warms well",
+    "studs": "place earrings | kind studs",
 }
 
 

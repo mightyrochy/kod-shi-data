@@ -22,12 +22,12 @@ def _ситуація(*етапи, подія=None, **сказала):
 
 
 # Дім каже рівень: окремого слова «призначення» для нього нема.
-_СЛОВА = {"sport": "призначення тренування", "resort": "призначення пляж і вода", "sleep": "призначення сон",
-          "home": "призначення звичайне | рівень домашнє", "звичайне": "призначення звичайне"}
+_СЛОВА = {"sport": "purpose workout", "resort": "purpose beach and water", "sleep": "purpose sleep",
+          "home": "purpose ordinary | dressiness home", "звичайне": "purpose ordinary"}
 
 
 def _рядки(призначення):
-    return "місце верх | вид топ | " + _СЛОВА.get(призначення, f"призначення {призначення}")
+    return "place top | kind cami or bandeau | " + _СЛОВА.get(призначення, f"purpose {призначення}")
 
 
 def _річ(призначення="?"):
@@ -79,16 +79,16 @@ class Вузька(unittest.TestCase):
         self.assertEqual(_вирок(_річ("sport"), день), (ТАК, None))
 
     def test_кілька_призначень_достатньо_одного_збігу(self):
-        self.assertEqual(_вирок(_річ("тренування / пляж і вода"), _ситуація(подія="sport")), (ТАК, None))
-        self.assertEqual(_вирок(_річ("тренування / пляж і вода"), _ситуація(подія="travel")), (ТАК, None))
+        self.assertEqual(_вирок(_річ("workout / beach and water"), _ситуація(подія="sport")), (ТАК, None))
+        self.assertEqual(_вирок(_річ("workout / beach and water"), _ситуація(подія="travel")), (ТАК, None))
 
     def test_не_вузька_річ_правило_не_чіпає(self):
         """«Звичайне / тренування» — обидва слова правдиві, і річ не вузька; дім — лише «домашнє» й нічого вище."""
-        for рядки in ("призначення звичайне", "призначення звичайне / пляж і вода", "призначення тренування / звичайне",
-                      "призначення звичайне | рівень домашнє / буденне", "призначення звичайне | рівень буденне",
-                      "призначення звичайне / сон | рівень домашнє"):
+        for рядки in ("purpose ordinary", "purpose ordinary / beach and water", "purpose workout / ordinary",
+                      "purpose ordinary | dressiness home / everyday", "purpose ordinary | dressiness everyday",
+                      "purpose ordinary / sleep | dressiness home"):
             with self.subTest(рядки=рядки):
-                self.assertIsNone(_вирок(річ_запису("місце верх | вид топ | " + рядки), _ситуація(РОБОТА)))
+                self.assertIsNone(_вирок(річ_запису("place top | kind cami or bandeau | " + рядки), _ситуація(РОБОТА)))
 
     def test_дня_чи_запису_нема_правило_мовчить(self):
         self.assertIsNone(_вирок(_річ("sport"), _ситуація()))
@@ -97,7 +97,7 @@ class Вузька(unittest.TestCase):
         self.assertIsNone(_вирок(Річ("р", "верх"), _ситуація(РОБОТА)))
 
     def test_названа_нею_річ_правило_пропускає(self):
-        for прохання in ({}, {"призначення": ["пляж і вода"]}):
+        for прохання in ({}, {"призначення": ["beach and water"]}):
             self.assertEqual(_вирок(_річ("resort"), _ситуація(РОБОТА), прохання=прохання), (ТАК, None))
         self.assertEqual(_вирок(_річ("resort"), _ситуація(РОБОТА), прохання={"вид": ["топ"]})[:2], (НЕ, ПРИЧИНА))
         self.assertEqual(_вирок(_річ("home"), _ситуація(РОБОТА), прохання={"рівень": ["домашнє"]}), (ТАК, None))
@@ -122,12 +122,12 @@ class Сон(unittest.TestCase):
         self.assertEqual(_вирок(_річ("sleep"), _ситуація(РОБОТА), "K-PUR-02", {}), (ТАК, None))
 
 
-КУПАЛЬНИК = "місце купальник | вид суцільний купальник | призначення пляж і вода"
+КУПАЛЬНИК = "place swimwear | kind one-piece swimsuit | purpose beach and water"
 
 
-def _купальник(призначення="пляж і вода"):
+def _купальник(призначення="beach and water"):
     # Вид доповнення каталог ще читає старим кодом (`види_доповнень.види_речі`).
-    return річ_запису(f"місце купальник | вид суцільний купальник | призначення {призначення}",
+    return річ_запису(f"place swimwear | kind one-piece swimsuit | purpose {призначення}",
                       код={"kind": Факт("swimsuit", "фото")}, url="https://x.ua/k")
 
 
@@ -146,14 +146,14 @@ class Прогулянка(unittest.TestCase):
             self.assertEqual(_вирок(_річ("resort"), день)[:2], (НЕ, ПРИЧИНА))
 
     def test_літня_не_вузька_річ_проходить(self):
-        self.assertIsNone(_вирок(_річ("пляж і вода / звичайне"), _погода("hot", ПРОГУЛЯНКА)))
+        self.assertIsNone(_вирок(_річ("beach and water / ordinary"), _погода("hot", ПРОГУЛЯНКА)))
 
 
 class Купальник(unittest.TestCase):
     ПОЗА = ("K-PUR-04", "swimwear_off_beach")
 
     def test_поза_пляжем_і_подорожжю_ні_а_не_ярус(self):
-        for призначення in ("пляж і вода", "тренування", "пляж і вода / звичайне"):
+        for призначення in ("beach and water", "workout", "beach and water / ordinary"):
             for ситуація in (_погода("hot", ПРОГУЛЯНКА), _ситуація(РОБОТА), _ситуація()):
                 with self.subTest(призначення=призначення, ситуація=ситуація):
                     в = під_день.судити(_купальник(призначення), під_день.день(ситуація))
@@ -165,12 +165,12 @@ class Купальник(unittest.TestCase):
             self.assertEqual(_вирок(_купальник(), ситуація, "K-PUR-04"), (ТАК, None))
 
     def test_на_її_прохання_в_будь_який_день(self):
-        for прохання in ({}, {"місце": ["купальник"]}, {"вид": ["суцільний купальник"]}):
+        for прохання in ({}, {"місце": ["swimwear"]}, {"вид": ["one-piece swimsuit"]}):
             for код in ("K-PUR-04", "K-PUR-01"):
                 self.assertEqual(_вирок(_купальник(), _ситуація(РОБОТА), код, прохання), (ТАК, None))
 
     def test_пляжна_накидка_не_купальник(self):
-        накидка = річ_запису("місце купальник | вид пляжна накидка | призначення пляж і вода")
+        накидка = річ_запису("place swimwear | kind beach cover-up | purpose beach and water")
         self.assertIsNone(_вирок(накидка, _ситуація(РОБОТА), "K-PUR-04"))
         self.assertEqual(_вирок(накидка, _ситуація(РОБОТА))[:2], (НЕ, ПРИЧИНА))
 

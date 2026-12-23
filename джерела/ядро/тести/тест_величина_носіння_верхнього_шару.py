@@ -12,8 +12,8 @@ from ядро.тести.величини_спільне import _погода, _
 class НосінняВерхньогоШару(unittest.TestCase):
     def test_знімний_капюшон(self):
         """K-OUT-40: знімний капюшон дає два способи носити; пояс і відкрите двобортне зауваження не дістають."""
-        жилет = _р("жилет", "місце верхній шар | вид жилет | застібка поли однобортна | знімається капюшон")
-        куртка = _р("куртка", "місце верхній шар | вид куртка | застібка поли двобортна | свій пояс є пришитий")
+        жилет = _р("жилет", "place outer layer | kind vest | closure front single-breasted | removable hood")
+        куртка = _р("куртка", "place outer layer | kind jacket | closure front double-breasted | own belt is sewn on")
         адреси = {жилет.ід: "1", куртка.ід: "2"}
         носіння = [{"item": н, "unbuttoned": "yes"} for н in адреси.values()]
         заяви = {код: н for _, код, н, _ in величини.заяви(адреси, Ситуація(1), [жилет, куртка], носіння=носіння)}
@@ -22,16 +22,16 @@ class НосінняВерхньогоШару(unittest.TestCase):
 
     def test_пояс_і_поли_за_новим_записом(self):
         """Слово стилістки, далі мороз (K-OUT-01), далі будова застібки (K-OUT-09); без відповіді запису — невідомо."""
-        for пояс, є in (("знімний", True), ("пришитий", True), ("нема", False), ("?", None)):
+        for пояс, є in (("removable", True), ("sewn on", True), ("none", False), ("?", None)):
             with self.subTest(пояс=пояс):
-                річ = _р("п", "місце верхній шар | вид пальто" + (f" | свій пояс є {пояс}" if пояс else ""))
+                річ = _р("п", "place outer layer | kind coat" + (f" | own belt is {пояс}" if пояс else ""))
                 self.assertIs(має_пояс(запис_речі(річ)), є)
         for поли, смуга, слово, стан in (
-                ("однобортна", "cool", None, "open"), ("однобортна", "frost", None, "closed"),
-                ("однобортна", "frost", "yes", "open"), ("двобортна", "cool", None, "closed"),
-                ("двобортна", "cool", "yes", "open"), ("на запах", "mild", None, "closed"),
-                ("не сходиться", "frost", None, "open"), ("не розстібається", "cool", None, "closed"),
+                ("single-breasted", "cool", None, "open"), ("single-breasted", "frost", None, "closed"),
+                ("single-breasted", "frost", "yes", "open"), ("double-breasted", "cool", None, "closed"),
+                ("double-breasted", "cool", "yes", "open"), ("wrap", "mild", None, "closed"),
+                ("does not meet", "frost", None, "open"), ("does not open", "cool", None, "closed"),
                 ("", "cool", None, None), ("", "cold", None, None)):
             with self.subTest(поли=поли, смуга=смуга, слово=слово):
-                річ = _р("п", "місце верхній шар | вид пальто" + (f" | застібка поли {поли}" if поли else ""))
+                річ = _р("п", "place outer layer | kind coat" + (f" | closure front {поли}" if поли else ""))
                 self.assertEqual(поли_шару(запис_речі(річ), {"unbuttoned": слово}, _погода(смуга)), стан)

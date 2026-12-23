@@ -12,17 +12,17 @@ from ядро.тести.записи_проб import речі_проб, річ_
 
 class Місце(unittest.TestCase):
     def test_кожне_місце_таблиці_має_місце_ядра_або_інше(self):
-        слоти = {м: річ_запису(f"місце {м}").слот for м in таблиця.слова("місце")}
+        слоти = {м: річ_запису(f"place {м}").слот for м in таблиця.слова("place")}
         self.assertLessEqual(set(слоти.values()), {*СЛОТИ_ЗАПИСУ, "інше"})
         self.assertEqual({м for м, слот in слоти.items() if слот == "інше"},
-                         {"панчішне", "окуляри", "годинник", "купальник", "білизна й сон"})
-        self.assertEqual([слоти[м] for м in ("комбінезон", "убір", "шарф чи хустка", "верхній шар")],
+                         {"hosiery", "glasses", "watch", "swimwear", "underwear and sleepwear"})
+        self.assertEqual([слоти[м] for м in ("jumpsuit", "headwear", "scarf", "outer layer")],
                          ["сукня", "головний_убір", "шарф", "верхній_шар"])
 
     def test_кілька_місць_і_вид_для_сну(self):
-        for рядки, слот in (("місце білизна й сон / низ | вид штани", "низ"), ("місце верх / верхній шар", "верх"),
-                            ("місце білизна й сон | вид піжама", "комплект"),
-                            ("місце білизна й сон | вид труси", "інше"), ("вид сукня", НЕВІДОМО)):
+        for рядки, слот in (("place underwear and sleepwear / bottom | kind trousers", "bottom"), ("place top / outer layer", "top"),
+                            ("place underwear and sleepwear | kind pyjamas", "комплект"),
+                            ("place underwear and sleepwear | kind briefs", "інше"), ("kind dress", НЕВІДОМО)):
             with self.subTest(рядки):
                 self.assertEqual(річ_запису(рядки).слот, слот)
 
@@ -37,9 +37,9 @@ class Читання(unittest.TestCase):
         self.assertEqual(основа.носії(Річ("р", "верх")), (порожня,))
 
     def test_носії_комплекту_його_речі(self):
-        комплект = річ_запису("місце комплект | вид комплект\n+\nмісце верх | вид топ\n+\nмісце низ | вид шорти")
-        self.assertEqual([н["вид"].слова for н in основа.носії(комплект)], [("топ",), ("шорти",)])
-        топ = річ_запису("місце верх | вид топ")
+        комплект = річ_запису("place set | kind matching set\n+\nplace top | kind cami or bandeau\n+\nplace bottom | kind shorts")
+        self.assertEqual([н["kind"].слова for н in основа.носії(комплект)], [("cami or bandeau",), ("shorts",)])
+        топ = річ_запису("place top | kind cami or bandeau")
         self.assertEqual(основа.носії(топ), (топ.запис,))
 
     def test_речі_проб(self):

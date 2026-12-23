@@ -89,7 +89,7 @@ def _ціна_підбора(річ, д):
     не_ходить = пішки is None or пішки == 0
     if не_ходить and (пішки == 0 or рух is not None) and рух not in _НА_НОГАХ:
         return ТАК, None
-    if any(просить(річ, д, "взуття.підбор", с) for с in запис(річ)["взуття.підбор"].слова or (None,)):
+    if any(просить(річ, д, "shoe.heel", с) for с in запис(річ)["shoe.heel"].слова or (None,)):
         return ТАК, None
     форма = код(річ, "heel_shape")
     if форма == "none":
@@ -153,7 +153,7 @@ def _крок_і_фіксація(річ, д):
         # Чобіт і черевик тримає закритий задник (означення `hold_security`): «may_slip» на них — помилка запису.
         види = set(кандидати(річ, "kind"))
         if (танцює(д) or код(річ, "hold_security") != "may_slip" or види and види <= _З_ЗАДНИКОМ
-                or просить(річ, д, "тримається", "може сповзти")):
+                or просить(річ, д, "stays put", "may slip")):
             return None
         return ТАК, "may_slip_on_walk", {**факти, "cost": "may_slip_on_walk"}
     if (д.частини.get("постать_і_силует") or {}).get("рух"):
@@ -161,9 +161,9 @@ def _крок_і_фіксація(річ, д):
     from ..річ import носії
 
     складники = tuple(носії(річ))
-    if any(вузький_крок(ч) is True for ч in складники) and not просить(річ, д, "крок", "вузький"):
+    if any(вузький_крок(ч) is True for ч in складники) and not просить(річ, д, "stride", "restricted"):
         return ТАК, "short_step_on_walk", {**факти, "cost": "short_step_on_walk"}
-    if any(сповзає(ч) is True for ч in складники) and not просить(річ, д, "тримається", "може сповзти"):
+    if any(сповзає(ч) is True for ч in складники) and not просить(річ, д, "stays put", "may slip"):
         return ТАК, "may_slip_on_walk", {**факти, "cost": "may_slip_on_walk"}
     return None
 

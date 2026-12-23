@@ -21,16 +21,16 @@ class РядокЗапису(unittest.TestCase):
         self.assertGreater(len(кандидати), 300)
 
     def test_відповідь_на_повторне_питання_теж_видно(self):
-        річ = replace(річ_запису("місце сукня | вид сукня"),
-                      запис=прочитати("місце сукня | вид сукня", 1, доповнення="гріє трохи"))
-        self.assertEqual(запит._рядок(7, річ, _КАНДИДАТ)["record"], "місце сукня | вид сукня\nгріє трохи")
+        річ = replace(річ_запису("place dress | kind dress"),
+                      запис=прочитати("place dress | kind dress", 1, доповнення="warms slightly"))
+        self.assertEqual(запит._рядок(7, річ, _КАНДИДАТ)["record"], "place dress | kind dress\nwarms slightly")
 
     def test_слова_крамниці_з_точних_даних(self):
         крамниця = Крамниця(склад=(Волокно("shell", "wool", 80), Волокно("shell", "polyester", 20),
                                    Волокно("lining", "viscose")),
                             наповнювач="none", підкладка="full", сезон=("winter",), водостійкість="not_protected",
                             підбор_до_см=4, підошва=("rubber",), ден=40)
-        річ = річ_запису("місце сукня | вид сукня", дані_крамниці=крамниця)
+        річ = річ_запису("place dress | kind dress", дані_крамниці=крамниця)
         self.assertEqual(запит._рядок(1, річ, _КАНДИДАТ)["shop"],
                          "80% wool, 20% polyester; lining: viscose; fully lined; rubber sole; season winter; "
                          "no insulation; not protected from water; heel up to 4 cm; 40 den")

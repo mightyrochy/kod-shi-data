@@ -465,7 +465,7 @@ async function звіритиНамірОцінки(){
     власніУФото.length = 0;
     const питання = "З чим носити мою шкіряну спідницю?";
     const річ = {need: "item", question: питання, named_items: [
-      {record: {"вид": ["спідниця"], "матеріал.що": ["шкіра"]}, name: "спідницю", hers: "yes", quote: "мою шкіряну спідницю"}
+      {record: {"kind": ["skirt"], "material.what": ["leather"]}, name: "спідницю", hers: "yes", quote: "мою шкіряну спідницю"}
     ]};
     await надіслати(питання, річ, true);
     тест("питання про її річ з фото — відповідь моделі розмови, що бачила кадр; окремого опису кадру й стилістки нема",
@@ -491,7 +491,7 @@ async function звіритиНамірОцінки(){
    підборів» вертає рядок; перевіряємо також хід з фото й збій моделі. Окремо: `node тест_показу.js
    --одне-розуміння` (його кличе `тест_інваріанти.py`). */
 /* умова відмови «без підборів» словами таблиці речі, як її пише модель розмови */
-const БЕЗ_ПІДБОРІВ = {"взуття.підбор": ["танкетка", "стійкий", "вузький донизу", "шпилька"]};
+const БЕЗ_ПІДБОРІВ = {"shoe.heel": ["wedge", "block", "tapered", "stiletto"]};
 const СЦЕНА_А = "у п'ятницю вечеря з колегами в ресторані, плюс три й дощ, їду на таксі, без підборів";
 const ОПИС_А = [
   {text: "A dinner with colleagues at a restaurant on Friday evening.", about: "occasion", quote: "вечеря з колегами в ресторані"},
@@ -569,10 +569,10 @@ async function звіритиПошукПолемП(){
     w.fetch = async () => new Response(файл);
     const каталог = іди.map((ід, н) => ({id: ід, назва: "Черевики " + (н + 1), url: адреса(н), ціна: 1500 + н, фото: [],
       мітки_речі: {місце: "взуття", код: {kind: "ankle_boots"}},
-      запис: {редакція: РЕДАКЦІЯ_ПИТАНЬ, рядки: "місце взуття | вид ботильйони"}}));
+      запис: {редакція: РЕДАКЦІЯ_ПИТАНЬ, рядки: "place shoes | kind heeled ankle boots"}}));
     const запити = [], відповіді = [];
     let затримка = null;
-    const ПОШУК = {name: "find_item", args: {record: {"вид": ["ботильйони"]}}};
+    const ПОШУК = {name: "find_item", args: {record: {"kind": ["heeled ankle boots"]}}};
     w.__міст = async (ім, дані) => {
       if (ім !== "ядро") return {};
       return ядро.виклик(JSON.stringify(дані.дія === "розмова" ? {...дані, вхід: {...дані.вхід, каталог}} : дані));
@@ -1781,9 +1781,9 @@ async function звіритиОднеРозуміння(){
        й колір; без виду рядок «Просиш» стояв порожній (живий прохід 22.12, «хочу сукню») */
     const словаРечі = "Хочу вдягти оцю свою синю сукню, а ще пошукай гарну блузу";
     await сказати(словаРечі, {reply: "Записала: ти хочеш вдягти свою синю сукню.", facts: {},
-      named_items: [{record: {"вид": ["сукня"], "кольори.родина": ["синій"]}, hers: "yes", quote: "оцю свою синю сукню"},
-                    {record: {"вид": ["блуза"]}, hers: "no", quote: "гарну блузу"}],
-      wishes: [{record: {"вид": ["сукня"]}, quote: "вдягти оцю свою синю сукню"}]});
+      named_items: [{record: {"kind": ["dress"], "colours.family": ["blue"]}, hers: "yes", quote: "оцю свою синю сукню"},
+                    {record: {"kind": ["blouse"]}, hers: "no", quote: "гарну блузу"}],
+      wishes: [{record: {"kind": ["dress"]}, quote: "вдягти оцю свою синю сукню"}]});
     w.eval("режим('сценарій');");
     const зРіччю = стан(), рядокРечі = поле => зРіччю.рядки.find(р => р.поле === поле);
     const записаноРечі = w.eval("JSON.stringify(рядкиЗаписаногоЯдраП(картаСценаріюЯдраП()))");
@@ -2091,18 +2091,18 @@ async function звіритиПовторФотоРозмови(){
 /* Відповідь моделі на запит запису її речей (`запит_запису.py`): повні рядки однієї речі, тож другого запиту нема.
    `речіЗапитуП` — речі запиту: [{номер, назва, текст, фото}]. */
 const РЕДАКЦІЯ_ПИТАНЬ = JSON.parse(fs.readFileSync(path.join(__dirname, "ядро/дані/питання_речі.json"), "utf8")).редакція;
-const РЯДКИ_ЗАПИСУ = `на фото ця річ
-д спереду, помітні ґудзики, зблизька: ряд дрібних ґудзиків
-к основа, основний, білий, білий, дуже світлий, ?, нейтральний: молочно-білий
-місце верх | вид сорочка | як носять на тіло
-край кістки таза | рукав зап'ясток | виріз форма закрита шия; низ шия | спина закрита | лінія талії нема
-обсяг верх прямо; талія прямо; стегна прямо | донизу рівно | рукав обсяг прямий | плече на місці
-тримає форму між | тягнеться ні | просвічує ні | ще видно тіло нема | додає ширини ніде | прямовисні лінії нема
-матеріал бавовна чи віскоза, ткана; де зверху | товщина тонка | поверхня гладка | рельєф гладке | блиск скільки матове | метал нема
-рисунок нема
-голос наскільки тихе тло; погляд іде вся річ | рівень охайне | характер звичайне | гріє трохи | пора будь-яка
-стиль класика ясно | склад нема
-ще: проста біла сорочка`;
+const РЯДКИ_ЗАПИСУ = `photos show this item
+d visible buttons at front, up close: ряд дрібних ґудзиків
+c base, main, white, white, very light, ?, neutral: milk white
+place top | kind shirt | worn as on the body
+hem hip bones | sleeve wrist | neckline shape high neck; lowest neck | back closed | waistline none
+fit top straight; waist straight; hips straight | toward hem even | sleeve volume straight | shoulder natural
+holds shape between | stretch no | see-through no | skin shown none | adds width nowhere | vertical lines none
+material woven cotton or viscose; where outside | thickness thin | surface smooth | relief flat | shine amount matte | metal none
+pattern none
+presence strength background; eye goes to whole item | dressiness neat | character ordinary | warms slightly | season any
+style classic clearly | composition none
+more: проста біла сорочка`;
 const речіЗапитуП = блоки => блоки.slice(1).reduce((речі, б) => {
   const голова = б.type === "text" && б.text.match(/^Річ (\d+)\. (.*)/);
   if (голова) речі.push({номер: голова[1], назва: голова[2], текст: б.text, фото: 0});
@@ -2118,7 +2118,7 @@ async function звіритиКодРечіДоФотоП(){
     await чекатиСтарт(w);
     /* Записані відповіді Прогін-пачки-1012-3/ж1_робота_блуза_фото__1/VIDPOVIDI/обмін/00001.json і 00002.json */
     const слова = "хочу на роботу образ із моєю блузою з фото і костюмом-двійкою";
-    const відп00001 = '{"reply":"Зрозуміла: образ на роботу з твоєю блузою з фото та твоїм костюмом-двійкою. Якщо хочеш, скажи, яка надворі погода, але це можна й пропустити.","need":"case","facts":{"occasion":{"value":"work","words":[2,3]},"role":null,"month":null,"weekday":null,"weather_band":null,"precipitation":null,"formality":{"value":"neat","words":[2,3],"derived":true},"dress_code":null,"movement":null,"surface":null,"duration_h":null,"walk_min":null,"goal":null,"goal_extra":null,"goal_zones":null,"palette":null,"intent":null},"stages":[{"place":"office","words":[2,3]}],"named_items":[{"record":{"вид":["блуза"]},"name_words":[7],"hers":"yes","words":[6,7,8,9]},{"record":{"вид":["брючний костюм","костюм зі спідницею"]},"name_words":[11],"hers":"yes","words":[10,11]}],"story":[{"text":"She is dressing for a work day.","about":"occasion","words":[2,3]},{"text":"She will wear her own blouse, shown in the photo.","about":"named_items","words":[6,7,8,9]},{"text":"She wants the look built with her two-piece suit.","about":"named_items","words":[10,11]}],"app_action":{"intent":"not_requested"}}';
+    const відп00001 = '{"reply":"Зрозуміла: образ на роботу з твоєю блузою з фото та твоїм костюмом-двійкою. Якщо хочеш, скажи, яка надворі погода, але це можна й пропустити.","need":"case","facts":{"occasion":{"value":"work","words":[2,3]},"role":null,"month":null,"weekday":null,"weather_band":null,"precipitation":null,"formality":{"value":"neat","words":[2,3],"derived":true},"dress_code":null,"movement":null,"surface":null,"duration_h":null,"walk_min":null,"goal":null,"goal_extra":null,"goal_zones":null,"palette":null,"intent":null},"stages":[{"place":"office","words":[2,3]}],"named_items":[{"record":{"kind":["blouse"]},"name_words":[7],"hers":"yes","words":[6,7,8,9]},{"record":{"kind":["trouser suit","skirt suit"]},"name_words":[11],"hers":"yes","words":[10,11]}],"story":[{"text":"She is dressing for a work day.","about":"occasion","words":[2,3]},{"text":"She will wear her own blouse, shown in the photo.","about":"named_items","words":[6,7,8,9]},{"text":"She wants the look built with her two-piece suit.","about":"named_items","words":[10,11]}],"app_action":{"intent":"not_requested"}}';
     const відп00002 = '{"items":[{"photo":"ф1","name":"Pale yellow button-up shirt","slot":"top","kind":"shirt","color":"yellow","fabric":"cotton","cut":"relaxed","length":null,"length_cm":null,"pattern":"solid","formality":"neat","owner":"mine","frame":{"left":85,"top":45,"right":920,"bottom":940}}]}';
     const промптиФото = [];
     let відповідьФото = відп00002;
@@ -2194,7 +2194,7 @@ async function звіритиКодРечіДоФотоП(){
        закріпленій. */
     const прохід = JSON.parse(fs.readFileSync(path.join(__dirname, "ядро/тести/фікстури/її_сукня_фото_1218.json"), "utf8"));
     w.eval(`(() => { const с = ситуаціяЯдраП();
-      с.сказала.названі_речі = [{уривок: 'оцю свою синю сукню', запис: {'вид': ['сукня'], 'кольори.родина': ['синій']}, назва: 'невідомо',
+      с.сказала.названі_речі = [{уривок: 'оцю свою синю сукню', запис: {'kind': ['dress'], 'colours.family': ['blue']}, назва: 'невідомо',
                                   її_річ: true}]; })()`);
     відповідьФото = прохід.відповідь_фото;
     запитиЗапису.length = 0;
@@ -2211,12 +2211,12 @@ async function звіритиКодРечіДоФотоП(){
     const свої = JSON.parse(w.eval(`(() => {
       ситуаціяЯдраП().сказала.названі_речі = [
         {уривок: 'мої туфлі чи лофери', назва: 'туфлі', крамниця: 'Vovk', її_річ: true,
-          запис: {'вид': ['туфлі', 'лофери'], 'матеріал.що': ['шкіра', 'замша']}},
-        {уривок: 'чужа спідниця', запис: {'вид': ['спідниця']}, її_річ: false}];
+          запис: {'kind': ['pumps', 'loafers'], 'material.what': ['leather', 'suede']}},
+        {уривок: 'чужа спідниця', запис: {'kind': ['skirt']}, її_річ: false}];
       return JSON.stringify(власніРечіЯдраП());
     })()`));
     тест("#5873: кілька слів одного питання й крамниця доходять цілими, чужі речі відсіяні",
-         свої.length === 1 && JSON.stringify(свої[0].record) === '{"вид":["туфлі","лофери"],"матеріал.що":["шкіра","замша"]}'
+         свої.length === 1 && JSON.stringify(свої[0].record) === '{"kind":["pumps","loafers"],"material.what":["leather","suede"]}'
          && свої[0].shop?.free_text === "Vovk", свої);
     тест("без винятків", помилки.length === 0, помилки);
   } finally { міст.закрити(); дом.window.close(); }
@@ -5465,7 +5465,7 @@ async function звіритиРедакціюВидалення(){
            && JSON.stringify(ядра) === JSON.stringify(w.eval("ІНСТРУМЕНТИ_ЯДРА_П")), [безВиконавця, ядра]);
       /* Дві однойменні речі каталогу: пошук виконує ядро, модель розмови бачить їх номерами без ід крамниці, а картка
          під її відповіддю — кожну під своїм номером; річ без кадру лишається з силуетом. */
-      const ЗАПИС_КУРТКИ = {редакція: РЕДАКЦІЯ_ПИТАНЬ, рядки: "місце верхній шар | вид куртка"};
+      const ЗАПИС_КУРТКИ = {редакція: РЕДАКЦІЯ_ПИТАНЬ, рядки: "place outer layer | kind jacket"};
       const ідК = ["ж-тест-1@fixture.invalid", "ж-тест-2@fixture.invalid"];
       const назваК = "Куртка джинсова жіноча";
       const каталогК = ідК.map((ід, н) => ({id: ід, назва: назваК, url: "https://fixture.invalid/" + (н + 1), ціна: 1000,
@@ -5474,7 +5474,7 @@ async function звіритиРедакціюВидалення(){
       /* каталог у вхід ходу — як на єдиній сторінці (`ЄДИНА_СТОРІНКА`, `ФІД_П`) */
       w._міст = async (ім, д) => містК(ім, ім === "ядро" && д.дія === "розмова" ? {...д, вхід: {...д.вхід, каталог: каталогК}} : д);
       промпти.length = 0;
-      відповіді.push(хідІ("find_item", {record: {"вид": ["куртка"]}}), {reply: "Знайшла дві куртки: друга з кадром."});
+      відповіді.push(хідІ("find_item", {record: {"kind": ["jacket"]}}), {reply: "Знайшла дві куртки: друга з кадром."});
       $("чат-поле").value = "знайди мені джинсову куртку";
       await w.eval("слатиЧатП()");
       w._міст = містК;
@@ -5570,7 +5570,7 @@ async function звіритиРедакціюВидалення(){
       промпти.length = 0;
       /* номер факту речі в запиті не сталий — відповідь складає з того, що модель бачить у `tool_result` (`"f":"fN"`) */
       const знакРечі = () => (/"name"\s*:\s*"Куртка бежева[\s\S]*?"f"\s*:\s*"(f\d+)"/.exec(промпти[1] || "") || [0, "f1"])[1];
-      відповіді.push(хідІ("find_item", {record: {"вид": ["куртка"]}}),
+      відповіді.push(хідІ("find_item", {record: {"kind": ["jacket"]}}),
         {get reply(){ return "Найкраще підійде {" + знакРечі() + ":к}: вона легка. Ще є чудовий canvas вибір."; }},
         {get reply(){ return "Найкраще підійде {" + знакРечі() + ":к}: вона легка. Ще є чудовий вибір."; }});
       $("чат-поле").value = "знайди бежеву куртку";
@@ -5587,7 +5587,7 @@ async function звіритиРедакціюВидалення(){
       w._міст = async (ім, д) => містК(ім, ім === "ядро" && д.дія === "розмова" ? {...д, вхід: {...д.вхід, каталог: каталогШ}} : д);
       промпти.length = 0;
       for (const слова of ["покажи куртки", "а ще куртки?"]){
-        відповіді.push(хідІ("find_item", {record: {"вид": ["куртка"]}}), {reply: "Ось куртки."});
+        відповіді.push(хідІ("find_item", {record: {"kind": ["jacket"]}}), {reply: "Ось куртки."});
         $("чат-поле").value = слова; await w.eval("слатиЧатП()");
       }
       w._міст = містК;
@@ -5629,9 +5629,9 @@ async function звіритиРедакціюВидалення(){
          номера «Варіант»; номери останнього пошуку не зсуваються, а саму річ вона кличе як знайдену — `p1`. */
       const каталогП = [...каталогВ, {id: "ж-пара@fixture.invalid", назва: "Шарф бежевий Gepur", url: "https://fixture.invalid/шарф",
         ціна: 690, фото: ["https://fixture.invalid/шарф.jpg"], мітки_речі: {місце: "шарф", код: {kind: "scarf"}},
-        запис: {редакція: РЕДАКЦІЯ_ПИТАНЬ, рядки: "місце шарф чи хустка | вид шарф"}}];
+        запис: {редакція: РЕДАКЦІЯ_ПИТАНЬ, рядки: "place scarf | kind long scarf"}}];
       w._міст = async (ім, д) => містК(ім, ім === "ядро" && д.дія === "розмова" ? {...д, вхід: {...д.вхід, каталог: каталогП}} : д);
-      відповіді.push(хідІ("find_item", {record: {"вид": ["куртка"]}}), {reply: "Ось куртка."});
+      відповіді.push(хідІ("find_item", {record: {"kind": ["jacket"]}}), {reply: "Ось куртка."});
       $("чат-поле").value = "знайди куртку"; await w.eval("слатиЧатП()");
       промпти.length = 0;
       const знакПари = () => ((JSON.parse(промпти[1] || "{}").tool_result || {}).pairings || [{}])[0].f || "f0";
@@ -10337,7 +10337,7 @@ async function звіритиРедакціюВидалення(){
       return обєктПітона('import sys, bridge; print(bridge.виклик("річ_з_фото", sys.argv[1]))', дані);
     };
     w.__записФото = async (_, вміщення) => { вміщення.кадри = {надіслано: 2, дійшло: 2, жодного: false};
-      return "= 1\n" + РЯДКИ_ЗАПИСУ.replace("місце верх | вид сорочка", "місце низ | вид спідниця"); };
+      return "= 1\n" + РЯДКИ_ЗАПИСУ.replace("place top | kind shirt", "place bottom | kind skirt"); };
     w.eval("var модельРукиДоЗапису = модельРукиП; модельРукиП = (б, ф, і, с, вміщення) => window.__записФото(б, вміщення);");
     w.eval("СИТУАЦІЯ_ЯДРА_П = {розмова: розмоваЯдраП(), ситуація: {сказала: {речі_з_фото: {значення: window.__речі}}}}");
     await w.eval("оцінкаЗРозмовиП('', [{ід:'ф7', дані:'AAAA'}], null)");
@@ -10359,7 +10359,7 @@ async function звіритиРедакціюВидалення(){
       w._міст = async (ім, дані) => ім === "оцінка" && дані.крок === "виправити"
         ? обєктПітона('import sys, bridge; print(bridge.виклик("оцінка", sys.argv[1]))', дані) : мостІзЗаписом(ім, дані);
       w.__записФото = async (_, вміщення) => { вміщення.кадри = {надіслано: 1, дійшло: 1, жодного: false}; await відповідь;
-        return [1, 2].map(н => "= " + н + "\n" + РЯДКИ_ЗАПИСУ.replace("місце верх | вид сорочка", "місце низ | вид спідниця")).join("\n"); };
+        return [1, 2].map(н => "= " + н + "\n" + РЯДКИ_ЗАПИСУ.replace("place top | kind shirt", "place bottom | kind skirt")).join("\n"); };
       w.eval("модельРукиП = (б, ф, і, с, вміщення) => window.__записФото(б, вміщення);"
            + "СИТУАЦІЯ_ЯДРА_П = {розмова: розмоваЯдраП(), ситуація: {сказала: {речі_з_фото: {значення: window.__речі}}}}");
       const хід = w.eval("оцінкаЗРозмовиП('', [{ід:'ф8', дані:'AAAA'}], null)");
@@ -12415,7 +12415,7 @@ async function звіритиРедакціюВидалення(){
       w.eval(`window.__мова = 0; window.__пер = 0;
         { const м = містП; містП = async (що, дані) => { if (що === 'ядро' && дані.дія === 'коментар') window.__мова++; return м(що, дані); }; }
         перекластиП = async () => { window.__пер++; return {внутрішня: {about_items: [{id:'ж-1@g.com', opinion:'dislike'}, {id:'не-на-картці', opinion:'dislike'}],
-          requirements:{refusals:[{kind:'item', record:{'взуття.підбор':['танкетка','стійкий','вузький донизу','шпилька']}, words:[5,6]}]}}, запис: {крок: 'verdict_comment'}}; };`);
+          requirements:{refusals:[{kind:'item', record:{'shoe.heel':['wedge','block','tapered','stiletto']}, words:[5,6]}]}}, запис: {крок: 'verdict_comment'}}; };`);
       const знято = async () => ({мова: w.eval("window.__мова"), пер: w.eval("window.__пер"),
         не_ця: JSON.parse(w.eval("JSON.stringify(Object.values(НЕ_ЦЯ_П.знімок()).flat())")),
         ситуація: JSON.parse(w.eval("JSON.stringify(ситуаціяЯдраП())")),
@@ -12769,7 +12769,7 @@ async function звіритиРедакціюВидалення(){
         !значенняЗапису({поле: 'бажання.0', значення: {[к]: [с]}, словами})).map(([к, с]) => к + '.' + с))`));
       тест("кожне слово прохання картка дня каже", усіСлова.length > 100 && безСлова.length === 0, безСлова);
       тест("її річ із «Моїх речей» картка дня кличе її назвою, а не видом і барвою (#7033)",
-           w.eval(`значенняЗапису({поле: 'названі_речі.0', значення: {запис: {'вид': ['штани'], 'кольори.родина': ['фіолетовий']}, її_річ: true, з_гардероба: 'Штани баклажанові'}, словами: 'штани, фіолетовий'})`) === "Штани баклажанові");
+           w.eval(`значенняЗапису({поле: 'названі_речі.0', значення: {запис: {'kind': ['trousers'], 'colours.family': ['purple']}, її_річ: true, з_гардероба: 'Штани баклажанові'}, словами: 'штани, фіолетовий'})`) === "Штани баклажанові");
       /* картка, яку ядро складає з записаної репліки живого проходу (тест ядра того самого наряду) */
       const картка = обєктПітона('import json; from ядро.тести.тест_картка_дня_усе_сказане import _день, _картка; '
         + 'print(json.dumps(_картка(_день()), ensure_ascii=False))', null);
@@ -12812,12 +12812,12 @@ async function звіритиРедакціюВидалення(){
         'import json',
         'from ядро.тести.тест_картка_дня_усе_сказане import ЕТАПИ, РЕПЛІКИ, _картка',
         'from ядро.тести.ситуації import _в, прогнати',
-        'меж = [{"kind": "item", "record": {"склад": [в]}, "quote": "Без синтетики"} for в in '
-          + '("поліестер", "поліамід", "акрил", "еластан", "ацетат", "люрекс")]',
-        'меж.append({"kind": "item", "record": {"рисунок.що": ["квіти"]}, "quote": "без квіточок"})',
-        'річ = lambda в, у: {"record": {"вид": [в]}, "hers": "no", "quote": у}',
+        'меж = [{"kind": "item", "record": {"composition": [в]}, "quote": "Без синтетики"} for в in '
+          + '("polyester", "polyamide", "acrylic", "elastane", "acetate", "metallic yarn")]',
+        'меж.append({"kind": "item", "record": {"pattern.what": ["floral"]}, "quote": "без квіточок"})',
+        'річ = lambda в, у: {"record": {"kind": [в]}, "hers": "no", "quote": у}',
         'с, збій, _ = прогнати(РЕПЛІКИ, [{"текст": _в({}, stages=ЕТАПИ, refusals=меж, named_items=['
-          + 'річ("тренч", "бежевий тренч"), річ("джинси", "бежевий тренч"), річ("лонгслів", "в садок")])}])',
+          + 'річ("trench", "бежевий тренч"), річ("jeans", "бежевий тренч"), річ("long-sleeve tee", "в садок")])}])',
         'assert збій is None, збій',
         'print(json.dumps({"ситуація": с.в_json(), "картка": _картка(с)}, ensure_ascii=False))'].join('\n'), null);
       w.__ядроПітона = ядро.виклик;
@@ -12845,7 +12845,7 @@ async function звіритиРедакціюВидалення(){
       await прибрати("Без синтетики");
       тест("один дотик «Прибрати» знімає всі шість, решта меж на місці",
            JSON.stringify(поля().filter(р => р.поле.startsWith("відмови.")).map(р => р.значення))
-           === JSON.stringify([[{"рисунок.що": ["квіти"]}]]), поля());
+           === JSON.stringify([[{"pattern.what": ["floral"]}]]), поля());
       await прибрати("бежевий тренч");
       тест("«Прибрати» в рядку двох речей знімає обидві й не чіпає третьої",
            JSON.stringify(поля().filter(р => р.поле.startsWith("названі_речі.")).map(р => р.уривок))

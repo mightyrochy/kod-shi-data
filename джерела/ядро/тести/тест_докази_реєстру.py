@@ -103,8 +103,8 @@ class СтильОкремоВідОшатності(unittest.TestCase):
         return день
 
     def _перша(self, ситуація):
-        каталог = [dict(copy.deepcopy(РЯДКИ[ід]), запис=_нова("сукня", f"стиль {стиль} ясно"))
-                   for ід, стиль in ((self.БОХО, "бохо"), (self.КЛАСИКА, "класика"))]
+        каталог = [dict(copy.deepcopy(РЯДКИ[ід]), запис=_нова("dress", f"style {стиль} clearly"))
+                   for ід, стиль in ((self.БОХО, "boho"), (self.КЛАСИКА, "classic"))]
         п = пул.зібрати(ситуація, 1, 6730, каталог)
         кандидати = {к["н"]: к for к in п.речі}
         self.assertEqual(len(кандидати), 2)
@@ -144,7 +144,7 @@ class КрійРазомІзТканиною(unittest.TestCase):
         простий, твід = (речі_проб()[ід] for ід in ("ж53-b25ce2aa6d45281c8d27@bella-bicchi.com",
                                                     "ж-12132@theoriginals.com.ua"))
         for річ_ in (простий, твід):
-            self.assertTrue(річ_.запис["вид"].є("жакет"))
+            self.assertTrue(річ_.запис["kind"].є("blazer"))
         день, правило = _день_ошатний("smart"), dict(ошатність.ПРАВИЛА)["K-KOH-07"]
         self.assertEqual(правило(простий, день)[:2], (НЕ, "below_event_level"))
         self.assertEqual(правило(твід, день), (ТАК, None))
