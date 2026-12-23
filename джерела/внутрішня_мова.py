@@ -4069,7 +4069,7 @@ if _спільні:
                                       "(values: zones — what the item shows)",
     # K-OCC-01 — похорон і жалоба (`правила_речі/нагода.py`): велика площина — межа дня, решта — м'яка вісь.
     "large_bright_or_light_area_in_mourning": "for a funeral or mourning the clothes are dark and quiet, and a large part "
-                                              "of this item is bright or light (values: area — bright or light)",
+                                              "of this item is bright or light",
     "not_quiet_in_mourning": "for a funeral or mourning the look is dark and quiet, and this item is not dark, or a "
                              "light, bright or boldly patterned part of it stands out",
     "shine_near_face_in_mourning": "for a funeral or mourning nothing shines near the face, and this item does",
