@@ -99,6 +99,7 @@ class СловаПрикрас(unittest.TestCase):
         for сказала in ({"подія": "mourning"}, {"мета": "conceal"}):
             with self.subTest(**сказала):
                 self.assertIn("clear stone on a thin band", _слово(_день(**сказала), "K-ACC-01", СЕРЕЖКИ))
+        self.assertLessEqual(len(_слово(_день(подія="work"), "K-ACC-01", СЕРЕЖКИ)), слова_правил.НАЙДОВШЕ)
 
     def test_шарф_у_холод_не_останній(self):
         """K-ACC-01 «Scarf last» — про прикрасу; у холод шарф — тепло, і веде K-WEA-02."""

@@ -75,8 +75,8 @@ def _аксесуар(д):
     робота = " Work: few, a watch counts;" if _ДІЛОВА(д, ()) else ""
     камінь = " a clear stone on a thin band is quiet." if робота else (
         " A clear stone on a thin band is quiet." if _ТИХА_ПРИКРАСА(д, ()) else "")
-    return ("An accessory fills one gap: colour by her face, waist, focus, a one-sided accent. A weighty bag balances a full "
-            f"hem; a belt needs a fitted or tucked line, not a short torso with no waist.{шарф}{робота}{камінь}")
+    return ("An accessory fills one gap: colour by her face, waist, focus, one-sided accent. A heavy bag balances a full "
+            f"hem; belts need a fitted or tucked line, not a short torso with no waist.{шарф}{робота}{камінь}")
 
 
 def _її_акцент(д, _речі):
