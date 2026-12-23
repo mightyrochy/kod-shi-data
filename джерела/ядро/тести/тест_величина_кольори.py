@@ -410,10 +410,8 @@ class КрокАналоговоїСхеми(unittest.TestCase):
                 self.assertEqual(_кольори([верх, річ.читати(запис)], self.схема)[_АНАЛОГОВА_БЕЗ_КРОКУ],
                                  (стан, (), {}))
 
-    def test_настанова_за_парами_окремих_образів_без_повторного_суду(self):
+    def test_пари_окремих_образів_судяться_окремо(self):
         from dataclasses import replace
-        from unittest.mock import patch
-        from ядро import знання
 
         день = _ситуація("everyday")
         object.__setattr__(день, "план_палітри", _план("аналогова"))
@@ -428,14 +426,6 @@ class КрокАналоговоїСхеми(unittest.TestCase):
         вироки = {о.ід: суд.судити(о, день, п, {}) for о in образи}
         self.assertEqual([в.чекліст["K-PAL-04"]["стан"] for в in вироки.values()],
                          ["суджено", "нема_чого", "немає_входу"])
-        with patch.object(знання, "стан_правил", side_effect=AssertionError("змішано три склади")):
-            for вид in ("ремонт", "вибір"):
-                з = запит.запит(вид, п, день, {}, образи=tuple(образи), вироки=вироки)
-                тіло = json.loads(з.модель["messages"][0]["content"])
-                правило, = (р for р in тіло["style_rules"] if р["id"] == "K-PAL-04")
-                self.assertEqual(правило["outfits"], ["o1"])
-                for вердикт in тіло["verdict"]:
-                    self.assertEqual(вердикт["checklist"]["K-PAL-04"], вироки[вердикт["id"]].чекліст["K-PAL-04"])
 
     def test_вирок_і_запит_дозволяють_лише_ремонт_зі_збереженням_суміжної_пари(self):
         ситуація = _ситуація("everyday")

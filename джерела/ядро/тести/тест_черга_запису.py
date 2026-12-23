@@ -228,6 +228,13 @@ class АрхівЗаписів(ЗАрхівом):
         self.assertEqual(self.рядки()[:4], до)
         self.assertEqual([json.loads(р)[0] for р in self.рядки()[4:]], ["д", "я"])
 
+    def test_звіт_повноти_лічить_пропуски_лише_серед_речей_яких_ознака_стосується(self):
+        взуття = {"місце": "взуття", "код": {"slot": "взуття", "toe_contour": "round"}}
+        рядки = Ч.повнота([self.зразки[0], взуття])
+        self.assertIn("  Length: 1 з 1", рядки)
+        self.assertIn("  length: 1 з 1", рядки)
+        self.assertFalse([р for р in рядки if р.startswith("  toe_contour")])
+
     def test_обрив_нічого_не_губить_і_записаного_вдруге_не_пишуть(self):
         def обривається(вхід):
             if вхід.ід == "е":
