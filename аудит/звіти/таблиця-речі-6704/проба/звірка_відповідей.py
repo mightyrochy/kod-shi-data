@@ -56,7 +56,7 @@ def звірити(о, п, види, поза, усього, вільні=("на
         elif isinstance(п[к], dict):
             for ч in лист(v):
                 if not isinstance(ч, dict):
-                    одне(к, ч, {"нема", "нічого"})
+                    одне(к, ч, {"нема", "нічого"} | п[к].get("*", set()))
                     continue
                 for пк, пv in ч.items():
                     if пк not in вільні:
