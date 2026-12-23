@@ -19,7 +19,7 @@ class ВидимістьПодолуФото(TestCase):
         дані = {"photo": "ф1", "slot": "dress", "kind": "dress_generic", "in_outfit": True,
                 "description": "A black mid-calf dress."}
         вихід = json.loads(оцінка({
-            "крок": "речі", "фото": [{"ід": "ф1"}], "з_описами": True,
+            "крок": "речі", "фото": [{"ід": "ф1"}],
             "відповідь_моделі": json.dumps({"items": [{**дані, **о} for о in ознаки]}),
         }))
         self.assertIsNone(вихід["причина"], вихід)
