@@ -2922,6 +2922,10 @@ def _опис_keep_by():
     "close_cut_limits_arms": "a close-cut outer layer without stretch on a day with much movement: it sits cleaner and "
                              "gives the arms less room",
     "raise_and_cross_arms_when_trying": "when trying it on, raise the arms and bring them together in front",
+    "close_cut_limits_chest_shoulders": "a close-cut sleeveless outer layer without stretch on a day with much movement: it "
+                                        "sits cleaner and gives the chest and shoulders less room",
+    "breathe_in_and_roll_shoulders_when_trying": "when trying it on, fasten it, breathe in deeply and bring the shoulders "
+                                                 "forward",
     "set_in_shoulder_hard_to_alter": "a set-in sleeve: the shoulder is the costliest place to alter, so it is checked "
                                      "first when trying on",
     "high_closed_front_across_bust": "she wants less attention on the bust, and this outer layer closes high and flat "
