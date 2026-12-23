@@ -119,6 +119,9 @@ class СловаПрикрас(unittest.TestCase):
                 self.assertNotIn("K-ACC-13", _коди(_день(намір=(Факт(намір, "форма"),)), вид=вид),
                                  "сміливість — не прохання про акцент")
             self.assertNotIn("K-ACC-13", _коди(_день(), вид=вид))
+            for автор, є in (("her", True), ("conversation", True), ("stylist", False)):
+                план = {"поля_дроту": {"accent_colour": {"colour": "red #c0202a", "chosen_by": автор}}}
+                self.assertEqual("K-ACC-13" in _коди(_день(план=план), вид=вид), є, автор)
 
     def test_широкі_криси(self):
         """K-HAT-02: горизонталь біля обличчя є за будь-якої погоди; про примірку — коли капелюх уже в образі."""
