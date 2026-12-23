@@ -7565,6 +7565,13 @@ class Ядро_ГотовийКаталог(unittest.TestCase):
         # Узятий цілий файл не лишається поза прибиранням сміття: інакше повне прибирання йшло б посеред кожної руки.
         self.assertEqual(gc.get_freeze_count(), 0)
 
+    def test_порахованого_з_запису_файл_не_несе(self):
+        from ядро import придатність
+        речі, частини, _ = self._прочитане()
+        for річ in речі:
+            придатність.смуги_запису(річ), self.пул._смілива(річ)
+        self.assertEqual(self.модуль.скласти(self.рядки), self.файл)
+
     def test_файл_долетів_посеред_прогріву(self):
         from unittest.mock import patch
         з_читання = self._прочитане()
@@ -7616,6 +7623,42 @@ class Ядро_ГотовийКаталог(unittest.TestCase):
                                    encoding="utf-8", env=dict(os.environ, PYTHONHASHSEED=сід), check=True)
                 суми.append(р.stdout.strip())
         self.assertEqual(суми[0], суми[1])
+
+class Час_ПрибиральникІДіяЯдра(unittest.TestCase):
+    """#7101: дія ядра рахується без прибиральника сміття, а після неї — і тоді, коли вона впала, — він той, що був."""
+
+    def _дія(self, тіло):
+        import gc
+        from unittest.mock import patch
+        from ядро import протокол
+
+        self.addCleanup(gc.enable if gc.isenabled() else gc.disable)
+        під_час = []
+        with patch.object(протокол, "правка", lambda вхід: під_час.append(gc.isenabled()) or тіло()):
+            try:
+                протокол.виклик({"дія": "правка"})
+            finally:
+                self.assertEqual(під_час, [False])
+
+    def test_після_дії_прибиральник_увімкнений(self):
+        import gc
+        gc.enable()
+        self._дія(dict)
+        self.assertTrue(gc.isenabled())
+
+    def test_після_дії_що_впала_прибиральник_увімкнений(self):
+        import gc
+        gc.enable()
+        with self.assertRaises(ZeroDivisionError):
+            self._дія(lambda: 1 / 0)
+        self.assertTrue(gc.isenabled())
+
+    def test_вимкненого_до_дії_дія_не_вмикає(self):
+        import gc
+        gc.disable()
+        self._дія(dict)
+        self.assertFalse(gc.isenabled())
+
 
 class Розмова_ЇЇРозмірОдягу(unittest.TestCase):
     """Розмір одягу — її слово для розмови: запити складання, ремонту й вибору з ним і без нього байт у байт однакові,
