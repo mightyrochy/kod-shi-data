@@ -4,10 +4,12 @@ from copy import deepcopy
 from dataclasses import replace
 
 from фід_мірки import мірки_крамниці
+from читання_запису import зі_збереженого
 from ядро import запит, під_день, річ
 from ядро.записи_речей import вкласти
 from ядро.поняття import Факт, НЕ_ПЕВНИЙ
 from ядро.правила_речі.основа import збіг
+from ядро.тести.тест_правила_погода import _нова
 
 
 def _товар(місце, рядки, номери, мірки=None):
@@ -65,14 +67,15 @@ class Свідчення(unittest.TestCase):
             self.assertEqual(_мірки(_товар("взуття", рядки, номери)), {})
 
     def test_відмова_за_обрисом_і_відкритістю(self):
-        пара = _товар("взуття", [], [])
-        код = {"toe_shape": Факт("open", "фото"), "toe_contour": Факт("square", "фото")}
-        пара = replace(пара, код=код)
-        for форма in ("open", "square"):
-            self.assertTrue(під_день.відмова(пара, {"речі": [{"toe_shape": [форма]}]}))
+        носок = {"взуття.носок": ["квадратний"]}
+        пара = replace(_товар("взуття", [], []), код={"toe_contour": Факт("square", "фото")}, запис=зі_збереженого(
+            _нова("босоніжки", "взуття пальці відкриті; носок квадратний")))
+        for умови in ({"взуття.пальці": ["відкриті"]}, носок):
+            self.assertTrue(під_день.відмова(пара, {"речі": [умови]}))
+        self.assertFalse(під_день.відмова(пара, {"речі": [{**носок, "матеріал.що": ["замша"]}]}))
         self.assertFalse(збіг(пара, {"toe_shape": ["square"], "material": ["suede"]}))
         межі = Факт(НЕ_ПЕВНИЙ, "фото", межі=("round", "square"))
-        пара = replace(пара, код=dict(код, toe_contour=межі))
+        пара = replace(пара, код={"toe_contour": межі})
         self.assertFalse(збіг(пара, {"toe_shape": ["square"]}))
         self.assertTrue(збіг(пара, {"toe_shape": ["round", "square"]}))
 

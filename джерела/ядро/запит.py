@@ -68,7 +68,8 @@ _ПОРОЖНЄ_РЯДКА = ("unknown", "", {"code": "no_reason"}, {}, [])
 _ЇЇ_ЦІНА = "hers"
 # Її закріплені речі (`Пул.її_речі`) — сталі речі кожного образу, а не рядки пулу (власник 03.12: «вона одразу закриває
 # собою відповідний слот у всіх образах, без альтернатив»).
-_ЇЇ_РЕЧІ = "Items in her_items are her own, and every outfit includes each of them as it is."
+_ЇЇ_РЕЧІ = ("Items in her_items are her own, and every outfit includes each of them as it is. "
+            "she_says holds what she told you about the item, by the questions of its record; where the two differ, she is right.")
 _ЇЇ_РЕЧІ_СКЛАД = " Nothing else takes their places: build each outfit around them and list only the other items in items."
 # Рядок точної речі й рядки виду, що закривають her_wishes, захищає та сама перевірка, що й склад.
 _ЇЇ_ПРОХАННЯ = ("She asked for the entries in her_wishes. For an entry with item, use that exact row in every outfit; "

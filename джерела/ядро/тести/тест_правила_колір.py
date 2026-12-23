@@ -7,7 +7,7 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
-from ядро import під_день, ситуація as С
+from ядро import вимоги, під_день, ситуація as С
 from ядро.поняття import НЕ_ПЕВНИЙ, Факт
 from ядро.правила_речі import колір
 from ядро.правила_речі.основа import МОВЧИТЬ, НЕ, ТАК
@@ -107,15 +107,15 @@ class МеталПрикрасиЇїСловами(unittest.TestCase):
         сумка = _із_записом(читати({"id": "ж-07908@attico.ua", "магазин": "attico.ua", "мітки_речі": запис}))
         сережка = РЕЧІ["ж-13363@nyni.shop"]
         д = під_день.день(self.с)
-        self.assertEqual(під_день.бажана(сережка, д)["code"], "her_wish")
-        self.assertIsNone(під_день.бажана(сумка, д))
+        self.assertEqual(вимоги.бажана(сережка, д)["code"], "her_wish")
+        self.assertIsNone(вимоги.бажана(сумка, д))
 
         с = ситуація("ж2_похорон_срібло", дописати=["і срібну сумку"],
                      wishes=[{"record": {"місце": ["сумка"], "метал": ["срібний"]}, "quote": "срібну сумку"}])
-        self.assertEqual(під_день.бажана(сумка, під_день.день(с))["code"], "her_wish")
+        self.assertEqual(вимоги.бажана(сумка, під_день.день(с))["code"], "her_wish")
         с = ситуація("ж2_похорон_срібло", дописати=["і моя сумка attico.ua"], named_items=[
             {"record": {"метал": ["срібний"]}, "quote": "моя сумка", "shop": "attico.ua"}])
-        self.assertEqual(під_день.бажана(сумка, під_день.день(с))["from"], ("named_items", "метал"))
+        self.assertEqual(вимоги.бажана(сумка, під_день.день(с))["from"], ("named_items", "метал"))
 
     def test_без_металу_правило_не_каже(self):
         self.assertIsNone(вирок(річ("сережки", "none"), self.с))
