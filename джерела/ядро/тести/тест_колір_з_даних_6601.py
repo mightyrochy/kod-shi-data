@@ -37,6 +37,17 @@ class ТаблицяЗДаних(unittest.TestCase):
             self.assertEqual(Н.назва_речі(блуза, "верх", відтінок)["з"], "кремову блузу", відтінок)
         self.assertEqual(Н.слово_ознаки("color", "light_grayish_yellowish_brown"), "бежевий")
 
+    def test_хакі_не_відмінюється_й_стоїть_після_речі(self):
+        """23.12: перекодована сумка кольору khaki звалась на картці «хаа сумка»."""
+        форми = Н.назва_речі({"kind": Факт("bag", "фото")}, "сумка", "khaki")
+        self.assertEqual((форми["н"], форми["з"]), ("сумка хакі", "сумку хакі"))
+        self.assertEqual(Н.слово_ознаки("color", "khaki"), "хакі")
+
+    def test_кожна_назва_кольору_картки_стоїть_у_назві_цілою(self):
+        for код, колір in Н.КОЛЬОРИ.items():
+            слово = Н.слово_ознаки("color", код)
+            self.assertEqual(слово, колір["uk"], код)
+
     def test_темне_світле_й_розбіжність_чутно(self):
         self.assertEqual([Н.слово_ознаки("color", к) for к in (
             "dark_gray", "dark_blue", "light_gray", "pale_pink", "dark_reddish_brown", "pale_yellow", "pale_blue",

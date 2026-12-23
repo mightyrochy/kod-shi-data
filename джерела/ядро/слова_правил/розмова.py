@@ -43,8 +43,9 @@ def _слово(код, *теми, текст):
         "Between two clothing sizes, coats above all, the larger: a tailor can take in, but hardly let out. Say that "
         "alteration costs extra and that trying on decides; name no size for her.")),
     _слово("K-SHO-13", "size_fit", текст=(
-        "Shoe size: give the insole length from shop_measurements, by size if stated, else say it is not known. She measures her "
-        "foot the way this shop says and tries on: toe shape, heel hold and upper decide, not the number. Pick no size for her.")),
+        "Shoe size: give insole length from shop_measurements by size; one number alone: say the shop names no size for it; "
+        "none: not known. She measures her foot the shop's way and tries on in the socks or tights she will wear: toe, "
+        "heel, upper decide. Pick no size.")),
     _слово("K-SIZ-01", "size_fit", текст=(
         "Hat, belt, bracelet, watch, glasses: name the size the shop gives for the item itself (head size, length, case, frame) "
         "and what a try-on should show. Prescription lenses: an optician. Do not ask for her measurements.")),

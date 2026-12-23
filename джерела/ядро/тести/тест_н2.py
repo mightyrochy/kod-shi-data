@@ -883,17 +883,19 @@ class ЗаписІПул(TestCase):
                     self.assertEqual([р["n"] for р in дріт["outfit"]["items"]], склад)
                     return дріт
 
-                self.assertNotIn("ways_to_wear", дріт_опису(образ))
+                # Про шарф стилістка мовчить: за договором його видно біля обличчя.
+                видно = {"near_face": "yes", "visible_under_coat": "yes"}
+                self.assertEqual(дріт_опису(образ)["ways_to_wear"], [{"item": адреси[шарф], **видно}])
                 if оригінал:
                     носіння = [{"item": адреси[шарф], "near_face": "yes"}]
                     відповідь = _відповідь(outfits=[{"id": "o6", "items": склад, "worn": носіння}])
                     образ, = розбір.прочитати(відповідь, "складання", кандидати)
-                    self.assertEqual(дріт_опису(образ)["ways_to_wear"], носіння)
+                    self.assertEqual(дріт_опису(образ)["ways_to_wear"], [{**видно, **носіння[0]}])
                     змінене = [dict(носіння[0], near_face="no")]
                     відповідь = _відповідь(outfits=[{"id": "o6", "items": склад, "worn": змінене}])
                     новий, = розбір.прочитати(відповідь, "ремонт", кандидати, образи=(образ,))
                     self.assertEqual(новий.попередник, образ.ід)
-                    self.assertEqual(дріт_опису(новий)["ways_to_wear"], змінене)
+                    self.assertEqual(дріт_опису(новий)["ways_to_wear"], [{**видно, **змінене[0]}])
 
     def test_бите_поле_речі_не_валить_збирання(self):
         """Т11. Битий каблук у повному каталозі має адресу поля."""
@@ -1216,7 +1218,8 @@ class ДоговірН2(TestCase):
                 with patch.object(знання, "заяви", return_value=()):
                     self.вироки = {self.образ.ід: суд.судити(self.образ, self.день, self.пул, {})}
                 дріт = self._дріт("опис")
-                self.assertNotIn("ways_to_wear", дріт)
+                self.assertEqual(дріт["ways_to_wear"], [
+                    {"item": адреси["scarf"], "near_face": "yes", "visible_under_coat": "yes"}])
                 шарф = next(р for р in дріт["outfit"]["items"] if р["n"] == адреси["scarf"])
                 self.assertTrue({"shop_measurements", "garment_length", "size_chart"}.isdisjoint(шарф))
 
