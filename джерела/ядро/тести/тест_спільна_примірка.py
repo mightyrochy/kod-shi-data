@@ -59,11 +59,8 @@ class СпільнаПримірка(TestCase):
         вхід = обвязка.вхід_с5(каталог=каталог, факти={"подія": "everyday"})
         вихід, журнал = обвязка.прогнати(протокол, вхід, відповідь)
         картка, = (к for к in вихід["картки"] if к["рука"] == 1)
-        запит, = (з for з in журнал["запити"] if з["рука"] == 1 and з["вид"] == "вибір")
-        вирок, = json.loads(запит["модель"]["messages"][0]["content"])["verdict"]
-        self.assertEqual(вирок["items"] + [р["n"] for р in вирок.get("additions", ())],
-                         [р["н"] for р in картка["речі"]])
-        self.assertNotIn("K-CRA-07", {з["rule"] for з in вирок["findings"]})
+        self.assertNotIn("вибір", {з["вид"] for з in журнал["запити"] if з["рука"] == 1})  # образ обрано в ремонті
+        self.assertNotIn("K-CRA-07", {з["правило"] for з in картка["суд"]["заяви"]})
         причини = [з["причина"] for з in вихід["звіт"]
                    if з.get("рука") == 1 and з.get("заява") == "repair_additions_rejected"]
         self.assertEqual(причини, ["new_value_finding"] if відмова else [])
