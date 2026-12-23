@@ -901,10 +901,17 @@
     }
     return null;
   }
-  // Її речі для поради про шафу: назва, вид, барва й коди запису, без фото.
+  // Її речі для розмови: ті самі рядки, що для добору (`wardrobe`), з назвою, видом і кодами запису, без фото. Номер `ід`
+  // («h1») — для моделі; річ без готового запису його не має: судити її й поставити в образ ще нема з чого.
   async function ownThings(){
     const p=R.activeProfile();
-    return p?(await load(p)).closet.map(it=>({name:it.name,slot:it.slot,hue:it.hue,code:it.мітки_речі?.code,...herWord(it)})):[];
+    if(!p)return [];
+    const ready=new Map((await wardrobe()).map(row=>[row.id,row]));
+    return (await load(p)).closet.map((it,n)=>{
+      const code=it.мітки_речі?.code,row=ready.get(it.id);
+      return {name:it.name,slot:it.slot,hue:it.hue,code,...herWord(it),
+        ...(row&&(row.catalog||MirrorOwnRecord.recorded(it))?{ід:'h'+(n+1),kind:[].concat(code?.kind||it.slot)[0],запис:row}:{})};
+    });
   }
   async function chatActions(words=''){
     offered.clear();
