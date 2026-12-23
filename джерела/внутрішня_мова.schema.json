@@ -841,6 +841,37 @@
      },
      "minItems": 1
     },
+    "склад": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "бавовна",
+       "льон",
+       "вовна",
+       "кашемір",
+       "альпака",
+       "мохер",
+       "ангора",
+       "шовк",
+       "віскоза",
+       "модал",
+       "ліоцел",
+       "купро",
+       "ацетат",
+       "поліестер",
+       "поліамід",
+       "акрил",
+       "еластан",
+       "люрекс",
+       "рамі",
+       "коноплі",
+       "поліетилен",
+       "поліуретан"
+      ]
+     },
+     "minItems": 1
+    },
     "справжнє": {
      "type": "array",
      "items": {
@@ -1488,33 +1519,6 @@
        "котяче око",
        "авіатор",
        "маска"
-      ]
-     },
-     "minItems": 1
-    },
-    "склад": {
-     "type": "array",
-     "items": {
-      "type": "string",
-      "enum": [
-       "cotton",
-       "linen",
-       "wool",
-       "cashmere",
-       "alpaca",
-       "mohair",
-       "angora",
-       "silk",
-       "viscose",
-       "modal",
-       "lyocell",
-       "cupro",
-       "acetate",
-       "polyester",
-       "polyamide",
-       "acrylic",
-       "elastane",
-       "metallic_yarn"
       ]
      },
      "minItems": 1
