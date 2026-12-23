@@ -4089,6 +4089,7 @@ if _спільні:
     "rise_unknown": "the item record does not give the rise of the bottom",
     "sleepwear_off_home": "the item is sleepwear and her day is not at home (values: purpose — the item's purpose "
                           "codes)",
+    "swimwear_off_beach": "the item is swimwear and her day is neither a beach nor a trip",
     "dressiness_unknown": "the item record does not give a dressiness level to compare with the occasion",
     "below_event_level": "the item is less dressy than the occasion calls for",
     "above_event_level": "the item is dressier than the occasion calls for",
