@@ -1463,6 +1463,7 @@ class ВзуттяЗапису(unittest.TestCase):
         from ядро import пул, річ
         from ядро.поняття import Ситуація
         from ядро.тести import ситуації
+        from ядро.тести.записи_проб import збережений
         from ядро.тести.тест_н2 import _запис
 
         шлях = Path(__file__).with_name("фікстури") / "волога_взуття_мороз.json"
@@ -1480,9 +1481,9 @@ class ВзуттяЗапису(unittest.TestCase):
                              "мітки_речі": вхід["речі"]["ж-08704@emmeliedelage.com"]})
         self.assertEqual(пул.межа_речі(замша, день), ("K-WEA-05", "pile_on_wet_road"))
         шорти = річ.читати({"id": "посилання-2", "слот": "низ", "фото": ["https://example.org/b.jpg"], "мітки_речі": {
-            "код": {"kind": "shorts", "dressiness": "everyday"}, "опис": "Denim shorts."}})
+            "код": {"kind": "shorts"}, "опис": "Denim shorts."}, "запис": збережений("місце низ | рівень буденне")})
         домашні = річ.читати({"id": "посилання-3", "слот": "низ", "фото": ["https://example.org/c.jpg"], "мітки_речі": {
-            "код": {"kind": "trousers", "dressiness": "home"}, "опис": "Fleece joggers."}})
+            "код": {"kind": "trousers"}, "опис": "Fleece joggers."}, "запис": збережений("місце низ | рівень домашнє")})
 
         def театр(щабель):
             факти = {"occasion": ситуації._ф("theatre", "вечір у театрі")}
