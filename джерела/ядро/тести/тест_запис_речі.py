@@ -662,6 +662,15 @@ class ВідмоваЙБажанняЗапису(unittest.TestCase):
                  {**футляр, "details": [{"what": {"value": "ruffles", "exact": "flounce"}, "where": "hem"}]}, None),
                 ("складка, а де — невідомо", {**футляр, "details": [{"what": "pleats", "where": НЕВІДОМО}]}, None),
                 ("збірка на рукаві", {**футляр, "details": [{"what": "gathers", "where": "sleeves"}]}, "sheath"),
+                ("ж-00729 складки спереду", {**футляр, "details": [{"what": "pleats", "where": "front"}]}, None),
+                ("ж-01249 збірка на талії", {**футляр, "details": [{"what": "gathers", "where": "waist"}]}, None),
+                ("збірка чи складки", {**футляр, "details": [{"what": {НЕ_ПЕВНИЙ: ["gathers", "pleats"]},
+                                                              "where": "waist"}]}, None),
+                ("збірка на грудях", {**футляр, "details": [{"what": "gathers", "where": "bust"}]}, "sheath"),
+                ("ж-00394 комбінація", {**футляр, "drape": "fluid"}, None),
+                ("ж-11286 комбінація на бретелях", {**футляр, "fit": "tight", "drape": "fluid", "sleeve_length": "straps"}, None),
+                ("щільний на бретелях", {**футляр, "drape": "crisp", "sleeve_length": "straps"}, "sheath"),
+                ("щільний трикотаж", {**футляр, "fit": "tight", "drape": "fluid"}, "sheath"),
                 ("про деталі мовчить", {**футляр, "details": НЕВІДОМО}, "sheath")):
             with self.subTest(назва):
                 self.assertEqual(запис.прізвисько(код), очікую)
