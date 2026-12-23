@@ -65,7 +65,14 @@
   {"поле": "purpose", "скільки": "any", "питання": "What was it designed for? All that fit."},
   {"поле": "register", "скільки": "any", "питання": "What styles does it belong to? One to three.", "частини": ["style", "confidence"]}
  ],
- "місця_кольору": {"body": "ground", "pattern": "motif", "trim": "trim", "metal": "hardware"},
+ "місця_кольору": {
+  "body": {"role": "ground"},
+  "pattern": {"role": "motif"},
+  "trim": {"role": "trim"},
+  "belt": {"role": "detail", "part": "belt"},
+  "handle": {"role": "detail", "part": "handle"},
+  "metal": {"role": "hardware"}
+ },
  "кольори": {
   "black": {"пояснення": "jet, ink, near-black", "uk": "чорний", "lab": [10, 1, -1], "shade": "black"},
   "washed black": {"пояснення": "faded or grey-cast black, black denim gone grey", "uk": "чорно-сірий", "lab": [24, 1, -2], "shade": "dark_gray"},

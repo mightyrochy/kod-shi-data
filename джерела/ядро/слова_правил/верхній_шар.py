@@ -26,6 +26,7 @@ _ПИШНИЙ_РУКАВ = ("puff", "lantern")
 # «Довге» пальто — певно нижче коліна: межу K-OUT-10 корпус словом «довге» лишає без числа.
 _КОРОТКЕ = frozenset({"bust", "underbust", "waist"})
 _БУДЕННА_ТКАНИНА = ("denim", "corduroy", "flannel", "twill", "french_terry", "jersey_fine", "fleece")
+_ПІД_ПРОСТІБКОЮ = frozenset({"shoulders", "arms", "bust", "belly", "back", "hips"})
 _ДОВГЕ = frozenset({"below_knee", "mid_calf", "low_calf", "ankle", "foot", "floor"})
 
 
@@ -47,6 +48,11 @@ def _зони(д):
 def _просить_стегна(д, _речі):
     """K-OUT-39 для стегон додає ширини вгорі, тож мовчить, коли вона відводить погляд і від плечей."""
     return "hips" in _зони(д) and "shoulders" not in _зони(д)
+
+
+def _просить_менше_об_єму(д, _речі):
+    """K-OUT-25: простібка додає об'єму там, де її шар закриває зону, від якої вона відводить погляд."""
+    return bool(_ПІД_ПРОСТІБКОЮ.intersection(_зони(д)))
 
 
 def _хоче_лінії_талії(д, _речі):
@@ -160,6 +166,11 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
     Слово("K-OUT-39", "She wants less focus on her hips: outerwear with defined shoulders, a wide collar or fur trim at the "
           "neck balances them.",
           усі(_просить_стегна, _шар(lambda р: True))),
+    # Розмір секцій каже опис речі, який стилістка бачить; напрям стьожки корпус лишає спірним. Вужчі секції стискають
+    # наповнювач (K-OUT-17), тож тепло перше.
+    Слово("K-OUT-25", "She wants less focus on an area this layer covers: among quilted coats warm enough for the day, narrow "
+          "sections add less volume than big puffy ones. Do not argue from the direction of the stitching.",
+          усі(_просить_менше_об_єму, _шар(lambda р: певно(р, "surface", ("quilted",)))), (СКЛАДАННЯ, РЕМОНТ, ВИБІР)),
     # Межу холоду K-OUT-02 бере з K-OUT-01: у мороз довжину вирішує тепло. М'якшої погоди верхній шар — не пальто.
     Слово("K-OUT-02", "Shorter frame, shorter coat; below-knee suits a tall one, waisted, not belted.",
           усі(погода("cold", "cool"), _зріст_відомий, _шар(lambda р: певно(р, "kind", ("coat",)))), (СКЛАДАННЯ,)),

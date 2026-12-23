@@ -108,6 +108,17 @@ class КарткаРечі(unittest.TestCase):
                 self.assertEqual((), р.збої)
                 self.assertEqual(чекаємо, [м.get("part") for м in р.код["colour_placements"].значення])
 
+    def test_пояс_і_ручка_мають_своє_місце_кольору(self):
+        for place, kind, місце in (("dress", "dress", "belt"), ("bag", "bag", "handle")):
+            with self.subTest(місце=місце):
+                р = річ({**відповідь(place, kind), "colours": [{"name": "cream", "share": 0.9, "on": "body"},
+                                                               {"name": "black", "share": 0.1, "on": місце}]})
+                self.assertEqual((), р.збої)
+                self.assertEqual([("ground", None), ("detail", місце)],
+                                 [(м["role"], м.get("part")) for м in р.код["colour_placements"].значення])
+                self.assertIsNone(під_день.відмова(р, {"колір": ["black"]}))
+                self.assertEqual("колір", під_день.відмова(р, {"колір": ["cream"]}))
+
     def test_її_відмова_бачить_сумнів_голі_плечі_й_не_головний_колір_тла(self):
         верх_чорний = [{"name": "cream", "share": 0.7, "on": "body"}, {"name": "black", "share": 0.3, "on": "body"}]
         рисунок = [{"name": "cream", "share": 0.7, "on": "body"}, {"name": "black", "share": 0.3, "on": "pattern"}]

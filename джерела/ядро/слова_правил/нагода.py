@@ -23,7 +23,7 @@ from ..річ import носії
 from ..фактура import рельєф
 from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
 from .барви import _помітний_макіяж
-from .умови import (_значення, будь, є, місце_дня, нагода, назвала_стиль, намір, не, сказала, тихо, усі,
+from .умови import (_значення, будь, є, жалоба, місце_дня, нагода, назвала_стиль, намір, не, сказала, тихо, усі,
                     її_контраст)
 
 _НА_СКЛАДЕНОМУ = (РЕМОНТ, ВИБІР)
@@ -33,17 +33,16 @@ _ВЕЧІРНІ_КОДИ = ("black_tie_optional", "black_tie", "creative_black_t
 # Коди, для яких K-KOH-05 називає вбрання; решту (black tie optional, festive, semi-formal…) каже лише слово господаря.
 _КОДИ_ЗІ_СКЛАДНИКАМИ = ("white_tie", "black_tie", "cocktail", "business_formal", "smart_casual", "business_casual")
 _ЗАПРАВЛЯЮТЬ = ("shirt", "blouse", "pullover", "t_shirt", "cardigan", "jacket")
-_жалоба = будь(нагода("mourning"), місце_дня("funeral"))
 _храм = будь(нагода("church"), місце_дня("church_service"))
 
 
 def _хоче_стиль(*стилі):
     """Вона назвала стиль, і день його приймає: за жалоби барви й настрій дає K-OCC-01."""
-    return усі(назвала_стиль(*стилі), не(_жалоба))
+    return усі(назвала_стиль(*стилі), не(жалоба))
 
 
 # Де норма не лишає місця свідомому зламу: код названо, жалоба чи храм.
-_СУВОРО = будь(сказала("письмовий_код"), _жалоба, _храм)
+_СУВОРО = будь(сказала("письмовий_код"), жалоба, _храм)
 # Свято, де вона не господиня; на своєму святі й на своєму весіллі заборон гості нема.
 _ГОСТЯ = ("guest", "close_family", "acquaintance")
 _весілля = будь(нагода("wedding_guest"), місце_дня("wedding"))
@@ -129,7 +128,7 @@ def _вбрання_носять_по_різному(д, речі):
     не просять; невідомий щабель мовчати не велить."""
     етапи = _значення(д.ситуація.сказала["етапи"])
     спорт = all("sport" in (е.подія, е.місце) for е in етапи) if етапи else нагода("sport")(д, речі)
-    return not спорт and not _жалоба(д, речі) and not _храм(д, речі) \
+    return not спорт and not жалоба(д, речі) and not _храм(д, речі) \
         and є(("верх", "верхній_шар"), "kind", *_ЗАПРАВЛЯЮТЬ)(д, речі)
 
 
@@ -221,11 +220,11 @@ def _блиск_удень(д, річ):
     Слово("T6-3.5",
           "Her own colouring is soft, so the clothes may carry the interest: one texture, shape or palette colour worth looking "
           "at.",
-          усі(_спокійна, не(_помітний_макіяж), не(тихо), не(намір(*_СМІЛИВІ)), не(_жалоба)),
+          усі(_спокійна, не(_помітний_макіяж), не(тихо), не(намір(*_СМІЛИВІ)), не(жалоба)),
           (СКЛАДАННЯ,)),
     Слово("T6-3.5B",
           "Her own colouring is striking, so she can be the focus: let the clothes support her with simple shapes, not compete.",
-          усі(_виразна, не(намір(*_СМІЛИВІ)), не(_жалоба)), (СКЛАДАННЯ,)),
+          усі(_виразна, не(намір(*_СМІЛИВІ)), не(жалоба)), (СКЛАДАННЯ,)),
     # Нагода.
     Слово("K-KOH-08",
           "As a guest: do not outshine the hosts, nor wear all black where it reads as mourning.",
@@ -234,9 +233,9 @@ def _блиск_удень(д, річ):
           "At a wedding, no white or ivory as the main colour unless the couple asks.",
           усі(_у_гостях, _весілля), (СКЛАДАННЯ, РЕМОНТ, ВИБІР, ОПИС)),
     Слово("K-OCC-01",
-          "Funeral or mourning: quiet clothes in black or another dark shade, no large bright or pale areas, no shine near the "
-          "face. Follow the family's custom; if she says the loss is distant or long past, this eases. Never question her timing.",
-          _жалоба, (СКЛАДАННЯ, РЕМОНТ, ВИБІР, ОПИС)),
+          "Funeral or mourning: no shine near the face. Follow the family's custom; if she says the loss is distant or long "
+          "past, this eases. Never question her timing.",
+          жалоба, (СКЛАДАННЯ, РЕМОНТ, ВИБІР, ОПИС)),
     Слово("T5-1",
           "Some services ask for a covered head, shoulders or arms, or other shoes. Follow what she or the hosts said; if nothing "
           "is said, offer a removable layer or a scarf.",
@@ -359,7 +358,7 @@ def _блиск_удень(д, річ):
     Слово("K-MEN-24",
           "The embroidered Ukrainian piece is this outfit's one focus: plain modern base, minimal other jewellery, no folk-costume "
           "set.",
-          усі(_є_вишите_вбрання, не(_жалоба)), (*_НА_СКЛАДЕНОМУ, ОПИС)),
+          усі(_є_вишите_вбрання, не(жалоба)), (*_НА_СКЛАДЕНОМУ, ОПИС)),
 )
 ПОЗНАЧКИ = (
     Позначка("K-KOH-06", "evening shine by day", _блиск_удень),
