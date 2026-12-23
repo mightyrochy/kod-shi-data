@@ -1151,19 +1151,17 @@ def _опис_keep_by():
     "her_own_choice_kept_as_is": "what she named herself stayed in the selection as it is",
     # ── КАРТКА ОБРАЗУ: ЦІНА НОСІННЯ ЗА ЦЕЙ ВИХІД ─────────────────
     "heel_cost_on_surface": "relate the heel of this pair to her named surface, any supplied movement, walk_min and "
-                            "duration_hours of the event: a thin heel_shape (stiletto, kitten) can catch between cobblestones "
-                            "or sink into grass, a wide one (block, wedge, flared) stands steadier. heel_cm is the "
-                            "shop's figure; "
-                            "heel_cm_estimate or heel_cm_range with heel_source photo is approximate. If heel_size is "
+                            "duration_hours of the event: heel_shape thin can catch between cobblestones "
+                            "or sink into grass, wide stands steadier. The height is heel_cm, heel_cm_range, or only "
+                            "heel_cm_max or heel_cm_min: the shop's figure, or with heel_source photo approximate. If heel_size is "
                             "given, the shop measured that shoe size only. Leave comfort and the choice to her",
     "heel_cost_long_walk": "the heel of this pair is a noticeable cost for the feet on a long walk",
     "heel_cost_long_day": "relate the heel of this pair to the activity named in movement and duration_hours of the "
-                          "event, if given: a thin heel_shape (stiletto, kitten) gives little support, a wide one "
-                          "(block, wedge, flared) more. Use heel_cm as the "
-                          "shop's figure and any height with heel_source photo only as an estimate. If heel_size "
+                          "event, if given: heel_shape thin gives little support, wide more. Use a height with "
+                          "heel_source shop as the shop's figure and any height with heel_source photo only as an estimate. If heel_size "
                           "is given, the shop measured that shoe size only. Leave comfort and the choice to her",
-    "heel_cost_on_walk": "relate the heel of this pair to her walk, using walk_min and duration_hours if given: a thin "
-                         "heel_shape (stiletto, kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the "
+    "heel_cost_on_walk": "relate the heel of this pair to her walk, using walk_min and duration_hours if given: "
+                         "heel_shape thin gives little support, wide more. Use a height with heel_source shop as the "
                          "shop's figure and any height with heel_source photo only as an estimate. If heel_size "
                          "is given, the shop measured that shoe size only. Leave comfort and the choice to her",
     "short_step_on_walk": "the length and cut of this item shorten a normal step on a day she walks or moves (values: "
