@@ -55,9 +55,8 @@ class ЛініяФото(TestCase):
         self.assertEqual((носіння["ф1"]["hem_visible"], носіння["ф1·2"]["hem_visible"]), ("yes", "no"))
 
     def test_невідоме_та_давня_відповідь_не_дають_лінії(self):
-        давня = {"photo": "ф1", "slot": "top", "hem_visible": "yes"}
-        # У давньому форматі весь перелік був без description і поля носіння.
-        _, носіння = self._суд(self._речі(давня, {"photo": "ф1", "slot": "bottom"}))
+        давня = {"photo": "ф1", "slot": "top", "in_outfit": True, "hem_visible": "yes"}
+        _, носіння = self._суд(self._речі(давня, {"photo": "ф1", "slot": "bottom", "in_outfit": True}))
         self.assertEqual(носіння["ф1"]["hem_visible"], "yes")
         self.assertNotIn("visible_line", носіння["ф1"])
         for верх in (давня, ВЕРХ, dict(ВЕРХ, in_outfit="unknown", visible_line="none"),

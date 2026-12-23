@@ -1331,22 +1331,66 @@ const ОЦІНКА_РЕЧІ = [
    frame: {left: 510, top: 230, right: 920, bottom: 850}}];
 /* Скільки опор «що вдало» суд дав останньому запиту оцінки: блок «Що вдало» на картці — лише з них. */
 let ОПОР_В_ЗАПИТІ_ОЦІНКИ = null;
-/* Відповіді на запит кодів для речей сцени 6 за їхніми описами: показ питає кожну річ окремим викликом (`картка_речі.запит_картки`),
-   як живий шлях. Відповіді — моделі на ці самі описи, крім того, чого описи не кажуть, а сцена потребує: жакет — для
-   ділової зустрічі, кремові черевики — вуличні (їх мусить розвести суд цілого образу), каблука на обох парах нема (вона
-   просила без підборів). */
-const КАРТКИ_ОЦІНКИ = {
-  "fitted khaki blazer, plain weave, single-breasted":
-    {"place": "outerwear", "kind": "jacket", "colours": [{"name": "khaki", "share": 1, "on": "body"}], "neckline_shape": "collar", "neckline_depth": null, "collar": "lapels", "sleeve_length": "wrist", "sleeve_shape": "straight", "armhole": "set_in", "shoulder_position": "at_shoulder", "length": "hip", "silhouette": "fitted", "fit": "regular", "waistline": "none", "rise": 0, "front_closure": "single_breasted", "fastening": [{"means": "buttons", "where": "front"}], "hood": "none", "extras_what": [], "exposure_back_depth": 0, "hold_security": 0, "stride_room": 0, "shoe_height": 0, "vamp_depth": 0, "toe_contour": 0, "toe_opening": 0, "heel_back": 0, "heel_opening": 0, "heel_thickness": 0, "heel_profile": 0, "heel_cm": 0, "sole_thickness": 0, "tread": 0, "construction": "woven", "fabric_type": "plain", "material": "textile", "surface": "smooth", "surface_prominence": "none", "shine": null, "sheerness": "opaque", "thickness": "medium", "knit_gauge": 0, "structure": "semi_rigid", "drape": "crisp", "insulation_degree": "light", "print_motif": [], "print_scale": 0, "print_direction": 0, "print_geometry": 0, "print_contrast": 0, "print_placement": 0, "print_where": 0, "details": [], "pockets": null, "metal_tone": 0, "handles": 0, "bag_size": 0, "brim": 0, "worn_at": 0, "drop": 0, "settings_what": 0, "warmth": ["medium"], "dressiness": ["formal"], "purpose": ["office"], "register": [{"style": "classic", "confidence": "high"}, {"style": "minimalism", "confidence": "medium"}]},
-  "light blue draped shirt, plain":
-    {"place": "top", "kind": "shirt", "colours": [{"name": "light blue", "share": 1, "on": "body"}], "neckline_shape": null, "neckline_depth": null, "collar": "shirt_collar", "sleeve_length": "wrist", "sleeve_shape": null, "armhole": null, "shoulder_position": null, "length": "hip", "silhouette": null, "fit": "regular", "waistline": null, "rise": 0, "front_closure": "single_breasted", "fastening": [{"means": "buttons", "where": "front"}], "hood": "none", "extras_what": [], "exposure_back_depth": null, "hold_security": 0, "stride_room": 0, "shoe_height": 0, "vamp_depth": 0, "toe_contour": 0, "toe_opening": 0, "heel_back": 0, "heel_opening": 0, "heel_thickness": 0, "heel_profile": 0, "heel_cm": 0, "sole_thickness": 0, "tread": 0, "construction": "woven", "fabric_type": "plain", "material": "textile", "surface": "smooth", "surface_prominence": "none", "shine": null, "sheerness": null, "thickness": null, "knit_gauge": 0, "structure": "soft", "drape": "fluid", "insulation_degree": null, "print_motif": [], "print_scale": 0, "print_direction": 0, "print_geometry": 0, "print_contrast": 0, "print_placement": 0, "print_where": 0, "details": [{"what": "draping", "where": "all_over"}], "pockets": [], "metal_tone": 0, "handles": 0, "bag_size": 0, "brim": 0, "worn_at": 0, "drop": 0, "settings_what": 0, "warmth": ["medium"], "dressiness": ["neat", "smart"], "purpose": ["office"], "register": [{"style": "minimalism", "confidence": "medium"}]},
-  "burgundy leather mini skirt":
-    {"place": "bottom", "kind": "skirt", "colours": [{"name": "burgundy", "share": 1, "on": "body"}], "neckline_shape": 0, "neckline_depth": 0, "collar": 0, "sleeve_length": 0, "sleeve_shape": 0, "armhole": 0, "shoulder_position": 0, "length": "mid_thigh", "silhouette": "straight", "fit": "regular", "waistline": null, "rise": "mid", "front_closure": 0, "fastening": null, "hood": 0, "extras_what": null, "exposure_back_depth": 0, "hold_security": 0, "stride_room": "free", "shoe_height": 0, "vamp_depth": 0, "toe_contour": 0, "toe_opening": 0, "heel_back": 0, "heel_opening": 0, "heel_thickness": 0, "heel_profile": 0, "heel_cm": 0, "sole_thickness": 0, "tread": 0, "construction": 0, "fabric_type": 0, "material": "leather", "surface": null, "surface_prominence": null, "shine": null, "sheerness": "opaque", "thickness": null, "knit_gauge": 0, "structure": null, "drape": null, "insulation_degree": null, "print_motif": 0, "print_scale": 0, "print_direction": 0, "print_geometry": 0, "print_contrast": 0, "print_placement": 0, "print_where": 0, "details": null, "pockets": null, "metal_tone": 0, "handles": 0, "bag_size": 0, "brim": 0, "worn_at": 0, "drop": 0, "settings_what": 0, "warmth": ["medium"], "dressiness": ["neat", "smart"], "purpose": ["office"], "register": [{"style": "rock_grunge", "confidence": "medium"}]},
-  "cream leather ankle boots":
-    {"place": "shoes", "kind": "ankle_boots", "colours": [{"name": "cream", "share": 1, "on": "body"}], "neckline_shape": 0, "neckline_depth": 0, "collar": 0, "sleeve_length": 0, "sleeve_shape": 0, "armhole": 0, "shoulder_position": 0, "length": 0, "silhouette": 0, "fit": null, "waistline": 0, "rise": 0, "front_closure": 0, "fastening": null, "hood": 0, "extras_what": [], "exposure_back_depth": 0, "hold_security": "secure", "stride_room": 0, "shoe_height": "ankle", "vamp_depth": "closed", "toe_contour": "round", "toe_opening": "closed", "heel_back": "closed", "heel_opening": "closed", "heel_thickness": "none", "heel_profile": "none", "heel_cm": 0, "sole_thickness": "medium", "tread": "ridged", "construction": 0, "fabric_type": 0, "material": "leather", "surface": "smooth", "surface_prominence": null, "shine": "silky", "sheerness": "opaque", "thickness": null, "knit_gauge": 0, "structure": null, "drape": null, "insulation_degree": null, "print_motif": [], "print_scale": 0, "print_direction": 0, "print_geometry": 0, "print_contrast": 0, "print_placement": 0, "print_where": 0, "details": [], "pockets": [], "metal_tone": 0, "handles": 0, "bag_size": 0, "brim": 0, "worn_at": 0, "drop": 0, "settings_what": [], "warmth": ["medium"], "dressiness": ["everyday"], "purpose": ["everyday"], "register": [{"style": "minimalism", "confidence": "medium"}]},
-  "burgundy leather ankle boots":
-    {"place": "shoes", "kind": "ankle_boots", "colours": [{"name": "burgundy", "share": 1, "on": "body"}], "neckline_shape": 0, "neckline_depth": 0, "collar": 0, "sleeve_length": 0, "sleeve_shape": 0, "armhole": 0, "shoulder_position": 0, "length": 0, "silhouette": 0, "fit": null, "waistline": 0, "rise": 0, "front_closure": 0, "fastening": null, "hood": 0, "extras_what": [], "exposure_back_depth": 0, "hold_security": "secure", "stride_room": 0, "shoe_height": "ankle", "vamp_depth": "closed", "toe_contour": "round", "toe_opening": "closed", "heel_back": "closed", "heel_opening": "closed", "heel_thickness": "none", "heel_profile": "none", "heel_cm": 0, "sole_thickness": "medium", "tread": "ridged", "construction": 0, "fabric_type": 0, "material": "leather", "surface": "smooth", "surface_prominence": null, "shine": "silky", "sheerness": "opaque", "thickness": "thick", "knit_gauge": 0, "structure": null, "drape": 0, "insulation_degree": null, "print_motif": [], "print_scale": 0, "print_direction": 0, "print_geometry": 0, "print_contrast": 0, "print_placement": 0, "print_where": 0, "details": [], "pockets": [], "metal_tone": 0, "handles": 0, "bag_size": 0, "brim": 0, "worn_at": 0, "drop": 0, "settings_what": 0, "warmth": ["medium"], "dressiness": ["smart", "formal"], "purpose": ["office"], "register": [{"style": "classic", "confidence": "medium"}]}
-};
+/* Запис речей сцени 6 рядками таблиці (`запит_запису.py`), за назвою речі: показ записує всі речі з фото одним запитом. Рядки
+   кажуть те, що видно на речах сцени, крім того, що їй потрібне: жакет парадний, для ділової зустрічі, кремові черевики буденні (їх мусить
+   розвести суд цілого образу), підбора на обох парах нема (вона просила без підборів). */
+const ЗАПИСИ_ОЦІНКИ = {
+  'fitted blazer': `на фото ця річ
+д спереду, помітні ґудзики, зблизька: один ряд ґудзиків
+к основа, основний, хакі, оливковий, середній, приглушений, теплий: сіруватий хакі
+місце верхній шар | вид жакет | як носять поверх тонкого верху
+край кістки таза | рукав зап'ясток | виріз форма V; низ груди | спина закрита | лінія талії на талії
+обсяг верх прямо; талія облягає; стегна прямо | донизу рівно | рукав обсяг прямий | плече на місці
+тримає форму тримає | тягнеться ні | просвічує ні | ще видно тіло нема | додає ширини ніде | прямовисні лінії є
+комір вид лацкани | застібка поли однобортна; чим ґудзики; верхня точка під грудьми | свій пояс є нема | під нього влізе тонкий верх | знімається нема
+матеріал гладка костюмна; де зверху | товщина середня | поверхня гладка | рельєф гладке | блиск скільки матове | метал нема
+рисунок нема
+голос наскільки помітна; погляд іде талія | рівень парадне | характер стримане | гріє трохи | пора будь-яка | дощ і сніг зіпсується | вітер продуває
+стиль класика ясно / мінімалізм трохи | склад нема
+ще: приталений жакет кольору хакі`,
+  'draped shirt': `на фото ця річ
+д спереду, драпування, одразу: м'які складки полотна
+к основа, основний, блакитний, синій, світлий, приглушений, холодний: світлий блакитний
+місце верх | вид сорочка | як носять на тіло
+край кістки таза | рукав зап'ясток | виріз форма V; низ ключиці | спина закрита | лінія талії нема
+обсяг верх прямо; талія прямо; стегна прямо | донизу рівно | рукав обсяг прямий | плече на місці
+тримає форму спадає | тягнеться ні | просвічує ? | ще видно тіло нема | додає ширини ніде | прямовисні лінії нема
+комір вид сорочковий | застібка поли однобортна; чим ґудзики; верхня точка шия | свій пояс є нема
+матеріал креп; де зверху | товщина тонка | поверхня гладка | рельєф гладке | блиск скільки матове | метал нема
+рисунок нема
+голос наскільки тихе тло; погляд іде вся річ | рівень охайне / ошатне | характер стримане | гріє трохи | пора будь-яка
+стиль мінімалізм ясно | склад нема
+ще: блакитна сорочка з м'яким драпуванням`,
+  'leather mini skirt': `на фото ця річ
+к основа, основний, бордовий, червоний, темний, приглушений, нейтральний: темний винний
+місце низ | вид спідниця
+край середина стегна | пояс низу середній | крок вільний
+обсяг талія облягає; стегна прямо | донизу рівно
+тримає форму тримає | тягнеться ні | просвічує ні | ще видно тіло нема | додає ширини ніде | прямовисні лінії нема
+свій пояс є нема
+матеріал шкіра; де зверху | справжнє шкіра ? | товщина середня | поверхня гладка | рельєф гладке | блиск скільки ледь | метал нема
+рисунок нема | деталі нема
+голос наскільки помітна; погляд іде вся річ | рівень охайне / ошатне | характер звичайне | гріє трохи | пора будь-яка
+стиль рок трохи | склад нема
+ще: коротка шкіряна спідниця`,
+  'cream ankle boots': `на фото ця річ
+к основа, основний, вершковий, бежевий, дуже світлий, приглушений, теплий: теплий вершковий
+місце взуття | вид черевики | тримається певно
+взуття верх кінчається щиколотка; підбор нема; носок круглий; пальці закриті; п'ята закрита; підйом закритий; ремінці нема; підошва дрібний рельєф; товщина підошви середня
+матеріал шкіра; де зверху | справжнє шкіра ? | товщина груба | поверхня гладка | рельєф гладке | блиск скільки ледь | метал нема
+рисунок нема | деталі нема
+голос наскільки тихе тло; погляд іде вся річ | рівень буденне | характер стримане | гріє помірно | пора будь-яка | дощ і сніг витримає
+стиль мінімалізм трохи
+ще: вершкові шкіряні черевики без підбора`,
+  'burgundy ankle boots': `на фото ця річ
+к основа, основний, бордовий, червоний, темний, приглушений, нейтральний: темний винний
+місце взуття | вид черевики | тримається певно
+взуття верх кінчається щиколотка; підбор нема; носок круглий; пальці закриті; п'ята закрита; підйом закритий; ремінці нема; підошва дрібний рельєф; товщина підошви середня
+матеріал шкіра; де зверху | справжнє шкіра ? | товщина груба | поверхня гладка | рельєф гладке | блиск скільки ледь | метал нема
+рисунок нема | деталі нема
+голос наскільки тихе тло; погляд іде вся річ | рівень ошатне / парадне | характер стримане | гріє помірно | пора будь-яка | дощ і сніг витримає
+стиль класика ясно
+ще: бордові шкіряні черевики без підбора`};
 /* П-4: відповіді помічниці й стилістки англійською (з шаром) — їхнім українським відповідником,
    як їх переклала б перекладачка; інше — null (далі — інші таблиці заглушки) */
 const українськоюВідповіді = т => {
@@ -2362,12 +2406,11 @@ function відповісти(текст) {
               текст: 'Based on the stylized images provided:\n' + '*   Left: ~200 (if 600px wide). No, wait. '.repeat(320)};
     return {тип: 'ОЦІНКА: речі на фото (повтор після обриву)', текст: JSON.stringify({items: ОЦІНКА_РЕЧІ})};
   }
-  /* Запит картки речі (`картка_речі.запит_картки`): опис — JSON-рядок під «## description (data)». */
-  const описРечі = /^An app that puts outfits together knows an item only by your answers/.test(текст || '')
-    && /^## description \(data\)\n("(?:[^"\\]|\\.)*")$/m.exec(текст);
-  const описЗапиту = описРечі && JSON.parse(описРечі[1]);
-  if (описЗапиту && КАРТКИ_ОЦІНКИ[описЗапиту])
-    return {тип: 'ОЦІНКА: запис речі з опису', текст: JSON.stringify({items: [КАРТКИ_ОЦІНКИ[описЗапиту]]})};
+  /* Запит запису (`запит_запису.запит`): речі підписано «Річ N. назва»; назва — та, що в переліку, англійська чи вже українська. */
+  const доЗапису = [...(текст || '').matchAll(/^Річ (\d+)\. (.+)$/gm)].map(([, номер, назва]) => [номер,
+    Object.entries(ЗАПИСИ_ОЦІНКИ).find(([звати]) => звати === назва || ОЦІНКА_УК[звати] === назва)?.[1]]);
+  if (доЗапису.length && доЗапису.every(([, рядки]) => рядки))
+    return {тип: 'ОЦІНКА: запис речей', текст: доЗапису.map(([номер, рядки]) => `= ${номер}\n${рядки}`).join('\n')};
   if (об && об.task && відповідьЗадачі(об) === 'PHOTO_ITEMS' && об.outfit === true)
     return {тип: 'ОЦІНКА: речі на фото', текст: JSON.stringify({items: process.env.OTSINKA === 'poroznia' ? []
       : process.env.OTSINKA === 'bezfoto' ? ОЦІНКА_РЕЧІ.map(({photo, ...р}) => р) : ОЦІНКА_РЕЧІ})};
