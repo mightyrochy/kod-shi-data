@@ -41,7 +41,9 @@ from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
-ТУТ = Path(__file__).resolve().parents[1]
+# `--корінь <тека>` — чиї джерела міряти: інше дерево того самого репозиторію (`прилади/два_боки.py`), типово своє.
+ТУТ = (Path(sys.argv[sys.argv.index("--корінь") + 1]).resolve() if "--корінь" in sys.argv[:-1]
+       else Path(__file__).resolve().parents[1])
 sys.path[:0] = [str(ТУТ), str(ТУТ / "проби")]
 
 import суд_на_записі_6621 as запис_прогону  # noqa: E402
