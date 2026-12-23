@@ -42,7 +42,10 @@ def потреби(пул, названі):
         види = frozenset(запитані(вид))
         if not види and вид != "other":
             raise ValueError("unknown or ambiguous addition kind")
-        стан = "not_in_catalogue" if види.isdisjoint(пул.види_продажу) else "pending"
+        if пул.види_докупити is not None and not пул.види_докупити.issuperset(види or {вид}):
+            стан = "no_pool_match"  # день цього не вимагає, а купувати вона не хоче (`докупити`)
+        else:
+            стан = "not_in_catalogue" if види.isdisjoint(пул.види_продажу) else "pending"
         групи.append(Група(f"a{і}", назване, види, стан))
     return tuple(групи)
 

@@ -5,15 +5,14 @@
 того, про що речення, модель називає кодами (`kinds`), а код звіряє коди зі складом.
 
 Те саме про речі її гардероба (#7033): чому замість її речі тут товар крамниці. Коли її речі не пустив у добір день, причину
-знає код (`Пул.знято_її`); коли стилістка бачила їх і взяла інше — каже вона, номером речі. А хто просив не купувати,
-чує й те, чого серед її речей на цей день нема (`докуплене`).
+знає код (`Пул.знято_її`); коли стилістка бачила їх і взяла інше — каже вона, номером речі.
 """
 from межа_текстів import ПРЕДМЕТ, ПРОПУЩЕНЕ
 
 from .види_доповнень import ЗАПИС_ВИДУ, види_речі
 from .місце_речі import ДОБІР, СЛОТИ, з_каталогу
 from .поняття import НЕВІДОМО
-from .придатність import ТЕПЛО_СМУГИ, середній_шар
+from .придатність import ТЕПЛО_СМУГИ
 from .правила_речі.основа import НЕ
 
 ЧАСТИНА = "left_out"
@@ -24,29 +23,9 @@ _МІСЦЯ = tuple(dict.fromkeys(СЛОТИ[місце] for місце, _ in З
 
 
 ПРО_ЇЇ_РЕЧІ = (
-    "Rows priced hers are things she already owns. When this outfit takes a shop item where one of them could stand, "
-    "name hers in left_out too: its exact n in item, and in why what the shop item does better here for her and her day. "
+    "Rows priced hers are things she already owns. When one of them could have a place in this outfit and is left out, "
+    "name hers in left_out too: its exact n in item, and in why what the outfit does better for her and her day without it. "
     "Three such things at most, the likeliest to be missed.")
-
-# Вона не хоче купувати всього нового (`купівля = own_first`): своє сильніше, докуповують лише те, чого бракує, та
-# строкатий образ зі свого гірший за гарний із двома покупками (менеджер 23.12, #7033).
-_НЕ_КУПУВАТИ = "She has things of her own and does not want to buy everything new."
-_ЛИШЕ_ПОТРІБНЕ = "Take from the shops only what her day needs and she does not have; leave out extras she could do without."
-СВОЄ_ПЕРШЕ = {
-    "складання": _НЕ_КУПУВАТИ + (
-        " Rows priced hers come first: build each outfit around them, and wherever one of hers suits her day and goes with "
-        "the rest of the outfit, she wears it, not a shop item of the same kind. ") + _ЛИШЕ_ПОТРІБНЕ + (
-        " Hers still has to belong: an outfit that clashes serves her worse than one with two purchases."),
-    "ремонт": _НЕ_КУПУВАТИ + (
-        " Among the offered outfits weigh how much of it is already hers. Where a row priced hers can stand and goes with "
-        "the rest, put it in place of the shop item; that a shop item is calmer, neater or roomier is not reason enough. "
-        ) + _ЛИШЕ_ПОТРІБНЕ}
-
-
-def своє_перше(ситуація):
-    """Чи сказала вона, що не хоче купувати всього нового."""
-    return ситуація is not None and ситуація.сказала["купівля"].значення == "own_first"
-
 
 # Чому день не пустив її речі: вісь суду дня → слова факту. Осі, якої тут нема, картка не пояснює.
 _ВІДМОВА, _НАГОДА = "she asked not to wear things like this", "it does not suit where she goes that day"
@@ -92,24 +71,6 @@ def зняте_днем(речі, пул):
         if з["слот"] in місця and з["назва"] and з["назва"] != НЕВІДОМО:
             гурти.setdefault((з["слот"], з["чому"]), []).append(з["назва"])
     return tuple({"що": ", ".join(назви[:3]), "чому_en": чому, "її": True} for (_, чому), назви in гурти.items())
-
-
-def докуплене(речі, пул, ситуація):
-    """Ід товарів, на місце яких серед її речей на цей день нічого нема, — коли вона не хоче купувати всього нового.
-    Замінити товар може її річ того самого місця (в «іншому» — того самого виду), а вид, якого вимагає день, — лише та,
-    що його закриває (`Пул.допустимі`): кардиган пальта в мороз не замінить."""
-    if not своє_перше(ситуація) or not (пул.гардероб or пул.знято_її):
-        return ()
-    її = [пул.записи[н] for н in пул.гардероб]
-
-    def замінить(річ, товар):
-        return (річ.слот == товар.слот
-                and (річ.ід in пул.допустимі or товар.ід not in пул.допустимі)
-                and середній_шар(річ) == середній_шар(товар)
-                and (з_каталогу(річ.слот) != "інше" or bool({*види_речі(річ)} & {*види_речі(товар)})))
-
-    return tuple(р["ід"] for р in _куплене(речі) if (товар := пул.записи.get(р["н"])) is not None
-                 and not any(замінить(річ, товар) for річ in її))
 
 
 def види_складу(речі, записи):
