@@ -7,6 +7,7 @@ from dataclasses import replace
 from ядро import під_день, пул, розбір, суд
 from ядро.величини import розміщення
 from ядро.поняття import Збій, Факт, Ситуація
+from ядро.тести.записи_проб import річ_запису
 from ядро.тести.тест_н2 import _запис, _колір_запису
 from ядро.тести.ситуації import ситуація
 from ядро.тести.тест_слова_барви import _річ
@@ -112,10 +113,16 @@ class ЯскравеЙБлискуче(unittest.TestCase):
 
     def test_кольє_й_пояс_на_зоні(self):
         сукня = _річ("сукня", "black", shine="matte")
+        def лежить(річ, рядки):
+            return replace(річ, запис=річ_запису(рядки).запис)
+
         for назва, зона, річ, є in (
-                ("кольє в декольте", "neckline", _річ("кольє", "black", shine="glossy", drop="collarbone"), True),
-                ("довге кольє", "neckline", _річ("кольє", "black", shine="glossy", drop="waist"), False),
-                ("пояс на животі", "belly", _річ("пояс", "black", shine="mirror", worn_at="waist"), True),
+                ("кольє в декольте", "neckline", лежить(_річ("кольє", "black", shine="glossy"),
+                                                        "місце кольє | прикраса звисає до ключиці"), True),
+                ("довге кольє", "neckline", лежить(_річ("кольє", "black", shine="glossy"),
+                                                   "місце кольє | прикраса звисає до талія"), False),
+                ("пояс на животі", "belly", лежить(_річ("пояс", "black", shine="mirror"),
+                                                   "місце пояс | доповнення носять талія"), True),
                 ("сережки", "neckline", _річ("сережки", "black", shine="glossy"), False)):
             with self.subTest(назва):
                 заяви, _ = _заяви(_день(зона), сукня, річ)
