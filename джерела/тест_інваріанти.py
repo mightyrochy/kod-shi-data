@@ -3864,9 +3864,8 @@ class Е2_ТекстКарткиЯдра(unittest.TestCase):
             картка, запити = self._зібрати(режим="знахідки")
         тіло = запити[-1]
         факти = тіло["facts"]
-        # `weather_from_date` і `day_kind_unavailable` — знахідки коду про погоду дня й каталог, а не суду (#6372, #6433)
-        службові = {"item", "known", "held", "stylist_choice", "weather_from_date", "day_kind_unavailable",
-                    "finding_action"}
+        # `day_kind_unavailable` — знахідка коду про каталог, а не суду (#6372)
+        службові = {"item", "known", "held", "stylist_choice", "day_kind_unavailable", "finding_action"}
         знахідки = {ф["state"]: ф for ф in факти.values() if ф["state"] not in службові}
         слова = {код: слова_знахідки(код, значення) for _, код, значення, _ in self.ЗАПИСАНІ_ЗНАХІДКИ}
         дії = {факти[ф["finding"]]["state"]: ф["label"] for ф in факти.values() if ф["state"] == "finding_action"}
