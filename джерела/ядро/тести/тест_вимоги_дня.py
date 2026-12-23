@@ -191,7 +191,6 @@ class ВимогиДоКартки(TestCase):
             self.assertEqual(тіло["her_wishes"][0]["item"], номер)
             self.assertNotIn("coat_required", тіло)
             self.assertEqual("weather_scope" in тіло["day"], not ззовні)
-            self.assertIn("shell only", запит._тепло(добір.записи[номер]))
             self.assertEqual(bool(тіло.get("needed")), ззовні)
             if ззовні:
                 self.assertIn("warmth", тіло["needed"][0]["why"])

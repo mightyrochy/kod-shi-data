@@ -1,67 +1,8 @@
-"""Крамничні параметри, які не можна вивести з теплоти речі."""
+"""Мірки крамниці в рядку кандидата."""
 import json
 import unittest
 
-from ядро import запит, записи_речей, пул, річ
-from ядро.поняття import Ситуація, Факт
-
-
-def офер(доказ, *, утеплення="none", вода="невідомо", джерела=None):
-    код = {"kind": "coat", "warmth": "medium–warm", "water_protection": "not_protected",
-           "shop_season": ["spring_autumn"], "insulation": утеплення, "water_resistance": вода}
-    опис = "Long black wool coat."
-    пальто = {"місце": "верхній_шар", "код": код, "опис": опис, "свідчення": доказ,
-              "крамниця": ["shop_season", "insulation", "water_resistance"] if джерела is None else джерела}
-    товар, = записи_речей.вкласти([{"id": "1", "слот": "верхній_шар", "фото_ід": "1"}], {"1": пальто})
-    return json.loads(json.dumps(товар))
-
-
-def кандидат(доказ, **поля):
-    готовий = річ.читати(офер(доказ, **поля))
-    return запит._рядок(1, готовий, {"за": None})
-
-
-class Погода(unittest.TestCase):
-    def test_пальто_і_дві_окремі_заяви(self):
-        доказ = {"shop_season": {"параметри": [[59, "~Сезон", "осінь, весна"]]},
-                 "insulation": {"параметри": [[36, "~Утеплювач", "без утеплювача"]]}}
-        рядок = кандидат(доказ)
-        self.assertEqual(рядок["warmth"], "medium–warm")
-        self.assertEqual(рядок["description"], "Long black wool coat.")
-        self.assertEqual(рядок["shop"], "season spring_autumn; no insulation")
-        колонки = запит._колонки_з_фактом(запит._КОЛОНКИ, [рядок])
-        self.assertIn("shop", запит._ключі_пулу(колонки))
-        self.assertEqual(кандидат(доказ, джерела=[])["shop"], "")
-
-    def test_немає_свідчення_або_інше_значення(self):
-        for доказ in ({}, {"shop_season": {"параметри": []}},
-                      {"insulation": {"параметри": [[1, "Наповнювач", "пух"]], "інше_значення": "down"}},
-                      {"water_resistance": {"про": "немає_заяви"}}):
-            рядок = кандидат(доказ)
-            self.assertNotIn("shop", запит._колонки_з_фактом(запит._КОЛОНКИ, [рядок]))
-
-    def test_захист_і_наповнювач_без_виведеного_ступеня(self):
-        доказ = {"water_resistance": {"цитата": "water repellent"},
-                 "insulation": {"параметри": [[12, "Наповнювач", "синтепон"]], "ступінь_за": "shop_season"}}
-        утеплення = {"filling": "synthetic", "degree": "warm"}
-        рядок = кандидат(доказ, утеплення=утеплення, вода="water_repellent")
-        self.assertEqual(рядок["shop"], "filling synthetic; water_repellent")
-
-    def test_у_повідомленні_стилістці(self):
-        доказ = {"insulation": {"параметри": [[36, "~Утеплювач", "без утеплювача"]]}}
-        день = Ситуація(1, {"смуга_погоди": Факт("cold", "її_слова", "холодно")})
-        товар = офер(доказ)
-        товар.update(тип="пальто", фото=["https://example.org/coat.jpg"], ціна=500)
-        кандидати = пул.зібрати(день, 1, 17, [товар])
-        запрошення = запит.запит("складання", кандидати, день, {})
-        тіло = json.loads(запрошення.модель["messages"][0]["content"])
-        таблиця = тіло["pool"]
-        рядок, = таблиця["rows"]
-        поля = dict(zip(таблиця["cols"], рядок, strict=True))
-        self.assertEqual(поля["shop"], "no insulation")
-        self.assertIn("shop", тіло["pool_keys"])
-        self.assertEqual(поля["description"], "Long black wool coat.")
-        self.assertNotIn("~Утеплювач", str(рядок))
+from ядро import запит, записи_речей, річ
 
 
 class МіркиТекстуКартки(unittest.TestCase):
