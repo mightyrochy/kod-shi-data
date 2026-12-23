@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Deep emerald wrap-front knit top with long sleeves and a soft V neckline, fitted through the waist, hip length and worn tucked in, color emerald #0B6B50, fine merino wool\\nBias-cut midi skirt with a high waist and gentle fluid flare, falling to mid-calf, color deep plum #5B2A5E, matte satin\\nSheer tights, full length, color soft black #1F1B1D, fine-denier nylon\\nHeeled ankle boots with an almond toe and slim block heel, ankle height, color dark plum-brown #3E2630, smooth leather\\nSmall structured shoulder bag with a short strap, compact rectangular shape, color burnt amber #B5651D, leather\\nDrop earrings, short and sculpted, color warm gold #C9A24B, gold-plated metal\\nSlim bangle, narrow and smooth, color warm gold #C9A24B, gold-plated metal\\n\\nThis look builds a triad from emerald, plum and amber-gold in deep, rich shades that suit a winter evening. The soft wrap neckline and fluid satin feel romantic for a date while staying relaxed enough for a casual restaurant with a smart edge. The pieces move comfortably when you sit, and the warm gold accents catch the evening light around your face and hands.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"смарагдовий трикотажний топ на запах\\\",\\\"details\\\":\\\"топ на запах із довгими рукавами та м'яким V-подібним вирізом, приталений, довжиною до стегон, заправлений; тонка мериносова вовна\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#0B6B50\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-сливова атласна спідниця міді\\\",\\\"details\\\":\\\"крій по косій, висока талія, м'який плавний кльош, довжиною до середини литки; матовий атлас\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#5B2A5E\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"м'які чорні напівпрозорі колготки\\\",\\\"details\\\":\\\"напівпрозорі, повної довжини; тонкий нейлон\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#1F1B1D\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темні сливово-коричневі ботильйони на підборах\\\",\\\"details\\\":\\\"мигдалеподібний носок, тонкий блочний каблук, висотою до щиколотки; гладка шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#3E2630\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"бурштинова структурована сумка на плече\\\",\\\"details\\\":\\\"невелика, компактна прямокутна форма, коротка ручка; шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#B5651D\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"золотисті сережки-підвіски\\\",\\\"details\\\":\\\"короткі, скульптурної форми; позолочений метал\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C9A24B\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"золотистий тонкий браслет\\\",\\\"details\\\":\\\"вузький гладкий жорсткий браслет; позолочений метал\\\",\\\"slot\\\":\\\"bracelet\\\",\\\"color_hex\\\":\\\"#C9A24B\\\",\\\"worn\\\":\\\"true\\\"}]}\"}],\"usage\":{\"input_tokens\":2225,\"output_tokens\":605},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.469
+ }
+}
