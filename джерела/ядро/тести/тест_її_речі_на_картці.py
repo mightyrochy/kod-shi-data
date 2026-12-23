@@ -80,6 +80,35 @@ class ЇїРечіНаКартці(TestCase):
         self.assertEqual((факт["what"], факт["hers"], факт["why"]),
                          ("Моя річ own-1", True, "it is not warm enough for that day"))
 
+    def _невзяті(self, *іди, пропущене=()):
+        склад = self._картка(self._образ(*іди, пропущене=пропущене))
+        return {з["що"]: з["чому_en"] for з in склад.поза if з.get("її")}
+
+    def test_про_штани_сказано_хоч_образ_із_сукнею(self):
+        """Прохід 23.12 учетверте: її штани до ремонту не дійшли, бо всі образи були із сукнею, і картка мовчала."""
+        штани = _річ("own-2", "trousers", "bottom")
+        for купівля in ("own_first", None):
+            with self.subTest(купівля=купівля):
+                self._добір(_річ("own-1", "dress", "dress"), штани, _річ("own-3", "bag", "bag"), купівля=купівля)
+                self.assertEqual(self._невзяті("own-1", "ж-2", "ж-3", "own-3"),
+                                 {"Моя річ own-2": "in this outfit its place is taken by the dress"})
+                self.assertEqual(self._невзяті("own-1", "ж-2", "ж-3", "ж-4"), {
+                    "Моя річ own-2": "in this outfit its place is taken by the dress",
+                    "Моя річ own-3": "another one like it is worn in its place"})
+        # що сказала сама стилістка, код не повторює
+        рядок = {"what": "штани", "why": "під сукню не пасують", "item": self.адреси["own-2"]}
+        self.assertEqual(self._невзяті("own-1", "ж-2", "ж-3", "own-3", пропущене=[рядок]),
+                         {"Моя річ own-2": "під сукню не пасують"})
+
+    def test_кардиган_місця_пальта_не_займає(self):
+        self._добір(_річ("own-1", "cardigan", "outerwear"))
+        self.assertEqual(self._невзяті("ж-1", "ж-2", "ж-3", "ж-4"), {"Моя річ own-1": "this outfit is complete without it"})
+
+    def test_великий_гардероб_картки_не_заливає(self):
+        self._добір(*(_річ(f"own-{і}", "trousers", "bottom") for і in range(1, 7)))
+        (що, _), = self._невзяті("ж-1", "ж-2", "ж-3", "ж-4").items()
+        self.assertRegex(що, r"^Моя річ own-\d, Моя річ own-\d, Моя річ own-\d and 3 more of hers$")
+
     def test_річ_яку_бачила_стилістка_йде_з_її_назвою(self):
         self._добір(_річ("own-1", "bag", "bag"), купівля=None)
         н = self.адреси["own-1"]

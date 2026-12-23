@@ -15,8 +15,9 @@ K-REG-03 — довіра до стилю стоїть у рядку речі; K
 яскравий макіяж (т6 §3.5) веде `барви.py`; лінії тіла (т3 §12) не знаємо."""
 from ..барви_складу import відтінки
 from ..величини.третя_річ import інтерес_речі
+from ..відтінки import ВІДТІНКИ
 from ..драбина import смуга_щабля
-from ..кольори_схеми import нейтраль_коду
+from ..кольори_схеми import гама_коду, нейтраль_коду, світлота_коду
 from ..правила_речі.рух import танцює
 from ..правила_речі.основа import кандидати, розгорнути, смуга, щаблі
 from ..правила_речі.реєстри import названі_стилі, реєстри_запису, чужі
@@ -50,13 +51,28 @@ def _хоче_стиль(*стилі):
 
 # Де норма не лишає місця свідомому зламу: код названо, жалоба чи храм.
 _СУВОРО = будь(сказала("письмовий_код"), жалоба, _храм)
-# Свято, де вона не господиня; на своєму святі й на своєму весіллі заборон гості нема.
+# Свято, де вона не господиня; на своєму святі й на своєму весіллі (головна героїня чи господиня) заборон гості нема.
+# Ролі не названо — гостя це чи наречена, код не знає: слово каже «If she is a guest» (`_гостю`).
 _ГОСТЯ = ("guest", "close_family", "acquaintance")
+_її_свято = сказала("роль", "main_person", "host")
 _весілля = будь(нагода("wedding_guest"), місце_дня("wedding"))
-_у_гостях = будь(
+_у_гостях = усі(не(_її_свято), будь(
     нагода("wedding_guest"),
     усі(сказала("роль", *_ГОСТЯ), будь(нагода("celebration", "formal_event"), місце_дня("wedding"))),
-    усі(нагода("celebration"), не(сказала("роль"))))
+    усі(нагода("celebration"), не(сказала("роль")))))
+
+
+def _гостю(коли_гостя, коли_невідомо):
+    return lambda д: коли_гостя if сказала("роль")(д, ()) else коли_невідомо
+
+
+# Білі й світлі коди словника (т6 §3.7c): слово коду не темне й не насичене, а вся його ділянка не темніша за
+# світло-сірий — «світло-коричневий» чи «світло-оливковий» світлим вбранням не є.
+_СВІТЛІ = frozenset(код for код, в in ВІДТІНКИ.items() if в["межі"][0] >= ВІДТІНКИ["light_gray"]["межі"][0]
+                    and світлота_коду(код) in ("світлі", None) and гама_коду(код) != "насичені")
+_де_їдять = будь(
+    нагода("wedding_guest", "celebration"),
+    місце_дня("house_party", "festive_dinner", "wedding", "restaurant_casual", "restaurant_upscale", "fine_dining", "bar"))
 
 
 def _реєстри(річ):
@@ -111,6 +127,21 @@ def _тональна(д, _речі):
 # K-COMP-06: «in a conservative context» — стриманий день, тихий намір чи стиль, або одноколірна схема.
 _тихий_день = будь(_тональна, тихо, нагода("work", "job_interview", "mourning"),
                    назвала_стиль("minimalism", "quiet_luxury"))
+
+
+def _вечір(д, _речі):
+    from .. import драбина
+
+    return any(драбина.вечір(е.частина_дня) for е in _значення(д.ситуація.сказала["етапи"]))
+
+
+def _світле_вбрання(_д, речі):
+    """Велика річ, яку за столом не знімають, — біла чи світла."""
+    def світла(р):
+        колір = р.поля["колір"].значення if "колір" in р.поля else None
+        return isinstance(колір, dict) and колір.get("color") in _СВІТЛІ
+
+    return any(р.слот in ("сукня", "комплект", "верх", "низ") and світла(р) for р in речі)
 
 
 def _взуття_іншого_стилю(д, речі):
@@ -235,10 +266,12 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
           усі(_виразна, не(намір(*_СМІЛИВІ)), не(жалоба)), (СКЛАДАННЯ,)),
     # Нагода.
     Слово("K-KOH-08",
-          "As a guest: do not outshine the hosts, nor wear all black where it reads as mourning.",
+          _гостю("As a guest: do not outshine the hosts, nor wear all black where it reads as mourning.",
+                 "If she is a guest: do not outshine the hosts, nor wear all black where it reads as mourning."),
           _у_гостях),
     Слово("K-KOH-08B",
-          "At a wedding, no white or ivory as the main colour unless the couple asks.",
+          _гостю("At a wedding, no white or ivory as the main colour unless the couple asks.",
+                 "If she is a guest, no white or ivory as the main colour unless the couple asks."),
           усі(_у_гостях, _весілля)),
     Слово("K-OCC-01",
           "Funeral or mourning: dark, quiet colours, scarf and bag too; no shine near the face. Follow the family's custom; if "
@@ -290,6 +323,11 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
     Слово("T6-3.4C-CARD",
           "The dress is dressier than her day: advise simple hair and calm makeup to bring it down.",
           _ошатніша_сукня, (ОПИС,)),
+    # Олівець — не річ складу: пораду дає лише картка, і лише коли є сумка, куди його покласти.
+    Слово("T6-3.7C",
+          "Light clothes for an evening or a meal: in one advice sentence, suggest a stain-remover pen in this bag. "
+          "Add no item to the outfit.",
+          усі(будь(_вечір, _де_їдять), _світле_вбрання, є("сумка")), (ОПИС,)),
     # Її гардероб (R-USE-08; рішення менеджера 23.12, #7033): її річ стоїть там, де пасує до решти образу; строкатий образ
     # зі свого гірший за гарний із двома покупками. Каталог на її місці лишається: без нього стилістка писала «теплий
     # светр» словом. Коли вона не хоче купувати, своє сильніше, а докуповують лише те, чого бракує.
