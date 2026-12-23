@@ -36,7 +36,8 @@ def вставити(де, чим):
   } else if (ПАРА){
     await стор.click('#аркуш-готово');""")
 вставити("""  if (ХІД_Н6) await пройтиН6();
-""", """  if (process.env.GARDEROB){
+
+  /* ── ПОРТ НА v5""", """  if (process.env.GARDEROB){
     const речі = JSON.parse(fs.readFileSync(process.env.GARDEROB, 'utf8')).map(({каталожний_ід, ...р}) => р);
     await стор.evaluate(async речі => {
       await писатиКв('дзеркало:речі:1:' + АКТИВНИЙ, {version: 1, closet: речі, saved: [],
@@ -46,7 +47,8 @@ def вставити(де, чим):
       + await стор.evaluate(async () => (await window.Rack.wardrobe()).length));
   }
   if (ХІД_Н6) await пройтиН6();
-""")
+
+  /* ── ПОРТ НА v5""")
 вставити("""    if (ФОТО_ЗРІСТ_ПРОФІЛЮ && !виданоКартки)
       console.log('   запитів примірки: ' + РОЗМІРИ.filter(р => р.тип === 'ПРИМІРЯННЯ').length);
     await браузер.close();""", """    if (ФОТО_ЗРІСТ_ПРОФІЛЮ && !виданоКартки)
