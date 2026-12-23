@@ -170,7 +170,7 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
                        "description": "ids of her photos of the item, from photos of her messages"},
             "item": {**_РІЧ_З_ЇЇ_СЛІВ,
                      "description": "the item she names in words and has no photo of, written like a named item: "
-                                    "record is what she said it is, colour and hers as she said, words are the "
+                                    "record is what she said it is, hers as she said, words are the "
                                     "numbers of her words about it"},
             "screen_items": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
                              "description": "ids from looks_on_screen: the items of the looks she sees now that "
@@ -355,7 +355,8 @@ def _без_посилань(схема):
         return _СЛОВА
     if isinstance(схема, dict):
         if "$ref" in схема:
-            return {"type": "array" if "/properties/" in схема["$ref"] else "object"}
+            return {"type": "array" if "/properties/" in схема["$ref"] else "object",
+                    **{к: з for к, з in схема.items() if к != "$ref"}}
         return {к: _без_посилань(з) for к, з in схема.items()}
     if isinstance(схема, list):
         return [_без_посилань(з) for з in схема]

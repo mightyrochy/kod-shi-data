@@ -19,7 +19,7 @@ K-END-01 (тема 10, XXV) так само каже ціну носіння с�
 належить суду складеного образу (паспорт Річ-запис-речі, п.32).
 """
 from ..сказане import пішки_хв, тривалість_год
-from .основа import МОВЧИТЬ, ТАК, кандидати, код, просить, розгорнути
+from .основа import МОВЧИТЬ, ТАК, запис, кандидати, код, просить, розгорнути
 from .постать_і_силует import вузький_крок, сповзає
 from .рух import танцює
 
@@ -89,7 +89,7 @@ def _ціна_підбора(річ, д):
     не_ходить = пішки is None or пішки == 0
     if не_ходить and (пішки == 0 or рух is not None) and рух not in _НА_НОГАХ:
         return ТАК, None
-    if просить(річ, д, "heel_shape", код(річ, "heel_shape")):
+    if any(просить(річ, д, "взуття.підбор", с) for с in запис(річ)["взуття.підбор"].слова or (None,)):
         return ТАК, None
     форма = код(річ, "heel_shape")
     if форма == "none":
@@ -153,7 +153,7 @@ def _крок_і_фіксація(річ, д):
         # Чобіт і черевик тримає закритий задник (означення `hold_security`): «may_slip» на них — помилка запису.
         види = set(кандидати(річ, "kind"))
         if (танцює(д) or код(річ, "hold_security") != "may_slip" or види and види <= _З_ЗАДНИКОМ
-                or просить(річ, д, "hold_security", "may_slip")):
+                or просить(річ, д, "тримається", "може сповзти")):
             return None
         return ТАК, "may_slip_on_walk", {**факти, "cost": "may_slip_on_walk"}
     if (д.частини.get("постать_і_силует") or {}).get("рух"):
@@ -161,9 +161,9 @@ def _крок_і_фіксація(річ, д):
     from ..річ import носії
 
     складники = tuple(носії(річ))
-    if any(вузький_крок(ч) is True for ч in складники) and not просить(річ, д, "stride_room", "restricted"):
+    if any(вузький_крок(ч) is True for ч in складники) and not просить(річ, д, "крок", "вузький"):
         return ТАК, "short_step_on_walk", {**факти, "cost": "short_step_on_walk"}
-    if any(сповзає(ч) is True for ч in складники) and not просить(річ, д, "hold_security", "may_slip"):
+    if any(сповзає(ч) is True for ч in складники) and not просить(річ, д, "тримається", "може сповзти"):
         return ТАК, "may_slip_on_walk", {**факти, "cost": "may_slip_on_walk"}
     return None
 
