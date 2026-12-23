@@ -132,7 +132,8 @@ def _ключі_пулу(колонки, з_гардеробом=False):
         ("notes", "facts about this item for her and today; each is a reason to weigh, never a ban"),
         ("reason", "why this item is here, if known"),
         ("scheme_colour", "what the item's colour is for today's palette scheme: scheme — in a colour family of the "
-                          "scheme (and in her chosen saturation); accent — in the accent family of the scheme; "
+                          "scheme (and in her chosen saturation); in a scheme of two or three colours the "
+                          "colours the item carries follow, as in scheme: red; accent — in the accent family of the scheme; "
                           "neutral — a neutral background colour, which may have a hue; other — a known colour outside the scheme, offered with this "
                           "mark; unknown — its colour is not known"),
         ("palette_colour", "which colours or metal of the palette chosen for today (person.palette, palette_colours and "
@@ -347,13 +348,15 @@ def _палітра(ситуація, вид):
 
 def _кольори_дротом(кольори):
     """Кольори схеми дня стилістці (`кольори_схеми.кольори_схеми`): сім'ї схеми, чи нейтралі — частина схеми, гама й, у
-    «нейтралі + акцент», сім'ї акценту; акценту нема — частина акценту порожня, і це сказано."""
+    «нейтралі + акцент», сім'ї акценту; пара й тріада — ще й самі кольори, які образ має нести; акценту нема — частина акценту порожня, і це сказано."""
     from вибір_дня import ГАМИ
 
     if not кольори:
         return "family_not_known"
     дріт = {"families": list(кольори["сім_ї"]),
             "neutrals": "part_of_scheme" if кольори["нейтралі_в_схемі"] else "after_scheme_colours"}
+    if кольори.get("групи"):
+        дріт["colours"] = [_полюс_дротом(г) for г in кольори["групи"]]
     if кольори["гама"]:
         дріт["saturation"] = next(к for к, в in ГАМИ.items() if в == кольори["гама"])
     if кольори["акцент"] is not None:
@@ -959,6 +962,11 @@ def _слова_крамниці(річ):
 КОЛІР_ДРОТОМ = {"схема": "scheme", "акцент": "accent", "нейтраль": "neutral", "решта": "other", "невідомо": "unknown"}
 
 
+def _полюс_дротом(сім_ї):
+    """Один колір пари чи тріади: на стику сім'ї — той самий колір."""
+    return "/".join(сім_ї)
+
+
 _ДОВІРА_ДРОТОМ = {"high": "h", "medium": "m", "low": "l"}
 
 
@@ -980,13 +988,14 @@ def _опис_рядка(річ):
 
 def _рядок(н, річ, кандидат, день=None):
     """Кандидат стилістці: опис запису речі й лише те, чого опис не каже (`_КОЛОНКИ`); без дня позначок про неї нема."""
-    колір = кандидат.get("факти_рангу", {}).get("колір")
+    факти = кандидат.get("факти_рангу", {})
+    полюси = ", ".join(map(_полюс_дротом, факти.get("полюси", ())))
     return {"n": н, "price": _ЇЇ_ЦІНА if річ.з_гардероба else _значення(річ.ціна), "kind": СЛОТИ[річ.слот],
             "description": _опис_рядка(річ),
             "warmth": _тепло(річ), "dressiness": _щабель(річ, "dressiness"),
             "register": _реєстр(річ) or "unknown",
-            "scheme_colour": КОЛІР_ДРОТОМ.get(колір, "unknown"),
-            "palette_colour": ", ".join(кандидат.get("факти_рангу", {}).get("взяте", ())) or "unknown",
+            "scheme_colour": КОЛІР_ДРОТОМ.get(факти.get("колір"), "unknown") + (f": {полюси}" if полюси else ""),
+            "palette_colour": ", ".join(факти.get("взяте", ())) or "unknown",
             "shop": _слова_крамниці(річ),
             "notes": слова_правил.позначки(день, річ) if день is not None else [],
             "reason": кандидат["за"] or {"code": "no_reason"}}

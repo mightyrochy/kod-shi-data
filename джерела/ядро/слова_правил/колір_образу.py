@@ -8,7 +8,8 @@ K-COMP-03 — разом із K-PAL-06 і K-COND-05, одним словом: р
 поставити. Те саме міряє суд (`величини/барви_образу`). Лічбу родин кольору («≤3» — число фольклорне) й пору року, обидві —
 підказки, слово каже, поки вміщається. Світлоту
 сусідів каже K-CON-01 (`барви`) за її обличчям, тож K-COMP-04 — лише про насиченість; в одній сім'ї кольору за низького
-контрасту — K-COL-03, одним реченням. K-COMP-05 (акцент двічі або як єдиний
+контрасту — K-COL-03, одним реченням. Пара й тріада — обіцянка кожного свого кольору
+(K-COL-03, `величини/обіцянка_схеми`): слово каже її до складання, коли є чим її здійснити. K-COMP-05 (акцент двічі або як єдиний
 фокус) — у K-COMP-02 (`нагода`). K-COL-02 слова не має: третю гучну річ бачить суд (`величини/барви_образу`,
 `outfit_saturated_hues_over_two`), і ремонт її міняє."""
 from collections import Counter
@@ -18,7 +19,7 @@ from slots import ВЕЛИКІ_ПОВЕРХНІ
 
 from ..величини.барви_образу import ОДНА_ПРИГЛУШЕНА, гама_барви, гучний, її_колор_блок, протилежні, рівна_сила
 from ..відтінки import ВІДТІНКИ
-from ..кольори_схеми import взяте_речі, коди_кольору, колір_для_схеми
+from ..кольори_схеми import взяте_речі, коди_кольору, колір_для_схеми, полюси_речі
 from ..намір import прочитати as _намір
 from . import ВИБІР, НАЙДОВШЕ, РЕМОНТ, СКЛАДАННЯ, Слово
 from .барви import за_порою
@@ -46,6 +47,14 @@ def _кроки_однієї_сімʼї(д):
     return f"One colour family head to toe needs {кроки} and varied textures."
 
 
+def _усі_кольори_є(д, речі):
+    """Пара чи тріада, кожен колір якої є серед речей запиту: чого нема чим поставити, слово не просить."""
+    кольори = getattr(д.вхід_схеми.схема, "кольори", None) or {}
+    групи = кольори.get("групи") or ()
+    несуть = {г for р in речі if (колір := колір_для_схеми(р)) is not None for г in полюси_речі(кольори, колір)}
+    return bool(групи) and несуть.issuperset(групи)
+
+
 def _є(взяті, роль, речі):
     """Чи несе колір цієї частини взятої палітри хоч одна з речей."""
     return роль in взяті and any(роль in взяте_речі({"взяті": взяті}, колір_для_схеми(р)) for р in речі)
@@ -67,7 +76,7 @@ def _ролі(д, речі):
     if акцентні:
         місця = _місця_акценту(речі, акцентні)
         акцент = f"accent {взяті['accent']}" if "accent" in взяті else "the accent"
-        текст += (f"; {акцент} on purpose: small or one large piece, not every large one"
+        текст += (f"; in every outfit {акцент} on purpose: small or one large piece, not every large one"
                   + (f" (here only {', '.join(місця)})" if місця else ""))
     пора = за_порою(д)
     for підказка in ("At most three colour families, neutrals aside",
@@ -141,6 +150,10 @@ def _гучна_протилежна_пара(_д, речі):
 СЛОВА = (
     Слово("K-COL-03",
           _кроки_однієї_сімʼї, _схема("tonal"), (СКЛАДАННЯ,)),
+    Слово("K-COL-03-ALL",
+          "Every outfit shows each of the scheme_colours.colours, on different visible items; scheme_colour says which an item "
+          "carries. One of them may be small. Leave a colour out only when her day gives a reason.",
+          _усі_кольори_є, (СКЛАДАННЯ,)),
     Слово("K-PAL-04",
           "Neighbouring colours need a visible lightness step between them; never two neighbours of the same depth.",
           _схема("analogous"), (СКЛАДАННЯ,)),
