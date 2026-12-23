@@ -623,6 +623,29 @@ class ВідмоваЙБажанняЗапису(unittest.TestCase):
                 ряд = [р["ід"] for р in добір.речі if добір.записи[р["н"]].слот == слот]
                 self.assertEqual(set(ряд[:len(піднято)]), піднято)
 
+    def test_лосини_за_кроєм(self):
+        """R-FP-07: «хочу лосини» виконує вузька штанина. Записи каталогу 23.12, усі тісні й трикотажні."""
+        from ядро.правила_речі.основа import збіг
+
+        стрілки = [{"what": "creases", "where": "front"}]
+        for назва, лосини, крій in (
+                ("ж-05847 кльош", False, {"silhouette": "flared"}),
+                ("широкі", False, {"silhouette": "wide"}),
+                ("ж53-590b4d79b6 кльош видно лише деталлю", False, {"details": [{"what": "flare", "where": "hem"}]}),
+                ("ж-05773 прямі зі стрілками", False, {"silhouette": "straight", "details": стрілки}),
+                ("ж-05852 зі штрипками, силует прямий", True, {"silhouette": "straight", "details": [{"what": "stirrups", "where": "hem"}]}),
+                ("прямі, про деталі запис мовчить", True, {"silhouette": "straight", "details": НЕВІДОМО}),
+                ("ж-07530 прилеглі", True, {"silhouette": "fitted"}),
+                ("ж-06749 завужені зі стрілками, силуету не сказано", True, {"details": стрілки}),
+                ("силует невідомий", True, {"silhouette": НЕВІДОМО}),
+                ("силует не певний", True, {"silhouette": {НЕ_ПЕВНИЙ: ["straight", "flared"]}, "details": стрілки}),
+                ("силует словом моделі", True, {"silhouette": {"uncertain": ["straight", "flared"]}})):
+            with self.subTest(назва):
+                код = {"kind": "trousers", "fit": "tight", "construction": "jersey", **крій}
+                self.assertEqual(запис.прізвисько(код), "leggings" if лосини else None)
+                річ_ = річ.читати({"id": "ш", "слот": "низ", "назва": назва, "мітки_речі": {"місце": "низ", "код": код}})
+                self.assertEqual(збіг(річ_, {"nickname": ("leggings",)}), лосини)
+
     def test_складене_поле_збігається_частиною_складової(self):
         """Рецензія Codex #5393: волокно й принт запис каже переліком складових (`[{"fiber": "wool", "share": 50}, …]`),
         а частковий запис — кодами частини (`fiber`, `motif`). «Без вовни» знімає суміш із вовною, «без смужки» —
