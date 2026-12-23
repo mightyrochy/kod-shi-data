@@ -124,16 +124,20 @@ class ГучніРечі(Основа):
 
 
 class ПротилежнаПара(Основа):
-    ПАРА = ("vivid_orange", "vivid_blue")
+    ПАРА = ("vivid_red", "strong_green")    # майже рівна сила тону (R-COL-14): L*·C* 21 і 24
 
     def пара(self, намір=None, коди=ПАРА, слоти=("верх", "низ"), **к):
         return self.заява(self.міряти(*(_річ(с, к_) for с, к_ in zip(слоти, коди)), день=_день(намір, **к)), б.ПРОТИЛЕЖНІ)
 
     def test_помітній_опора_а_тихій_зауваження(self):
         _, факти, іди, особливе = self.пара(ПОМІТНА)
-        self.assertEqual((факти, іди), ({"families": ["orange", "blue"], "attention": "noticeable"}, ("верх", "низ")))
+        self.assertEqual((факти, іди), ({"families": ["red", "green"], "attention": "noticeable"}, ("верх", "низ")))
         self.assertEqual(особливе, {"ролі": ("colour", "colour")})
         self.assertEqual(self.пара(ТИХА)[3], {"регістр": "репліка", "сила": "default"})
+
+    def test_різна_сила_тону_нічого_не_підсилює(self):
+        """R-CHEV-10 тримається лише за майже рівної сили тонів (тема 2): 64 проти 26 — мовчимо."""
+        self.assertIsNone(self.пара(ПОМІТНА, ("vivid_orange", "vivid_blue")))
 
     def test_мовчить(self):
         self.assertIsNone(self.пара(), "вона про увагу не казала")

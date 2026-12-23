@@ -16,7 +16,7 @@ from itertools import combinations
 
 from slots import ВЕЛИКІ_ПОВЕРХНІ
 
-from ..величини.барви_образу import ОДНА_ПРИГЛУШЕНА, гама_барви, гучний, її_колор_блок, протилежні
+from ..величини.барви_образу import ОДНА_ПРИГЛУШЕНА, гама_барви, гучний, її_колор_блок, протилежні, рівна_сила
 from ..відтінки import ВІДТІНКИ
 from ..кольори_схеми import взяте_речі, коди_кольору, колір_для_схеми
 from ..намір import прочитати as _намір
@@ -31,10 +31,14 @@ def _схема(*коди):
     return lambda д, _речі: д.вхід_схеми.схема is not None and д.вхід_схеми.схема.код in коди
 
 
+def _гучні_речі(речі):
+    """(річ, відтінок) кожної речі з одним певним насиченим відтінком; метал прикраси — не барва."""
+    коди = ((р, коди_кольору(колір)) for р in речі if (колір := колір_для_схеми(р)) is not None)
+    return [(р, к[0]) for р, к in коди if к and len(к) == 1 and гучний(к[0])]
+
+
 def _гучні_коди(речі):
-    """Певний насичений відтінок кожної гучної речі; метал прикраси — не барва."""
-    коди = (коди_кольору(колір) for р in речі if (колір := колір_для_схеми(р)) is not None)
-    return [к for (к, *решта) in filter(None, коди) if not решта and гучний(к)]
+    return [к for _, к in _гучні_речі(речі)]
 
 
 def _кроки_однієї_сімʼї(д):
@@ -130,8 +134,8 @@ def _намір_уваги(д, _речі):
 
 
 def _гучна_протилежна_пара(_д, речі):
-    коди = _гучні_коди(р for р in речі if р.слот in ВЕЛИКІ_ПОВЕРХНІ)
-    return any(протилежні(а, б) for а, б in combinations(set(коди), 2))
+    гучні = _гучні_речі(р for р in речі if р.слот in ВЕЛИКІ_ПОВЕРХНІ)
+    return any(протилежні(а, б) and рівна_сила((р, (а,)), (с, (б,))) for (р, а), (с, б) in combinations(гучні, 2))
 
 
 СЛОВА = (
@@ -157,7 +161,7 @@ def _гучна_протилежна_пара(_д, речі):
           "Opposite colours: mute one of the two or keep it small; for soft colouring mute both.",
           _схема("muted_complementary", "triad"), (СКЛАДАННЯ,)),
     Слово("R-CHEV-10",
-          "Two large vivid pieces in opposite hues read loud; neighbouring hues read quiet. Use the pair when she wants to be "
+          "Two large vivid pieces in equally strong opposite hues read loud; neighbouring hues read quiet. Use the pair when she wants to be "
           "noticed; for a quiet day mute one of them or make it small.",
           усі(_намір_уваги, _гучна_протилежна_пара), (СКЛАДАННЯ,)),
 )
