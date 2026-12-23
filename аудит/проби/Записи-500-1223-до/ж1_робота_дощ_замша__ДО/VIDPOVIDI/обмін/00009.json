@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Sweater: fine-knit crew neck, relaxed but neat fit, hip length, warm ivory #EDE6D6, merino wool\\nTrousers: tailored straight leg with a pressed crease, ankle length so the hems stay clear of the wet and fall over or just meet the boot tops, deep navy #1F2A44, wool-blend twill with a water-repellent finish\\nTrench coat: single-breasted with a storm flap and belt, knee length, stone taupe #8A7D6B, water-resistant cotton gabardine\\nBoots: your own suede boots, in their own cut and height; their color isn't known to me, so the palette assumes dark chocolate #4A3428; suede, treated with a waterproofing spray before you leave\\nBag: structured zip-top shoulder bag, medium size, dark chocolate #4A3428, water-resistant coated leather\\nUmbrella: full-size walking umbrella with a sturdy frame and curved handle, deep burgundy #5E1F2D, water-repellent polyester\\n\\nThis outfit is polished enough for work and comfortable for walking in a cool, rainy day. The trench and umbrella keep the rain off, while the shorter trouser hem avoids soaking up water or rubbing damp fabric against the suede. Ivory, navy and taupe make a calm, professional base that should also sit well with many boot shades, and the burgundy umbrella adds a little color. Spray the boots in advance and let them dry naturally, away from direct heat, then brush them once dry.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"светр кольору теплої слонової кістки\\\",\\\"details\\\":\\\"тонкої в'язки з круглим вирізом, вільного, але охайного крою, довжина до стегон, меринос\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#ede6d6\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-сині штани\\\",\\\"details\\\":\\\"класичні прямі зі стрілками, довжиною до щиколотки, щоб холоші не намокали й лягали на край чобіт або ледь торкалися його; напіввовняний твіл із водовідштовхувальним покриттям\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#1f2a44\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"тренч кольору сіро-коричневого каменю\\\",\\\"details\\\":\\\"однобортний, зі штормовим клапаном і поясом, довжиною до колін, водостійкий бавовняний габардин\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#8a7d6b\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"замшеві чоботи кольору темного шоколаду\\\",\\\"details\\\":\\\"власна замшева пара у своєму крої та висоті; колір невідомий, у палітрі прийнято темний шоколад; перед виходом обробити водовідштовхувальним спреєм\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#4a3428\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"сумка через плече кольору темного шоколаду\\\",\\\"details\\\":\\\"структурована, середнього розміру, із застібкою-блискавкою зверху, водостійка шкіра з покриттям\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#4a3428\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"бордова парасоля-тростина\\\",\\\"details\\\":\\\"повнорозмірна, з міцним каркасом і вигнутою ручкою, водовідштовхувальний поліестер\\\",\\\"slot\\\":\\\"accessory\\\",\\\"color_hex\\\":\\\"#5e1f2d\\\",\\\"worn\\\":\\\"true\\\"}]}\"}],\"usage\":{\"input_tokens\":2286,\"output_tokens\":626},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.475
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She has a date at a restaurant. It is in the evening, at 19:30.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": {\"value\": \"triad\", \"source\": \"форма\"}, \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"date\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": {\"value\": \"evening\", \"source\": \"код\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"restaurant_casual\", \"outdoors\": \"unknown\", \"part_of_day\": \"evening\", \"source\": \"її_слова\", \"occasion\": \"date\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}], \"place\": \"restaurant_casual\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#b48e77\", \"hair_hex\": \"#716051\", \"eyes_hex\": \"#65663d\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Dress: fitted but easy knit dress with a soft mock neck and long sleeves, gently flared skirt, mid-calf length, deep teal #1F5E5A, fine merino wool.\\nCoat: tailored wrap coat with a wide lapel and tie belt, long length below the dress hem, dark chocolate #3F2E28, heavyweight wool and cashmere blend.\\nTights: opaque fleece-lined tights, full length, dark chocolate #3F2E28, thermal stretch knit.\\nBoots: sleek knee-high boots with an almond toe, low block heel and grippy rubber sole, knee length, dark chocolate #3F2E28, weather-treated leather with a warm lining.\\nScarf: long, softly draped scarf, hip length when hanging open, deep plum #5A3266, brushed cashmere.\\nGloves: slim lined gloves, just past the wrist, deep plum #5A3266, leather with cashmere lining.\\nBag: small structured shoulder bag with a flap front, short strap worn under the arm, muted ochre #A87F2E, smooth leather.\\nEarrings: small sculpted drops, ending just below the earlobe, warm antique gold #B08D47, gold-plated brass.\\n\\nTeal, plum and ochre make a rich, softened triad that suits an evening date and sits well with your warm skin, ash-brown hair and olive-hazel eyes. The teal dress leads, while plum and ochre appear in smaller touches, so the look feels considered rather than busy. The knit dress is polished enough for a smart dinner and still relaxed enough for a casual restaurant. The long coat, lined tights and boots keep you warm in the frost, and the dress stands on its own once you're inside.\"}],\"usage\":{\"input_tokens\":2269,\"output_tokens\":1241},\"stop_reason\":\"end_turn\"}",
+  "секунд": 10.149
+ }
+}

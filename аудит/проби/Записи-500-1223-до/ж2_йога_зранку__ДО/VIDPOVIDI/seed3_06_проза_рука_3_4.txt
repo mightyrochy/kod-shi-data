@@ -1,0 +1,27 @@
+── ПРОМПТ (2154 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"her_day_in_words": "She has yoga in the morning.", "goal": "not_said", "goal_priorities": "not_said", "goal_zones": "not_said", "intent": [], "wishes": "not_said", "refusals": "not_said", "jewelry": "not_said", "makeup": "not_said", "palette_scheme": "not_said", "named_items": [], "day": {"occasion": {"value": "sport", "source": "вивела"}, "role": "unknown", "month": "unknown", "weekday": "unknown", "weather_band": {"value": "frost", "source": "дата"}, "wind_band": "unknown", "precipitation": "unknown", "movement": {"value": "sport", "source": "вивела"}, "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "light": {"value": "daylight", "source": "код", "from": ["stages.part_of_day"]}, "salt": "unknown", "dress_code": "unknown", "weather_band_range": "-8 to below 2 C", "stages": [{"place": "sport", "outdoors": "unknown", "part_of_day": "morning", "source": "її_слова", "occasion": "sport", "stage": 0, "formality_range": "home"}], "place": "sport", "unknown": ["role", "month", "weekday", "wind_band", "precipitation", "walk_min", "surface", "duration_hours", "salt", "dress_code"]}}}
+
+── ВІДПОВІДЬ (1384 симв., 6.1 с, HTTP 200) ──
+Long-sleeve yoga top: close-fitting, crew neck, hip length, dusty rose (#C08A8F), brushed stretch jersey
+
+Yoga leggings: high-rise, slim, ankle length, deep plum (#4B2E46), matte nylon-elastane
+
+Fleece joggers (pulled over the leggings for the way there and back): relaxed, tapered with cuffed hems, full length, charcoal (#3A3C40), cotton-blend fleece
+
+Zip hoodie: easy regular fit, hip length, soft oatmeal (#D8CCB8), cotton fleece
+
+Puffer coat: straight, hooded, mid-thigh length, deep navy (#1F2A44), water-resistant nylon with insulated filling
+
+Winter boots: pull-on ankle boots with a grippy sole, dark brown (#4A362B), waterproof leather with warm lining
+
+Warm socks: ribbed, crew length, oatmeal (#D8CCB8), merino wool blend (take them off for practice)
+
+Beanie: close-fitting with a turned cuff, dusty rose (#C08A8F), wool knit
+
+Scarf: long, soft wrap style, oatmeal (#D8CCB8), wool blend
+
+Gloves: fitted, wrist length, charcoal (#3A3C40), fleece-lined knit
+
+Yoga bag: roomy shoulder tote with a mat strap, deep plum (#4B2E46), sturdy canvas
+
+The close-fitting top and leggings move with you and stay in place through bends and inversions. The joggers, hoodie and long puffer keep your muscles warm on a frosty winter morning and come off easily once you arrive. Dusty rose and plum give the look a gentle lift, while oatmeal, charcoal and navy keep it calm and easy to mix.

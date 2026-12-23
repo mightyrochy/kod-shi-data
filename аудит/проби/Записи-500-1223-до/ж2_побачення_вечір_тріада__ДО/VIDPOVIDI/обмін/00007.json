@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She has a date at a restaurant. It is in the evening, at 19:30.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": {\"value\": \"triad\", \"source\": \"форма\"}, \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"date\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": {\"value\": \"evening\", \"source\": \"код\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"restaurant_casual\", \"outdoors\": \"unknown\", \"part_of_day\": \"evening\", \"source\": \"її_слова\", \"occasion\": \"date\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}], \"place\": \"restaurant_casual\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Sweater: fine-gauge, softly fitted with a mock neck and long sleeves, hip length, deep wine (#6E1F32), merino and cashmere blend\\nSkirt: bias-leaning A-line, midi length, dark navy (#1F2A4D), heavy wool flannel\\nCoat: long wrap coat with a wide collar and tie belt, below the knee, dark navy (#202A44), double-faced wool with cashmere\\nTights: opaque, full length, dark navy (#1C2340), warm fleece-lined knit\\nBoots: sleek knee-high with a low block heel and grippy rubber sole, dark wine (#4A1824), leather with a warm lining\\nScarf: long and generous, worn loosely draped, antique gold (#B08D3C), brushed cashmere\\nGloves: close-fitting, wrist length, deep wine (#5C1A2B), leather with cashmere lining\\nBag: small structured shoulder bag, compact length, dark navy (#1F2745), smooth leather\\nEarrings: small sculpted drops, short, warm antique gold (#B8913F), gold-plated brass\\n\\nThis outfit builds a soft triad of wine, navy and antique gold, so it feels rich and intentional while staying calm enough for a restaurant evening. The fitted sweater and fluid midi skirt look polished and romantic without being overdressed, and they stay comfortable while you sit through dinner. The long coat, lined tights and boots with a gripping sole keep you warm on a frosty night. Gold at the neck and ears brings light up to your face, both at the door and across the table.\"}],\"usage\":{\"input_tokens\":2131,\"output_tokens\":798},\"stop_reason\":\"end_turn\"}",
+  "секунд": 7.1
+ }
+}
