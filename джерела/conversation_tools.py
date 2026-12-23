@@ -179,12 +179,14 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
                             "description": "ids from found_items: the items of the cards she sees now or attached to her "
                                            "message that she asks about, e.g. which of them to buy first; send "
                                            "several to judge them together"},
+            "her_things": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
+                           "description": "ids from her_things: her own things she asks about; no photo is needed"},
             "for_day": {"type": "boolean", "description": "true only when she asks about it for her day"},
             # Про що питання, крім самої речі: слова корпусу цих тем дістає друга відповідь ходу (#6864)
             "topics": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": list(_ТЕМИ_ПИТАННЯ)},
                        "description": "only when she asks about it, not for how an item suits her: "
                                       + "; ".join(f"{код} ({про})" for код, про in _ТЕМИ_ПИТАННЯ.items())}}},
-        "переліки": {"screen_items": "looks_on_screen", "found_items": "found_items"},
+        "переліки": {"screen_items": "looks_on_screen", "found_items": "found_items", "her_things": "her_things"},
         "вихід": {"type": "object", "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи річ прочитано й оцінено"}}},
         "показ": "без картки: відповідь моделі з результату суду",
@@ -305,6 +307,9 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
                                     "its result), the items your advice named and those of the searches before the last "
                                     "one (ids p1, p2 …, the same as in result of that message) and the items she attached "
                                     "to her messages (ids a1, a2 …; hers — she already has it)"},
+            "her_things": {"вхід": "гардероб", "поля": {"id": "ід", "name": "name", "kind": "kind", "colour": "hue",
+                                                         "fit": "fit"},
+                           "опис": "her own things in the app (name — her words; fit no — it does not fit her)"},
             "palette_options": {"вхід": "палітра", "поля": {"id": "ід", "part": "частина", "name": "мітка",
                                                              "advised": "радимо", "chosen": "обрано"},
                                 "опис": "gamuts and available bases"}}

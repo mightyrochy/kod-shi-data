@@ -2144,6 +2144,12 @@ def запит_розмови(ситуація, репліки, *, модель=
         тіло["her_wardrobe_items"] = речі_гардероба
         правила.append("her_wardrobe_items are her own things she attached from her wardrobe, by the photo id in her "
                        "message. Their records are ready. An item with has_photo false has only its record.")
+    if результат is None and "her_things" in переліки:
+        правила.append(
+            "her_things are the things she has added to the app: you know each of them, so never ask her for its photo. When "
+            "she names a thing of her own, look for it there by meaning, not by the same words («мої штани» — the trousers "
+            "of the list). If it is there: a thing she will wear, or wants the looks to go with, stands in named_items with "
+            "item its id; for her question about it request judge_item with her_things. If several fit her words, ask which.")
     if товари_розмови(репліки[від:]):
         правила.append(
             "found_items in her message are the exact shop items she attached to it, in the order her words name them. "
