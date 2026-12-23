@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"It is her grandfather's funeral. The funeral is on Thursday. The funeral is in the morning. She wants silver jewellery.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"studs\", \"hoops\", \"drops\", \"cuff_earring\", \"chain\", \"pendant\", \"beads\", \"collar\", \"bangle\", \"cord\", \"ring\", \"brooch\", \"hair_clip\", \"hairband\", \"hair_tie\", \"hairpin\", \"hair_comb\"], \"metal_tone\": [\"white\"]}, \"name\": \"прикраси хочу срібні\", \"shop\": \"unknown\", \"color\": \"silvery\", \"owned\": false, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"mourning\", \"source\": \"її_слова\"}, \"role\": {\"value\": \"mourner_close\", \"source\": \"вивела\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"thursday\", \"source\": \"її_слова\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": {\"value\": \"daylight\", \"source\": \"код\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"funeral\", \"outdoors\": \"unknown\", \"part_of_day\": \"morning\", \"source\": \"її_слова\", \"occasion\": \"mourning\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"social\"}], \"place\": \"funeral\", \"unknown\": [\"month\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#b48e77\", \"hair_hex\": \"#716051\", \"eyes_hex\": \"#65663d\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Dress: straight, softly skimming cut with a high round neck and long sleeves, midi length to mid-calf, black (#141414), dense wool-blend knit\\nCoat: single-breasted, gently tailored with a notched collar, long length to below the hem of the dress, black (#111112), heavy wool with a warm quilted lining\\nTights: opaque, full length, black (#161616), warm fleece-lined knit\\nBoots: close-fitting with a round toe, low block heel and ridged non-slip sole, mid-calf length, black (#121212), matte water-resistant leather with warm lining\\nScarf: wide rectangular wrap that can also cover the head, long with ends to the waist, deep charcoal (#2e2f32), soft wool\\nGloves: simple fitted cut, wrist length with cuffs tucked under the coat sleeves, black (#151515), leather with cashmere lining\\nBag: small structured shoulder bag with a flap, compact size on a medium strap, black (#131313), matte leather\\nEarrings: small plain round studs, sitting close on the lobe, silver (#c0c2c4), polished sterling silver\\nPendant: small smooth oval on a fine chain, resting just below the collarbones over the dress, silver (#bfc1c3), sterling silver\\n\\nThis is a quiet, respectful look for saying goodbye to your grandfather, with black throughout and clean, simple lines that draw no attention to themselves. The charcoal scarf softens the black near your face and can cover your head if the service or the cold calls for it. The long coat, lined boots, warm tights and gloves will keep you comfortable while standing in the frost, and the ridged soles help on icy ground. The silver you wanted stays small and calm, a gentle touch of light.\"}],\"usage\":{\"input_tokens\":2460,\"output_tokens\":875},\"stop_reason\":\"end_turn\"}",
+  "секунд": 8.407
+ }
+}
