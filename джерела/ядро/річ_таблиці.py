@@ -314,7 +314,7 @@ class ЗаписРечі(_Відповіді):
 
     def _сказане(self, ключ, опис):
         своє = self.сказане.get(ключ)
-        if своє is None and self.ціле is not None and опис["питання"] in таблиця.ЦІЛОГО:
+        if своє is None and self.ціле is not None and (опис["питання"] in таблиця.ЦІЛОГО or "з_цілого" in опис):
             return self.ціле[ключ]
         return своє
 
