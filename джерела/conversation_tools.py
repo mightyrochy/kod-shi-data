@@ -21,7 +21,7 @@ import copy
 import re
 
 import slots as _СЛОТИ
-from ядро.договір_розмови import РІЧ_З_ЇЇ_СЛІВ as _РІЧ_З_ЇЇ_СЛІВ
+from ядро.договір_розмови import НОМЕРИ_СЛІВ as _НОМЕРИ_СЛІВ, РІЧ_З_ЇЇ_СЛІВ as _РІЧ_З_ЇЇ_СЛІВ, СЛОВА as _СЛОВА
 from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМЕТРИ_ПОШУКУ
 from ядро.слова_правил.розмова import ТЕМИ as _ТЕМИ_ПИТАННЯ
 
@@ -175,6 +175,9 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
             "screen_items": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
                              "description": "ids from looks_on_screen: the items of the looks she sees now that "
                                             "she asks about"},
+            "look_items": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
+                           "description": "ids from last_looks: the items of the looks made for her that she asks about; "
+                                          "whether an item stands rain, frost or a long walk is a question about it"},
             "found_items": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
                             "description": "ids from found_items: the items of the cards she sees now or attached to her "
                                            "message that she asks about, e.g. which of them to buy first; send "
@@ -186,7 +189,7 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
             "topics": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": list(_ТЕМИ_ПИТАННЯ)},
                        "description": "only when she asks about it, not for how an item suits her: "
                                       + "; ".join(f"{код} ({про})" for код, про in _ТЕМИ_ПИТАННЯ.items())}}},
-        "переліки": {"screen_items": "looks_on_screen", "found_items": "found_items", "her_things": "her_things"},
+        "переліки": {"screen_items": "looks_on_screen", "look_items": "last_looks", "found_items": "found_items", "her_things": "her_things"},
         "вихід": {"type": "object", "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи річ прочитано й оцінено"}}},
         "показ": "без картки: відповідь моделі з результату суду",
@@ -304,6 +307,9 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
                                                                "name": "назва", "front": "перед_нею", "only": "лише", "undo": "повернути"},
                                 "коди": {"kind": "slot"},
                                 "опис": "items of the looks on her screen now (front — the look in front of her)"},
+            "last_looks": {"вхід": "останні_образи", "поля": {"id": "ід", "look": "образ", "kind": "слот", "name": "назва"},
+                           "коди": {"kind": "slot"},
+                           "опис": "items of the looks made for her last; they are not on her screen now"},
             "found_items": {"вхід": "знайдене", "поля": {"id": "ід", "name": "назва", "price": "ціна", "shop": "крамниця",
                                                              "colour": "hue", "hers": "її"},
                             "опис": "shop items on cards in the chat: the last catalogue search (ids are the numbers of "
@@ -320,6 +326,8 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
 
 def _без_посилань(схема):
     """Схема без `$ref`: форма, що не несе `$defs` (старий мовний шар), бачить запис речі лише як об'єкт."""
+    if isinstance(схема, dict) and схема.get("$ref", "").endswith("/" + _НОМЕРИ_СЛІВ):
+        return _СЛОВА
     if isinstance(схема, dict):
         return {"type": "object"} if "$ref" in схема else {к: _без_посилань(з) for к, з in схема.items()}
     if isinstance(схема, list):
@@ -514,7 +522,7 @@ def для_ядра(d):
         return {"id": з["річ"], **{к: з[к] for к in ("url", "image", "hue") if isinstance(з.get(к), str) and з[к]}}
 
     речі_екрана = {}
-    for з in _перелік(d, "looks_on_screen"):
+    for з in (*_перелік(d, "looks_on_screen"), *_перелік(d, "last_looks")):
         if isinstance(з.get("річ"), str) and з["річ"]:
             речі_екрана[з["ід"]] = з_картки(з)
         elif з.get("вигадана") is True:   # описана річ без крамниці: каталогу не має, суд бере те, що на картці

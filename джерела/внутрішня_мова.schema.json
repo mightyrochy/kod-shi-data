@@ -462,6 +462,15 @@
    "required": [],
    "additionalProperties": false
   },
+  "her_words": {
+   "type": "array",
+   "items": {
+    "type": "integer",
+    "minimum": 1
+   },
+   "minItems": 1,
+   "description": "Numbers of her words this comes from"
+  },
   "free_text": {
    "type": "object",
    "additionalProperties": false,
@@ -1954,13 +1963,7 @@
             "$ref": "#/$defs/item_record"
            },
            "words": {
-            "type": "array",
-            "items": {
-             "type": "integer",
-             "minimum": 1
-            },
-            "minItems": 1,
-            "description": "Numbers of her words this comes from"
+            "$ref": "#/$defs/her_words"
            }
           },
           "required": [
@@ -2038,13 +2041,7 @@
             ]
            },
            "words": {
-            "type": "array",
-            "items": {
-             "type": "integer",
-             "minimum": 1
-            },
-            "minItems": 1,
-            "description": "Numbers of her words this comes from"
+            "$ref": "#/$defs/her_words"
            }
           },
           "required": [
@@ -2072,13 +2069,7 @@
             ]
            },
            "words": {
-            "type": "array",
-            "items": {
-             "type": "integer",
-             "minimum": 1
-            },
-            "minItems": 1,
-            "description": "Numbers of her words this comes from"
+            "$ref": "#/$defs/her_words"
            }
           },
           "required": [
@@ -2098,13 +2089,7 @@
             "const": "heels"
            },
            "words": {
-            "type": "array",
-            "items": {
-             "type": "integer",
-             "minimum": 1
-            },
-            "minItems": 1,
-            "description": "Numbers of her words this comes from"
+            "$ref": "#/$defs/her_words"
            },
            "max_cm": {
             "type": "number",
@@ -2132,13 +2117,7 @@
             ]
            },
            "words": {
-            "type": "array",
-            "items": {
-             "type": "integer",
-             "minimum": 1
-            },
-            "minItems": 1,
-            "description": "Numbers of her words this comes from"
+            "$ref": "#/$defs/her_words"
            }
           },
           "required": [
@@ -2161,13 +2140,7 @@
           "$ref": "#/$defs/item_record"
          },
          "words": {
-          "type": "array",
-          "items": {
-           "type": "integer",
-           "minimum": 1
-          },
-          "minItems": 1,
-          "description": "Numbers of her words this comes from"
+          "$ref": "#/$defs/her_words"
          }
         },
         "required": [
@@ -5220,6 +5193,15 @@
             "minLength": 1
            },
            "description": "ids from looks_on_screen: the items of the looks she sees now that she asks about"
+          },
+          "look_items": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "string",
+            "minLength": 1
+           },
+           "description": "ids from last_looks: the items of the looks made for her that she asks about; whether an item stands rain, frost or a long walk is a question about it"
           },
           "found_items": {
            "type": "array",
@@ -11427,6 +11409,10 @@
    "statement": "statement",
    "comfort_first": "comfort_first",
    "context_optimal": "context_optimal"
+  },
+  "shopping": {
+   "own_first": "спершу_твої_речі",
+   "new_welcome": "нове_можна"
   },
   "goal": {
    "flatter": "лестити",

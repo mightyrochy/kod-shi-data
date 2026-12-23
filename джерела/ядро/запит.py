@@ -311,6 +311,7 @@ def _випадок(ситуація):
     словами = {} if опис.значення == НЕВІДОМО else {"her_day_in_words": " ".join(р["текст"] for р in опис.значення)}
     return {**словами, **задум_дня(ситуація).для_стилістки(), "goal": _сказане(сказала["мета"]), "goal_priorities": _сказане(сказала["мета_важливо"]),
             "goal_zones": _сказане(сказала["мета_зони"]), "intent": [] if наміри == НЕВІДОМО else [_поле(ф) for ф in наміри],
+            **({} if сказала["купівля"].значення == НЕВІДОМО else {"shopping": _сказане(сказала["купівля"])}),
             "wishes": _сказане(сказала["бажання"]), "refusals": _сказане(сказала["відмови"]),
             "jewelry": _прикраси(ситуація), "makeup": _макіяж(сказала["макіяж"]),
             "palette_scheme": _сказане(сказала["схема"]),
@@ -2109,6 +2110,12 @@ def запит_розмови(ситуація, репліки, *, модель=
             "item its id; for her question about it request judge_item with her_things; to put it into a look she sees request change_look "
             "with her_thing, and nothing of it in named_items: the app may find it unfit for the weather, so reply only says "
             "that you are trying it on in that look. If several fit her words, ask which.")
+    if результат is None and "last_looks" in переліки:
+        правила.append(
+            "last_looks are the looks made for her last, and the app has the record of each item: never say you cannot see "
+            "them and never ask for their photos. When she asks about them or an item of them (will she get wet, is it warm "
+            "enough, does it suit her), request judge_item with look_items; about rain or cold with no item named — the "
+            "outerwear and the shoes of the looks.")
     if товари_розмови(репліки[від:]):
         правила.append(
             "found_items in her message are the exact shop items she attached to it, in the order her words name them. "
