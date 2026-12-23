@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Dress: fitted through the bodice with a softly flared skirt, long sleeves and a gentle V-neck, midi length, deep burgundy (#6E1F32), fine merino wool knit\\nCoat: tailored wrap with a tie belt and wide lapels, long below-the-knee length, deep navy (#1F2A4A), wool and cashmere blend\\nTights: opaque and smooth, full length, burgundy-black (#2E1820), warm thermal knit with a brushed lining\\nBoots: sleek almond toe with a low block heel and a grippy sole, knee-high, deep navy (#1B2340), leather with a warm lining\\nScarf: wide and softly draped, long, antique gold (#B8913A), cashmere\\nGloves: slim and close-fitting, wrist length, deep navy (#1F2A4A), leather with cashmere lining\\nBag: compact structured shoulder bag with a flap, small size, deep navy (#1F2A4A), smooth leather\\nEarrings: small sculpted drops, short, warm gold (#C9A24B), gold-plated metal\\n\\nBurgundy, navy and gold make a rich colour triad that suits a winter evening, with the burgundy dress as the focus once your coat comes off. The soft knit dress feels romantic yet polished enough for a smart restaurant. Gold at your ears catches the evening light and draws attention to your face across the table. The long coat, warm tights, lined boots and cashmere keep you comfortable in the frost.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"бордова трикотажна сукня міді\\\",\\\"details\\\":\\\"прилеглий ліф, м’яко розкльошена спідниця, довгі рукави, делікатний V-подібний виріз, довжина міді, тонкий трикотаж із вовни мериноса\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#6E1F32\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-синє пальто на запах\\\",\\\"details\\\":\\\"крій на запах із поясом-зав’язкою та широкими лацканами, довжина нижче коліна, суміш вовни та кашеміру\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#1F2A4A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"бордово-чорні теплі колготки\\\",\\\"details\\\":\\\"щільні гладкі, на всю довжину, теплий термотрикотаж із начосом\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#2E1820\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-сині шкіряні чоботи\\\",\\\"details\\\":\\\"витончений мигдалеподібний носок, низький стійкий каблук, нековзна підошва, висота до коліна, шкіра з теплою підкладкою\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#1B2340\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"кашеміровий шарф кольору старого золота\\\",\\\"details\\\":\\\"широкий, м’яко драпірований, довгий, кашемір\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#B8913A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-сині шкіряні рукавички\\\",\\\"details\\\":\\\"тонкі, прилеглі, довжина до зап’ястя, шкіра з кашеміровою підкладкою\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#1F2A4A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-синя структурована сумка на плече\\\",\\\"details\\\":\\\"компактна, з клапаном, маленький розмір, гладка шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#1F2A4A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"золотисті сережки-краплі\\\",\\\"details\\\":\\\"невеликі скульптурні, короткі, метал із позолотою\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C9A24B\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2289,\"output_tokens\":709},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.773
+ }
+}
