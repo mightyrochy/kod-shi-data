@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Bottle-green knit sweater, fine-gauge crew neck, relaxed but neat fit, hip length, #1F4D3A, merino wool\\nTailored trousers, straight leg with a pressed crease, full length, charcoal #36383D, wool flannel with a little stretch\\nLong coat, single-breasted with notched lapels, mid-calf length, camel #B08D63, wool and cashmere blend\\nAnkle boots, sleek rounded toe, low block heel, non-slip rubber sole, dark brown #3E2C23, smooth leather\\nWarm socks, ribbed, mid-calf, charcoal #36383D, merino wool\\nScarf, long and softly draped, oatmeal #D8CCB4, brushed wool\\nGloves, fitted, wrist length, dark brown #3E2C23, leather with a warm lining\\nStructured tote, medium size, dark brown #3E2C23, grained leather\\nSmall hoop earrings, smooth and slim, gold tone #C9A45C, plated metal\\n\\nThe deep green sweater gives you the colour you wanted in a shade that feels calm and polished at the office. Charcoal trousers keep the line businesslike and let the green stand out near your face. The long wool coat, scarf, gloves and rubber-soled boots suit a freezing day, and once the outer pieces come off, the sweater and trousers still look complete. Camel, brown and a touch of gold warm up the green without competing with it.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"пляшково-зелений светр з мериносової вовни\\\",\\\"details\\\":\\\"трикотаж тонкої в'язки з круглим вирізом, вільний, але охайний крій, довжина до стегон, мериносова вовна\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#1F4D3A\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-сірі класичні штани\\\",\\\"details\\\":\\\"прямий крій із запрасованою стрілкою, повна довжина, вовняна фланель з легким стретчем\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#36383D\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"кемелове довге пальто\\\",\\\"details\\\":\\\"однобортне з вирізаними лацканами, довжина до середини литки, суміш вовни та кашеміру\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#B08D63\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-коричневі шкіряні ботильйони\\\",\\\"details\\\":\\\"акуратний округлий носок, низький блочний каблук, неслизька гумова підошва, гладка шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#3E2C23\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-сірі теплі шкарпетки\\\",\\\"details\\\":\\\"у рубчик, до середини литки, мериносова вовна\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#36383D\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"вівсяний вовняний шарф\\\",\\\"details\\\":\\\"довгий, з м'якими драпіровками, начесана вовна\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#D8CCB4\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-коричневі шкіряні рукавички\\\",\\\"details\\\":\\\"облягаючі, до зап'ястя, шкіра з теплою підкладкою\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#3E2C23\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-коричнева структурована сумка-тоут\\\",\\\"details\\\":\\\"середнього розміру, зерниста шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#3E2C23\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"золотисті маленькі сережки-кільця\\\",\\\"details\\\":\\\"гладкі та тонкі, метал з покриттям\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C9A45C\\\",\\\"worn\\\":\\\"true\\\"}]}\"}],\"usage\":{\"input_tokens\":2274,\"output_tokens\":742},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.008
+ }
+}
