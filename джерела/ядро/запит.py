@@ -2114,7 +2114,8 @@ def запит_розмови(ситуація, репліки, *, модель=
             "she names a thing of her own, look for it there by meaning, not by the same words («мої штани» — the trousers "
             "of the list). If it is there: a thing she will wear, or wants the looks to go with, stands in named_items with "
             "item its id; for her question about it request judge_item with her_things; to put it into a look she sees request change_look "
-            "with her_thing, and nothing of it in named_items; reply only says that you are trying it on in that look. If several "
+            "with her_thing, and nothing of it in named_items (her cardigan, blazer or vest goes instead of the one the look already "
+            "has: replace with that item; else add); reply only says that you are trying it on in that look. If several "
             "fit her words, ask which.")
         if any("unfit_for_weather" in р for р in переліки["her_things"]):
             правила.append(
