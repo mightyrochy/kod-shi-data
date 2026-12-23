@@ -9,7 +9,8 @@
   прямому сонці, каже етап її дня (`Етап.сонце`): у затінку правило мовчить, а де вона не сказала, слово віддає це
   стилістці.
 - K-WEA-07 — «панчішне під штанами може зігрівати незалежно від того, чи його видно»: у мороз під штани, яких запис не
-  засвідчує теплими, — теплі колготки чи термобілизна. Свій шар ніг — не те саме, що захист застебнутого пальта.
+  засвідчує теплими, — теплі колготки, а голим ногам під спідницею, сукнею чи шортами — щільні теплі. Свій шар ніг — не
+  те саме, що захист застебнутого пальта.
 - K-WEA-08 — «шовкова хустка взимку під пальтом цілком носиться — вона просто не виконує теплової функції».
 - K-OUT-01 — у мороз довжину й стан верхнього шару вирішує тепло, а не пропорції: до складання це каже K-WEA-02
   (`верхній_шар`), складене перевіряє `величини/тепло.py`. Там само й K-WEA-08 складання, а K-WEA-07 складання — у K-HOS-01
@@ -119,8 +120,8 @@ def _серед(ознака):
           "In the cold a light scarf only decorates, under the coat; where her neck needs cover, choose a warm one.",
           _серед(_лише_прикраса), (РЕМОНТ,)),
     Слово("K-WEA-07",
-          "A closed coat is not a leg layer: in frost, under trousers not recorded as warm, name warm tights or thermal "
-          "leggings in additions.",
+          "A closed coat is no leg layer: name in additions dense warm tights for bare legs, in frost also under trousers not "
+          "recorded warm.",
           _серед(_вкриває_ноги_в_холод), (РЕМОНТ, ВИБІР)),
     Слово("K-OUT-16",
           "Say what each layer adds. Never promise that she will be warm or name a temperature a piece is good for.",
