@@ -65,6 +65,19 @@ class ЇїРечіВРозмові(unittest.TestCase):
         self.assertEqual((річ["name"], річ["hers"], річ["record"]["kind"]), ("Жовта сорочка", True, "shirt"))
         self.assertFalse(частини["результат"].get("названі"), "своя річ не показується товаром")
 
+    def test_наступного_ранку_річ_вибраного_образу_судять_за_записом(self):
+        from ядро.тести.тест_н2 import _запис as каталожна
+
+        чоботи = каталожна("ч1", "взуття", фото=["https://example.com/ч1"], url="https://example.com/ч1")
+        екран = {"останні_образи": [{"ід": "0·ч1", "річ": "ч1", "образ": 1, "слот": "взуття", "назва": "Чорні чоботи",
+                                     "url": чоботи["url"], "image": чоботи["фото"][0]}]}
+        модель = Модель(_виклик("judge_item", {"look_items": ["0·ч1"], "for_day": True}))
+        _, збій, _ = _хід(_вхід("Ті чорні чоботи дощ витримають?", каталог=[чоботи]), модель, екран)
+        self.assertIsNone(збій)
+        self.assertEqual((модель.результат["done"], len(модель.результат["items"])), (True, 1))
+        self.assertEqual([р["look"] for р in модель.тіла[0]["last_looks"]], [1])
+        self.assertTrue(any(п.startswith("last_looks are") for п in модель.тіла[0]["task"]["rules"]))
+
 
 class АргументБезПереліку(unittest.TestCase):
     """Аргумент, що посилається на перелік, модель бачить лише тоді, коли в переліку щось є (#7033)."""
@@ -77,7 +90,7 @@ class АргументБезПереліку(unittest.TestCase):
 
     def test_без_її_речей_і_образів_аргументів_про_них_нема(self):
         є, рядок = self._аргументи({}, "judge_item")
-        self.assertFalse({"screen_items", "found_items", "her_things"} & є)
+        self.assertFalse({"screen_items", "look_items", "found_items", "her_things"} & є)
         self.assertNotIn("her_things", рядок)
         self.assertIn("for_day", є)
 

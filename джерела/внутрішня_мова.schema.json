@@ -5194,6 +5194,15 @@
            },
            "description": "ids from looks_on_screen: the items of the looks she sees now that she asks about"
           },
+          "look_items": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "string",
+            "minLength": 1
+           },
+           "description": "ids from last_looks: the items of the looks made for her that she asks about; whether an item stands rain, frost or a long walk is a question about it"
+          },
           "found_items": {
            "type": "array",
            "minItems": 1,
