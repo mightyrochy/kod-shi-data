@@ -48,9 +48,9 @@ def _смуги(запис):
     return є_пункт(запис.рисунки, "stripe")
 
 
-_ДОВЖИНИ = (("widest hips", "mid-thigh", "a mini makes the legs the focus"),
-            ("below knee", "below calf", "a midi ends at the calf's narrowest, over bare ankle or slim boot"),
-            ("ankle", "floor", "a maxi needs height, lift or volume"))
+_ДОВЖИНИ = (("widest hips", "mid-thigh", "mini makes legs the focus"),
+            ("below knee", "below calf", "midi ends at the calf's narrowest, over bare ankle or slim boot"),
+            ("ankle", "floor", "maxi needs height, lift or volume"))
 
 
 def _мапа_спідниць(запис):
@@ -60,10 +60,10 @@ def _мапа_спідниць(запис):
         return ()
     край, донизу = запис["hem"], запис["toward hem"]
     довжина = tuple(слова for від, до, слова in _ДОВЖИНИ if край.від(від) is True and край.до(до) is True)
-    крій = ("pleats add volume and movement" if є_пункт(запис.деталі, "pleats") else
-            "a pencil line is strict" if запис["fit.hips"].є("fitted") is True and донизу.є("tapers", "even") is True else
-            "a bias or draping one flows" if запис["holds shape"].є("drapes") is True else
-            "an A-line is universal" if донизу.є("flares") is True else None)
+    крій = ("pleats add volume, movement" if є_пункт(запис.деталі, "pleats") else
+            "pencil is strict" if запис["fit.hips"].є("fitted") is True and донизу.є("tapers", "even") is True else
+            "bias or drape flows" if запис["holds shape"].є("drapes") is True else
+            "A-line is universal" if донизу.є("flares") is True else None)
     return довжина + ((крій,) if крій else ())
 
 
@@ -103,13 +103,13 @@ def _об_ємна_пара(д, речі):
 
 СЛОВА = (
     Слово("K-SIL-01",
-          "One clear shape: wide with narrow, straight, waisted or cocoon. If both halves are full, show one line: waist, a "
-          "fitted piece, bare wrist, ankle or neck.",
+          "One clear shape: wide with narrow, straight, waisted, cocoon. Both halves full: show waist, a fitted piece, wrist, "
+          "ankle or neck.",
           _об_ємна_пара),
     Слово("K-SIL-10",
           _спідниці, _є(("низ", "сукня"), _мапа_спідниць), (СКЛАДАННЯ, РЕМОНТ), з_речей=True),
     Слово("K-LEN-01",
-          lambda д: f"A hem without a note falls {'lower' if проти_моделі(д.профіль) < 0 else 'higher'} on her than on the model.",
+          lambda д: f"Hems sit {'lower' if проти_моделі(д.профіль) < 0 else 'higher'} on her than on models.",
           усі(lambda д, _речі: bool(проти_моделі(д.профіль)), _є(МІСЦЯ_КРАЮ, lambda запис: запис["hem"].знаємо)),
           (СКЛАДАННЯ,)),
     Слово("K-SIL-09",

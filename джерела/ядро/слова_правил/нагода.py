@@ -127,7 +127,7 @@ def _інтерес(д):
         return ("Give the look two sources of interest, one of them shape or register; the other may be texture, colour, "
                 "craft, an accessory or a gesture.")
     решта = ("then shape or craft, before colour or print" if _тихий_день(д, ())
-             else "then shape, a palette colour, craft or an accessory")
+             else "then shape, palette colour, craft, accessory")
     return f"Give the look one thing worth looking at: texture first, smooth against raised, {решта}."
 
 
@@ -301,14 +301,13 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
 СЛОВА = (
     # Спільне для кожного образу.
     Слово("K-COMP-02",
-          "One focus per look, her named piece first; lightest, brightest or shiniest goes where she wants the eye. Details, bag "
-          "and print keep one scale; an accent colour is the focus or comes twice."),
+          "One focus per look, her named piece first; lightest, brightest or shiniest where she wants the eye. Details, bag and "
+          "print keep one scale; accent colour is focus or comes twice."),
     Слово("K-REG-01",
-          "One style leads, another is a quote; related or asked-for mixes are free.",
+          "One style leads, another is a quote; related or asked-for mixes: free.",
           _стиль_не_названо),
     Слово("K-VAR-01",
-          "Make the looks differ in silhouette, colour idea or mood, not by a bag; fit any formula to her words, colouring or "
-          "goal.",
+          "Looks differ in silhouette, colour idea or mood, not by bag; fit any formula to her words, colouring or goal.",
           запити=(СКЛАДАННЯ,)),
     Слово("K-CRA-03",
           "How it is worn shifts the look: tucked or buttoned is stricter, rolled sleeves or an open collar easier: at most one "
@@ -370,8 +369,8 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
           "said, say this look is for the evening or close one.",
           _понад_день, _НА_СКЛАДЕНОМУ),
     Слово("R-PC-05",
-          "A colour sits by her face and it signals: dark can read as authority, red draws attention. Use the signal only if it "
-          "serves what she wants today.",
+          "A colour by her face also signals: dark can read as authority, red draws attention. Use the signal only if it serves "
+          "what she wants today.",
           будь(нагода("job_interview", "date", "formal_event", "celebration", "wedding_guest"),
                місце_дня("conference", "presentation"), сказала("письмовий_код"), _помітний_намір)),
     Слово("K-PUR-03",

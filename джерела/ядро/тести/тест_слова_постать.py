@@ -67,15 +67,15 @@ class СловаПостаті(unittest.TestCase):
     def test_характер_крою_лише_тих_спідниць_що_є(self):
         """K-SIL-10: олівець, А, плісе й скіс — кожна зі своїм характером, і слово каже лише про ті, що в пулі."""
         def слово(*речі):
-            return " ".join(п["rule"] for п in слова_правил.для("складання", _день(), речі) if п["id"] == "K-SIL-10")
+            return " ".join(п["rule"] for п in слова_правил.для("складання", _день(), речі) if п["id"] == "K-SIL-10").lower()
 
         олівець = _річ("place bottom | kind skirt | hem knee | fit hips fitted | toward hem tapers", "о")
         плісе = _річ("place bottom | kind skirt | hem below knee | toward hem flares\nd pleats at whole item, main: складки", "п")
         а_силует = _річ("place bottom | kind skirt | hem knee | toward hem flares", "а")
         скіс = _річ("place bottom | kind skirt | hem ankle | toward hem flares | holds shape drapes", "с")
-        for речі, є, нема in (((олівець,), ("pencil",), ("A-line", "pleats", "flows", "midi")),
-                              ((плісе,), ("pleats add volume", "midi"), ("A-line", "pencil")),
-                              ((а_силует,), ("A-line",), ("pencil", "pleats")), ((скіс,), ("flows", "maxi"), ("A-line",)),
+        for речі, є, нема in (((олівець,), ("pencil",), ("a-line", "pleats", "flows", "midi")),
+                              ((плісе,), ("pleats add volume", "midi"), ("a-line", "pencil")),
+                              ((а_силует,), ("a-line",), ("pencil", "pleats")), ((скіс,), ("flows", "maxi"), ("a-line",)),
                               ((олівець, плісе), ("pencil", "pleats"), ("flows",))):
             with self.subTest([р.ід for р in речі]):
                 текст = слово(*речі)
