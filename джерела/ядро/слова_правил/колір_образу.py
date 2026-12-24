@@ -11,21 +11,24 @@ K-COMP-03 — разом із K-PAL-06 і K-COND-05, одним словом: р
 контрасту — K-COL-03, одним реченням. Пара й тріада — обіцянка кожного свого кольору
 (K-COL-03, `величини/обіцянка_схеми`): слово каже її до складання, коли є чим її здійснити. K-COMP-05 (акцент двічі або як єдиний
 фокус) — у K-COMP-02 (`нагода`). K-COL-02 слова не має: третю гучну річ бачить суд (`величини/барви_образу`,
-`outfit_saturated_hues_over_two`), і ремонт її міняє."""
+`outfit_saturated_hues_over_two`), і ремонт її міняє. Так само без слова K-CRA-01 (`величини/третя_річ`). K-COL-10 — лише
+коли двом рисункам є як зустрітися."""
 from collections import Counter
 from itertools import combinations
 
 from slots import ВЕЛИКІ_ПОВЕРХНІ
 
-from ..величини.барви_образу import ОДНА_ПРИГЛУШЕНА, її_колор_блок, протилежні, рівна_сила
+from ..величини.барви_образу import ОДНА_ПРИГЛУШЕНА, її_колор_блок, протилежні
 from ..відтінки import ВІДТІНКИ
 from ..кольори_схеми import (взяте_речі, гама_барви_запису, коди_кольору, колір_для_схеми,
                              полюси_речі)
+from ..місце_речі import ПРИКРАСИ
 from ..намір import прочитати as _намір
+from ..рисунок import спостереження
 from . import ВИБІР, НАЙДОВШЕ, РЕМОНТ, СКЛАДАННЯ, Слово
 from .барви import за_порою
-from .умови import (близькі_кроки, будь, взяті_кольори, жалоба, намір, несуть_акцент, ролі_схеми, сказала, усі,
-                    її_контраст)
+from .умови import (близькі_кроки, будь, взяті_кольори, жалоба, намір, не, несуть_акцент, ролі_схеми,
+                    сказала, тихо, усі, її_контраст)
 
 
 def _схема(*коди):
@@ -89,11 +92,11 @@ def _ролі(д, речі):
     if акцентні:
         місця = _місця_акценту(речі, акцентні)
         акцент = f"accent {взяті['accent']}" if "accent" in взяті else "the accent"
-        текст += (f"; in every outfit {акцент} on purpose: small or one large piece, not every large one"
+        текст += (f"; in every outfit {акцент} on purpose: small or one large piece"
                   + (f" (here only {', '.join(місця)})" if місця else ""))
     пора = за_порою(д)
-    for підказка in ("At most three colour families, neutrals aside",
-                     пора and f"Other colours: her {пора} ones this season"):
+    for підказка in ("Three hue families at most",
+                     пора and f"Others: her {пора} ones this season"):
         if підказка and len(текст) + len(підказка) + 3 <= НАЙДОВШЕ:
             текст += f". {підказка}"
     return f"{текст}."
@@ -156,17 +159,23 @@ def _намір_уваги(д, _речі):
 
 def _гучна_протилежна_пара(_д, речі):
     гучні = _гучні_речі(р for р in речі if р.слот in ВЕЛИКІ_ПОВЕРХНІ)
-    # Силу тону міряють лише відомою барвою: кілька блоків слова — не знаємо (`рівна_сила`).
-    return any(протилежні(а, б) and рівна_сила(*((р, tuple(коди_кольору(колір_для_схеми(р)))) for р in (р1, р2)))
-               for (р1, а), (р2, б) in combinations(гучні, 2))
+    return any(протилежні(а, б) for (_, а), (_, б) in combinations(гучні, 2))
+
+
+def _кілька_рисунків(_д, речі):
+    """Рисунок є на речах хоч двох місць, тож двоє з них можуть стати поруч."""
+    return len({р.слот for р in речі if р.слот not in ПРИКРАСИ and спостереження(р)}) > 1
 
 
 СЛОВА = (
+    Слово("K-COL-10",
+          "Two prints: shared colour, different scale, one lead.",
+          усі(_кілька_рисунків, не(тихо), не(жалоба)), (СКЛАДАННЯ,)),
     Слово("K-COL-03",
           _кроки_однієї_сімʼї, _схема("tonal"), (СКЛАДАННЯ,)),
     Слово("K-COL-03-ALL",
-          "Every outfit shows each of the scheme_colours.colours, on different visible items; scheme_colour says which an item "
-          "carries. One of them may be small. Leave a colour out only when her day gives a reason.",
+          "Every outfit shows each of the scheme_colours.colours on different visible items (scheme_colour says which); one may "
+          "be small. Leave one out only for a reason in her day.",
           _усі_кольори_є, (СКЛАДАННЯ,)),
     Слово("K-PAL-04",
           "Neighbouring colours need a visible lightness step between them; never two neighbours of the same depth.",
@@ -182,13 +191,12 @@ def _гучна_протилежна_пара(_д, речі):
           "lightness.",
           _самі_нейтралі, (СКЛАДАННЯ,)),
     Слово("K-COMP-04",
-          "Match intensity before hue: all muted or all clear; only the accent differs, on purpose.",
+          "Match intensity before hue: all muted or all clear, the accent aside.",
           _різна_насиченість, (СКЛАДАННЯ,)),
     Слово("K-PAL-05",
           "Opposite colours: mute one of the two or keep it small; for soft colouring mute both.",
           _схема("muted_complementary", "triad"), (СКЛАДАННЯ,)),
     Слово("R-CHEV-10",
-          "Two large vivid pieces in equally strong opposite hues read loud; neighbouring hues read quiet. Use the pair when she wants to be "
-          "noticed; for a quiet day mute one of them or make it small.",
+          "Opposite vivid hues on two large pieces read loud: right for being noticed; for a quiet day mute or shrink one.",
           усі(_намір_уваги, _гучна_протилежна_пара), (СКЛАДАННЯ,)),
 )

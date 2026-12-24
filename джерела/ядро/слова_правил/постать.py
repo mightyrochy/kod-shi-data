@@ -112,7 +112,7 @@ def _об_ємна_пара(д, речі):
           усі(lambda д, _речі: bool(проти_моделі(д.профіль)), _є(МІСЦЯ_КРАЮ, lambda запис: запис["hem"].знаємо)),
           (СКЛАДАННЯ,)),
     Слово("K-SIL-09",
-          "A dress or jumpsuit alone looks unstyled: add a layer, a structured accessory or shoes in the hem's tone.",
+          "A dress or jumpsuit alone looks unstyled: add a layer or structured accessory.",
           усі(є("сукня"), не(погода(*ТЕПЛО_СМУГИ))), (СКЛАДАННЯ,)),
     Слово("K-FIT-06",
           "Oversized is a choice, not a misfit. One clearer line, such as a slim piece, a bare wrist or ankle, or a waist, can "
