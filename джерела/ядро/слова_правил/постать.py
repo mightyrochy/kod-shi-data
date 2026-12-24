@@ -62,7 +62,7 @@ def _мапа_спідниць(запис):
     довжина = tuple(слова for від, до, слова in _ДОВЖИНИ if край.від(від) is True and край.до(до) is True)
     крій = ("pleats add volume, movement" if є_пункт(запис.деталі, "pleats") else
             "pencil is strict" if запис["fit.hips"].є("fitted") is True and донизу.є("tapers", "even") is True else
-            "bias flows" if запис["holds shape"].є("drapes") is True else
+            "drape flows" if запис["holds shape"].є("drapes") is True else
             "A-line is universal" if донизу.є("flares") is True else None)
     return довжина + ((крій,) if крій else ())
 
