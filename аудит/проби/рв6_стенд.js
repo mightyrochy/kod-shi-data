@@ -2236,8 +2236,11 @@ function перекладачкоюВходу(текст){
 function збираннямЯдра(промпт){
   const поля = промпт?.answer_schema?.properties;
   if (поля?.outfits && промпт?.pool && Array.isArray(промпт.required_kinds) && !промпт.verdict) {
-    const кандидати = new Map();
-    for (const річ of рядкиПулу(промпт.pool) || [])
+    // Перша річ виду; верхній одяг на холод — перший, про який запис каже, що гріє: жакет поверх сукні мороз не закриває.
+    const кандидати = new Map(), холодно = ['frost', 'cold'].includes(промпт.day?.weather_band?.value);
+    const гріє = річ => /\bwarms (well|strongly)( \/ (well|strongly))?\s*([|¦]|$)/.test(річ.record || '');
+    const усі = рядкиПулу(промпт.pool) || [];
+    for (const річ of [...(холодно ? усі.filter(р => р.kind === 'outerwear' && гріє(р)) : []), ...усі])
       if (!кандидати.has(річ.kind)) кандидати.set(річ.kind, річ.n);
     const основа = кандидати.has('top') && кандидати.has('bottom') ? ['top', 'bottom']
       : кандидати.has('dress') ? ['dress'] : ['set'];

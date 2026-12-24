@@ -6537,7 +6537,7 @@
       },
       {
        "const": "lipstick_shade_note",
-       "description": "рядок біля відтінка помади на екрані «Макіяж сьогодні»: чому цей відтінок для неї менш ходовий. Стоїть і в переліку «ще N відтінків — не радимо, але можна», і під кольором губ, який вона назвала сама. Вибору не блокує ніколи — рамку «вибір лишається твій» дописує сам екран"
+       "description": "рядок біля відтінка помади на екрані «Макіяж сьогодні»: чому цей відтінок для неї менш ходовий. Стоїть у переліку «ще N відтінків — не радимо, але можна», і під кольором губ, який вона назвала сама; там, коли відтінок радять, це примітка: він гучніший чи тихіший за її одяг. Вибору не блокує ніколи — рамку «вибір лишається твій» дописує сам екран"
       },
       {
        "const": "her_item_verdict",
@@ -10212,7 +10212,7 @@
          },
          {
           "const": "item_colour_toward_eye_class",
-          "description": "support: the item's lightness and saturation class (ISCC-NBS word) goes the way her eye class leads (light eyes: lighter, less saturated; deep eyes: darker, more saturated); values eyes (light/deep), lightness and saturation (toward/middle/away), eyes_source. A direction by class, never a verdict"
+          "description": "support: the item's lightness and saturation class (ISCC-NBS word) goes the way her eye class leads (light eyes: lighter, less saturated; deep eyes: darker, more saturated); values eyes (light/deep), lightness, saturation and warmth (toward/middle/away; light eyes: cooler, deep eyes: warmer), eyes_source. A direction by class, never a verdict"
          },
          {
           "const": "item_colour_away_from_eye_class",
@@ -10224,7 +10224,7 @@
          },
          {
           "const": "item_colour_outside_her_palette_near_face",
-          "description": "the item's colour lies outside the windows of her practitioner palette and the item sits at the neckline (values: slot, outside - lightness, chroma, tone), every possible shade of the recorded colour being outside the windows. The windows are a hint without draping (K-PAL-01), not a verdict that it does not suit her"
+          "description": "the item's colour lies outside the windows of her practitioner palette and the item sits at the neckline (values: slot, outside - lightness, chroma, tone) even at the typical shade of its recorded main colour. The windows are a hint without draping (K-PAL-01), not a verdict that it does not suit her"
          },
          {
           "const": "item_colour_outside_her_palette_far_from_face",
