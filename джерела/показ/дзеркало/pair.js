@@ -15,9 +15,12 @@ window.createMirrorPair = function(R) {
   const bodyPhoto=()=>photoURL(node('ф-зріст')?.querySelector('img')?.getAttribute('src'));
   const image=(url,label,cls='')=>photoURL(url)?'<img class="'+cls+'" src="'+e(url)+'" alt="'+e(label)+'">':'';
   const action=(key,name,val='',primary=false)=>b(key,name,'',val,primary?'studio-primary':'studio-text');
+  /* Та сама розмітка лишається на місці, лише поки в елементі стоять вузли, які сюди поклали: вміст могли забрати
+     (малюнок збору переходить на картку) чи змінити повз `place` — тоді він малюється наново. */
   function place(el,html){
-    if(el._pairMarkup===html)return;
-    el._pairMarkup=html;el.innerHTML=html;
+    const now=[...el.childNodes],own=el._pairNodes;
+    if(el._pairMarkup===html&&own?.length===now.length&&now.every((n,i)=>n===own[i]))return;
+    el._pairMarkup=html;el.innerHTML=html;el._pairNodes=[...el.childNodes];
   }
   function relation(left,sign,right,cls='',name=''){
     return '<div class="pair-spread '+cls+'"><section class="pair-left">'+left+'</section><span class="pair-axis" aria-label="'+e(name||sign)+'">'+e(sign)+'</span><section class="pair-right">'+right+'</section></div>';
@@ -105,7 +108,7 @@ window.createMirrorPair = function(R) {
     const intent=[['приховати','Тихо'],['лестити','Звично'],['експресія','Помітно']].map(([key,name])=>'<button type="button" data-ux="pair-goal" data-value="'+key+'" aria-pressed="'+(полеВипадкуП('сц-мета')===key)+'">'+name+'</button>').join('');
     const status=зрізЗбиранняП().статус?.код,failed=['збій','збій_каталогу'].includes(status);
     const retry=failed?relation('Моя нагода','×','<strong>Образ не зібрано</strong>'+action('pair-build','Повторити'),'pair-failure'):'';
-    return retry+'<div class="pair-understanding">'+content+'</div><div class="pair-intent" role="group" aria-label="Бажана увага">'+intent+'</div><details class="pair-conditions"><summary>Уточнити умови</summary><div>'+more+'</div>'+action('pair-future','Прогноз погоди · у планах','weather')+'</details>'+
+    return retry+'<div class="pair-understanding">'+content+'</div><p class="pair-intent-title" id="pair-intent-title">Скільки уваги</p><div class="pair-intent" role="group" aria-labelledby="pair-intent-title">'+intent+'</div><details class="pair-conditions"><summary>Уточнити умови</summary><div>'+more+'</div>'+action('pair-future','Прогноз погоди · у планах','weather')+'</details>'+
       '<div class="pair-links">'+action('pair-palette','Барви образу')+action('pair-save-case','Зберегти нагоду')+'</div>'+
       '<div class="pair-actions">'+action('pair-build','Так, збирай','',true)+action('compose','Зібрати вручну')+'</div>';
   }
@@ -174,7 +177,7 @@ window.createMirrorPair = function(R) {
     reveal?.setStage(workStage(mode));
   }
   function workStage(mode){
-    if(mode==='очікування')return 0;
+    if(mode==='очікування')return зрізЗбиранняП().стадія||0;
     const state=показПриміркиП(Number(Екран.стан.образ?.поз||0));
     if(['повернення','мова','підпис','не_повернуто'].includes(state.код)||!state.іде)return 5;
     return state.малює||['за_фото','за_описом','повтор'].includes(state.код)?4:3;
@@ -219,7 +222,7 @@ window.createMirrorPair = function(R) {
       action(next.ux,next.напис,String(index))+'</div>';
   }
   /* Назва стоїть поруч із кадром завжди — підписом плитки чи заголовком діалогу, — тож `alt` порожній, а знімок, що не
-     відкрився, каже лише «Фото недоступне». */
+     відкрився, каже лише «Фото недоступне». Її річ, названа словами, і порада без товару (колготки, парасоля) фото й не мали — «Без фото». */
   /* У вигаданої речі (руки 3–4) фото не буває: замість кадру — деталі з її запису, без рамки. */
   const безФото=p=>p.вигадана===true&&!p.власна&&!кадриРечі(p).length;
   const деталіРечі=(p,tag,cls)=>p.деталі_жінці?'<'+tag+(cls?' class="'+cls+'"':'')+'>'+e(p.деталі_жінці)+'</'+tag+'>':'';
@@ -230,7 +233,7 @@ window.createMirrorPair = function(R) {
     root.querySelectorAll('[data-pair-piece-photo]').forEach(img=>{
       const p=pieces[Number(img.dataset.pairPiecePhoto)];if(!p)return;
       // Поки кадр вантажиться, місце порожнє; напис стає на ньому лише коли ряд кадрів вичерпано.
-      підставитиКадр(img,p,()=>{const none=document.createElement('div');none.textContent='Фото недоступне';img.replaceWith(none);});
+      підставитиКадр(img,p,()=>{const none=document.createElement('div');none.textContent=(p.власна||p.доповнення)&&!p.фото_ід&&!кадриРечі(p).length?'Без фото':'Фото недоступне';img.replaceWith(none);});
     });
   }
   /* Назва речі в рядку діалогу вже є в його заголовку: з розмітки картки лишаються ціна, крамниця й пояснення; посилання
@@ -255,7 +258,7 @@ window.createMirrorPair = function(R) {
     const кадрРечі=p=>кадриРечі(p).find(photoURL);
     // Та сама умова, що в «твоя річ» картки (`картка.js`): «річ з фото», яка не її, підпису не дістає.
     const її=p=>p.власна&&p.чия==='моя';
-    const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'" aria-label="'+e((p.назва||'Річ')+(її(p)?', твоя':''))+'">'+(безФото(p)?'':'<div>'+pieceImage(j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span>'+(її(p)?'<small>твоя</small>':'')+(безФото(p)?деталіРечі(p,'span','підказка'):'')+'</button>').join('');
+    const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'" aria-label="'+e((p.назва||'Річ')+(її(p)?', твоя річ':''))+'">'+(безФото(p)?'':'<div>'+pieceImage(j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span>'+(її(p)?'<small>твоя річ</small>':'')+(безФото(p)?деталіРечі(p,'span','підказка'):'')+'</button>').join('');
     const fitState=показПриміркиП(i);
     const fitting=fitState.іде||(freshLooks()&&!fitted&&awaitsFitting(c,i));
     if(fitting)buildingCards.add(c);
@@ -263,10 +266,10 @@ window.createMirrorPair = function(R) {
     const colors=pieces.map(x=>tone(x.hex)).filter(Boolean),worn=!!window.Rack?.nativeWorn(key);
     const entry=БІБЛІОТЕКА_П.плитки.find(x=>x.ід===key),group=entry&&БІБЛІОТЕКА_П.групи.find(g=>g.плитки?.some(x=>x.ід===key));
     const відмоваПродукту=!testing&&П.картки.find(card=>String(card?.рука)==='1'&&card.збій)?.збій;
+    // Напис відмови каже «цей образ» — над іншим образом стоїть лише те, що можна повторити.
     const відмова=відмоваПродукту&&відмоваРукиДляЕкранаП(відмоваПродукту);
-    const попередження=відмова?'<section class="pair-actions"><p class="не-вийшло" role="status">'+
-      e(показатиШаблонЗбоюП(null,відмова.шаблон))+'</p>'+
-      (відмова.можнаПовторити?action('pair-retry-hand',ДІЯ_ПОВТОРИТИ_РУКУ_П,'',true):'')+'</section>':'';
+    const попередження=відмова?.можнаПовторити?'<section class="pair-actions"><p class="не-вийшло" role="status">'+
+      'Один з образів не склався.</p>'+action('pair-retry-hand',ДІЯ_ПОВТОРИТИ_РУКУ_П,'',true)+'</section>':'';
     let spread='<section class="pair-result-hero">'+picture+'</section>';
     if(reverseKey===key){
       const keyArt=[M.get(),key,colors,worn].join('/');
@@ -296,7 +299,7 @@ window.createMirrorPair = function(R) {
       const shop=/^https?:\/\//i.test(p.урл||'')?'<a class="studio-link" href="'+e(p.урл)+'" target="_blank" rel="noopener noreferrer">До крамниці</a>':'';
       const replace=!testing&&замінюванаРічП(p);
       const native=node('к-'+i)?.querySelectorAll('.список>.річ .н')[j]?.innerHTML;
-      return (безФото(p)?деталіРечі(p,'p'):pieceImage(j,'pair-swap-photo'))+(withoutName(native)||((typeof p.ціна==='number'?'<small>'+e(money(p.ціна))+'</small>':'')+shop))+(!testing?'<div class="pair-inline">'+(replace?action('pair-native-replace','Не ця · замінити',i+'|'+j):'')+action('pair-own-piece','Маю свою',i+'|'+j)+'</div>':'');
+      return (безФото(p)?деталіРечі(p,'p'):pieceImage(j,'pair-swap-photo'))+(withoutName(native)||((typeof p.ціна==='number'?'<small>'+e(money(p.ціна))+'</small>':'')+shop))+(!testing?'<div class="pair-inline">'+(replace?action('pair-native-replace','Не ця · замінити',i+'|'+j):'')+(її(p)?'':action('pair-own-piece','Маю свою',i+'|'+j))+'</div>':'');
     });
     const oldArt=reveal?.host;
     const carryArt=oldArt?.isConnected&&(target._card===c||node('mirror-making')?.contains(oldArt));
