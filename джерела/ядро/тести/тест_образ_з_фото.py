@@ -126,6 +126,7 @@ class ОбразЗФото(TestCase):
                              ("c base, main, navy / black, blue, very dark, muted, cool: ink", None),
                              ("c base, main, navy, blue, dark, muted, cool: navy\n"
                               "c base, main, white, white, very light, , neutral: white", None),
+                             ("c base, main, other: ink stain, blue, dark, muted, cool: ink", None),
                              ("c base, main, ?, blue, dark, muted, cool: ?", None)):
             with self.subTest(рядки):
                 р = {"ід": "ф1", "слот": "верх", "запис": збережений(f"place top | kind shirt\n{рядки}")}
