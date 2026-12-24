@@ -194,7 +194,7 @@ class ПалітраУШтатномуЗапуску(TestCase):
                           мітки_речі=_ЗАПИС_СУКНІ)]
         тіло, рядки = self._перший_запит(каталог)
         колір = тіло["person"]["palette"]
-        self.assertEqual(колір["source"], "код")
+        self.assertEqual(колір["source"], "computed")
         self.assertNotIn("scheme", колір["value"])
         self.assertNotIn("window_waves", колір["value"])
         # вибору нема — «не обрано»: тону з рис обличчя запит не вгадує (#6213)
@@ -1168,8 +1168,8 @@ class ДоговірН2(TestCase):
             for неправда in ("in stock", "near_white_veto", '"park"'):
                 self.assertNotIn(неправда, текст)
             # Навіть у старому записі з «нормою події» відомі тільки названі нагода й роль.
-            self.assertEqual(з["day"]["occasion"], {"value": "wedding", "source": "її_слова"})
-            self.assertEqual(з["day"]["role"], {"value": "guest", "source": "її_слова"})
+            self.assertEqual(з["day"]["occasion"], {"value": "wedding", "source": "her_words"})
+            self.assertEqual(з["day"]["role"], {"value": "guest", "source": "her_words"})
             self.assertNotIn("K-KOH-08", текст)
             self.assertNotIn("near_white", текст)
 

@@ -81,10 +81,12 @@ class ЗаписиТаблиці(unittest.TestCase):
 
     def test_мірки_крамниці_доходять_до_покупки_й_опису(self):
         (ід, запис), *_ = _записи()
-        таблиця = {"columns": [["Розмір", "size"], ["Обхват грудей", "chest"]], "rows": [["S", 88]], "source": "крамниця"}
+        таблиця = {"columns": [["Розмір", "size"], ["Обхват грудей, см", "chest"]], "rows": [["S", 88]], "source": "крамниця"}
         довжина = {"value": 94, "unit": "cm", "reference": "лінія_плеча", "name": "Довжина виробу", "source": "крамниця"}
         груди = {"value": 88, "unit": "cm", "name": "Обхват грудей", "source": "крамниця"}
-        мають = {"size_chart": таблиця, "shop_measurements": {"груди": груди}, "garment_length": довжина}
+        мають = {"size_chart": {"columns": [["size", "size"], ["bust", "chest"]], "rows": [["S", 88]], "source": "shop"},
+                 "shop_measurements": {"груди": {"value": 88, "unit": "cm", "source": "shop"}},
+                 "garment_length": {"value": 94, "unit": "cm", "reference": "the shoulder line", "source": "shop"}}
         for рядки in ([json.dumps([ід, запис], ensure_ascii=False)], []):
             with self.subTest(новий_запис=bool(рядки)):
                 self._файл(рядки)
