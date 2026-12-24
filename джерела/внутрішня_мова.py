@@ -2603,13 +2603,17 @@ def _опис_keep_by():
                              "explicit focus, with everything else fitting well: declare it. Repair: for an item "
                              "named, items for the same place, each already tried in this outfit: swapped in, it "
                              "closes the gap, or narrows it when no single swap can; taking one is your choice",
-    "outfit_dressiness_off_occasion": "the outfit's dressiness level, read from its items' ranges, lies wholly "
-                                      "below or above the occasion's steps; the items named lie wholly on that "
-                                      "side (values: direction — below or above; level — the outfit's steps from "
-                                      "and to; occasion — the occasion's steps from and to). Repair: for an item "
-                                      "named, items for the same place, each already tried in this outfit: "
-                                      "swapped in, it brings the level onto the occasion, or nearer to it when no "
-                                      "single swap can; taking one is your choice",
+    "outfit_dressiness_off_occasion": "the outfit misses the occasion's dressiness. Below: none of its core items "
+                                      "(dress, jumpsuit, set, top, bottom, blazer) reaches the occasion's steps, or "
+                                      "an item sits two or more steps under them; one step under beside core items "
+                                      "that reach is fine. Above: the outfit's level lies wholly over the occasion's "
+                                      "steps. The items named are the ones that cause it (values: direction — "
+                                      "below, above or mixed; level — from and to: of the core items when below, of "
+                                      "the outfit when above; occasion — the occasion's steps from and to; stages — "
+                                      "a day of several parts). Repair: for an item named, items for the same "
+                                      "place, each already tried in this outfit: swapped in, it brings the outfit "
+                                      "onto the occasion, or nearer to it when no single swap can; taking one is "
+                                      "your choice",
     # ── ТЕПЛО СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/тепло.py`; рішення менеджера 07.12 (5)) — одна величина цілого образу
     # проти того, як зазвичай вдягаються надворі в таку погоду; заміняє лічбу шарів старого рушія нижче ──
     "outfit_lighter_than_weather": "the whole outfit, outer layer included, is lighter than people usually wear "
