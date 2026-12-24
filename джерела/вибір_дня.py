@@ -30,9 +30,8 @@ from ядро.її_барви import колорит, МЕТАЛИ_ПРИКРАС
 ХТО_ВОНА, ХТО_СТИЛІСТКА, ХТО_КОД = "her", "stylist", "code_rank"
 ЧАСТИНИ = ("scheme", "base", "saturation")
 # Ролі готової палітри поза схемою, основою й гамою: їх несе профіль поруч із вибором кольору.
-РОЛІ_ПАЛІТРИ = ("темне", "світле", "акцент", "білий", "метал")
-_РОЛЬ_ДРОТОМ = {"основа": "base", "темне": "dark", "світле": "light", "акцент": "accent", "білий": "white",
-                "метал": "metal"}
+РОЛІ_ПАЛІТРИ = ("темне", "світле", "акцент")
+_РОЛЬ_ДРОТОМ = {"основа": "base", "темне": "dark", "світле": "light", "акцент": "accent"}
 
 # Кожна причина має звірку з фактом входу (`ЗВІРКА_ПРИЧИН`): знята — у `відхилено`.
 ПРИЧИНИ = {
@@ -240,8 +239,9 @@ def _оголошення():
                               "artist's colour wheel; empty: no hue), lightness L* 0-100, chroma C*, source and "
                               "confidence. Withheld values are unknown. Estimates, including estimate_hex from vision, "
                               "carry their own source and confidence. The portrait also gives her undertone class, "
-                              "reported depth of each feature, clarity, iris direction when known and suitable "
-                              "metals. Hair marked re_measure (grey or dyed) changes with time: do not build on its "
+                              "reported depth of each feature, clarity, iris direction when known, suitable "
+                              "metals and suggested_white (the white that suits her): advice about her, not colours "
+                              "of the palette. Hair marked re_measure (grey or dyed) changes with time: do not build on its "
                               "colour",
                     треба=True),
             ЗП.Поле("case", "her words, wishes, refusals, intent, jewellery and makeup for today, with their sources. "
@@ -249,7 +249,7 @@ def _оголошення():
             ЗП.Поле("day", "the occasion and stages of her day, weather, season, light and dress code with their sources"),
             ЗП.Поле("ready_palettes", "whole palettes already built for her and this day, the most reliable scheme first; "
                                       "she sees the same ones. For each: id, scheme, saturation, colours by role (base, "
-                                      "dark, light, accent and her white as ids of colour blocks; metal) and why: "
+                                      "dark, light, accent as ids of colour blocks) and why: "
                                       "which role comes from which of her traits or words, as a code from ready_reasons",
                     без="No palette could be built from what is known about her."),
             ЗП.Поле("ready_reasons", "meaning of the codes in ready_palettes"),
@@ -340,9 +340,12 @@ def дані_промпта(пер):
             if ключ in фіксоване:
                 автори[ключ] = автор_палітри(її["вк"], "base") or СТ.НЕВІДОМО
         фіксоване["sources"] = {к: походження_автора(автори.get(к, СТ.НЕВІДОМО)) for к in фіксоване}
+    from ядро.палітра_дня import білі_дротом
+
     день = пер["день"] or None
     готові, підстави = _готові_дротом(пер["готові"])
-    return dict(ready_palettes=готові or None, ready_reasons=підстави or None, person=пер["особа"], case=пер["випадок"] or None, **({"day": день} if день else {}),
+    білий = білі_дротом(*пер["вхід_вікон"])
+    return dict(ready_palettes=готові or None, ready_reasons=підстави or None, person={**пер["особа"], **білий}, case=пер["випадок"] or None, **({"day": день} if день else {}),
                 schemes=пер["схеми"], bases=пер["основи"], accent_families=пер["сім_ї"], fixed=фіксоване,
                 reason_codes=dict(ПРИЧИНИ))
 
