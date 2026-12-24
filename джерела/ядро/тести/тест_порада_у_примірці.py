@@ -10,7 +10,7 @@ from ядро.тести.записи_проб import деталь, місце_�
 
 
 _ПОРАДА = "outfit_dress_alone"
-_ДЕТАЛІ = {"embroidery": "вишивка"}
+_ДЕТАЛІ = {"embroidery": "embroidery"}
 _НЕ_ДО_НАГОДИ = "outfit_dressiness_off_occasion"
 _ВИШИТА = "embroidered-dress"
 _ГЛАДКА = "plain-dress"
@@ -22,8 +22,8 @@ def _річ(ід, слот, рівень=None, **код):
     """Рядок зі старим кодом і записом за таблицею: деталі — з коду (`none` — жодної), рисунка нема, щабель — `рівень`."""
     деталі = код.get("details") if isinstance(код.get("details"), list) else ()
     рядки = [деталь(_ДЕТАЛІ[д]).strip() for д in деталі]
-    рядки.append(f"місце {місце_слота(слот)} | вид {'сукня' if слот == 'сукня' else 'туфлі'} | гріє помірно"
-                 + (f" | рівень {рівень}" if рівень else ""))
+    рядки.append(f"place {місце_слота(слот)} | kind {'dress' if слот == 'сукня' else 'pumps'} | warms moderately"
+                 + (f" | dressiness {рівень}" if рівень else ""))
     return _запис(ід, слот, мітки_речі={"місце": слот, "код": код},
                   запис={"редакція": РЕДАКЦІЯ, "рядки": "\n".join(рядки)})
 
@@ -33,9 +33,9 @@ class ПорадаУПримірці(TestCase):
         self.день = _ситуація("smart")
         сукня = dict(kind="dress", length="mid_calf", silhouette="a_line", print="none", warmth="medium")
         каталог = (
-            _річ(_ВИШИТА, "сукня", **сукня, details=["embroidery"], рівень="ошатне"),
-            _річ(_ГЛАДКА, "сукня", **сукня, details="none", рівень="ошатне"),
-            _річ(_БУДЕННА, "сукня", **сукня, details="none", рівень="буденне"),
+            _річ(_ВИШИТА, "сукня", **сукня, details=["embroidery"], рівень="smart"),
+            _річ(_ГЛАДКА, "сукня", **сукня, details="none", рівень="smart"),
+            _річ(_БУДЕННА, "сукня", **сукня, details="none", рівень="everyday"),
             _річ(_ВЗУТТЯ, "взуття", kind="shoes", heel_cm=2, shoe_height="foot"),
         )
         self.пул = пул.зібрати(self.день, 1, 37, каталог)

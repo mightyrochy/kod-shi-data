@@ -13,7 +13,7 @@ from ядро.тести.записи_проб import річ_запису
 
 
 def _річ(слот, рівень):
-    return річ_запису(f"рівень {рівень}" if рівень else "вид сукня", слот=слот)
+    return річ_запису(f"dressiness {рівень}" if рівень else "kind dress", слот=слот)
 
 
 def _вирок(рівень, щабель_дня, слот="комплект"):
@@ -23,14 +23,14 @@ def _вирок(рівень, щабель_дня, слот="комплект"):
 class ЩабліРечі(unittest.TestCase):
     def test_слова_рівня_це_щаблі_драбини(self):
         self.assertEqual(len(правило.НОМЕР_РІВНЯ), len(ЩАБЛІ))
-        for рівень, щаблі in (("домашнє", (0, 0)), ("охайне / ошатне", (2, 3)), ("ошатне / охайне", (2, 3)),
-                              ("урочисте", (6, 6)), ("не задає", None), ("охайне / не задає", (2, 2)), ("", None)):
+        for рівень, щаблі in (("home", (0, 0)), ("neat / smart", (2, 3)), ("smart / neat", (2, 3)),
+                              ("ceremonial", (6, 6)), ("adapts", None), ("neat / adapts", (2, 2)), ("", None)):
             with self.subTest(рівень=рівень):
                 self.assertEqual(правило.щаблі_речі(_річ("сережки", рівень)), щаблі)
 
     def test_не_задає_під_кожен_день_а_без_відповіді_мовчить(self):
         for день in ЩАБЛІ:
-            for рівень in ("не задає", "охайне / не задає"):
+            for рівень in ("adapts", "neat / adapts"):
                 self.assertEqual(_вирок(рівень, день, "сережки"), (ТАК, None))
         self.assertEqual(_вирок("", "smart"), (МОВЧИТЬ, "dressiness_unknown"))
         self.assertEqual(_вирок("?", "smart"), (МОВЧИТЬ, "dressiness_unknown"))
@@ -39,25 +39,25 @@ class ЩабліРечі(unittest.TestCase):
 class МежаНадСмугою(unittest.TestCase):
     def test_буденний_день_приймає_річ_на_щабель_ошатнішу(self):
         """Костюм, човники, блуза (#7023): найбуденніший щабель запису — охайне."""
-        for слот, щаблі in (("комплект", "охайне / ошатне"), ("взуття", "охайне"), ("верх", "охайне / ошатне"),
-                            ("сумка", "буденне / охайне")):
+        for слот, щаблі in (("комплект", "neat / smart"), ("взуття", "neat"), ("верх", "neat / smart"),
+                            ("сумка", "everyday / neat")):
             with self.subTest(слот=слот):
                 self.assertEqual(_вирок(щаблі, "everyday", слот), (ТАК, None))
                 self.assertEqual(під_день.судити(_річ(слот, щаблі), _день("everyday")).щаблів, 0)
 
     def test_далі_ніж_на_щабель_буденний_день_не_приймає(self):
-        вирок = _вирок("ошатне / парадне", "everyday")
-        self.assertEqual((вирок[:2], під_день.судити(_річ("сукня", "ошатне / парадне"), _день("everyday")).щаблів),
+        вирок = _вирок("smart / formal", "everyday")
+        self.assertEqual((вирок[:2], під_день.судити(_річ("сукня", "smart / formal"), _день("everyday")).щаблів),
                          ((НЕ, "above_event_level"), 2))
 
     def test_де_норму_ставить_нагода_межа_точна(self):
-        for щаблі, день in (("ошатне", "neat"), ("парадне", "smart"), ("урочисте", "very_smart"), ("буденне", "home")):
+        for щаблі, день in (("smart", "neat"), ("formal", "smart"), ("ceremonial", "very_smart"), ("everyday", "home")):
             with self.subTest(день=день):
                 self.assertEqual(_вирок(щаблі, день)[:2], (НЕ, "above_event_level"))
 
     def test_простішого_за_смугу_межа_не_торкається(self):
-        self.assertEqual(_вирок("домашнє", "everyday")[:2], (НЕ, "below_event_level"))
-        self.assertEqual(_вирок("буденне", "neat")[:2], (НЕ, "below_event_level"))
+        self.assertEqual(_вирок("home", "everyday")[:2], (НЕ, "below_event_level"))
+        self.assertEqual(_вирок("everyday", "neat")[:2], (НЕ, "below_event_level"))
 
     def test_стеля_вища_за_норму_лише_для_буденного(self):
         self.assertEqual([щ for і, щ in enumerate(ЩАБЛІ) if стеля_норми(і) != і], ["everyday"])
@@ -67,13 +67,13 @@ class МежаНадСмугою(unittest.TestCase):
         """Йога в мороз (огляд прогону 22.12, #5652): зимові черевики («everyday») стояли після капців на хутрі."""
         for слот in правило.НА_ДОРОГУ:
             with self.subTest(слот=слот):
-                self.assertEqual(_вирок("буденне", "home", слот), (ТАК, None))
-                self.assertEqual(_вирок("охайне", "home", слот)[:2], (НЕ, "above_event_level"))
+                self.assertEqual(_вирок("everyday", "home", слот), (ТАК, None))
+                self.assertEqual(_вирок("neat", "home", слот)[:2], (НЕ, "above_event_level"))
         # те, у чому вона займається, міряє сама нагода
-        self.assertEqual(_вирок("буденне", "home", "низ")[:2], (НЕ, "above_event_level"))
+        self.assertEqual(_вирок("everyday", "home", "низ")[:2], (НЕ, "above_event_level"))
         # увесь день у приміщенні — вулиці нема
         вдома = replace(_день("home"), ситуація=Ситуація(1, {"етапи": (Етап("студія", надворі=False),)}))
-        взуття = _річ("взуття", "буденне")
+        взуття = _річ("взуття", "everyday")
         self.assertEqual(dict(правило.ПРАВИЛА)["K-KOH-07"](взуття, вдома)[:2], (НЕ, "above_event_level"))
 
     def test_вулиця_піднімає_лише_норму_нижчу_за_неї(self):

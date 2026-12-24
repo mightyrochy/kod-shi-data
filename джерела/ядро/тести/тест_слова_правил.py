@@ -31,11 +31,11 @@ class СловаПравил(unittest.TestCase):
         self.assertFalse(умови.сказала("мета")(self.мороз, ()), "мети вона не називала")
 
     def test_умови_речей(self):
-        речі = (річ_запису("місце взуття | взуття підбор шпилька"), річ_запису("місце сумка | метал золотий, срібний"))
-        self.assertTrue(умови.є("взуття", "взуття.підбор", "шпилька")(None, речі))
-        self.assertTrue(умови.є("сумка", "метал", "срібний")(None, речі))
-        self.assertFalse(умови.є("взуття", "взуття.підбор", "шпилька", скільки=2)(None, речі))
-        self.assertFalse(умови.є("взуття", "взуття.підошва", "глибокий протектор")(None, речі), "мовчання запису умови не виконує")
+        речі = (річ_запису("place shoes | shoe heel stiletto"), річ_запису("place bag | metal gold, silver"))
+        self.assertTrue(умови.є("взуття", "shoe.heel", "stiletto")(None, речі))
+        self.assertTrue(умови.є("сумка", "metal", "silver")(None, речі))
+        self.assertFalse(умови.є("взуття", "shoe.heel", "stiletto", скільки=2)(None, речі))
+        self.assertFalse(умови.є("взуття", "shoe.sole", "deep tread")(None, речі), "мовчання запису умови не виконує")
         with self.assertRaises(ValueError):
             умови.є("чоботи")
 
