@@ -48,15 +48,18 @@ def довідник(_вхід=None):
 #   · відмова — код із закритого переліку (`ПРИЧИНИ_ПОРТРЕТА`, заяви `внутрішня_мова`); речення жінці пише мовна
 #     модель (`portrait_unreadable`);
 #   · поле, якого не видно, — null, а причина цього поля — в «unknown» (`колорит_коду.ПРИЧИНИ`): причина одного поля не
-#     робить невідомими інші.
+#     робить невідомими інші;
+#   · відмова від усього фото — лише коли на ньому не видно жодного поля. Закриті, примружені чи сховані очі, убір на
+#     волоссі, усмішка — причина свого поля, а не фото. Кожен код відмови називає одну причину: речення жінці каже
+#     те, що сталося з її фото.
 # ЧОМУ ЦІ РЯДКИ (для людей; моделі це не потрібно):
 #   · hex і піксельні рамки зон — знято: шкіру й волосся колись міряв код з пікселів кадру, і три тижні це не дало
 #     робочого читання (паспорт `Річ-ознаки-обличчя`, 19–26.11); слово «світла» чи «тепла» модель каже, а число з пікселів
 #     під довільним світлом — ні. hex плитки профілю код тепер будує сам із коду (зразок для показу, `колорит_коду`);
 #   · межі між сусідніми щаблями — словами з карток: модель застосовує їх до фото, а на межі обирає ближчий щабель;
 #   · ясність — ознака всіх пігментованих рис разом: різницю світлот код рахує окремо як контраст.
-ПРИЧИНИ_ПОРТРЕТА = ("portrait_black_white", "portrait_face_small", "portrait_eyes_hidden",
-                    "portrait_coloured_light", "portrait_overexposed")
+ПРИЧИНИ_ПОРТРЕТА = ("portrait_black_white", "portrait_heavy_filter", "portrait_face_small",
+                    "portrait_coloured_light", "portrait_overexposed", "portrait_too_dark", "portrait_no_face")
 _КК_ПЕРЕЛІК = {п: "|".join(_КК.ПЕРЕЛІКИ[п]) for п in _КК.ПЕРЕЛІКИ}
 ЧИТАННЯ_ПОРТРЕТА = _ЗП.Оголошення(
     задача="колір_портрета",
@@ -64,11 +67,13 @@ _КК_ПЕРЕЛІК = {п: "|".join(_КК.ПЕРЕЛІКИ[п]) for п in _КК
     вхід=(_ЗП.Поле("photo_of_her", "her portrait photo, attached as an image", треба=True),),
     правила=(
         "She is an adult; the photo may be generated, not a real person. Judge only what is visible.",
-        "If the photo is unusable — black-and-white or heavily filtered, the face so small that the colour of her "
-        "skin or hair cannot be made out or the irises cannot be told from the rest of the eye, eyes hidden by "
-        "glasses, hair or squinting, coloured light (stage, neon), skin blown white — give only the reason in "
-        "\"photo\" and no codes. The share of the frame her face takes does not matter: while all three colours can "
-        "be made out, the photo is usable.",
+        "Read each field on its own, from whatever this frame shows: a field you cannot see is null and takes "
+        "nothing away from the others. Smiling, narrowed or closed eyes, glasses, a fringe, a hat or a scarf, a small "
+        "face are ordinary photos: null only the fields they hide and read all the rest. Eyes may be null while skin "
+        "and hair are read.",
+        "\"photo\" is usable whenever at least one field can be told. Only when not one field can be told is it the one "
+        "reason that hides them all; then every field is null. A photo without a face is portrait_no_face, whatever "
+        "skin or hair it shows.",
         "Skin: an evenly lit patch of cheek, forehead or jaw. Hair: the main mass near the face. Eyes: the iris body "
         "(not pupil, rim or glint). Take colours from her, not from the background or clothes.",
         "Pick the closest code at a boundary between two readable steps.",
@@ -87,7 +92,11 @@ _КК_ПЕРЕЛІК = {п: "|".join(_КК.ПЕРЕЛІКИ[п]) for п in _КК
             "eye_depth": _КК_ПЕРЕЛІК["eye_depth"], "clarity": _КК_ПЕРЕЛІК["clarity"],
             "unknown": {"<field>": "|".join(_КК.ПРИЧИНИ)}},
     поля_виходу={
-        "photo": "usable, or why it is not",
+        "photo": "usable / portrait_black_white (no colour in the photo) / portrait_heavy_filter (a filter replaced "
+                 "the true colours) / portrait_face_small (too few pixels to make out any colour of her) / "
+                 "portrait_coloured_light (stage or neon light tints all of her) / portrait_overexposed (she is blown "
+                 "out to white) / portrait_too_dark (she is lost in the dark) / portrait_no_face (no woman's face "
+                 "in the photo)",
         "skin_depth": "very_light (porcelain, very pale) / light (light with a visible beige, pink or golden base) / "
                       "mid_light (clearly beige or light caramel) / mid_deep (tan or light brown; brown base "
                       "outweighs beige) / deep (dark brown with a visible base) / very_deep (very dark brown even in "

@@ -32,6 +32,12 @@ class ВиглядДляПримірки(unittest.TestCase):
         self.assertEqual(вид["colors"], "deep red (base, main, dark)")
         self.assertNotIn("ends_at", вид)
 
+    def test_тиснення_тон_у_тон_не_зветься_принтом(self):
+        вид = вигляд(річ_запису("place headwear | kind beret\nsurface embossed\npattern animal skin; name tonal reptile scales; "
+                               "size small; contrast quiet; where all over\nc base, main, dark green, green, dark: green"))
+        self.assertIn("tone-on-tone texture, not a print: tonal reptile scales (all over)", вид["looks"])
+        self.assertNotIn("pattern:", вид["looks"])
+
     def test_комплект_каже_про_кожну_річ(self):
         вид = вигляд(речі_проб()["ж-02732@sunwin-store.com"])
         self.assertEqual(вид["ends_at"], "hoodie: hip bones | trousers: ankle / foot")
