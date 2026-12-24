@@ -32,6 +32,8 @@ def _рядок(запис):
     if код["kind"] in _СЕРЕЖКИ:
         поля["запис"] = {"редакція": РЕДАКЦІЯ, "рядки": f"місце сережки | вид {_СЕРЕЖКИ[код['kind']]} | "
                                                         f"метал {_МЕТАЛИ[код['metal_tone']]}"}
+    if "heel_cm" in код:
+        поля["запис"] = збережений("місце взуття | вид мокасини", Крамниця(підбор_см=код["heel_cm"]))
     return _запис(запис["id"], запис["слот"], тип=запис["тип"], назва=запис["назва"],
                   фото=запис["фото"], мітки_речі=запис["запис"], **поля)
 
@@ -103,7 +105,7 @@ class КарткаДляНеї(TestCase):
             for поле in ("structure", "drape", "shop_measurements", "size_chart", "garment_length"):
                 self.assertNotIn(поле, ф, (ф["label"], поле))
         # висота підбора лишається
-        self.assertEqual([ф["heel"] for ф in речі if "heel" in ф], [10.0])
+        self.assertEqual([ф["heel"] for ф in речі if "heel" in ф], ["10 см"])
         правила = " ".join(запит.договір_картки(межа, "uk")["rules"])
         self.assertNotIn("structure", правила)
         self.assertNotIn("drape", правила)

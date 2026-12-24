@@ -89,16 +89,13 @@ class ЧеклістАксесуарів(unittest.TestCase):
         self.assertEqual(пункти["accessories.glasses_in_chroma"],
                          _брак("носіння оправи біля обличчя", "видима площа оправи"))
 
-    def test_відома_неремонтопридатність_і_здогад_про_шов(self):
-        for ід, стан in (("ж-10498@cultboutique.com.ua", None),
-                        ("ж-09845@emmeliedelage.com", _брак("resoleable"))):
+    def test_про_ремонт_взуття_запис_не_каже(self):
+        """Таблиця питань про конструкцію підошви й ремонт не питає: пункт без входу, що б не казав давній код."""
+        for ід in ("ж-10498@cultboutique.com.ua", "ж-09845@emmeliedelage.com"):
             with self.subTest(ід=ід):
                 речі = [*self.речі[:2], self._зі_запису(ід), self.речі[3]]
                 чекліст, _ = self._суд_і_картка(речі)
-                if стан is None:
-                    self.assertNotIn("accessories.repairable_shoes", чекліст)
-                else:
-                    self.assertEqual(чекліст["accessories.repairable_shoes"], стан)
+                self.assertEqual(чекліст["accessories.repairable_shoes"], _брак("sole_construction", "resoleable"))
 
     def test_чекліст_не_чекає_досвіду_носіння_якого_ніхто_не_пише(self):
         """K-END-02: чому річ не підійшла, вона каже словами заміни; в образі, який ще складають, такого входу нема."""
