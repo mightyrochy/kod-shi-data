@@ -358,14 +358,16 @@
   function itemActions(p,d){
     const inCloset=closetItem(d,p);
     const closetValue=inCloset?pieceValue(d,'closet',null,d.closet.indexOf(inCloset)):null;
+    // Образ із цією річчю складає стилістка: своя річ іде до неї готовим записом, річ каталогу — ідом.
+    const toAsk=inCloset?.fit!=='no'&&p.без_каталогу!==true&&(catalogId(inCloset||p)||!!inCloset&&wardrobeId(inCloset)&&MirrorOwnRecord.known(inCloset));
     const primary=picker==='left'||picker==='right'?['rack-use','Порівняти']:
-      picker==='anchor'?['rack-anchor','Зібрати під цю річ']:['rack-add','Додати до образу'];
+      picker==='anchor'?(toAsk?['rack-ask-look','Зібрати образ під цю річ']:[]):['rack-add','Додати до образу'];
     const pending=picker==='set'?replace:null;
     const side=pending?.side??targetSide(d),target=pending?.native||d.outfit.sets[side];
     if(primary[0]==='rack-add')primary[1]+=' · Варіант '+(side+1);
-    const list=(primary[0]==='rack-add'&&target.some(q=>sameThing(q,p)))||(primary[0]==='rack-use'&&p.без_каталогу===true)?[]:[primary];
+    const list=!primary.length||(primary[0]==='rack-add'&&target.some(q=>sameThing(q,p)))||(primary[0]==='rack-use'&&p.без_каталогу===true)?[]:[primary];
     if(!picker&&p.без_каталогу!==true)list.push(['rack-candidate','Порівняти']);
-    if(inCloset&&inCloset.fit!=='no'&&wardrobeId(inCloset)&&MirrorOwnRecord.known(inCloset))list.push(['rack-ask-look','Попросити образ із цією річчю']);
+    if(picker!=='anchor'&&inCloset&&toAsk)list.push(['rack-ask-look','Попросити образ із цією річчю']);
     if(inCloset&&wardrobeId(inCloset))list.push(['rack-edit-own','Змінити назву й вид',closetValue]);
     if(inCloset)list.push(['rack-state','Посадка й стан',closetValue]);
     list.push(inCloset?['rack-remove-own','Прибрати з гардероба',closetValue]:['rack-own','Маю цю річ']);
@@ -384,15 +386,22 @@
     const img=new Image();img.src=p.image;await img.decode();
     return {дані:p.image.split(',')[1],ширина:img.naturalWidth,висота:img.naturalHeight};
   }
-  // Її річ із готовим записом іде в розмову вкладенням: фото вдруге не читають (`речіГардеробаЯдромП`).
+  // Річ каталогу для розмови: судить її ядро за чинним записом, тож вистачає іда й того, що на картці вкладення.
+  const attachedCatalog=(p,own)=>({звідки:'каталог',id:p.id,name:p.name,price:p.price,shop:p.shop,url:p.url,image:imageUrl(p.image),hue:p.hue,...(own?{owned:true}:{})});
+  // «Під мою річ» і дія в меню речі — одне прохання до стилістки. Своя річ іде готовим записом: фото вдруге не читають
+  // (`речіГардеробаЯдромП`).
   async function askLook(value){
-    const ctx=scope(),d=await load(ctx.profile),p=closetItem(d,await lookup(value,d));
-    if(!p||!wardrobeId(p)||!MirrorOwnRecord.known(p)||!current(ctx))return false;
-    const photo=await attachedPhoto(p);
-    if(!current(ctx))return false;
-    вкластиРічГардеробаП(attachedOwn(p),photo);
+    const ctx=scope(),d=await load(ctx.profile),found=await lookup(value,d),own=found&&closetItem(d,found),p=own||found;
+    if(!p||!current(ctx))return false;
+    if(catalogId(p))вкластиРечіКупівліП([{річ:attachedCatalog(p,!!own)}]);
+    else{
+      if(!own||!MirrorOwnRecord.known(p))return false;
+      const photo=await attachedPhoto(p);
+      if(!current(ctx))return false;
+      вкластиРічГардеробаП(attachedOwn(p),photo);
+    }
     R.close();
-    R.startWords('Збери образ під мою річ «'+p.name+'».');
+    R.startWords(own?'Збери образ під мою річ «'+p.name+'».':'Збери образ із річчю «'+p.name+'».');
     return true;
   }
   function toolsLine(list){return '<div class="rack-actions">'+list.join('')+'</div>';}
@@ -575,7 +584,7 @@
     const things=[];
     for(const side of [left,right].filter(Boolean)){
       const own=closetItem(d,side),p=own||side;
-      if(catalogId(p))things.push({річ:{звідки:'каталог',id:side.id,name:side.name,price:side.price,shop:side.shop,url:side.url,image:imageUrl(side.image),hue:side.hue,...(own?{owned:true}:{})}});
+      if(catalogId(p))things.push({річ:attachedCatalog(side,!!own)});
       else if(wardrobeId(p)){
         const фото=await attachedPhoto(p),recorded=MirrorOwnRecord.recorded(p);
         if(recorded||фото.дані)things.push({фото,...(recorded?{річ:{...attachedOwn(p),звідки:'гардероб',лише_питає:true}}:{})});
@@ -836,13 +845,6 @@
       },ctx.profile,draft);
       if(current(ctx))await closet(use,ctx);
     },
-    'rack-anchor':async id=>{
-      const ctx=scope(),draft=await load(ctx.profile),p=await lookup(id,draft);if(!p||!current(ctx))return false;
-      await change(d=>{
-        const source=selectedPiece(d,id,p);
-        for(const list of d.outfit.sets)if(!list.some(q=>sameThing(q,source)))list.unshift(copyPiece(source));
-      },ctx.profile,draft);
-      if(current(ctx))await compose(ctx);},
     'rack-add-side':side=>setPicker(Number(side)), 'rack-set-store':()=>searchPage('set'),'rack-set-own':()=>closet('set'),'rack-add':chooseSetItem,'rack-edit':editPiece,
     'rack-choose':async v=>{const ctx=scope(),side=Number(v);if(await selectSide(side,ctx))return chosen(side,ctx);},'rack-save-chosen':v=>saveForm(Number(v)),
     'rack-another':()=>{

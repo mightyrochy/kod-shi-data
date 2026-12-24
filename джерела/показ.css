@@ -1434,7 +1434,7 @@ html.mirror-ready .паспорт::after{display:none}
 @media(hover:hover){.rack-tile:hover b,.rack-mini:hover b,.rack-saved-card:hover b{text-decoration:underline;text-underline-offset:3px}}
 @media(max-width:640px){.rack-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.rack-search{gap:6px}.rack-saved{grid-template-columns:1fr}.rack-search .studio-primary{padding:9px 12px}.studio .rack-mini{grid-template-columns:36px minmax(0,1fr);font-size:.88rem}.rack-mini small{font-size:.76rem}.rack-pair .studio-text{font-size:.88rem;line-height:1.2;gap:3px}.rack-pair .studio-text .мі-ік{width:15px}.rack-pair>section{padding:9px}.rack-detail{gap:13px}}
 .rack-pair{position:relative}.rack-pair::before{display:none}
-.rack-own-words[open]{display:grid;gap:12px}.rack-own-words summary{min-height:44px;display:flex;align-items:center;gap:6px}
+.rack-own-words>*+*{margin-top:12px}.rack-own-words summary{min-height:44px;display:flex;align-items:center;gap:6px}
 .rack-sampler{display:grid;justify-items:start;gap:5px}.rack-sampler canvas{display:block;width:auto;height:auto;max-width:100%;max-height:160px;cursor:crosshair}.rack-sampler small{color:var(--muted);font-size:.85rem}
 
 /* The seam describes two real alternatives. Their photos keep their own colours. */
