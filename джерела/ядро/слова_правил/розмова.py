@@ -89,9 +89,9 @@ def _з_фактів(код, текст):
         "What her wardrobe lacks by colour: roles_missing in her_palette_in_wardrobe; name one or two as the next useful "
         "piece, not as a fault. Always add what is not known: roles_unclear, colour_not_known, not_known.")),
     _з_фактів("K-PAL-17.face", (
-        "By the face only near_face pieces are known to suit her. near_face_not_known: say it is not known, never that they "
-        "suit. outside_near_face: put a near_face or roles_missing colour between it and her face. away_from_face: fine low "
-        "down.")),
+        "By the face only near_face is known to suit her. no_tint_near_face: say only how light they are against her "
+        "skin. near_face_not_known: say so. outside_near_face: put a near_face or roles_missing colour between. "
+        "away_from_face: low down.")),
     _з_фактів("K-PAL-14", (
         "What to avoid: name furthest_colours as the furthest from her own, not forbidden; she can wear them away from the face. "
         "No colours given: name none. not_known: say that side is not known. no_clear_side: neither end is "

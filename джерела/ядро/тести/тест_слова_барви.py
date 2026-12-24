@@ -12,7 +12,7 @@ from ядро import запит, під_день, річ, ситуація as с
 from ядро.вимір_кольору import hx  # noqa: E402
 from ядро.відтінки import ВІДТІНКИ  # noqa: E402
 from ядро.її_барви import вирок_вікон, вікна_ситуації, забарвлює_обличчя, світлота_проти_шкіри  # noqa: E402
-from ядро.поняття import Факт  # noqa: E402
+from ядро.поняття import Етап, Факт  # noqa: E402
 from ядро.слова_правил import барви, умови  # noqa: E402
 from ядро.тести.записи_проб import барва, місце_слота, рядок_барви, річ_запису  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
@@ -28,6 +28,11 @@ from ядро.тести.тест_готові_палітри import СВІТЛ�
 СВІТЛЕ = портрет_вхід.features({"колір_очей": "blue", "колорит": {
     "поля": {"skin_depth": "light", "skin_undertone": "cool", "hair_depth": "light", "hair_tone": "ash",
              "hair_grey": "none", "eye_family": "blue", "eye_depth": "light", "clarity": "soft"},
+    "невідомо": {}, "слово": []}})[0]
+
+КОНТРАСТНЕ = портрет_вхід.features({"колір_очей": "brown", "колорит": {
+    "поля": {"skin_depth": "very_light", "skin_undertone": "neutral", "hair_depth": "very_deep", "hair_tone": "neutral",
+             "hair_grey": "none", "eye_family": "brown", "eye_depth": "deep", "clarity": "clear"},
     "невідомо": {}, "слово": []}})[0]
 
 
@@ -86,6 +91,14 @@ def _коди(день, *речі, вид="складання"):
 class СловаБарв(unittest.TestCase):
     def test_сцена_здалеку(self):
         self.assertIn("K-COND-04", _коди(_день(роль="speaker")))
+        for назва, сказала, є in (
+                ("виступає на презентації", {"етапи": ("presentation",)}, True),
+                ("спікерка, зранку вдома", {"роль": "speaker", "етапи": ("home", "presentation")}, True),
+                ("говорить по відео з дому", {"роль": "speaker", "етапи": ("home",)}, False),
+                ("гостя на презентації", {"роль": "guest", "етапи": ("presentation",)}, False)):
+            with self.subTest(назва):
+                сказала["етапи"] = tuple(Етап(м, місце=м) for м in сказала["етапи"])
+                self.assertEqual("K-COND-04" in _коди(_день(**сказала)), є)
         self.assertNotIn("K-COND-04", _коди(_день()))
 
     def test_колір_дня_не_її(self):
@@ -110,6 +123,17 @@ class СловаБарв(unittest.TestCase):
         self.assertIn("K-PAL-08", _коди(без_речі, чужа), "«усі в червоному»")
         синя = _записана("верх", "vivid_blue")
         self.assertNotIn("K-PAL-08", _коди(без_речі, синя), "червоного серед речей нема")
+
+    def test_прохання_чорного_тією_самою_мірою_що_й_жалоба(self):
+        """K-PAL-08: чорне нейтраль, вікнами його не міряють; чи воно її, каже обличчя — і в жалобу, і на її прохання."""
+        чорна = _записана("верх", "black")
+        for риси, не_її in ((СВІТЛЕ, True), (КОНТРАСТНЕ, False)):
+            просила = replace(_день(риси=риси), бажання=({"source": "wishes", "her_wish": {"colours.family": ("black",)}},))
+            жалоба = _день(риси=риси, подія="mourning")
+            with self.subTest(не_її=не_її):
+                self.assertEqual("K-PAL-08" in _коди(просила, чорна), не_її)
+                self.assertEqual("K-PAL-08" in _коди(жалоба, чорна), не_її)
+                self.assertNotIn("K-PAL-08", _коди(_день(риси=риси), чорна), "чорного вона не просила")
 
     def test_губи_вже_акцент(self):
         self.assertIn("R-MUA-04", _коди(_день(макіяж={"рівень": "bold"})))
