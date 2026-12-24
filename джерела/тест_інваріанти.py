@@ -2086,12 +2086,12 @@ class Річ_МіркиКрамниці(unittest.TestCase):
         тіло = json.loads(запит["модель"]["messages"][0]["content"])
         пул = тіло["pool"]
         рядки = {р["price"]: р for р in (dict(zip(пул["cols"], рядок)) for рядок in пул["rows"])}
-        self.assertIn("garment length (Довжина виробу) 94 ±9.4 cm from лінія_плеча", рядки[1200]["shop"])
+        self.assertIn("garment length 94 ±9.4 cm from the shoulder line", рядки[1200]["shop"])
         self.assertIn("garment length", тіло["pool_keys"]["shop"])
         self.assertNotIn("sources", пул["cols"])
-        self.assertEqual(рядки[1300]["shop"], "Довжина рукава 48 cm; Довжина спідниці 60 cm")
-        self.assertIn("garment length (Довжина виробу) 84 (XS), 85.5 (S)", рядки[1400]["shop"])
-        self.assertIn("garment length (Довжина виробу) 84 (XS), 85.5 (S)", рядки[1500]["shop"])
+        self.assertEqual(рядки[1300]["shop"], "sleeve length 48 cm; skirt length 60 cm")
+        self.assertIn("garment length 84 (XS), 85.5 (S)", рядки[1400]["shop"])
+        self.assertIn("garment length 84 (XS), 85.5 (S)", рядки[1500]["shop"])
 
     def test_місце_з_фото_й_мірка_крамниці_доходять_в_одному_рядку(self):
         from ядро.тести.записи_проб import вкладений
@@ -3570,7 +3570,7 @@ class Розмова_ОднеРозуміння(unittest.TestCase):
         вечором), без межі підборів, англійський опис дня про вечерю, дощ і таксі без підборів."""
         запит = self._запит(self.рука["ситуація"])
         рядки = self._рядки(self.рука["картка_сценарію"])
-        self.assertEqual(запит["day"]["formality"], {"value": "neat", "source": "форма"})
+        self.assertEqual(запит["day"]["formality"], {"value": "neat", "source": "hand"})
         self.assertEqual(запит["day"]["formality_range"]["value"], "neat")
         self.assertIsNone(self._межа(self.рука["картка_сценарію"]))
         self.assertEqual(запит["case"]["refusals"], "not_said")
@@ -3607,13 +3607,13 @@ class День_ОшатністьСловом(unittest.TestCase):
         випадки = (
             ({"ошатність": Факт([5, 6], "форма")},
              {"смуга_ошатності": Факт([5, 7], "код", з_чого=("ошатність", "етапи.частина_дня"))},
-             {"value": "neat", "source": "форма"},
-             {"value": "neat–smart", "source": "код", "from": ["formality", "stages.part_of_day"]}),
+             {"value": "neat", "source": "hand"},
+             {"value": "neat–smart", "source": "computed", "from": ["formality", "stages.part_of_day"]}),
             ({"письмовий_код": код},
              {"смуга_ошатності": Факт([7, 7], "код", з_чого=("письмовий_код",))},
-             "unknown", {"value": "smart", "source": "код", "from": ["dress_code"]}),
+             "unknown", {"value": "smart", "source": "computed", "from": ["dress_code"]}),
             ({"ошатність": Факт(НЕ_ПЕВНИЙ, "форма", межі=[5, 8])}, {},
-             {"value": "uncertain", "source": "форма", "range": "neat–formal"}, "unknown"),
+             {"value": "uncertain", "source": "hand", "range": "neat–formal"}, "unknown"),
             ({}, {}, "unknown", "unknown"),
         )
         for сказала, виведено, щабель, смуга in випадки:
@@ -3630,10 +3630,10 @@ class День_ОшатністьСловом(unittest.TestCase):
                     if "ошатність" in сказала and "смуга_ошатності" in виведено:
                         рядки_речей = тіло["candidates" if вид in ("ремонт", "вибір") else "pool"]
                         self.assertIn(рівень, рядки_речей["rows"][0][рядки_речей["cols"].index("record")])
-                    self.assertEqual(дріт["dress_code"], {"value": "cocktail", "source": "її_слова"}
+                    self.assertEqual(дріт["dress_code"], {"value": "cocktail", "source": "her_words"}
                                      if "письмовий_код" in сказала else "unknown")
                     self.assertEqual(дріт["stages"], [{"place": "restaurant_upscale", "outdoors": "unknown",
-                                                       "part_of_day": "evening", "source": "її_слова"}])
+                                                       "part_of_day": "evening", "source": "her_words"}])
                     self.assertEqual([поле for поле in ("formality", "formality_range") if поле in дріт["unknown"]],
                                      [поле for поле, значення in (("formality", щабель), ("formality_range", смуга))
                                       if значення == "unknown"])
@@ -6325,7 +6325,7 @@ class РішенняПродукту_Палітра(unittest.TestCase):
         складання, = (з for з in далі["запити"] if з["вид"] == "складання" and з["рука"] == 1)
         палітра = json.loads(складання["модель"]["messages"][0]["content"])["person"]["palette"]
         план = палітра["value"]
-        self.assertEqual(палітра["source"], "стилістка")
+        self.assertEqual(палітра["source"], "stylist")
         self.assertNotIn("default_branch", план)
         from внутрішня_мова import ТАБЛИЦЯ
         self.assertEqual(план["scheme"], ТАБЛИЦЯ["palette_scheme"][відповідь["scheme"]])
