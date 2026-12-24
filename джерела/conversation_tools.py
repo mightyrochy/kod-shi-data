@@ -23,10 +23,12 @@ import re
 import slots as _СЛОТИ
 from ядро.договір_розмови import НОМЕРИ_СЛІВ as _НОМЕРИ_СЛІВ, РІЧ_З_ЇЇ_СЛІВ as _РІЧ_З_ЇЇ_СЛІВ, СЛОВА as _СЛОВА
 from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМЕТРИ_ПОШУКУ
+from ядро.пул import СЛОТИ as _МІСЦЯ
 from ядро.слова_правил.розмова import ТЕМИ as _ТЕМИ_ПИТАННЯ
 
 # Якою має бути нова річ образу: місце — коли просить іншого виду, решта — тими самими ключами, що й у пошуку.
-_НОВЕ_МІСЦЕ = {"type": "string", "enum": list(_СЛОТИ.КЛЮЧІ),
+# лише місця, на які складання має речі (`пул.СЛОТИ`)
+_НОВЕ_МІСЦЕ = {"type": "string", "enum": [код for код, назва in _СЛОТИ.КЛЮЧІ.items() if назва in _МІСЦЯ],
                "description": "kind of the new item, only when she asks to swap to a different kind or to add one"}
 _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
              "description": "what she asks the new item to be: only the qualities she names that have a key, read against the old "

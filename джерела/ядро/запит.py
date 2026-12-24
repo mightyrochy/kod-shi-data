@@ -2208,6 +2208,15 @@ def запит_розмови(ситуація, репліки, *, модель=
             "look_totals is what the priced items of each look cost together, in hryvnias, and price is what an item costs. Her "
             "question about money (how much it is, how much without the coat, what costs most) you answer yourself with the "
             "sum: need none, no tool. Never send her to the card to look it up or to count.")
+    if результат is None and any(р.get("only") == "new_looks" for р in переліки.get("looks_on_screen", ())):
+        правила.append(
+            "An item of looks_on_screen with only new_looks is hers and the looks are made around it: change_look cannot take "
+            "it out or change it. When she wants something else instead of it, that is new looks: need build, no tool, "
+            "named_items without it, what she wants instead in wishes; say in reply that you put new looks together.")
+    if результат is None and any("price" not in р for р in переліки.get("looks_on_screen", ())):
+        правила.append(
+            "An item of looks_on_screen without price has no shop: it is described for the look, or it is hers. Asked what it "
+            "costs or where to buy it, say so, never that its price is on the card, and offer to find a real one like it.")
     if результат is None and переліки.keys() & {"looks_on_screen", "last_looks"}:
         # Погоди вона не назвала — образи складено на звичайну для дати (`Ситуація.смуга_погоди_дня`). Без неї модель на
         # «буде холодно» записувала «холодно» поверх морозу й казала, що образи складено без цієї погоди.

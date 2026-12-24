@@ -27,6 +27,7 @@ import json
 import os
 import random
 
+from slots import КЛЮЧІ
 from . import картка as картка_м, запит, палітра_дня, пошук_покупки, пул, розбір, руки, річ_гардероба, ситуація, суд, зміна_образу, знання
 from .прибирання import збирач_спить
 from .поняття import Збій, Запит, Картка, ХибнеЗначення
@@ -480,8 +481,8 @@ def _одна_зміна(дані):
             or додати not in (None, True, False) or зняти and додати):
         raise ValueError("Expected an item address and boolean flags for removal or addition")
     if слот is not None:
-        слот = next((назва for назва, код in пул.СЛОТИ.items() if слот in (назва, код)), None)
-        if слот is None:
+        слот = КЛЮЧІ.get(слот, слот)
+        if слот not in пул.СЛОТИ:
             raise ValueError("Unknown replacement kind")
     if нове:
         пошук_покупки.місце_названої(нове)   # хибний опис — `ValueError`

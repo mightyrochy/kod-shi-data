@@ -257,8 +257,17 @@ class _Записи:
                                                              f"{', '.join(відомі) or 'none'}")
         if ім == "change_look" and аргументи.get("action") == "add" and not {"slot", "new_item", "her_thing"} & set(аргументи):
             raise Хибне("app_action.tool.args.slot", "add needs slot: the kind of the item that joins the look")
+        if ім == "change_look":
+            рядки = {р["id"]: р for р in (self.інструменти.get("переліки") or {}).get("looks_on_screen") or ()}
+            образ = {ід: р.get("look") for ід, р in рядки.items()}
+            її = {р.get("kind") for р in рядки.values()
+                  if р.get("only") == "new_looks" and р.get("look") == образ.get(аргументи["item"])}
+            for зміна in (аргументи, *аргументи.get("also", ())):
+                if (зміна.get("slot") in її if зміна.get("action") == "add"
+                        else зміна.get("action") != "undo" and рядки.get(зміна["item"], {}).get("only") == "new_looks"):
+                    raise Хибне("app_action.tool", "the looks are made around this item of hers: change_look cannot take it "
+                                                   "out; when she wants something else instead, need is build, with no tool")
         if ім == "change_look" and "also" in аргументи:
-            образ = {р["id"]: р.get("look") for р in (self.інструменти.get("переліки") or {}).get("looks_on_screen") or ()}
             for і, інша in enumerate(аргументи["also"]):
                 if образ.get(інша["item"]) != образ.get(аргументи["item"]) or інша["item"] == аргументи["item"]:
                     raise Хибне(f"app_action.tool.args.also[{і}].item", "also takes other items of the same look as item")
