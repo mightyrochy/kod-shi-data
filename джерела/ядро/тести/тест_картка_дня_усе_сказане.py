@@ -27,7 +27,8 @@ def _день(етапи=ЕТАПИ):
         refusals=[{"kind": "item", "record": {"composition": ["polyester", "polyamide", "acrylic"]}, "quote": "Без синтетики"},
                   {"kind": "item", "record": {"pattern.what": ["floral"]}, "quote": "без квіточок"}],
         named_items=[{"record": {"kind": ["trench"], "colours.family": ["beige"]}, "hers": "no", "quote": "бежевий тренч"}],
-        story=[{"text": "It is plus six and windy.", "about": "weather_band", "quote": "Плюс шість і вітер"},
+        story=[{"text": "It is plus six.", "about": "weather_band", "quote": "Плюс шість"},
+               {"text": "It is windy.", "about": "other", "quote": "і вітер"},
                {"text": "She wants no synthetics.", "about": "refusals", "quote": "Без синтетики"}])}])
     assert збій is None, збій
     return с
@@ -68,9 +69,20 @@ class КартаДняУсеСказане(unittest.TestCase):
         self.assertEqual(картка["етапи"], [{"уривок": САДОК, "значення": {"частина_дня": "morning"}},
                                            {"уривок": ОФІС, "значення": {"місце": "office"}}])
 
-    def test_слово_поза_полями_видно_хоч_про_яке_поле_речення(self):
+    def test_твоїми_словами_стоїть_лише_речення_поза_полями(self):
         не_записано = _картка(_день())["не_записано"]
-        self.assertEqual(не_записано, ["і вітер"])  # «Плюс шість» стоїть у полі погоди, «Без синтетики» — у межі
+        # «Плюс шість» стоїть у полі погоди, «Без синтетики» — у межі
+        self.assertEqual(не_записано, ["і вітер"])
+
+    def test_залишок_слів_довкола_поля_рядком_не_стає(self):
+        """«На вулиці десь мінус три»: поле взяло «десь мінус три», а «На вулиці» сказаного поза полем не несе."""
+        слова = "На вулиці десь мінус три, ну і ще я мерзну"
+        с, збій, _ = прогнати([{"хто": "вона", "текст": слова}], [{"текст": _в(
+            {"weather_band": _ф("frost", "десь мінус три")},
+            story=[{"text": "It is about minus three outside.", "about": "weather_band", "quote": "На вулиці десь мінус три"},
+                   {"text": "She feels cold easily.", "about": "other", "quote": "я мерзну"}])}])
+        self.assertIsNone(збій)
+        self.assertEqual(ситуація.картка_сценарію(с, [{"хто": "вона", "текст": слова}])["не_записано"], ["я мерзну"])
 
     def test_без_підборів_один_запис_туди_й_назад(self):
         репліки = [{"хто": "вона", "текст": "Без підборів"}]
