@@ -29,7 +29,7 @@
     return work();
   }
   async function record(profile,p){
-    const data=photoOf(p).split(',')[1],words=[p.slotLabel,p.hue].filter(Boolean).join(', ');
+    const data=photoOf(p).split(',')[1],words=[p.slotLabel,p.said?.colour||p.hue].filter(Boolean).join(', ');
     const thing={ід:p.id,...(nameless(p)?{}:{назва:p.name}),...(words?{слова:words}:{}),фото:data?['ф1']:[]};
     const answer=await записатиРечіП([thing],data?{ф1:{тип:'image/jpeg',дані:data}}:{}),written=answer.записи[p.id];
     if(!written?.рядки)throw Error('own_item: no record');
