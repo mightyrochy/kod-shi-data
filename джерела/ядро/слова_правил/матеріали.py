@@ -12,18 +12,22 @@ from ..палітра_рисунка import _НА_ВИДУ_ПЛОЩІ, колі�
 from ..придатність import ВОВНА
 from ..правила_речі import основа
 from ..рисунок import Рисунок, спостереження
-from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово, умови
+from . import ВИБІР, ОПИС, РЕМОНТ, РОЗМОВА, СКЛАДАННЯ, Позначка, Слово, умови
 
 # Тканини, які читаються зимовими (K-MAT-03), і груба в'язка; літня — льон.
 _ЗИМОВІ = ("tweed", "velvet", "flannel")
+_ПАЛЬТОВІ = ("wool coating", "wool suiting", "tweed", "boucle", "flannel")
 _ВОВНИ = 60   # K-OUT-18, «щонайменше 60–70 %»
 _ТЕПЛІ_СМУГИ, _ХОЛОДНІ_СМУГИ = ("hot", "warm"), ("cold", "frost", "deep_frost")
 
 
 def _з_льону(річ):
-    """Річ, зверху вся з льону: суміш таблиця пише кількома матеріалами."""
+    """Річ, зверху вся з льону: у складі крамниці льону щонайменше половина або запис так зве кожну тканину верху — самим
+    словом чи поруч із сусіднім."""
+    if _частка(річ, ("linen",)) >= 50:
+        return True
     верх = [м for н in умови.носії(річ) for м in н.матеріали if м["where"].є("outside") is not False]
-    return bool(верх) and all(м["what"].є("linen") is True for м in верх)
+    return bool(верх) and all("linen" in м["what"].слова for м in верх)
 
 
 def _зимова(річ):
@@ -43,21 +47,35 @@ def _чужа_пора(д, речі):
     return False
 
 
-def _вовняна_частка(річ):
-    """Відсоток вовняних волокон лицьової тканини, який назвала крамниця: без числа — нуль. Кілька тканин в одному складі
+def _частка(річ, волокна):
+    """Відсоток цих волокон лицьової тканини, який назвала крамниця: без числа — нуль. Кілька тканин в одному складі
     дають разом понад 100 — тоді це частка від усіх названих."""
     частки = [(в.волокно, в.частка or 0) for в in умови.запис(річ).крамниця.склад if в.частина == "shell"]
-    return 100 * sum(ч for волокно, ч in частки if волокно in ВОВНА) / max(100, sum(ч for _, ч in частки))
+    return 100 * sum(ч for волокно, ч in частки if волокно in волокна) / max(100, sum(ч for _, ч in частки))
+
+
+def _пальто(річ):
+    з = умови.запис(річ)
+    return річ.слот == "верхній_шар" and з["kind"].знаємо and "coat" in з["kind"].слова
 
 
 def _пальто_з_вовною(_д, речі):
     """K-OUT-18: в образі пальто, де вовняних волокон (вовна, кашемір, мохер, альпака) разом щонайменше 60 %."""
-    return any(р.слот == "верхній_шар" and умови.певно(р, "kind", "coat") and _вовняна_частка(р) >= _ВОВНИ for р in речі)
+    return any(_пальто(р) and _частка(р, ВОВНА) >= _ВОВНИ for р in речі)
+
+
+def _пальто_мало_вовни(_д, речі):
+    """K-OUT-18: пальто з пальтової тканини, чий склад крамниця назвала повністю, а вовни в ньому менше за 60 %."""
+    def мало(річ):
+        склад = [в.частка for в in умови.запис(річ).крамниця.склад if в.частина == "shell"]
+        return (_пальто(річ) and None not in склад and sum(склад) >= 100 and _частка(річ, ВОВНА) < _ВОВНИ
+                and умови.є_пункт(умови.запис(річ).матеріали, *_ПАЛЬТОВІ, where=("outside",)))
+    return any(map(мало, речі))
 
 
 def _не_сьогодні(д):
     чиї = "Tweed, velvet, flannel and chunky knit read winter" if д.погода in _ТЕПЛІ_СМУГИ else "Linen and seersucker read summer"
-    return f"{чиї}: leave them out today, except for climate-controlled rooms."
+    return f"{чиї}: not today, except in climate-controlled rooms."
 
 
 def _ошатний_чи_робочий(д, речі):
@@ -79,6 +97,18 @@ def _охайність(д):
     """т3 §17.4: матове й складний відтінок — крім дня, коли вона свідомо хоче гучної барви."""
     решта = "" if _свідома_барва(д, ()) else ", a matte or deep surface and a complex shade"
     return f"Take clean finish and simple construction{решта}; shoes and bag as well kept as the clothes."
+
+
+def _сказала_інше(д, _речі):
+    """Її слова, які день не має куди записати (`other` опису): «хочу виглядати дорого» лежить саме там."""
+    опис = getattr(д.ситуація, "сказала", {}).get("опис_дня")
+    return any(isinstance(р, dict) and р.get("про") == "other" for р in умови._значення(опис))
+
+
+def _просить_рисунок(д, _речі):
+    """т6 §3.4: вона просить речі з рисунком. Чи він їй новий, день коду не каже — це умова в самому слові."""
+    return any(таблиця.ВІДПОВІДІ.get(ключ, {}).get("питання", ключ) == "pattern" and set(слова) - {"none", "melange"}
+               for б in д.бажання for ключ, слова in б["her_wish"].items() if isinstance(слова, (list, tuple)))
 
 
 def _відмовилась_від_рисунка(д, _речі):
@@ -124,12 +154,23 @@ def _тихий_рисунок(д, річ):
     Слово("K-MAT-03",
           _не_сьогодні, _чужа_пора, (СКЛАДАННЯ, РЕМОНТ, ВИБІР)),
     Слово("K-OUT-18",
-          "This coat is mostly wool, which usually keeps warmth and shape better: a reason to give, not a guarantee.",
+          "Mostly wool, this coat usually keeps warmth and shape better: a reason, not a guarantee.",
           _пальто_з_вовною, (ОПИС,)),
+    Слово("K-OUT-18.low",
+          "Under 60% wool by the shop: may keep warmth and shape less well; do not praise its wool.",
+          _пальто_мало_вовни, (ОПИС,)),
+    Слово("K-OUT-18.buying",
+          "Choosing between coats: wool of 60-70% or more in the shop's composition usually keeps warmth and shape better, less "
+          "of it worse. A habit of practice, not a guarantee; composition not stated: say it is not known.",
+          запити=(РОЗМОВА,), теми=("buying",)),
     Слово("T3-17",
           _охайність, _ошатний_чи_робочий),
+    Слово("T3-17.asked", "If she asks to look expensive: clean finish, simple construction, shoes and bag as well kept as the "
+          "clothes.", умови.усі(_сказала_інше, умови.не(_ошатний_чи_робочий)), (СКЛАДАННЯ,)),
     Слово("T6-3.4a", "She refused a print: for interest use two or three solid colour blocks from her palette "
           "instead, not a quieter version of that print.", _відмовилась_від_рисунка),
+    Слово("T6-3.4a.first", "If prints are new to her or she hesitates: start with a small stripe or dot as one layer, the rest "
+          "plain.", _просить_рисунок, (СКЛАДАННЯ,)),
 )
 
 ПОЗНАЧКИ = (
