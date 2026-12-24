@@ -37,7 +37,7 @@ class Назва(unittest.TestCase):
             self.assertEqual((len(форми), all(форми)), (6, True), слово)
 
     def test_колір_узгоджено_з_видом(self):
-        н = _назва("c base, main, blue, blue, dark, clear, cool: deep blue\nplace top | kind shirt")
+        н = _назва("c base, main, blue, blue, medium, clear, cool: deep blue\nplace top | kind shirt")
         self.assertEqual((н["н"], н["р"], н["з"], н["о"]),
                          ("синя сорочка", "синьої сорочки", "синю сорочку", "синьою сорочкою"))
         self.assertEqual(_назва("c base, main, black, black: black\nplace bottom | kind trousers")["р"], "чорних штанів")
@@ -55,7 +55,20 @@ class Назва(unittest.TestCase):
 
     def test_колір_поза_переліком_зветься_родиною(self):
         річ = _річ("c base, main, other: oxblood, red, dark: oxblood\nplace top | kind shirt")
-        self.assertEqual((назва_речі.назва(річ)["н"], факти_речі.кольори(річ)), ("червона сорочка", "червоний"))
+        self.assertEqual((назва_речі.назва(річ)["н"], факти_речі.кольори(річ)), ("темно-червона сорочка", "темно-червоний"))
+
+    def test_світлоту_каже_назва_коли_слово_кольору_її_не_каже(self):
+        """Перша сцена за новим записом (#5652): графітове пальто картка звала «сірим»."""
+        for барва, назва in (("grey, grey, very dark", "темно-сіре"), ("blue, blue, dark", "темно-синє"),
+                             ("grey, grey, light", "світло-сіре"), ("blue, blue, light", "блакитне"),
+                             ("grey, grey, medium / dark", "сіре"), ("beige, beige, light", "бежеве"),
+                             ("navy, blue, very dark", "темно-синє"), ("chocolate, brown, dark", "шоколадне"),
+                             ("black, black, very dark", "чорне")):
+            річ = _річ(f"c base, main, {барва}, ?, neutral: проба\nplace outer layer | kind coat")
+            self.assertEqual(назва_речі.назва(річ)["н"], f"{назва} пальто", барва)
+            self.assertEqual(факти_речі.кольори(річ), назва_речі.колір(річ), барва)
+        графіт = _річ("c base, main, grey, grey, very dark, ?, neutral: graphite\nplace outer layer | kind coat")
+        self.assertFalse(річ_гардероба._колір_не_той(графіт, "сірий"))
 
     def test_колір_речі_каже_основа(self):
         рядки = ("c sole, main, white, white: white\nc pattern, noticeable, red, red: red letters\n"
@@ -86,8 +99,8 @@ class Назва(unittest.TestCase):
         self.assertEqual(комплект("grey"), "сірий комплект зі светра й легінсів")
         self.assertEqual(комплект("black"), "комплект зі светра й легінсів")
 
-    def test_назви_340_записів_ті_самі_що_за_українським_записом(self):
-        """`назви_340.json` — назви, які код давав цим речам, доки запис був українською (редакція 5)."""
+    def test_назви_340_записів_проб(self):
+        """`назви_340.json` — назви, які код дає речам проб: нове правило назви видно на кожній із них."""
         for файл, назви in json.loads((_ПРОБА / "назви_340.json").read_text(encoding="utf-8")).items():
             записи = json.loads((_ПРОБА / файл).read_text(encoding="utf-8"))
             self.assertEqual({н: назва_речі.назва(прочитати(р["запис"], РЕДАКЦІЇ[файл]))["н"] for н, р in записи.items()},
@@ -188,10 +201,10 @@ class Картка(unittest.TestCase):
 
     def test_назва_й_вигляд_зі_слів_запису(self):
         сукня = Річ("с", "сукня", запис=_проба("338"))
-        self.assertEqual(картка.назва_на_картці(сукня), "синя сукня в горох")
+        self.assertEqual(картка.назва_на_картці(сукня), "темно-синя сукня в горох")
         межа, факти = self._межа(ситуація.порожня("2026-12-23"), р1=сукня)
         self.assertEqual((факти["р1"]["label"], факти["р1"]["forms"]["з"], факти["р1"]["color"]),
-                         ("синя сукня в горох", "синю сукню в горох", "синій, білий"))
+                         ("темно-синя сукня в горох", "темно-синю сукню в горох", "темно-синій, білий"))
         self.assertNotIn("material", факти["р1"])     # погоди в її дні нема
         вигляд = {межа.факти[н]["field"]: межа.факти[н]["value"] for н in межа.вигляд}
         self.assertEqual({п: вигляд[п] for п in ("cut", "length")}, факти_речі.силует(сукня.запис))
