@@ -72,7 +72,7 @@ if ($TestMode -eq 'schedule') {
     function Get-GpuLoad { [pscustomobject]@{ Reason = '' } }
     function Get-Markers {
         foreach ($slug in @('gpu', 'cpu')) {
-            $model = $(if ($Lane -eq 'claude') { 'cc-claude-sonnet-5-5-medium' } else { 'gpt-test' })
+            $model = $(if ($Lane -eq 'claude') { 'cc-claude-sonnet-5-6-medium' } else { 'gpt-test' })
             [pscustomobject]@{ Valid=$true; Lane=$Lane; Ref=$slug; Name="gemini-queue/$slug/$model/1"; Slug=$slug;
                 Model=$model; Sha=('a' * 40); Time=[DateTimeOffset]::UtcNow.ToUnixTimeSeconds(); Gpu=($slug -eq 'gpu');
                 Prio=1; Deadline=''; N='1'; Cond=''; Seen=0 }

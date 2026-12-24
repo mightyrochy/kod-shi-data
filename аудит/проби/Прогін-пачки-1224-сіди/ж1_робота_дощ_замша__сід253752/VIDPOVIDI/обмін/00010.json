@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Trench coat: straight, softly belted, just below the knee, deep navy (#1F2A44), water-repellent cotton blend with a hood\\nFine-knit sweater: slim but not tight, crew neck, hip length, soft ivory (#EFE8DA), merino wool\\nBlazer: single-breasted, lightly structured, hip length, charcoal (#3A3D42), wool blend\\nTrousers: straight leg, mid-rise, ending at the ankle so the hems stay clear of puddles, charcoal (#3A3D42), wool blend\\nBoots: your suede boots, in their own color, suede, treated with a water-repellent suede spray before you leave\\nBag: structured shoulder bag with a zip top, medium size, dark burgundy (#5A1F2B), coated leather\\nUmbrella: compact, windproof frame, dark burgundy (#5A1F2B), water-repellent polyester\\nEarrings: small hoops, close to the ear, silver tone (#C0C0C0), polished metal\\n\\nThe charcoal blazer and trousers read as one polished line for work, while the ivory knit brightens the area near your face. The hooded trench and umbrella keep you covered on the walk, and the ankle-length hems won't soak up water or rub wet against your boots. Deep, calm colors leave room for your boots whatever their shade, and the burgundy adds a warm accent on a grey winter day. Spray the suede ahead of time and let it dry fully, and if you can, keep a spare pair of shoes at work in case the boots get soaked.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"темно-синій тренч з капюшоном\\\",\\\"details\\\":\\\"прямий, з м'яким поясом, трохи нижче коліна, водовідштовхувальна бавовняна суміш\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"молочний тонкий светр\\\",\\\"details\\\":\\\"прилеглий, але не тісний, круглий виріз, до стегон, мериносова вовна\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#EFE8DA\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"графітовий піджак\\\",\\\"details\\\":\\\"однобортний, злегка структурований, до стегон, вовняна суміш\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#3A3D42\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"графітові прямі штани\\\",\\\"details\\\":\\\"прямі, середня посадка, до щиколотки, вовняна суміш\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#3A3D42\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"замшеві черевики\\\",\\\"details\\\":\\\"замша, оброблена водовідштовхувальним спреєм\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"бордова структурована сумка\\\",\\\"details\\\":\\\"на плече, з блискавкою зверху, середнього розміру, шкіра з покриттям\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#5A1F2B\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"бордова компактна парасоля\\\",\\\"details\\\":\\\"з вітростійким каркасом, водовідштовхувальний поліестер\\\",\\\"slot\\\":\\\"accessory\\\",\\\"color_hex\\\":\\\"#5A1F2B\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"сріблясті маленькі сережки-кільця\\\",\\\"details\\\":\\\"близько до вуха, полірований метал\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C0C0C0\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2305,\"output_tokens\":590},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.122
+ }
+}
