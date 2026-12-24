@@ -121,3 +121,7 @@ function датаСловамиП(час){
   const рік = д.getFullYear() === new Date().getFullYear() ? {} : {year: 'numeric'};
   return д.toLocaleDateString('uk-UA', {day: 'numeric', month: 'long', ...рік}).replace(/\s*р\.$/, '');
 }
+function годинаСловамиП(час){
+  const т = String(час || ''), д = new Date(т);
+  return !т.includes('T') || isNaN(д) ? '' : д.toLocaleTimeString('uk-UA', {hour: '2-digit', minute: '2-digit'});
+}

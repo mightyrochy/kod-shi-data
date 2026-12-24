@@ -91,7 +91,8 @@ class ВидимоРізні(unittest.TestCase):
                             or len(акценти) > 1 and (None in акценти or розрізнити(*акценти)), (хто, а, б))
 
     def test_карі_очі_й_каштанове_волосся(self):
-        """З лічбою каталогу й без неї: основа — від волосся, сірої нема, акцент на ній — помаранчевий, сусід карих очей."""
+        """З лічбою каталогу й без неї: основа — від волосся, сірої нема, акцент на ній — сусід карих очей: помаранчевий, а
+        срібній — рожевий: руде — тепла версія червоної (т2 §3)."""
         for драп, лічба in itertools.product(({}, {"метал": "золото"}, {"метал": "срібло"}), (True, False)):
             готові = self.готові(self.КАРООКА, драп) if лічба else палітри(профіль(self.КАРООКА, драп))["готові"]
             self.assertGreaterEqual(len(готові), 3, (драп, лічба))
@@ -99,7 +100,8 @@ class ВидимоРізні(unittest.TestCase):
             склади = [кольори(г) for г in готові]
             self.assertFalse({к["основа"] for к in склади} & кс.СІРИЙ_РЯД, (драп, лічба))
             self.assertEqual(склади[0]["основа"], "moderate_yellowish_brown", (драп, лічба))
-            self.assertEqual(кс.назва_барви(склади[0]["акцент"]), "orange", (драп, лічба))
+            сусід = "pink" if драп.get("метал") == "срібло" else "orange"
+            self.assertEqual(кс.назва_барви(склади[0]["акцент"]), сусід, (драп, лічба))
             акценти = [к["акцент"] for к in склади if "акцент" in к]
             self.assertEqual(len(акценти), len(set(акценти)))
 
@@ -158,12 +160,13 @@ class ВидимоРізні(unittest.TestCase):
         self.assertGreater(звірено, 60)
 
     def test_без_акценту_не_лишається_жодна(self):
-        """Вікна її барв не лишили видимого акценту жодній схемі: акцент — найближчий видимий поза ними, і про це сказано."""
-        жінка = {**self.КАРООКА, "skin_depth": "deep", "hair_depth": "mid_light", "eye_family": "olive",
+        """Очей не прочитано, і вікна її барв не лишили видимого акценту жодній схемі: акцент — найближчий видимий поза
+        ними, і про це сказано."""
+        жінка = {**self.КАРООКА, "skin_depth": "deep", "hair_depth": "mid_light", "eye_family": None,
                  "eye_depth": "light", "clarity": "clear"}
         готові = self.готові(жінка, {"метал": "золото"})
         self.різні(готові, жінка)
-        self.assertEqual([кольори(г).get("акцент") is None for г in готові], [True, True, False])
+        self.assertEqual([кольори(г).get("акцент") is None for г in готові], [True, False])
         self.assertIn("palette_accent_away_from_face", {ч["код"] for ч in готові[-1]["чому"]})
         with з_каталогом(self.лічба):
             взята = палітри(профіль(жінка, {"метал": "золото"}), готові[-1]["вибір"])["взята"]
@@ -212,7 +215,7 @@ class ПалітраЇї(unittest.TestCase):
         самі = [{frozenset(кольори(п).items()) for п in в["готові"]} for в in (одна, друга)]
         self.assertFalse(самі[0] & самі[1])
         for в, сім_я, метал, основа in ((одна, "blue", "gold", "palette_base_echoes_hair"),
-                                        (друга, "orange", "silver", "palette_base_echoes_hair")):
+                                        (друга, "red", "silver", "palette_base_echoes_hair")):
             перша = в["готові"][0]
             self.assertEqual(перша["вибір"]["сім_я_акценту"], сім_я)
             self.assertEqual(знання_про_неї(в)["метал"], метал)
