@@ -981,12 +981,14 @@ def _опис_keep_by():
     "goal_zone_only": "conceal concerns the named zones, not the entire outfit: the outfit-wide goal comes "
                       "from the weights or the system default (values: zones, goal)",
     # ── портрет, з якого кольори не читаються (П-4, `міст_вхід.ПРИЧИНИ_ПОРТРЕТА`) ─────
-    "portrait_black_white": "the photo is black-and-white or under a heavy filter: it carries no true colours",
-    "portrait_face_small": "the face is so small in the photo that the colour of her skin, hair or eyes cannot be "
-                           "made out: a photo taken closer makes them readable",
-    "portrait_eyes_hidden": "the eyes are covered by glasses or hair, or squinted",
-    "portrait_coloured_light": "the photo has coloured light (stage, neon) that tints the skin",
-    "portrait_overexposed": "the photo is overexposed: the skin is blown out to white",
+    "portrait_black_white": "the photo is black-and-white: it carries no colours",
+    "portrait_heavy_filter": "a filter on the photo has replaced the true colours",
+    "portrait_face_small": "the face is so small in the photo that no colour of hers can be made out: a photo taken "
+                           "closer makes them readable",
+    "portrait_coloured_light": "coloured light in the photo tints the skin and hair",
+    "portrait_overexposed": "the photo is overexposed: the skin and hair are blown out to white",
+    "portrait_too_dark": "the photo is too dark: no colour of hers can be made out",
+    "portrait_no_face": "there is no face in the photo",
     # ── схеми палітри: що це за хід ──────────────────────────────────────────
     "scheme_tonal": "one tone on all items, with small steps of lightness",
     "scheme_analogous": "neighbouring hues of the colour wheel",

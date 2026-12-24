@@ -12,6 +12,22 @@ class НазваЗМалюнком(TestCase):
                          "pattern what stripe; where all over\nc base, main, black, black: black")
         self.assertEqual(назва_речі.назва(річ.запис)["н"], "чорна сукня в клітинку")
 
+    def test_рисунок_тон_у_тон_назви_не_дає(self):
+        """Берет ж-07689: тиснення під крокодила звалось «анімалістичним принтом», і примірка малювала тигра."""
+        берет = ("place headwear | kind beret\nmaterial leather; where outside\nsurface embossed | shine amount shiny\n"
+                 "pattern animal skin; name tonal dark green embossed reptile scales; size small; contrast quiet; where all over\n"
+                 "c base, main, dark green, green, dark, muted, cool: bottle green")
+        self.assertEqual(назва_речі.назва(річ_запису(берет).запис)["н"], "темно-зелений глянцевий берет")
+        сукня = ("place dress | kind dress\npattern floral; size small; contrast quiet; where all over\n"
+                 "c base, main, white, white, very light: white")
+        for рядок, назва in (("", "біла сукня"),
+                             ("\nc pattern, noticeable, white, white, light: cream", "біла сукня"),
+                             ("\nc pattern, noticeable, pink, pink, light: blush", "біла сукня з квітковим візерунком")):
+            with self.subTest(рядок):
+                self.assertEqual(назва_речі.назва(річ_запису(сукня + рядок).запис)["н"], назва)
+        крапка = сукня.replace("small; contrast quiet", "barely visible; contrast sharp")
+        self.assertEqual(назва_речі.назва(річ_запису(крапка).запис)["н"], "біла сукня")
+
     def test_доповнення_з_каталогу_зветься_з_запису_з_відмінками(self):
         шкарпетки = рядок_запису("ш", "place hosiery | kind socks\nc base, main, black, black: black",
                                  url="https://example.org/1")
