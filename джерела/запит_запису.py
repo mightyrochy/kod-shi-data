@@ -29,7 +29,8 @@ _РОЗДІЛИТИ = "\n\n"
            "word. A photo stands in the wrong place — write in full the `photos` lines of every colour where it should and "
            "should not be, and the line `other photos`. Do not repeat the rest.")
 
-_ЇЇ_РІЧ = "This item is from the woman's own wardrobe: there are no shop's words, she named it herself."
+_ЇЇ_РІЧ = ("This item is from the woman's own wardrobe: there are no shop's words, she named it herself. If her photos do not "
+           "show it, say so in the `photos show` line, then write what her words say about the item or directly imply.")
 _БЕЗ_ФОТО = "There are no photos. Write what the words say about the item or directly imply, and \"?\" for the other questions."
 
 
