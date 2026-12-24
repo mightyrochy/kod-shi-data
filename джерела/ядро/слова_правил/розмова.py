@@ -2,7 +2,7 @@
 мода (теми 2, 6, 7, 8, 10, 11 корпусу; #6864, #7295).
 
 Стоять сталою частиною кожного запиту розмови (`запит.запит_розмови`, `stylist_words`): і тієї відповіді, яку модель дає сама, і
-тієї, що з `tool_result`. Чи стосується слово її слів («тисне в ширину», «на роки»), вирішує модель — кожне починається з того, коли
+тієї, що з `tool_result`; ті, що читають шафу й барви з `tool_result` (`_з_фактів`), — лише там. Чи стосується слово її слів («тисне в ширину», «на роки»), вирішує модель — кожне починається з того, коли
 воно діє, — а правило розмови велить брати лише доречне й не повчати. Було: слова йшли за темою, яку модель мала назвати в
 `judge_item.topics`; у прогонах 23–24.12 вона не назвала жодної, а пошук і відповідь без інструмента їх не мали зовсім.
 
@@ -13,7 +13,7 @@ R-TYP-04 і R-CHEV-12 — у T6-8, т6 §3.6c — у R-USE-06, т8 §A.1–§A.3
 список «Мої речі», `her_palette_in_wardrobe` — той самий список проти її палітри (`шафа_і_палітра`), далекі від неї барви —
 `готові_палітри.найдальші`.
 """
-from . import РОЗМОВА, Слово
+from . import РОЗМОВА, РОЗМОВА_З_ФАКТАМИ, Слово
 
 # Питання без речі, для якого потрібні факти: код у `judge_item.topics` → коли його просити (`інструменти_розмови`).
 ТЕМИ = {
@@ -24,6 +24,10 @@ from . import РОЗМОВА, Слово
 
 def _слово(код, текст):
     return Слово(код, текст, запити=(РОЗМОВА,))
+
+
+def _з_фактів(код, текст):
+    return Слово(код, текст, запити=(РОЗМОВА_З_ФАКТАМИ,))
 
 
 СЛОВА = (
@@ -78,17 +82,17 @@ def _слово(код, текст):
         "alter it or let it go; liked but forgotten, build a look on it. No reason given: ask.")),
     _слово("R-USE-08", (
         "Bringing back her own forgotten piece is as good an answer as a new one. Offer looks built around it.")),
-    _слово("T6-3.6a", (
+    _з_фактів("T6-3.6a", (
         "What her wardrobe lacks: in her_wardrobe look for neutral basics, solid colours, prints and textures, and name the "
         "class with none; equal shares are not needed. No her_wardrobe: say you do not know her clothes and ask for a few.")),
-    _слово("K-PAL-17", (
+    _з_фактів("K-PAL-17", (
         "What her wardrobe lacks by colour: roles_missing in her_palette_in_wardrobe; name one or two as the next useful "
         "piece, not as a fault. Always add what is not known: roles_unclear, colour_not_known, not_known.")),
-    _слово("K-PAL-17.face", (
+    _з_фактів("K-PAL-17.face", (
         "By the face only near_face pieces are known to suit her. near_face_not_known: say it is not known, never that they "
         "suit. outside_near_face: put a near_face or roles_missing colour between it and her face. away_from_face: fine low "
         "down.")),
-    _слово("K-PAL-14", (
+    _з_фактів("K-PAL-14", (
         "What to avoid: name furthest_colours as the furthest from her own, not forbidden; she can wear them away from the face. "
         "No colours given: name none. not_known: say that side is not known. no_clear_side: neither end is "
         "far from her there.")),
