@@ -1870,6 +1870,19 @@ class СудОднієїРечі(TestCase):
                          [("outerwear_not_warm", "репліка")])
         self.assertFalse(суд.потребує_ремонту(вирок))
 
+    def test_шар_під_теплим_пальтом_сам_не_замалий(self):
+        """Кардиган під пальтом, що день тримає, залегким не звемо: тепло несе образ. Без такого пальта — звемо."""
+        def легкі(*записи):
+            речі = {ід: replace(річ.читати(_запис(ід, "верхній_шар", запис=збережений(з))), чия="моя") for ід, з in записи}
+            заяви = суд.судити_фото(речі, ситуації.ситуація("с8"), {}).заяви
+            return [ід for з in заяви if з.код == "outerwear_not_warm" for ід in з.речі]
+
+        кардиган = ("knit", "place outer layer | kind cardigan | warms slightly")
+        пальто = "place outer layer | kind coat | closure front single-breasted | warms "
+        self.assertEqual(легкі(кардиган), ["knit"])
+        self.assertEqual(легкі(кардиган, ("coat", пальто + "strongly")), [])
+        self.assertEqual(легкі(кардиган, ("coat", пальто + "slightly")), ["knit", "coat"])
+
     def test_збої(self):
         """Інша версія дня — застарілий суд; виняток емітента — «суд не відбувся» з річчю в полі."""
         пальто = річ.читати(self.рядки[1])
