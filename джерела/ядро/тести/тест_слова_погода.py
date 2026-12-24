@@ -197,10 +197,18 @@ class СловаХолоду(unittest.TestCase):
         self.assertNotIn("K-OUT-20", _коди(_день("cold"), self.ПАЛЬТО))
 
     def test_вітер_лише_коли_вона_сказала(self):
-        дублянка, продуває = (річ_запису(f"place outer layer | kind coat | material shearling; where outside | wind {в}")
-                              for в in ("protects", "lets through"))
+        """K-OUT-24: «шкіра стримує вітер, утеплювач гріє» — лише про справжню шкіру з овчиною чи хутром усередині."""
+        def шар(вид="coat", зовні="suede", всередині="shearling", походження="natural", вітер="protects"):
+            return річ_запису(f"place outer layer | kind {вид} | material {зовні}; where outside | material {всередині}; where inside | "
+                              f"origin {зовні} {походження} | origin {всередині} {походження} | wind {вітер}")
+
+        дублянка, продуває = шар(), шар(вітер="lets through")
         self.assertIn("K-OUT-24", _коди(_день("frost", смуга_вітру="strong"), дублянка))
-        self.assertIn("K-OUT-24", _коди(_день("frost", смуга_вітру="strong"), річ_запису("place outer layer | kind shearling coat")))
+        for назва, інша in (("штучна", шар("shearling coat", всередині="fur", походження="artificial")),
+                            ("технічна", шар("shearling coat", "technical sports")),
+                            ("жилет", шар("vest")), ("без матеріалів", річ_запису("place outer layer | kind shearling coat"))):
+            with self.subTest(назва):
+                self.assertNotIn("K-OUT-24", _коди(_день("frost", смуга_вітру="strong"), інша))
         self.assertNotIn("K-OUT-24", _коди(_день("frost", смуга_вітру="strong"), продуває))
         self.assertNotIn("K-OUT-24", _коди(_день("frost"), дублянка))
         self.assertNotIn("K-OUT-24", _коди(_день("warm", смуга_вітру="strong"), дублянка))
@@ -228,6 +236,12 @@ class СловаХолоду(unittest.TestCase):
                 self.assertNotIn("K-WEA-08.wet", _коди(дощ, витримає, вид="опис"))
                 self.assertNotIn("K-WEA-08.wet", _коди(сухо, псується, вид="опис"))
         self.assertNotIn("K-WEA-08.wet", _коди(дощ, _річ("сумка", "rain and snow gets ruined"), вид="опис"))
+        # «фетр боїться дощу» — про капелюх із фетру, хоч би запис і казав «витримає»; про фетрове пальто — ні
+        for слот, матеріал, псується in (("головний_убір", "other: wool felt", True), ("головний_убір", "sweater knit", False),
+                                         ("шарф", "other: felted knit", False)):
+            with self.subTest(слот, матеріал=матеріал):
+                річ = _річ(слот, f"material {матеріал}; where outside | rain and snow withstands")
+                self.assertEqual("K-WEA-08.wet" in _коди(дощ, річ, вид="опис"), псується)
 
     def test_обсяг_слів_погоди_звичайного_дня(self):
         з_погоди = {с.код for с in слова_правил.ЧАСТИНИ["погода"].СЛОВА}

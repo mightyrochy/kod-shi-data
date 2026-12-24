@@ -141,6 +141,11 @@ def _висока_стійка(річ):
     return певно(річ, "collar.type", "stand", "turtleneck") and певно(річ, "collar.height", "to chin")
 
 
+def _подовжує_шию(річ):
+    """K-OUT-13: комір-стійка; K-OUT-12: поли, що сходяться нижче грудей, — глибокий V."""
+    return певно(річ, "collar.type", "stand") or запис(річ)["closure.top point"].від("under bust") is True
+
+
 def _стьобане(річ):
     return певно(річ, "surface", *_СТЬОБАНА)
 
@@ -259,20 +264,27 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
           "visible collar or an open front.", усі(_М_ЯКО, _ДОВГЕ_ГЛАДКЕ), (РЕМОНТ,)),
     Слово("K-OUT-10-CARD", "A long plain single-breasted coat worn closed can look like one heavy block: advise wearing it open.",
           усі(_М_ЯКО, _ДОВГЕ_ГЛАДКЕ), (ОПИС,)),
-    Слово("K-OUT-10.cold", "This long plain coat closed can look like one heavy block: break it with a scarf or a visible "
-          "collar.", усі(_ХОЛОД, _ДОВГЕ_ГЛАДКЕ), (РЕМОНТ,)),
-    Слово("K-OUT-11", "The hem under her own coat cuts the line. Before replacing anything, change how the coat is worn: open, "
-          "or belted tightly at the waist.", усі(_М_ЯКО, _свій_шар_сперечається), (РЕМОНТ,)),
-    Слово("K-OUT-11.cold", "The hem under her own coat cuts the line. Before replacing anything, belt the coat tightly at the "
-          "waist; it stays closed in the cold.", усі(_ХОЛОД, _свій_шар_сперечається), (РЕМОНТ,)),
+    # У холод пальто застебнуте, тож шарф чи комір називають ще до складання: у пулі шарфи є, і їхня присутність слова не знімає.
+    Слово("K-OUT-10.cold-COMPOSE", "A long plain coat closed can look like one heavy block: break it with a scarf or a visible "
+          "collar.", усі(_ХОЛОД, _шар(_довге_гладке)), (СКЛАДАННЯ,)),
+    Слово("K-OUT-10.cold", "This long plain coat closed can look like one heavy block: break it with a scarf or a "
+          "visible collar.", усі(_ХОЛОД, _ДОВГЕ_ГЛАДКЕ), (РЕМОНТ,)),
+    # Пальто лишається, міняється носіння: тож слово дістає й картка.
+    Слово("K-OUT-11", "The hem under her own coat cuts the line: keep the coat, worn open or belted tightly at the waist.",
+          усі(_М_ЯКО, _свій_шар_сперечається), (РЕМОНТ, ОПИС)),
+    Слово("K-OUT-11.cold", "The hem under her own coat cuts the line: keep the coat, closed and belted tightly at the waist.",
+          усі(_ХОЛОД, _свій_шар_сперечається), (РЕМОНТ,)),
+    Слово("K-OUT-11.cold-CARD", "The hem under her own coat cuts the line: advise belting it tightly at the waist, closed.",
+          усі(_ХОЛОД, _свій_шар_сперечається, будь(є("пояс"), _шар(lambda р: _є_пояс(р) is True))), (ОПИС,)),
     Слово("K-OUT-13", "The high collar of this outer layer already shields the neck from the wind: close it to the top, and "
           "skip the scarf or keep it thin.",
           усі(_вітер, _шар(_висока_стійка)), (РЕМОНТ, ОПИС)),
     # Вітер день знає лише з її слів: без нього кажемо м'якше. Подовження — лише за її метою і не проти грудей (K-OUT-12).
     Слово("K-OUT-13.calm", "This high collar covers the neck: a scarf is optional.",
           усі(_ХОЛОД, не(_вітер), _шар(_висока_стійка)), (ОПИС,)),
-    Слово("K-OUT-13.longer", "She wants a longer line: a stand collar lengthens the neck.",
-          усі(_хоче_довшої_лінії, _шар(lambda р: певно(р, "collar.type", "stand"))), (СКЛАДАННЯ, ОПИС)),
+    # Друге — вихід «шия» з K-OUT-12: глибший V відкриває й подовжує її.
+    Слово("K-OUT-13.longer", "She wants a longer line: a stand collar or a deep open V lengthens the neck.",
+          усі(_хоче_довшої_лінії, _шар(_подовжує_шию)), (СКЛАДАННЯ, ОПИС)),
     Слово("K-OUT-19", "Knot the trench belt rather than buckling it; worn open, tie it at the back.",
           усі(_М_ЯКО, _шар(_плащ_із_пряжкою)), (ОПИС,)),
     Слово("K-OUT-19.cold", "Knot the trench belt rather than buckling it.", усі(_ХОЛОД, _шар(_плащ_із_пряжкою)), (ОПИС,)),

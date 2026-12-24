@@ -2734,6 +2734,8 @@ def _опис_keep_by():
     "no_rain_layer_on_rainy_day": "the day has wet precipitation, and no outer layer in the outfit keeps water out: "
                                   "each of them gets wet by its record (values: precipitation — the "
                                   "precipitation code, outer_moisture — no)",
+    "outer_layer_soaks_in_rain": "this outer layer lets the wet through today and dries unharmed: an umbrella or a raincoat "
+                                 "goes with it (values: precipitation — the precipitation code)",
     "possible_rain_no_rain_layer": "rain is only possible, and no outer layer of the look keeps it off (values: "
                                    "precipitation — the precipitation code)",
     "smooth_protected_leather_or_rubber_or_treat": "replace it with smooth protected leather or rubber, or "

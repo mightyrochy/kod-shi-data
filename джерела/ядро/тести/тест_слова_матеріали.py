@@ -143,6 +143,18 @@ class СловаМатеріалів(unittest.TestCase):
         self.assertNotIn("T3-17.asked", _коди(зі_словами(буденний, "weather")))
         self.assertNotIn("T3-17.asked", _коди(буденний))
         self.assertNotIn("T3-17.asked", _коди(зі_словами(self.мороз, "other")), "робочий день має T3-17")
+        # пряме прохання дістає не менше порад, ніж день без нього, і ремонт теж
+        прохання = _слово(зі_словами(буденний, "other"), "T3-17.asked")
+        for порада in ("a matte or deep surface and a complex shade", "simple construction", "fit at the shoulder"):
+            self.assertIn(порада, прохання)
+        self.assertIn("T3-17.asked", _коди(зі_словами(буденний, "other"), вид="ремонт"))
+
+    def test_хитка_відповідь_картки(self):
+        """т9 §1.5: на футболці, світшоті, светрі й пальті силу голосу й рельєф прочитано найменш певно."""
+        for вид, є in (("sweatshirt", True), ("coat", True), ("dress", False), ("sandals", False)):
+            with self.subTest(вид):
+                self.assertEqual("T9-5" in _коди(self.мороз, річ_запису(f"place top | kind {вид}"), вид="опис"), є)
+        self.assertNotIn("T9-5", _коди(self.мороз, річ_запису("place top | kind sweatshirt")), "лише картці")
 
     def test_просить_рисунка(self):
         """т6 §3.4: перша сходинка — дрібне одним шаром; лише тій, що сама просить рисунка."""

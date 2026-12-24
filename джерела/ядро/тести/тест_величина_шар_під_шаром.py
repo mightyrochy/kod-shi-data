@@ -107,6 +107,17 @@ class Товщина(TestCase):
                 self.assertEqual("thick_layer_under_thin_outer" in заяви, є)
                 self.assertEqual(стани["K-CRA-06"]["стан"], стан)
 
+    def test_середнє_чи_грубе_під_шаром_що_грубого_не_вміщає(self):
+        """K-CRA-06: товщина на межі, та запис шару каже, що грубий светр під нього не влазить, — зауваження."""
+        for шару, вміщає, є, стан in (("medium", "thin top", True, "суджено"), ("medium", "", False, "немає_входу"),
+                                      ("medium", "chunky sweater", False, "немає_входу"),
+                                      ("medium", "thin top / chunky sweater", False, "немає_входу"),
+                                      ("medium / thick", "thin top", False, "немає_входу")):
+            with self.subTest(шар=шару, вміщає=вміщає):
+                заяви, стани = _заяви([_пальто(fit="top loose", thickness=шару, fits_under=вміщає),
+                                       _верх(fit="top straight", thickness="medium / thick")])
+                self.assertEqual(("thick_layer_under_thin_outer" in заяви, стани["K-CRA-06"]["стан"]), (є, стан))
+
     def test_плащ_сам_просить_теплого_шару(self):
         """K-OUT-20 радить теплу річ під плащову оболонку, тож за неї не дорікаємо."""
         плащ = _пальто(fit="top loose", thickness="thin", material="raincoat fabric; where outside")

@@ -18,6 +18,7 @@ from . import ВИБІР, ОПИС, РЕМОНТ, РОЗМОВА, СКЛАДАН
 _ЗИМОВІ = ("tweed", "velvet", "flannel")
 _ПАЛЬТОВІ = ("wool coating", "wool suiting", "tweed", "boucle", "flannel")
 _ВОВНИ = 60   # K-OUT-18, «щонайменше 60–70 %»
+_СХОЖІ_МІЖ_СОБОЮ = ("t-shirt", "long-sleeve tee", "sweatshirt", "hoodie", "sweater", "coat")   # т9 §1.5
 _ТЕПЛІ_СМУГИ, _ХОЛОДНІ_СМУГИ = ("hot", "warm"), ("cold", "frost", "deep_frost")
 
 
@@ -99,10 +100,19 @@ def _охайність(д):
     return f"Take clean finish and simple construction{решта}; shoes and bag as well kept as the clothes."
 
 
+def _просить_дорого(д):
+    return f"If she asks to look expensive: {_охайність(д)[5:-1]}; fit at the shoulder."
+
+
 def _сказала_інше(д, _речі):
     """Її слова, які день не має куди записати (`other` опису): «хочу виглядати дорого» лежить саме там."""
     опис = getattr(д.ситуація, "сказала", {}).get("опис_дня")
     return any(isinstance(р, dict) and р.get("про") == "other" for р in умови._значення(опис))
+
+
+def _хитка_назва(_д, речі):
+    """т9 §1.5: речі, які на фото між собою найменше різняться, тож і прочитані вони найменш певно."""
+    return any(умови.певно(р, "kind", *_СХОЖІ_МІЖ_СОБОЮ) for р in речі)
 
 
 def _просить_рисунок(д, _речі):
@@ -165,8 +175,9 @@ def _тихий_рисунок(д, річ):
           запити=(РОЗМОВА,), теми=("buying",)),
     Слово("T3-17",
           _охайність, _ошатний_чи_робочий),
-    Слово("T3-17.asked", "If she asks to look expensive: clean finish, simple construction, shoes and bag as well kept as the "
-          "clothes.", умови.усі(_сказала_інше, умови.не(_ошатний_чи_робочий)), (СКЛАДАННЯ,)),
+    Слово("T3-17.asked", _просить_дорого, умови.усі(_сказала_інше, умови.не(_ошатний_чи_робочий)), (СКЛАДАННЯ, РЕМОНТ)),
+    Слово("T9-5", "Presence and relief are read unevenly on a tee, sweatshirt, jumper or coat: word a reason resting on them "
+          "alone as an impression.", _хитка_назва, (ОПИС,)),
     Слово("T6-3.4a", "She refused a print: for interest use two or three solid colour blocks from her palette "
           "instead, not a quieter version of that print.", _відмовилась_від_рисунка),
     Слово("T6-3.4a.first", "If prints are new to her or she hesitates: start with a small stripe or dot as one layer, the rest "

@@ -9427,6 +9427,10 @@
           "description": "the day has wet precipitation, and no outer layer in the outfit keeps water out: each of them gets wet by its record (values: precipitation — the precipitation code, outer_moisture — no)"
          },
          {
+          "const": "outer_layer_soaks_in_rain",
+          "description": "this outer layer lets the wet through today and dries unharmed: an umbrella or a raincoat goes with it (values: precipitation — the precipitation code)"
+         },
+         {
           "const": "possible_rain_no_rain_layer",
           "description": "rain is only possible, and no outer layer of the look keeps it off (values: precipitation — the precipitation code)"
          },
