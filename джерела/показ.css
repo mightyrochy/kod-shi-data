@@ -1925,7 +1925,17 @@ html[data-pair-looks=product] .pair-app #картки .картка:has(>.кол
 }
 .pair-result-hero { width:100%; margin:0 0 14px; }
 .pair-app .pair-result-hero .pair-fitted { display:block; width:100%; height:auto; aspect-ratio:auto; padding:0; border:0; background:transparent; }
-.pair-app .pair-result-hero .pair-fitted>img { display:block; width:100%; height:auto; max-height:none; object-fit:contain; }
+.pair-app .pair-result-hero .pair-fitted>img { display:block; width:auto; max-width:100%; height:auto; max-height:max(46dvh,calc(100dvh - 420px)); margin:0 auto; object-fit:contain; }
+@media (min-width:1000px) { /* поруч із кадром є місце: речі стають збоку, а не під ним */
+  #mirror-look-sides:has(>.pair-result-hero .pair-fitted) { display:flow-root; }
+  #mirror-look-sides>.pair-result-hero:has(.pair-fitted) { float:left; width:min(44%,330px); margin-right:28px; }
+  .pair-app .pair-result-hero .pair-fitted>img { max-height:calc(100dvh - 270px); margin:0; }
+}
+/* кадр на весь екран (`pair-full`): вікно без полів, зверху лише назва й «закрити» */
+.studio-sheet:has(.pair-full) { width:100vw; max-width:100vw; height:100dvh; max-height:100dvh; margin:0; padding:10px 0 0; border:0; border-radius:0; box-sizing:border-box; }
+.studio-sheet:has(.pair-full) .studio-sheet-head { margin:0; padding:0 14px 8px; }
+.pair-full { display:block; width:100%; padding:0; border:0; background:none; }
+.pair-full>img { display:block; width:100%; height:calc(100dvh - 74px); object-fit:contain; }
 .pair-fitting-placeholder { background:var(--wash); border:1px solid var(--hair); padding:14px; text-align:center; }
 .pair-fitting-placeholder p { margin:12px 0; }
 .pair-result-record { display:flex; align-items:center; flex-wrap:wrap; gap:14px; padding:16px; background:var(--wash); }
