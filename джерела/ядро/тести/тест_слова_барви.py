@@ -356,7 +356,8 @@ class СловаБарв(unittest.TestCase):
 
     def test_пора_за_тональної_палітри_з_барвою(self):
         """K-COND-05: справжня готова палітра без акценту; ролей нема, тож K-COMP-03 пори не каже."""
-        жінка = {**СВІТЛА, "skin_depth": "mid_deep", "eye_family": "green", "eye_depth": "deep", "clarity": "mid_chroma"}
+        жінка = {**СВІТЛА, "skin_depth": "mid_deep", "hair_depth": "mid_light", "hair_tone": "copper",
+                 "eye_family": "green", "eye_depth": "deep", "clarity": "mid_chroma"}
         for пора, веде in (("autumn", "dark_yellowish_brown"), ("summer", "light_yellowish_brown")):
             with self.subTest(пора=пора):
                 день = _з_палітрою(жінка, пора, "тональна", слова=None)
