@@ -279,10 +279,12 @@ class ГотоваПалітраЦілою(unittest.TestCase):
                                                                 "драп_сирий": вхід["профіль"]["драп"]})))["готові"]
         промпт = json.loads(ВД.вибір_палітри(вв)["промпт"])
         self.assertGreaterEqual(len(екран), 3)
+        self.assertTrue(промпт["person"]["metal"] and промпт["person"]["suggested_white"])   # порада про неї, а не палітра
         for своя, її in zip(промпт["ready_palettes"], екран, strict=True):
             кольори = {к["роль"]: к["ключ"] for к in її["кольори"]}
-            self.assertEqual((своя["id"], своя["base"], своя.get("accent"), своя["metal"]),
-                             (її["ід"], кольори["основа"], кольори.get("акцент"), кольори["метал"]))
+            self.assertEqual((своя["id"], своя["base"], своя.get("accent")),
+                             (її["ід"], кольори["основа"], кольори.get("акцент")))
+            self.assertFalse({"white", "metal"} & set(своя))
             self.assertEqual([ч["code"] for ч in своя["why"]], [ч["код"] for ч in її["чому"]])
             self.assertLessEqual({ч["code"] for ч in своя["why"]}, set(промпт["ready_reasons"]))
 
