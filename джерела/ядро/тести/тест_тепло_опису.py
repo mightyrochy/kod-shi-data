@@ -86,9 +86,9 @@ class ТеплоОпису(TestCase):
             (_пальто("warms ?"), "unknown", {}),
             (_пальто("warms ?", наповнювач="down"), "unknown", {"insulation": "пух"}),
             (_пальто("warms moderately / well"), "unknown", {}),  # два сусідні слова — ще не слово про річ (#6352)
-            # стилістка чує «лише захист», а картка ще переказує тепло запису: факти картки веде #5653
+            # плащова оболонка, що сама лише захищає: картка каже те саме, що чує стилістка
             (_пальто("warms moderately\nmaterial raincoat fabric; where outside"), "shell only, no confirmed insulating function",
-             {"warmth": "помірно"}),
+             {"warmth": "захисний шар без підтвердженого тепла"}),
         )
         for запис, тепло_варіанта, очікувані in випадки:
             with self.subTest(запис=запис):
