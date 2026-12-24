@@ -43,9 +43,10 @@ Judge by the meaning of the code and by everything the description says. If the 
 
 Answer about the item described, not about what it is worn with. Several garments sold together as a set get one object each. One garment shown in several colours, or made of several parts or colours, is one object: take the colour the description names first."""
 
-_КРАМНИЦЯ = ("The name tells what the item is. The rest settles only what a photo does not show: the season, the insulation and "
-             "its filling, how the item fastens, a stated heel or bag size, whether it is made for swimming, sport or sleep. "
-             "Whatever can be seen, the colours above all, comes from the description.")
+_КРАМНИЦЯ = ("The name tells what the item is: when the description takes it for another item, follow the name. The rest "
+             "settles only what a photo does not show: the season, the insulation and its filling, how the item fastens, "
+             "a stated heel or bag size, whether it is made for swimming, sport or sleep. Whatever can be seen, the colours "
+             "above all, comes from the description.")
 
 _ЗІ_СЛІВ = """There is no photo of this item: the description is only what its owner said. Answer only what her words say or leave no doubt about; answer null to every other question, the colours too."""
 
