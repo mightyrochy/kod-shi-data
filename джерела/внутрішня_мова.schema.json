@@ -7,1518 +7,1518 @@
   "item_record": {
    "type": "object",
    "properties": {
-    "місце": {
+    "place": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "сукня",
-       "комбінезон",
-       "верх",
-       "низ",
-       "верхній шар",
-       "взуття",
-       "сумка",
-       "убір",
-       "шарф чи хустка",
-       "пояс",
-       "сережки",
-       "кольє",
-       "браслет",
-       "каблучка",
-       "брошка",
-       "волосся",
-       "рукавички",
-       "панчішне",
-       "окуляри",
-       "годинник",
-       "купальник",
-       "білизна й сон",
-       "комплект"
+       "dress",
+       "jumpsuit",
+       "top",
+       "bottom",
+       "outer layer",
+       "shoes",
+       "bag",
+       "headwear",
+       "scarf",
+       "belt",
+       "earrings",
+       "necklace",
+       "bracelet",
+       "ring",
+       "brooch",
+       "hair",
+       "gloves",
+       "hosiery",
+       "glasses",
+       "watch",
+       "swimwear",
+       "underwear and sleepwear",
+       "set"
       ]
      },
      "minItems": 1
     },
-    "вид": {
+    "kind": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "сукня",
-       "сарафан",
-       "сукня-сорочка",
-       "сукня-піджак",
-       "сукня-светр",
-       "сукня-футляр",
-       "сукня-комбінація",
-       "комбінезон",
-       "напівкомбінезон",
-       "футболка",
-       "поло",
-       "лонгслів",
-       "водолазка",
-       "майка",
-       "топ",
-       "корсет",
-       "боді",
-       "сорочка",
-       "блуза",
-       "туніка",
-       "светр",
-       "світшот",
-       "худі",
-       "джинси",
-       "штани",
-       "джогери",
-       "легінси",
-       "кюлоти",
-       "шорти",
-       "велосипедки",
-       "спідниця",
-       "спідниця-шорти",
-       "пальто",
-       "тренч",
-       "дощовик",
-       "пуховик",
-       "парка",
-       "шуба",
-       "дублянка",
-       "косуха",
-       "бомбер",
-       "джинсова куртка",
-       "вітровка",
-       "куртка",
-       "куртка-сорочка",
-       "жакет",
-       "кардиган",
-       "жилет",
-       "кімоно",
-       "накидка",
-       "туфлі",
-       "балетки",
-       "лофери",
-       "мокасини",
-       "оксфорди",
-       "монки",
-       "кросівки",
-       "кеди",
-       "еспадрилі",
-       "босоніжки",
-       "сандалі",
-       "мюлі",
-       "сабо",
-       "шльопанці",
-       "ботильйони",
-       "черевики",
-       "челсі",
-       "козаки",
-       "чоботи",
-       "ботфорти",
-       "уги",
-       "гумові чоботи",
-       "сумка",
-       "шопер",
-       "багет",
-       "хобо",
-       "торба-відро",
-       "портфель",
-       "клатч",
-       "поясна сумка",
-       "рюкзак",
-       "шапка",
-       "берет",
-       "капелюх",
-       "панама",
-       "балаклава",
-       "кепка",
-       "пов'язка",
-       "шарф",
-       "палантин",
-       "хустка",
-       "бандана",
-       "снуд",
-       "знімний комір",
-       "краватка",
-       "ремінь",
-       "пояс на зав'язку",
-       "пояс-корсет",
-       "пояс-ланцюжок",
-       "пусети",
-       "підвіски",
-       "кільця",
-       "кафи",
-       "ланцюжок",
-       "кулон",
-       "намисто",
-       "чокер",
-       "браслет-ланцюжок",
-       "жорсткий браслет",
-       "шнурок",
-       "браслет із намистин",
-       "каблучка",
-       "брошка",
-       "обруч",
-       "заколка",
-       "шпилька",
-       "резинка",
-       "стрічка",
-       "рукавички",
-       "рукавиці",
-       "мітенки",
-       "колготки",
-       "панчохи",
-       "шкарпетки",
-       "гольфи",
-       "окуляри",
-       "годинник",
-       "суцільний купальник",
-       "роздільний купальник",
-       "верх купальника",
-       "низ купальника",
-       "пляжна накидка",
-       "бюстгальтер",
-       "труси",
-       "комплект білизни",
-       "термобілизна",
-       "піжама",
-       "нічна сорочка",
-       "халат",
-       "брючний костюм",
-       "костюм зі спідницею",
-       "костюм із шортами",
-       "спортивний костюм",
-       "комплект"
+       "dress",
+       "sundress",
+       "shirt dress",
+       "blazer dress",
+       "sweater dress",
+       "sheath dress",
+       "slip dress",
+       "jumpsuit",
+       "dungarees",
+       "t-shirt",
+       "polo",
+       "long-sleeve tee",
+       "fine roll-neck",
+       "tank top",
+       "cami or bandeau",
+       "corset",
+       "bodysuit",
+       "shirt",
+       "blouse",
+       "tunic",
+       "sweater",
+       "sweatshirt",
+       "hoodie",
+       "jeans",
+       "trousers",
+       "joggers",
+       "leggings",
+       "culottes",
+       "shorts",
+       "bike shorts",
+       "skirt",
+       "skort",
+       "coat",
+       "trench",
+       "raincoat",
+       "puffer",
+       "parka",
+       "fur coat",
+       "shearling coat",
+       "biker jacket",
+       "bomber",
+       "denim jacket",
+       "windbreaker",
+       "jacket",
+       "shirt jacket",
+       "blazer",
+       "cardigan",
+       "vest",
+       "kimono",
+       "cape",
+       "pumps",
+       "ballet flats",
+       "loafers",
+       "moccasins",
+       "oxfords",
+       "monks",
+       "sneakers",
+       "plimsolls",
+       "espadrilles",
+       "heeled sandals",
+       "flat sandals",
+       "mules",
+       "clogs",
+       "slides",
+       "heeled ankle boots",
+       "flat ankle boots",
+       "chelsea boots",
+       "western boots",
+       "tall boots",
+       "over-the-knee boots",
+       "sheepskin boots",
+       "rubber boots",
+       "bag",
+       "tote",
+       "baguette",
+       "hobo",
+       "bucket bag",
+       "satchel",
+       "clutch",
+       "belt bag",
+       "backpack",
+       "knit hat",
+       "beret",
+       "brimmed hat",
+       "bucket hat",
+       "balaclava",
+       "cap",
+       "ear warmer",
+       "long scarf",
+       "stole",
+       "square scarf",
+       "bandana",
+       "snood",
+       "detachable collar",
+       "necktie",
+       "buckle belt",
+       "tie belt",
+       "corset belt",
+       "chain belt",
+       "studs",
+       "drops",
+       "hoops",
+       "ear cuffs",
+       "chain",
+       "pendant",
+       "beads",
+       "choker",
+       "chain bracelet",
+       "bangle",
+       "cord bracelet",
+       "beaded bracelet",
+       "ring",
+       "brooch",
+       "headband",
+       "hair clip",
+       "hairpin",
+       "scrunchie",
+       "hair ribbon",
+       "gloves",
+       "mittens",
+       "fingerless gloves",
+       "tights",
+       "stockings",
+       "socks",
+       "knee socks",
+       "glasses",
+       "watch",
+       "one-piece swimsuit",
+       "two-piece swimsuit",
+       "swim top",
+       "swim bottoms",
+       "beach cover-up",
+       "bra",
+       "briefs",
+       "lingerie set",
+       "thermal underwear",
+       "pyjamas",
+       "nightdress",
+       "robe",
+       "trouser suit",
+       "skirt suit",
+       "shorts suit",
+       "tracksuit",
+       "matching set"
       ]
      },
      "minItems": 1
     },
-    "як носять": {
+    "worn as": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "на тіло",
-       "поверх тонкого верху",
-       "поверх светра",
-       "як верхній одяг"
+       "on the body",
+       "over a thin top",
+       "over a sweater",
+       "as outerwear"
       ]
      },
      "minItems": 1
     },
-    "кольори.де": {
+    "colours.where": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "основа",
-       "другий колір основи",
-       "рисунок",
-       "оздоба",
-       "верх речі",
-       "низ речі",
-       "комір",
-       "рукави",
-       "підошва",
-       "виворіт",
-       "оправа",
-       "лінза"
+       "base",
+       "second base",
+       "pattern",
+       "trim",
+       "top part",
+       "bottom part",
+       "collar",
+       "sleeves",
+       "sole",
+       "reverse",
+       "frame",
+       "lens"
       ]
      },
      "minItems": 1
     },
-    "кольори.родина": {
+    "colours.family": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "червоний",
-       "рожевий",
-       "помаранчевий",
-       "жовтий",
-       "оливковий",
-       "зелений",
-       "бірюзовий",
-       "синій",
-       "фіолетовий",
-       "коричневий",
-       "бежевий",
-       "сірий",
-       "чорний",
-       "білий",
-       "сріблястий",
-       "золотистий"
+       "red",
+       "pink",
+       "orange",
+       "yellow",
+       "olive",
+       "green",
+       "turquoise",
+       "blue",
+       "purple",
+       "brown",
+       "beige",
+       "grey",
+       "black",
+       "white",
+       "silver",
+       "gold"
       ]
      },
      "minItems": 1
     },
-    "кольори.світлота": {
+    "colours.lightness": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "дуже світлий",
-       "світлий",
-       "середній",
-       "темний",
-       "дуже темний"
+       "very light",
+       "light",
+       "medium",
+       "dark",
+       "very dark"
       ]
      },
      "minItems": 1
     },
-    "кольори.чистота": {
+    "colours.purity": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "сіруватий",
-       "приглушений",
-       "чистий",
-       "кричущий"
+       "greyish",
+       "muted",
+       "clear",
+       "vivid"
       ]
      },
      "minItems": 1
     },
-    "кольори.тепло": {
+    "colours.undertone": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "теплий",
-       "нейтральний",
-       "холодний"
+       "warm",
+       "neutral",
+       "cool"
       ]
      },
      "minItems": 1
     },
-    "метал": {
+    "metal": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "золотий",
-       "срібний",
-       "рожеве золото",
-       "мідний чи бронзовий",
-       "темний",
-       "нема"
+       "gold",
+       "silver",
+       "rose gold",
+       "copper or bronze",
+       "dark",
+       "none"
       ]
      },
      "minItems": 1
     },
-    "край": {
+    "hem": {
      "type": "array",
      "items": {
       "$ref": "#/$defs/body_scale"
      },
      "minItems": 1
     },
-    "рукав": {
+    "sleeve": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "без бретель",
-       "бретелі",
-       "без рукава",
-       "лише плече",
-       "над ліктем",
-       "лікоть",
-       "під ліктем",
-       "зап'ясток",
-       "кисть"
+       "strapless",
+       "straps",
+       "sleeveless",
+       "cap",
+       "above elbow",
+       "elbow",
+       "below elbow",
+       "wrist",
+       "hand"
       ]
      },
      "minItems": 1
     },
-    "виріз.форма": {
+    "neckline.shape": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "круглий",
+       "round",
        "V",
-       "квадратний",
-       "човник",
-       "серце",
-       "хомут",
-       "халтер",
-       "одне плече",
-       "відкриті плечі",
-       "без бретель",
-       "закрита шия",
-       "запах"
+       "square",
+       "boat",
+       "sweetheart",
+       "cowl",
+       "halter",
+       "one shoulder",
+       "off shoulder",
+       "strapless",
+       "high neck",
+       "wrap"
       ]
      },
      "minItems": 1
     },
-    "виріз.низ": {
+    "neckline.lowest": {
      "type": "array",
      "items": {
       "$ref": "#/$defs/body_scale"
      },
      "minItems": 1
     },
-    "спина": {
+    "back": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "закрита",
-       "відкрита до лопаток",
-       "відкрита до талії",
-       "нижче талії"
+       "closed",
+       "open to shoulder blades",
+       "open to waist",
+       "below waist"
       ]
      },
      "minItems": 1
     },
-    "просвічує": {
+    "see-through": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "ні",
-       "трохи",
-       "прозоре"
+       "no",
+       "slightly",
+       "sheer"
       ]
      },
      "minItems": 1
     },
-    "ще видно тіло": {
+    "skin shown": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "живіт",
-       "боки",
-       "груди",
-       "плече",
-       "спина",
-       "стегно",
-       "руки",
-       "ноги",
-       "нема"
+       "belly",
+       "sides",
+       "bust",
+       "shoulder",
+       "back",
+       "thigh",
+       "arms",
+       "legs",
+       "none"
       ]
      },
      "minItems": 1
     },
-    "пояс низу": {
+    "rise": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "високий",
-       "середній",
-       "низький"
+       "high",
+       "mid",
+       "low"
       ]
      },
      "minItems": 1
     },
-    "лінія талії": {
+    "waistline": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "під грудьми",
-       "на талії",
-       "нижче талії",
-       "нема"
+       "under bust",
+       "at waist",
+       "below waist",
+       "none"
       ]
      },
      "minItems": 1
     },
-    "обсяг.верх": {
+    "fit.top": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "облягає",
-       "прямо",
-       "просторо",
-       "об'ємно"
+       "fitted",
+       "straight",
+       "loose",
+       "voluminous"
       ]
      },
      "minItems": 1
     },
-    "обсяг.талія": {
+    "fit.waist": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "облягає",
-       "прямо",
-       "просторо",
-       "об'ємно"
+       "fitted",
+       "straight",
+       "loose",
+       "voluminous"
       ]
      },
      "minItems": 1
     },
-    "обсяг.живіт": {
+    "fit.belly": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "облягає",
-       "прямо",
-       "просторо",
-       "об'ємно"
+       "fitted",
+       "straight",
+       "loose",
+       "voluminous"
       ]
      },
      "minItems": 1
     },
-    "обсяг.стегна": {
+    "fit.hips": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "облягає",
-       "прямо",
-       "просторо",
-       "об'ємно"
+       "fitted",
+       "straight",
+       "loose",
+       "voluminous"
       ]
      },
      "minItems": 1
     },
-    "донизу": {
+    "toward hem": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "звужується",
-       "рівно",
-       "розширюється",
-       "розширюється лише знизу"
+       "tapers",
+       "even",
+       "flares",
+       "flares only at hem"
       ]
      },
      "minItems": 1
     },
-    "рукав обсяг": {
+    "sleeve volume": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "нема",
-       "вузький",
-       "прямий",
-       "широкий",
-       "розширений донизу",
-       "пишний угорі",
-       "пишний цілком"
+       "none",
+       "narrow",
+       "straight",
+       "wide",
+       "flared to wrist",
+       "puffed at top",
+       "puffed throughout"
       ]
      },
      "minItems": 1
     },
-    "плече": {
+    "shoulder": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "на місці",
-       "спущене",
-       "реглан",
-       "суцільнокроєне",
-       "підкладене",
-       "нема"
+       "natural",
+       "dropped",
+       "raglan",
+       "cut in one",
+       "padded",
+       "none"
       ]
      },
      "minItems": 1
     },
-    "тягнеться": {
+    "stretch": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "ні",
-       "трохи",
-       "добре"
+       "no",
+       "slightly",
+       "well"
       ]
      },
      "minItems": 1
     },
-    "комір.вид": {
+    "collar.type": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "нема",
-       "сорочковий",
-       "відкладний заокруглений",
-       "стійка",
-       "гольф",
-       "лацкани",
-       "лацкани, загострені вгору",
-       "шаль",
-       "капюшон",
-       "хутряний",
-       "хомут",
-       "бант чи рюша"
+       "none",
+       "shirt",
+       "rounded fold-over",
+       "stand",
+       "turtleneck",
+       "lapels",
+       "peak lapels",
+       "shawl",
+       "hood",
+       "fur",
+       "cowl",
+       "bow or ruffle"
       ]
      },
      "minItems": 1
     },
-    "комір.висота": {
+    "collar.height": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "низька",
-       "до середини шиї",
-       "до підборіддя"
+       "low",
+       "mid-neck",
+       "to chin"
       ]
      },
      "minItems": 1
     },
-    "застібка.поли": {
+    "closure.front": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "не розстібається",
-       "однобортна",
-       "двобортна",
-       "на запах",
-       "не сходиться"
+       "does not open",
+       "single-breasted",
+       "double-breasted",
+       "wrap",
+       "does not meet"
       ]
      },
      "minItems": 1
     },
-    "застібка.чим": {
+    "closure.with": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "ґудзики",
-       "блискавка",
-       "кнопки",
-       "гачки",
-       "зав'язка",
-       "пояс"
+       "buttons",
+       "zip",
+       "snaps",
+       "hooks",
+       "tie",
+       "belt"
       ]
      },
      "minItems": 1
     },
-    "свій пояс.є": {
+    "own belt.is": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "нема",
-       "знімний",
-       "пришитий"
+       "none",
+       "removable",
+       "sewn on"
       ]
      },
      "minItems": 1
     },
-    "свій пояс.який": {
+    "own belt.type": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "зав'язка",
-       "пряжка"
+       "tie",
+       "buckle"
       ]
      },
      "minItems": 1
     },
-    "свій пояс.ширина": {
+    "own belt.width": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "вузький",
-       "середній",
-       "широкий"
+       "narrow",
+       "medium",
+       "wide"
       ]
      },
      "minItems": 1
     },
-    "під нього влізе": {
+    "fits under": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "грубий светр",
-       "тонкий верх",
-       "лише топ чи майка"
+       "chunky sweater",
+       "thin top",
+       "only a tank or cami"
       ]
      },
      "minItems": 1
     },
-    "знімається": {
+    "removable": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "капюшон",
-       "опушка",
-       "підкладка",
-       "рукави",
-       "нема"
+       "hood",
+       "fur trim",
+       "lining",
+       "sleeves",
+       "none"
       ]
      },
      "minItems": 1
     },
-    "додає ширини": {
+    "adds width": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "плечі",
-       "груди",
-       "талія",
-       "стегна",
-       "ніде"
+       "shoulders",
+       "bust",
+       "waist",
+       "hips",
+       "nowhere"
       ]
      },
      "minItems": 1
     },
-    "деталі.що": {
+    "details.what": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "складки",
-       "збірки",
-       "драпування",
-       "волан чи рюша",
-       "ярус",
-       "баска",
-       "кокетка чи накидка",
-       "розріз",
-       "проріз",
-       "асиметрія",
-       "защипи чи виточки",
-       "стрілка",
-       "рельєфний шов",
-       "відрізний шов",
-       "контрастний шов",
-       "строчка",
-       "кант чи облямівка",
-       "вставка",
-       "відворот",
-       "резинка",
-       "мереживо",
-       "вишивка",
-       "аплікація",
-       "квітка",
-       "бант",
-       "зав'язка чи шнур",
-       "шнурівка",
-       "бахрома",
-       "китиці",
-       "пір'я",
-       "хутро",
-       "паєтки",
-       "стрази чи камінці",
-       "емаль",
-       "намистини чи перли",
-       "заклепки чи шипи",
-       "ланцюжок",
-       "пряжка",
-       "помітні ґудзики",
-       "помітна блискавка",
-       "металева накладка",
-       "напис чи знак",
-       "нашивка",
-       "погони",
-       "патик чи хлястик",
-       "петля",
-       "клапан",
-       "кишеня",
-       "накладна кишеня",
-       "велика накладна кишеня на стегнах",
-       "перфорація",
-       "люверси",
-       "стьобання",
-       "фігурний край",
-       "широкий манжет",
-       "ремінець чи бретеля",
-       "кільце чи карабін",
-       "підвіска чи медальйон",
-       "фігурна підошва",
-       "рване",
-       "потерте"
+       "pleats",
+       "gathers",
+       "draping",
+       "ruffle",
+       "tier",
+       "peplum",
+       "yoke or capelet",
+       "slit",
+       "cutout",
+       "asymmetry",
+       "tucks or darts",
+       "pressed crease",
+       "shaping seam",
+       "panel seam",
+       "contrast seam",
+       "topstitching",
+       "piping or edging",
+       "insert",
+       "turn-up",
+       "elastic",
+       "lace",
+       "embroidery",
+       "applique",
+       "flower",
+       "bow",
+       "tie or cord",
+       "lacing",
+       "fringe",
+       "tassels",
+       "feathers",
+       "fur",
+       "sequins",
+       "rhinestones or stones",
+       "enamel",
+       "beads or pearls",
+       "studs or spikes",
+       "chain",
+       "buckle",
+       "visible buttons",
+       "visible zip",
+       "metal plate",
+       "lettering or emblem",
+       "patch",
+       "epaulettes",
+       "tab or half-belt",
+       "loop",
+       "flap",
+       "pocket",
+       "patch pocket",
+       "cargo pocket",
+       "perforation",
+       "eyelets",
+       "quilting",
+       "shaped edge",
+       "wide cuff",
+       "strap",
+       "ring or clasp",
+       "charm or medallion",
+       "sculpted sole",
+       "ripped",
+       "distressed"
       ]
      },
      "minItems": 1
     },
-    "деталі.де": {
+    "details.where": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "комір",
-       "плечі",
-       "груди",
-       "спина",
-       "рукав",
-       "манжет",
-       "талія",
-       "стегна",
-       "бік",
-       "низ",
-       "спереду",
-       "застібка",
-       "кишеня",
-       "кінці",
-       "носок",
-       "підйом",
-       "п'ята",
-       "халява",
-       "підбор",
-       "підошва",
-       "ручка чи ремінь",
-       "клапан",
-       "кути",
-       "маківка",
-       "околиш",
-       "криси",
-       "підвіска",
-       "ланцюжок",
-       "оправа",
-       "дужка",
-       "по всій речі"
+       "collar",
+       "shoulders",
+       "bust",
+       "back",
+       "sleeve",
+       "cuff",
+       "waist",
+       "hips",
+       "side",
+       "bottom edge",
+       "front",
+       "closure",
+       "pocket",
+       "ends",
+       "toe",
+       "instep",
+       "heel back",
+       "shaft",
+       "heel",
+       "sole",
+       "handle or strap",
+       "flap",
+       "corners",
+       "crown",
+       "hat band",
+       "brim",
+       "pendant",
+       "chain",
+       "frame",
+       "temple arm",
+       "all over"
       ]
      },
      "minItems": 1
     },
-    "матеріал.що": {
+    "material.what": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "бавовна чи віскоза, ткана",
-       "льон",
-       "джинс",
-       "вельвет",
-       "тонкий трикотаж",
-       "светрова в'язка",
-       "футер",
-       "фліс",
-       "вовна костюмна",
-       "вовна пальтова",
-       "твід",
-       "букле",
-       "фланель",
-       "гладка костюмна",
-       "атлас, шовк",
-       "шифон",
-       "сітка",
-       "мереживо",
-       "креп",
-       "оксамит",
-       "жакард",
-       "паєтки",
-       "люрекс",
-       "шкіра",
-       "лакова шкіра",
-       "замша",
-       "дублянка",
-       "хутро",
-       "спортивна технічна",
-       "плащова",
-       "гума",
-       "солома чи плетіння",
-       "метал",
-       "перли",
-       "камінь",
-       "скло",
-       "пластик",
-       "дерево",
-       "утеплювач"
+       "woven cotton or viscose",
+       "linen",
+       "denim",
+       "corduroy",
+       "fine jersey",
+       "sweater knit",
+       "sweatshirt fabric",
+       "fleece",
+       "wool suiting",
+       "wool coating",
+       "tweed",
+       "boucle",
+       "flannel",
+       "smooth suiting",
+       "satin or silk",
+       "chiffon",
+       "mesh",
+       "lace",
+       "crepe",
+       "velvet",
+       "jacquard",
+       "sequins",
+       "lurex",
+       "leather",
+       "patent leather",
+       "suede",
+       "shearling",
+       "fur",
+       "technical sports",
+       "raincoat fabric",
+       "rubber",
+       "straw or wicker",
+       "metal",
+       "pearls",
+       "stone",
+       "glass",
+       "plastic",
+       "wood",
+       "padding"
       ]
      },
      "minItems": 1
     },
-    "матеріал.де": {
+    "material.where": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "зверху",
-       "всередині",
-       "оздоба"
+       "outside",
+       "inside",
+       "trim"
       ]
      },
      "minItems": 1
     },
-    "склад": {
+    "composition": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "бавовна",
-       "льон",
-       "вовна",
-       "кашемір",
-       "альпака",
-       "мохер",
-       "ангора",
-       "шовк",
-       "віскоза",
-       "модал",
-       "ліоцел",
-       "купро",
-       "ацетат",
-       "поліестер",
-       "поліамід",
-       "акрил",
-       "еластан",
-       "люрекс",
-       "рамі",
-       "коноплі",
-       "поліетилен",
-       "поліуретан"
+       "cotton",
+       "linen",
+       "wool",
+       "cashmere",
+       "alpaca",
+       "mohair",
+       "angora",
+       "silk",
+       "viscose",
+       "modal",
+       "lyocell",
+       "cupro",
+       "acetate",
+       "polyester",
+       "polyamide",
+       "acrylic",
+       "elastane",
+       "metallic yarn",
+       "ramie",
+       "hemp",
+       "polyethylene",
+       "polyurethane"
       ]
      },
      "minItems": 1
     },
-    "справжнє": {
+    "origin": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "натуральне",
-       "штучне",
-       "суміш"
+       "natural",
+       "imitation",
+       "blend"
       ]
      },
      "minItems": 1
     },
-    "товщина": {
+    "thickness": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "тонка",
-       "середня",
-       "груба"
+       "thin",
+       "medium",
+       "thick"
       ]
      },
      "minItems": 1
     },
-    "поверхня": {
+    "surface": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "гладка",
-       "рубчик",
-       "в'язаний візерунок",
-       "ажурна",
-       "короткий ворс",
-       "пухнаста",
-       "петельки",
-       "стьобана дрібно",
-       "стьобана великими подушками",
-       "тиснення",
-       "зерниста"
+       "smooth",
+       "ribbed",
+       "knit pattern",
+       "openwork",
+       "short pile",
+       "fluffy",
+       "looped",
+       "finely quilted",
+       "puffer quilted",
+       "embossed",
+       "grained"
       ]
      },
      "minItems": 1
     },
-    "блиск.скільки": {
+    "shine.amount": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "матове",
-       "ледь",
-       "блищить",
-       "дзеркальне"
+       "matte",
+       "faint",
+       "shiny",
+       "mirror"
       ]
      },
      "minItems": 1
     },
-    "блиск.іскриться": {
+    "shine.sparkles": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "так",
-       "ні"
+       "yes",
+       "no"
       ]
      },
      "minItems": 1
     },
-    "блиск.де": {
+    "shine.where": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "по всій речі",
-       "угорі",
-       "внизу",
-       "дрібні місця"
+       "all over",
+       "top part",
+       "bottom part",
+       "small areas"
       ]
      },
      "minItems": 1
     },
-    "рисунок": {
+    "pattern": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "нема",
-       "є"
+       "none",
+       "any"
       ]
      },
      "minItems": 1
     },
-    "рисунок.що": {
+    "pattern.what": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "смуга",
-       "клітинка",
-       "горох",
-       "квіти",
-       "рослинний",
-       "тваринна шкура",
-       "звірі й фігури",
-       "геометричний",
-       "пейслі",
-       "абстрактний",
-       "картинка",
-       "напис",
-       "народний орнамент",
-       "камуфляж",
-       "тон у тон",
-       "меланж"
+       "stripe",
+       "check",
+       "dots",
+       "floral",
+       "foliage",
+       "animal skin",
+       "animals and figures",
+       "geometric",
+       "paisley",
+       "abstract",
+       "picture",
+       "lettering",
+       "folk ornament",
+       "camouflage",
+       "tonal",
+       "melange"
       ]
      },
      "minItems": 1
     },
-    "рисунок.розмір": {
+    "pattern.size": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "ледь видний",
-       "дрібний",
-       "середній",
-       "великий"
+       "barely visible",
+       "small",
+       "medium",
+       "large"
       ]
      },
      "minItems": 1
     },
-    "рисунок.контраст": {
+    "pattern.contrast": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "тихий",
-       "середній",
-       "різкий"
+       "quiet",
+       "medium",
+       "sharp"
       ]
      },
      "minItems": 1
     },
-    "рисунок.напрям": {
+    "pattern.direction": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "уздовж",
-       "упоперек",
-       "навскоси"
+       "lengthwise",
+       "crosswise",
+       "diagonal"
       ]
      },
      "minItems": 1
     },
-    "рисунок.де": {
+    "pattern.where": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "по всій речі",
-       "одне місце",
-       "край"
+       "all over",
+       "one spot",
+       "edge"
       ]
      },
      "minItems": 1
     },
-    "знак бренду": {
+    "logo": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "нема",
-       "дрібний",
-       "великий"
+       "none",
+       "small",
+       "large"
       ]
      },
      "minItems": 1
     },
-    "рівень": {
+    "dressiness": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "домашнє",
-       "буденне",
-       "охайне",
-       "ошатне",
-       "парадне",
-       "вечірнє",
-       "урочисте",
-       "не задає"
+       "home",
+       "everyday",
+       "neat",
+       "smart",
+       "formal",
+       "evening",
+       "ceremonial",
+       "adapts"
       ]
      },
      "minItems": 1
     },
-    "характер": {
+    "character": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "стримане",
-       "звичайне",
-       "святкове",
-       "для вечора чи клубу"
+       "restrained",
+       "ordinary",
+       "festive",
+       "evening or club"
       ]
      },
      "minItems": 1
     },
-    "призначення": {
+    "purpose": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "звичайне",
-       "тренування",
-       "пляж і вода",
-       "сон"
+       "ordinary",
+       "workout",
+       "beach and water",
+       "sleep"
       ]
      },
      "minItems": 1
     },
-    "гріє": {
+    "warms": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "не гріє",
-       "трохи",
-       "помірно",
-       "добре",
-       "дуже"
+       "not at all",
+       "slightly",
+       "moderately",
+       "well",
+       "strongly"
       ]
      },
      "minItems": 1
     },
-    "пора": {
+    "season": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "літня",
-       "будь-яка",
-       "зимова"
+       "summer",
+       "any",
+       "winter"
       ]
      },
      "minItems": 1
     },
-    "дощ і сніг": {
+    "rain and snow": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "захищає",
-       "витримає",
-       "зіпсується"
+       "protects",
+       "withstands",
+       "gets ruined"
       ]
      },
      "minItems": 1
     },
-    "вітер": {
+    "wind": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "захищає",
-       "продуває"
+       "protects",
+       "lets through"
       ]
      },
      "minItems": 1
     },
-    "крок": {
+    "stride": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "вільний",
-       "вузький"
+       "free",
+       "restricted"
       ]
      },
      "minItems": 1
     },
-    "тримається": {
+    "stays put": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "певно",
-       "може сповзти"
+       "securely",
+       "may slip"
       ]
      },
      "minItems": 1
     },
-    "стиль": {
+    "style": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "класика",
-       "мінімалізм",
-       "преппі",
-       "вуличний",
-       "робітничий",
-       "спортивний",
-       "романтичний",
-       "бохо",
-       "рок",
-       "тиха розкіш",
-       "похідний",
-       "драматичний",
-       "український етно",
-       "вінтаж",
-       "вестерн",
-       "морський"
+       "classic",
+       "minimalism",
+       "preppy",
+       "streetwear",
+       "workwear",
+       "sporty",
+       "romantic",
+       "boho",
+       "rock",
+       "quiet luxury",
+       "outdoor",
+       "dramatic",
+       "ukrainian ethno",
+       "vintage",
+       "western",
+       "nautical"
       ]
      },
      "minItems": 1
     },
-    "взуття.верх кінчається": {
+    "shoe.top ends at": {
      "type": "array",
      "items": {
       "$ref": "#/$defs/body_scale"
      },
      "minItems": 1
     },
-    "взуття.підбор": {
+    "shoe.heel": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "нема",
-       "рівна платформа",
-       "танкетка",
-       "стійкий",
-       "вузький донизу",
-       "шпилька"
+       "none",
+       "even platform",
+       "wedge",
+       "block",
+       "tapered",
+       "stiletto"
       ]
      },
      "minItems": 1
     },
-    "взуття.висота підбора": {
+    "shoe.heel height": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "до 3 см",
+       "up to 3 cm",
        "3–5",
        "5–8",
-       "понад 8"
+       "over 8"
       ]
      },
      "minItems": 1
     },
-    "взуття.носок": {
+    "shoe.toe shape": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "гострий",
-       "мигдалевий",
-       "круглий",
-       "квадратний"
+       "pointed",
+       "almond",
+       "round",
+       "square"
       ]
      },
      "minItems": 1
     },
-    "взуття.пальці": {
+    "shoe.toes": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "закриті",
-       "відкриті"
+       "closed",
+       "open"
       ]
      },
      "minItems": 1
     },
-    "взуття.п'ята": {
+    "shoe.heel back": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "закрита",
-       "ремінець",
-       "відкрита"
+       "closed",
+       "strap",
+       "open"
       ]
      },
      "minItems": 1
     },
-    "взуття.підйом": {
+    "shoe.instep": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "відкритий",
-       "ремінець",
-       "закритий"
+       "open",
+       "strap",
+       "closed"
       ]
      },
      "minItems": 1
     },
-    "взуття.ремінці": {
+    "shoe.straps": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "нема",
-       "між пальцями",
-       "через пальці",
-       "на підйомі",
-       "навхрест",
-       "навколо щиколотки"
+       "none",
+       "between toes",
+       "across toes",
+       "over instep",
+       "crossed",
+       "around ankle"
       ]
      },
      "minItems": 1
     },
-    "взуття.підошва": {
+    "shoe.sole": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "гладка",
-       "дрібний рельєф",
-       "глибокий протектор"
+       "smooth",
+       "light tread",
+       "deep tread"
       ]
      },
      "minItems": 1
     },
-    "взуття.товщина підошви": {
+    "shoe.sole thickness": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "тонка",
-       "середня",
-       "груба"
+       "thin",
+       "medium",
+       "thick"
       ]
      },
      "minItems": 1
     },
-    "взуття.халява": {
+    "shoe.shaft": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "облягає",
-       "вільна"
+       "fitted",
+       "loose"
       ]
      },
      "minItems": 1
     },
-    "сумка.розмір": {
+    "bag.size": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "крихітна",
-       "мала",
-       "середня",
-       "велика"
+       "tiny",
+       "small",
+       "medium",
+       "large"
       ]
      },
      "minItems": 1
     },
-    "сумка.носять": {
+    "bag.carried": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "у руці",
-       "на плечі",
-       "під пахвою",
-       "через тіло",
-       "на поясі",
-       "за спиною"
+       "in hand",
+       "on shoulder",
+       "under arm",
+       "crossbody",
+       "at waist",
+       "on back"
       ]
      },
      "minItems": 1
     },
-    "сумка.форма": {
+    "bag.shape": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "довгаста",
-       "квадратна",
-       "висока",
-       "кругла",
-       "півмісяць",
-       "безформна"
+       "elongated",
+       "square",
+       "tall",
+       "round",
+       "crescent",
+       "slouchy"
       ]
      },
      "minItems": 1
     },
-    "прикраса.масштаб": {
+    "jewellery.scale": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "ледь видна",
-       "дрібна",
-       "середня",
-       "велика"
+       "barely visible",
+       "small",
+       "medium",
+       "large"
       ]
      },
      "minItems": 1
     },
-    "прикраса.звисає до": {
+    "jewellery.hangs to": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "мочка",
-       "щелепа",
-       "шия",
-       "ключиці",
-       "верх грудей",
-       "груди",
-       "під грудьми",
-       "талія",
-       "кістки таза",
-       "найширше місце стегон",
-       "середина стегна",
-       "над коліном",
-       "коліно",
-       "під коліном",
-       "найширше місце литки",
-       "нижче литки",
-       "щиколотка",
-       "стопа",
-       "підлога"
+       "earlobe",
+       "jaw",
+       "neck",
+       "collarbones",
+       "upper chest",
+       "bust",
+       "under bust",
+       "waist",
+       "hip bones",
+       "widest hips",
+       "mid-thigh",
+       "above knee",
+       "knee",
+       "below knee",
+       "widest calf",
+       "below calf",
+       "ankle",
+       "foot",
+       "floor"
       ]
      },
      "minItems": 1
     },
-    "прикраса.камінь": {
+    "jewellery.stone": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "нема",
-       "прозорий",
-       "непрозорий"
+       "none",
+       "clear",
+       "opaque"
       ]
      },
      "minItems": 1
     },
-    "доповнення.криси": {
+    "accessory.brim": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "нема",
-       "вузькі",
-       "середні",
-       "широкі"
+       "none",
+       "narrow",
+       "medium",
+       "wide"
       ]
      },
      "minItems": 1
     },
-    "доповнення.носять": {
+    "accessory.worn on": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "під грудьми",
-       "талія",
-       "кістки таза",
-       "найширше місце стегон"
+       "under bust",
+       "waist",
+       "hip bones",
+       "widest hips"
       ]
      },
      "minItems": 1
     },
-    "доповнення.ширина": {
+    "accessory.width": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "вузький",
-       "середній",
-       "широкий"
+       "narrow",
+       "medium",
+       "wide"
       ]
      },
      "minItems": 1
     },
-    "доповнення.розмір": {
+    "accessory.size": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "стрічка",
-       "малий",
-       "середній",
-       "великий"
+       "ribbon",
+       "small",
+       "medium",
+       "large"
       ]
      },
      "minItems": 1
     },
-    "доповнення.де носять": {
+    "accessory.worn at": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "шия",
-       "плечі",
-       "голова",
-       "сумка"
+       "neck",
+       "shoulders",
+       "head",
+       "bag"
       ]
      },
      "minItems": 1
     },
-    "доповнення.довжина": {
+    "accessory.length": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "кисть",
-       "зап'ясток",
-       "під ліктем",
-       "лікоть",
-       "вище"
+       "hand",
+       "wrist",
+       "below elbow",
+       "elbow",
+       "longer"
       ]
      },
      "minItems": 1
     },
-    "доповнення.для чого": {
+    "accessory.for": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "від сонця",
-       "для зору"
+       "sun",
+       "vision"
       ]
      },
      "minItems": 1
     },
-    "доповнення.оправа": {
+    "accessory.frame": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "прямокутна",
-       "квадратна",
-       "кругла",
-       "овальна",
-       "котяче око",
-       "авіатор",
-       "маска"
+       "rectangular",
+       "square",
+       "round",
+       "oval",
+       "cat-eye",
+       "aviator",
+       "shield"
       ]
      },
      "minItems": 1
@@ -1530,23 +1530,23 @@
   "body_scale": {
    "type": "string",
    "enum": [
-    "шия",
-    "ключиці",
-    "верх грудей",
-    "груди",
-    "під грудьми",
-    "талія",
-    "кістки таза",
-    "найширше місце стегон",
-    "середина стегна",
-    "над коліном",
-    "коліно",
-    "під коліном",
-    "найширше місце литки",
-    "нижче литки",
-    "щиколотка",
-    "стопа",
-    "підлога"
+    "neck",
+    "collarbones",
+    "upper chest",
+    "bust",
+    "under bust",
+    "waist",
+    "hip bones",
+    "widest hips",
+    "mid-thigh",
+    "above knee",
+    "knee",
+    "below knee",
+    "widest calf",
+    "below calf",
+    "ankle",
+    "foot",
+    "floor"
    ]
   },
   "her_words": {

@@ -15,25 +15,25 @@ from .поняття import НЕВІДОМО, НЕ_ПЕВНИЙ, Річ, Фак�
 
 # Слова нового запису → назви ознак рисунка.
 _МОТИВ_СЛІВ = {
-    "смуга": "stripes", "клітинка": "check", "горох": "polka_dot", "квіти": "floral", "рослинний": "botanical",
-    "тваринна шкура": "animal_skin", "звірі й фігури": "figurative", "геометричний": "geometric",
-    "пейслі": "ornament", "абстрактний": "abstract", "картинка": "figurative", "напис": "lettering",
-    "народний орнамент": "ukrainian_ethno", "камуфляж": "camouflage",
+    "stripe": "stripes", "check": "check", "dots": "polka_dot", "floral": "floral", "foliage": "botanical",
+    "animal skin": "animal_skin", "animals and figures": "figurative", "geometric": "geometric",
+    "paisley": "ornament", "abstract": "abstract", "picture": "figurative", "lettering": "lettering",
+    "folk ornament": "ukrainian_ethno", "camouflage": "camouflage",
 }
-_НЕ_РИСУНОК = frozenset(("меланж",))
+_НЕ_РИСУНОК = frozenset(("melange",))
 _ОЗНАКИ = {
-    "scale": ("розмір", {"ледь видний": "micro", "дрібний": "small", "середній": "medium", "великий": "large"}),
-    "contrast": ("контраст", {"тихий": "tonal", "середній": "moderate", "різкий": "high"}),
-    "geometry": ("лінії", {"круглі": "curves", "прямі": "angles"}),
-    "placement": ("де", {"по всій речі": "all_over", "одне місце": "placed", "край": "border"}),
-    "density": ("густо", {"щільно": "dense", "рідко": "open"}),
-    "direction": ("напрям", {"уздовж": "vertical", "упоперек": "horizontal", "навскоси": "diagonal"}),
-    "where": ("місце", {
-        "верх грудей": "bust", "груди": "bust", "під грудьми": "front", "талія": "front", "кістки таза": "front",
-        "шия": "neckline", "ключиці": "neckline", "спина": "back", "рука": "sleeves",
-        "найширше місце стегон": "hem", "середина стегна": "hem", "над коліном": "hem", "коліно": "hem",
-        "під коліном": "hem", "найширше місце литки": "hem", "нижче литки": "hem", "щиколотка": "hem",
-        "стопа": "hem", "підлога": "hem",
+    "scale": ("size", {"barely visible": "micro", "small": "small", "medium": "medium", "large": "large"}),
+    "contrast": ("contrast", {"quiet": "tonal", "medium": "moderate", "sharp": "high"}),
+    "geometry": ("lines", {"round": "curves", "straight": "angles"}),
+    "placement": ("where", {"all over": "all_over", "one spot": "placed", "edge": "border"}),
+    "density": ("density", {"dense": "dense", "sparse": "open"}),
+    "direction": ("direction", {"lengthwise": "vertical", "crosswise": "horizontal", "diagonal": "diagonal"}),
+    "where": ("spot", {
+        "upper chest": "bust", "bust": "bust", "under bust": "front", "waist": "front", "hip bones": "front",
+        "neck": "neckline", "collarbones": "neckline", "back": "back", "arm": "sleeves",
+        "widest hips": "hem", "mid-thigh": "hem", "above knee": "hem", "knee": "hem",
+        "below knee": "hem", "widest calf": "hem", "below calf": "hem", "ankle": "hem",
+        "foot": "hem", "floor": "hem",
     }),
 }
 
@@ -45,7 +45,7 @@ def _значення(кандидати):
 
 def _спостереження_пункту(пункт):
     """Пункт `рисунок` → спостереження; None — це не рисунок (меланж)."""
-    що = пункт["що"]
+    що = пункт["what"]
     названі = set(що.слова) if що.знаємо else set()
     if названі and названі <= _НЕ_РИСУНОК:
         return None
@@ -57,11 +57,11 @@ def _спостереження_пункту(пункт):
         в = frozenset(слова[с] for с in сказане if с in слова)
         if сказане and len(в) and all(с in слова for с in сказане):
             кандидати[поле], запис[поле] = в, _значення(в)
-    if "тон у тон" in названі:
+    if "tonal" in названі:
         # R-PRN-02: тон у тон — тихий рисунок, хоч би якої форми.
         кандидати["contrast"] = frozenset(("tonal",))
         запис["contrast"] = "tonal"
-        названі.discard("тон у тон")
+        названі.discard("tonal")
     мотиви = frozenset(_МОТИВ_СЛІВ[с] for с in названі if с in _МОТИВ_СЛІВ)
     if len(мотиви) == len(названі) == 1:
         запис["motif"] = next(iter(мотиви))
@@ -78,7 +78,7 @@ def _спостереження_пункту(пункт):
 
 def _невідомий_список(запис):
     """Списку рисунків у записі нема: чи модель пропустила питання (тоді не знаємо), а не сказала, що нема."""
-    опис = таблиця.ПИТАННЯ["рисунок"]
+    опис = таблиця.ПИТАННЯ["pattern"]
     if запис.місця and not set(опис.get("місця", запис.місця)) & set(запис.місця):
         return False
     return запис.редакція > опис.get("звичне_до_редакції", 0)
@@ -90,7 +90,7 @@ def _спостереження_запису(річ):
 
     вихід = []
     for запис in носії(річ):
-        пункти = запис.списки.get("рисунок")
+        пункти = запис.списки.get("pattern")
         if пункти is None and _невідомий_список(запис):
             return None
         вихід.extend(п for пункт in пункти or () if (п := _спостереження_пункту(пункт)) is not None)

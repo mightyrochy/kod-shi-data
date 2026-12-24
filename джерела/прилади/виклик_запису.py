@@ -15,7 +15,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import defaultdict
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 МОДЕЛЬ, ЗУСИЛЛЯ = "sonnet", "low"  # ними зроблено проби таблиці (#6704, `ПРОБА.md`, кроки 12–14)
 СТОРОНА = 1000
@@ -46,7 +46,8 @@ def завантажити(адреса):
     from PIL import Image
 
     _почекати(urlsplit(адреса).hostname)
-    запит = urllib.request.Request(адреса, headers={"User-Agent": _АГЕНТ})
+    # Буває кирилиця в назві файла: у запиті вона йде кодом, решта адреси — як є.
+    запит = urllib.request.Request(quote(адреса, safe="%/:=&?~#+!$,;'@()*[]"), headers={"User-Agent": _АГЕНТ})
     try:
         with urllib.request.urlopen(запит, timeout=60) as відповідь:
             байти = відповідь.read()
