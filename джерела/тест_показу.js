@@ -5792,12 +5792,12 @@ async function звіритиРедакціюВидалення(){
     const плитки=[...host.querySelectorAll('[data-ux=pair-piece]')];
     for(const [i,tile] of плитки.entries()){
       tile.click();
-      тест('плитка '+i+' відкриває саме свою річ',d.getElementById('mirror-sheet-title').textContent===tile.getAttribute('aria-label')
+      тест('плитка '+i+' відкриває саме свою річ',d.getElementById('mirror-sheet-title').textContent===tile.querySelector('span').textContent
         && d.getElementById('mirror-sheet-content').querySelector('img').src==='https://example.com/'+i+'.jpg');
       w.MirrorRoom.close();
     }
     плитки[0].click();
-    {const лист=d.getElementById('mirror-sheet'),назва=плитки[0].getAttribute('aria-label'),копія=лист.cloneNode(true);
+    {const лист=d.getElementById('mirror-sheet'),назва=плитки[0].querySelector('span').textContent,копія=лист.cloneNode(true);
      тест('діалог речі: назва стоїть один раз — заголовком, і поки кадр вантажиться',
        копія.textContent.split(назва).length-1===1&&!лист.querySelector('.pair-piece-detail img[alt]:not([alt=""])'),копія.textContent);}
     w.MirrorRoom.close();
@@ -5862,8 +5862,9 @@ async function звіритиРедакціюВидалення(){
       тест(коли+': її річ — «твоя» під назвою, і читач екрана це чує',
         плитки[0].querySelector('span+small')?.textContent==='твоя'
         && плитки[0].getAttribute('aria-label')==='Сукня-сорочка, твоя', плитки[0].outerHTML);
-      тест(коли+': річ крамниці й «річ з фото» — без підпису',
-        плитки.slice(1).every(п=>!п.querySelector('small') && !/твоя/.test(п.textContent+п.getAttribute('aria-label'))),
+      тест(коли+': під річчю крамниці — лише ціна, «річ з фото» — без підпису; «твоя» нема на жодній',
+        плитки.slice(1).map(п=>[...п.querySelectorAll('small')].map(х=>х.textContent.replace(/\s/g,'')).join()).join('|')==='900₴|'
+          && плитки.slice(1).every(п=>!/твоя/.test(п.textContent+п.getAttribute('aria-label'))),
         плитки.slice(1).map(п=>п.outerHTML));
     };
     await звірити('щойно зібраний');
@@ -6064,6 +6065,12 @@ async function звіритиРедакціюВидалення(){
       &&d.querySelectorAll('#річ-0').length<=1, підКадром?.textContent);
     тест('готовий кадр — перший у результаті, без звичайного фото',d.getElementById('е-образи').firstElementChild.id==='mirror-look-sides'
       &&!d.querySelector('#mirror-look-sides .pair-person-photo'));
+    const аркуш=d.getElementById('mirror-sheet');d.querySelector('.pair-result-hero [data-ux=pair-full]').click();
+    const повний=аркуш.open&&аркуш.querySelector('.pair-full img')?.getAttribute('src');аркуш.querySelector('.pair-full')?.click();
+    тест('дотик до кадру відкриває його на весь екран, ще один — закриває',повний==='https://example.com/fitted.jpg'&&!аркуш.open,[повний,аркуш.open]);
+    w.eval(`П.картки[0].речі=[{id:'x',назва:'Сукня',ціна:1990},{id:'y',назва:'Пасок'},{id:'z',назва:'Шарф',ціна:300,власна:true,чия:'моя'}]`);w.MirrorRoom.refresh();await new Promise(r=>setTimeout(r,30));
+    const під=[...d.querySelectorAll('#mirror-look-sides [data-ux=pair-piece]')].map(x=>x.querySelector('small')?.textContent.replace(/\s/g,'')||'');
+    тест('під річчю крамниці — її ціна, під своєю — «твоя»',під.join()==='1990₴,,твоя',під);
     w.MirrorRoom.route('сценарій');await new Promise(r=>setTimeout(r,30));
     /* збережений образ відкривається тим самим шляхом, що з бібліотеки: записом, а не тим самим об'єктом пачки */
     w.eval(`показатиЗаписПрогонуП({П:{прогін:'давній',картки:[{рука:1,речі:[{id:'saved',назва:'Збережена сукня'}]}]}});MirrorRoom.route('образи');`);

@@ -204,7 +204,7 @@ window.createMirrorPair = function(R) {
     }
     if(fitted&&(!track||frame==='ready')){
       buildingCards.delete(card);
-      return '<div class="pair-image pair-fitted">'+image(fitted,'Приміряний образ')+'</div>'+(testing?'':underFrame(card,index));
+      return '<button type="button" class="pair-image pair-fitted" data-ux="pair-full" data-value="'+index+'" aria-label="Приміряний образ, на весь екран">'+image(fitted,'Приміряний образ')+'</button>'+(testing?'':underFrame(card,index));
     }
     const next=діяПриміркиП(index,false);
     const retry=frame==='error'?action('pair-reload-image','Спробувати ще раз',String(index),true):
@@ -260,7 +260,8 @@ window.createMirrorPair = function(R) {
     const її=p=>p.власна&&p.чия==='моя';
     // Плитка, якої вона торкнулась, сама каже, що робота йде, а потім — чим скінчилась.
     const work=p=>testing?null:станРечіЗаміниП(i,p.id);
-    const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'"'+(work(p)?.іде?' data-іде':'')+' aria-label="'+e((p.назва||'Річ')+(її(p)?', твоя':'')+(work(p)?', '+work(p).слова:''))+'">'+(безФото(p)?'':'<div>'+pieceImage(j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span>'+(її(p)?'<small>твоя</small>':'')+(work(p)?'<small class="pair-work" role="status">'+e(work(p).слова)+'</small>':'')+(безФото(p)?деталіРечі(p,'span','підказка'):'')+'</button>');
+    const price=p=>!її(p)&&typeof p.ціна==='number'?money(p.ціна):'';
+    const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'"'+(work(p)?.іде?' data-іде':'')+' aria-label="'+e((p.назва||'Річ')+(її(p)?', твоя':price(p)&&', '+price(p))+(work(p)?', '+work(p).слова:''))+'">'+(безФото(p)?'':'<div>'+pieceImage(j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span>'+(її(p)?'<small>твоя</small>':price(p)?'<small>'+e(price(p))+'</small>':'')+(work(p)?'<small class="pair-work" role="status">'+e(work(p).слова)+'</small>':'')+(безФото(p)?деталіРечі(p,'span','підказка'):'')+'</button>');
     // Знята річ лишає своє місце: дотик її повертає.
     const off=testing?[]:знятоЗОбразуП(c);
     off.forEach(({річ:p,місце},j)=>tiles.splice(місце,0,'<button type="button" class="pair-off" data-ux="pair-undo" data-value="'+i+'" aria-label="Повернути · '+e(p.назва||'Річ')+'">'+(безФото(p)?'':'<div>'+pieceImage(pieces.length+j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span><small class="pair-work">знято · повернути</small></button>'));
@@ -462,6 +463,8 @@ window.createMirrorPair = function(R) {
     'pair-fit':value=>{const i=Number(value),card=П?.картки?.[i];if(card)void приміряти(i);},
     'pair-piece':value=>{const [i,j]=value.split('|').map(Number),host=node('mirror-look-sides'),p=host._pieces?.[j],html=host._itemDetails?.[j];if(П?.картки?.[i]!==host._card||!p||!html)return;R.dialog(p.назва||'Річ','<div class="pair-piece-detail">'+html+'</div>');bindPiecePhotos(node('mirror-sheet-content'),host._pieces);if(купівельна(p))stockNote(p.id);},
     'pair-native-replace':value=>changePiece(value),
+    // Картка тримає кадр не вищим за екран; тут він — на весь екран, дотик по ньому закриває.
+    'pair-full':pos=>{const url=photoURL(кадрПоказуП(П?.картки?.[Number(pos)]||{}));if(url)R.dialog('Примірка','<button type="button" class="pair-full" data-ux="close-sheet" aria-label="Закрити">'+image(url,'Приміряний образ')+'</button>');},
     'pair-take-off':value=>changePiece(value,{зняти:true}),
     'pair-undo':pos=>{повернутиОбразП(Number(pos)).catch(err=>збійЖінціП(null,'card_controls_failed',err));},
     'pair-own-piece':value=>{R.close();window.Rack?.substituteNative(value);},'pair-test':blind,'pair-goal':key=>{Екран.відЖінки('мета-обрати',key);R.refresh();},
