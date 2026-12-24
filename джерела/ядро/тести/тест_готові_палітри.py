@@ -662,6 +662,12 @@ class ЧогоНеЗнаємо(unittest.TestCase):
             self.assertFalse({"білий", "метал"} & (set(г["вибір"]) | set(кольори(г)) | set(г["заміни"])))
         брак, = в["готові_брак"]["риси"]
         self.assertEqual((брак["код"], брак["ролі"]), ("palette_undertone_unknown", ["білий", "метал"]))
+        # Білий і метал — поза палітрами, тож «палітрам бракує ролей» тут неправда (#7297).
+        self.assertEqual(в["готові_брак"]["код"], "palette_undertone_unknown")
+        self.assertEqual([з["code"] for з in в["готові_брак"]["повідомлення"]["statements"]], ["palette_undertone_unknown"])
+        без_очей = палітри(профіль(СВІТЛА, eye_family=None, eye_depth=None))["готові_брак"]
+        self.assertEqual([з["code"] for з in без_очей["повідомлення"]["statements"]],
+                         ["palette_ready_partial", "palette_eyes_unknown", "palette_undertone_unknown"])
 
     def test_без_очей_нема_акценту_за_очима(self):
         в = палітри(профіль(СВІТЛА, eye_family=None, eye_depth=None))
@@ -815,7 +821,7 @@ class ФормаЙЦілість(unittest.TestCase):
             if брак := в["готові_брак"]:
                 рядок = брак["повідомлення"]
                 self.assertEqual((рядок["kind"], [з["code"] for з in рядок["statements"]]),
-                                 ("ready_palettes_missing", [брак["код"], *(р["код"] for р in брак["риси"])]))
+                                 ("ready_palettes_missing", list(dict.fromkeys([брак["код"], *(р["код"] for р in брак["риси"])]))))
 
     def test_білий_і_метал_раз_а_не_в_кожній_палітрі(self):
         """#7297, рішення менеджера 24.12: палітра — основа, темне, світле й акцент; білий і метал — знання про неї."""
