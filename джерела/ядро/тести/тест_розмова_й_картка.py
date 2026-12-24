@@ -104,5 +104,18 @@ class ЛініяСкладу(unittest.TestCase):
         self.assertEqual(self._межа(СУКНЯ, ПАЛЬТО, **зони)[1], [])
 
 
+class ЗонаМети(unittest.TestCase):
+    def test_опис_каже_куди_веде_погляд(self):
+        """K-COL-08: «хочу підкреслити ноги» лягало тим самим переліком, що й «відвести від живота», без слова, котре з
+        двох; поле пояснює це моделі, і пояснення доходить і до декодера, і до тексту запиту."""
+        from ядро import договір_розмови
+
+        повна = договір_розмови.схема()
+        текст = договір_розмови.текстом(повна)["properties"]["facts"]["properties"]["goal_zones"]["description"]
+        self.assertEqual(повна["properties"]["facts"]["properties"]["goal_zones"]["properties"]["value"]["description"], текст)
+        for частина in ("goal conceal or flatter, the zones she wants the eye drawn away from", "goal express, the zones she wants to show"):
+            self.assertIn(частина, текст)
+
+
 if __name__ == "__main__":
     unittest.main()
