@@ -118,6 +118,14 @@ class НеЗнаємо(unittest.TestCase):
         self.assertNotIn("colour_not_known", факт)
         self.assertIn("white", _ролі(факт, "roles_unclear"))
 
+    def test_давній_запис(self):
+        """Доки екран не переписав речі з фото, колір каже давній код."""
+        річ = {"name": "Блуза", "slot": "top", "hue": None, "запис": {"id": "own-1", "record": {
+            "slot": "top", "complete": True, "code": {"kind": "blouse", "colour": [{"shade": "black", "share": 1}]}}}}
+        факт = звірити([річ], МʼЯКА, ДЕНЬ)
+        self.assertNotIn("colour_not_known", факт)
+        self.assertIn("dark", факт["roles_filled"])
+
 
 if __name__ == "__main__":
     unittest.main()
