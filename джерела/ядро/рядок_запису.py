@@ -1,9 +1,12 @@
 """Річ за новою таблицею в рядку кандидата: стилістка читає запис моделі дослівно, а поруч — точні слова крамниці.
 
-Відповідей запису код не переказує й не перекладає: опис, тепло, рівень і стиль у рядку ті самі, що їх читають правила.
+Відповідей запису код не переказує й не перекладає: опис, тепло, рівень і стиль у рядку ті самі, що їх читають правила;
+рядок пулу пише їх коротше, але до знака відновно (`стислий_запис`).
 Звичного запис не каже (`питання_речі.json`, «форма»), тож його один раз на запит називає `легенда`.
 """
 from functools import cache
+
+from стислий_запис import стиснути
 
 from . import питання_речі as таблиця
 from .запис import лицьові_тканини
@@ -18,6 +21,11 @@ def опис(запис):
     return "" if запис is None else "\n".join(filter(None, (запис.рядки, запис.доповнення)))
 
 
+def опис_у_пулі(запис, вид):
+    """`опис` для рядка пулу речі виду `вид` — стисло (`стислий_запис`); читання — `легенда`."""
+    return стиснути(опис(запис), вид)
+
+
 @cache
 def легенда():
     """Як читати запис: порядок шкал і відповіді, які модель пропускає, бо вони звичні."""
@@ -28,9 +36,13 @@ def легенда():
                  for ч in о.get("частини", (о,))]
     звичне = "; ".join(f"{назва} — {ч['звичне']}" for назва, ч in відповіді
                        if "звичне" in ч and "звичне_до_редакції" not in ч)
-    return ("what is seen in the item's photos. Lines d are its details (what at where, how noticeable: name), "
-            "lines c its colours (where, how much, plain name, family, lightness, purity, undertone: exact name), "
-            "the rest are answers as question answer. a / b lies between a and b, ? is not known. Scales — "
+    return ("what is seen in the item's photos, written shortly: its lines are separated by ¦. Lines d are its "
+            "details as what@where,noticeability:name — @ means at, noticeability 1 is main, 2 at once, 3 up close. "
+            "Lines c are its colours (where, how much, plain name, family, lightness, purity, undertone: exact name); "
+            "= as the family means the same word as the plain name. The other lines are answers as question answer, "
+            "separated by |. The item's place is column kind, so it is not repeated: a line starting with | had it "
+            "first (outerwear is an outer layer). A record with real line breaks instead of ¦ is written in full. "
+            "a / b lies between a and b, ? is not known. Scales — "
             f"{шкали}. Left out because it is usual — {звичне}. For fibre content use shop. warms, rain and snow and "
             "wind are estimates from the photos, not the shop's words: to her, call them your estimate («за моєю "
             "оцінкою»)")
