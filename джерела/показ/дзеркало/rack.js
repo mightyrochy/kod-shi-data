@@ -377,7 +377,6 @@
     const list=!primary.length||(primary[0]==='rack-add'&&target.some(q=>sameThing(q,p)))||(primary[0]==='rack-use'&&p.без_каталогу===true)?[]:[primary];
     if(!picker&&p.без_каталогу!==true)list.push(['rack-candidate','Порівняти']);
     if(picker!=='anchor'&&inCloset&&toAsk)list.push(['rack-ask-look','Попросити образ із цією річчю']);
-    if(inCloset&&wardrobeId(inCloset))list.push(['rack-edit-own','Змінити назву й вид',closetValue]);
     if(inCloset&&wardrobeId(inCloset))list.push(['rack-edit-own','Змінити назву, вид чи колір',closetValue]);
     if(inCloset)list.push(['rack-state','Посадка й стан',closetValue]);
     list.push(inCloset?['rack-remove-own','Прибрати з гардероба',closetValue]:['rack-own','Маю цю річ']);
