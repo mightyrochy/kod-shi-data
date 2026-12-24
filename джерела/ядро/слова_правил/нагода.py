@@ -250,8 +250,8 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
 СЛОВА = (
     # Спільне для кожного образу.
     Слово("K-COMP-02",
-          "One focus per look: her named piece first, where she wants the eye. Print, bag, jewellery and coarse texture keep one "
-          "scale around it; an accent colour is that focus or comes twice."),
+          "One focus per look: her named piece first. Bag, jewellery and coarse texture keep one scale around it; an accent "
+          "colour is that focus or comes twice."),
     Слово("K-REG-01",
           "One style leads, another is a quote; a mix she asks for and related styles are free.",
           _стиль_не_названо),

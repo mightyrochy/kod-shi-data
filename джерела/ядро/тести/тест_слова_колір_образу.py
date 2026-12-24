@@ -55,16 +55,16 @@ def _коди(день, *речі):
 
 class СловаКольоруОбразу(unittest.TestCase):
     def test_звичайний_день_без_гучних_речей_мовчить(self):
-        """Про барви сказати нема чого; верх із самим низом просить чогось третього (K-CRA-01)."""
+        """Про барви сказати нема чого; K-COL-10 каже лише там, де рисунок мають речі хоч двох місць."""
         верх, низ, сукня = _річ("верх", "white"), _річ("низ", "dark_blue"), _річ("сукня", "dark_blue")
-        self.assertEqual(_коди(_день(), верх, низ), {"K-CRA-01"})
+        self.assertEqual(_коди(_день(), верх, низ), set())
         self.assertEqual(_коди(_день(), сукня), set())
-        self.assertEqual(_коди(_день(подія="mourning"), верх, низ) & {"K-CRA-01"}, set())
         смуги, квіти = (річ.читати(рядок_запису(м, f"place {п}\nc base, main, white, white, very light, ?, cool: white\n"
                                                     f"pattern {р}")) for м, п, р in (("верх", "top", "stripe"),
                                                                                      ("низ", "bottom", "floral")))
-        self.assertEqual(_коди(_день(), смуги, квіти), {"K-CRA-01", "K-COL-10"})
-        self.assertNotIn("K-COL-10", _коди(_день(), смуги, низ))
+        self.assertEqual(_коди(_день(), смуги, квіти), {"K-COL-10"})
+        self.assertEqual(_коди(_день(), смуги, низ), set())
+        self.assertEqual(_коди(_день(подія="mourning"), смуги, квіти), set())
 
     def test_кожна_схема_має_свої_слова(self):
         for схема, коди in (("тональна", {"K-COL-03"}), ("приглушена_комплементарна", {"K-PAL-05"}),
@@ -156,7 +156,7 @@ class СловаКольоруОбразу(unittest.TestCase):
         """K-PAL-07: «Recommended for bold/fashion-forward users or as the bold option» і «High contrast → strong
         colour-block»; м'якому колориту, тихому задумові й жалобі його не радимо."""
         спокійні = (_річ("верх", "white"), _річ("низ", "dark_blue"))
-        self.assertEqual(_коди(_день(схема="колор_блок"), *спокійні), {"K-PAL-07", "K-CRA-01"})
+        self.assertEqual(_коди(_день(схема="колор_блок"), *спокійні), {"K-PAL-07"})
         сміливий = (Факт("statement", "форма"),)
 
         def з(риси, **сказала):
