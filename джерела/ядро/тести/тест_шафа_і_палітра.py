@@ -95,8 +95,8 @@ class БіляОбличчя(unittest.TestCase):
         self.assertIn("Чорна", звірити([_річ("Чорна", "top", "black")], темноока, ДЕНЬ)["near_face"])
         факт = звірити([_річ("Світло-сіра", "top", "light_gray"), _річ("Графітова", "top", "dark_gray"),
                         _річ("Бурувата", "top", "grayish_yellowish_brown")], МʼЯКА, ДЕНЬ)
-        self.assertEqual(факт["no_tint_near_face"], {"as light as her skin": ["Світло-сіра"],
-                                                     "darker than her skin": ["Графітова"]})
+        self.assertEqual((факт["near_face"], факт["no_tint_near_face"]), (["Світло-сіра"], {"darker than her skin": ["Графітова"]}),
+                         "світло-сіре — колір її палітри")
         self.assertEqual(факт["near_face_not_known"], ["Бурувата"])
 
     def test_багатобарвну_судить_колір_біля_шиї(self):
