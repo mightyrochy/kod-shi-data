@@ -4,7 +4,7 @@ import unittest
 from ядро import питання_речі as таблиця, слова_умов
 from ядро.річ_таблиці import Волокно, Крамниця
 from ядро.тести.тест_річ_таблиці import записи
-from ядро.умови_речі import ДАНІ, ЗОНИ, ЗОНИ_ОБСЯГУ, СЛОВНИК, Збіг, звірити, порушує, слова, тема
+from ядро.умови_речі import БЕЗ_ПІДБОРІВ, ДАНІ, ЗОНИ, ЗОНИ_ОБСЯГУ, СЛОВНИК, Збіг, звірити, порушує, слова, тема
 from читання_запису import прочитати
 
 НІ, НЕ_ЗНАЄМО, МЕЖА, ТАК = Збіг
@@ -173,6 +173,13 @@ class Відмови(unittest.TestCase):
         self.assertIs(порушує(річ("place bottom | kind skirt | hem knee"), "речі", без_довгих), НІ)
         блуза = річ("place top | kind blouse | neckline shape V; lowest under bust")
         self.assertIs(порушує(блуза, "речі", {"neckline.lowest": ["bust"]}), ТАК)
+
+    def test_без_підборів_знімає_й_низький(self):
+        def пара(підбор):
+            return порушує(річ("place shoes | kind loafers | shoe heel " + підбор), "речі", БЕЗ_ПІДБОРІВ)
+        self.assertIs(пара("block; heel height up to 3 cm"), ТАК)
+        self.assertIs(пара("none"), НІ)
+        self.assertIs(пара("even platform; heel height 3–5"), НІ)
 
     def test_підбор_не_вище(self):
         туфлі = "place shoes | kind pumps | shoe heel block; heel height "

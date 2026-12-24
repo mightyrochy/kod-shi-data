@@ -3092,6 +3092,22 @@
           "type": "object",
           "properties": {
            "kind": {
+            "const": "no_heels"
+           },
+           "words": {
+            "$ref": "#/$defs/her_words"
+           }
+          },
+          "required": [
+           "kind",
+           "words"
+          ],
+          "additionalProperties": false
+         },
+         {
+          "type": "object",
+          "properties": {
+           "kind": {
             "const": "heel_height"
            },
            "max_cm": {
