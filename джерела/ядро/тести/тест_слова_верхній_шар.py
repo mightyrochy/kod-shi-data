@@ -174,6 +174,8 @@ class СловаВерхньогоШару(unittest.TestCase):
                        [(_день("mild"), без), (_день("mild"), невідомо), (_день("frost"), тренч)])
         зав_язка = _річ(відповіді={**ПАЛЬТО, "closure": "front wrap; with belt", "own belt": "is removable; type tie"})
         self._лише("K-OUT-19.tie", [(_день("mild"), зав_язка)], [(_день("frost"), зав_язка), (_день("mild"), тренч)])
+        пуховик = _річ(відповіді={**ПУХОВИК, "own belt": "is removable; type tie"})
+        self._лише("K-OUT-19.tie", [], [(_день("mild"), пуховик)])
         self._лише("K-OUT-19", [], [(_день("mild"), зав_язка)])
         self._лише("K-OUT-19.cold", [(_день("frost"), тренч)], [(_день("mild"), тренч), (_день("frost"), без)])
         вітер = _день("mild", смуга_вітру="strong")
