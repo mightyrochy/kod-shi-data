@@ -1970,13 +1970,36 @@ class КласРемонту(TestCase):
                 запис, = запит._заяви(окремо, {}, опис=True)[0]
                 self.assertIsNone(запис["repair"])
                 self.assertEqual(запис["advice"], [порада])
-                # Порада, яку справджує лише примірка, складу не питає: щойно картка має для неї слова, ремонт її не
-                # дістає; доки слів нема, вона лишається в ремонті.
+                # Порада, яку справджує лише примірка, складу не питає: ремонт її не дістає, є в картки слова чи нема.
                 на_примірку = порада in ("layer_test_over_real_layers", "raise_and_cross_arms_when_trying")
                 self.assertEqual(суд.відповідають_складом(з), not на_примірку)
                 for слова in ("є слова", None):
                     with patch.object(запит, "слова_знахідки", return_value=слова):
-                        self.assertEqual(len(запит._заяви(окремо, {})[0]), 0 if на_примірку and слова else 1)
+                        self.assertEqual(len(запит._заяви(окремо, {})[0]), 0 if на_примірку else 1)
+
+    def test_опису_складеного_в_ремонті_нема(self):
+        """Рішення #6704: числа про складений образ стилістка в ремонті й виборі не читає — вибір ішов туди, де рядків
+        менше. Основа палітри — лише коли основу чи схему обрала вона; однотонний образ — лише без рельєфу."""
+        from ядро.величини import основа
+
+        def йде(код, факти=None, обране=(), **решта):
+            з = Заява("з1", код, {"факти": факти or {}, **решта}, "картка", ("#1",))
+            return запит._для_ремонту(з, обране)
+
+        for код in ("outer_length_state_chosen_for_warmth", "outfit_hem_reaches_shoes", "scheme_colour_roles",
+                    "outfit_gap_between_hem_and_shoes", "outfit_visible_division_relative_to_midpoint",
+                    "outfit_lone_bright_accent", "outfit_shine_surfaces"):
+            with self.subTest(код=код):
+                self.assertFalse(йде(код))
+        for обране, очікувано in (((), False), ({"accent": None}, False), ({"base": "navy"}, True),
+                                  ({"scheme": "tonal"}, True)):
+            with self.subTest(обране=обране):
+                self.assertIs(йде(основа.КОД, {"base": "navy"}, обране), очікувано)
+        self.assertTrue(йде("outfit_tonal_relief", {"relief": "same"}))
+        self.assertFalse(йде("outfit_tonal_relief", {"relief": "contrast"}))
+        # Опору образу й те, на що є заміна, стилістка читає завжди.
+        self.assertTrue(йде("outfit_shine_surfaces", опора=True))
+        self.assertTrue(йде("outfit_styles_pull_apart"))
 
     def test_приміряні_дії_й_гейт_кличуть_ремонт_до_утримання(self):
         """Заміну й додавання суд приймає з варіантами, гейт діє самостійно, утримання скасовує дію заяви."""

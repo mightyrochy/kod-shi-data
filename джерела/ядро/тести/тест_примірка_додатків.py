@@ -166,7 +166,8 @@ class ПриміркаДоповнень(TestCase):
         запити = [{"name": назва, "kind": "necklace.chain"}, {"name": "Браслет", "kind": "браслет-ланцюжок"}]
         групи = self._пошук(запити, [товар])
         шия, рука = групи
-        self.assertEqual(шия, {"id": "a1", **запити[0], "status": "not_in_catalogue", "options": []})
+        self.assertEqual(шия, {"id": "a1", **запити[0], "status": "not_in_catalogue", "stays_by_name": True,
+                               "options": []})
         self.assertEqual((рука["id"], рука["status"]), ("a2", "offered"))
         self.assertEqual([р["name"] for р in рука["options"]], ["Прикраса"])
         self.assertEqual(рука["options"][0]["type"], "браслет-ланцюжок")
@@ -182,7 +183,8 @@ class ПриміркаДоповнень(TestCase):
         self.assertEqual(додатки.для_ремонту(групи),
                          [{"id": "a1", **названі[0], "status": "no_pool_match", "options": []},
                           {"id": "a2", **названі[1], "status": "no_outfit_match", "options": []},
-                          {"id": "a3", **названі[2], "status": "not_in_catalogue", "options": []}])
+                          {"id": "a3", **названі[2], "status": "not_in_catalogue", "stays_by_name": True,
+                           "options": []}])
         колготи, = додатки.вибрати(групи, {})
         self.assertEqual((колготи["н"], колготи["назва"], колготи["без_каталогу"], колготи["url"]),
                          ("a3", "колготи", True, None))
