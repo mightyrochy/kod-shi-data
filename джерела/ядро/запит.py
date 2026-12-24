@@ -1532,8 +1532,8 @@ def _потреби_запиту(пул):
         if "her_wish" not in п:
             тепло = п["kind"] == "outerwear" and пул.виконання.бракує_тепла_верхнього
             вихід.append({"kind": п["kind"],
-                          "why": "the available shell does not warm by itself: it closes this need only over a layer whose "
-                                 "row says warm" if тепло and пул.виконання.плащ_над_теплим
+                          "why": "the available shell does not warm by itself: it closes this need only over a top, dress or "
+                                 "set whose row says it warms well or strongly" if тепло and пул.виконання.плащ_над_теплим
                           else "the available shell does not establish warmth for this day" if тепло
                           else "the day needs this kind and the pool has no suitable item"})
         elif "name" in п:
