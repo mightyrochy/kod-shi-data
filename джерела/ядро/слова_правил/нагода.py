@@ -134,11 +134,11 @@ def _без_інтересу(_д, речі):
 
 def _інтерес(д):
     if намір(*_СМІЛИВІ)(д, ()):
-        return ("Give the look two sources of interest, one of them shape or register; the other may be texture, colour, "
+        return ("Give two sources of interest, one of them shape or register; the other may be texture, colour, "
                 "craft, an accessory or a gesture.")
     решта = ("then shape or craft, before colour or print" if _тихий_день(д, ())
              else "then shape, palette colour, craft, accessory")
-    return f"Give the look one thing worth looking at: texture first, smooth against raised, {решта}."
+    return f"Give one thing worth looking at: texture first, smooth against raised, {решта}."
 
 
 def _гладке_й_рельєфне(_д, речі):
