@@ -186,6 +186,11 @@ class Черга(unittest.TestCase):
         файл.write_bytes(gzip.compress("\n".join([рядки[0][:50], рядки[1]]).encode()))
         self.assertEqual([self.стан(річ(ід))[0] for ід in "аб"], [Ч.НОВА, Ч.ЗАПИСАНА])
 
+    def test_наявні_відсутньої_не_пишемо_хоч_би_й_названу(self):
+        каталог = [річ("нема", є=False), річ("є")]
+        self.assertEqual(self.запуск(каталог, першими=("нема@shop.ua",), наявні=True).записано, ["є@shop.ua"])
+        self.assertEqual(self.запуск(каталог).записано, ["нема@shop.ua"])
+
     def test_названу_пишемо_наново_першою(self):
         self.запуск([річ("в")])
         self.запити = []
