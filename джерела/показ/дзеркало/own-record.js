@@ -12,6 +12,11 @@
 
   const recorded=p=>!!p.запис?.рядки;
   const waits=p=>link.own(p)&&!recorded(p);
+  // Чи є що сказати про річ, яку вона назвала: запис, старий запис або хоч місце й барва, коли описати її не вийшло.
+  const known=p=>recorded(p)||!!p.мітки_речі||!!p.recordTry;
+  /* Запис для ядра. Стара річ чекає нового опису й сама в добір не йде; не вийшло описати (`record_failed`) — ядро бере
+     відоме зі старого запису, і річ не зависає (`річ_гардероба.для_добору`). */
+  const row=p=>recorded(p)?{record:p.запис}:known(p)?{record:p.мітки_речі||{},...(p.recordTry?{record_failed:true}:{})}:{};
   const photoOf=p=>p.image?.startsWith('data:image/jpeg;base64,')?p.image:'';
 
   // Доки записує одна вкладка, друга чекає; далі вона перечитує сховище й бере лише те, чого ще нема.
@@ -77,5 +82,5 @@
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});
     void wake();
   }
-  window.MirrorOwnRecord={start,wake,status,recorded};
+  window.MirrorOwnRecord={start,wake,status,recorded,known,row};
 })();

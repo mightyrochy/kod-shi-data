@@ -2,7 +2,6 @@
 from unittest import TestCase
 
 from ядро import під_день, розбір, суд
-from ядро.запис import можливі_щаблі
 from ядро.поняття import Пул, Вирок
 from ядро.правила_речі.основа import МОВЧИТЬ, НЕ, ТАК
 from ядро.тести.величини_спільне import _одяг
@@ -37,8 +36,6 @@ class ШкалаКраю(TestCase):
 
     def test_поза_шкалою_місце_невідоме(self):
         """Незнайома довжина не встановлює місця подолу."""
-        self.assertEqual(можливі_щаблі("тіло", "midi"), ())
-        self.assertEqual(можливі_щаблі("тіло", ("knee", "midi")), ())
         сукня = _одяг("dress", "сукня", рядки="kind dress | hem midi")
         self.assertEqual(сукня.запис["hem"].слова, ())
         вирок = self._образ(сукня, "yes")

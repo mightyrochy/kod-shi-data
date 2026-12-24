@@ -9,7 +9,7 @@ from functools import cache
 from стислий_запис import стиснути
 
 from . import питання_речі as таблиця
-from .запис import лицьові_тканини
+from .річ_таблиці import лицьові_тканини
 
 _ПІДКЛАДКА = {"full": "fully lined", "partial": "partly lined", "none": "unlined"}
 _ВОДА = {"waterproof": "waterproof", "water_repellent": "water_repellent", "not_protected": "not protected from water"}
@@ -54,12 +54,11 @@ def _число(значення):
 
 def _волокна(склад):
     """Волокна за частинами речі: верх без підпису, решта — з назвою частини; друга тканина верху — окремо."""
-    пункти = [{"part": в.частина, "fiber": в.волокно, "share": в.частка} for в in склад]
-    інші = {id(п) for тканина in лицьові_тканини(пункти)[1:] for п in тканина}
+    інші = {id(в) for тканина in лицьові_тканини(склад)[1:] for в in тканина}
     частини = {}
-    for п in пункти:
-        частка = "" if п["share"] is None else f"{_число(п['share'])}% "
-        частини.setdefault("other fabric" if id(п) in інші else п["part"], []).append(частка + п["fiber"])
+    for в in склад:
+        частка = "" if в.частка is None else f"{_число(в.частка)}% "
+        частини.setdefault("other fabric" if id(в) in інші else в.частина, []).append(частка + в.волокно)
     верх = частини.pop("shell", None)
     return ([", ".join(верх)] if верх else []) + [f"{частина}: {', '.join(вв)}" for частина, вв in частини.items()]
 
