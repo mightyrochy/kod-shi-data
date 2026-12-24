@@ -376,6 +376,7 @@
   }
   const handlers={talk:()=>goTalk(),speak:()=>editWords(true),write:()=>editWords(),face:goFace,cases:()=>route('сценарії'),assess:()=>route('оцінка'),library:()=>pair.dailyShelf(),profile:()=>route('профіль'),access,'edit-note':editNote,'save-note':saveNote,hand:k=>{M.set(k);close();},'close-sheet':close,occasion:chooseOccasion,
     'context-question':()=>typeof contextWords==='function'?contextWords():contextWords&&startWords(contextWords),'my-colors':personalColors, collapse:()=>{setDrawer(false);node('pair-handle').focus({preventScroll:true});},
+    'collect-again':()=>{setDrawer(false);node('зб-пуск').click();},
     'ask-review':()=>{setDrawer(false);node('оц-питання').focus();},
     themes:showThemes,'body-photo':()=>pair.handlers['pair-photo'](),'take-photo':()=>startWords('Збери образ під мою річ.',true)};
   const pair=window.createMirrorPair({chooseOccasion,startWords,guard,go,node,ik,escape,button,money,tone,dialog,close,route,showExtra,closeExtras,
