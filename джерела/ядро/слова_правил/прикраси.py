@@ -154,7 +154,7 @@ _ОПРАВА = "Frame shape is her taste, echoing or contrasting her features, 
           _на_місці("glasses"), _ПОРАДА),
     # «Яка оправа мені личить» — питання розмови; своєї теми оправа там не має, тож іде з посадкою і барвами обличчя.
     Слово("K-EYE-02",
-          "Glasses: " + _ОПРАВА, запити=(РОЗМОВА,), теми=("size_fit", "her_colours")),
+          "Glasses: " + _ОПРАВА, запити=(РОЗМОВА,)),
     Слово("K-WCH-01",
           "A watch fits by the length between its lugs, not the diameter: she checks they stay within her wrist and the case "
           "slides under her cuff.",

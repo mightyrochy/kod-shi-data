@@ -136,7 +136,7 @@ class Н4(unittest.TestCase):
                          "1=театр, 2=підбори 3=до 4=п’яти 5=сантиметрів. 6=Так, 7=усе 8=правильно.")
         схема = дріт["response_format"]
         self.assertEqual(схема["type"], "json_schema")
-        # текст коротший лише формою ключів запису: ті самі ключі, у кожного ті самі слова, що в декодера
+        # текст коротший лише однаковими обгортками: ті самі ключі, у кожного ті самі слова, що в декодера
         повна = схема["json_schema"]["schema"]
         self.assertEqual(опис, json.loads(json.dumps(договір_розмови.текстом(повна))))
         ключі = повна["$defs"][договір_розмови.ЗАПИС_РЕЧІ]["properties"]
@@ -146,14 +146,22 @@ class Н4(unittest.TestCase):
                          {("array", 1)})
         self.assertEqual(опис["required"], ["reply", "facts", "app_action"])
         поля = опис["properties"]
-        факти = поля["facts"]
-        self.assertEqual(факти["required"], list(факти["properties"]))
-        self.assertEqual(факти["properties"]["occasion"]["type"], ["object", "null"])
+        факти, повні = поля["facts"], повна["properties"]["facts"]
+        self.assertEqual(повні["required"], list(факти["properties"]))
+        for ключ, факт in повні["properties"].items():
+            with self.subTest(факт=ключ):
+                свої, повне = факт["properties"], факти["properties"][ключ]
+                self.assertEqual((факт["type"], свої["words"], свої["derived"]),
+                                 (["object", "null"], {"$ref": "#/$defs/her_words"}, {"type": "boolean"}))
+                self.assertEqual(set(повне.get("with", ())), set(свої) - {"value", "words", "derived"})
+                self.assertEqual(повне.get("enum"), свої["value"].get("enum"))
         наміри = поля["app_action"]["oneOf"]
         self.assertEqual([в["properties"]["intent"]["const"] for в in наміри], ["not_requested", "requested"])
         self.assertEqual(list(наміри[0]["properties"]), ["intent"])
         self.assertEqual(наміри[1]["required"], ["intent", "words", "tool"])
-        self.assertFalse(опис["additionalProperties"])
+        self.assertFalse(повна["additionalProperties"])
+        self.assertNotIn("additionalProperties", json.dumps(опис))
+        self.assertEqual(опис["description"], "Every object has only the keys listed in its properties.")
         відповідь = ситуації.повна_відповідь({"reply": "Почула про театр і межу висоти підборів.", "need": "case",
                      "facts": {"occasion": {"value": "theatre", "quote": "театр"}},
                      "refusals": [{"kind": "heel_height", "max_cm": 5, "quote": "підбори до п’яти сантиметрів"}],
@@ -166,6 +174,18 @@ class Н4(unittest.TestCase):
         self.assertIsNone(кінець["збій"])
         self.assertEqual(кінець["відповідь"]["tool"], {"name": "confirm_case", "args": {}})
         self.assertEqual(кінець["ситуація"]["сказала"]["відмови"]["значення"], {"підбор_до_см": 5})
+
+    def test_перший_хід_лишає_місце_у_вікні_місцевої_моделі(self):
+        """Розмову на ноутбуці веде модель із вікном 24 576. Слова корпусу в кожному запиті перейшли його, і вона на
+        перше ж речення діставала «Не вийшло зрозуміти» (вісім записаних сцен, #7319). Її профіль і перше речення
+        беруть близько 1 500 токенів, далі йде сама розмова."""
+        import conversation_tools
+        from ядро import запит
+        from ядро.поняття import Ситуація
+
+        з = запит.запит_розмови(Ситуація(1, {}), її("різдвяна вечеря в ресторані"),
+                                модель={"вікно": 24_576, "вихід": 4_000}, інструменти=conversation_tools.для_ядра({}))
+        self.assertGreater(24_576 - 4_000 - з.розмір["json_tokens_estimate"], 2_500)
 
     def test_запис_речі_раз_у_схемі_той_самий_суд_читача(self):
         """Вада 1 області каталогу: частковий запис речі схема розмови несе моделі раз (`$defs`), а відмову, бажання й
@@ -500,7 +520,7 @@ class Н4(unittest.TestCase):
             "occasion": {"value": "work", "quote": "на роботу"}, "surface": {"value": "ice", "quote": "ожеледиця"}})}])
         self.assertIsNone(збій)
         схема = json.loads(запити[0].модель["messages"][0]["content"])["task"]["answer_schema"]
-        self.assertIn("ice", схема["properties"]["facts"]["properties"]["surface"]["properties"]["value"]["enum"])
+        self.assertIn("ice", схема["properties"]["facts"]["properties"]["surface"]["enum"])
         self.assertEqual((с.сказала["поверхня"].значення, с.сказала["поверхня"].уривок), ("ice", "ожеледиця"))
         self.assertEqual(запит._день(с)["surface"]["value"], "ice")
         self.assertIn(("поверхня", "ice"), [(р["поле"], р["значення"]) for р in ч1.картка_сценарію(с, репліки)["рядки"]])

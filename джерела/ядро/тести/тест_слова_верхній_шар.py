@@ -128,11 +128,11 @@ class СловаВерхньогоШару(unittest.TestCase):
                     (_день("cool", мета_важливо=("taller",), мета_зони=("bust",)), стійка)], вид="складання")
 
     def test_довжину_кравець_лише_забирає(self):
-        """K-OUT-43 — на її питання про розмір, не щодня."""
-        def слова(*теми):
-            return " ".join(с["rule"] for с in слова_правил.для_тем(теми, _день("cool")))
-        self.assertIn("hardly lengthened", слова("size_fit"))
-        self.assertNotIn("hardly lengthened", слова("wardrobe"))
+        """K-OUT-43 — у відповіді на її питання, а не в складанні."""
+        def слова(вид):
+            return " ".join(с["rule"] for с in слова_правил.для(вид, _день("cool"), ()))
+        self.assertIn("hardly lengthened", слова(слова_правил.РОЗМОВА))
+        self.assertNotIn("hardly lengthened", слова(слова_правил.СКЛАДАННЯ))
 
     def test_слово_про_складений_образ_міряє_так_само_як_суд(self):
         """Звірка #6942: спосіб носіння складу доходить до слова — інакше K-OUT-11 і K-OUT-33 мовчать там, де суд каже."""
