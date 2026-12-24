@@ -33,6 +33,11 @@ def _човники():
     return _запис("взуття", "взуття", "kind pumps", "shoe top ends at foot; heel stiletto")
 
 
+def _босоніжки(підошва):
+    return _запис("взуття", "взуття", "kind heeled sandals",
+                  f"shoe top ends at ankle; heel stiletto; sole thickness {підошва}")
+
+
 def _чоботи(верх="knee"):
     return _запис("взуття", "взуття", "kind tall boots", f"shoe top ends at {верх}")
 
@@ -170,13 +175,28 @@ class НизІВзуття(unittest.TestCase):
                 речі = {"низ": _сукня(_ШИФОН, "mid-thigh"), "взуття": _чоботи(висота)}
                 self.assertEqual(self._заяви_маси(self._суд(речі)), заяви)
 
+    def test_халява_під_довгим_подолом_маси_не_дає(self):
+        """K-SHO-02 — про масу, яку видно: під сукнею до щиколотки від високих чобіт лишається носок."""
+        for край, заяви in (("below calf", [(_ВАЖЧЕ, ("низ", "взуття"))]), ("ankle", []), ("floor", [])):
+            with self.subTest(край=край):
+                вирок = self._суд({"низ": _сукня(_ШИФОН, край), "взуття": _чоботи()}, ({"item": "низ", "hem_visible": "yes"},))
+                self.assertEqual(self._заяви_маси(вирок), заяви)
+
     def test_маса_взуття_щодо_тканини_низу(self):
         for низ, взуття, стан, код in (
             (_ТВІД, _човники(), "суджено", _ЛЕГШЕ),
             (_ТВІД, _чоботи(), "суджено", None),
             (_ШИФОН, _човники(), "суджено", None),
             (_ШИФОН, _чоботи(), "суджено", _ВАЖЧЕ),
-            ("material tweed; where outside | relief visible", _човники(), "немає_входу", None),
+            # Рід тканини — друга підстава ваги (K-SHO-10): твід важкий і без товщини.
+            ("material tweed; where outside | relief visible", _човники(), "суджено", _ЛЕГШЕ),
+            ("thickness thin | material tweed; where outside", _човники(), "суджено", None),
+            ("material corduroy; where outside | relief visible", _човники(), "суджено", _ЛЕГШЕ),
+            ("thickness medium / thick", _човники(), "суджено", _ЛЕГШЕ),
+            ("material woven cotton or viscose; where outside", _човники(), "немає_входу", None),
+            (_ШИФОН, _босоніжки("thin"), "суджено", None),
+            (_ТВІД, _босоніжки("thin"), "суджено", _ЛЕГШЕ),
+            (_ТВІД, _босоніжки("medium"), "суджено", None),
             (_ШИФОН.replace("thin", "thick"), _чоботи(), "суджено", None),  # середня тканина: протилежності нема
             (_ШИФОН, _чоботи("?"), "немає_входу", None),
         ):

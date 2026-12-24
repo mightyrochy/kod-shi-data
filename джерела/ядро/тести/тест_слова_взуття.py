@@ -76,6 +76,38 @@ class СловаВзуття(unittest.TestCase):
                            (_день(смуга_погоди="warm"), (СУКНЯ, ботильйони))):
             self.assertNotIn("K-HOS-02-FIX", _коди(день, *речі, вид="ремонт"))
 
+    def test_край_взуття_за_невідомих_колготок_умовою(self):
+        """K-SHO-07, K-SHO-08: просить довшої лінії, а колготок ніхто не назвав — край ділить ногу, хіба вони в тон."""
+        лофери = _річ("place shoes | kind loafers | shoe top ends at foot; instep closed; straps none")
+        ботильйони = _річ("place shoes | kind heeled ankle boots | shoe top ends at ankle")
+        вища, звичайна = (_день(смуга_погоди="cold", **м) for м in ({"мета_важливо": ("taller",)}, {}))
+        for вид in ("ремонт", "опис"):
+            for пара in (лофери, ботильйони):
+                self.assertIn("K-SHO-08", _коди(вища, СУКНЯ, пара, вид=вид))
+                self.assertNotIn("K-SHO-08", _коди(звичайна, СУКНЯ, пара, вид=вид))
+                self.assertNotIn("K-SHO-08", _коди(вища, ПОВНІ_ШТАНИ, пара, вид=вид))
+        self.assertNotIn("K-SHO-08", _коди(вища, СУКНЯ, лофери))
+        # Про ті самі колготки двічі не кажемо.
+        self.assertNotIn("K-HOS-02-FIX", _коди(вища, СУКНЯ, ботильйони, вид="ремонт"))
+        self.assertIn("K-HOS-02-FIX", _коди(звичайна, СУКНЯ, ботильйони, вид="ремонт"))
+
+    def test_взуття_в_тон_нозі_опора_картки(self):
+        чорний = "c base, main, black, black, very dark, , neutral: чорний\n"
+        чоботи = _річ(чорний + "place shoes | kind heeled ankle boots | shoe top ends at ankle")
+        колготки = _річ(чорний + "place hosiery | kind tights | see-through no")
+        вища = _день(смуга_погоди="cold", мета_важливо=("taller",))
+        self.assertIn("K-SHO-08-TONE", _коди(вища, СУКНЯ, чоботи, колготки, вид="опис"))
+        self.assertNotIn("K-SHO-08-TONE", _коди(вища, СУКНЯ, чоботи, вид="опис"), "колготок не названо")
+        self.assertNotIn("K-SHO-08", _коди(вища, СУКНЯ, чоботи, колготки, вид="опис"))
+
+    def test_халява_біля_найширшого_місця_литки(self):
+        """K-SHO-05: «widest calf» — одне з двох сусідніх слів: позначка, а не мовчання."""
+        for край, є in (("widest calf", True), ("below calf / widest calf", True), ("below knee", False), ("?", False)):
+            чоботи = _річ(f"place shoes | kind tall boots | shoe top ends at {край}")
+            self.assertEqual(слова_правил.позначки(_день(), чоботи), ["shaft ends by widest calf"] if є else [], край)
+        просила = день_прохання(_день(), **{"shoe.top ends at": ("widest calf",)})
+        self.assertEqual(слова_правил.позначки(просила, _річ("place shoes | kind tall boots | shoe top ends at widest calf")), [])
+
     def test_край_повних_штанів_і_носок(self):
         """Тема 10, II.2 (K-SHO-01, K-SHO-02, K-SHO-10): край і взуття — один вибір, тож без котрогось із них слова нема."""
         for низ in (ПОВНІ_ШТАНИ, КОРОТКІ_ШТАНИ, СУКНЯ):
@@ -99,7 +131,13 @@ class СловаВзуття(unittest.TestCase):
     def test_сумка(self):
         self.assertIn("K-ACC-04", _коди(_день(мета_зони=("hips",)), СУМКА))
         self.assertNotIn("K-ACC-04", _коди(_день(), СУМКА))
-        self.assertNotIn("K-ACC-04", _коди(_день(мета_важливо=("taller",)), СУМКА), "про стегна вона не казала")
+        # Край сумки — видима лінія: він важить і для стегон, і для довшої лінії (K-ACC-04), а слово каже, для чого саме.
+        for мета, чого in (({"мета_зони": ("hips",)}, "she wants the eye away from her hips, so"),
+                           ({"мета_важливо": ("taller",)}, "she wants a longer line, so"),
+                           ({"мета_зони": ("hips",), "мета_важливо": ("taller",)}, "hips and a longer line, so")):
+            слово, = (п["rule"] for п in слова_правил.для("складання", _день(**мета), (СУМКА,)) if п["id"] == "K-ACC-04")
+            self.assertIn(чого, слово)
+            self.assertLessEqual(len(слово), слова_правил.НАЙДОВШЕ)
         названа = _день(бажання=({"place": ["bag"]},))
         self.assertIn("K-ACC-05", _коди(названа, СУМКА))
         self.assertNotIn("K-ACC-05", _коди(_день(), СУМКА))

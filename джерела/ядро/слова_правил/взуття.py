@@ -8,18 +8,20 @@ K-SHO-10): це й каже слово «т10 §II.2». Довшу лінію в
 код не рахує: ні зріст, ні довжина ременя його не дають (K-ACC-04), тож це вибір сумки.
 K-SHO-16 — порада наперед, а не «не»: корпус велить назвати ціну підбора, а вибір лишити їй. Крок і тримкість того ж дня
 каже K-P0-01 (`постать`).
-Виріз туфлі й край халяви проти шкіри судить `величини.ноги`."""
+Виріз туфлі й край халяви проти шкіри судить `величини.ноги`; тут — умова, коли колготок чи шкіри ніхто не назвав."""
 from . import ОПИС, Позначка, РЕМОНТ, СКЛАДАННЯ, Слово
 from .. import питання_речі as таблиця
+from ..величини import ноги
 from ..величини.ноги import ХОЛОДНО_НОГАМ
 from ..мета_дня import мета_дня
 from ..правила_речі.основа import просить
 from ..під_день import ПЛАСКА_ДО_СМ
-from .умови import є, запис, намір, носії, певно, погода, сказала, усі
+from .умови import є, запис, намір, не, носії, певно, погода, сказала, усі
 
 _ВІДКРИТИЙ_НИЗ = ("skirt", "skort", "shorts", "bike shorts")
 _ШТАНИ = ("jeans", "trousers", "joggers", "culottes")
 _СТЕГНА = "hips"
+_ЛИТКА = "widest calf"
 _АКЦЕНТ = ("statement", "editorial", "fashion_forward")
 
 
@@ -27,8 +29,22 @@ def _довша_лінія(д, _речі):
     return мета_дня(д.ситуація).вище
 
 
-def _око_від_стегон(д, _речі):
-    return _СТЕГНА in мета_дня(д.ситуація).зони
+def _важить_край_сумки(д, _речі):
+    мета = мета_дня(д.ситуація)
+    return _СТЕГНА in мета.зони or мета.вище
+
+
+def _край_сумки(д):
+    мета = мета_дня(д.ситуація)
+    чого = " and ".join((*(("the eye away from her hips",) if _СТЕГНА in мета.зони else ()),
+                         *(("a longer line",) if мета.вище else ())))
+    return (f"A long-strap bag draws a line where its bottom lands: she wants {чого}, so prefer a short drop or a hand-held "
+            "bag to one ending at the hips.")
+
+
+def _край_взуття(який):
+    """Високий виріз чи халява на видимій нозі, коли вона просить довшої лінії (`ноги.Лінія.край`)."""
+    return lambda д, речі: ноги.виміряти(речі, д, вдягнено=д.вдягнено).лінія.край == який
 
 
 def _сумку_названо(д, _речі):
@@ -100,23 +116,30 @@ def _ботильйони_під_спідницею(д, речі):
           "dressiness.",
           усі(_довша_лінія, _гострий_носок), (ОПИС,)),
     Слово("K-HOS-01",
-          "Legs, in additions: tights under a skirt, dress or shorts, sheer for light cloth, dense for wool, knit, leather, in "
+          "Additions: tights under a skirt, dress or shorts, sheer for light cloth, dense for wool, knit, leather, in "
           "the shoe's tone to lengthen, the clothes' to calm; in frost dense, warm, also under trousers not warm by row.",
           _ноги_в_холод, (СКЛАДАННЯ,)),
     Слово("K-HOS-02",
-          "Under cropped trousers the socks show: let them continue the trousers or the shoes in tone.",
+          "Cropped trousers show the socks: in the tone of the trousers or shoes.",
           _щиколотку_видно, (СКЛАДАННЯ,)),
     Слово("K-HOS-02-FIX",
           "An ankle boot cuts a bare leg, but tights join the two: do not change the pair for that.",
-          _ботильйони_під_спідницею, (РЕМОНТ,)),
+          усі(_ботильйони_під_спідницею, не(_край_взуття(ноги.УМОВНИЙ))), (РЕМОНТ,)),
+    # K-SHO-07 і K-SHO-08 на складеному: що поруч із краєм, склад не каже — умова; у тон — опора картці. Певний край
+    # каже заява `величини.ноги`.
+    Слово("K-SHO-08",
+          "This closed shoe or boot edge cuts the longer leg line she wants unless the tights or skin beside it are close in "
+          "tone: a condition to mention, not a reason to change the pair.",
+          _край_взуття(ноги.УМОВНИЙ), (РЕМОНТ, ОПИС)),
+    Слово("K-SHO-08-TONE",
+          "The shoe edge is close in tone to the leg beside it, so the longer line she wants runs on: a reason for the shoes.",
+          _край_взуття(ноги.У_ТОН), (ОПИС,)),
     Слово("т10 §II.2",
-          "Hem and shoes are one choice: a clean gap or a clean meeting, no accidental strip. Well above the knee, flats or an "
-          "ankle boot. Heavy cloth takes a shoe with weight, light cloth a light one.",
+          "Hem and shoes, one choice: a clean gap or meeting, no strip; well above the knee, flats or ankle boots; weighty "
+          "shoes for heavy cloth, light for light.",
           усі(є("взуття"), є(("низ", "сукня", "комплект"))), (СКЛАДАННЯ,)),
     Слово("K-ACC-04",
-          "A long-strap bag draws a line where its bottom lands: she wants the eye away from her hips, so prefer a short drop "
-          "or a hand-held bag to one ending at the hips.",
-          усі(_око_від_стегон, є("сумка", "bag.carried", "crossbody", "on shoulder")), (СКЛАДАННЯ,)),
+          _край_сумки, усі(_важить_край_сумки, є("сумка", "bag.carried", "crossbody", "on shoulder")), (СКЛАДАННЯ,)),
     Слово("K-ACC-05",
           "Bag scale is a choice against the outfit and her intent: a large bag draws the eye, a mini one recedes.",
           усі(_сумку_названо, є("сумка")), (СКЛАДАННЯ,)),
@@ -148,7 +171,15 @@ def _підбор_на_ногах(д, річ):
             and not any(просить(річ, д, "shoe.heel", слово) for слово in _ПІДБОРИ))
 
 
+def _халява_на_литці(д, річ):
+    """K-SHO-05: найширше місце литки — серед названих сходинок. Видимий певний край судить `величини.край_халяви`."""
+    край = запис(річ)["shoe.top ends at"]
+    return (річ.слот == "взуття" and край.знаємо and _ЛИТКА in край.слова
+            and not просить(річ, д, "shoe.top ends at", _ЛИТКА))
+
+
 ПОЗНАЧКИ = (
+    Позначка("K-SHO-05", "shaft ends by widest calf", _халява_на_литці),
     Позначка("K-SHO-16", "heel on a day long on her feet", _підбор_на_ногах),
     *(Позначка("K-ACC-05", f"{розмір} bag", _розмір(слово)) for слово, розмір in (
         ("tiny", "mini"), ("small", "small"), ("medium", "medium"), ("large", "large"))),

@@ -45,7 +45,7 @@ _ЗАПИСИ = {
          + _б("light_bluish_gray", ("white", "noticeable")), "white"),
     "ж-05054@wearme.ua":
         ("place outer layer | kind coat | hem floor | sleeve wrist | surface smooth | shine amount matte | warms well"
-         " | dressiness neat / smart | pattern none\n" + _б("black"), "black"),
+         " | dressiness neat / smart | pattern none\n" + _б("black"), "copper"),
     "ж-09880@emmeliedelage.com":
         ("place shoes | kind flat ankle boots | surface short pile | material suede; where outside"
          " | shine amount matte | dressiness everyday | pattern none\n" + _б("dark_brown", ("black", "small")),
@@ -64,7 +64,7 @@ _ЗАПИСИ = {
          + _б("light_yellowish_pink", ("pale_yellowish_pink", "small")), "rose"),
     "ж-11775@theoriginals.com.ua": (f"{_СЕРЕЖКИ} | kind drops | shine amount mirror\n", "?"),
 }
-_МЕТАЛ = {"yellow": "gold", "white": "silver", "rose": "rose gold", "black": "dark", "none": "none", "?": "?"}
+_МЕТАЛ = {"yellow": "gold", "white": "silver", "rose": "rose gold", "copper": "copper or bronze", "none": "none", "?": "?"}
 
 
 def _каталожний_рядок(запис):
@@ -156,8 +156,8 @@ class ПовторМеталуВШтатномуСуді(TestCase):
 
     def test_можлива_сирота_не_є_частковим_ремонтом(self):
         """Один певний і один можливий неповторені тони можуть лишити ті самі дві сироти."""
-        # Темні ґудзики сукні, чию видимість запис не каже: друга можлива сирота, якої рожеві сережки не знімають.
-        self.речі[0] = _тон(self.речі[0], "black", видно=False)
+        # Мідні ґудзики сукні, чию видимість запис не каже: друга можлива сирота, якої рожеві сережки не знімають.
+        self.речі[0] = _тон(self.речі[0], "copper", видно=False)
         образ, кандидати, номери = self._склад("rose", self.рожеві, видно=False)
         знайдено, ремонт = self._вихід(образ, кандидати)
         self.assertEqual(set(знайдено), {номери[_ПРЯЖКА], номери[_ЖОВТІ]})
