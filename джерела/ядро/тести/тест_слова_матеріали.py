@@ -69,6 +69,31 @@ class СловаМатеріалів(unittest.TestCase):
         self.assertNotIn("K-OUT-18", _коди(self.мороз, пальто("б", вид="blazer"), вид="опис"))
         self.assertNotIn("K-OUT-18", _коди(self.мороз, пальто("б", частка=None), вид="опис"), "частки не названо")
 
+    def test_мало_вовни_і_вибір_між_пальтами(self):
+        """K-OUT-18, другий бік порога: лише пальтова тканина з повним складом; мовчання крамниці — не «мало вовни»."""
+        def пальто(*частки, тканина="wool coating"):
+            склад = tuple(Волокно("shell", в, ч) for в, ч in частки)
+            return річ_запису(f"place outer layer | kind coat | material {тканина}; where outside", дані_крамниці=Крамниця(склад=склад))
+
+        for річ_, є in ((пальто(("wool", 30), ("polyester", 70)), True), (пальто(("polyester", 100)), True),
+                        (пальто(("wool", 70), ("polyester", 30)), False), (пальто(("wool", 30)), False),
+                        (пальто(("wool", None), ("polyester", None)), False), (пальто(), False),
+                        (пальто(("cotton", 100), тканина="denim"), False)):
+            with self.subTest(склад=річ_.запис.крамниця.склад):
+                self.assertEqual("K-OUT-18.low" in _коди(self.мороз, річ_, вид="опис"), є)
+        self.assertIn("wool of 60-70%", " ".join(с["rule"] for с in слова_правил.для_тем(("buying",), self.мороз)))
+
+    def test_льон_складу_й_двох_слів(self):
+        """K-MAT-03: лляну річ називає й крамниця, і два сусідні слова запису."""
+        def верх(тканина, *частки):
+            склад = tuple(Волокно("shell", в, ч) for в, ч in частки)
+            return річ_запису(f"place top | material {тканина}; where outside", дані_крамниці=Крамниця(склад=склад))
+
+        for річ_, є in ((верх("linen / woven cotton or viscose"), True), (верх("woven cotton or viscose", ("linen", 55), ("cotton", 45)), True),
+                        (верх("woven cotton or viscose", ("linen", 20), ("cotton", 80)), False), (верх("woven cotton or viscose"), False)):
+            with self.subTest(річ_.запис.рядки, склад=річ_.запис.крамниця.склад):
+                self.assertEqual("K-MAT-03" in _коди(self.мороз, річ_), є)
+
     def test_усі_вовняні_волокна_разом(self):
         """K-OUT-18: кашемір, альпака й мохер — теж вовна; частки вовняних волокон складаються."""
         def пальто(*волокна):
@@ -105,6 +130,27 @@ class СловаМатеріалів(unittest.TestCase):
             self.assertNotIn(матове, _слово(день, "T3-17"))
         план["вибір_схеми"]["обрала"]["saturation"] = "stylist"
         self.assertIn(матове, _слово(насичений, "T3-17"), "гаму обрала не вона")
+
+    def test_її_слова_поза_полями_дня(self):
+        """Т3-17: «хочу виглядати дорого» поля дня не має — лежить у її описі; ошатний день каже своє слово і без того."""
+        буденний = replace(_буденний(), нагода=(3, 4), нагоди=())
+        def зі_словами(день, про):
+            опис = Факт(({"текст": "She wants to look expensive.", "про": про, "уривок": "хочу виглядати дорого"},), "вивела",
+                         ("хочу виглядати дорого",))
+            return replace(день, ситуація=replace(день.ситуація, сказала={**день.ситуація.сказала, "опис_дня": опис}))
+
+        self.assertIn("T3-17.asked", _коди(зі_словами(буденний, "other")))
+        self.assertNotIn("T3-17.asked", _коди(зі_словами(буденний, "weather")))
+        self.assertNotIn("T3-17.asked", _коди(буденний))
+        self.assertNotIn("T3-17.asked", _коди(зі_словами(self.мороз, "other")), "робочий день має T3-17")
+
+    def test_просить_рисунка(self):
+        """т6 §3.4: перша сходинка — дрібне одним шаром; лише тій, що сама просить рисунка."""
+        for запис, є in (({"pattern.what": ["floral"]}, True), ({"pattern": ["any"]}, True), ({"pattern": ["none"]}, False),
+                         ({"pattern.what": ["melange"]}, False), ({"kind": ["skirt"]}, False)):
+            with self.subTest(запис):
+                день = replace(self.мороз, бажання=({"source": "wishes", "her_wish": запис},))
+                self.assertEqual("T6-3.4a.first" in _коди(день), є)
 
     def test_відмова_від_рисунка(self):
         без_квітки = replace(self.мороз, відмови={"речі": [{"pattern.what": ["floral"]}]})

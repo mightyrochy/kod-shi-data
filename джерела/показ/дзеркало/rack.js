@@ -112,7 +112,7 @@
     const d=cache.get(R.activeProfile());
     if(d)for(const line of document.querySelectorAll('[data-own-record]')){
       const it=d.closet.find(p=>p.id===line.dataset.ownRecord);
-      if(it)line.textContent=MirrorOwnRecord.status(it,d)||line.dataset.ready;
+      if(it){line.textContent=MirrorOwnRecord.status(it,d)||line.dataset.ready;станРоботи(line,MirrorOwnRecord.writing(it,d));}
     }
   }
   const scope=()=>({profile:R.activeProfile(),screen:R.currentExtra(),mode:режимЕкрана()});
@@ -181,7 +181,7 @@
   // Чи запис її речі готовий: `own-record.js` міняє цей рядок на місці, коли він готовий.
   function recordLine(p,d,ready){
     const it=d&&closetItem(d,p);
-    return it&&wardrobeId(it)?'<span data-own-record="'+e(it.id)+'" data-ready="'+e(ready)+'">'+e(MirrorOwnRecord.status(it,d)||ready)+'</span>':'<span>'+e(ready)+'</span>';
+    return it&&wardrobeId(it)?'<span'+(MirrorOwnRecord.writing(it,d)?' data-іде':'')+' data-own-record="'+e(it.id)+'" data-ready="'+e(ready)+'">'+e(MirrorOwnRecord.status(it,d)||ready)+'</span>':'<span>'+e(ready)+'</span>';
   }
   function slim(p){return {id:p.id,name:p.name,...(p.owned?{owned:true}:{}),...(p.instanceId?{instanceId:p.instanceId}:{}),...(p.catalog?{catalog:true}:{}),...(p.без_каталогу===true?{без_каталогу:true}:{}),price:p.price??null,shop:p.без_каталогу===true?'':p.shop||'',slot:p.slot||'other',slotLabel:p.slotLabel||'',color:R.tone(p.color),hue:p.hue||'',image:p.image||'',url:p.без_каталогу===true?'':safeLink(p.url),material:p.material||'',...(p.мітки_речі?{мітки_речі:p.мітки_речі}:{})};}
   // Плитка позначає позицію в показаній редакції даних профілю.
@@ -283,7 +283,7 @@
   }
   async function browseShelf(more){
     const ticket=++seq,div=$('rack-results');if(!div)return;
-    if(!more){offset=0;shown=[];div.innerHTML='<p>Шукаю…</p>';}
+    if(!more){offset=0;shown=[];div.innerHTML='<p data-іде>Шукаю…</p>';}
     try{
       const result=await I.shelf({offset:more?offset:0,limit:18,seed:shelfSeed});
       if(ticket!==seq||!div.isConnected)return false;
@@ -305,7 +305,7 @@
     if(!query)return browseShelf(false);
     const div=$('rack-results'),button=$('rack-search').querySelector('button[type=submit]');
     if(looking===div)return false;
-    const ticket=++seq;looking=div;button.disabled=true;shown=[];div.innerHTML='<p>Шукаю…</p>';
+    const ticket=++seq;looking=div;button.disabled=true;shown=[];div.innerHTML='<p data-іде>Шукаю…</p>';
     let turn;
     try{turn=await шукатиХодомРозмовиП(query);}
     finally{if(looking===div)looking=null;button.disabled=false;}
@@ -430,7 +430,10 @@
     field.addEventListener('input',()=>{field.setCustomValidity('');note.textContent='';},{once:true});
     field.focus();
   }
-  function ownForm(){R.dialog('Своя річ','<form id="rack-own-form"><label>Фото<input type="file" name="image" accept="image/*"></label><div class="rack-sampler" hidden><canvas aria-label="Вибрати відтінок на фото"></canvas><small>Торкнися фото, щоб узяти відтінок.</small></div><label>Назва<input name="name" required maxlength="110" autocomplete="off"></label><label>Вид речі<select name="slot" required><option value="">Обери вид</option>'+Object.entries(catalogOptions).map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')+'</select></label><div class="rack-fields"><label>Барва<input name="hue" maxlength="45"></label><label>Відтінок<input type="color" name="swatch" value="#796e60"><input type="hidden" name="color" value=""></label></div><small>Стилістка побачить фото, щоб описати річ.</small><button class="studio-primary" type="submit">Додати</button></form>');}
+  // Підказку порожнього поля браузер каже мовою телефона; тут — словами Люстерка.
+  document.addEventListener('invalid',ev=>{const f=ev.target;if(f.closest?.('#rack-own-form,#rack-save-form')&&f.validity.valueMissing)f.setCustomValidity(f.tagName==='SELECT'?'Обери вид речі.':'Напиши назву.');},true);
+  for(const kind of ['input','change'])document.addEventListener(kind,ev=>{const f=ev.target;if(f.closest?.('#rack-own-form,#rack-save-form'))f.setCustomValidity?.('');},true);
+  function ownForm(){R.dialog('Своя річ','<form id="rack-own-form"><label>Фото<span class="rack-file">Обрати фото</span><input class="лише-читач" type="file" name="image" accept="image/*"></label><div class="rack-sampler" hidden><canvas aria-label="Вибрати відтінок на фото"></canvas><small>Торкнися фото, щоб узяти відтінок.</small></div><label>Назва<input name="name" required maxlength="110" autocomplete="off"></label><label>Вид речі<select name="slot" required><option value="">Обери вид</option>'+Object.entries(catalogOptions).map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')+'</select></label><div class="rack-fields"><label>Барва<input name="hue" maxlength="45"></label><label>Відтінок<input type="color" name="swatch" value="#796e60"><input type="hidden" name="color" value=""></label></div><small>Стилістка побачить фото, щоб описати річ.</small><button class="studio-primary" type="submit">Додати</button></form>');}
   document.addEventListener('input',ev=>{
     if(ev.target.matches('#rack-own-form [name=swatch]'))ev.target.form.elements.color.value=ev.target.value;
   });
@@ -565,7 +568,7 @@
   }
   function shelf(items,d,source,record){return '<div class="pair-piece-shelf" aria-label="Речі образу">'+items.map((p,i)=>'<button type="button" data-ux="rack-item" data-value="'+e(pieceValue(d,source,record,i))+'" aria-label="'+e(p.name)+'">'+photo(p)+'</button>').join('')+'</div>';}
   function reverse(record,d){
-    return M.seal(record.things.map(t=>t.color),record.worn,76)+'<p><strong>'+e(record.name)+'</strong></p><small>'+e([record.occasion,record.date?new Intl.DateTimeFormat('uk-UA',{day:'numeric',month:'long',year:'numeric'}).format(record.date):''].filter(Boolean).join(' · '))+'</small><p>'+e(receipt(record.things,d))+' до придбання</p>'+(record.worn?'<strong>Вдягала</strong>':'');
+    return M.seal(record.things.map(t=>t.color),record.worn,76)+'<p><strong>'+e(record.name)+'</strong></p><small>'+e([record.occasion,record.date?new Intl.DateTimeFormat('uk-UA',{day:'numeric',month:'long',year:'numeric'}).format(record.date):''].filter(Boolean).join(' · '))+'</small><p>До придбання: '+e(receipt(record.things,d))+'</p>'+(record.worn?'<strong>Вдягала</strong>':'');
   }
   async function chosen(side,ctx=scope()){
     if(![0,1].includes(side))return;
@@ -659,7 +662,7 @@
       const nativeCount=БІБЛІОТЕКА_П.плитки.length,emptyShelf=БІБЛІОТЕКА_П.стан==='порожньо'&&!nativeCount&&!d.saved.length;
       const signature=JSON.stringify([p,M.get(),nativeCount,emptyShelf,d.saved.map(r=>[r.id,r.name,r.worn,r.things.map(t=>[t.id,t.color]),receipt(r.things,d)])]);
       if(el.dataset.revision!==signature){
-        const cards=d.saved.map(v=>'<button type="button" class="rack-saved-card" data-ux="rack-saved" data-value="'+e(v.id)+'">'+M.seal(v.things.map(t=>t.color),v.worn,77)+'<span><b>'+e(v.name)+'</b><small>'+e(v.worn?'Вдягала':receipt(v.things,d))+'</small></span></button>');
+        const cards=d.saved.map(v=>'<button type="button" class="rack-saved-card" data-ux="rack-saved" data-value="'+e(v.id)+'">'+(M.seal(v.things.map(t=>t.color),v.worn,77)||photo(v.things.find(t=>imageUrl(t.image))||v.things[0]))+'<span><b>'+e(v.name)+'</b><small>'+e(v.worn?'Вдягала':receipt(v.things,d))+'</small></span></button>');
         const start=emptyShelf?'<button type="button" class="rack-first-look" data-ux="compose"><span class="rack-first-print" aria-hidden="true">'+Hand.art(M.get(),'welcome')+'</span><span>Зібрати перший образ '+ik('рух',18)+'</span></button>':toolsLine([b('compose','Зібрати вручну','плюс','','studio-primary')]);
         el.innerHTML=start+toolsLine([b('cases','Мої нагоди','зберегти')])+(cards.length?'<div class="rack-saved">'+cards.join('')+'</div>':'');
         el.dataset.revision=signature;

@@ -143,7 +143,7 @@ class НазванийСтиль(unittest.TestCase):
 
     def test_названі_стилі_це_слова_її_бажань(self):
         день = SimpleNamespace(бажання=({"her_wish": {"style": ["boho", "vintage"]}}, {"her_wish": {"kind": ["dress"]}}))
-        self.assertEqual(реєстри.названі_стилі(день), {"boho"})
+        self.assertEqual(реєстри.названі_стилі(день), {"boho", "vintage"}, "веде й названий нею стиль без картки")
         self.assertEqual(реєстри.названі_стилі(SimpleNamespace(бажання=())), frozenset())
 
     def _ситуація(self, *бажання):
@@ -164,6 +164,19 @@ class НазванийСтиль(unittest.TestCase):
         черга = self._черга(self._ситуація({"record": {"style": ["boho"]}, "quote": "хочу бохо"}))
         self.assertEqual(черга[0], "бохо")
         self.assertEqual(set(черга), {"класика", "бохо", "може", "німа"})
+
+    def test_ясно_перед_трохи_а_трохи_при_чужому_стилі_останнє(self):
+        """K-REG-02: «трохи бохо» не важить як «ясно бохо», а ясно спортивна «трохи бохо» йде після них; місць не меншає."""
+        стилі = {"ясно": "boho clearly", "трохи": "boho slightly", "сусід": "workwear clearly / boho slightly",
+                 "чуже": "sporty clearly / boho slightly", "інше": "sporty clearly"}
+        каталог = [_запис(ід, "сукня", запис=збережений(f"place dress | kind dress\nstyle {слова}")) for ід, слова in стилі.items()]
+        for прохання in ({"style": ["boho"]}, {"style": ["boho"], "kind": ["dress"]}):
+            for сід in range(6730, 6740):
+                п = пул.зібрати(self._ситуація({"record": прохання, "quote": "хочу бохо"}), 1, сід, каталог)
+                кандидати = {к["н"]: к for к in п.речі}
+                черга = [п.записи[н].ід for н in пул.черга_слота(кандидати, list(кандидати), п.сід)]
+                with self.subTest(прохання=прохання, сід=сід):
+                    self.assertEqual((черга[0], set(черга[1:3]), черга[3:]), ("ясно", {"трохи", "сусід"}, ["чуже", "інше"]))
 
     def test_у_зрізі_лишається_з_чого_взяти_цитату(self):
         """Каталог: 40 класичних суконь і 20 бохо. «Хочу класику» про весь образ — у зрізі 18 і 2, а не 20 і 0;

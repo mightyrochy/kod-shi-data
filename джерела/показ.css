@@ -166,6 +166,13 @@ svg.і{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;str
 .ком-запис summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:.3em}
 .ком-запис-текст{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .статус:empty{display:none}
+/* ── РОБОТА ЙДЕ (`показ/екран/робота.js`) — один вигляд для всього, що триває: нитка біжить під словами на тому місці,
+   якого вона торкнулась. Без руху (prefers-reduced-motion) нитка стоїть цілою. */
+[data-іде]{color:var(--чорнило)}
+[data-іде]::after{content:"";display:block;width:100%;max-width:180px;height:3px;margin-top:6px;
+  background:linear-gradient(var(--золото),var(--золото)) 0 0/38% 100% no-repeat,var(--межа);animation:робота 1.5s ease-in-out infinite alternate}
+@keyframes робота{from{background-position:0 0,0 0}to{background-position:100% 0,0 0}}
+@media (prefers-reduced-motion:reduce){[data-іде]::after{background:var(--золото)}}
 #збій-панель{position:fixed;top:12px;left:16px;right:16px;z-index:1000;padding:12px 16px;background:var(--полотно);border:1px solid var(--чорнило);box-shadow:0 3px 16px #0002}
 #збій-панель:has(#збій-стан:empty){display:none}
 #збій-панель .статус{margin:0 0 8px}
@@ -1015,7 +1022,9 @@ label:not(.ан):has(input:focus-visible),.слот:has(input:focus-visible){
 /* фокус ставиться один раз — на обгортці; власне кільце поля всередині неї давало другу рамку поверх першої */
 label:not(.ан):has(input:focus-visible) input:focus-visible,.слот:has(input:focus-visible) input:focus-visible,
 #аркуш label:not(.ан):has(input:focus-visible) input:focus-visible,#аркуш .слот:has(input:focus-visible) input:focus-visible{outline:none}
-.розширені label:has(input:focus-visible){outline-offset:3px}
+.розширені label:has(input:focus-visible),.studio-sheet label:has(input:focus-visible){outline-offset:3px}
+/* назва поля стоїть упритул над списком: кільце не заходить на неї */
+#аркуш select:focus-visible{outline-offset:0}
 /* обхвати: рядок тісний, тож кільце — лише на самому полі й замість його лінії */
 .ан input:focus-visible{outline-offset:1px;border-bottom-color:transparent;box-shadow:none}
 .лише-читач{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
@@ -1900,8 +1909,16 @@ html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-heigh
 .pair-app .pair-outfit-grid img { display:block; width:100%; height:100%; object-fit:contain; }
 .pair-app .pair-outfit-grid button>div>div { padding:6px; font-size:.8rem; font-weight:400; line-height:1.25; color:var(--muted); }
 .pair-app .pair-outfit-grid span { padding:5px 2px 0; font-size:.8rem; font-weight:400; line-height:1.25; text-align:center; overflow-wrap:anywhere; }
+.pair-intent-title { margin:19px 0 -9px; font-size:.93rem; font-weight:550; }
+.rack-file { border:1.3px solid var(--hair); border-radius:var(--radius); background:var(--surface); padding:9px 11px; min-height:44px; display:flex; align-items:center; font-size:16px; }
+.rack-saved-card .rack-photo { width:77px; height:77px; }
 .pair-app .pair-outfit-grid small { padding:2px 2px 0; font-size:.75rem; font-weight:400; line-height:1.25; text-align:center; color:var(--muted); }
 .pair-app .pair-reverse-pieces { grid-template-columns:repeat(3,minmax(0,1fr)); margin-block:12px; }
+/* образ без фото речей — самі слова: у трьох вузьких стовпцях телефона вони рвуться посередині */
+@media(max-width:640px){.pair-app .pair-reverse-pieces:not(:has(button>div)) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 12px; }}
+.pair-app .pair-outfit-grid small.pair-work { font-weight:600; color:var(--ink); }
+.pair-app .pair-outfit-grid button:is([data-іде],.pair-off)>div>img { opacity:.4; }
+.pair-app .pair-outfit-grid .pair-off small { text-decoration:underline; text-underline-offset:3px; }
 .pair-piece-detail .pair-swap-photo { width:100%; height:min(45vh,350px); }
 /* У звичайному перегляді речі відкриваються з плиток. Ховається колаж із плитками речей (`.колаж-вн`); поле з одним описом
    образу без фото речей (руки 3–4, `екран/картка.js`) лишається видимим. */
@@ -1923,6 +1940,8 @@ html[data-pair-looks=product] .pair-app #картки .картка:has(>.кол
 .pair-result-record { display:flex; align-items:center; flex-wrap:wrap; gap:14px; padding:16px; background:var(--wash); }
 .pair-result-record .hand-seal { width:64px; height:64px; }
 html[data-pair-looks=product] .pair-app #картки .полотно { display:none; }
+/* що сталось із заміною, тут каже рядок над карткою (`#обр-не-ця`): переліку речей, під яким стоїть цей, не видно */
+html[data-pair-looks=product] .pair-app #картки .не-ця-рядок { display:none; }
 /* про кадр примірки каже місце під ним (`.pair-under-frame`); у картці це вдруге не стоїть */
 html[data-pair-looks=product] .pair-app #картки :is(.ряд:has([id^="прмк-"]),[id^="прм-"],[id^="річ-"],.ряд[data-поле="річ"]) { display:none; }
 .pair-under-frame { display:grid; justify-items:start; gap:8px; margin-top:8px; }
