@@ -301,6 +301,12 @@ def розділ_заяви(з):
 
 # Поради, які справджує лише примірка: складом на них не відповісти.
 _ПОРАДИ_НА_ПРИМІРКУ = frozenset(("layer_test_over_real_layers", "raise_and_cross_arms_when_trying"))
+# Опис уже складеного образу: стилістці тут нема на що відповідати, тож ремонт і вибір цього не дістають, чи має картка
+# слова, чи ні (рішення #6704). Кожен такий рядок лічився проти образу, і вибір ішов туди, де їх менше.
+_ОПИС_СКЛАДЕНОГО = frozenset((
+    "outer_length_state_chosen_for_warmth", "outfit_hem_reaches_shoes", "outfit_gap_between_hem_and_shoes",
+    "outfit_visible_division_relative_to_midpoint", "scheme_colour_roles", "outfit_lone_bright_accent",
+    "outfit_shine_surfaces"))
 
 
 def відповідають_складом(з):
@@ -313,6 +319,16 @@ def відповідають_складом(з):
         return False
     return (з.значення.get("регістр") == "репліка"
             or розділ == "findings" and not (з.поради and _ПОРАДИ_НА_ПРИМІРКУ.issuperset(з.поради)))
+
+
+def лише_для_опису(з, обране=()):
+    """Чи заява — опис складеного або порада на примірку. Основа палітри — теж, доки ні основи, ні схеми вона сама не
+    обрала (`обране` — `схема.її_обране`): від палітри коду стилістка може відступити."""
+    from .величини import основа
+
+    if з.код == основа.КОД:
+        return not {"base", "scheme"}.intersection(обране)
+    return з.код in _ОПИС_СКЛАДЕНОГО or bool(з.поради) and _ПОРАДИ_НА_ПРИМІРКУ.issuperset(з.поради)
 
 
 def зауваження(вирок):
