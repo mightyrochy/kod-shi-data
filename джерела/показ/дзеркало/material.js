@@ -110,10 +110,12 @@ window.MirrorMaterial = (() => {
     function draw(now){
       if(stopped||!host.isConnected)return;
       if(now-last>=(finishing?16:50)){
-        last=now;
+        const since=now-last;last=now;
         const elapsed=Math.max(0,Date.now()-phaseSince);
-        const target=bounds[phase]+(bounds[phase+1]-bounds[phase])*(1-Math.exp(-elapsed/18000));
-        const p=complete||reduced?.matches?1:finishing?finishing.from+(1-finishing.from)*clamp((now-finishing.at)/900):Math.max(progress,target);
+        const target=bounds[phase]+(bounds[phase+1]-bounds[phase])*(1-Math.exp(-elapsed/45000));
+        // Перший кадр стає одразу на своє місце; далі нова стадія доводить малюнок плавно, без стрибка.
+        const reached=since===Infinity?target:progress+(target-progress)*(1-Math.exp(-since/900));
+        const p=complete||reduced?.matches?1:finishing?finishing.from+(1-finishing.from)*clamp((now-finishing.at)/900):Math.max(progress,reached);
         progress=p;
         if(finishing&&p===1&&finishing.completeAt==null)finishing.completeAt=now;
         host.dataset.reveal=String(p);
@@ -137,7 +139,7 @@ window.MirrorMaterial = (() => {
     return {host,theme,startedAt,get done(){return done;},
       setStage(next){
         next=Math.max(0,Math.min(5,Number(next)||0));
-        if(next>phase){phase=next;phaseSince=Date.now();last=-Infinity;}
+        if(next>phase){phase=next;phaseSince=Date.now();}
       },
       finish(callback){
         if(stopped||finishing||done)return;

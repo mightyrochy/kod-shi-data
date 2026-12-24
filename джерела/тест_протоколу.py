@@ -597,7 +597,7 @@ _рНеві = _ПВХ.прийняти_колір(_відповідьПВ(**dict
        and all(re.fullmatch(r"#[0-9a-f]{6}", _рСв["зразки"][к]) for к in ("шкіра", "волосся", "очі"))
        and _рВідм["стан"] == "відмова" and _рВідм["відмова"] == "portrait_black_white" and _рВідм["колорит"] is None
        and _рНеJSON["стан"] == "брак_точок" and _рНеJSON["повтор"]
-       and _рПоза["стан"] == "брак_точок" and _рПоза["колорит"]["поля"]["skin_depth"] is None
+       and _рПоза["стан"] == "частково" and _рПоза["колорит"]["поля"]["skin_depth"] is None
        and _рПоза["колорит"]["поля"]["hair_tone"] is None and "skin_depth" in _рПоза["повтор"],
        json.dumps([_рСв["стан"], _рВідм["стан"], _рНеJSON["стан"], _рПоза["стан"]], ensure_ascii=False))
 звірка("колорит: причина невідомого поля — кодом із закритого переліку, для кожного поля своя; причина одного поля "
@@ -1034,7 +1034,9 @@ _к = lambda т: json.loads(_МЕ2.виклик("колір", {"відповід
 _ОК = '{"photo": "usable", "skin_depth": "light", "skin_undertone": "warm", "hair_depth": "mid_deep", "hair_tone": "golden", "hair_grey": "none", "eye_family": "brown", "eye_depth": "deep", "clarity": "mid_chroma"}'
 _к1 = _к("```json\n" + _ОК + "\n```")
 _к1о = _к("Ось:\n```json\n" + _ОК + "\n```")
-_к2 = _к('{"photo": "portrait_eyes_hidden — usable, or why it is not", "skin_depth": "light"}')
+_к2 = _к('{"photo": "portrait_too_dark — usable, or why it is not"}')
+_к2ч = _к(_ОК.replace('"usable"', '"portrait_eyes_hidden"').replace('"brown"', "null").replace('"eye_depth": "deep"', '"eye_depth": null'))
+_к2в = _к('{"photo": "usable", "skin_depth": "light", "hair_depth": null, "eye_family": "brown", "unknown": {"hair_depth": "hidden"}}')
 _к3 = _к("шкіра світла\nволосся темне\nочі карі")
 _к4 = _к("Це гарне фото, кольори теплі.")
 _к6 = _к(_ОК.replace('"usable"', "true"))
@@ -1046,8 +1048,15 @@ _к5 = json.loads(_МЕ2.виклик("колір", {"відповідь_мод�
 # Е2-межі п.3: слова навколо огорожі — журнал читача, а не вада: читається перший обʼєкт, як без слів
 звірка("PORTRAIT_COLOURS: слова навколо огорожі → той самий колорит, що без них, повтору нема",
        _к1о == _к1, json.dumps(_к1о, ensure_ascii=False))
-звірка("PORTRAIT_COLOURS: photo — код причини (перше слово) → «відмова», колориту з відмови нема",
-       _к2["стан"] == "відмова" and _к2["відмова"] == "portrait_eyes_hidden" and not _к2["колорит"], json.dumps(_к2, ensure_ascii=False))
+звірка("PORTRAIT_COLOURS: photo — код причини (перше слово), жодного поля → «відмова», колориту з відмови нема",
+       _к2["стан"] == "відмова" and _к2["відмова"] == "portrait_too_dark" and not _к2["колорит"], json.dumps(_к2, ensure_ascii=False))
+звірка("PORTRAIT_COLOURS: очей не видно, решту прочитано → «готово» без повтору, хоч би що стояло в photo",
+       _к2ч["стан"] == "готово" and not _к2ч["відмова"] and not _к2ч["повтор"]
+       and _к2ч["колорит"]["поля"]["skin_depth"] == "light" and _к2ч["колорит"]["поля"]["eye_family"] is None,
+       json.dumps(_к2ч, ensure_ascii=False))
+звірка("PORTRAIT_COLOURS: волосся сховане, і модель сказала чому → «частково», прочитане лишається, повтору нема",
+       _к2в["стан"] == "частково" and not _к2в["повтор"] and _к2в["колорит"]["поля"]["skin_depth"] == "light"
+       and _к2в["колорит"]["невідомо"]["hair_depth"] == "hidden", json.dumps(_к2в, ensure_ascii=False))
 звірка("PORTRAIT_COLOURS: не JSON, а рядки з мітками → розбіжність (Е2-межі п.4): колориту з прози нема, повтор словами",
        _к3["стан"] == "брак_точок" and not _к3["колорит"] and _к3["повтор"]
        and json.loads(_к3["повтор"])["errors"][0]["where"] == "root", json.dumps(_к3, ensure_ascii=False))
