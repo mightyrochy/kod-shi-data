@@ -103,6 +103,7 @@ class ЗаписиТаблиці(unittest.TestCase):
                                     (військова, None, записи_речей.ВІЙСЬКОВІ_ЗНАКИ),
                                     (рядки + "\nphotos show other colour", None, "на фото крамниці — інший колір"),
                                     (рядки + "\nphotos show other item", None, "на фото крамниці — інша річ"),
+                                    (рядки + "\nphotos show not visible", None, "на фото крамниці речі не видно"),
                                     (рядки + "\nreal military uniform or insignia no", None, None)):
             with self.subTest(чому=чому, з_фіду=з_фіду):
                 self._файл([json.dumps([ід, {**запис, "редакція": 2, "рядки": слова}], ensure_ascii=False)])
