@@ -250,6 +250,7 @@ html:has(#нова-версія:not([hidden])){scroll-padding-top:56px}
 .вкладення button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;padding:0;border-radius:50%;clip-path:none;
   background:var(--чорнило);color:var(--полотно);border:0;display:inline-flex;align-items:center;justify-content:center}
 .вкладення button svg.і{width:14px;height:14px}
+.вкладення button{z-index:1}.вкладення button::after{content:"";position:absolute;inset:-9px}
 
 /* фото в її репліці: мініатюри над словами; без слів — лише фото */
 /* ── «ОЦІНИ МІЙ ОБРАЗ» (Л-6): вхід — дія на головному, фото з «+», картка тим самим візерунком ── */
@@ -259,6 +260,11 @@ html:has(#нова-версія:not([hidden])){scroll-padding-top:56px}
 .оц-поле .поле{margin-top:4px}
 .оц-опади{margin-top:10px;gap:8px}
 .оц-дія{padding:18px 0 0}
+.оц-чого{display:block;margin-bottom:8px;text-align:center;font-size:.85rem;color:var(--muted)}.оц-чого[hidden]{display:none}
+.оц-прочитано{margin:0;padding:0;list-style:none;font-size:.9rem;line-height:1.35}.оц-прочитано li+li{margin-top:6px}
+#оц-картка,#оц-стан{scroll-margin-top:12px}
+:is(.studio-weather,.оц-не-знаю)>summary{padding:10px 0}
+#mirror-review-mic.слухає{color:var(--полотно);background:var(--чорнило);padding-inline:14px;border-radius:var(--radius)}
 .оц-речі{margin-top:14px}
 .оц-речі h3{font:600 16px var(--текст);margin:0 0 6px}
 .оц-річ{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 0;border-top:1px solid var(--межа-темна)}
