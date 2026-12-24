@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-6",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is simply going for a walk with her children in the park. She will also pop into a supermarket.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"walk\", \"source\": \"her_words\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"cool\", \"source\": \"hand\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"10 to below 18 C\", \"stages\": [{\"place\": \"park\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"walk\", \"stage\": 0, \"formality_range\": \"everyday\"}, {\"place\": \"unknown\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"everyday\", \"stage\": 1, \"formality_range\": \"everyday\"}], \"place\": \"park\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Merino crew-neck sweater, relaxed straight cut, hip length, oatmeal (#D8CBB3), fine-gauge merino wool\\nStraight-leg jeans, mid-rise with an easy fit through the thigh, ankle length, dark indigo (#2B3A55), cotton denim with a touch of stretch\\nShort jacket, boxy cut with a zip front and stand collar, high-hip length, olive (#5E6344), water-resistant cotton blend with light padding\\nAnkle boots, lace-up with a round toe and flat grippy sole, ankle height, chocolate brown (#4A3326), waterproof leather\\nCrew socks, ribbed, mid-calf length, oatmeal (#D8CBB3), wool blend\\nCrossbody bag, compact soft rectangle with an adjustable strap, sits at the hip, cognac (#9A5B34), grained leather\\nScarf, light and narrow, worn loosely looped, mid-torso length, muted brick (#A4553F), soft wool\\n\\nThis outfit suits a cool winter walk, with layers you can open or take off as you warm up chasing the children or step into the supermarket. The straight jeans and flat, grippy boots let you bend, crouch and walk on park paths comfortably. The crossbody bag keeps both hands free for little ones and shopping. Oatmeal, indigo and olive make an easy, calm base, while the brick scarf adds a cheerful touch of color.\"}],\"usage\":{\"input_tokens\":2159,\"output_tokens\":481},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.505
+ }
+}
