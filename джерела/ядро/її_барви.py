@@ -258,9 +258,9 @@ def дотик_до_обличчя(річ):
         return 1
     if річ.запис is not None:
         частини = носії(річ)
-        if any(ч["комір.вид"].є("стійка", "гольф") is True for ч in частини):
+        if any(ч["collar.type"].є("stand", "turtleneck") is True for ч in частини):
             return 1
-        return -1 if any(ч["виріз.низ"].від("груди") is True for ч in частини) else 0
+        return -1 if any(ч["neckline.lowest"].від("bust") is True for ч in частини) else 0
     комір, глибина = кандидати(річ, "collar"), кандидати(річ, "neckline", "depth")
     if комір and set(комір) <= _КОМІР_ПРИ_ШИЇ:
         return 1

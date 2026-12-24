@@ -15,20 +15,20 @@ from ядро.тести.записи_проб import місце_слота, р�
 
 def _річ(рядки, **код):
     """Річ за записом; `код` — старі поля для величин, які ще читають їх."""
-    return річ_запису(f"місце {рядки}", рядки, поля={"колір": Факт()}, код={п: Факт(в, "фото") for п, в in код.items()})
+    return річ_запису(f"place {рядки}", рядки, поля={"колір": Факт()}, код={п: Факт(в, "фото") for п, в in код.items()})
 
 
 КРОСІВКИ = "ж53-5f5cdfc228b84e4c013a@welfare.ua"
-ШТАНИ = _річ("низ | вид штани | стиль класика ясно / мінімалізм трохи")
-ВИШИВАНКА = _річ("верх | вид сорочка | стиль український етно ясно\nд груди, вишивка, головна: червоні ромби на грудях")
-ПУЛ = (_річ("верх | вид сорочка | стиль класика ясно"), _річ("низ | вид спідниця | стиль бохо ясно"),
-       _річ("взуття | вид кросівки | стиль вуличний ясно"))
+ШТАНИ = _річ("bottom | kind trousers | style classic clearly / minimalism slightly")
+ВИШИВАНКА = _річ("top | kind shirt | style ukrainian ethno clearly\nd embroidery at bust, main: червоні ромби на грудях")
+ПУЛ = (_річ("top | kind shirt | style classic clearly"), _річ("bottom | kind skirt | style boho clearly"),
+       _річ("shoes | kind sneakers | style streetwear clearly"))
 
 
 def _день(стиль=None, етапи=(), виведено=None, **сказала):
     поля = {п: в if isinstance(в, tuple) else Факт(в, "форма") for п, в in сказала.items()}
     день = під_день.день(Ситуація(1, {**поля, **({"етапи": етапи} if етапи else {})}, виведено or {}))
-    return replace(день, бажання=({"source": "wishes", "her_wish": {"стиль": (стиль,)}},)) if стиль else день
+    return replace(день, бажання=({"source": "wishes", "her_wish": {"style": (стиль,)}},)) if стиль else день
 
 
 def _коди(день, *речі, вид="складання"):
@@ -61,7 +61,7 @@ class СловаНагоди(unittest.TestCase):
     def test_звичайний_день_лише_спільні_речення_й_вони_короткі(self):
         день = _день(подія="everyday")
         self.assertEqual(_коди(день), НА_ПУЛІ)
-        self.assertEqual(_коди(день, _річ("сукня | вид сукня | стиль класика ясно\nд комір, мереживо, одразу: мереживний комір")),
+        self.assertEqual(_коди(день, _річ("dress | kind dress | style classic clearly\nd lace at collar, at once: мереживний комір")),
                          СПІЛЬНІ)
         знаків = sum(len(json.dumps({"id": с.код, "rule": с.мовити(день)})) for с in нагода.СЛОВА if с.код in НА_ПУЛІ)
         self.assertLessEqual(знаків, 850)
@@ -74,9 +74,9 @@ class СловаНагоди(unittest.TestCase):
 
     def test_провідний_стиль_лише_коли_стилі_чужі(self):
         """K-REG-01: класику з мінімалізмом корпус змішує вільно, а спортивні кросівки під класичними штанами — цитата."""
-        мінімалізм, слід, вінтаж = (_річ(f"верх | вид топ | стиль {с}") for с in (
-            "мінімалізм ясно", "спортивний трохи", "вінтаж ясно"))
-        for друга, чужі in ((мінімалізм, False), (_річ("верх | вид топ"), False), (_з_проби(КРОСІВКИ), True),
+        мінімалізм, слід, вінтаж = (_річ(f"top | kind cami or bandeau | style {с}") for с in (
+            "minimalism clearly", "sporty slightly", "vintage clearly"))
+        for друга, чужі in ((мінімалізм, False), (_річ("top | kind cami or bandeau"), False), (_з_проби(КРОСІВКИ), True),
                             (слід, False), (вінтаж, False)):
             коди = _коди(_день(), ШТАНИ, друга, вид="ремонт")
             self.assertEqual("K-REG-01" in коди, чужі, друга.ід)
@@ -96,12 +96,12 @@ class СловаНагоди(unittest.TestCase):
 
     def test_образ_із_джерелом_інтересу_про_нього_не_чує(self):
         """K-INT-04 — мінімум: рисунок, рельєф, барва чи оздоба в одязі вже є ним; сміливому наміру треба двох."""
-        верх, низ = (_річ(р, surface_prominence="none") for р in ("верх | вид сорочка | рисунок нема", "низ | вид штани"))
-        рубчик = _річ("низ | вид спідниця | рельєф помітне", surface_prominence="distinct")
-        мереживо = _річ("верх | вид блуза\nд комір, мереживо, одразу: мереживна стійка", details=[{"what": "lace"}])
-        меланж, смуга = (_річ(f"низ | вид спідниця | рисунок що {р}; де по всій речі") for р in ("меланж", "смуга"))
+        верх, низ = (_річ(р, surface_prominence="none") for р in ("top | kind shirt | pattern none", "bottom | kind trousers"))
+        рубчик = _річ("bottom | kind skirt | relief visible", surface_prominence="distinct")
+        мереживо = _річ("top | kind blouse\nd lace at collar, at once: мереживна стійка", details=[{"what": "lace"}])
+        меланж, смуга = (_річ(f"bottom | kind skirt | pattern what {р}; where all over") for р in ("melange", "stripe"))
         for речі, є in (((верх, низ), True), ((верх, рубчик), False), ((мереживо, низ), False), ((верх, меланж), True),
-                        ((верх, смуга), False), ((верх, низ, мереживо), True), ((_річ("взуття | вид черевики"),), False)):
+                        ((верх, смуга), False), ((верх, низ, мереживо), True), ((_річ("shoes | kind flat ankle boots"),), False)):
             with self.subTest([р.ід for р in речі]):
                 self.assertEqual("K-INT-04" in _коди(_день(), *речі, вид="ремонт"), є)
         сміливий = _день(намір=(Факт("fashion_forward", "форма"),))
@@ -109,8 +109,8 @@ class СловаНагоди(unittest.TestCase):
 
     def test_фактура_першою_в_тихій_схемі(self):
         """K-COMP-06: в одноколірному чи стриманому дні гладке поруч із рельєфним; самого лише гладкого мало."""
-        гладке = _річ("верх | вид блуза | рельєф гладке", surface_prominence="none")
-        рельєфне = _річ("низ | вид спідниця | рельєф помітне", surface_prominence="distinct")
+        гладке = _річ("top | kind blouse | relief flat", surface_prominence="none")
+        рельєфне = _річ("bottom | kind skirt | relief visible", surface_prominence="distinct")
 
         def день(схема=None, **сказала):
             д = _день(**сказала)
@@ -174,7 +174,7 @@ class СловаНагоди(unittest.TestCase):
         """т6 §3.7c на записах проби: біла чи світла сукня й сумка ввечері або там, де їдять."""
         біла, світла, темна, рожева = map(_з_проби, (
             "ж-00629@alot.com.ua", "ж-00703@twice.com.ua", "ж-11117@skripka.com.ua", "ж-11841@theoriginals.com.ua"))
-        сумка = _річ("сумка | вид сумка")
+        сумка = _річ("bag | kind bag")
         виміряна = replace(біла, поля={"колір": Факт({"color": "gray", "lab": (45, 2, 3)}, "фото")})
         гостя = _день(подія="wedding_guest")
         вечеря = _день(етапи=(replace(ВЕЧІР, місце="restaurant_upscale"),))
@@ -184,7 +184,7 @@ class СловаНагоди(unittest.TestCase):
                                        ("театр увечері", театр, (біла, сумка), True), ("без сумки", гостя, (біла,), False),
                                        ("темна", гостя, (темна, сумка), False), ("насичена", гостя, (рожева, сумка), False),
                                        ("вимір поза словом «білий»", гостя, (виміряна, сумка), True),
-                                       ("колір невідомий", гостя, (_річ("сукня | вид сукня"), сумка), False),
+                                       ("колір невідомий", гостя, (_річ("dress | kind dress"), сумка), False),
                                        ("робота", _день(подія="work"), (біла, сумка), False)):
             with self.subTest(назва):
                 self.assertEqual("T6-3.7C" in _коди(день, *речі, вид="опис"), має)
@@ -196,8 +196,8 @@ class СловаНагоди(unittest.TestCase):
 
     def test_запит_тексту_картки_несе_олівець_а_її_перевірка_пораду_приймає(self):
         сукня, сумка = (
-            річ_запису(f"місце {місце_слота(місце)} | вид {місце_слота(місце)}\nк основа, основний, {колір}, , нейтральний: ткана", ід, назва=місце)
-            for ід, місце, колір in (("ід-1", "сукня", "білий, білий, дуже світлий"), ("ід-2", "сумка", "чорний, чорний, дуже темний")))
+            річ_запису(f"place {місце_слота(місце)} | kind {місце_слота(місце)}\nc base, main, {колір}, , neutral: ткана", ід, назва=місце)
+            for ід, місце, колір in (("ід-1", "сукня", "white, white, very light"), ("ід-2", "сумка", "black, black, very dark")))
         день = Ситуація(1, {"подія": Факт("wedding_guest", "форма")})
         рядки = tuple({"н": f"#{н}", "ід": р.ід, "за": None} for н, р in enumerate((сукня, сумка), 1))
         кандидати = Пул(1, 1, день.версія, речі=рядки, записи={"#1": сукня, "#2": сумка})
@@ -217,7 +217,7 @@ class СловаНагоди(unittest.TestCase):
 
     def test_вечір_і_чорний_костюм_окремого_слова_не_мають(self):
         """K-KOH-06: щабель вечора дає драбина, а весілля надбавки не має зовсім. K-MEN-13 — чоловіче правило."""
-        костюм = _річ("комплект | вид брючний костюм\nк основа, основний, чорний, чорний, дуже темний, , нейтральний: чорний")
+        костюм = _річ("set | kind trouser suit\nc base, main, black, black, very dark, , neutral: чорний")
         for день in (_день(подія="date", етапи=(ВЕЧІР,)), _день(подія="wedding_guest", етапи=(ВЕЧІР,)), _день(подія="work")):
             правила = " ".join(п["rule"] for п in слова_правил.для("складання", день, (костюм, *ПУЛ)))
             self.assertNotIn("dressier than by day", правила)
@@ -226,7 +226,7 @@ class СловаНагоди(unittest.TestCase):
     def test_похорон_без_жесту_злама_й_вишиванки(self):
         """Записаний похорон (ж2_похорон_срібло): слово веліло зробити вишиту річ фокусом."""
         день = _норма("neat", подія="mourning", намір=(Факт("statement", "форма"),))
-        худі = _річ("верх | вид худі")
+        худі = _річ("top | kind hoodie")
         for вид in ("складання", "ремонт", "вибір", "опис"):
             коди = _коди(день, ВИШИВАНКА, худі, вид=вид)
             self.assertIn("K-OCC-01-CARD" if вид == "опис" else "K-OCC-01", коди)
@@ -252,25 +252,25 @@ class СловаНагоди(unittest.TestCase):
                                ("храм", _норма("formal", подія="church"), False)):
             with self.subTest("строго: " + назва):
                 self.assertEqual("K-CRA-03B" in _коди(день, вид="ремонт"), є)
-                self.assertEqual("K-CRA-03B" in _коди(день, _річ("сукня | вид сукня"), вид="ремонт"), False)
+                self.assertEqual("K-CRA-03B" in _коди(день, _річ("dress | kind dress"), вид="ремонт"), False)
 
     def test_танці_лише_там_де_запис_мовчить(self):
         день = _день(рух="dance")
-        костюм = "комплект | вид костюм зі спідницею\n+\nмісце верхній шар | вид жакет\n+\nмісце низ | вид спідниця | крок "
-        for рядки, є in (("сукня | крок ?", True), ("сукня | крок вільний", False), ("сукня | крок вузький", False),
-                         ("сукня", False), ("сукня | крок вільний / вузький", True), ("взуття | тримається ?", True),
-                         ("взуття | тримається певно / може сповзти", True), ("взуття | тримається певно", False),
-                         (костюм + "?", True), (костюм + "вільний", False)):
+        костюм = "set | kind skirt suit\n+\nplace outer layer | kind blazer\n+\nplace bottom | kind skirt | stride "
+        for рядки, є in (("dress | stride ?", True), ("dress | stride free", False), ("dress | stride restricted", False),
+                         ("dress", False), ("dress | stride free / restricted", True), ("shoes | stays put ?", True),
+                         ("shoes | stays put securely / may slip", True), ("shoes | stays put securely", False),
+                         (костюм + "?", True), (костюм + "free", False)):
             with self.subTest(рядки):
                 self.assertEqual("K-PUR-03" in _коди(день, _річ(рядки)), є)
-        self.assertNotIn("K-PUR-03", _коди(_день(), _річ("сукня | крок ?")))
+        self.assertNotIn("K-PUR-03", _коди(_день(), _річ("dress | stride ?")))
 
     def test_стиль_який_вона_назвала(self):
-        слова = {"класика": {"K-REG-10", "R-SYN-02"}, "мінімалізм": {"K-REG-11", "R-SYN-02"}, "преппі": {"K-REG-12"},
-                 "вуличний": {"K-REG-13"}, "робітничий": {"K-REG-14"}, "спортивний": {"K-REG-15"},
-                 "романтичний": {"K-REG-16"}, "бохо": {"K-REG-17"}, "рок": {"K-REG-18"},
-                 "тиха розкіш": {"K-REG-19", "R-SYN-02"}, "похідний": {"K-REG-20"},
-                 "драматичний": {"K-REG-21"}, "український етно": {"K-REG-22"}}
+        слова = {"classic": {"K-REG-10", "R-SYN-02"}, "minimalism": {"K-REG-11", "R-SYN-02"}, "preppy": {"K-REG-12"},
+                 "streetwear": {"K-REG-13"}, "workwear": {"K-REG-14"}, "sporty": {"K-REG-15"},
+                 "romantic": {"K-REG-16"}, "boho": {"K-REG-17"}, "rock": {"K-REG-18"},
+                 "quiet luxury": {"K-REG-19", "R-SYN-02"}, "outdoor": {"K-REG-20"},
+                 "dramatic": {"K-REG-21"}, "ukrainian ethno": {"K-REG-22"}}
         for стиль, коди in слова.items():
             with self.subTest(стиль=стиль):
                 є = _коди(_день(стиль))
@@ -284,7 +284,7 @@ class СловаНагоди(unittest.TestCase):
         self.assertFalse(_коди(_день(), вишиванка, *ПУЛ) & {"K-REG-22", "K-MEN-24"})
         self.assertIn("K-MEN-24", _коди(_день(), вишиванка, *ПУЛ, вид="ремонт"))
         self.assertNotIn("K-MEN-24", _коди(_день(), *ПУЛ, вид="ремонт"))
-        лосини = _річ("низ | вид легінси | стиль український етно ясно | рисунок що народний орнамент; де по всій речі")
+        лосини = _річ("bottom | kind leggings | style ukrainian ethno clearly | pattern what folk ornament; where all over")
         for річ, чому in ((лосини, "етностиль без вишивки"), (_з_проби("ж-04048@morandi.ua"), "вишита літера — не етностиль")):
             for вид in ("ремонт", "опис"):
                 self.assertNotIn("K-MEN-24", _коди(_день(), річ, вид=вид), чому)
@@ -315,7 +315,7 @@ class СловаНагоди(unittest.TestCase):
         self.assertNotIn("K-KOH-05B", _коди(_день()))
 
     def test_довжина_рукавички_до_рукава_лише_у_вечірньому_коді(self):
-        рукавички = _річ("рукавички | вид рукавички")
+        рукавички = _річ("gloves | kind gloves")
         self.assertIn("K-GLV-02", _коди(_день(письмовий_код="black_tie"), рукавички))
         self.assertNotIn("K-GLV-02", _коди(_день(письмовий_код="cocktail"), рукавички))
         self.assertNotIn("K-GLV-02", _коди(_день(письмовий_код="black_tie")))
@@ -329,13 +329,13 @@ class СловаНагоди(unittest.TestCase):
 
     def test_багато_ходить_і_кросівки(self):
         self.assertIn("T6-3.3", _коди(_день(рух="walk_a_lot")))
-        for стиль in ("спортивний", "вуличний", "похідний"):
+        for стиль in ("sporty", "streetwear", "outdoor"):
             self.assertNotIn("T6-3.3", _коди(_день(стиль, рух="walk_a_lot")), "кросівки там свої")
-        self.assertNotIn("T6-3.3", _коди(_день(рух="walk_a_lot"), _річ("взуття | вид лофери")))
+        self.assertNotIn("T6-3.3", _коди(_день(рух="walk_a_lot"), _річ("shoes | kind loafers")))
         кросівки = _з_проби(КРОСІВКИ)
         self.assertNotIn("T6-3.3", _коди(_день(подія="work"), кросівки))
         self.assertIn("T6-3.3", _коди(_день(подія="work"), replace(кросівки, чия="її")), "її власна пара")
-        названі = replace(_день(подія="work"), бажання=({"source": "wishes", "her_wish": {"вид": ["кеди"]}},))
+        названі = replace(_день(подія="work"), бажання=({"source": "wishes", "her_wish": {"kind": ["plimsolls"]}},))
         self.assertIn("T6-3.3", _коди(названі, кросівки), "вона їх назвала")
 
     def test_взуття_іншого_стилю_не_вада(self):
@@ -343,9 +343,9 @@ class СловаНагоди(unittest.TestCase):
         штани, кросівки = ШТАНИ, _з_проби(КРОСІВКИ)
         self.assertIn("T6-3.2B", _коди(_день(), штани, кросівки, вид="ремонт"))
         self.assertNotIn("T6-3.2B", _коди(_день(письмовий_код="cocktail"), штани, кросівки, вид="ремонт"))
-        self.assertNotIn("T6-3.2B", _коди(_день(), штани, _річ("взуття | вид лофери | стиль мінімалізм ясно"), вид="ремонт"))
-        for стиль in ("спортивний", "вуличний", "романтичний"):
-            речі = _річ(f"низ | вид штани | стиль {стиль} ясно"), _річ("взуття | вид туфлі | стиль класика ясно")
+        self.assertNotIn("T6-3.2B", _коди(_день(), штани, _річ("shoes | kind loafers | style minimalism clearly"), вид="ремонт"))
+        for стиль in ("sporty", "streetwear", "romantic"):
+            речі = _річ(f"bottom | kind trousers | style {стиль} clearly"), _річ("shoes | kind pumps | style classic clearly")
             self.assertIn("T6-3.2B", _коди(_день(), *речі, вид="ремонт"))
             self.assertNotIn("T6-3.2B", _коди(_день(стиль), *речі, вид="ремонт"), "її стиль це взуття забороняє")
 
@@ -355,7 +355,7 @@ class СловаНагоди(unittest.TestCase):
         self.assertIn("T6-3.4C", _коди(_норма("neat"), сукня, вид="ремонт"))
         self.assertNotIn("T6-3.4C", _коди(_норма("smart"), сукня, вид="ремонт"))
         self.assertNotIn("T6-3.4C", _коди(_норма("neat"), сукня))
-        for рядки in ("сукня | рівень охайне / ошатне", "сукня | рівень не задає", "сукня | рівень ?", "верх | рівень вечірнє"):
+        for рядки in ("dress | dressiness neat / smart", "dress | dressiness adapts", "dress | dressiness ?", "top | dressiness evening"):
             self.assertNotIn("T6-3.4C", _коди(_норма("neat"), _річ(рядки), вид="ремонт"), рядки)
 
     def test_спокійна_зовнішність(self):
@@ -369,7 +369,7 @@ class СловаНагоди(unittest.TestCase):
             object.__setattr__(д.ситуація, "риси_портрета", риси)
             return д
 
-        цікаві = (_річ("верх | вид блуза\nд комір, мереживо, одразу: мереживна стійка", details=[{"what": "lace"}]),)
+        цікаві = (_річ("top | kind blouse\nd lace at collar, at once: мереживна стійка", details=[{"what": "lace"}]),)
         self.assertIn("T6-3.5", _коди(день("light"), *цікаві))
         self.assertFalse({"T6-3.5", "K-INT-04"} <= _коди(день("light")), "те саме речення двічі не йде")
         self.assertNotIn("T6-3.5", _коди(_день(), *цікаві), "портрета нема")
@@ -387,14 +387,14 @@ class СловаНагоди(unittest.TestCase):
                 self.assertNotIn("T6-3.5B", _коди(д))
 
     def test_позначка_блиску_лише_вдень(self):
-        блиск = _річ("сукня | блиск скільки блищить; іскриться так")
+        блиск = _річ("dress | shine amount shiny; sparkles yes")
         день, вечір = (_день(виведено={"світло": Факт(с, "код", з_чого=("етапи",))}) for с in ("daylight", "evening"))
         for д, річ, є in ((день, блиск, True), (вечір, блиск, False), (_день(), блиск, False),
-                          (день, _річ("сукня | блиск скільки дзеркальне"), True),
-                          (день, _річ("комплект | вид комплект\n+\nмісце верх | блиск скільки блищить; іскриться так"), True),
-                          (день, _річ("сукня | блиск скільки матове"), False), (день, _річ("сукня | блиск скільки ?"), False),
-                          (день, _річ("взуття | блиск скільки дзеркальне"), False),
-                          (день, _річ("взуття | блиск скільки блищить; іскриться так"), True)):
+                          (день, _річ("dress | shine amount mirror"), True),
+                          (день, _річ("set | kind matching set\n+\nplace top | shine amount shiny; sparkles yes"), True),
+                          (день, _річ("dress | shine amount matte"), False), (день, _річ("dress | shine amount ?"), False),
+                          (день, _річ("shoes | shine amount mirror"), False),
+                          (день, _річ("shoes | shine amount shiny; sparkles yes"), True)):
             with self.subTest(річ=річ.ід, є=є):
                 self.assertEqual("evening shine by day" in слова_правил.позначки(д, річ), є)
 

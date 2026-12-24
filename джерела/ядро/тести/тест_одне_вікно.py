@@ -20,17 +20,17 @@ from ядро.поняття import Збій
 СУКНЯ = "ж-00514@dolcedonna"   # зелена сукня міді Гуера — запис каталогу давнім кодом
 # та сама сукня так, як її записує модель за таблицею питань (`запис_покупки`)
 ЗАПИС_СУКНІ = """назва Зелена сукня
-на фото ця річ
-д талія, відрізний шов, зблизька: шов по талії
-к основа, основний, зелений, зелений, середній, чистий, нейтральний: насичений зелений
-місце сукня | вид сукня | край найширше місце литки | рукав під ліктем | рукав обсяг розширений донизу
-виріз форма V; низ ключиці | комір вид сорочковий | спина закрита | просвічує ні | ще видно тіло нема
-лінія талії на талії
-обсяг верх прямо; талія прямо; живіт просторо; стегна просторо | донизу розширюється
-плече на місці | тримає форму між | тягнеться ні | додає ширини ніде | прямовисні лінії нема | знімається нема
-матеріал креп; де зверху | товщина тонка | рельєф гладке | блиск скільки матове | рисунок нема | метал нема
-голос наскільки помітна; погляд іде вся річ | рівень охайне / ошатне | характер звичайне | гріє трохи | пора будь-яка
-стиль класика ясно | склад нема"""
+photos show this item
+d panel seam at waist, up close: шов по талії
+c base, main, green, green, medium, clear, neutral: насичений зелений
+place dress | kind dress | hem widest calf | sleeve below elbow | sleeve volume flared to wrist
+neckline shape V; lowest collarbones | collar type shirt | back closed | see-through no | skin shown none
+waistline at waist
+fit top straight; waist straight; belly loose; hips loose | toward hem flares
+shoulder natural | holds shape between | stretch no | adds width nowhere | vertical lines none | removable none
+material crepe; where outside | thickness thin | relief flat | shine amount matte | pattern none | metal none
+presence strength noticeable; eye goes to whole item | dressiness neat / smart | character ordinary | warms slightly | season any
+style classic clearly | composition none"""
 
 
 def запис(номер, рядки=ЗАПИС_СУКНІ, **заміни):
@@ -154,7 +154,7 @@ class ОднеВікно(unittest.TestCase):
         self.assertNotEqual(перша.результат["person"], друга.результат["person"])
 
     def test_пошук_без_каталогу_чесно_не_вдається(self):
-        модель = Модель(_виклик("find_item", {"record": {"вид": ["сукня"]}}))
+        модель = Модель(_виклик("find_item", {"record": {"kind": ["dress"]}}))
         _, збій, ч = _хід({"репліки": [{"хто": "вона", "текст": "Знайди мені сукню"}], "ситуація": None,
                            "дата": "2026-12-14"}, модель)
         self.assertIs(модель.результат.get("done"), False, модель.результат)
@@ -213,7 +213,7 @@ class СудРечіЗФото(unittest.TestCase):
         річ = self._суд(ситуація.порожня("2026-12-14"))
         self.assertNotIn("description", річ)
         self.assertEqual(річ["name"], "Зелена сукня")
-        self.assertIn("лінія талії на талії", річ["record"])
+        self.assertIn("waistline at waist", річ["record"])
         self.assertNotIn("назва Зелена", річ["record"])
 
     def test_без_дня_зони_уваги_судять_край_сукні(self):
@@ -276,9 +276,9 @@ def _каталог_стенда(копій=1):
 
 
 # Сумки стенда записані давнім кодом, а пошук шукає за записом таблиці: вид і родина кольору — з того самого коду.
-_ВИДИ_СУМОК = {"bag": "сумка", "backpack": "рюкзак", "clutch": "клатч"}
-_РОДИНИ = {"black": "чорний", "gray": "сірий", "brown": "коричневий", "blue": "синій", "white": "білий",
-           "green": "зелений", "pink": "рожевий", "yellow": "жовтий", "purple": "фіолетовий", "red": "червоний"}
+_ВИДИ_СУМОК = {"bag": "bag", "backpack": "backpack", "clutch": "clutch"}
+_РОДИНИ = {"black": "black", "gray": "grey", "brown": "brown", "blue": "blue", "white": "white",
+           "green": "green", "pink": "pink", "yellow": "yellow", "purple": "purple", "red": "red"}
 
 
 def _із_записами(рядки):
@@ -288,8 +288,8 @@ def _із_записами(рядки):
             return р
         код = decode(р["мітки_речі"])["код"]
         родина = _РОДИНИ[код["colour"][0]["shade"].rpartition("_")[2]]
-        return {**р, "запис": {"редакція": РЕДАКЦІЯ, "рядки": f"місце сумка | вид {_ВИДИ_СУМОК[код['kind']]}\n"
-                f"к основа, основний, {родина}, {родина}, середній, чистий, нейтральний: {родина}"}}
+        return {**р, "запис": {"редакція": РЕДАКЦІЯ, "рядки": f"place bag | kind {_ВИДИ_СУМОК[код['kind']]}\n"
+                f"c base, main, {родина}, {родина}, medium, clear, neutral: {родина}"}}
 
     return [запис(р) for р in рядки]
 
@@ -313,13 +313,13 @@ class ВхідСуду(unittest.TestCase):
 
     def test_річ_із_питання_судиться_без_запису_в_день(self):
         # Слова 2–3: «бежевий тренч». Запис і колір дає модель разом із номерами слів.
-        модель, с, збій, ч = self._хід({"item": {"record": {"вид": ["пальто"], "кольори.родина": ["бежевий"]},
+        модель, с, збій, ч = self._хід({"item": {"record": {"kind": ["coat"], "colours.family": ["beige"]},
                                                   "hers": "no", "words": [2, 3]}})
         self.assertIsNone(збій)
         р = модель.результат
         self.assertIs(р.get("done"), True, р)
         self.assertEqual([(і["description"], і["source"]) for і in р["items"]], [("бежевий тренч", "her_words")])
-        self.assertEqual(р["items"][0]["record"]["вид"], ["пальто"])
+        self.assertEqual(р["items"][0]["record"]["kind"], ["coat"])
         self.assertEqual(с.сказала["названі_речі"], "невідомо", "питання про річ не стає фактом її дня")
         self.assertEqual(ч["reply"], "Сукня тобі пасує: зелений гріє твою теплу шкіру.")
         правила = модель.тіла[0]["task"]["rules"]
@@ -328,7 +328,7 @@ class ВхідСуду(unittest.TestCase):
         self.assertIn("item.words", вказівка)
 
     def test_слова_про_річ_мають_бути_її_словами(self):
-        модель, *_ = self._хід({"item": {"record": {"вид": ["пальто"]}, "words": [40, 41]}})
+        модель, *_ = self._хід({"item": {"record": {"kind": ["coat"]}, "words": [40, 41]}})
         self.assertIsNone(модель.результат, "номери поза її словами — виклик відкинуто, суду нема")
 
     def test_річ_образу_на_екрані_судиться_за_ід_екрана(self):
@@ -466,7 +466,7 @@ class ВхідСуду(unittest.TestCase):
                               "перед_нею": True}
         екран = {"на_екрані": [на_образі(образу)],
                  "знайдене": [{"ід": "1", "річ": знайдена["id"], "назва": знайдена["назва"], "ціна": 100}]}
-        арг = {"item": {"record": {"вид": ["пальто"], "кольори.родина": ["бежевий"]}, "words": [2, 3]},
+        арг = {"item": {"record": {"kind": ["coat"], "colours.family": ["beige"]}, "words": [2, 3]},
                "screen_items": ["0·" + образу["id"]], "found_items": ["1"]}
         модель, с, збій, ч = self._хід(арг, екран=екран, каталог=каталог)
         self.assertIsNone(збій)
@@ -503,7 +503,7 @@ class РезультатУВікні(unittest.TestCase):
     def _пошук(self, копій, опис=None, межа=МЕЖА, відмови=None):
         from ядро.поняття import Ситуація, Факт
 
-        модель = Модель(_виклик("find_item", опис or {"record": {"місце": ["сумка"]}}, слова=(1, 2)))
+        модель = Модель(_виклик("find_item", опис or {"record": {"place": ["bag"]}}, слова=(1, 2)))
         день = Ситуація(1, {"відмови": Факт(відмови, "її_слова", "не хочу")}).в_json() if відмови else None
         вхід = {"репліки": [{"хто": "вона", "текст": "Знайди сумку"}], "ситуація": день, "дата": "2026-12-18",
                 "профіль": _профіль_ж3(), "каталог": _із_записами(_каталог_стенда(копій)),
@@ -533,7 +533,7 @@ class РезультатУВікні(unittest.TestCase):
                          "сім однакових копій кожної речі стоять у каталозі, а картки — різні речі")
 
     def test_заборонене_її_відмовою_не_стоїть_перед_дозволеним(self):
-        модель, _, ч = self._пошук(1, відмови={"речі": [{"кольори.родина": ["чорний"]}]})
+        модель, _, ч = self._пошук(1, відмови={"речі": [{"colours.family": ["black"]}]})
         _, _, вільний = self._пошук(1)
         чорні = {р["id"] for р in _каталог_стенда() if р["слот"] == "сумка"
                  and р["мітки_речі"]["код"]["colour"][0]["shade"] == "black"}
@@ -544,7 +544,7 @@ class РезультатУВікні(unittest.TestCase):
         self.assertEqual(set(порядок(ч["результат"])), set(порядок(вільний["результат"])))
 
     def test_мала_видача_іде_картками_цілою(self):
-        опис = {"record": {"місце": ["сумка"], "кольори.родина": ["червоний"]}}
+        опис = {"record": {"place": ["bag"], "colours.family": ["red"]}}
         модель, збій, ч = self._пошук(1, опис)
         self.assertIsNone(збій)
         self.assertTrue(0 < модель.результат["search"]["count"] <= 15, модель.результат["search"])

@@ -118,11 +118,11 @@ class ЯскравеЙБлискуче(unittest.TestCase):
 
         for назва, зона, річ, є in (
                 ("кольє в декольте", "neckline", лежить(_річ("кольє", "black", shine="glossy"),
-                                                        "місце кольє | прикраса звисає до ключиці\nблиск скільки блищить"), True),
+                                                        "place necklace | jewellery hangs to collarbones\nshine amount shiny"), True),
                 ("довге кольє", "neckline", лежить(_річ("кольє", "black", shine="glossy"),
-                                                   "місце кольє | прикраса звисає до талія\nблиск скільки блищить"), False),
+                                                   "place necklace | jewellery hangs to waist\nshine amount shiny"), False),
                 ("пояс на животі", "belly", лежить(_річ("пояс", "black", shine="mirror"),
-                                                   "місце пояс | доповнення носять талія\nблиск скільки дзеркальне"), True),
+                                                   "place belt | accessory worn on waist\nshine amount mirror"), True),
                 ("сережки", "neckline", _річ("сережки", "black", shine="glossy"), False)):
             with self.subTest(назва):
                 заяви, _ = _заяви(_день(зона), сукня, річ)

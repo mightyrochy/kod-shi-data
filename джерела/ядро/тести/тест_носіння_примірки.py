@@ -24,11 +24,11 @@ class НосінняПримірки(TestCase):
             _річ("item-boots", "взуття", kind="boots"),
         ]
         for річ_, рядки in zip(self.каталог, (
-                "місце верх | вид светр | обсяг верх об'ємно; талія просторо | рукав лікоть | гріє трохи",
-                "місце низ | вид штани | обсяг стегна просторо | донизу розширюється | край щиколотка | гріє трохи",
-                "місце верхній шар | вид пальто | матеріал плащова; де зверху",
-                "місце взуття | вид туфлі | взуття верх кінчається стопа",
-                "місце взуття | вид чоботи | взуття верх кінчається під коліном")):
+                "place top | kind sweater | fit top voluminous; waist loose | sleeve elbow | warms slightly",
+                "place bottom | kind trousers | fit hips loose | toward hem flares | hem ankle | warms slightly",
+                "place outer layer | kind coat | material raincoat fabric; where outside",
+                "place shoes | kind pumps | shoe top ends at foot",
+                "place shoes | kind tall boots | shoe top ends at below knee")):
             річ_["запис"] = {"редакція": РЕДАКЦІЯ, "рядки": рядки}
         self.добір = пул.зібрати(self.день, 1, 37, self.каталог)
         адреси = _облік(self.добір)
