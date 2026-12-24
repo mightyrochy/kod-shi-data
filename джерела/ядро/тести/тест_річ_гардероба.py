@@ -55,12 +55,26 @@ class УРозмові(unittest.TestCase):
                                  ("верх", "моя", ("shirt",), барви))
         self.assertEqual(річ.підпис_її["color"], "red")
 
-    def test_річ_зі_старим_записом_тримає_місце_й_опис(self):
-        for старий in ({"slot": "top", "description": ОПИС, "complete": True},
-                       {"місце": "верх", "опис": ОПИС, "повний_запис": True}):
-            with self.subTest(tuple(старий)):
-                річ, = знання.закріплені_речі(self._ситуація(*_у_розмову(старий, hue="синя")))
-                self.assertEqual((річ.слот, річ.опис, річ.запис, річ.підпис_її["color"]), ("верх", ОПИС, None, "blue"))
+    def test_річ_зі_старим_записом_має_короткий(self):
+        """Доки екран не переписав її з фото: місце, вид, тепло й колір із давніх кодів, опис поруч, решта — «не знаємо»."""
+        код = {"kind": "shirt", "warmth": "light–medium", "colour": [{"shade": "black", "share": 0.9}, {"shade": "white", "share": 0.1}]}
+        for старий in ({"slot": "top", "description": ОПИС, "complete": True, "code": код},
+                       {"місце": "верх", "опис": ОПИС, "повний_запис": True, "код": код}):
+            for hue, колір in (("синя", "blue"), ("", "black")):   # її слово старше за давній код
+                with self.subTest(tuple(старий), hue=hue):
+                    річ, = знання.закріплені_речі(self._ситуація(*_у_розмову(старий, hue=hue)))
+                    основа, = річ.запис.кольори
+                    self.assertEqual((річ.слот, річ.опис, річ.запис["kind"].слова, річ.запис["warms"].слова, основа["family"].слова),
+                                     ("верх", ОПИС, ("shirt",), ("slightly", "moderately"), (колір,)))
+                    self.assertFalse(річ.запис["closure.front"].знаємо)
+                    self.assertIn(ОПИС, знання.опис_закріпленої(річ)["description"])
+
+    def test_давній_код_непевний_чи_без_виду(self):
+        for код, види in (({"kind": {"uncertain": ["shirt", "blouse"]}}, ("shirt", "blouse", "tunic")),
+                          ({"kind": "trousers"}, ()), ({}, ())):   # вид іншого місця не переважує місця, яке обрала вона
+            with self.subTest(код):
+                річ, = знання.закріплені_речі(self._ситуація(*_у_розмову({"slot": "top", "complete": True, "code": код})))
+                self.assertEqual((річ.слот, річ.запис["kind"].слова), ("верх", види))
 
     def test_додана_вдруге_річ_одна(self):
         перша = _у_розмову(СИНЯ)

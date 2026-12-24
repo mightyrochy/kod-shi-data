@@ -12,6 +12,7 @@ from ядро.поняття import НЕВІДОМО, Картка, Ситуац
 from ядро.тести import обвязка
 from ядро.тести.тест_н2 import _запис
 from ядро.тести.тест_н3 import _складач
+from ядро.тести.тест_правила_верхній_одяг import _день as правила_день
 from ядро.тести.тест_правила_погода import _нова
 
 МОДЕЛЬ = {"вікно": 1_000_000, "джерело_вікна": "model_docs", "вихід": 4_000, "мова_картки": "uk"}
@@ -50,7 +51,7 @@ def _рядки(з):
 class Добір(unittest.TestCase):
     def test_іде_лише_річ_із_повним_записом(self):
         повна, неповна = _річ("own-1", "dress", "dress"), _річ("own-2", "dress", "dress")
-        неповна["record"] = {"slot": "dress", "description": "A plain dress.", "complete": True}   # давній запис
+        неповна["record"] = {"slot": "dress", "description": "A plain dress.", "complete": True}   # давній, без виду
         зіпсована = {**_річ("own-3", "dress", "dress"), "record": {"рядки": 7}}
         п, відпали = _пул([повна, неповна, зіпсована, {"id": "own-4", "name": "Без запису", "slot": "dress"},
                            {"id": "gone@shop", "catalog": True}])
@@ -58,6 +59,16 @@ class Добір(unittest.TestCase):
         self.assertEqual({ід: відпали[ід] for ід in ("own-2", "own-4", "gone@shop")},
                          {"own-2": "record_incomplete", "own-4": "record_incomplete", "gone@shop": "not_in_catalogue"})
         self.assertIn("own-3", відпали)
+
+    def test_давня_річ_іде_за_видом_і_теплом(self):
+        """Доки її не переписано з фото, босоніжки й літня сукня в мороз не стають, а зимові чоботи йдуть."""
+        def давня(ід, місце, вид, тепло):
+            return {"id": ід, "name": ід, "slot": місце, "photo": True,
+                    "record": {"slot": місце, "complete": True, "code": {"kind": вид, "warmth": тепло}}}
+        речі = [давня("own-1", "shoes", "sandals", "light"), давня("own-2", "dress", "dress", "light"),
+                давня("own-3", "dress", "dress", "warm"), давня("own-4", "shoes", "boots", "warm")]
+        п, відпали = _пул(речі, день=правила_день("ж7_мороз_без_відкритого").ситуація)
+        self.assertEqual((_її(п), відпали), ({"own-3", "own-4"}, {}))
 
     def test_річ_що_не_сидить_не_йде(self):
         """R-USE-03: її слово «не сидить» прибирає річ, а сліди носіння — ні."""
