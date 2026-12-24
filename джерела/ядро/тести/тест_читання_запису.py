@@ -88,6 +88,11 @@ class Питання(unittest.TestCase):
         своє = запит_запису._ПРАВИЛА["вступ"] + таблиця.текст() + запит_запису.ЩЕ_РАЗ
         self.assertNotRegex(своє, "[а-яіїєґА-ЯІЇЄҐ]")
 
+    def test_інше_на_шкалі_сходинки_не_називає(self):
+        р = річ("place set | kind matching set\npurpose other: table decor\nsleeve other: none, bottoms only")
+        self.assertEqual((р["sleeve"].стан, р["sleeve"].слова, р["sleeve"].своє), (НЕ_ЗНАЄМО, (), ("none, bottoms only",)))
+        self.assertEqual([в for в in р.вади if в.ключ == "sleeve"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

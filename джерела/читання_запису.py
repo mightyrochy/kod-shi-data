@@ -18,6 +18,14 @@ from ядро.річ_таблиці import (ДВІ_ВІДПОВІДІ, ІНШЕ,
     "наповнювач_із_волокна": "`ядро/дані/питання_речі.json`, `склад`: код волокна → код наповнювача"}
 _ІНШЕ = (ІНШЕ, "others")
 _НЕМА = ("none", "no", "nothing")
+# Питання-шкали: слова — сходинки однієї міри. «Other» тут сходинки не називає, тож код її не знає, а своє слово моделі лишає.
+_ШКАЛИ = frozenset((
+    "colours.lightness", "colours.purity", "colours.undertone", "hem", "sleeve", "neckline.lowest", "rise", "waistline",
+    "fit.top", "fit.waist", "fit.belly", "fit.hips", "sleeve volume", "holds shape", "stretch", "collar.height",
+    "closure.top point", "thickness", "relief", "shine.amount", "pattern.size", "pattern.contrast", "presence.strength",
+    "dressiness", "warms", "season", "rain and snow", "shoe.top ends at", "shoe.heel height", "shoe.sole",
+    "shoe.sole thickness", "bag.size", "jewellery.scale", "jewellery.hangs to", "accessory.brim", "accessory.width",
+    "accessory.size", "accessory.length"))
 _ЩЕ = "more:"
 _МІЖ = re.compile(r"\s+/\s+")
 _ЧАСТИНИ = re.compile(r";\s*")
@@ -194,6 +202,8 @@ def _відповідь(ключ, сире, редакція):
             чужі.append(слово)
     if not слова or (чужі or не_певна) and опис.get("кілька") != "усі":
         return відповідь(ключ, НЕ_ЗНАЄМО, редакція), чужі
+    if ІНШЕ in слова and ключ in _ШКАЛИ:
+        return відповідь(ключ, НЕ_ЗНАЄМО, редакція, своє=своє), []
     return відповідь(ключ, СКАЗАНО, редакція, dict.fromkeys(слова), своє), чужі
 
 
