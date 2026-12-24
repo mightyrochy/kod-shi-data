@@ -3745,7 +3745,8 @@ async function звіритиПитанняЗКупівліП(){
   try {
     const назва = "Сорочка бавовняна", фото = "data:image/jpeg;base64,AAAA";
     const товар = (н, ціна, барва) => ({id: н + "@fixture.invalid", назва, слот: "верх", url: "https://fixture.invalid/" + н, ціна,
-      фото: ["https://fixture.invalid/" + н + ".jpg"], колір_назва: барва});
+      фото: ["https://fixture.invalid/" + н + ".jpg"], колір_назва: барва,
+      запис: {редакція: РЕДАКЦІЯ_ПИТАНЬ, рядки: "place top | kind shirt"}});
     const каталог = [товар("sku-1", 1800, "білий"), товар("sku-2", 2400, "чорний")];
     const уПорівнянні = (т, ціна = т.ціна) => ({id: т.id, name: т.назва, catalog: true, shop: "fixture", price: ціна, slot: "top",
       slotLabel: "Верх", hue: т.колір_назва, image: т.фото[0], url: т.url});
