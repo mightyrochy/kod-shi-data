@@ -103,7 +103,7 @@
     for(const it of cache.get(p)?.closet||[]){
       const saved=state.closet.find(q=>q.id===it.id);
       if(!saved||!wardrobeId(it))continue;
-      for(const field of ['запис','recordTry'])
+      for(const field of ['запис','recordTry','photoUnseen'])
         if(saved[field])it[field]=saved[field];else delete it[field];
     }
     return state;
