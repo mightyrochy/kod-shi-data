@@ -58,9 +58,9 @@
     return Math.min(end,letter.scrollTop+last.getBoundingClientRect().top-letter.getBoundingClientRect().top-8);
   }
   function showLatest(){
-    requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{   // кадр може прийти, коли сторінки вже нема
       const letter=node('mirror-letter');
-      if(letter.clientHeight)letter.scrollTop=latestTop(letter);
+      if(letter?.clientHeight)letter.scrollTop=latestTop(letter);
     });
   }
   function setDrawer(open,focus=false){
