@@ -1,0 +1,23 @@
+--- a/аудит/проби/рв6_стенд.js
++++ b/аудит/проби/рв6_стенд.js
+@@ -3242,6 +3242,11 @@
+     рахуватиФрази(текст);
+     /* Перехоплюється лише відповідь моделі. Облік промптів потрібний тим самим звіркам, що й наживо. */
+     if (ЗАПИСАНИЙ_ОБМІН) {
++      if (/^gpt-image/.test(тіло.model || '') && process.env.PRM_DUMP){
++        fs.mkdirSync(process.env.PRM_DUMP, {recursive: true});
++        fs.writeFileSync(path.join(process.env.PRM_DUMP, 'запит_' + Date.now() + '.json'), JSON.stringify(тіло));
++        return route.fulfill({status: 501, contentType: 'application/json', body: JSON.stringify({error: {message: 'лише запис запиту'}})});
++      }
+       const тип = типПромпту(текст);
+       const н = промпти.push({тип, довжина: текст.length, фото,
+         json: (() => { try { JSON.parse(безХвостаПовтору(текст)); return true; } catch (_) { return false; } })()});
+@@ -6948,7 +6953,7 @@
+         && (поз < 0 || к.речей > склад[поз].речей)) поз = і; });
+       return поз;
+     };
+-    const поз1 = кращий('1', '2'), поз2 = кращий('3', '4');
++    const поз1 = кращий('1'), поз2 = -1;
+     if (поз1 < 0 && поз2 < 0) console.log('   4г: жодна картка не має речей — приміряти нема чого');
+     const п1 = поз1 >= 0 ? await кадр(поз1) : null;
+     if (п1) await знімок('prymirka_poz' + поз1 + '_ruka' + п1.рука, '#к-' + поз1);
