@@ -198,7 +198,7 @@ def _примітка_підтону(lab, її_бік):
     import внутрішня_мова as _ВМ
     from колір_тон import сім_я_і_бік
 
-    бік = сім_я_і_бік(lab)[1] if _блок(lab) else None
+    бік = сім_я_і_бік(lab)[1]
     if None in (її_бік, бік) or бік == її_бік:
         return None
     return _ВМ.заява("lipstick_cooler_than_undertone" if бік == "холодна" else "lipstick_warmer_than_undertone")
