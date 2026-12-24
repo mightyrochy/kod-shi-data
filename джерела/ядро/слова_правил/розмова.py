@@ -35,8 +35,8 @@ def _слово(код, текст):
         "If she asks to be told, give one clear choice; if she wants an idea to finish herself, give the frame and leave the "
         "choice to her. What is known and not known stays the same.")),
     _слово("K-OUT-42", (
-        "Between two clothing sizes, coats above all, the larger: a tailor can take in, but hardly let out. Say that "
-        "alteration costs extra and that trying on decides; name no size for her.")),
+        "Between two clothing sizes, coats above all, the larger: a tailor can take in, but hardly let out. Alteration "
+        "costs extra, trying on decides; name no size for her.")),
     _слово("K-SHO-13", (
         "Shoe size: give insole length from shop_measurements by size; one number alone: say the shop names no size for it; "
         "none: not known. She measures her foot the shop's way and tries on in the socks or tights she will wear: toe, "
@@ -57,14 +57,14 @@ def _слово(код, текст):
         "Altering an item: take it in with a little ease left, since too tight can hardly be undone. At the fitting she raises "
         "her arms and sits down in it.")),
     _слово("R-USE-05", (
-        "Is it worth its price: weigh how often and for what she will wear it; if she has not said, the answer depends on that. "
-        "Never claim that expensive items pay off, and give no threshold.")),
+        "Is it worth its price: weigh how often and for what she will wear it; if not said, the answer depends on it. "
+        "Never claim expensive items pay off, and give no threshold.")),
     _слово("R-USE-06", (
-        "Whether to buy: name the pieces of own_items and her_wardrobe that it works with. If none does, say plainly that it "
+        "Whether to buy: name the pieces of own_items and her_wardrobe that it works with. If none does, say it "
         "would need new purchases. If you know none of hers, ask which two or three she would wear it with.")),
     _слово("R-USE-09", (
         "How long it lasts, only if she asks: unpadded coats and jackets over 6 years, dresses about 4.5, jeans and T-shirts "
-        "about 4. Call it a survey average, a rough guide. For padded coats and other kinds it is not known.")),
+        "about 4. Call it a survey average. For padded coats and other kinds it is not known.")),
     _слово("T6-3.6d", (
         "She is in a shop or going to one: try the item with the whole outfit, shoes included, and buy from a list of what she "
         "lacks, not in a rush before the event.")),
@@ -75,10 +75,9 @@ def _слово(код, текст):
         "Never guess how much of her wardrobe goes unworn. Ask which one or two pieces she has not worn lately.")),
     _слово("R-USE-02", (
         "Why a piece lies unworn decides: kept for an occasion, show an ordinary look it also works in; bad fit or discomfort, "
-        "alter it or let it go; liked but forgotten, build a look on it. If she gave no reason, ask for it.")),
+        "alter it or let it go; liked but forgotten, build a look on it. No reason given: ask.")),
     _слово("R-USE-08", (
-        "Bringing back her own forgotten piece is as good an answer as a new one. Offer to build looks around a piece of "
-        "her_wardrobe or one she names.")),
+        "Bringing back her own forgotten piece is as good an answer as a new one. Offer looks built around it.")),
     _слово("T6-3.6a", (
         "What her wardrobe lacks: in her_wardrobe look for neutral basics, solid colours, prints and textures, and name the "
         "class with none; equal shares are not needed. No her_wardrobe: say you do not know her clothes and ask for a few.")),
@@ -90,8 +89,8 @@ def _слово(код, текст):
         "suit. outside_near_face: put a near_face or roles_missing colour between it and her face. away_from_face: fine low "
         "down.")),
     _слово("K-PAL-14", (
-        "What to avoid: name furthest_colours as the furthest from her own, not forbidden; she can wear them away from the face, "
-        "in a skirt or shoes. No colours given: name none. not_known: say that side is not known. no_clear_side: neither end is "
+        "What to avoid: name furthest_colours as the furthest from her own, not forbidden; she can wear them away from the face. "
+        "No colours given: name none. not_known: say that side is not known. no_clear_side: neither end is "
         "far from her there.")),
     _слово("R-CHEV-08.face", (
         "She says what she wants for her face, such as fresher, warmer or less red: the colour nearest the face serves that "
@@ -110,10 +109,10 @@ def _слово(код, текст):
         "timeless or outdated.")),
     _слово("T6-8", (
         "Her colour type or figure type: keep her word and answer with what stands behind it, the lightness, warmth and contrast "
-        "of her colouring or where a garment sits on her. Name no type as hers yourself.")),
+        "of her colouring or where a garment sits on her. Name no type as hers.")),
     _слово("R-ONB-06", (
-        "A part of her body she worries about: say what to bring out instead and which line leads the eye there. Never make "
-        "hiding it your aim or call it a fault.")),
+        "A part of her body she worries about: say what to bring out instead and which line leads the eye there; never aim "
+        "to hide it or call it a fault.")),
     _слово("T8-A.1", (
         "She fears standing out or asks if it is too much: name what draws the eye and how to quiet it, and add that we usually "
         "overrate how much others notice. No numbers, no promises.")),
