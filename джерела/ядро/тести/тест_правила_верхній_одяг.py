@@ -339,7 +339,7 @@ class ЗаЇїЗоною(unittest.TestCase):
                                 (("patch pocket",), "front", None), (("flap",), "bust", None), ((), "", None)):
             with self.subTest(види=види, де=де):
                 self.assertEqual(self._вирок("K-OUT-46", д, "kind coat" + "".join(
-                    f"\nd {де} at {вид}, at once: {вид}" for вид in види)), вирок)
+                    f"\nd {вид} at {де}, at once: {вид}" for вид in види)), вирок)
 
     def test_річ_яку_назвала_вона_правило_пропускає(self):
         for запис_бажання, вирок in (({}, ТАК), ({"kind": ("coat",)}, НЕ)):
