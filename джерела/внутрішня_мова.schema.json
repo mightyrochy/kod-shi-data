@@ -6206,6 +6206,11 @@
            "type": "integer",
            "minimum": 1,
            "description": "Highest price in hryvnias, only when she names a limit; for cheaper than a shown item, below that item's price"
+          },
+          "like": {
+           "type": "string",
+           "minLength": 1,
+           "description": "id of the item she sees or has, when she wants one like it or the same but different in something (cheaper, longer, in red): the app takes its look from its record; record then says only what it is and what must differ"
           }
          }
         }
@@ -6282,6 +6287,11 @@
            "minLength": 1,
            "description": "from looks_on_screen: the item she wants changed (front look unless she names another); with add — any item of the look"
           },
+          "new_item": {
+           "type": "string",
+           "minLength": 1,
+           "description": "when she points at the very item to put in: its id from found_items, or the id of her photo of it from photos of her messages. Nothing else about the item is needed"
+          },
           "wish": {
            "type": "string",
            "minLength": 1,
@@ -6296,7 +6306,7 @@
             "remove",
             "undo"
            ],
-           "description": "remove means take the item out with no new item; undo — put the look back as it was before its last change, when she wants that and its items have undo true; add — her_thing joins the look and nothing is taken out, when she names nothing it should stand instead of; omit or use replace for a swap"
+           "description": "remove means take the item out with no new item; undo — put the look back as it was before its last change, when she wants that and its items have undo true; add — the new item joins the look and nothing is taken out, when she asks to add or names nothing it should stand instead of (slot says its kind); omit or use replace for a swap"
           },
           "slot": {
            "type": "string",
@@ -6327,7 +6337,83 @@
             "underwear",
             "accessory"
            ],
-           "description": "kind of the new item only when she asks to swap to a different kind"
+           "description": "kind of the new item, only when she asks to swap to a different kind or to add one"
+          },
+          "record": {
+           "type": "object",
+           "description": "what she asks the new item to be: only the qualities she names that have a key, read against the old item when she compares (warmer than moderately is well and strongly)"
+          },
+          "max_price": {
+           "type": "integer",
+           "minimum": 1,
+           "description": "Highest price in hryvnias, only when she names a limit; for cheaper than a shown item, below that item's price"
+          },
+          "also": {
+           "type": "array",
+           "minItems": 1,
+           "maxItems": 5,
+           "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+             "item"
+            ],
+            "properties": {
+             "item": {
+              "type": "string",
+              "minLength": 1
+             },
+             "action": {
+              "type": "string",
+              "enum": [
+               "replace",
+               "add",
+               "remove"
+              ]
+             },
+             "slot": {
+              "type": "string",
+              "enum": [
+               "top",
+               "bottom",
+               "dress",
+               "set",
+               "outerwear",
+               "shoes",
+               "bag",
+               "scarf",
+               "headwear",
+               "belt",
+               "tights",
+               "socks",
+               "jewelry",
+               "earrings",
+               "collar_necklace",
+               "necklace",
+               "brooch",
+               "bracelet",
+               "ring",
+               "glasses",
+               "gloves",
+               "watch",
+               "swimwear",
+               "underwear",
+               "accessory"
+              ],
+              "description": "kind of the new item, only when she asks to swap to a different kind or to add one"
+             },
+             "record": {
+              "type": "object",
+              "description": "what she asks the new item to be: only the qualities she names that have a key, read against the old item when she compares (warmer than moderately is well and strongly)"
+             },
+             "max_price": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Highest price in hryvnias, only when she names a limit; for cheaper than a shown item, below that item's price"
+             }
+            }
+           },
+           "description": "the other items of the same look to change with the same request, each as above"
           },
           "her_thing": {
            "type": "string",
