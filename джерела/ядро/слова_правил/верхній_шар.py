@@ -232,8 +232,9 @@ def _легкий_шарф(д, речі):
 
 def _тепло_першим(д):
     if д.погода in МОРОЗНІ_СМУГИ:
-        return ("In frost the coat is the outfit: choose a warm coat worn closed, hat, warm scarf and boots first. Warmth, not "
-                "proportion, sets the coat's length; a light scarf only decorates.")
+        return ("In frost the coat is the outfit: choose a warm coat worn closed and warm boots first. Add a hat, warm scarf or "
+                "gloves where she spends real time outdoors, or where they make the look; going from door to door she can do "
+                "without them. Warmth, not proportion, sets the coat's length; a light scarf only decorates.")
     return "In the cold a scarf is warmth first: a light one only decorates, so where her neck needs cover take a warm one."
 
 
