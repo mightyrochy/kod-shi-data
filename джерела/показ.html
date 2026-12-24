@@ -435,7 +435,7 @@
       <div class="оц-фото" id="оц-фото"></div>
       <input type="file" id="оц-файл" accept="image/*" multiple hidden>
     </div>
-    <section class="pair-review-read"><h3>Речі на фото</h3><div class="pair-read-empty">Після оцінки тут з’являться розпізнані речі.</div><div class="оц-речі studio-assessed-items" id="оц-речі" hidden></div></section>
+    <section class="pair-review-read"><h3>Речі на фото</h3><div class="pair-read-empty" id="оц-порожньо">Після оцінки тут з’являться розпізнані речі.</div><ul class="оц-прочитано" id="оц-прочитано" hidden></ul><div class="оц-речі studio-assessed-items" id="оц-речі" hidden></div></section>
   </div>
   <div class="розділ оц-поле">
     <label class="поле-назва" for="оц-питання">Що оцінити?</label>
@@ -453,7 +453,7 @@
     <div class="ряд оц-опади" id="оц-опади"></div>
     </div>
   </details>
-  <div class="пс-дія оц-дія"><button class="далі головна" id="оц-оцінити" type="button">Оцінити</button></div>
+  <div class="пс-дія оц-дія"><small class="оц-чого" id="оц-чого">Спершу додай фото образу — одне чи кілька.</small><button class="далі головна" id="оц-оцінити" type="button">Оцінити</button></div>
   <div class="статус" id="оц-стан"></div>
   <div id="оц-результат"></div>
   <div id="mirror-review-list"></div>

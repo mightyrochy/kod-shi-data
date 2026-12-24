@@ -502,11 +502,12 @@
     const taken=owned(d,left),decision=taken?'Беру':d.compare.decision==='Відкласти'?'Відкласти':'';
     const own=closetItem(d,right);let note='';
     if(left&&right){
-      if(!taken&&own&&typeof left.price==='number')note='Своя річ заощадить '+cash(left)+'.';
+      if(!taken&&own&&typeof left.price==='number'&&left.slot===right.slot)note='Своя річ заощадить '+cash(left)+'.';
       else if(typeof left.price==='number'&&typeof right.price==='number'){const diff=left.price-right.price;note=diff>0?'Перша дорожча на '+R.money(diff)+'.':diff<0?'Перша дешевша на '+R.money(-diff)+'.':'Ціна однакова.';}
     }
     const intro='<div class="rack-pair"'+(left&&right?' data-relation="чи"':'')+'>'+compareHalf(left,'left',taken)+compareHalf(right,'right',own)+'</div>';
     let info='';
+    if(right&&!left)info='<div class="rack-summary"><span>Тепер обери річ у крамниці — порівняємо їх поруч.</span></div>';
     if(left&&right)info='<div class="rack-summary">'+(note?'<b>'+e(note)+'</b>':'')+(left.slotLabel&&right.slotLabel?'<span>'+e(kindWord(left)+' · '+kindWord(right))+'</span>':'')+'</div>';
     if(left){
       const actions=[taken?b('closet','У гардеробі','так'):b('rack-decide','Беру','так','Беру','studio-primary')];
