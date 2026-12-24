@@ -155,7 +155,7 @@ class Н5(TestCase):
         """Т45: модель бачить зауваження до сміливого образу і все одно може обрати його."""
         день = Ситуація(1, {"намір": (Факт("statement", "форма"),)})
         каталог = _складений_каталог()
-        сукня = ("place dress | kind dress | thickness thin | material chiffon; where outside | surface smooth | "
+        сукня = ("place dress | kind dress | hem knee | thickness thin | material chiffon; where outside | surface smooth | "
                  "pattern what floral; size large; contrast sharp; where all over")
         каталог.append(_запис("bold", "сукня", запис=збережений(сукня)))
         чоботи = next(р for р in каталог if р["id"] == "boots")

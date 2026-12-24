@@ -43,7 +43,7 @@ class МетаДня(TestCase):
         self.assertFalse(м.вище)
         self.assertEqual(зони_мети(день), ())
         self.assertEqual(факти_дня(день, None), {"краї": {}, "груди": False, "зони": (), "вище": False,
-                                                   "рух": (), "сидить": False})
+                                                   "рух": (), "сидить": False, "сходи_коліна": False})
         self.assertEqual(силует.мета(день), {})
         self.assertIn(ВАЖЛИВЕ, теми_поради.теми(день))
         self.assertFalse(намір.прочитати(день).тихо)

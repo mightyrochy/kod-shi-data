@@ -81,6 +81,8 @@ class Теми(TestCase):
         Було: загальні теми йшли, лише коли конкретної нема, — погоди не питали у 32 випадках із 57."""
         self.assertEqual(діють(день(подія="work")), ["weather", ВАЖЛИВЕ, "hours_on_her_feet_and_the_ground"])
         self.assertEqual(діють(день(подія="home")), [ВАЖЛИВЕ])
+        без_дороги = день(етап("office", надворі=False), подія="work", пішки_хв=0)
+        self.assertNotIn("weather", діють(без_дороги))
         self.assertEqual(діють(день(етап("home"), етап("cafe"), подія="home")), ["weather", ВАЖЛИВЕ])
         self.assertEqual(діють(ситуація.порожня(ЗИМА)), ["occasion", "weather", ВАЖЛИВЕ])
         self.assertNotIn("weather", діють(день(подія="work", смуга_погоди="cold")))
