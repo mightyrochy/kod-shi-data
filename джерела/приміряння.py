@@ -81,6 +81,10 @@ _ЛИШАЄТЬСЯ = ("Change only the clothes on photo 1: her face, body, pose
 _ЛИШАЄТЬСЯ_З_МАКІЯЖЕМ = ("Change the clothes and the makeup on photo 1: her facial features, face shape, "
                          "expression and angle stay exactly as on photo 1, and so "
                          "do her body, pose, hands, hair, light, background and framing.")
+# Порада «застебни» лишається словами картки, а картинка показує весь образ (слово власника 24.12: «розкрити верхній одяг, бо
+# під ним не видно половину образу»).
+_ВЕРХНЄ_ВІДКРИТЕ = ("An outer layer over other listed clothes is always open on the picture, its fronts apart and the "
+                    "clothes under it seen, even where \"how_to_wear\" says to fasten, belt or wrap it.")
 _ЇЇ_РІЧ = "draw exactly this one"
 ПРИМІРЯННЯ = _ЗП.Оголошення(
     задача="приміряння",
@@ -100,6 +104,7 @@ _ЇЇ_РІЧ = "draw exactly this one"
     ),
     правила=(
         _ЛИШАЄТЬСЯ,
+        _ВЕРХНЄ_ВІДКРИТЕ,
         "One image with one frame: the same single woman filling the frame, in the proportions of photo 1.",
     ),
     вихід="TRY_ON_IMAGE",
