@@ -374,14 +374,14 @@ class СловаБарв(unittest.TestCase):
                 self.assertIn("dark_brown" if пора == "winter" else "pale_pink", сама)
                 self.assertNotIn("pale_pink" if пора == "winter" else "dark_brown", сама)
         день = _з_палітрою(ТЕМНА, "winter", схема)
-        for взяті, у_жалобі, є in (({"base": "dark_gray", "dark": "dark_brown"}, False, True),
-                                   ({"base": "dark_gray", "light": "light_gray"}, False, False),
-                                   ({"base": "dark_gray", "dark": "dark_brown"}, True, False)):
+        for взяті, у_жалобі, є in (({"base": "dark_gray", "dark": "dark_brown", "accent": "pale_blue"}, False, ["dark_brown"]),
+                                   ({"base": "dark_gray", "light": "light_gray"}, False, []),
+                                   ({"base": "dark_gray", "accent": "pale_blue"}, False, []),
+                                   ({"base": "dark_brown", "accent": "dark_reddish_brown"}, False, []),
+                                   ({"base": "dark_gray", "dark": "dark_brown", "accent": "pale_blue"}, True, [])):
             with self.subTest(взяті=взяті, у_жалобі=у_жалобі), patch.object(барви, "взяті_кольори", lambda _д, в=взяті: в), \
                     patch.object(барви, "жалоба", lambda _д, _р, ж=у_жалобі: ж):
-                self.assertEqual(барви._є_що_вести_порі(день, ()), є, "сіре ні глибшим, ні теплішим не ведуть")
-                if є:
-                    self.assertNotIn("gray", барви._за_порою(день))
+                self.assertEqual(барви._барви_пори(день), є, "сіре порою не ведуть, а одна блакитна глибшою не є")
         без_пори = _з_палітрою(ТЕМНА, None, схема)
         self.assertNotIn("K-COND-05", _коди(_день(риси=СВІТЛЕ), верх), "палітри не взято")
         self.assertNotIn("this season", _слово(без_пори, "K-COMP-03", верх))

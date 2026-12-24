@@ -13,6 +13,7 @@ K-OCC-01. R-CHEV-15 і K-COND-05 називають кольори палітр�
 from ..величини.макіяж import є_річ_кольору_губ
 from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
 from ..відтінки import ВІДТІНКИ
+from ..світлота import КРОК_СВІТЛОТИ
 from .умови import (_значення, близькі_кроки, будь, взяті_кольори, жалоба, місце_дня, намір, не, ролі_схеми, своя, сказала,
                     усі, її_контраст)
 
@@ -170,7 +171,7 @@ def _не_її_колір(д):
     """K-PAL-08; за жалоби — без білого й блиску біля обличчя, яких не хоче K-OCC-01."""
     if жалоба(д, ()):
         return ("Mourning colours are not hers: keep them from her face with an open neckline or a dark scarf in her colour "
-                "(near_face), and the look's contrast close to her face's.")
+                "(near_face); keep the look's contrast close to her face's.")
     return ("The day calls for a colour that is not hers: keep it from her face, or break it there with her own white, metal "
             "or scarf (near_face); keep the look's contrast close to her face's.")
 
@@ -240,8 +241,16 @@ def _барви_палітри(д):
     return [к for к in dict.fromkeys(взяті_кольори(д).values()) if ВІДТІНКИ[к]["родина"] != "achromatic"]
 
 
-def _є_що_вести_порі(д, _речі):
-    return за_порою(д) is not None and bool(_барви_палітри(д))
+def _барви_пори(д):
+    """Її кольори, що ведуть цієї пори: глибші за найсвітліший чи світліші за найтемніший на видимий крок; з одного кольору
+    чи рівних за світлотою вести нема чого."""
+    пора = за_порою(д)
+    if пора is None or not (барви := _барви_палітри(д)):
+        return []
+    знак = 1 if пора == "lighter" else -1
+    край = min(знак * _світлота_блоку(к) for к in барви)
+    return sorted((к for к in барви if знак * _світлота_блоку(к) - край >= КРОК_СВІТЛОТИ),
+                  key=_світлота_блоку, reverse=пора == "lighter")
 
 
 def _пору_сказано(д, речі):
@@ -252,10 +261,7 @@ def _пору_сказано(д, речі):
 
 
 def _за_порою(д):
-    """K-COND-05 з іменами: восени й узимку — без найсвітлішої барви палітри, навесні й улітку — без найтемнішої."""
-    пора = за_порою(д)
-    коди = sorted(_барви_палітри(д), key=_світлота_блоку, reverse=пора == "lighter")
-    return f"Away from her face lead with the {пора} colours of her palette this season: {', '.join(коди[:-1] or коди)}."
+    return f"Away from her face, her {за_порою(д)} colours lead this season: {', '.join(_барви_пори(д))}."
 
 
 def _пора(д):
@@ -303,7 +309,7 @@ _чужий_колір_дня = усі(_колорит_відомий, будь(
     Слово("R-CHEV-15",
           _біля_шиї, усі(_колорит_відомий, lambda д, речі: _при_шиї(д, речі) is not None), (СКЛАДАННЯ,), з_речей=True),
     Слово("K-COND-05",
-          _за_порою, усі(_колорит_відомий, _є_що_вести_порі, не(_пору_сказано)), (СКЛАДАННЯ,)),
+          _за_порою, усі(_колорит_відомий, lambda д, речі: bool(_барви_пори(д)), не(_пору_сказано)), (СКЛАДАННЯ,)),
     Слово("K-IO-03",
           "Her colouring is unknown: let shape, texture and cloth that skims lead, with a quiet colour near her face unless she "
           "named it.",
@@ -312,8 +318,7 @@ _чужий_колір_дня = усі(_колорит_відомий, будь(
           "Her colouring is unknown: say so where colour is the reason, and never claim a colour flatters her.",
           _колорит_невідомий, (ВИБІР, ОПИС)),
     Слово("K-ACC-07",
-          "A garment outside her colours passes with a scarf in one of hers at the neck, between it and her face; set near_face "
-          "on the scarf.",
+          "A garment outside her colours passes with a scarf in one of hers at the neck; set near_face on the scarf.",
           усі(_є_за_вікнами("ні", *_БІЛЯ_ОБЛИЧЧЯ), _хустка_її_кольору, не(_чужий_колір_дня)), (СКЛАДАННЯ,)),
     Слово("K-COND-04",
           "She will be seen from a distance on stage: let the whole silhouette and one large clear colour carry the look; small "
@@ -337,8 +342,7 @@ _чужий_колір_дня = усі(_колорит_відомий, будь(
           "lightness rather than replacing it.",
           своя(_БІЛЯ_ОБЛИЧЧЯ + ("низ",), _приглушена), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("R-CHEV-16",
-          "A glossy saturated fabric right under the face throws its own colour onto chin and neck. If that tint is unwelcome, "
-          "take the matte version or open the neckline.",
+          "Glossy saturated fabric under the face casts its colour on chin and neck: if unwelcome, go matte or open the neckline.",
           lambda д, речі: any(_блискуча_барва(д, р) for р in речі), (РЕМОНТ, ВИБІР)),
     Слово("R-MUA-04",
           "Her makeup is already the loud accent: keep clothes and jewellery near the face quieter; interest comes from cut or "
