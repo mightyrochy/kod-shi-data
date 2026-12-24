@@ -162,7 +162,7 @@ def _тихий_рисунок(д, річ):
     Слово("K-OUT-18.buying",
           "Choosing between coats: wool of 60-70% or more in the shop's composition usually keeps warmth and shape better, less "
           "of it worse. A habit of practice, not a guarantee; composition not stated: say it is not known.",
-          запити=(РОЗМОВА,), теми=("buying",)),
+          запити=(РОЗМОВА,)),
     Слово("T3-17",
           _охайність, _ошатний_чи_робочий),
     Слово("T3-17.asked", "If she asks to look expensive: clean finish, simple construction, shoes and bag as well kept as the "

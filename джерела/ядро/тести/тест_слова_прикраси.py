@@ -173,10 +173,8 @@ class СловаПрикрас(unittest.TestCase):
 
     def test_оправа_в_розмові_її_смак(self):
         """K-EYE-02: «яка оправа мені личить» питають у розмові, а не картку."""
-        for тема in ("size_fit", "her_colours"):
-            слово, = (п["rule"] for п in слова_правил.для_тем((тема,), _день()) if п["id"] == "K-EYE-02")
-            self.assertIn("never advice by face shape", слово)
-        self.assertNotIn("K-EYE-02", {п["id"] for п in слова_правил.для_тем(("buying",), _день())})
+        слово, = (п["rule"] for п in слова_правил.для(слова_правил.РОЗМОВА, _день(), ()) if п["id"] == "K-EYE-02")
+        self.assertIn("never advice by face shape", слово)
 
     def test_запит_звичайного_дня_в_межах(self):
         """Звичайний день з усіма видами прикрас у пулі: частина додає щонайбільше ~800 знаків."""

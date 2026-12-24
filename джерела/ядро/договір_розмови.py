@@ -58,6 +58,9 @@ def _значення_факту(опис):
         return {**_перелік(опис["значення"]), **({"description": опис["опис"]} if "опис" in опис else {})}
     if вид == "список":
         return _список(_перелік(опис["значення"]), 1)
+    if вид == "макіяж":
+        return {**_обʼєкт({"level": _перелік(опис["значення"]), "lips": _перелік(опис["губи"])}, "level"),
+                "description": опис["опис"]}
     if вид == "число":
         # Нуль хвилин пішки — відповідь «не йду пішки»; нуль годин — не тривалість (`сказане`, #6438).
         return {"type": "number", "exclusiveMinimum": 0} if опис["поле"] == "тривалість" else {"type": "number", "minimum": 0}
@@ -81,16 +84,43 @@ def _частковий():
 ЗАПИС_РЕЧІ = "item_record"
 ЗАПИС_ПОСИЛАННЯ = _ЗАПИС = {"$ref": "#/$defs/" + ЗАПИС_РЕЧІ}
 _ЗАПИС_ТЕКСТОМ = "Each key is optional. The value of a key is an array of one or more of the words listed for it."
+_ЛИШЕ_НАЗВАНЕ = "Every object has only the keys listed in its properties."
+_ФАКТ_ТЕКСТОМ = ("Give every key. Each is null or an object: value (one that the key allows, described below), words (her_words) "
+                 "and, optional, derived (boolean); with lists what else the object of that key may have.")
+
+
+def _стисло(вузол):
+    """Та сама схема без того, що видно й так: об'єкт має лише названі ключі (раз, у `_ЛИШЕ_НАЗВАНЕ`), а тип стоїть
+    там, де його не кажуть перелік слів, сталий код чи самі ключі."""
+    if isinstance(вузол, list):
+        return [_стисло(в) for в in вузол]
+    if not isinstance(вузол, dict):
+        return вузол
+    зайве = {"additionalProperties"} | ({"type"} if {"enum", "const", "properties"} & вузол.keys() else set())
+    return {к: {ім: _стисло(в) for ім, в in вміст.items()} if к in ("properties", "$defs") else _стисло(вміст)
+            for к, вміст in вузол.items() if к not in зайве}
+
+
+def _факти_текстом(факти):
+    """Обгортка факту в усіх полів одна, тож названа раз; при полі — лише те, що може бути його значенням."""
+    спільні = {"value", "words", "derived"}
+    return {"description": _ФАКТ_ТЕКСТОМ, "properties": {
+        ключ: ({**факт["properties"]["value"], "with": свої} if (свої := {
+            к: в for к, в in факт["properties"].items() if к not in спільні}) else факт["properties"]["value"])
+        for ключ, факт in факти["properties"].items()}}
 
 
 def текстом(схема_розмови):
-    """Схема, як її читає модель у тексті запиту. Усі ключі запису речі мають одну форму — перелік слів таблиці, — тож
-    вона названа раз, а при ключі стоять лише його слова: повна обгортка на кожному з дев'яти десятків ключів забирала
-    у вікна більше, ніж уся розмова. Декодер і читач беруть повну схему."""
+    """Схема, як її читає модель у тексті запиту. Однакові обгортки — ключів запису речі, фактів дня, самих об'єктів —
+    названо раз: повні, вони забирали у вікна більше, ніж уся розмова. Декодер і читач беруть повну схему."""
     визначення = схема_розмови["$defs"]
     ключі = {к: п["items"].get("enum") or п["items"] for к, п in визначення[ЗАПИС_РЕЧІ]["properties"].items()}
-    запис = {"type": "object", "description": _ЗАПИС_ТЕКСТОМ, "properties": ключі}
-    return {**схема_розмови, "$defs": {**визначення, ЗАПИС_РЕЧІ: запис}}
+    запис = {"description": _ЗАПИС_ТЕКСТОМ, "properties": ключі}
+    поля = схема_розмови["properties"]
+    if "facts" in поля:
+        поля = {**поля, "facts": _факти_текстом(поля["facts"])}
+    return _стисло({"description": _ЛИШЕ_НАЗВАНЕ, **схема_розмови, "properties": поля,
+                    "$defs": {**визначення, ЗАПИС_РЕЧІ: запис}})
 
 
 def _відмови():
@@ -115,7 +145,6 @@ _З_КАРТКИ = {"type": "boolean", "const": True,
 def _факт(опис):
     значення = _значення_факту(опис)
     if опис["поле"] == "схема":
-        значення["enum"].append(СХЕМУ_СТИЛІСТЦІ)
         значення["description"] = (
             "In her latest message, record the palette scheme she chooses, or "
             f"{СХЕМУ_СТИЛІСТЦІ} if she explicitly leaves the scheme to the stylist. "
