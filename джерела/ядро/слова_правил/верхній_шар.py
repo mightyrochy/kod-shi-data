@@ -267,7 +267,7 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
           "skip the scarf or keep it thin.",
           усі(_вітер, _шар(_висока_стійка)), (РЕМОНТ, ОПИС)),
     # Вітер день знає лише з її слів: без нього кажемо м'якше. Подовження — лише за її метою і не проти грудей (K-OUT-12).
-    Слово("K-OUT-13.calm", "This high collar already covers the neck: a scarf is optional.",
+    Слово("K-OUT-13.calm", "This high collar covers the neck: a scarf is optional.",
           усі(_ХОЛОД, не(_вітер), _шар(_висока_стійка)), (ОПИС,)),
     Слово("K-OUT-13.longer", "She wants a longer line: a stand collar lengthens the neck.",
           усі(_хоче_довшої_лінії, _шар(lambda р: певно(р, "collar.type", "stand"))), (СКЛАДАННЯ, ОПИС)),
@@ -283,7 +283,7 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
           усі(_ХОЛОД, _ТАЛІЯ), (РЕМОНТ,)),
     Слово("K-OUT-26.cold-CARD", "This bulky layer has no waist: advise her belt over it, unless the padding is very thick.",
           усі(_ХОЛОД, _ТАЛІЯ, є("пояс")), (ОПИС,)),
-    Слово("K-OUT-29", "Optional: turn the coat collar up for a livelier line and some neck cover.",
+    Слово("K-OUT-29", "Optional: turn the collar up for warmth and a livelier look.",
           усі(будь(_ХОЛОД, погода("cool", "mild")), _без_шарфа,
               _шар(lambda р: певно(р, "kind", *_ВЕРХНЄ) and певно(р, "collar.type", *_ВІДКЛАДНИЙ))),
           (ОПИС,)),
@@ -297,15 +297,15 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
     Слово("K-OUT-35.beltless", "This double-breasted layer has no belt, so it may also be worn open.",
           усі(_М_ЯКО, не(_вітер), _двобортне(lambda р: _є_пояс(р) is False)), (ОПИС,)),
     # K-OUT-27: «пуховик» у назві ще не означає пуху; засвідчений пух слова не потребує.
-    Слово("K-OUT-27", "The shop does not say what fills this quilted layer: say so in one sentence and never call it down, even "
-          "if its name does.",
+    Слово("K-OUT-27", "The shop does not say what fills this quilted layer: say so in a sentence, never call it down, even if "
+          "its name does.",
           _шар(lambda р: р.чия != "моя" and _наповнювач()(р)), (ОПИС,)),
     Слово("K-OUT-27.hers", "What fills this quilted layer of hers is not known: do not call it down unless she did, and say "
           "nothing about its filling or a shop.", _шар(lambda р: р.чия == "моя" and _наповнювач()(р)), (ОПИС,)),
-    Слово("K-OUT-27.synthetic", "This quilted layer has a synthetic filling: call it synthetic, never down.",
+    Слово("K-OUT-27.synthetic", "This quilted layer has a synthetic filling: never call it down.",
           _шар(_наповнювач("synthetic")), (ОПИС,)),
     # K-OUT-08: припуск міняє пояс, а не ґудзики; у холод під нього лізе товстий светр.
-    Слово("K-OUT-08", "This coat's belt sets its ease: loosen it over a thick jumper, draw it in over a thin one.", усі(_ХОЛОД, _шар(_тримає_пояс)), (РЕМОНТ, ОПИС)),
+    Слово("K-OUT-08", "This coat's belt sets its ease: looser over a thick jumper, drawn in over a thin one.", усі(_ХОЛОД, _шар(_тримає_пояс)), (РЕМОНТ, ОПИС)),
     # K-OUT-43 до розміру (K-OUT-42, `розмова`): довжину кравець лише забирає.
     Слово("K-OUT-43", "Unsure of a coat's or sleeve's length: the longer one, since it can be shortened but hardly lengthened "
           "(not a puffer, fur or shearling).", запити=(РОЗМОВА,), теми=("size_fit",)),

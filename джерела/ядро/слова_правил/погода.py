@@ -164,7 +164,7 @@ def _серед(ознака):
           усі(_колготки_не_відмовлено, _відкриті_ноги_в_холод), (РЕМОНТ, ВИБІР)),
     # У ремонті тренч без пальта, якого день вимагає, не стоїть: такий склад відхиляє читач складання.
     Слово("K-OUT-20",
-          "A trench or raincoat blocks rain and wind but does not warm: today it cannot be the only outer layer, take a warm coat.",
+          "A trench or raincoat blocks rain and wind but does not warm: not the only outer layer today, take a warm coat.",
           _оболонка_не_закриває, (СКЛАДАННЯ,)),
     Слово("K-OUT-20.under",
           "The trench or raincoat may be the outer layer today, but it blocks rain and wind and does not warm: put a layer "

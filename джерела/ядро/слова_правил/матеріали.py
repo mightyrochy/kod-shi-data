@@ -164,10 +164,10 @@ def _тихий_рисунок(д, річ):
     Слово("K-MAT-03",
           _не_сьогодні, _чужа_пора, (СКЛАДАННЯ, РЕМОНТ, ВИБІР)),
     Слово("K-OUT-18",
-          "This coat is mostly wool, which usually keeps warmth and shape better: a reason to give, not a guarantee.",
+          "Mostly wool, this coat usually keeps warmth and shape better: a reason, not a guarantee.",
           _пальто_з_вовною, (ОПИС,)),
     Слово("K-OUT-18.low",
-          "Under 60% wool by the shop: this coat may keep warmth and shape less well; do not praise its wool.",
+          "Under 60% wool by the shop: may keep warmth and shape less well; do not praise its wool.",
           _пальто_мало_вовни, (ОПИС,)),
     Слово("K-OUT-18.buying",
           "Choosing between coats: wool of 60-70% or more in the shop's composition usually keeps warmth and shape better, less "
