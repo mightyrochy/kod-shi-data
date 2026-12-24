@@ -163,7 +163,7 @@ class ПроОбразУРозмові(unittest.TestCase):
 
     def test_річ_із_фото_спершу_читають(self):
         запис = "place bag | kind bag\nc base, main, brown, brown, dark, muted, warm: коричнева"
-        with mock.patch.object(інструменти_розмови, "_прочитати_порцію", side_effect=lambda *_: _дати({1: Знайдена("Замшева сумка", збережений(запис.split("\n", 2)[2]))})):
+        with mock.patch.object(інструменти_розмови, "_прочитати_порцію", side_effect=lambda *_: _дати({1: Знайдена("Замшева сумка", збережений(запис))})):
             день, збій, частини, запити = self._хід({"item": "0·bag-1", "new_item": "ф1"}, фото="ф1")
         річ = частини["tool"]["річ"]["з_фото"]
         self.assertEqual((збій, річ["фото"], річ["слот"], len(запити)), (None, "ф1", "сумка", 1))
