@@ -27,12 +27,24 @@ def _факти(д):
     return д.частини.get("постать_і_силует") or {}
 
 
+def _куди_йде_око(д):
+    """K-COL-08 в обидва боки: світле, яскраве й блискуче — туди, куди вона хоче, щоб дивились."""
+    if _показати(д, ()):
+        return "The area she wants to show: the lightest, brightest or shiniest piece goes there."
+    return ("The area she wants to downplay: darker, matte, calm cloth that skims and does not cling. The lightest, brightest "
+            "or shiniest piece, volume and detail go elsewhere.")
+
+
 def _вище(д, _речі):
     return bool(_факти(д).get("вище"))
 
 
 def _зона(д, _речі):
     return bool(_факти(д).get("зони"))
+
+
+def _показати(д, _речі):
+    return bool(_факти(д).get("показати"))
 
 
 def _є(місця, ознака):
@@ -127,13 +139,11 @@ def _об_ємна_пара(д, речі):
           "or detail elsewhere, or a clean line there. Never call it a flaw.",
           _зона, _ПРИЧИНА),
     Слово("K-COL-08",
-          "The area she wants to downplay: darker, matte, calm cloth that skims and does not cling. The lightest, brightest or "
-          "shiniest piece, volume and detail go elsewhere.",
-          _зона),
+          _куди_йде_око, будь(_зона, _показати)),
     Слово("R-HELM-07",
           "Do not claim that vertical stripes slim or horizontal ones widen. Judge their direction, spacing and contrast "
           "against the ground, and promise no effect on her shape.",
-          усі(будь(_зона, _вище), _є(("верх", "низ", "сукня", "верхній_шар"), _смуги)), _ПРИЧИНА),
+          усі(будь(_зона, _показати, _вище), _є(("верх", "низ", "сукня", "верхній_шар"), _смуги)), _ПРИЧИНА),
     # Довша лінія.
     Слово("K-BOD-05",
           "For a longer line, name where the vertical starts and where it breaks in this outfit, using the known rise, hem and "

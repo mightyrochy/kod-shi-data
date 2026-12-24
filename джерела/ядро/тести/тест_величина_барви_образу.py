@@ -69,6 +69,10 @@ class РодиниКольору(Основа):
         self.assertIn(код, б.ПІДКАЗКИ)
         for назва, речі, день in (
                 ("три родини", self.ТРИ, None),
+                ("золоті туфлі — метал", (*self.ТРИ, _записана("взуття", "gold, light, muted, warm")), None),
+                ("срібна брошка із зеленим камінцем", (*self.ТРИ[:2], _річ("сумка", "vivid_yellow"), річ_запису(
+                    "place brooch | kind brooch | metal silver\nc trim, small, mint, green, light, muted, cool: камінець",
+                    "брошка")), None),
                 ("нейтраль не родина", (*self.ТРИ, _річ("взуття", "black")), None),
                 ("та сама родина", (*self.ТРИ, _річ("взуття", "vivid_red")), None),
                 ("колор-блок просила вона", (*self.ТРИ, жовта), _день(просила="колор_блок"))):
@@ -144,9 +148,15 @@ class ПротилежнаПара(Основа):
         self.assertEqual(особливе, {"ролі": ("colour", "colour")})
         self.assertEqual(self.пара(ТИХА)[3], {"регістр": "репліка", "сила": "default"})
 
-    def test_обидві_насичені_вже_рівна_сила(self):
-        """R-CHEV-10: помаранчева світліша за синю, та гучні обидві — пара є."""
-        self.assertIsNotNone(self.пара(ПОМІТНА, ("vivid_orange", "vivid_blue")))
+    def test_протилежні_родини(self):
+        """R-CHEV-10: пара — протилежні родини, хоч котра світліша; зелене з синім — сусіди."""
+        гучна = "{}, medium, vivid, ?".format
+        for а, б_, є in (("orange", "blue", True), ("pink", "green", True), ("red", "turquoise", True),
+                         ("yellow", "blue", True), ("yellow", "purple", True), ("green", "blue", False),
+                         ("red", "blue", False), ("red / purple", "green", False)):
+            with self.subTest(а=а, б=б_):
+                речі = _записана("верх", гучна(а)), _записана("низ", гучна(б_))
+                self.assertEqual(bool(self.заява(self.міряти(*речі, день=_день(ПОМІТНА)), б.ПРОТИЛЕЖНІ)), є)
 
     def test_мовчить(self):
         self.assertIsNone(self.пара(), "вона про увагу не казала")

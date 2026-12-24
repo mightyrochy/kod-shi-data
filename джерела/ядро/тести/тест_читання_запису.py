@@ -2,7 +2,7 @@
 import unittest
 
 import запит_запису
-from читання_запису import з_її_кольором, прочитати
+from читання_запису import з_її_кольором, з_її_словом, прочитати, слово_запису
 from ядро import питання_речі as таблиця
 from ядро.річ_таблиці import ЗВИЧНЕ, НЕ_ЗНАЄМО, ПОЗА_ПЕРЕЛІКОМ
 
@@ -70,6 +70,35 @@ class Колір(unittest.TestCase):
             рядки = з_її_кольором(збережене, слово)["рядки"]
             к, = річ(рядки).кольори
             self.assertEqual((к["plain name"].слова, к["family"].слова[:1]), ((звично,), (родина,) if родина else ()))
+
+    def test_її_колір_міняє_саму_річ_а_смужки_й_ґудзики_лишає(self):
+        збережене = {"редакція": таблиця.РЕДАКЦІЯ, "рядки": "\n".join((
+            "c base, main, black, black, very dark, , neutral: deep black", "c pattern, noticeable, white: white stripes",
+            "c trim, small, black: ribbed cuffs", "c trim, small, gold: buttons", "place top | kind long-sleeve tee",
+            "pattern stripe; size medium", "more: sailor top"))}
+        нове = з_її_словом(збережене, "темно-синя")
+        self.assertEqual([(к["where"].слова, к["plain name"].слова) for к in річ(нове["рядки"]).кольори],
+                         [(("base",), ("navy",)), (("pattern",), ("white",)), (("trim",), ("gold",))])
+        self.assertIn("she corrects the photo: navy; sailor top", нове["рядки"], "стилістка знає, чиє слово старше")
+        self.assertEqual(з_її_словом(нове, "темно-синій"), нове, "вдруге міняти нічого")
+        self.assertEqual(з_її_словом(збережене, "чорний")["рядки"], збережене["рядки"], "те саме слово точного не стирає")
+
+    def test_колір_вона_каже_в_будь_якій_формі(self):
+        for слово, чекаємо in (("темно-сині", ("navy", None)), ("Темно-коричневі", ("brown", "dark")), ("світло-сіра", ("grey", "light")),
+                               ("м’ятне", ("mint", None)), ("айворі", ("off-white", None)), ("нісенітниця", None)):
+            with self.subTest(слово):
+                self.assertEqual(слово_запису(слово), чекаємо)
+
+    def test_її_слово_заступає_відповідь_запису(self):
+        збережене = {"редакція": таблиця.РЕДАКЦІЯ, "рядки": "\n".join((
+            "c base, main, grey: grey", "c pattern, small, blue: dots", "place dress | kind dress | warms slightly",
+            "material fine jersey; where outside | material mesh; where inside | origin ? ", "pattern dots; size small"))}
+        нове = з_її_словом(збережене, умови={"kind": ["tunic"], "warms": ["well"], "material.what": ["wool suiting"],
+                                            "origin": ["natural"], "pattern": ["none"]})
+        р = річ(нове["рядки"])
+        self.assertEqual((р["place"].слова, р["kind"].слова, р["warms"].слова), (("top",), ("tunic",), ("well",)))
+        self.assertEqual([м["what"].слова for м in р.матеріали], [("mesh",), ("wool suiting",)])
+        self.assertEqual((р.походження["wool"].слова, р.рисунки, len(р.кольори)), (("natural",), (), 1))
 
 
 class Питання(unittest.TestCase):

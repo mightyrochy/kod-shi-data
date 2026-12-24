@@ -317,23 +317,35 @@ _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
         "показ": "картка під реплікою з результатом зміни чи причиною відмови",
         "функція": "замінитиРічП",
     },
-    # Те саме, що форма «Посадка й стан» речі в гардеробі: про посадку й сліди носіння знає лише вона.
+    # Те саме, що форми «Посадка й стан» і «Змінити річ» у гардеробі: про посадку й сліди носіння знає лише вона, а де фото
+    # підвело, її слово заступає запис (`річ_гардероба._виправлена`).
     "mark_her_thing": {
-        "робить": "записати в її річ сказане про неї: сидить чи ні, які сліди носіння",
-        "для_моделі": "writes into her thing what she says of it: whether it fits her, what wear it shows",
+        "робить": "записати в її річ сказане про неї: сидить чи ні, які сліди носіння, який насправді колір, матеріал чи вид",
+        "для_моделі": "writes into her thing what she says of it: whether it fits her, what wear it shows, and what the app has "
+                      "wrong about it",
         "коли": "she says that a thing of her_things does not fit her (too tight, too big, rubs, uncomfortable) or fits again, "
-                "or how worn it is. Her request is not needed: saying it is enough",
+                "how worn it is, or that it is not what the app takes it for («it is not black but navy», «that is wool»). "
+                "Her request is not needed: saying it is enough",
         "вхід": {"type": "object", "additionalProperties": False, "required": ["id"], "properties": {
             "id": {"type": "string", "minLength": 1, "description": "from her_things"},
             "fit": {"type": "string", "enum": ["no", "yes"]},
             "wear": {"type": "array", "items": {"type": "string", "enum": ["pilling", "stretched", "worn_heels", "scuffed"]},
-                     "description": "every sign of wear the thing has now, with those already in her_things; [] when none is left"}}},
+                     "description": "every sign of wear the thing has now, with those already in her_things; [] when none is left"},
+            "colour": {"type": "string", "minLength": 1, "maxLength": 45,
+                       "description": "the true colour of the thing itself, in her word: Ukrainian, masculine («темно-синій»)"},
+            "record": {**ПАРАМЕТРИ_ПОШУКУ["record"],
+                       "description": "what else she says the thing really is, only the keys she corrects; colour is not here"},
+            "name": {"type": "string", "minLength": 1, "maxLength": 110,
+                     "description": "the name in her_things put right, only when it says what she corrects («Чорні штани» → "
+                                    "«Темно-сині штани»)"}}},
         "переліки": {"id": "her_things"},
         "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи записано"},
             "name": {"type": "string", "description": "назва речі — її ввід"},
             "fit": {"type": "string", "description": "що записано про посадку: no | yes; не казала — поля нема"},
-            "wear": {"type": "array", "description": "які сліди носіння тепер записано; не казала — поля нема"}}},
+            "wear": {"type": "array", "description": "які сліди носіння тепер записано; не казала — поля нема"},
+            "colour": {"type": "string", "description": "колір, який тепер записано; не казала — поля нема"},
+            "corrected": {"type": "boolean", "description": "чи виправлено в записі ще щось, крім кольору"}}},
         "показ": "картка під реплікою: що записано про річ і чи йде вона в образи",
         "функція": "Rack.markThing",
     },
@@ -368,7 +380,7 @@ _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
                                     "to her messages (ids a1, a2 …; hers — she already has it)"},
             "her_things": {"вхід": "гардероб", "поля": {"id": "ід", "name": "name", "kind": "kind", "colour": "hue",
                                                          "fit": "fit", "wear": "wear"},
-                           "опис": "her own things in the app (name — her words; fit no — it does not fit her; "
+                           "опис": "her own things in the app (name — her words; colour — what the app has; fit no — it does not fit her; "
                                    "wear — the signs of wear she named)"},
             "palette_options": {"вхід": "палітра", "поля": {"id": "ід", "part": "частина", "name": "мітка",
                                                              "advised": "радимо", "chosen": "обрано"},
@@ -389,12 +401,21 @@ def _без_посилань(схема):
     return схема
 
 
+def _без_ід(ім, порожні):
+    """Аргументи-посилання, для яких цього ходу нема жодного ід: усі їхні переліки — серед `порожні`."""
+    return {арг for арг, перелік in (ІНСТРУМЕНТИ[ім].get("переліки") or {}).items() if порожні.issuperset(_імена(перелік))}
+
+
+def _наявні(порожні):
+    """Інструменти ходу: того, чий обов'язковий ід узяти нізвідки, покликати нема з чим, і модель його не бачить."""
+    return [ім for ім, о in ІНСТРУМЕНТИ.items() if _без_ід(ім, порожні).isdisjoint(о["вхід"].get("required", ()))]
+
+
 def _вхід(ім, підготувати_основи, з_записом=False, порожні=frozenset()):
-    """Аргументи інструмента. `порожні` — переліки, у яких цього ходу нічого нема: необов'язкового аргументу-посилання на
-    такий перелік модель не бачить — ід для нього взяти нізвідки, а місце у вікні він займає."""
+    """Аргументи інструмента. `порожні` — переліки, у яких цього ходу нічого нема: аргументу-посилання на такий перелік
+    модель не бачить — ід для нього взяти нізвідки, а місце у вікні він займає."""
     вхід = ІНСТРУМЕНТИ[ім]["вхід"]
-    зайві = {арг for арг, перелік in (ІНСТРУМЕНТИ[ім].get("переліки") or {}).items() if порожні.issuperset(_імена(перелік))}
-    if зайві := зайві.difference(вхід.get("required", ())):
+    if зайві := _без_ід(ім, порожні):
         вхід = {**вхід, "properties": {к: з for к, з in вхід["properties"].items() if к not in зайві}}
     if not з_записом:
         вхід = _без_посилань(вхід)
@@ -409,11 +430,12 @@ def _вхід(ім, підготувати_основи, з_записом=False
 def схема_виклику(*, підготувати_основи=False, з_записом=False, порожні=frozenset()):
     """JSON Schema частини `tool` відповіді ходу: один виклик інструмента з переліку з його аргументами. `з_записом` —
     схема ядра, що несе `$defs.item_record` і посилається на нього (запис речі в аргументі `judge_item.item`)."""
+    наявні = _наявні(порожні)
     return {"type": "object", "additionalProperties": False, "required": ["name"],
             "description": "one call of a tool listed under Tools in codes, only when her new message asks the app to do it",
             "oneOf": [{"properties": {"name": {"const": ім}, "args": copy.deepcopy(_вхід(ім, підготувати_основи, з_записом, порожні))}}
-                      for ім in ІНСТРУМЕНТИ],
-            "properties": {"name": {"enum": list(ІНСТРУМЕНТИ)}, "args": {"type": "object"}}}
+                      for ім in наявні],
+            "properties": {"name": {"enum": наявні}, "args": {"type": "object"}}}
 
 
 def скелет():
@@ -425,7 +447,8 @@ def коди_для_промпту(*, підготувати_основи=False,
     """Рядки переліку для сталого словника кодів ходу: ім'я, що робить, коли кликати, аргументи з їхніх описів.
     Тип і коди аргументу — у схемі виклику (`схема_виклику`), тож аргумент із переліком кодів — лише назвою."""
     р = ["Tools (results below your reply):"]
-    for ім, о in ІНСТРУМЕНТИ.items():
+    for ім in _наявні(порожні):
+        о = ІНСТРУМЕНТИ[ім]
         # аргументи з тим самим описом поспіль — одним рядком: «gamut, base, scheme — from palette»
         групи = []
         for к, с in _вхід(ім, підготувати_основи, порожні=порожні)["properties"].items():

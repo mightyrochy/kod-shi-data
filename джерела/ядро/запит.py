@@ -19,7 +19,7 @@ from . import назва_речі, рядок_запису, факти_речі
 from .драбина import ДРАБИНА, один_щабель, щабель_смуги
 from .умови_речі import БЕЗ_ПІДБОРІВ, Збіг, звірити
 from .поняття import Факт, Запит, Збій, НЕВІДОМО, НЕ_КАЗАЛА, НЕ_ПЕВНИЙ
-from .картка import ЇЇ_ВИБІР, ПОЛЯ_ДНЯ, РУКА_ФОТО, значення_для_картки, слова_дня
+from .картка import ЇЇ_ВИБІР, ПОЛЯ_ДНЯ, РУКА_ФОТО, значення_для_картки, слова_дня, слова_знахідки
 from .вимоги import Звірка, бажання as _бажання_дня, кольори, лише_колір, місця
 from .пул import ДОБІР, СЛОТИ, черга_слота
 from .розмір_частин import МіраЧастин
@@ -1081,13 +1081,25 @@ def _номери_заяви(значення, адреси):
     return значення
 
 
+def _для_ремонту(з):
+    """Чи йде заява в ремонт і вибір: опора — завжди, зауваження — коли на нього можна відповісти складом. Решту каже
+    картка; числа й поради на примірку, для яких у неї ще нема слів, лишаються тут, щоб не зникли зовсім."""
+    from .суд import відповідають_складом, розділ_заяви
+
+    return bool(з.значення.get("опора") or відповідають_складом(з)
+                or розділ_заяви(з) != "без_входу" and not слова_знахідки(з.код, з.значення["факти"]))
+
+
 def _заяви(вирок, адреси, *, опис=False):
-    """Кодує факти тільки з вироку цього складу: (зауваження, опори).
+    """Кодує факти тільки з вироку цього складу: (зауваження, опори). Опис дістає всі зауваження, ремонт і вибір — ті, що
+    `_для_ремонту`.
 
     Опора (ГГ-1, РП-32) — те, на чому образ стоїть, з ролями речей; ваги, регістру й ремонту в неї нема."""
     заяви, опори = [], []
     for з in вирок.заяви:
         д = з.значення
+        if not (опис or _для_ремонту(з)):
+            continue
         факти = силует.факти_опису(з.код, д["факти"]) if опис else д["факти"]
         запис = {"id": з.ід, "code": з.код, "values": _номери_заяви(факти, адреси), "items": з.речі,
                  "rule": з.правило}
@@ -1517,8 +1529,8 @@ def _потреби_запиту(пул):
         if "her_wish" not in п:
             тепло = п["kind"] == "outerwear" and пул.виконання.бракує_тепла_верхнього
             вихід.append({"kind": п["kind"],
-                          "why": "the available shell does not warm by itself: it closes this need only over a layer whose "
-                                 "row says warm" if тепло and пул.виконання.плащ_над_теплим
+                          "why": "the available shell does not warm by itself: it closes this need only over a top, dress or "
+                                 "set whose row says it warms well or strongly" if тепло and пул.виконання.плащ_над_теплим
                           else "the available shell does not establish warmth for this day" if тепло
                           else "the day needs this kind and the pool has no suitable item"})
         elif "name" in п:
@@ -1741,7 +1753,9 @@ def запит(вид, пул, ситуація, профіль, *, образи
     коди = []
     if образи:
         тіло["verdict"] = [_образ(о, вироки[о.ід], опис=вид == "опис") for о in образи]
-        коди.extend(код for о in образи for з in вироки[о.ід].заяви for код in (з.код, *з.поради))
+        передано = {з["id"] for о in тіло["verdict"] for з in (*о["findings"], *о.get("supports", ()))}
+        коди.extend(код for о in образи for з in вироки[о.ід].заяви if з.ід in передано
+                    for код in (з.код, *з.поради))
         if any(о.get("pair_context") for о in тіло["verdict"]):
             тіло["task"]["rules"].append(_ЗІСТАВЛЕННЯ_ПАР)
     if вид == "ремонт" and доповнення:
@@ -2225,9 +2239,11 @@ def запит_розмови(ситуація, репліки, *, модель=
             "item its id; for her question about it request judge_item with her_things; to put it into a look she sees request change_look "
             "with her_thing, and nothing of it in named_items (her cardigan, blazer or vest goes instead of the one the look already "
             "has: replace with that item; else add); reply only says that you are trying it on in that look. If several "
-            "fit her words, ask which. When she says that one of them does not fit her or how worn it is, request "
+            "fit her words, ask which. When she says that one of them does not fit her, how worn it is or that "
+            "it is of another colour, material or kind than the app has, request "
             "mark_her_thing, even if she only mentions it: it is about the thing and not about the day, so nothing of it in "
-            "refusals, wishes, named_items or facts. reply says that a thing that does not fit no longer goes into looks, and "
+            "refusals, wishes, named_items or facts. After a correction reply says that from now on you take the thing as she "
+            "said. reply says that a thing that does not fit no longer goes into looks, and "
             "when it stands in a look on her screen, offers to put another there. A thing with fit no does not go into looks: "
             "never offer it, and when she asks for it, say it is marked as not fitting her and ask whether it fits now.")
         if any("unfit_for_weather" in р for р in переліки["her_things"]):
