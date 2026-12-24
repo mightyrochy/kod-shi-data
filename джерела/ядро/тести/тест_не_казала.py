@@ -28,7 +28,7 @@ class НеКазала(TestCase):
         день = Ситуація(1, {"відмови": Факт({"речі": ({"shoe.heel": ["stiletto"]},)}, "форма"),
                             "макіяж": Факт({"рівень": "noticeable", "губи": "#b0203a"}, "форма")})
         випадок = запит._випадок(день)
-        self.assertEqual(випадок["refusals"], {"value": {"речі": ({"shoe.heel": ["stiletto"]},)}, "source": "форма"})
+        self.assertEqual(випадок["refusals"], {"value": {"речі": ({"shoe.heel": ["stiletto"]},)}, "source": "hand"})
         self.assertEqual(випадок["makeup"]["value"], {"level": "noticeable", "lips": "#b0203a"})
         self.assertEqual({п: випадок[п] for п in ПОЛЯ if п not in ("refusals", "makeup")},
                          {п: НЕ_КАЗАЛА for п in ПОЛЯ if п not in ("refusals", "makeup")})
@@ -38,10 +38,10 @@ class НеКазала(TestCase):
         «not_said». `jewelry` бере те саме визначення металу її прикрас, що й суд (`знання.метал_її_прикрас`)."""
         день = Ситуація(1, {"бажання": Факт(({"kind": ["studs", "chain"], "metal": ["silver"]},), "її_слова", "хочу срібні прикраси")})
         випадок = запит._випадок(день)
-        self.assertEqual(випадок["jewelry"], {"value": "silver", "source": "її_слова"})
+        self.assertEqual(випадок["jewelry"], {"value": "silver", "source": "her_words"})
         плитка = Ситуація(1, {"бажання": Факт(({"metal": ["silver"]},), "її_слова", "срібні"),
                               "прикраси": Факт("gold", "форма")})
-        self.assertEqual(запит._випадок(плитка)["jewelry"], {"value": "gold", "source": "форма"})
+        self.assertEqual(запит._випадок(плитка)["jewelry"], {"value": "gold", "source": "hand"})
 
     def test_умова_дня_лишається_unknown(self):
         день = запит._день(Ситуація(1))

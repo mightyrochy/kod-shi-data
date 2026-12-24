@@ -31,7 +31,9 @@ def легенда():
     return ("what is seen in the item's photos. Lines d are its details (what at where, how noticeable: name), "
             "lines c its colours (where, how much, plain name, family, lightness, purity, undertone: exact name), "
             "the rest are answers as question answer. a / b lies between a and b, ? is not known. Scales — "
-            f"{шкали}. Left out because it is usual — {звичне}. For fibre content use shop")
+            f"{шкали}. Left out because it is usual — {звичне}. For fibre content use shop. warms, rain and snow and "
+            "wind are estimates from the photos, not the shop's words: to her, call them your estimate («за моєю "
+            "оцінкою»)")
 
 
 def _число(значення):
