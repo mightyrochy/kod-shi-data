@@ -38,6 +38,11 @@ class Слова(unittest.TestCase):
         self.assertEqual((комір.родина, комір.тепло), (("white",), ("warm",)))
         self.assertTrue(комір.коди)
 
+    def test_барву_пункту_складають_раз_на_пункт(self):
+        сукня = річ(СУКНЯ)
+        перші = б.барви_запису(сукня)
+        self.assertTrue(all(а is друга for а, друга in zip(перші, б.барви_запису(сукня))))
+
     def test_два_сусідні_слова_обидва_правдиві(self):
         барва, = б.барви_запису(річ("c base, main, grey, blue / grey, medium, greyish, cool: x\n"
                                     "place top"))
