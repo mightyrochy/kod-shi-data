@@ -317,23 +317,35 @@ _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
         "показ": "картка під реплікою з результатом зміни чи причиною відмови",
         "функція": "замінитиРічП",
     },
-    # Те саме, що форма «Посадка й стан» речі в гардеробі: про посадку й сліди носіння знає лише вона.
+    # Те саме, що форма «Посадка, колір, стан» речі в гардеробі: про посадку й сліди носіння знає лише вона, а де фото
+    # підвело, її слово заступає запис (`річ_гардероба._виправлена`).
     "mark_her_thing": {
-        "робить": "записати в її річ сказане про неї: сидить чи ні, які сліди носіння",
-        "для_моделі": "writes into her thing what she says of it: whether it fits her, what wear it shows",
+        "робить": "записати в її річ сказане про неї: сидить чи ні, які сліди носіння, який насправді колір, матеріал чи вид",
+        "для_моделі": "writes into her thing what she says of it: whether it fits her, what wear it shows, and what the app has "
+                      "wrong about it",
         "коли": "she says that a thing of her_things does not fit her (too tight, too big, rubs, uncomfortable) or fits again, "
-                "or how worn it is. Her request is not needed: saying it is enough",
+                "how worn it is, or that it is not what the app takes it for («it is not black but navy», «that is wool»). "
+                "Her request is not needed: saying it is enough",
         "вхід": {"type": "object", "additionalProperties": False, "required": ["id"], "properties": {
             "id": {"type": "string", "minLength": 1, "description": "from her_things"},
             "fit": {"type": "string", "enum": ["no", "yes"]},
             "wear": {"type": "array", "items": {"type": "string", "enum": ["pilling", "stretched", "worn_heels", "scuffed"]},
-                     "description": "every sign of wear the thing has now, with those already in her_things; [] when none is left"}}},
+                     "description": "every sign of wear the thing has now, with those already in her_things; [] when none is left"},
+            "colour": {"type": "string", "minLength": 1, "maxLength": 45,
+                       "description": "the true colour of the thing itself, in her word: Ukrainian, masculine («темно-синій»)"},
+            "record": {**ПАРАМЕТРИ_ПОШУКУ["record"],
+                       "description": "what else she says the thing really is, only the keys she corrects; colour is not here"},
+            "name": {"type": "string", "minLength": 1, "maxLength": 110,
+                     "description": "the name in her_things put right, only when it says what she corrects («Чорні штани» → "
+                                    "«Темно-сині штани»)"}}},
         "переліки": {"id": "her_things"},
         "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи записано"},
             "name": {"type": "string", "description": "назва речі — її ввід"},
             "fit": {"type": "string", "description": "що записано про посадку: no | yes; не казала — поля нема"},
-            "wear": {"type": "array", "description": "які сліди носіння тепер записано; не казала — поля нема"}}},
+            "wear": {"type": "array", "description": "які сліди носіння тепер записано; не казала — поля нема"},
+            "colour": {"type": "string", "description": "колір, який тепер записано; не казала — поля нема"},
+            "corrected": {"type": "boolean", "description": "чи виправлено в записі ще щось, крім кольору"}}},
         "показ": "картка під реплікою: що записано про річ і чи йде вона в образи",
         "функція": "Rack.markThing",
     },
@@ -368,7 +380,7 @@ _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
                                     "to her messages (ids a1, a2 …; hers — she already has it)"},
             "her_things": {"вхід": "гардероб", "поля": {"id": "ід", "name": "name", "kind": "kind", "colour": "hue",
                                                          "fit": "fit", "wear": "wear"},
-                           "опис": "her own things in the app (name — her words; fit no — it does not fit her; "
+                           "опис": "her own things in the app (name — her words; colour — what the app has; fit no — it does not fit her; "
                                    "wear — the signs of wear she named)"},
             "palette_options": {"вхід": "палітра", "поля": {"id": "ід", "part": "частина", "name": "мітка",
                                                              "advised": "радимо", "chosen": "обрано"},

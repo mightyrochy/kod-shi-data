@@ -3,13 +3,19 @@
   const R=window.MirrorRoom,M=window.MirrorMaterial,I=window.MirrorIndex;
   const e=R.escape,b=R.button,ik=R.ik,$=id=>document.getElementById(id);
   const catalogOptions={top:'Верх',bottom:'Низ',dress:'Сукня',coat:'Верхній шар',shoes:'Взуття',bag:'Сумка',jewels:'Прикраси',other:'Інше'};
-  // Її слово про свою річ: `fit:'no'` — не сидить, `wear` — що з нею сталося. Мовчить — не знаємо, і поля нема.
+  // Її слово про свою річ: `fit:'no'` — не сидить, `wear` — що з нею сталося, `said` — що запис каже не так: `colour` —
+  // колір її словом, `record` — інші відповіді запису. Мовчить — не знаємо, і поля нема. Сам запис і дані крамниці
+  // лишаються, як були: її слово накладає ядро (`річ_гардероба._виправлена`), тож новий опис з фото його не стирає.
   const WEAR={pilling:'Катишки',stretched:'Витягнулось',worn_heels:'Стоптані підбори',scuffed:'Потертості'};
   const wearOf=slot=>({shoes:['worn_heels','scuffed'],bag:['scuffed'],jewels:[],other:['pilling','stretched','scuffed']})[slot]||['pilling','stretched'];
-  const herWord=p=>({...(p.fit==='no'?{fit:'no'}:{}),...(p.wear?.length?{wear:[...p.wear]}:{})});
+  const herWord=p=>({...(p.fit==='no'?{fit:'no'}:{}),...(p.wear?.length?{wear:[...p.wear]}:{}),...(p.said?{said:p.said}:{})});
+  const hueOf=p=>p.said?.colour||p.hue||'';
   // Записати її слово: сказане замінює давніше, про що не казала — лишається. Слідів, яких у такої речі не буває, не пишемо.
-  function setHerWord(p,{fit,wear}){
+  function setHerWord(p,{fit,wear,colour,record,name}){
     if(fit==='no')p.fit='no';else if(fit==='yes')delete p.fit;
+    if(name)p.name=name;
+    if(colour)p.said={...p.said,colour};else if(colour===''&&p.said)delete p.said.colour;
+    if(record)p.said={...p.said,record:{...p.said?.record,...record}};
     if(!wear)return;
     const signs=wearOf(p.slot).filter(k=>wear.includes(k));
     if(signs.length)p.wear=signs;else delete p.wear;
@@ -342,7 +348,7 @@
     const list=(primary[0]==='rack-add'&&target.some(q=>sameThing(q,p)))||(primary[0]==='rack-use'&&p.без_каталогу===true)?[]:[primary];
     if(!picker&&p.без_каталогу!==true)list.push(['rack-candidate','Порівняти']);
     if(inCloset&&inCloset.fit!=='no'&&wardrobeId(inCloset)&&MirrorOwnRecord.known(inCloset))list.push(['rack-ask-look','Попросити образ із цією річчю']);
-    if(inCloset)list.push(['rack-state','Посадка й стан',closetValue]);
+    if(inCloset)list.push(['rack-state','Посадка, колір і стан',closetValue]);
     list.push(inCloset?['rack-remove-own','Прибрати з гардероба',closetValue]:['rack-own','Маю цю річ']);
     return list;
   }
@@ -350,7 +356,7 @@
     const ctx=scope(),d=await load(ctx.profile),p=await lookup(id,d);if(!p||!current(ctx))return false;
     const own=owned(d,p),word=herWordLine(closetItem(d,p)||{});
     const buttons=itemActions(p,d).map(([key,label,value=id],i)=>b(key,label,'',value,i?'studio-text':'studio-primary'));
-    R.dialog(p.name,'<div class="rack-detail">'+photo(p)+'<div><b>'+e(own?'Своя річ':cash(p))+'</b><small>'+e(p.shop||kindWord(p))+'</small>'+(own?recordLine(p,d,''):'')+(word?'<p>'+e(word)+'</p>':'')+(p.hue?'<p>'+e(p.hue)+'</p>':'')+(p.material?'<p>'+e(p.material)+'</p>':'')+(p.url&&p.без_каталогу!==true?'<a class="studio-link" target="_blank" rel="noopener noreferrer" href="'+e(p.url)+'">До крамниці</a>':'')+'</div></div>'+toolsLine(buttons));
+    R.dialog(p.name,'<div class="rack-detail">'+photo(p)+'<div><b>'+e(own?'Своя річ':cash(p))+'</b><small>'+e(p.shop||kindWord(p))+'</small>'+(own?recordLine(p,d,''):'')+(word?'<p>'+e(word)+'</p>':'')+(hueOf(closetItem(d,p)||p)?'<p>'+e(hueOf(closetItem(d,p)||p))+'</p>':'')+(p.material?'<p>'+e(p.material)+'</p>':'')+(p.url&&p.без_каталогу!==true?'<a class="studio-link" target="_blank" rel="noopener noreferrer" href="'+e(p.url)+'">До крамниці</a>':'')+'</div></div>'+toolsLine(buttons));
     if(!own&&catalogId(p))R.pair.stockNote(p.id,'.studio-link',x=>sameThing(p,x));
   }
   const attachedOwn=p=>({id:p.id,name:p.name,slot:p.slot,hue:p.hue,...MirrorOwnRecord.row(p),...herWord(p)});
@@ -771,7 +777,7 @@
       const ctx=scope(),d=cache.get(ctx.profile),pos=d&&position(d,value);
       if(pos?.source!=='closet')return false;
       const p=pos.piece,wear=wearOf(p.slot),tick=(name,key,label,on)=>'<label><input type="checkbox" name="'+name+'" value="'+key+'"'+(on?' checked':'')+'>'+label+'</label>';
-      R.dialog('Посадка й стан','<form id="rack-state-form"><p>'+e(p.name)+'</p><div class="rack-which">'+tick('fit','no','Не сидить на мені',p.fit==='no')+'</div><small>Таку річ в образи не беремо.</small>'+
+      R.dialog('Посадка, колір і стан','<form id="rack-state-form"><label>Назва<input name="name" required maxlength="110" autocomplete="off" value="'+e(p.name)+'"></label><label>Колір<input name="colour" maxlength="45" autocomplete="off" value="'+e(hueOf(p))+'"></label><small>Якщо на фото він не такий, як насправді.</small><div class="rack-which">'+tick('fit','no','Не сидить на мені',p.fit==='no')+'</div><small>Таку річ в образи не беремо.</small>'+
         (wear.length?'<div role="group" aria-label="Сліди носіння"><p>Сліди носіння</p><div class="rack-which">'+wear.map(k=>tick('wear',k,WEAR[k],p.wear?.includes(k))).join('')+'</div></div>':'')+
         '<button class="studio-primary" type="submit">Зберегти</button></form>');
       stateTargets.set($('rack-state-form'),{ctx,d,index:pos.index,use:picker});
@@ -833,7 +839,8 @@
     once(async()=>{
       if(!target||!current(target.ctx))return;
       await change(d=>{
-        setHerWord(d.closet[target.index],{fit:fd.get('fit')==='no'?'no':'yes',wear:fd.getAll('wear')});
+        const p=d.closet[target.index],[name,colour]=['name','colour'].map(k=>String(fd.get(k)||'').trim());
+        setHerWord(p,{fit:fd.get('fit')==='no'?'no':'yes',wear:fd.getAll('wear'),name,...(colour!==hueOf(p)?{colour}:{})});
       },target.ctx.profile,target.d);
       if(!current(target.ctx)||$('mirror-sheet').open&&!form.isConnected)return;
       R.close();
@@ -953,20 +960,21 @@
     const ready=new Map((await wardrobe()).map(row=>[row.id,row]));
     return (await load(p)).closet.map((it,n)=>{
       const row=ready.get(it.id);
-      return {name:it.name,slot:it.slot,hue:it.hue,...herWord(it),
+      return {name:it.name,slot:it.slot,hue:hueOf(it),...herWord(it),
         ...(row&&(row.catalog||MirrorOwnRecord.known(it))?{ід:'h'+(n+1),kind:it.slot,запис:row}:{})};
     });
   }
-  // «Ця спідниця тисне», сказане в розмові, — те саме, що форма «Посадка й стан». Повертає річ, як її записано, а
+  // «Ця спідниця тисне», сказане в розмові, — те саме, що форма «Посадка, колір і стан». Повертає річ, як її записано, а
   // null — речі за номером уже нема чи нема що записати.
   async function markThing(id,said){
     const ctx=scope(),thing=(await ownThings()).find(p=>p.ід===id);
-    if(!thing||!said.fit&&!said.wear)return null;
+    if(!thing||!['fit','wear','colour','record','name'].some(k=>said[k]))return null;
     const same=p=>p.id===thing.запис.id;
     const d=await change(d=>setHerWord(d.closet.find(same),said),ctx.profile);
     if(current(ctx)&&ctx.screen==='wardrobe'&&!$('mirror-sheet').open)await closet(picker,ctx);
     const p=d.closet.find(same);
-    return {name:p.name,...(said.fit?{fit:p.fit||'yes'}:{}),...(said.wear?{wear:p.wear||[],signs:(p.wear||[]).map(k=>WEAR[k].toLowerCase())}:{})};
+    return {name:p.name,...(said.fit?{fit:p.fit||'yes'}:{}),...(said.wear?{wear:p.wear||[],signs:(p.wear||[]).map(k=>WEAR[k].toLowerCase())}:{}),
+      ...(said.colour?{colour:p.said.colour}:{}),...(said.record||said.name?{corrected:true}:{})};
   }
   async function chatActions(){
     offered.clear();

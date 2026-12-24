@@ -2524,7 +2524,7 @@ async function звіритиЗаписСвоєїРечіП(){
       const картка = {текст: вміст.textContent, образ: !!вміст.querySelector('[data-ux="rack-ask-look"]')};
       вміст.querySelector('[data-ux="rack-state"]').click();
       await чекатиНа(() => в.d.getElementById("rack-state-form"), "форма стану");
-      const ф = в.d.getElementById("rack-state-form"), поля = [...ф.querySelectorAll("input")];
+      const ф = в.d.getElementById("rack-state-form"), поля = [...ф.querySelectorAll("input[type=checkbox]")];
       const було = поля.filter(п => п.checked).map(п => п.value);
       for (const п of поля) п.checked = позначити.includes(п.value);
       ф.requestSubmit();
@@ -2548,12 +2548,38 @@ async function звіритиЗаписСвоєїРечіП(){
          сказала.картка.образ && !зняла.картка.образ && зняла.картка.текст.includes("Не сидить · Катишки") && зняла.було.join() === "no,pilling"
          && !("fit" in зняла.річ) && !("wear" in зняла.річ) && !("fit" in зняла.рядок) && зняла.плитка === "У гардеробі", зняла);
     /* 18056: те саме, сказане в розмові */
-    const сказати = async args => {
+    const сказати = async (args, назва = "Спільна") => {
       const свої = await в.w.Rack.ownThings(), запис = {};
-      const р = await в.w.eval("інструментомП")({name: "mark_her_thing", args: {id: свої.find(р => р.name === "Спільна").ід, ...args}}, запис);
-      return {р, збій: запис.інструмент_збій, річ: (await в.шафа()).find(р => р.name === "Спільна"),
+      const р = await в.w.eval("інструментомП")({name: "mark_her_thing", args: {id: свої.find(р => р.name === назва).ід, ...args}}, запис);
+      return {р, збій: запис.інструмент_збій, річ: (await в.шафа()).find(р => р.name === назва),
               картка: в.w.eval("карткаІнструментаП")(р).textContent};
     };
+    const інша = (await в.шафа()).find(р => готова(р) && р.name !== "Спільна"), {hue: досі} = інша;
+    const виправила = await сказати({colour: "темно-синій", record: {warms: ["well"]}}, інша.name), ще = await сказати({record: {rise: ["high"]}}, інша.name);
+    тест("«Це не чорне, а темно-синє»: її слово лежить поруч із записом, іде ядру й у розмову, картка каже колір",
+         виправила.р.done && виправила.картка.includes("колір темно-синій") && ще.картка.includes("виправлено за твоїм словом")
+         && JSON.stringify(ще.річ.said) === '{"colour":"темно-синій","record":{"warms":["well"],"rise":["high"]}}'
+         && готова(ще.річ) && ще.річ.hue === досі
+         && JSON.stringify((await в.w.Rack.wardrobe()).find(р => р.id === ще.річ.id).said) === JSON.stringify(ще.річ.said)
+         && (await в.w.Rack.ownThings()).find(р => р.name === інша.name).hue === "темно-синій", [виправила, ще]);
+    /* те саме рукою: форма показує чинний колір, нове слово заступає давнє, порожнє — знімає */
+    const рукою = async (назва, колір) => {
+      await в.гардероб();
+      const вміст = в.d.getElementById("mirror-sheet-content");
+      [...в.d.querySelectorAll('[data-ux="rack-item"]')].find(п => п.textContent.includes(інша.name)).click();
+      await чекатиНа(() => вміст.querySelector('[data-ux="rack-state"]'), "картка речі");
+      вміст.querySelector('[data-ux="rack-state"]').click();
+      await чекатиНа(() => в.d.getElementById("rack-state-form"), "форма кольору");
+      const поля = в.d.getElementById("rack-state-form").elements, був = поля.colour.value;
+      поля.name.value = назва; поля.colour.value = колір;
+      в.d.getElementById("rack-state-form").requestSubmit();
+      await чекатиНа(() => !в.d.getElementById("mirror-sheet").open, "колір записано");
+      return {був, річ: (await в.шафа()).find(р => р.id === інша.id)};
+    };
+    const зелена = await рукою(інша.name + " зелена", "зелений"), безКольору = await рукою(інша.name, "");
+    тест("Колір і назву вона міняє й у картці речі",
+         зелена.був === "темно-синій" && зелена.річ.name === інша.name + " зелена" && зелена.річ.said.colour === "зелений"
+         && безКольору.був === "зелений" && !("colour" in безКольору.річ.said) && безКольору.річ.name === інша.name, [зелена, безКольору]);
     await в.гардероб();
     const тисне = await сказати({fit: "no"}), катишки = await сказати({wear: ["pilling", "worn_heels"]});
     тест("«Ця річ тисне» в розмові лягає в запис речі, видно на плитці, картка каже, що записано",

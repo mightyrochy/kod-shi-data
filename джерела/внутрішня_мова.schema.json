@@ -6446,6 +6446,22 @@
             ]
            },
            "description": "every sign of wear the thing has now, with those already in her_things; [] when none is left"
+          },
+          "colour": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 45,
+           "description": "the true colour of the thing itself, in her word: Ukrainian, masculine («темно-синій»)"
+          },
+          "record": {
+           "type": "object",
+           "description": "what else she says the thing really is, only the keys she corrects; colour is not here"
+          },
+          "name": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 110,
+           "description": "the name in her_things put right, only when it says what she corrects («Чорні штани» → «Темно-сині штани»)"
           }
          }
         }
