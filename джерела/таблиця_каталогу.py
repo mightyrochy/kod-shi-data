@@ -206,10 +206,6 @@ def із_записами_речей(таблиця, рядки, приєдна�
          if к not in старий or (в is not старий[к] and not однакові(в, старий[к]))}
         for старий, новий in zip(рядки, приєднані, strict=True)
     ]
-    from ядро.item_record import encode
-    for row in зміни:
-        if "мітки_речі" in row:
-            row["мітки_речі"] = encode(row["мітки_речі"])
     забрані = {к for старий, новий in zip(рядки, приєднані) for к in старий.keys() - новий.keys()}
     номери = {н for н, к in enumerate(таблиця["імена"]) if к in забрані}
     return dict(таблиця, зміни_записів=зміни,
@@ -260,7 +256,6 @@ def відновити_кроками(т, офери):
     порядки = [[(к, стовпці.get(к, порожньо), кортежі.get(к), глиб.get(к)) for к in (імена[к] for к in п)]
                for п in т["порядки"]]
     записи = []
-    from ядро.item_record import decode
     зміни = т.get("зміни_записів")
     for і, п in enumerate(т["записи"]):
         o = офери[п]
@@ -278,8 +273,6 @@ def відновити_кроками(т, офери):
             r[к] = _у_кортежі(v, шл, (), гл) if шл is not None and (т_ is list or т_ is dict) else v
         if зміни is not None:
             r.update(зміни[і])
-            if "мітки_речі" in зміни[і]:
-                r["мітки_речі"] = decode(r["мітки_речі"])
         записи.append(r)
         if _ФР.пора():
             yield

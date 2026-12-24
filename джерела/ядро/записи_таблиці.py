@@ -12,8 +12,8 @@ from dataclasses import fields, replace
 from functools import lru_cache
 from pathlib import Path
 
-from .запис import НЕВІДОМО
 from .місце_речі import за_записом
+from .поняття import НЕВІДОМО
 from .річ_таблиці import Волокно, Крамниця
 
 ФАЙЛ = Path(__file__).resolve().parents[1] / "каталог_записи_таблиці.jsonl.gz"

@@ -15,7 +15,6 @@ from pathlib import Path
 ТУТ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ТУТ))
 from ядро import запит, знання, протокол, пул, річ_гардероба as Г, ситуація  # noqa: E402
-from ядро.item_record import encode  # noqa: E402
 from ядро.тести.тест_одне_вікно import _профіль_ж3  # noqa: E402
 from ядро.тести.тест_правила_верхній_одяг import _день  # noqa: E402
 
@@ -30,16 +29,13 @@ def гардероб(каталог, скільки):
     """Складені речі: порівну на кожне місце форми гардероба."""
     жереб, за_місцем = random.Random(6820), {}
     for рядок in каталог:
-        запис = рядок.get("мітки_речі")
-        місце = запис.get("місце") if isinstance(запис, dict) and запис.get("повний_запис") else None
-        if isinstance(місце, str) and місце in ВИДИ:
-            за_місцем.setdefault(місце, []).append(рядок)
+        if рядок.get("запис") and рядок["слот"] in ВИДИ:
+            за_місцем.setdefault(рядок["слот"], []).append(рядок)
     вихід, місця = [], sorted(за_місцем)
     for і in range(скільки):
         рядок = жереб.choice(за_місцем[місця[і % len(місця)]])
-        запис = {к: в for к, в in рядок["мітки_речі"].items() if not к.startswith("крамниця")}
-        вихід.append({"id": f"own-{і}", "name": f"Моя річ {і}", "slot": ВИДИ[запис["місце"]], "hue": "",
-                      "record": encode(запис), "photo": True})
+        вихід.append({"id": f"own-{і}", "name": f"Моя річ {і}", "slot": ВИДИ[рядок["слот"]], "hue": "",
+                      "record": рядок["запис"], "photo": True})
     return вихід
 
 

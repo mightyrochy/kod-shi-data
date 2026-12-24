@@ -949,9 +949,9 @@
     if(!p)return [];
     const ready=new Map((await wardrobe()).map(row=>[row.id,row]));
     return (await load(p)).closet.map((it,n)=>{
-      const code=it.мітки_речі?.code,row=ready.get(it.id);
-      return {name:it.name,slot:it.slot,hue:it.hue,code,...herWord(it),
-        ...(row&&(row.catalog||MirrorOwnRecord.recorded(it))?{ід:'h'+(n+1),kind:[].concat(code?.kind||it.slot)[0],запис:row}:{})};
+      const row=ready.get(it.id);
+      return {name:it.name,slot:it.slot,hue:it.hue,...herWord(it),
+        ...(row&&(row.catalog||MirrorOwnRecord.recorded(it))?{ід:'h'+(n+1),kind:it.slot,запис:row}:{})};
     });
   }
   // «Ця спідниця тисне», сказане в розмові, — те саме, що форма «Посадка й стан». Повертає річ, як її записано, а

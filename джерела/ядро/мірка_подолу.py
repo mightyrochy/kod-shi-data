@@ -2,7 +2,6 @@
 from fractions import Fraction
 
 from внутрішня_мова import код
-from .item_record import SOURCES
 from .питання_речі import ШКАЛА
 
 
@@ -118,8 +117,8 @@ def надлишок(річ, профіль):
     дані["body_source"] = джерело_тіла
     if джерело_тіла == "height_estimate":
         дані["body_uncertainty_kind"] = "one_standard_deviation"
-    if джерело := next((к for к, д in SOURCES.items() if д == факт.джерело), None):
-        дані["garment_source"] = джерело
+    if факт.джерело == "крамниця":
+        дані["garment_source"] = "shop"
     за_чим = факт.значення.get("довжина_виробу_за_чим")
     if isinstance(за_чим, str) and за_чим:
         дані["garment_source_detail"] = за_чим

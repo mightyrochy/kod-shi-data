@@ -18,12 +18,10 @@ from dataclasses import dataclass
 from itertools import combinations
 
 from .палітра_рисунка import барви_пунктів, вікно_барви, домінанта
-from .запис import ПОЛЯ
-from .рисунок import кандидати_ознаки, контрасти, може_бути_тлом, спостереження
+from .рисунок import МАСШТАБИ, МОТИВИ, кандидати_ознаки, контрасти, може_бути_тлом, спостереження
 from .фактура import поверхня
 
-_МОТИВИ = ПОЛЯ["print"]["значення"]["частини"]["motif"]["коди"]
-_МАСШТАБ = {к: i for i, к in enumerate(ПОЛЯ["print"]["значення"]["частини"]["scale"]["коди"])}
+_МАСШТАБ = {к: i for i, к in enumerate(МАСШТАБИ)}
 _ФОРМА = {"angles": "angular", "curves": "curved"}
 
 
@@ -102,7 +100,7 @@ def _без_спільного_кольору(а, б):
 def _пара(а, б, помітно, брак, опори, зауваження, зіткнення):
     адреси = а.ід, б.ід
     мотиви = [р.запис.get("motif") for р in (а, б)]
-    if not all(isinstance(м, str) and м in _МОТИВИ for м in мотиви):
+    if not all(isinstance(м, str) and м in МОТИВИ for м in мотиви):
         брак.add("мотив рисунка")
         return
     однакові = мотиви[0] == мотиви[1]
