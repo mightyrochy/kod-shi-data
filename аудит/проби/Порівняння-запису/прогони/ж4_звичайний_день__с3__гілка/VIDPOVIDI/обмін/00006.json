@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-6",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is just going for a walk with her children in the park. She will also pop into a supermarket.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"walk\", \"source\": \"her_words\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"cool\", \"source\": \"hand\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"10 to below 18 C\", \"stages\": [{\"place\": \"park\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"walk\", \"stage\": 0, \"formality_range\": \"everyday\"}], \"place\": \"park\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-knit sweater: relaxed straight fit with a crew neck, hip length, warm oatmeal (#CDBBA0), soft merino wool.\\nJeans: straight leg with a mid rise, ankle length, mid indigo blue (#3F5978), cotton denim with a little stretch.\\nJacket: short utility jacket with a relaxed cut, snap front and zip pockets, high-hip length, olive green (#6B6B45), water-resistant cotton blend.\\nSneakers: low lace-up with a grippy, cushioned sole, below the ankle, off-white (#E9E5DC), leather.\\nSocks: ribbed, crew length, deep navy (#27324A), cotton and wool blend.\\nBag: medium crossbody with a zip top and an adjustable strap, worn at the hip, cognac brown (#8A5330), pebbled leather.\\nScarf: light long wrap, loosely looped, muted terracotta (#B5654A), wool and modal blend.\\n\\nThis outfit keeps you comfortably warm on a cool winter walk, and the jacket can be opened or closed as you move from the park to the supermarket. The straight jeans and cushioned sneakers let you walk, bend and keep up with your children with ease. A crossbody bag leaves both hands free for little hands and shopping. Oatmeal, indigo and olive make a calm, easy base, while the terracotta scarf and cognac bag add warmth and make the look feel put together.\"}],\"usage\":{\"input_tokens\":2087,\"output_tokens\":485},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.586
+ }
+}

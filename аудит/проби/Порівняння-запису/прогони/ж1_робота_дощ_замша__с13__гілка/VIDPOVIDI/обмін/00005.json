@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-6",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is going to work. She is going there on foot. It rains all day. Her footwear is her suede boots.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"tall boots\"], \"material.what\": [\"suede\"]}, \"name\": \"замшеві чоботи\", \"shop\": \"unknown\", \"owned\": true, \"source\": \"her_words\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"her_words\"}, \"role\": {\"value\": \"worker\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"cool\", \"source\": \"hand\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"rain\", \"source\": \"her_words\"}, \"formality\": {\"value\": \"neat\", \"source\": \"derived\"}, \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"formality_range\": {\"value\": \"neat\", \"source\": \"computed\", \"from\": [\"formality\", \"occasion\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"10 to below 18 C\", \"formality_branch\": {\"value\": \"business\", \"source\": \"derived\"}, \"stages\": [], \"unknown\": [\"month\", \"weekday\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#b48e77\", \"hair_hex\": \"#c4b3a4\", \"eyes_hex\": \"#4a6b4b\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-gauge sweater: close but relaxed fit, crew neck, long sleeves, hip length worn with a front tuck; deep pine green (#2F5247); merino wool.\\nMidi skirt: gentle A-line with a back vent for an easy stride, high waist, hem falling just over the tops of your boots; dark navy (#232D42); wool-blend twill.\\nTights: opaque, full length; dark navy (#232D42); matte microfiber.\\nTrench coat: straight-to-soft A-line cut, belted, storm flap and hood, below-knee length; warm stone (#A39585); water-repellent cotton blend.\\nTall boots: your own suede pair, in their own color and shape; suede, treated with a water-repellent spray before you head out.\\nBelt: slim, simple rectangular buckle; dark brown (#4A362C); smooth leather.\\nBag: structured zip-top shoulder tote, medium size, fits work papers; dark brown (#4A362C); coated, water-resistant leather.\\nEarrings: small polished hoops; soft silver (#C0C0C4); metal.\\nUmbrella: compact, windproof frame; dark pine (#263F38); water-repellent polyester.\\n\\nThe pine green picks up the green of your eyes and gives your face a clear, rich frame against your soft ash hair. Navy skirt and tights make a calm, polished base that reads right for work and won't show rain spots as readily as pale fabric. The long, hooded trench shields your outfit and part of your boots on the walk, while the skirt's shape and vent let you move freely. Keep to puddle-free paths where you can, and let the suede dry naturally away from heat once you arrive.\"}],\"usage\":{\"input_tokens\":2330,\"output_tokens\":939},\"stop_reason\":\"end_turn\"}",
+  "секунд": 8.304
+ }
+}

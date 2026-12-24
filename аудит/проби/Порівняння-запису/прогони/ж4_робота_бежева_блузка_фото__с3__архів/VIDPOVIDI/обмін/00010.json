@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"own\": \"<id from her_items or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\", \"\\\"her_items\\\" — her own items; an item of the description that is one of them gets its id in \\\"own\\\"\"]}, \"description\": \"Beige satin halter blouse with neck tie (yours): sleeveless halter neck, loose draped blouson shape with an elasticated hem and a long slim front tie, pale champagne beige, satin-sheen fabric\\nTrousers: high-rise, straight wide leg with a flat front and pressed crease, full length, deep chocolate brown #3F2A22, lightweight fluid suiting\\nShoes: closed pointed-toe slingbacks, slim mid-height block heel, dark cognac #6E3B22, smooth leather\\nBelt: slim, with a small simple gold-tone buckle, standard length, deep chocolate brown #3F2A22, smooth leather\\nBag: structured top-handle tote, medium size, dark cognac #6E3B22, pebbled leather\\nEarrings: small sculpted drops, short, warm gold #B8913F, polished metal\\nWatch: slim round face on a narrow bracelet, wrist length, warm gold #B8913F, polished metal\\n\\nThe champagne satin stands out beautifully against your skin and keeps the blouse as the focal point. Deep chocolate trousers give its soft, draped shape a clean, tailored base that reads polished for the office, while the pressed crease makes one long, fluid line. Cognac and warm gold carry the warmth of the beige through the whole look, and leaving the neckline free of a necklace lets the tie do its work.\", \"her_items\": [{\"id\": \"її-ф1\", \"name\": \"Beige satin halter blouse with neck tie\"}]}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"бежева атласна блуза з зав'язкою на шиї\\\",\\\"details\\\":\\\"без рукавів, з петлею на шиї, вільний драпірований крій блузон з еластичним низом і довгою тонкою зав'язкою спереду; блідий шампанево-бежевий атласний матеріал\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":null,\\\"own\\\":\\\"її-ф1\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-шоколадні широкі штани\\\",\\\"details\\\":\\\"висока посадка, прямі широкі холоші, гладкий перед із запрасованою стрілкою, повна довжина; легка струмлива костюмна тканина\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#3F2A22\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"темно-коньячні слінгбеки\\\",\\\"details\\\":\\\"закритий загострений носок, стійкий тонкий каблук середньої висоти; гладка шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#6E3B22\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"темно-шоколадний тонкий ремінь\\\",\\\"details\\\":\\\"невелика проста золотиста пряжка, стандартна довжина; гладка шкіра\\\",\\\"slot\\\":\\\"belt\\\",\\\"color_hex\\\":\\\"#3F2A22\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"темно-коньячна сумка-тоут\\\",\\\"details\\\":\\\"структурована, з короткими ручками зверху, середнього розміру; зерниста шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#6E3B22\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"золотисті сережки-підвіски\\\",\\\"details\\\":\\\"невеликі скульптурні, короткі; полірований метал теплого золотого відтінку\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#B8913F\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"золотистий годинник на браслеті\\\",\\\"details\\\":\\\"тонкий круглий циферблат, вузький браслет, по зап'ястю; полірований метал теплого золотого відтінку\\\",\\\"slot\\\":\\\"watch\\\",\\\"color_hex\\\":\\\"#B8913F\\\",\\\"own\\\":null,\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2345,\"output_tokens\":686},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.785
+ }
+}

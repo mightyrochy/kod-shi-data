@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-6",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is going to work. She is going there on foot. It rains all day. Her footwear is her suede boots.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"tall boots\"], \"material.what\": [\"suede\"]}, \"name\": \"замшеві чоботи\", \"shop\": \"unknown\", \"owned\": true, \"source\": \"her_words\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"her_words\"}, \"role\": {\"value\": \"worker\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"cool\", \"source\": \"hand\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"rain\", \"source\": \"her_words\"}, \"formality\": {\"value\": \"neat\", \"source\": \"derived\"}, \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"formality_range\": {\"value\": \"neat\", \"source\": \"computed\", \"from\": [\"formality\", \"occasion\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"10 to below 18 C\", \"formality_branch\": {\"value\": \"business\", \"source\": \"derived\"}, \"stages\": [], \"unknown\": [\"month\", \"weekday\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-gauge merino turtleneck, close but not tight, hip length, deep teal (#1F4E55), merino wool\\nStraight-leg trousers, mid-rise, cropped just above the ankle and worn outside the boot shaft, charcoal (#3A3D42), water-repellent wool blend\\nSingle-breasted blazer, softly tailored, hip length, camel (#B08D62), wool\\nBelted trench coat, relaxed straight cut, below the knee, dark navy (#1F2A44), waterproof cotton blend with taped seams\\nTall boots, your suede pair, knee height, keep their own color; before leaving, treat them with a suede water-repellent spray and let it dry\\nSlim belt, narrow with a small buckle, dark chocolate (#3E2B23), smooth leather\\nStructured tote with zip top, medium size, dark chocolate (#3E2B23), coated canvas\\nLarge umbrella, classic curved handle, wide canopy, burgundy (#6D2433), water-resistant polyester\\nSmall hoop earrings, slim and polished, gold (#C9A75A), gold-plated metal\\n\\nThe teal knit, charcoal trousers and camel blazer look polished and businesslike for work, while staying comfortable in cool weather and on the walk. The long waterproof trench and wide umbrella keep rain off your clothes and help shield your boots. Suede is vulnerable to water, so use the spray, step around puddles, and if it is pouring, carry a work-ready pair to change into or protect the boots with waterproof overshoes. The burgundy umbrella and gold hoops add a warm touch to a grey, rainy day.\"}],\"usage\":{\"input_tokens\":2185,\"output_tokens\":545},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.584
+ }
+}
