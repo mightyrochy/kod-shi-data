@@ -89,6 +89,11 @@ _ФАКТ_ТЕКСТОМ = ("Give every key. Each is null or an object: value (o
                  "and, optional, derived (boolean); with lists what else the object of that key may have.")
 
 
+def _порожнє(вузол):
+    """Аргументи інструмента, який їх не має: моделі досить назви."""
+    return isinstance(вузол, dict) and вузол.get("properties") == {}
+
+
 def _стисло(вузол):
     """Та сама схема без того, що видно й так: об'єкт має лише названі ключі (раз, у `_ЛИШЕ_НАЗВАНЕ`), а тип стоїть
     там, де його не кажуть перелік слів, сталий код чи самі ключі."""
@@ -97,7 +102,8 @@ def _стисло(вузол):
     if not isinstance(вузол, dict):
         return вузол
     зайве = {"additionalProperties"} | ({"type"} if {"enum", "const", "properties"} & вузол.keys() else set())
-    return {к: {ім: _стисло(в) for ім, в in вміст.items()} if к in ("properties", "$defs") else _стисло(вміст)
+    return {к: {ім: _стисло(в) for ім, в in вміст.items() if not _порожнє(в)} if к in ("properties", "$defs")
+            else _стисло(вміст)
             for к, вміст in вузол.items() if к not in зайве}
 
 
