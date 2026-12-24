@@ -11851,10 +11851,9 @@ async function звіритиРедакціюВидалення(){
       тест("без моделі шару рядка причини нема — і жодної фрази коду замість нього",
            реш.querySelector(".помада-причина").textContent === ""
            && !/lipstick_|шкір/.test(реш.textContent), реш.textContent.slice(0, 120));
-      const чип = реш.querySelector(".чип");
+      const чип = [...реш.querySelectorAll(".чип")].find(ч => /нюд/.test(ч.textContent));
       тест("…а намистина відтінка лишається й лишається клікабельною (замка нема)",
-           !!чип && чип.getAttribute("role") === "button" && !чип.classList.contains("замок")
-           && /нюд/.test(чип.textContent), реш.textContent.slice(0, 120));
+           !!чип && чип.getAttribute("role") === "button" && !чип.classList.contains("замок"), реш.textContent.slice(0, 120));
       тест("рамка під власним кольором стоїть і без шару, без причини",
            /не з рекомендованих\. Вибір лишається твій/.test(d.getElementById("сц-губи-нота").textContent),
            d.getElementById("сц-губи-нота").textContent);
