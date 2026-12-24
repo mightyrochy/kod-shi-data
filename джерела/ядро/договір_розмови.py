@@ -119,6 +119,7 @@ def _відмови():
         _обʼєкт({"kind": {"const": "item"}, "record": _ЗАПИС, "words": _СЛОВА}, "kind", "record", "words"),
         _обʼєкт({"kind": {"const": "zone"}, "value": _перелік(умови_речі.ЗОНИ), "words": _СЛОВА},
                 "kind", "value", "words"),
+        _обʼєкт({"kind": {"const": "no_heels"}, "words": _СЛОВА}, "kind", "words"),
         _обʼєкт({"kind": {"const": "heel_height"}, "max_cm": {"type": "number", "exclusiveMinimum": 0, "maximum": 30},
                  "words": _СЛОВА}, "kind", "max_cm", "words"),
     ]})
