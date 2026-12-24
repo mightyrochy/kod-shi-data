@@ -127,7 +127,11 @@ async function інструментомП(виклик, запис, смугаП
       if (а.her_thing && !своя) return {tool: ім, done: false, result: 'збій', look: п + 1};
       /* вона вже в цьому образі: на місці старої речі стоїть сама */
       const стоїть = !!своя && картка.речі.some(р => String(р.фото_ід || р.id) === String(своя.id) || String(р.id) === String(своя.id));
+      const новеП = з => з.record || з.max_price ? {...(з.record ? {record: з.record} : {}), ...(з.max_price ? {max_price: з.max_price} : {})} : null;
+      const ще = (а.also || []).map(з => ({прибрати: String(з.item).split('·').slice(1).join('·'), зняти: з.action === 'remove',
+                                           слот_нової: з.slot || null, нове: новеП(з)}));
       const р = await замінитиРічП(п, ід, {слова: а.wish, слот: а.slot || null, зняти: а.action === "remove" || стоїть,
+                                           нове: новеП(а), ще,
                                            ...(своя && !стоїть ? {своя, назва: своя.name || '', додати: а.action === 'add'} : {})});
       const підсумок = показЗаміниП(п).підсумок;
       if (запис) запис.зміна_образу = {образ: п + 1, річ: ід, результат: р || 'скасовано'};

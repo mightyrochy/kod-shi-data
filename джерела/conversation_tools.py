@@ -25,6 +25,13 @@ from ядро.договір_розмови import НОМЕРИ_СЛІВ as _Н�
 from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМЕТРИ_ПОШУКУ
 from ядро.слова_правил.розмова import ТЕМИ as _ТЕМИ_ПИТАННЯ
 
+# Якою має бути нова річ образу: місце — коли просить іншого виду, решта — тими самими ключами, що й у пошуку.
+_НОВЕ_МІСЦЕ = {"type": "string", "enum": list(_СЛОТИ.КЛЮЧІ),
+               "description": "kind of the new item only when she asks to swap to a different kind"}
+_ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
+             "description": "what she asks the new item to be: only the qualities she names that have a key, read against the old "
+                            "item when she compares (warmer than moderately is well and strongly)"}
+
 ІНСТРУМЕНТИ = {
     "open_screen": {
         "робить": "відкрити доступний екран тим самим переходом, що й у меню",
@@ -200,7 +207,12 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
         "для_моделі": "finds and assesses the shop items closest to her request",
         "коли": "she asks to find an item in the catalogue",
         "вхід": {"type": "object", "additionalProperties": False, "required": ["record"],
-                 "properties": ПАРАМЕТРИ_ПОШУКУ},
+                 "properties": {**ПАРАМЕТРИ_ПОШУКУ,
+                                "like": {"type": "string", "minLength": 1,
+                                         "description": "id of the item she sees or has, when she wants one like it or the same but "
+                                                        "different in something (cheaper, longer, in red): the app takes its look from "
+                                                        "its record; record then says only what it is and what must differ"}}},
+        "переліки": {"like": ("looks_on_screen", "last_looks", "found_items", "her_things")},
         "вихід": {"type": "object", "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи пошук відбувся"},
             "варіанти": {"type": "array", "description": "найкращі для неї зі знайденого, картками: ід, номер, назва, урл, ціна, "
@@ -261,12 +273,14 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
         "показ": "картка під реплікою: плитки «Усіх образів» — мініатюра, номер, дата й випадок, останній вердикт",
         "функція": "відкритиОбразБібліотекиП",
     },
-    # Кнопка й розмова ведуть через ту саму дію над образом перед нею.
+    # Кнопка й розмова ведуть через ту саму дію над образом перед нею. Одне прохання — один виклик, скільки б речей воно
+    # не зачіпало: решта змін — в `also`. Нову річ описують ті самі ключі, що й шукану (`ПАРАМЕТРИ_ПОШУКУ`).
     "change_look": {
-        "робить": "замінити чи прибрати одну річ образу на екрані або поставити в нього її річ; решта речей і решта образів лишаються",
-        "для_моделі": "replaces or removes one item of a look on her screen, or puts her own thing into it; the rest of that look and other looks stay",
-        "коли": "she asks to change, swap, replace or remove an item in a look she sees. Use remove for taking it off "
-                "without a substitute (e.g. «прибери шарф»). Changes about her day are case facts.",
+        "робить": "замінити чи прибрати речі образу на екрані або поставити в нього її річ; решта речей і решта образів лишаються",
+        "для_моделі": "replaces or removes items of a look on her screen, or puts her own thing into it; the rest of that look and other looks stay",
+        "коли": "she asks to change, swap, replace or remove something in a look she sees, or wants that look itself warmer, "
+                "cheaper, less formal and the like. Use remove only when she wants an item off "
+                "without a substitute (e.g. «прибери шарф»); cheaper or warmer is replace. Changes about her day are case facts.",
         "вхід": {"type": "object", "additionalProperties": False, "required": ["item", "wish"], "properties": {
             "item": {"type": "string", "minLength": 1,
                      "description": "from looks_on_screen: the item she wants changed (front look unless she names another); "
@@ -277,8 +291,15 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
                        "description": "remove means take the item out with no new item; undo — put the look back as it was before "
                                       "its last change, when she wants that and its items have undo true; add — her_thing joins the look and nothing is taken out, "
                                       "when she names nothing it should stand instead of; omit or use replace for a swap"},
-            "slot": {"type": "string", "enum": list(_СЛОТИ.КЛЮЧІ),
-                     "description": "kind of the new item only when she asks to swap to a different kind"},
+            "slot": _НОВЕ_МІСЦЕ,
+            "record": _ЯКА_НОВА,
+            "max_price": ПАРАМЕТРИ_ПОШУКУ["max_price"],
+            "also": {"type": "array", "minItems": 1, "maxItems": 5, "items": {
+                "type": "object", "additionalProperties": False, "required": ["item"], "properties": {
+                    "item": {"type": "string", "minLength": 1},
+                    "action": {"type": "string", "enum": ["replace", "remove"]},
+                    "slot": _НОВЕ_МІСЦЕ, "record": _ЯКА_НОВА, "max_price": ПАРАМЕТРИ_ПОШУКУ["max_price"]}},
+                     "description": "the other items of the same look to change with the same request, each as above"},
             "her_thing": {"type": "string", "minLength": 1,
                           "description": "from her_things: her own thing she wants in the look"}}},
         "переліки": {"item": "looks_on_screen", "her_thing": "her_things"},
@@ -326,11 +347,11 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
                                                        "verdict": "вердикт", "open": "відкрито"},
                             "опис": "reason code if unreadable"},
             "looks_on_screen": {"вхід": "на_екрані", "поля": {"id": "ід", "look": "образ", "kind": "слот",
-                                                               "name": "назва", "front": "перед_нею", "only": "лише", "undo": "повернути"},
+                                                               "name": "назва", "price": "ціна", "front": "перед_нею", "only": "лише", "undo": "повернути"},
                                 "коди": {"kind": "slot"},
-                                "опис": "items of the looks on her screen now (front — the look in front of her)"},
+                                "опис": "items of the looks on her screen now (front — the look in front of her; price — in hryvnias)"},
             "last_looks": {"вхід": "останні_образи", "поля": {"id": "ід", "look": "образ", "kind": "слот", "name": "назва",
-                                                               "changed": "змінений"},
+                                                               "price": "ціна", "changed": "змінений"},
                            "коди": {"kind": "slot"},
                            "опис": "items of the looks made for her last; they are not on her screen now "
                                    "(changed — the look she last changed herself)"},
@@ -367,7 +388,7 @@ def _вхід(ім, підготувати_основи, з_записом=False
     """Аргументи інструмента. `порожні` — переліки, у яких цього ходу нічого нема: необов'язкового аргументу-посилання на
     такий перелік модель не бачить — ід для нього взяти нізвідки, а місце у вікні він займає."""
     вхід = ІНСТРУМЕНТИ[ім]["вхід"]
-    зайві = {арг for арг, перелік in (ІНСТРУМЕНТИ[ім].get("переліки") or {}).items() if перелік in порожні}
+    зайві = {арг for арг, перелік in (ІНСТРУМЕНТИ[ім].get("переліки") or {}).items() if порожні.issuperset(_імена(перелік))}
     if зайві := зайві.difference(вхід.get("required", ())):
         вхід = {**вхід, "properties": {к: з for к, з in вхід["properties"].items() if к not in зайві}}
     if not з_записом:
@@ -478,6 +499,11 @@ def _перелік(d, ім):
             if isinstance(з, dict) and isinstance(з.get(о["поля"]["id"]), str) and з[о["поля"]["id"]]]
 
 
+def _імена(перелік):
+    """Переліки, з яких аргумент бере ід: один чи кілька («таку саму» — річ образу, знайдена чи її власна)."""
+    return (перелік,) if isinstance(перелік, str) else перелік
+
+
 def _код(о, поле, значення):
     """Значення поля переліку для промпту: ключ ядра, який показ дає українським словом (слот речі), — кодом дроту
     (`внутрішня_мова.код`), як і решта входу моделі; поле без коду — як є."""
@@ -518,11 +544,12 @@ def звірити_переліки(результат, d):
         ід = (виклик.get("args") or {}).get(арг)
         # спільний перелік кількох аргументів (`palette_options`) ділить записи частиною: ід гами — не ід основи
         частина = ІНСТРУМЕНТИ[виклик["name"]].get("частини", {}).get(арг)
-        є = [з[ПЕРЕЛІКИ[ім]["поля"]["id"]] for з in _перелік(d, ім)
-             if частина is None or з.get(ПЕРЕЛІКИ[ім]["поля"]["part"]) == частина]
+        є = [з[ПЕРЕЛІКИ[один]["поля"]["id"]] for один in _імена(ім) for з in _перелік(d, один)
+             if частина is None or з.get(ПЕРЕЛІКИ[один]["поля"]["part"]) == частина]
         for один in ід if isinstance(ід, list) else () if ід is None else (ід,):
             if один not in є:
-                вади.append("tool.args.%s: %s is not an id of %s; ids: %s" % (арг, один, ім, ", ".join(є) or "none"))
+                вади.append("tool.args.%s: %s is not an id of %s; ids: %s"
+                            % (арг, один, ", ".join(_імена(ім)), ", ".join(є) or "none"))
     if not вади:
         return результат
     р = dict(результат, частини={к: в for к, в in результат["частини"].items() if к != "tool"})
@@ -538,9 +565,8 @@ def для_ядра(d):
     for ім, о in ІНСТРУМЕНТИ.items():
         for арг, перелік in (о.get("переліки") or {}).items():
             частина = (о.get("частини") or {}).get(арг)
-            поля = ПЕРЕЛІКИ[перелік]["поля"]
-            ід.setdefault(ім, {})[арг] = [з[поля["id"]] for з in _перелік(d, перелік)
-                                          if частина is None or з.get(поля.get("part")) == частина]
+            ід.setdefault(ім, {})[арг] = [з[ПЕРЕЛІКИ[один]["поля"]["id"]] for один in _імена(перелік) for з in _перелік(d, один)
+                                          if частина is None or з.get(ПЕРЕЛІКИ[один]["поля"].get("part")) == частина]
     палітра = _перелік(d, "palette_options")
     підготовлено = isinstance(d, dict) and d.get("палітра_підготовлена") is True
     підготувати_основи = not підготовлено and any(о.get("частина") == "gamut" for о in палітра)

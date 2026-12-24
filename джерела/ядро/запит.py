@@ -2203,6 +2203,11 @@ def запит_розмови(ситуація, репліки, *, модель=
             "enough, does it suit her), request judge_item with look_items; about rain or cold with no item named — the "
             "outerwear and the shoes. changed marks the look she last changed herself: when she names no look, «те, що ми "
             "вибрали» is that one — request its items only.")
+    if результат is None and "look_totals" in переліки:
+        правила.append(
+            "look_totals is what the priced items of each look cost together, in hryvnias, and price is what an item costs. Her "
+            "question about money (how much it is, how much without the coat, what costs most) you answer yourself with the "
+            "sum: need none, no tool. Never send her to the card to look it up or to count.")
     if результат is None and переліки.keys() & {"looks_on_screen", "last_looks"}:
         # Погоди вона не назвала — образи складено на звичайну для дати (`Ситуація.смуга_погоди_дня`). Без неї модель на
         # «буде холодно» записувала «холодно» поверх морозу й казала, що образи складено без цієї погоди.
