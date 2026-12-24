@@ -2,6 +2,7 @@
 
 Вхід — записаний перелік моделі сцени 6б і відтворені кадри (`фікстури/часткова_оцінка_17782.json`), без моделі."""
 
+import asyncio
 import base64
 import json
 import zlib
@@ -10,6 +11,7 @@ from unittest import TestCase
 
 from річ_з_фото import ганяти
 from ядро import образ_з_фото, оцінка_фото
+from ядро.річ import з_фото
 from ядро.тести.записи_проб import збережений
 
 ФІКСТУРА = json.loads((Path(__file__).resolve().parents[2] / "фікстури/часткова_оцінка_17782.json")
@@ -28,15 +30,23 @@ def _записи():
             for о in ФІКСТУРА["речі_seed3_39"]["items"]]
 
 
-# Колір речі переліку: записаної відповіді його більше не питають, тож тут він стоїть, як слово про річ.
-КОЛЬОРИ = ("оливковий", "бордовий", "бежевий")
+# Колір речі переліку каже її запис за таблицею.
+ЗАПИСИ = ("place top | kind shirt\nc base, main, olive, olive, dark, muted, neutral: olive",
+          "place shoes | kind boots\nc base, main, burgundy, red, dark, muted, warm: burgundy",
+          "place shoes | kind boots\nc base, main, beige, brown, light, muted, warm: beige")
 
 
 def _перелік():
     вихід = образ_з_фото.скласти_речі(_записи(), ФІКСТУРА["фото"])
-    for р, колір in zip(вихід["речі"], КОЛЬОРИ, strict=True):
-        р["колір"] = колір
+    for р, запис in zip(вихід["речі"], ЗАПИСИ, strict=True):
+        р["запис"] = збережений(запис)
     return вихід
+
+
+def _виміряти(речі):
+    кадри = {р["ід"]: {фото: _пікселі(кадр) for фото, кадр in ряд.items()} for р, ряд in zip(речі, ФІКСТУРА["кадри"])}
+    основні = {р["ід"]: кадри[р["ід"]][р["фото"]] for р in речі}
+    return ганяти(образ_з_фото.виміряти_кроками(речі, основні, кадри, None))
 
 
 class ОбразЗФото(TestCase):
@@ -71,18 +81,73 @@ class ОбразЗФото(TestCase):
 
     def test_вимір_і_носіння_з_кадрів(self):
         речі = _перелік()["речі"]
-        кадри = {р["ід"]: {фото: _пікселі(кадр) for фото, кадр in ряд.items()}
-                 for р, ряд in zip(речі, ФІКСТУРА["кадри"])}
-        основні = {р["ід"]: кадри[р["ід"]][р["фото"]] for р in речі}
-        виміряні = ганяти(образ_з_фото.виміряти_кроками(речі, основні, кадри, None))
+        виміряні = _виміряти(речі)
         self.assertEqual(виміряні[0]["вимір"]["причина"], "item_region_color_dispute")
         self.assertIsNone(виміряні[0]["вимір"]["lab"])
         self.assertEqual([р["біля_обличчя"] for р in виміряні], [None, False, False])
         self.assertEqual(образ_з_фото.носіння_з_кадру(виміряні, {"ф1", "ф2"}),
                          ({"item": "ф2", "near_face": "no"}, {"item": "ф2·2", "near_face": "no"}))
 
+    def test_чужа_барва_кадру_кольором_речі_не_стає(self):
+        """#1571: рамка сорочки лягла на блакитне тло. Запис каже оливкове — вимір названо спором, а не кольором речі."""
+        сорочка = _виміряти(_перелік()["речі"])[0]
+        self.assertEqual(сорочка["вимір"]["ненадійний"]["hex"], "#a0cede")
+        річ = з_фото(сорочка)
+        self.assertNotIn("color_hex", річ.підпис_її)
+        self.assertEqual([б["plain name"].слова for б in річ.запис.кольори], [("olive",)])
+
+    def test_суд_віддає_сторінці_колір_запису(self):
+        """Вимір живого кадру часто непридатний (складки, тінь): кружечок речі тоді бере колір її запису."""
+        вихід = asyncio.run(оцінка_фото.суд_без_блоку({"речі": _перелік()["речі"], "пікселі": {}}))
+        self.assertEqual(вихід["кружечки"], {"ф1": "#313223", "ф2": "#643337", "ф2·2": "#b2927a"})
+
+    def test_кружечок_запису_має_світлоту_слова(self):
+        """Темно-бірюзовий кардиган живого проходу малювався світлим, а графітові черевики — без кольору."""
+        for рядки, hex in (("c base, main, turquoise, turquoise, dark, muted, cool: teal", "#003942"),
+                           ("c base, main, charcoal, grey, very dark, , neutral: charcoal", "#2c2c2c"),
+                           ("c base, main, charcoal, grey, dark, , neutral: charcoal", "#525252"),
+                           ("c base, main, ?, ?, ?, ?, ?: ?", None)):
+            with self.subTest(рядки):
+                р = {"ід": "ф1", "слот": "верх", "запис": збережений(f"place top | kind shirt\n{рядки}")}
+                self.assertEqual(образ_з_фото.перелік([р]), {"ф1": hex})
+
+    def test_відкинутий_вимір_кружечком_не_стає(self):
+        """Живий прохід: рамка оправи міряла шкіру (#90646d), запис каже «чорна»."""
+        def окуляри(lab, hex):
+            річ = {"ід": "ф1", "слот": "окуляри", "вид": "glasses", "вимір": {"lab": lab, "hex": hex, "слово": None},
+                   "запис": збережений("place glasses | kind glasses\nc frame, main, black, black, very dark, , neutral: black")}
+            self.assertEqual(образ_з_фото._слово(річ), "чорний")
+            return образ_з_фото.кружечки_суду([річ])["ф1"]
+        self.assertEqual(окуляри([46.0, 18.0, 4.0], "#90646d"), "#212121")
+        self.assertEqual(окуляри([10.0, 0.0, 0.0], "#1c1c1c"), "#1c1c1c")
+
+    def test_вимір_звіряє_лише_певний_колір_запису(self):
+        for рядки, слово in (("c base, main, light blue, blue, light, muted, cool: sky", "блакитний"),
+                             ("c base, main, navy / black, blue, very dark, muted, cool: ink", None),
+                             ("c base, main, navy, blue, dark, muted, cool: navy\n"
+                              "c base, main, white, white, very light, , neutral: white", None),
+                             ("c base, main, other: ink stain, blue, dark, muted, cool: ink", None),
+                             ("c base, main, ?, blue, dark, muted, cool: ?", None)):
+            with self.subTest(рядки):
+                р = {"ід": "ф1", "слот": "верх", "запис": збережений(f"place top | kind shirt\n{рядки}")}
+                self.assertEqual(образ_з_фото._слово(р), слово)
+                self.assertEqual(образ_з_фото._слово({**р, "колір": "синій", "колір_її": True}), "синій")
+
+    def test_річ_із_рамкою_на_чужому_фото_вертається_на_своє(self):
+        """Рамка влучила в річ, а ід фото названо чужий: колір запису знаходить те фото, на якому річ справді є."""
+        def кадр(*барва):
+            точки = b"".join(bytes(барва if 6 <= x < 34 and 6 <= y < 34 else (225, 222, 214)) for y in range(40) for x in range(40))
+            return {"ширина": 40, "висота": 40, "дані": base64.urlsafe_b64encode(точки).decode()}
+        річ = {"ід": "ф2", "фото": "ф2", "слот": "низ", "рамка": [0.2, 0.2, 0.8, 0.8],
+               "запис": збережений("place bottom | kind skirt\nc base, main, burgundy, red, dark, muted, warm: burgundy")}
+        чорний, бордовий = кадр(20, 20, 20), кадр(96, 24, 40)
+        перенесена, = ганяти(образ_з_фото.виміряти_кроками([річ], {"ф2": чорний}, {"ф2": {"ф1": бордовий}}, None))
+        self.assertEqual((перенесена["фото"], перенесена["фото_моделі"]), ("ф1", "ф2"))
+
     def test_кружечки_й_довідник(self):
-        self.assertEqual(образ_з_фото.перелік(_перелік()["речі"]),
+        її = [{**р, "колір": к, "колір_її": True}
+              for р, к in zip(_перелік()["речі"], ("оливковий", "бордовий", "бежевий"), strict=True)]
+        self.assertEqual(образ_з_фото.перелік(її),
                          {"ф1": "#81805e", "ф2": "#5c1f27", "ф2·2": "#c5a295"})
         довідник = образ_з_фото.довідник_виправлень()
         self.assertEqual(len(довідник["слоти"]), 10)
