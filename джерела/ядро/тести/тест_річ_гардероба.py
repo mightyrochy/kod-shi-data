@@ -6,7 +6,7 @@ from unittest.mock import patch
 from міст_річ import річ_з_фото as міст
 from ядро import картка_речі, знання, протокол, річ as річ_ядра, силует, ситуація
 from ядро.item_record import encode
-from ядро.поняття import НЕВІДОМО, Ситуація
+from ядро.поняття import НЕВІДОМО, НазванаРіч, Ситуація
 from ядро.тести import обвязка
 from ядро.тести.картки import відповідь
 from ядро.тести.ситуації import ДАТА
@@ -73,6 +73,28 @@ class УРозмові(unittest.TestCase):
                 суджена, = модель.результат["items"]
                 self.assertEqual(суджена["record"]["kind"], "shirt")
                 self.assertEqual(модель.результат["unread"], [])
+
+
+class ПопросилаПідІншу(unittest.TestCase):
+    """Річ, під яку вона просила образи, у нових образах не лишається, коли тепер вона просить під іншу."""
+
+    def _день(self, *кроки):
+        """Її сорочка й спідниця вкладені в розмову; далі по черзі кожен перелік названих речей."""
+        речі = _у_розмову(СИНЯ) + [{**р, "ід": "ф2", "фото": "ф2"} for р in
+                                  _у_розмову(_запис(("bottom", "skirt")), id="own-2", slot="bottom")]
+        поля = {"речі_з_фото": ситуація.речі_з_фото(Ситуація(1, {}), речі, ДАТА).сказала["речі_з_фото"]}
+        for названі in кроки:
+            поля = ситуація._злити(поля, {"названі_речі": tuple(НазванаРіч("з цією", річ=р) for р in названі)})
+        return {р["з_гардероба"]: р["закріплена"] for р in поля["речі_з_фото"].значення}
+
+    def test_знята_з_переліку_не_стоїть_а_неназвана_як_була(self):
+        self.assertEqual(self._день(["own-1"]), {"own-1": True, "own-2": True})
+        self.assertEqual(self._день(["own-1"], ["own-2"]), {"own-1": False, "own-2": True})
+        self.assertEqual(self._день(["own-1"], []), {"own-1": False, "own-2": True})
+
+    def test_посилання_на_вкладення_те_саме(self):
+        self.assertEqual(self._день(["ф1"], ["ф2"]), {"own-1": False, "own-2": True})
+        self.assertEqual(self._день(["own-1", "own-2"], ["own-1", "own-2"]), {"own-1": True, "own-2": True})
 
 
 class УОбразі(unittest.TestCase):
