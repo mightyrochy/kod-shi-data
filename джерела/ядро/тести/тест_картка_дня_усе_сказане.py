@@ -23,9 +23,9 @@ def _день(етапи=ЕТАПИ):
     с, збій, _ = прогнати(РЕПЛІКИ, [{"текст": _в(
         {"occasion": _ф("celebration", "день народження свекрухи"), "weather_band": _ф("cool", "Плюс шість")},
         stages=етапи,
-        refusals=[{"kind": "item", "record": {"склад": ["поліестер", "поліамід", "акрил"]}, "quote": "Без синтетики"},
-                  {"kind": "item", "record": {"рисунок.що": ["квіти"]}, "quote": "без квіточок"}],
-        named_items=[{"record": {"вид": ["тренч"], "кольори.родина": ["бежевий"]}, "hers": "no", "quote": "бежевий тренч"}],
+        refusals=[{"kind": "item", "record": {"composition": ["polyester", "polyamide", "acrylic"]}, "quote": "Без синтетики"},
+                  {"kind": "item", "record": {"pattern.what": ["floral"]}, "quote": "без квіточок"}],
+        named_items=[{"record": {"kind": ["trench"], "colours.family": ["beige"]}, "hers": "no", "quote": "бежевий тренч"}],
         story=[{"text": "It is plus six and windy.", "about": "weather_band", "quote": "Плюс шість і вітер"},
                {"text": "She wants no synthetics.", "about": "refusals", "quote": "Без синтетики"}])}])
     assert збій is None, збій

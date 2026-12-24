@@ -818,9 +818,9 @@ const ОПОРА_КОМЕНТАРЯ = {
   не_моє: /не\s+мо[єяїу]|не\s+для\s+мене|не\s+подоба/i,
   слоти: {shoes: /взутт|туфл|чобот|босон|черевик|каблук|підбор/i, bag: /сумк|клатч|рюкзак/i,
           dress: /сукн/i, top: /верх|блуз|сороч|светр|футболк/i, bottom: /низ|спідниц|штан|джинс/i},
-  межі: [[/без\s+(?:каблук|підбор)\p{L}*|на\s+пласк\p{L}*/iu, {'взуття.підбор': ['танкетка', 'стійкий', 'вузький донизу', 'шпилька']}],
-         [/без\s+(?:принт|візерунк)\p{L}*/iu, {'рисунок': ['є']}]],
-  бажання: [[/кросівк\p{L}*|кеди/iu, {'вид': ['кросівки']}]]};
+  межі: [[/без\s+(?:каблук|підбор)\p{L}*|на\s+пласк\p{L}*/iu, {'shoe.heel': ['wedge', 'block', 'tapered', 'stiletto']}],
+         [/без\s+(?:принт|візерунк)\p{L}*/iu, {'pattern': ['any']}]],
+  бажання: [[/кросівк\p{L}*|кеди/iu, {'kind': ['sneakers']}]]};
 /* ЦИТАТА (М-1, В-4): шов бере поле лише з дослівним уривком її слів (`мовний_шар._тримається`),
    тож сумлінна заглушка несе й уривок — те, чим опора збіглась у її словах; накладка PASPORT
    почута за визначенням, і її уривок — уся репліка. `цитати` — {поле паспорта: уривок}. */
@@ -1335,62 +1335,62 @@ let ОПОР_В_ЗАПИТІ_ОЦІНКИ = null;
    кажуть те, що видно на речах сцени, крім того, що їй потрібне: жакет парадний, для ділової зустрічі, кремові черевики буденні (їх мусить
    розвести суд цілого образу), підбора на обох парах нема (вона просила без підборів). */
 const ЗАПИСИ_ОЦІНКИ = {
-  'fitted blazer': `на фото ця річ
-д спереду, помітні ґудзики, зблизька: один ряд ґудзиків
-к основа, основний, хакі, оливковий, середній, приглушений, теплий: сіруватий хакі
-місце верхній шар | вид жакет | як носять поверх тонкого верху
-край кістки таза | рукав зап'ясток | виріз форма V; низ груди | спина закрита | лінія талії на талії
-обсяг верх прямо; талія облягає; стегна прямо | донизу рівно | рукав обсяг прямий | плече на місці
-тримає форму тримає | тягнеться ні | просвічує ні | ще видно тіло нема | додає ширини ніде | прямовисні лінії є
-комір вид лацкани | застібка поли однобортна; чим ґудзики; верхня точка під грудьми | свій пояс є нема | під нього влізе тонкий верх | знімається нема
-матеріал гладка костюмна; де зверху | товщина середня | поверхня гладка | рельєф гладке | блиск скільки матове | метал нема
-рисунок нема
-голос наскільки помітна; погляд іде талія | рівень парадне | характер стримане | гріє трохи | пора будь-яка | дощ і сніг зіпсується | вітер продуває
-стиль класика ясно / мінімалізм трохи | склад нема
-ще: приталений жакет кольору хакі`,
-  'draped shirt': `на фото ця річ
-д спереду, драпування, одразу: м'які складки полотна
-к основа, основний, блакитний, синій, світлий, приглушений, холодний: світлий блакитний
-місце верх | вид сорочка | як носять на тіло
-край кістки таза | рукав зап'ясток | виріз форма V; низ ключиці | спина закрита | лінія талії нема
-обсяг верх прямо; талія прямо; стегна прямо | донизу рівно | рукав обсяг прямий | плече на місці
-тримає форму спадає | тягнеться ні | просвічує ? | ще видно тіло нема | додає ширини ніде | прямовисні лінії нема
-комір вид сорочковий | застібка поли однобортна; чим ґудзики; верхня точка шия | свій пояс є нема
-матеріал креп; де зверху | товщина тонка | поверхня гладка | рельєф гладке | блиск скільки матове | метал нема
-рисунок нема
-голос наскільки тихе тло; погляд іде вся річ | рівень охайне / ошатне | характер стримане | гріє трохи | пора будь-яка
-стиль мінімалізм ясно | склад нема
-ще: блакитна сорочка з м'яким драпуванням`,
-  'leather mini skirt': `на фото ця річ
-к основа, основний, бордовий, червоний, темний, приглушений, нейтральний: темний винний
-місце низ | вид спідниця
-край середина стегна | пояс низу середній | крок вільний
-обсяг талія облягає; стегна прямо | донизу рівно
-тримає форму тримає | тягнеться ні | просвічує ні | ще видно тіло нема | додає ширини ніде | прямовисні лінії нема
-свій пояс є нема
-матеріал шкіра; де зверху | справжнє шкіра ? | товщина середня | поверхня гладка | рельєф гладке | блиск скільки ледь | метал нема
-рисунок нема | деталі нема
-голос наскільки помітна; погляд іде вся річ | рівень охайне / ошатне | характер звичайне | гріє трохи | пора будь-яка
-стиль рок трохи | склад нема
-ще: коротка шкіряна спідниця`,
-  'cream ankle boots': `на фото ця річ
-к основа, основний, вершковий, бежевий, дуже світлий, приглушений, теплий: теплий вершковий
-місце взуття | вид черевики | тримається певно
-взуття верх кінчається щиколотка; підбор нема; носок круглий; пальці закриті; п'ята закрита; підйом закритий; ремінці нема; підошва дрібний рельєф; товщина підошви середня
-матеріал шкіра; де зверху | справжнє шкіра ? | товщина груба | поверхня гладка | рельєф гладке | блиск скільки ледь | метал нема
-рисунок нема | деталі нема
-голос наскільки тихе тло; погляд іде вся річ | рівень буденне | характер стримане | гріє помірно | пора будь-яка | дощ і сніг витримає
-стиль мінімалізм трохи
-ще: вершкові шкіряні черевики без підбора`,
-  'burgundy ankle boots': `на фото ця річ
-к основа, основний, бордовий, червоний, темний, приглушений, нейтральний: темний винний
-місце взуття | вид черевики | тримається певно
-взуття верх кінчається щиколотка; підбор нема; носок круглий; пальці закриті; п'ята закрита; підйом закритий; ремінці нема; підошва дрібний рельєф; товщина підошви середня
-матеріал шкіра; де зверху | справжнє шкіра ? | товщина груба | поверхня гладка | рельєф гладке | блиск скільки ледь | метал нема
-рисунок нема | деталі нема
-голос наскільки тихе тло; погляд іде вся річ | рівень ошатне / парадне | характер стримане | гріє помірно | пора будь-яка | дощ і сніг витримає
-стиль класика ясно
-ще: бордові шкіряні черевики без підбора`};
+  'fitted blazer': `photos show this item
+d visible buttons at front, up close: один ряд ґудзиків
+c base, main, khaki, olive, medium, muted, warm: сіруватий хакі
+place outer layer | kind blazer | worn as over a thin top
+hem hip bones | sleeve wrist | neckline shape V; lowest bust | back closed | waistline at waist
+fit top straight; waist fitted; hips straight | toward hem even | sleeve volume straight | shoulder natural
+holds shape holds | stretch no | see-through no | skin shown none | adds width nowhere | vertical lines yes
+collar type lapels | closure front single-breasted; with buttons; top point under bust | own belt is none | fits under thin top | removable none
+material smooth suiting; where outside | thickness medium | surface smooth | relief flat | shine amount matte | metal none
+pattern none
+presence strength noticeable; eye goes to waist | dressiness formal | character restrained | warms slightly | season any | rain and snow gets ruined | wind lets through
+style classic clearly / minimalism slightly | composition none
+more: приталений жакет кольору хакі`,
+  'draped shirt': `photos show this item
+d draping at front, at once: м'які складки полотна
+c base, main, light blue, blue, light, muted, cool: світлий блакитний
+place top | kind shirt | worn as on the body
+hem hip bones | sleeve wrist | neckline shape V; lowest collarbones | back closed | waistline none
+fit top straight; waist straight; hips straight | toward hem even | sleeve volume straight | shoulder natural
+holds shape drapes | stretch no | see-through ? | skin shown none | adds width nowhere | vertical lines none
+collar type shirt | closure front single-breasted; with buttons; top point neck | own belt is none
+material crepe; where outside | thickness thin | surface smooth | relief flat | shine amount matte | metal none
+pattern none
+presence strength background; eye goes to whole item | dressiness neat / smart | character restrained | warms slightly | season any
+style minimalism clearly | composition none
+more: блакитна сорочка з м'яким драпуванням`,
+  'leather mini skirt': `photos show this item
+c base, main, burgundy, red, dark, muted, neutral: темний винний
+place bottom | kind skirt
+hem mid-thigh | rise mid | stride free
+fit waist fitted; hips straight | toward hem even
+holds shape holds | stretch no | see-through no | skin shown none | adds width nowhere | vertical lines none
+own belt is none
+material leather; where outside | origin leather ? | thickness medium | surface smooth | relief flat | shine amount faint | metal none
+pattern none | details none
+presence strength noticeable; eye goes to whole item | dressiness neat / smart | character ordinary | warms slightly | season any
+style rock slightly | composition none
+more: коротка шкіряна спідниця`,
+  'cream ankle boots': `photos show this item
+c base, main, cream, beige, very light, muted, warm: теплий вершковий
+place shoes | kind flat ankle boots | stays put securely
+shoe top ends at ankle; heel none; toe shape round; toes closed; heel back closed; instep closed; straps none; sole light tread; sole thickness medium
+material leather; where outside | origin leather ? | thickness thick | surface smooth | relief flat | shine amount faint | metal none
+pattern none | details none
+presence strength background; eye goes to whole item | dressiness everyday | character restrained | warms moderately | season any | rain and snow withstands
+style minimalism slightly
+more: вершкові шкіряні черевики без підбора`,
+  'burgundy ankle boots': `photos show this item
+c base, main, burgundy, red, dark, muted, neutral: темний винний
+place shoes | kind flat ankle boots | stays put securely
+shoe top ends at ankle; heel none; toe shape round; toes closed; heel back closed; instep closed; straps none; sole light tread; sole thickness medium
+material leather; where outside | origin leather ? | thickness thick | surface smooth | relief flat | shine amount faint | metal none
+pattern none | details none
+presence strength background; eye goes to whole item | dressiness smart / formal | character restrained | warms moderately | season any | rain and snow withstands
+style classic clearly
+more: бордові шкіряні черевики без підбора`};
 /* П-4: відповіді помічниці й стилістки англійською (з шаром) — їхнім українським відповідником,
    як їх переклала б перекладачка; інше — null (далі — інші таблиці заглушки) */
 const українськоюВідповіді = т => {
@@ -2068,8 +2068,8 @@ function номериСлів(репліка, уривок){
    (записана збірка #5239 кроку «Стенд-звірки-чинного-шляху» ще просить `quote`). */
 const уривокЗа = (репліка, уривок) => typeof репліка?.words === 'string' ? {words: номериСлів(репліка, уривок)} : {quote: уривок};
 /* «Без підборів» словами таблиці речі, як її записує модель розмови: відмова від кожного виду підбора, крім пласких. */
-const ПИТАННЯ_ПІДБОРА = 'взуття.підбор';
-const ПІДБОРИ = ['танкетка', 'стійкий', 'вузький донизу', 'шпилька'];
+const ПИТАННЯ_ПІДБОРА = 'shoe.heel';
+const ПІДБОРИ = ['wedge', 'block', 'tapered', 'stiletto'];
 const безУсіхПідборів = речі => (речі || []).some(р => ПІДБОРИ.every(с => (р?.[ПИТАННЯ_ПІДБОРА] || []).includes(с)));
 /* Офісна репліка диму. Ситуацію записує її штатний читач за `ситуація_v1.json`. */
 function ходомРозмовиЯдра(розмова, схема){
@@ -6559,10 +6559,10 @@ function підсумокМоделі(){
       || (доРечі.find(р => р && р.слот === слотЇїРечі) || {}).id || null;
     await знімок('koment_do_poz' + поз1 + '_ruka1', '#к-' + поз1);
     const межіПаспорта = () => стор.evaluate(() => {
-      /* межі — у Ситуації ядра словами таблиці речі: «без каблука» — види підбора чи `підбор_до_см`, «без принта» — рисунок «є» */
+      /* межі — у Ситуації ядра словами таблиці речі: «без каблука» — види підбора чи `підбор_до_см`, «без принта» — рисунок `any` */
       const сказала = ситуаціяЯдраП()?.сказала || {}, речі = сказала.відмови?.межі?.речі || [];
-      return {типи: [...речі.filter(р => р['взуття.підбор']), ...(сказала.відмови?.значення?.підбор_до_см ? [1] : [])].map(() => 'підбори'),
-              принти: речі.filter(р => (р['рисунок'] || []).includes('є')).map(() => 'принт'),
+      return {типи: [...речі.filter(р => р['shoe.heel']), ...(сказала.відмови?.значення?.підбор_до_см ? [1] : [])].map(() => 'підбори'),
+              принти: речі.filter(р => (р['pattern'] || []).includes('any')).map(() => 'принт'),
               бажання: сказала.бажання?.значення || []}; });
     const межіДо = await межіПаспорта();
     await стор.click('#к-' + поз1 + ' .чип[data-з="вдягну, якщо змінити одну річ"]');

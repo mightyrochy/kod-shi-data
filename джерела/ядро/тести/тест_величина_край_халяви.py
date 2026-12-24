@@ -20,13 +20,13 @@ _НЕПЕВНА_ХАЛЯВА = "ж53-8a50c7f83cea283c09b8@theoriginals.com.ua"
 _ПРАВИЛО = "K-SHO-05"
 _КОД = "outfit_boot_shaft_at_widest_calf"
 _ЗАПИСИ = {
-    _ВЕРХ: "місце верх | вид топ | край талія",
-    _МІДІ: "місце низ | вид спідниця | край під коліном",
-    _ДОВГА: "місце низ | вид спідниця | край щиколотка",
-    _НЕПЕВНИЙ_ПОДІЛ: "місце низ | вид спідниця | край під коліном / найширше місце литки",
-    _ДО_ЛИТКИ: "місце взуття | вид чоботи | взуття верх кінчається найширше місце литки",
-    _ДО_ЩИКОЛОТКИ: "місце взуття | вид ботильйони | взуття верх кінчається щиколотка",
-    _НЕПЕВНА_ХАЛЯВА: "місце взуття | вид чоботи | взуття верх кінчається найширше місце литки / нижче литки",
+    _ВЕРХ: "place top | kind cami or bandeau | hem waist",
+    _МІДІ: "place bottom | kind skirt | hem below knee",
+    _ДОВГА: "place bottom | kind skirt | hem ankle",
+    _НЕПЕВНИЙ_ПОДІЛ: "place bottom | kind skirt | hem below knee / widest calf",
+    _ДО_ЛИТКИ: "place shoes | kind tall boots | shoe top ends at widest calf",
+    _ДО_ЩИКОЛОТКИ: "place shoes | kind heeled ankle boots | shoe top ends at ankle",
+    _НЕПЕВНА_ХАЛЯВА: "place shoes | kind tall boots | shoe top ends at widest calf / below calf",
 }
 
 
@@ -75,9 +75,9 @@ class КрайХаляви(unittest.TestCase):
     def test_халяву_яку_вона_просила_не_судять(self):
         """Чоботи до найширшого місця литки — її слово; прохання про інший край правила не спиняє."""
         речі = [self.пул.записи[self.номери[ід]] for ід in (_ВЕРХ, _МІДІ, _ДО_ЛИТКИ)]
-        for край, адреси in (("найширше місце литки", ()), ("коліно", (_ДО_ЛИТКИ,))):
+        for край, адреси in (("widest calf", ()), ("knee", (_ДО_ЛИТКИ,))):
             with self.subTest(край):
-                прохання = {"source": "wishes", "her_wish": {"вид": ("чоботи",), "взуття.верх кінчається": (край,)}}
+                прохання = {"source": "wishes", "her_wish": {"kind": ("tall boots",), "shoe.top ends at": (край,)}}
                 self.assertEqual(край_халяви.виміряти(речі, під_день.День(бажання=(прохання,)))[0], адреси)
 
     def test_прикритий_край_і_край_біля_щиколотки_мовчать(self):

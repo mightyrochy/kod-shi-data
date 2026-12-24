@@ -20,16 +20,16 @@ _ОЗДОБА = frozenset(("neckline", "hood", "cuffs", "hem", "edge", "pockets"
 ВИРАЖЕНИЙ_БЛИСК = 2
 _БЛИСКУЧИЙ_МАТЕРІАЛ = ("metal", "patent_leather")
 # Слова нового запису → ті самі класи.
-_БЛИСК_СЛІВ = {"матове": "matte", "ледь": "silky", "блищить": "glossy", "дзеркальне": "mirror"}
-_РЕЛЬЄФ_СЛІВ = {"гладке": "гладке", "ледь": "гладке", "помітне": "рельєфне", "дуже": "рельєфне"}
+_БЛИСК_СЛІВ = {"matte": "matte", "faint": "silky", "shiny": "glossy", "mirror": "mirror"}
+_РЕЛЬЄФ_СЛІВ = {"flat": "гладке", "faint": "гладке", "visible": "рельєфне", "strong": "рельєфне"}
 _ПОВЕРХНЯ_СЛІВ = {
-    "гладка": "smooth", "рубчик": "ribbed", "в'язаний візерунок": "textured", "ажурна": "openwork",
-    "короткий ворс": "short_pile", "пухнаста": "fluffy", "петельки": "looped", "стьобана дрібно": "quilted",
-    "стьобана великими подушками": "quilted", "тиснення": "embossed", "зерниста": "grained",
+    "smooth": "smooth", "ribbed": "ribbed", "knit pattern": "textured", "openwork": "openwork",
+    "short pile": "short_pile", "fluffy": "fluffy", "looped": "looped", "finely quilted": "quilted",
+    "puffer quilted": "quilted", "embossed": "embossed", "grained": "grained",
 }
 # K-MAT-04: «metal, sequins, patent, satin, lurex».
-_БЛИСКУЧІ_СЛОВА = frozenset(("атлас, шовк", "паєтки", "люрекс", "лакова шкіра", "метал"))
-_ХУТРЯНІ_СЛОВА = frozenset(("хутро", "дублянка"))
+_БЛИСКУЧІ_СЛОВА = frozenset(("satin or silk", "sequins", "lurex", "patent leather", "metal"))
+_ХУТРЯНІ_СЛОВА = frozenset(("fur", "shearling"))
 
 
 def рівні_блиску(класи):
@@ -56,26 +56,26 @@ def _слова(річ, ключ):
 
 def _матеріали_зверху(річ):
     """Матеріали, які новий запис називає на лиці речі."""
-    return {слово for запис in носії(річ) for пункт in запис.матеріали if "зверху" in пункт["де"].слова
-            for слово in пункт["що"].слова}
+    return {слово for запис in носії(річ) for пункт in запис.матеріали if "outside" in пункт["where"].слова
+            for слово in пункт["what"].слова}
 
 
 def класи_блиску(річ):
     """Можливі класи блиску (`shine`) за записом; () — запис мовчить."""
     if річ.запис is None:
         return кандидати(річ, "shine")
-    if річ.слот not in ДОБІР["прикраси"] and _слова(річ, "блиск.де") == ("дрібні місця",):
+    if річ.слот not in ДОБІР["прикраси"] and _слова(річ, "shine.where") == ("small areas",):
         return ("matte",)
-    if _слова(річ, "блиск.іскриться") == ("так",):
+    if _слова(річ, "shine.sparkles") == ("yes",):
         return ("sparkly",)
-    return tuple(_БЛИСК_СЛІВ[с] for с in _слова(річ, "блиск.скільки"))
+    return tuple(_БЛИСК_СЛІВ[с] for с in _слова(річ, "shine.amount"))
 
 
 def поверхня(річ):
     """Можливі класи поверхні (`surface`) за записом; () — запис мовчить."""
     if річ.запис is None:
         return кандидати(річ, "surface")
-    слова = _слова(річ, "поверхня")
+    слова = _слова(річ, "surface")
     # «інше:» — поверхня, якої перелік не називає: якої вона, код не знає.
     if not all(с in _ПОВЕРХНЯ_СЛІВ for с in слова):
         return ()
@@ -86,7 +86,7 @@ def виразність_поверхні_мовчить(річ):
     """Чи запис нічого не каже про виразність рельєфу."""
     if річ.запис is None:
         return not кандидати(річ, "surface_prominence")
-    return not _слова(річ, "рельєф")
+    return not _слова(річ, "relief")
 
 
 def _блискучий_матеріал(річ):
@@ -122,7 +122,7 @@ def рельєф(річ):
     if річ.запис is None:
         щаблі = {_РЕЛЬЄФ.get(в) for в in кандидати(річ, "surface_prominence")}
     else:
-        щаблі = {_РЕЛЬЄФ_СЛІВ[с] for с in _слова(річ, "рельєф")}
+        щаблі = {_РЕЛЬЄФ_СЛІВ[с] for с in _слова(річ, "relief")}
     return щаблі.pop() if len(щаблі) == 1 else None
 
 
@@ -161,5 +161,5 @@ def _пухнастий_за_записом(річ):
     if вираз != "рельєфне":
         return None if вираз is None else False
     начіс = ("fluffy" in види and not _матеріали_зверху(річ) & _ХУТРЯНІ_СЛОВА
-             and _слова(річ, "рельєф") != ("дуже",))
+             and _слова(річ, "relief") != ("strong",))
     return None if начіс else True

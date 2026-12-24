@@ -20,18 +20,18 @@ _РЯДКИ = json.loads(Path(__file__).with_name("фікстури").joinpath("
 РЕЧІ = {назва: читати(_запис(р["id"], р["слот"], тип=р["тип"], мітки_речі=р["мітки_речі"])) for назва, р in _РЯДКИ.items()}
 # Крій за таблицею для тих самих речей.
 _КРІЙ = {
-    "пальто": "місце верхній шар | вид пальто | обсяг верх прямо; талія прямо | застібка поли однобортна",
-    "вузьке пальто": "місце верхній шар | вид пальто | обсяг верх облягає; талія облягає | застібка поли однобортна",
-    "светр": "місце верх | вид светр | обсяг верх об'ємно; талія просторо",
-    "букле": "місце верхній шар | вид пальто | обсяг верх прямо; талія прямо | поверхня петельки | рельєф помітне | "
-             "застібка поли однобортна | свій пояс є нема | край коліно",
-    "пуховик": "місце верхній шар | вид пуховик | обсяг верх прямо; талія прямо | поверхня стьобана великими подушками | "
-               "товщина груба | застібка поли однобортна | свій пояс є нема | край коліно",
-    "рукави": "місце верхній шар | вид куртка | обсяг верх об'ємно | рукав обсяг широкий | комір вид стійка",
-    "оверсайз": "місце верхній шар | вид пальто | обсяг верх об'ємно | рукав обсяг прямий | комір вид лацкани",
-    "рукави й комір": "місце верхній шар | вид пальто | обсяг верх об'ємно | рукав обсяг широкий | комір вид лацкани",
-    "незнімний пояс": "місце верхній шар | вид жакет | обсяг верх об'ємно | рукав обсяг прямий | комір вид лацкани",
-    "штани": "місце низ | вид штани | обсяг стегна просторо | донизу розширюється | край підлога",
+    "пальто": "place outer layer | kind coat | fit top straight; waist straight | closure front single-breasted",
+    "вузьке пальто": "place outer layer | kind coat | fit top fitted; waist fitted | closure front single-breasted",
+    "светр": "place top | kind sweater | fit top voluminous; waist loose",
+    "букле": "place outer layer | kind coat | fit top straight; waist straight | surface looped | relief visible | "
+             "closure front single-breasted | own belt is none | hem knee",
+    "пуховик": "place outer layer | kind puffer | fit top straight; waist straight | surface puffer quilted | "
+               "thickness thick | closure front single-breasted | own belt is none | hem knee",
+    "рукави": "place outer layer | kind jacket | fit top voluminous | sleeve volume wide | collar type stand",
+    "оверсайз": "place outer layer | kind coat | fit top voluminous | sleeve volume straight | collar type lapels",
+    "рукави й комір": "place outer layer | kind coat | fit top voluminous | sleeve volume wide | collar type lapels",
+    "незнімний пояс": "place outer layer | kind blazer | fit top voluminous | sleeve volume straight | collar type lapels",
+    "штани": "place bottom | kind trousers | fit hips loose | toward hem flares | hem floor",
 }
 
 
@@ -85,7 +85,7 @@ class ПравилаРечі(TestCase):
 
     def test_сіль_лише_там_де_сніг_тане(self):
         """K-OUT-44: сухий мороз реагентом не роз'їдає, якщо вона сама про сіль не сказала."""
-        вовняне = replace(РЕЧІ["накинути"], запис=прочитати("місце верхній шар | матеріал вовна пальтова; де зверху", РЕДАКЦІЯ))
+        вовняне = replace(РЕЧІ["накинути"], запис=прочитати("place outer layer | material wool coating; where outside", РЕДАКЦІЯ))
 
         def каже(**день):
             return ПРАВИЛА["K-OUT-44"](вовняне, _день(опади="snow", **день)) is not None
@@ -96,7 +96,7 @@ class ПравилаРечі(TestCase):
 
     def test_шовк_у_сніг(self):
         """K-WEA-08: мокрий шовк втрачає вигляд; у суху погоду хустка просто прикраса."""
-        хустка = _р("хустка", "місце шарф чи хустка | вид хустка | матеріал атлас, шовк; де зверху", дані_крамниці=Крамниця(
+        хустка = _р("хустка", "place scarf | kind square scarf | material satin or silk; where outside", дані_крамниці=Крамниця(
             склад=(Волокно("shell", "silk", 100),)))
         for опади, каже in (("snow", True), ("sleet", True), ("none", False)):
             with self.subTest(опади=опади):
@@ -128,9 +128,9 @@ class ШарПідШаром(TestCase):
     def test_довжину_проти_краю_під_нею_вирішило_тепло(self):
         """K-OUT-01: у мороз картка каже про довжину лише там, де край сходиться з подолом під ним."""
         букле = replace(РЕЧІ["букле"], запис=прочитати(
-            "місце верхній шар | вид пальто | край коліно | застібка поли однобортна", РЕДАКЦІЯ))
-        сукні = {рівень: _р("с", f"місце сукня | вид сукня | край {рівень}") for рівень in ("коліно", "підлога")}
-        for рівень, каже in (("коліно", True), ("підлога", False)):
+            "place outer layer | kind coat | hem knee | closure front single-breasted", РЕДАКЦІЯ))
+        сукні = {рівень: _р("с", f"place dress | kind dress | hem {рівень}") for рівень in ("knee", "floor")}
+        for рівень, каже in (("knee", True), ("floor", False)):
             with self.subTest(рівень):
                 речі, день = [букле, сукні[рівень]], _погода("frost")
                 факти, = (ф for код, ф, _, _ in тепло.причини(речі, день, вдягнено={"с": {"hem_visible": "yes"}})[0]

@@ -23,13 +23,13 @@ from ядро.тести.тест_правила_погода import _нова
 def _річ(стиль=None, **відповіді):
     """Сукня зі стилем («класика ясно / бохо трохи») і відповідями на інші питання."""
     решта = "".join(f" | {ключ} {слова}" for ключ, слова in відповіді.items())
-    return річ_запису("місце сукня | вид сукня" + решта + (f"\nстиль {стиль}" if стиль else ""))
+    return річ_запису("place dress | kind dress" + решта + (f"\nstyle {стиль}" if стиль else ""))
 
 
 def _новий(стиль=None):
     """Запис сукні новою таблицею зі стилем (чи без)."""
-    слово = {"classic": "класика", "boho": "бохо"}.get(стиль)
-    return _нова("сукня", *((f"стиль {слово} ясно",) if слово else ()))
+    слово = {"classic": "classic", "boho": "boho"}.get(стиль)
+    return _нова("dress", *((f"style {слово} clearly",) if слово else ()))
 
 
 def _день(щабель="formal"):
@@ -46,22 +46,22 @@ class Словник(unittest.TestCase):
         self.assertEqual(len(set(реєстри.РЕЄСТРИ)), 13)
 
     def test_кожне_слово_словника_й_сусідів_є_в_переліку_питання(self):
-        стилі = set(питання_речі.слова("стиль"))
+        стилі = set(питання_речі.слова("style"))
         self.assertLessEqual({*реєстри.РЕЄСТРИ, *(с for пара in реєстри.СУСІДИ for с in пара)}, стилі)
-        self.assertEqual(стилі - set(реєстри.РЕЄСТРИ), {"вінтаж", "вестерн", "морський"})
+        self.assertEqual(стилі - set(реєстри.РЕЄСТРИ), {"vintage", "western", "nautical"})
 
     def test_читаються_лише_стилі_з_карткою_корпусу(self):
-        річ = _річ("класика ясно / вінтаж ясно / інший: випускний ясно / бохо трохи")
-        self.assertEqual(реєстри.реєстри_запису(річ), (("класика", "ясно"), ("бохо", "трохи")))
+        річ = _річ("classic clearly / vintage clearly / other: випускний clearly / boho slightly")
+        self.assertEqual(реєстри.реєстри_запису(річ), (("classic", "clearly"), ("boho", "slightly")))
 
     def test_стиль_без_сили_й_порожній_запис_нічого_не_дають(self):
         self.assertEqual(реєстри.реєстри_запису(_річ()), ())
-        self.assertEqual(реєстри.реєстри_запису(_річ("класика")), ())
+        self.assertEqual(реєстри.реєстри_запису(_річ("classic")), ())
         self.assertEqual(реєстри.реєстри_запису(Річ("р", "сукня")), ())
 
     def test_чужі_стилі_без_картки_чужості_не_доводять(self):
-        self.assertTrue(реєстри.чужі({"класика"}, {"вуличний"}))
-        for а, б in (({"класика"}, {"мінімалізм"}), ({"класика", "рок"}, {"вуличний", "рок"}), (set(), {"рок"})):
+        self.assertTrue(реєстри.чужі({"classic"}, {"streetwear"}))
+        for а, б in (({"classic"}, {"minimalism"}), ({"classic", "rock"}, {"streetwear", "rock"}), (set(), {"rock"})):
             self.assertFalse(реєстри.чужі(а, б))
 
     def test_записи_проб_мають_стиль(self):
@@ -74,22 +74,22 @@ class Сміливість(unittest.TestCase):
     """K-REG-21: доза сміливого бере ясно драматичне."""
 
     def test_ясно_драматична_смілива(self):
-        self.assertTrue(реєстри.смілива_за_реєстром(_річ("класика трохи / драматичний ясно")))
+        self.assertTrue(реєстри.смілива_за_реєстром(_річ("classic slightly / dramatic clearly")))
 
     def test_трохи_драматична_й_інші_стилі_не_смілива(self):
-        for стиль in ("драматичний трохи", "драматичний", "класика ясно", None):
+        for стиль in ("dramatic slightly", "dramatic", "classic clearly", None):
             with self.subTest(стиль=стиль):
                 self.assertFalse(реєстри.смілива_за_реєстром(_річ(стиль)))
 
     def test_стиль_комплекту_спільний_для_його_речей(self):
-        комплект = річ_запису("місце комплект | вид комплект\nстиль драматичний ясно\n+\nмісце верх | вид топ\n+\n"
-                              "місце низ | вид спідниця")
+        комплект = річ_запису("place set | kind matching set\nstyle dramatic clearly\n+\nplace top | kind cami or bandeau\n+\n"
+                              "place bottom | kind skirt")
         self.assertTrue(реєстри.смілива_за_реєстром(комплект))
         self.assertTrue(all(ч.стилі == комплект.запис.стилі for ч in комплект.запис.речі))
 
     def test_пул_бере_те_саме_визначення(self):
-        self.assertTrue(пул._смілива(_річ("драматичний ясно")))
-        self.assertFalse(пул._смілива(_річ("драматичний трохи")))
+        self.assertTrue(пул._смілива(_річ("dramatic clearly")))
+        self.assertFalse(пул._смілива(_річ("dramatic slightly")))
 
 
 class ЧерезОшатність(unittest.TestCase):
@@ -101,25 +101,25 @@ class ЧерезОшатність(unittest.TestCase):
     def test_реєстр_з_тією_самою_ошатністю_судиться_однаково(self):
         день = _день()
         вироки = []
-        for стиль in (None, "класика", "спортивний", "вуличний", "тиха розкіш", "драматичний"):
-            в = self._вирок(_річ(стиль and f"{стиль} ясно", рівень="охайне"), день)
+        for стиль in (None, "classic", "sporty", "streetwear", "quiet luxury", "dramatic"):
+            в = self._вирок(_річ(стиль and f"{стиль} clearly", dressiness="neat"), день)
             вироки.append((в.вирок, в.правило, в.причина, в.щаблів))
         self.assertEqual(len(set(вироки)), 1, вироки)
         self.assertEqual(вироки[0][1:3], ("K-KOH-07", "below_event_level"))
 
     def test_ошатність_а_не_реєстр_каже_що_річ_під_день(self):
         день = _день()
-        спорт = self._вирок(_річ("спортивний ясно", рівень="парадне"), день)
-        класика = self._вирок(_річ("класика ясно", рівень="домашнє"), день)
+        спорт = self._вирок(_річ("sporty clearly", dressiness="formal"), день)
+        класика = self._вирок(_річ("classic clearly", dressiness="home"), день)
         self.assertEqual((спорт.вирок, класика.вирок), ("так", "не"))
 
     def test_рельєф_поверхні_ошатність_не_міняє(self):
         день = _день()
-        вироки = {рельєф: self._вирок(_річ(рівень="парадне", рельєф=рельєф), день).вирок
-                  for рельєф in ("ледь", "помітне", "дуже")}
+        вироки = {рельєф: self._вирок(_річ(dressiness="formal", relief=рельєф), день).вирок
+                  for рельєф in ("faint", "visible", "strong")}
         self.assertEqual(set(вироки.values()), {"так"})
-        низька = {рельєф: self._вирок(_річ(рівень="домашнє", рельєф=рельєф), день).вирок
-                  for рельєф in ("ледь", "помітне", "дуже")}
+        низька = {рельєф: self._вирок(_річ(dressiness="home", relief=рельєф), день).вирок
+                  for рельєф in ("faint", "visible", "strong")}
         self.assertEqual(set(низька.values()), {"не"})
 
     def test_правила_про_одну_річ_реєстру_й_рельєфу_за_назвою_не_читають(self):
@@ -128,12 +128,12 @@ class ЧерезОшатність(unittest.TestCase):
         for файл in sorted(ТЕКА.glob("*.py")):
             текст = файл.read_text(encoding="utf-8")
             with self.subTest(файл=файл.name):
-                self.assertNotRegex(текст, r"""surface_prominence|["']рельєф["']""")
+                self.assertNotRegex(текст, r"""surface_prominence|["'](рельєф|relief)["']""")
                 if файл.name != "реєстри.py":
-                    self.assertNotRegex(текст, r"""["'](register|стиль)["']|\.стилі\b""")
+                    self.assertNotRegex(текст, r"""["'](register|стиль|style)["']|\.стилі\b""")
         for файл in (ЯДРО / "під_день.py", ЯДРО / "пул.py"):
             with self.subTest(файл=файл.name):
-                self.assertIsNone(re.search(r"surface_prominence|[\"'](register|рельєф|стиль)[\"']|\.стилі\b", файл.read_text(encoding="utf-8")))
+                self.assertIsNone(re.search(r"surface_prominence|[\"'](register|рельєф|relief|стиль|style)[\"']|\.стилі\b", файл.read_text(encoding="utf-8")))
 
 
 def _реєстр(*пари):
@@ -147,8 +147,8 @@ class НазванийСтиль(unittest.TestCase):
     чужий стиль цитати — вже відповідь «стиль»."""
 
     def test_названі_стилі_це_слова_її_бажань(self):
-        день = SimpleNamespace(бажання=({"her_wish": {"стиль": ["бохо", "вінтаж"]}}, {"her_wish": {"вид": ["сукня"]}}))
-        self.assertEqual(реєстри.названі_стилі(день), {"бохо"})
+        день = SimpleNamespace(бажання=({"her_wish": {"style": ["boho", "vintage"]}}, {"her_wish": {"kind": ["dress"]}}))
+        self.assertEqual(реєстри.названі_стилі(день), {"boho"})
         self.assertEqual(реєстри.названі_стилі(SimpleNamespace(бажання=())), frozenset())
 
     def _ситуація(self, *бажання):
@@ -168,7 +168,7 @@ class НазванийСтиль(unittest.TestCase):
         return [п.записи[н].ід for н in пул.черга_слота(кандидати, list(кандидати), п.сід)]
 
     def test_названий_стиль_перший_а_решта_лишається(self):
-        черга = self._черга(self._ситуація({"record": {"стиль": ["бохо"]}, "quote": "хочу бохо"}))
+        черга = self._черга(self._ситуація({"record": {"style": ["boho"]}, "quote": "хочу бохо"}))
         self.assertEqual(черга[0], "бохо")
         self.assertEqual(set(черга), {"класика", "бохо", "може", "німа"})
 
@@ -181,10 +181,10 @@ class НазванийСтиль(unittest.TestCase):
                 реєстр = запис["код"].get("register")
                 стилі = {р["style"] for р in реєстр if р.get("confidence") != "low" and isinstance(р["style"], str)} \
                     if запис["місце"] == "сукня" and isinstance(реєстр, list) else set()
-                for стиль, слово, скільки in (("classic", "класика", 40), ("boho", "бохо", 20)):
+                for стиль, слово, скільки in (("classic", "classic", 40), ("boho", "boho", 20)):
                     if стилі == {стиль} and len(взято[стиль]) < скільки:
                         взято[стиль].append({"id": ід, "слот": "сукня", "назва": ід, "ціна": 1000, "мітки_речі": запис,
-                                             "запис": збережений(f"місце сукня | вид сукня\nстиль {слово} ясно")})
+                                             "запис": збережений(f"place dress | kind dress\nstyle {слово} clearly")})
             return [р for ряд in взято.values() for р in ряд], {р["id"] for р in взято["boho"]}
 
         def зріз(*бажання):
@@ -195,8 +195,8 @@ class НазванийСтиль(unittest.TestCase):
             return len(надіслано), len(бохо.intersection(надіслано))
 
         речі, бохо = каталог()
-        self.assertEqual(зріз({"record": {"стиль": ["класика"]}, "quote": "хочу бохо"}), (20, 2))
-        self.assertEqual(зріз({"record": {"вид": ["сукня"], "стиль": ["класика"]}, "quote": "хочу бохо"}), (20, 0))
+        self.assertEqual(зріз({"record": {"style": ["classic"]}, "quote": "хочу бохо"}), (20, 2))
+        self.assertEqual(зріз({"record": {"kind": ["dress"], "style": ["classic"]}, "quote": "хочу бохо"}), (20, 0))
 
     def test_цитата_не_витісняє_ні_названого_ні_дози_ні_чужого_ярусу(self):
         стиль = {"_без_місця": 1, "за": {"code": "her_wish", "from": ("wishes", "register")}}
@@ -219,16 +219,16 @@ class ПростішеГіршеЗаОшатніше(unittest.TestCase):
         день = під_день.день(Ситуація(
             1, {"етапи": (Етап(уривок="вона сказала", частина_дня="day"),), **сказала},
             {"смуги_етапів": Факт(((0, *смуга),), "код", з_чого=("етапи.ошатність",))}))
-        return {рівень: під_день.судити(_річ(рівень=рівень), день).щаблів for рівень in ("охайне", "парадне")}
+        return {рівень: під_день.судити(_річ(dressiness=рівень), день).щаблів for рівень in ("neat", "formal")}
 
     def test_роль_і_код_роблять_нерівно(self):
         звичайно = self._щаблі()
-        self.assertEqual(звичайно["охайне"], звичайно["парадне"])
+        self.assertEqual(звичайно["neat"], звичайно["formal"])
         for сказала in ({"роль": Факт("candidate", "форма")}, {"письмовий_код": Факт("business_casual", "форма")}):
             with self.subTest(**сказала):
                 щаблі = self._щаблі(**сказала)
-                self.assertEqual(щаблі["парадне"], звичайно["парадне"])
-                self.assertEqual(щаблі["охайне"], звичайно["охайне"] + 1)
+                self.assertEqual(щаблі["formal"], звичайно["formal"])
+                self.assertEqual(щаблі["neat"], звичайно["neat"] + 1)
 
     def test_гостя_як_усі(self):
         self.assertEqual(self._щаблі(роль=Факт("guest", "форма")), self._щаблі())
