@@ -422,6 +422,20 @@ class КрокАналоговоїСхеми(unittest.TestCase):
                 self.assertEqual(_кольори(склад, схема)[_АНАЛОГОВА_БЕЗ_КРОКУ], ("ні", (), {}))
         self.assertEqual(_кольори(склад[:-1], self.схема)[_АНАЛОГОВА_БЕЗ_КРОКУ], ("ні", (), {}))
 
+    def test_сусідні_родини_одного_слова_світлоти(self):
+        """K-PAL-04: спільне слово світлоти — кроку нема; рожеве сусідить із червоним і персиковим. Білі ґудзики кроку не
+        дають."""
+        ґудзики = "\nc trim, small, white, white, very light, ?, neutral: ґудзики"
+        for верх, низ, є in (("pink, medium, vivid, cool: фуксія" + ґудзики, "red, medium, vivid, neutral: червоний", "так"),
+                             ("orange, very light, muted, warm: персиковий", "pink, very light, muted, cool: пудра", "так"),
+                             ("pink, light, muted, cool: рожевий", "red, dark, clear, cool: бордо", "ні"),
+                             ("pink, medium, vivid, cool: фуксія", "green, medium, vivid, cool: смарагд", "ні"),
+                             ("blue, light, clear, cool: блакитний", "blue, medium / light, muted, cool: джинс", "невідомо")):
+            with self.subTest(верх=верх, низ=низ):
+                речі = [річ_запису(f"place {місце}\nc base, main, колір, {колір}", місце)
+                        for місце, колір in (("top", верх), ("bottom", низ))]
+                self.assertEqual(_кольори(речі, self.схема)[_АНАЛОГОВА_БЕЗ_КРОКУ][0], є)
+
     def test_сусідство_потребує_видимості_й_після_заміни(self):
         шар = річ.читати(_аналоговий_запис("шар", "верхній_шар", (51, 54)))
         верх = річ.читати(self.верх)
