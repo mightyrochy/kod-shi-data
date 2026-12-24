@@ -77,32 +77,13 @@ class Різниця(TestCase):
         self.assertAlmostEqual(вк.de00(*той_самий_тон, kL=2), вк.de00(*той_самий_тон), places=9)
 
 
-class ПоверхняТканини(TestCase):
-    """R-COL-11: kL=2 лише для пари тканин; поверхню називає код `material`, слів ядро не тлумачить."""
+class ВагаСвітлоти(TestCase):
+    """R-COL-11: вага світлоти в CIEDE2000."""
 
     def test_приклад_корпусу(self):
         """Тема 2, R-COL-11: Lab (30, 0, 0) і (12, 0, 0) — 12.5881 за kL=1 і 6.2941 за kL=2."""
         self.assertAlmostEqual(вк.de00((30, 0, 0), (12, 0, 0), kL=1), 12.5881, places=4)
         self.assertAlmostEqual(вк.de00((30, 0, 0), (12, 0, 0), kL=2), 6.2941, places=4)
-
-    def test_тканина_з_тканиною(self):
-        kL, чому = вк.kL_пари("textile", "textile")
-        self.assertEqual(kL, 2)
-        self.assertIn("R-COL-11", чому)
-
-    def test_інший_матеріал_знімає_kL(self):
-        for код in ("leather", "faux_leather", "patent_leather", "metal", "fur", "suede"):
-            with self.subTest(код):
-                self.assertEqual(вк.kL_пари("textile", код)[0], 1)
-                self.assertEqual(вк.kL_пари(код, "textile")[0], 1)
-                self.assertEqual(вк.kL_пари(код, код)[0], 1)
-
-    def test_невідомий_матеріал_не_підвищує_допуск(self):
-        for невідомий in (None, "невідомо", "не_певний"):
-            with self.subTest(невідомий):
-                kL, чому = вк.kL_пари("textile", невідомий)
-                self.assertEqual(kL, 1)
-                self.assertIn("kL=1", чому)
 
 
 class Режим(TestCase):

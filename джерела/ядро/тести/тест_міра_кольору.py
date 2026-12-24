@@ -10,7 +10,7 @@ from ядро.барви_складу import відтінок
 from ядро.величини import барви_образу, кольори
 from ядро.величини.схема import Схема
 from ядро.опори import опори
-from ядро.тести.записи_проб import вимір, рядок_запису
+from ядро.тести.записи_проб import вимір, рядок_запису, рядок_комплекту
 from ядро.тести.тест_величина_барви_образу import _день
 
 _ЗАПИСИ = json.loads((Path(__file__).with_name("фікстури") / "міра_кольору_6919.json").read_text(
@@ -74,10 +74,16 @@ class ГучніРечі(unittest.TestCase):
                 self.assertEqual(_заява(барви_образу.ГУЧНІ, *іди), set(іди))
 
     def test_комплект_одного_кольору_одна_річ(self):
-        костюм = "ж-06045@gepur.com"  # vivid_pink зверху й знизу
-        self.assertIsNone(_заява(барви_образу.ГУЧНІ, костюм, "ж53-b3549671b7d032fe34c6@welfare.ua"))
-        іди = (костюм, "ж53-b3549671b7d032fe34c6@welfare.ua", "ж53-85f03f8887bb7073561f@theoriginals.com.ua")
-        self.assertEqual(_заява(барви_образу.ГУЧНІ, *іди), set(іди))
+        рожеве = "c base, main, fuchsia, pink, medium, vivid, cool: hot pink"
+        костюм = річ.читати(рядок_комплекту("костюм", f"place top | kind blazer\n{рожеве}",
+                                            f"place bottom | kind trousers\n{рожеве}"))
+
+        def гучні(*іди):
+            вимір = барви_образу.виміряти([костюм, *_речі(*іди)], _день())
+            return next((set(адреси) for код, _, адреси, _ in вимір.заяви if код == барви_образу.ГУЧНІ), None)
+        self.assertIsNone(гучні("ж53-b3549671b7d032fe34c6@welfare.ua"))
+        іди = ("ж53-b3549671b7d032fe34c6@welfare.ua", "ж53-85f03f8887bb7073561f@theoriginals.com.ua")
+        self.assertEqual(гучні(*іди), {"костюм", *іди})
 
     def test_її_тональна_схема_не_вада(self):
         # deep_purplish_blue двічі й vivid_blue: три гучні речі, та «тон у тон» обрала вона
@@ -94,9 +100,8 @@ class ГучніРечі(unittest.TestCase):
 
 class СпільнийТон(unittest.TestCase):
     def test_одна_світлота_й_насиченість(self):
-        # pale_purplish_pink, pale_yellowish_pink
-        пара = ("ж-13733@wearme.ua", "ж53-1431b9b64dfc34d914af@25union.com.ua")
-        self.assertEqual(_заява(барви_образу.ТОН, *пара), set(пара))
+        # Дві рожеві: один колір, а не «різні кольори одного тону» (R-COL-14)
+        self.assertIsNone(_заява(барви_образу.ТОН, "ж-13733@wearme.ua", "ж53-1431b9b64dfc34d914af@25union.com.ua"))
         пара = ("ж-16746@wearme.ua", "ж-07147@feelyou.com.ua")  # deep_bluish_green, deep_purplish_blue
         self.assertEqual(_заява(барви_образу.ТОН, *пара), set(пара))
 
