@@ -311,9 +311,9 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
           усі(_М_ЯКО, не(_вітер), _двобортне(lambda р: _є_пояс(р) is False)), (ОПИС,)),
     # K-OUT-27: «пуховик» у назві ще не означає пуху; засвідчений пух слова не потребує.
     Слово("K-OUT-27", "The shop does not say what fills this quilted layer: say so, never call it down, whatever its name.",
-          _шар(lambda р: р.чия != "моя" and _наповнювач()(р)), (ОПИС,)),
+          _шар(lambda р: р.з_крамниці and _наповнювач()(р)), (ОПИС,)),
     Слово("K-OUT-27.hers", "What fills this quilted layer of hers is not known: do not call it down unless she did, and say "
-          "nothing about its filling or a shop.", _шар(lambda р: р.чия == "моя" and _наповнювач()(р)), (ОПИС,)),
+          "nothing about its filling or a shop.", _шар(lambda р: not р.з_крамниці and _наповнювач()(р)), (ОПИС,)),
     Слово("K-OUT-27.synthetic", "This quilted layer's filling is synthetic, not down.",
           _шар(_наповнювач("synthetic")), (ОПИС,)),
     # K-OUT-08: припуск міняє пояс, а не ґудзики; у холод під нього лізе товстий светр.

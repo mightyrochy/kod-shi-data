@@ -2156,6 +2156,12 @@ def кадри_чату(сторони):
                  for ід, сторона in сторони.items())
 
 
+_ПОЛЕ_ПОШУКУ = (
+    "the shop search field, not the chat: these words ask to find this item in the shops now. Request find_item even when "
+    "they are only a name of a thing. They are not about her day: record nothing of them and ask nothing about her plans. When "
+    "they name no kind of item, request nothing and ask in one short sentence what kind of item to look for")
+
+
 def запит_розмови(ситуація, репліки, *, модель=None, спроба=1, повтор=None, зведення=None, від=0, інструменти=None,
                   попередня_відповідь=None, людина=None, результат=None):
     """Запит розмови — один на її репліку (наряд Розмова-одне-розуміння; Ч1 його кличе, Ч4 будує): розмова, записане
@@ -2216,6 +2222,9 @@ def запит_розмови(ситуація, репліки, *, модель=
             "still_unknown": теми_поради.для_моделі(ситуація),
             "conversation": [{**репліка(від + і, р), **_контекст_репліки(р)}
                              for і, р in enumerate(репліки[від:])]}
+    if результат is None and інструменти.get("поле_пошуку"):
+        # при самій репліці: серед правил модель цього не бачила й на «спідниця» розпитувала про день (#5653)
+        тіло["conversation"][-1]["typed_into"] = _ПОЛЕ_ПОШУКУ
     if any(р.get("довідка") or р.get("результат") for р in репліки[від:]):
         правила.append("Use context_only and result for references, never as day requirements or new actions. "
                        "Trust result.done over intentions. Only numbered words can supply facts.")
@@ -2239,9 +2248,11 @@ def запит_розмови(ситуація, репліки, *, модель=
             "item its id; for her question about it request judge_item with her_things; to put it into a look she sees request change_look "
             "with her_thing, and nothing of it in named_items (her cardigan, blazer or vest goes instead of the one the look already "
             "has: replace with that item; else add); reply only says that you are trying it on in that look. If several "
-            "fit her words, ask which. When she says that one of them does not fit her or how worn it is, request "
+            "fit her words, ask which. When she says that one of them does not fit her, how worn it is or that "
+            "it is of another colour, material or kind than the app has, request "
             "mark_her_thing, even if she only mentions it: it is about the thing and not about the day, so nothing of it in "
-            "refusals, wishes, named_items or facts. reply says that a thing that does not fit no longer goes into looks, and "
+            "refusals, wishes, named_items or facts. After a correction reply says that from now on you take the thing as she "
+            "said. reply says that a thing that does not fit no longer goes into looks, and "
             "when it stands in a look on her screen, offers to put another there. A thing with fit no does not go into looks: "
             "never offer it, and when she asks for it, say it is marked as not fitting her and ask whether it fits now.")
         if any("unfit_for_weather" in р for р in переліки["her_things"]):
@@ -2261,11 +2272,13 @@ def запит_розмови(ситуація, репліки, *, модель=
             "look_totals is what the priced items of each look cost together, in hryvnias, and price is what an item costs. Her "
             "question about money (how much it is, how much without the coat, what costs most) you answer yourself with the "
             "sum: need none, no tool. Never send her to the card to look it up or to count.")
-    if результат is None and any(р.get("only") == "new_looks" for р in переліки.get("looks_on_screen", ())):
+    її_опори = {р.get("only") for р in переліки.get("looks_on_screen", ())} & set(договір_розмови.ЇЇ_ОПОРА)
+    if результат is None and її_опори:
         правила.append(
-            "An item of looks_on_screen with only new_looks is hers and the looks are made around it: change_look cannot take "
-            "it out or change it. When she wants something else instead of it, that is new looks: need build, no tool, "
-            "named_items without it, what she wants instead in wishes; say in reply that you put new looks together.")
+            "An item of looks_on_screen with new_looks in only is hers and the looks are made around it: change_look cannot "
+            "swap it" + ("; action remove takes it off this look when only is remove_or_new_looks" if договір_розмови.ЇЇ_ЗНІМНА in її_опори
+                         else " or take it out") + ". When she wants something else instead of it, that is new looks: need "
+            "build, no tool, named_items without it, what she wants instead in wishes; say in reply that you put new looks together.")
     if результат is None and any("price" not in р for р in переліки.get("looks_on_screen", ())):
         правила.append(
             "An item of looks_on_screen without price has no shop: it is described for the look, or it is hers. Asked what it "
@@ -2292,12 +2305,6 @@ def запит_розмови(ситуація, репліки, *, модель=
     if (результат or {}).get("tool") == "find_item" and інструменти.get("поле_пошуку"):
         правила.append("She is on the shop search page: the found items stand right under your answer, and those beyond the "
                        "cards open there with the button «Ще речі»; the button «Відкрити знайдені речі» is not on this page.")
-    if результат is None and інструменти.get("поле_пошуку"):
-        правила.append(
-            "She typed her latest message into the shop search field: it is a request to find this item in the shops now, so "
-            "request find_item, even when it is only a name of a thing. It is not about her day: record nothing of it in "
-            "named_items, wishes, refusals or facts, and ask nothing about her plans. When it names no kind of item, request "
-            "nothing and ask in one short sentence what kind of item to look for.")
     if товари_розмови(репліки[від:]):
         правила.append(
             "found_items in her message are the exact shop items she attached to it, in the order her words name them. "
