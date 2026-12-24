@@ -75,13 +75,13 @@ def _барви(рядок, річ):
     import verify
     from словник_кольору import КОД_НАЗВИ
 
-    from . import видимі_частини
+    from slots import ВЕЛИКІ_ПОВЕРХНІ
+
     from .барви_складу import барви_запису
     from .слово_кольору import блоки_коду
 
-    велика = річ.слот in видимі_частини.ВЕЛИКІ_ПОВЕРХНІ
-    частини = {_Барва(б.коди, велика and б.основна) for б in барви_запису(річ)} if річ.запис is not None else {_Барва(ч.коди, ч.велика) for читання in видимі_частини.прочитати((річ,), {}) for п in читання
-               for ч in п.частини}
+    велика = річ.слот in ВЕЛИКІ_ПОВЕРХНІ
+    частини = {_Барва(б.коди, велика and б.основна) for б in барви_запису(річ)}
     if any(б.коди for б in частини):
         return частини
     відома = verify.слово_крамниці(рядок["hue"]) if рядок.get("hue") else None
@@ -107,20 +107,15 @@ def _місце(річ, вікна, від_обличчя):
     `від_обличчя` — чи річ несе біля обличчя її білий або акцент."""
     from .величини.річ_проти_колориту import виміряти_образ
 
-    відповіді = set()
-    for читання in виміряти_образ((річ,), None, 0, вікна, окрема_річ=True).прочитання:
-        біля = [н for н in читання if н.видимість is True]
-        if any(н.поза for н in біля):
-            відповіді.add("outside_near_face")
-        elif біля and (від_обличчя or all(н.вирок == "так" for н in біля)):
-            відповіді.add("near_face")
-        elif читання and all(н.видимість is False and н.вирок == "ні" for н in читання):
-            відповіді.add("away_from_face")
-        else:
-            відповіді.add("near_face_not_known" if any(н.видимість is not False for н in читання) else None)
-    if len(відповіді) == 1:
-        return відповіді.pop()
-    return "near_face_not_known" if відповіді - {None, "away_from_face"} else None
+    частини = виміряти_образ((річ,), None, 0, вікна, окрема_річ=True).частини
+    біля = [н for н in частини if н.видимість is True]
+    if any(н.поза for н in біля):
+        return "outside_near_face"
+    if біля and (від_обличчя or all(н.вирок == "так" for н in біля)):
+        return "near_face"
+    if частини and all(н.видимість is False and н.вирок == "ні" for н in частини):
+        return "away_from_face"
+    return "near_face_not_known" if any(н.видимість is not False for н in частини) else None
 
 
 def звірити(шафа, профіль, ситуація):
