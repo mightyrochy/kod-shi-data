@@ -2142,8 +2142,8 @@ presence strength background; eye goes to whole item | dressiness neat | charact
 style classic clearly | composition none
 more: проста біла сорочка`;
 const речіЗапитуП = блоки => блоки.slice(1).reduce((речі, б) => {
-  const голова = б.type === "text" && б.text.match(/^Item (\d+)\. (.*)/);
-  if (голова) речі.push({номер: голова[1], назва: голова[2], текст: б.text, фото: 0});
+  const голова = б.type === "text" && б.text.match(/^Item (\d+)\.(?: (.*))?/);
+  if (голова) речі.push({номер: голова[1], назва: голова[2] || "", текст: б.text, фото: 0});
   else if (б.type === "image" && б.source?.data === "AAAA") речі.at(-1).фото++;
   return речі;
 }, []);
@@ -2415,7 +2415,7 @@ async function звіритиЗаписСвоєїРечіП(){
     а.w.MirrorRoom.close();
     await а.w.MirrorOwnRecord.wake();
     тест("Форма каже про фото до «Додати», а закрита форма нічого не відправляє",
-         текстФорми.includes("Стилістка побачить фото, щоб описати річ.") && !запити.length, текстФорми);
+         текстФорми.includes("стилістка побачить його, опише річ і назве") && !запити.length, текстФорми);
 
     let пустити;
     const звичайна = модель;
@@ -2472,6 +2472,83 @@ async function звіритиЗаписСвоєїРечіП(){
     тест("Речі на фото нема — плитка каже це, а не «У гардеробі»; в інших речей рядок той самий",
          уКоробці.name === "Кеди в коробці" && а.рядок(уКоробці.id) === "На фото її не видно" && а.рядок(нова.id) === "У гардеробі",
          [а.рядок(уКоробці.id), а.рядок(нова.id)]);
+
+    /* досить фото: назву й вид дає запис, вона потім править; сказане нею читання не міняє */
+    const форма = async (вікно, поля, зФото) => {
+      await вікно.гардероб();
+      вікно.d.querySelector('[data-ux="rack-new-own"]').click();
+      await чекатиНа(() => вікно.d.getElementById("rack-own-form"), "форма");
+      const ф = вікно.d.getElementById("rack-own-form"), брати = вікно.w.FormData.prototype.get;
+      for (const [ім, що] of Object.entries(поля)) ф.elements[ім].value = що;
+      вікно.w.FormData.prototype.get = function(ім){ return ім === "image" ? (зФото ? {size: 9, type: "image/png"} : null) : брати.call(this, ім); };
+      ф.requestSubmit();
+      await пауза(60);
+      вікно.w.FormData.prototype.get = брати;
+      return ф;
+    };
+    const правити = async (вікно, ід, поля) => {
+      await вікно.гардероб();
+      вікно.d.querySelector('[data-own-record="' + ід + '"]').closest("button").click();
+      await чекатиНа(() => вікно.d.querySelector('[data-ux="rack-edit-own"]'), "дія «Змінити назву й вид»");
+      вікно.d.querySelector('[data-ux="rack-edit-own"]').click();
+      await чекатиНа(() => вікно.d.getElementById("rack-edit-form"), "форма правки");
+      const ф = вікно.d.getElementById("rack-edit-form"), було = {name: ф.elements.name.value, slot: ф.elements.slot.value, colour: ф.elements.colour.value};
+      for (const [ім, що] of Object.entries(поля)) ф.elements[ім].value = що;
+      ф.requestSubmit();
+      await чекатиНа(() => !вікно.d.getElementById("mirror-sheet").open, "правку записано");
+      return було;
+    };
+    const порожня = await форма(а, {}, false);
+    тест("Ні фото, ні назви — форма каже, що треба, і нічого не додає",
+         порожня.isConnected && порожня.querySelector("[role=alert]").textContent === "Додай фото або назви річ."
+         && (await а.шафа())[0].id === уКоробці.id, порожня.textContent);
+    а.w.MirrorRoom.close();
+    пустити = null;
+    модель = async з => { await new Promise(так => { пустити = так; }); return звичайна(з); };
+    await форма(а, {}, true);
+    await чекатиНа(() => пустити, "фото без назви пішло моделі");
+    const [безНазви] = await а.шафа(), плитка = а.d.querySelector('[data-own-record="' + безНазви.id + '"]').closest("button");
+    const доЗапису = [...плитка.children].slice(1).map(е => е.textContent).join("|");
+    а.w.MirrorIndex.get = async () => null;
+    const безНомера = (await а.w.Rack.ownThings())[0];
+    модель = звичайна; пустити();
+    await дочекатись(async () => готова((await а.шафа())[0]), "запис речі без назви");
+    await чекатиНа(() => плитка.textContent.includes("сорочка"), "назва на плитці");
+    const [названа] = await а.шафа();
+    тест("Досить фото: річ у гардеробі одразу, а назву й вид дає запис на тій самій плитці",
+         доЗапису === "Своя річ|Нова річ|Описується…" && !безНомера.ід && запити.at(-1).назва === ""
+         && запити.at(-1).текст.includes("she gave it no name") && !запити.at(-1).текст.includes("Her words:")
+         && [названа.name, названа.slot, названа.slotLabel, "unsaid" in названа].join() === "Біла сорочка,top,Верх,false"
+         && плитка.isConnected && [...плитка.children].slice(1).map(е => е.textContent).join("|") === "Верх|Біла сорочка|У гардеробі",
+         [доЗапису, запити.at(-1).текст, названа, плитка.textContent]);
+    const доПравки = запити.length, було = await правити(а, названа.id, {name: "Мамина сорочка", slot: "coat"});
+    await а.w.MirrorOwnRecord.wake();
+    const [правлена] = await а.шафа();
+    тест("Вона править назву й вид; запису від цього не переробляють",
+         було.name === "Біла сорочка" && було.slot === "top" && правлена.name === "Мамина сорочка" && правлена.slotLabel === "Верхній шар"
+         && готова(правлена) && запити.length === доПравки, [було, правлена]);
+
+    модель = async з => { await new Promise(так => { пустити = так; }); return звичайна(з); };
+    пустити = null;
+    await форма(а, {}, true);
+    await чекатиНа(() => пустити, "друге фото без назви пішло моделі");
+    await правити(а, (await а.шафа())[0].id, {name: "Блуза з ярмарку"});
+    модель = звичайна; пустити();
+    await дочекатись(async () => готова((await а.шафа())[0]), "запис після її назви");
+    const [перехоплена] = await а.шафа();
+    тест("Назвала, поки фото читалось, — лишається її назва, а вид дає запис",
+         перехоплена.name === "Блуза з ярмарку" && перехоплена.slot === "top" && !("unsaid" in перехоплена), перехоплена);
+
+    модель = async () => "= 1\nphotos show not visible";
+    await форма(а, {}, true);
+    await дочекатись(async () => (await а.шафа())[0].photoUnseen, "фото без речі");
+    const [невидна] = await а.шафа(), невиднаВРозмові = (await а.w.Rack.ownThings())[0];
+    модель = звичайна;
+    await правити(а, невидна.id, {name: "Сорочка в чохлі"});
+    await дочекатись(async () => готова((await а.шафа())[0]), "запис за її назвою");
+    тест("На фото речі нема й назви вона не дала — річ чекає; назвала — запис робиться наново",
+         невидна.name === "Нова річ" && !невиднаВРозмові.ід && (await а.шафа())[0].name === "Сорочка в чохлі"
+         && запити.at(-1).назва === "Сорочка в чохлі", [невидна, невиднаВРозмові, await а.шафа()]);
 
     /* обрив: запис доробляється при наступному відкритті */
     модель = () => new Promise(() => {});
@@ -2585,23 +2662,12 @@ async function звіритиЗаписСвоєїРечіП(){
          && JSON.stringify((await в.w.Rack.wardrobe()).find(р => р.id === ще.річ.id).said) === JSON.stringify(ще.річ.said)
          && (await в.w.Rack.ownThings()).find(р => р.name === інша.name).hue === "темно-синій", [виправила, ще]);
     /* те саме рукою: форма показує чинний колір, нове слово заступає давнє, порожнє — знімає */
-    const рукою = async (назва, колір) => {
-      await в.гардероб();
-      const вміст = в.d.getElementById("mirror-sheet-content");
-      [...в.d.querySelectorAll('[data-ux="rack-item"]')].find(п => п.textContent.includes(інша.name)).click();
-      await чекатиНа(() => вміст.querySelector('[data-ux="rack-state"]'), "картка речі");
-      вміст.querySelector('[data-ux="rack-state"]').click();
-      await чекатиНа(() => в.d.getElementById("rack-state-form"), "форма кольору");
-      const поля = в.d.getElementById("rack-state-form").elements, був = поля.colour.value;
-      поля.name.value = назва; поля.colour.value = колір;
-      в.d.getElementById("rack-state-form").requestSubmit();
-      await чекатиНа(() => !в.d.getElementById("mirror-sheet").open, "колір записано");
-      return {був, річ: (await в.шафа()).find(р => р.id === інша.id)};
-    };
-    const зелена = await рукою(інша.name + " зелена", "зелений"), безКольору = await рукою(інша.name, "");
-    тест("Колір і назву вона міняє й у картці речі",
-         зелена.був === "темно-синій" && зелена.річ.name === інша.name + " зелена" && зелена.річ.said.colour === "зелений"
-         && безКольору.був === "зелений" && !("colour" in безКольору.річ.said) && безКольору.річ.name === інша.name, [зелена, безКольору]);
+    const рукою = async поля => ({був: await правити(в, інша.id, поля), річ: (await в.шафа()).find(р => р.id === інша.id)});
+    const зелена = await рукою({name: інша.name + " зелена", colour: "зелений"}), безКольору = await рукою({name: інша.name, colour: ""});
+    тест("Колір вона міняє й у формі «Змінити річ», поруч із назвою й видом",
+         зелена.був.colour === "темно-синій" && зелена.річ.name === інша.name + " зелена" && зелена.річ.said.colour === "зелений"
+         && безКольору.був.colour === "зелений" && !("colour" in безКольору.річ.said) && !безКольору.річ.hue
+         && безКольору.річ.said.record.warms[0] === "well", [зелена, безКольору]);
     await в.гардероб();
     const тисне = await сказати({fit: "no"}), катишки = await сказати({wear: ["pilling", "worn_heels"]});
     тест("«Ця річ тисне» в розмові лягає в запис речі, видно на плитці, картка каже, що записано",

@@ -11,16 +11,38 @@
   const herWord=p=>({...(p.fit==='no'?{fit:'no'}:{}),...(p.wear?.length?{wear:[...p.wear]}:{}),...(p.said?{said:p.said}:{})});
   const hueOf=p=>p.said?.colour||p.hue||'';
   // Записати її слово: сказане замінює давніше, про що не казала — лишається. Слідів, яких у такої речі не буває, не пишемо.
-  function setHerWord(p,{fit,wear,colour,record,name}){
+  function setHerWord(p,{fit,wear,colour,record}){
     if(fit==='no')p.fit='no';else if(fit==='yes')delete p.fit;
-    if(name)p.name=name;
-    if(colour)p.said={...p.said,colour};else if(colour===''&&p.said)delete p.said.colour;
+    if(colour)p.said={...p.said,colour};else if(colour===''){p.hue='';if(p.said)delete p.said.colour;}
     if(record)p.said={...p.said,record:{...p.said?.record,...record}};
     if(!wear)return;
     const signs=wearOf(p.slot).filter(k=>wear.includes(k));
     if(signs.length)p.wear=signs;else delete p.wear;
   }
   const herWordLine=p=>[p.fit==='no'?'Не сидить':'',...(p.wear||[]).map(k=>WEAR[k])].filter(Boolean).join(' · ');
+  /* Щоб додати річ, досить фото: чого вона не сказала (`unsaid` — 'name', 'slot'), те дає запис (`own-record.js`), а вона
+     потім править. Копії речі в чернетці, порівнянні й збережених образах звуться так само. */
+  const NAMELESS='Нова річ';
+  const PLACE_KIND={верх:'top',низ:'bottom',сукня:'dress',верхній_шар:'coat',взуття:'shoes',сумка:'bag',
+    сережки:'jewels',кольє:'jewels',браслет:'jewels',каблучка:'jewels',брошка:'jewels'};
+  function describe(d,p,said){
+    Object.assign(p,said);
+    for(const copy of [...d.outfit.sets.flat(),...d.saved.flatMap(v=>v.things),d.compare.left,d.compare.right])
+      if(copy&&copy!==p&&copy.id===p.id)Object.assign(copy,said);
+  }
+  // Що вона вже сказала сама, запис більше не дає.
+  function saidNow(p,said){
+    const left=(p.unsaid||[]).filter(k=>!said[k]);
+    if(left.length)p.unsaid=left;else delete p.unsaid;
+  }
+  function setKind(kind){return {slot:kind||'other',slotLabel:catalogOptions[kind]||''};}
+  function nameFromRecord(d,p,name,place){
+    const unsaid=p.unsaid||[],said={};
+    if(unsaid.includes('name')&&name)said.name=name.charAt(0).toUpperCase()+name.slice(1);
+    if(unsaid.includes('slot')&&place)Object.assign(said,setKind(PLACE_KIND[place]||'other'));
+    describe(d,p,said);
+    saidNow(p,said);
+  }
   // Порівняння й образи, збережені з кодом місця замість слова, читаються тією самою таблицею показу.
   const kindWord=p=>{const w=СЛОТ_НАЗВ_П[p.slotLabel]||p.slotLabel||'';return w.charAt(0).toUpperCase()+w.slice(1);};
   const makeId=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
@@ -109,8 +131,10 @@
     for(const it of cache.get(p)?.closet||[]){
       const saved=state.closet.find(q=>q.id===it.id);
       if(!saved||!wardrobeId(it))continue;
-      for(const field of ['запис','recordTry','photoUnseen'])
+      for(const field of ['запис','recordTry','photoUnseen','unsaid'])
         if(saved[field])it[field]=saved[field];else delete it[field];
+      const {name,slot,slotLabel}=saved;
+      describe(cache.get(p),it,{name,slot,slotLabel});
     }
     return state;
   }
@@ -118,7 +142,10 @@
     const d=cache.get(R.activeProfile());
     if(d)for(const line of document.querySelectorAll('[data-own-record]')){
       const it=d.closet.find(p=>p.id===line.dataset.ownRecord);
-      if(it){line.textContent=MirrorOwnRecord.status(it,d)||line.dataset.ready;станРоботи(line,MirrorOwnRecord.writing(it,d));}
+      if(it){
+        const tile=line.closest('.rack-tile');
+        if(tile){tile.querySelector(':scope>b').textContent=it.name;tile.querySelector(':scope>small').textContent=kindWord(it)||'Своя річ';}
+        line.textContent=MirrorOwnRecord.status(it,d)||line.dataset.ready;станРоботи(line,MirrorOwnRecord.writing(it,d));}
     }
   }
   const scope=()=>({profile:R.activeProfile(),screen:R.currentExtra(),mode:режимЕкрана()});
@@ -348,7 +375,8 @@
     const list=(primary[0]==='rack-add'&&target.some(q=>sameThing(q,p)))||(primary[0]==='rack-use'&&p.без_каталогу===true)?[]:[primary];
     if(!picker&&p.без_каталогу!==true)list.push(['rack-candidate','Порівняти']);
     if(inCloset&&inCloset.fit!=='no'&&wardrobeId(inCloset)&&MirrorOwnRecord.known(inCloset))list.push(['rack-ask-look','Попросити образ із цією річчю']);
-    if(inCloset)list.push(['rack-state','Посадка, колір і стан',closetValue]);
+    if(inCloset&&wardrobeId(inCloset))list.push(['rack-edit-own','Змінити назву, вид чи колір',closetValue]);
+    if(inCloset)list.push(['rack-state','Посадка й стан',closetValue]);
     list.push(inCloset?['rack-remove-own','Прибрати з гардероба',closetValue]:['rack-own','Маю цю річ']);
     return list;
   }
@@ -437,9 +465,27 @@
     field.focus();
   }
   // Підказку порожнього поля браузер каже мовою телефона; тут — словами Люстерка.
-  document.addEventListener('invalid',ev=>{const f=ev.target;if(f.closest?.('#rack-own-form,#rack-save-form')&&f.validity.valueMissing)f.setCustomValidity(f.tagName==='SELECT'?'Обери вид речі.':'Напиши назву.');},true);
-  for(const kind of ['input','change'])document.addEventListener(kind,ev=>{const f=ev.target;if(f.closest?.('#rack-own-form,#rack-save-form'))f.setCustomValidity?.('');},true);
-  function ownForm(){R.dialog('Своя річ','<form id="rack-own-form"><label>Фото<span class="rack-file">Обрати фото</span><input class="лише-читач" type="file" name="image" accept="image/*"></label><div class="rack-sampler" hidden><canvas aria-label="Вибрати відтінок на фото"></canvas><small>Торкнися фото, щоб узяти відтінок.</small></div><label>Назва<input name="name" required maxlength="110" autocomplete="off"></label><label>Вид речі<select name="slot" required><option value="">Обери вид</option>'+Object.entries(catalogOptions).map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')+'</select></label><div class="rack-fields"><label>Барва<input name="hue" maxlength="45"></label><label>Відтінок<input type="color" name="swatch" value="#796e60"><input type="hidden" name="color" value=""></label></div><small>Стилістка побачить фото, щоб описати річ.</small><button class="studio-primary" type="submit">Додати</button></form>');}
+  document.addEventListener('invalid',ev=>{const f=ev.target;if(f.closest?.('#rack-save-form,#rack-edit-form')&&f.validity.valueMissing)f.setCustomValidity('Напиши назву.');},true);
+  for(const kind of ['input','change'])document.addEventListener(kind,ev=>{const f=ev.target;if(f.closest?.('#rack-own-form,#rack-edit-form,#rack-save-form'))f.setCustomValidity?.('');},true);
+  function nameFields(p={}){
+    return '<label>Назва<input name="name" maxlength="110" autocomplete="off" value="'+e(p.name||'')+'"'+(p.name?' required':'')+'></label><label>Вид речі<select name="slot">'+(p.slot?'':'<option value="">Визначить стилістка</option>')+
+      Object.entries(catalogOptions).map(([k,n])=>'<option value="'+k+'"'+(p.slot===k?' selected':'')+'>'+n+'</option>').join('')+'</select></label>';
+  }
+  function ownForm(){
+    R.dialog('Своя річ','<form id="rack-own-form"><label>Фото<span class="rack-file">Обрати фото</span><input class="лише-читач" type="file" name="image" accept="image/*"></label><small>Досить фото: стилістка побачить його, опише річ і назве. Потім назву й вид можна змінити.</small>'+
+      '<div class="rack-sampler" hidden><canvas aria-label="Вибрати відтінок на фото"></canvas></div>'+
+      '<details class="розкривач rack-own-words"><summary>Назвати самій</summary>'+nameFields()+'<div class="rack-fields"><label>Барва<input name="hue" maxlength="45"></label><label>Відтінок<input type="color" name="swatch" value="#796e60"><input type="hidden" name="color" value=""></label></div><small>Відтінок можна взяти дотиком до фото.</small></details>'+
+      '<button class="studio-primary" type="submit">Додати</button></form>');
+  }
+  function editOwn(value){
+    const ctx=scope(),d=cache.get(ctx.profile),pos=d&&position(d,value),p=pos?.piece;
+    if(pos?.source!=='closet'||!wardrobeId(p))return false;
+    const unsaid=p.unsaid||[];
+    R.dialog('Змінити річ','<form id="rack-edit-form">'+nameFields({name:unsaid.includes('name')?'':p.name,slot:unsaid.includes('slot')?'':p.slot})+
+      '<label>Колір<input name="colour" maxlength="45" autocomplete="off" value="'+e(hueOf(p))+'"></label><small>Порожньо — такий, як на фото.</small>'+
+      '<button class="studio-primary" type="submit">Зберегти</button></form>');
+    editTargets.set($('rack-edit-form'),{ctx,d,index:pos.index,use:picker});
+  }
   document.addEventListener('input',ev=>{
     if(ev.target.matches('#rack-own-form [name=swatch]'))ev.target.form.elements.color.value=ev.target.value;
   });
@@ -654,7 +700,7 @@
     if(old.native&&!accept){R.route('образи');return;}
     return [0,1].includes(old.back)?chosen(old.side,ctx):compose(ctx);
   }
-  const saveTargets=new WeakMap(),stateTargets=new WeakMap();
+  const saveTargets=new WeakMap(),stateTargets=new WeakMap(),editTargets=new WeakMap();
   async function saveForm(selected){
     const ctx=scope(),d=await load(ctx.profile);if(!current(ctx))return;
     const s=d.outfit,side=[0,1].includes(selected)?selected:targetSide(d);
@@ -778,11 +824,12 @@
       const ctx=scope(),d=cache.get(ctx.profile),pos=d&&position(d,value);
       if(pos?.source!=='closet')return false;
       const p=pos.piece,wear=wearOf(p.slot),tick=(name,key,label,on)=>'<label><input type="checkbox" name="'+name+'" value="'+key+'"'+(on?' checked':'')+'>'+label+'</label>';
-      R.dialog('Посадка, колір і стан','<form id="rack-state-form"><label>Назва<input name="name" required maxlength="110" autocomplete="off" value="'+e(p.name)+'"></label><label>Колір<input name="colour" maxlength="45" autocomplete="off" value="'+e(hueOf(p))+'"></label><small>Якщо на фото він не такий, як насправді.</small><div class="rack-which">'+tick('fit','no','Не сидить на мені',p.fit==='no')+'</div><small>Таку річ в образи не беремо.</small>'+
+      R.dialog('Посадка й стан','<form id="rack-state-form"><p>'+e(p.name)+'</p><div class="rack-which">'+tick('fit','no','Не сидить на мені',p.fit==='no')+'</div><small>Таку річ в образи не беремо.</small>'+
         (wear.length?'<div role="group" aria-label="Сліди носіння"><p>Сліди носіння</p><div class="rack-which">'+wear.map(k=>tick('wear',k,WEAR[k],p.wear?.includes(k))).join('')+'</div></div>':'')+
         '<button class="studio-primary" type="submit">Зберегти</button></form>');
       stateTargets.set($('rack-state-form'),{ctx,d,index:pos.index,use:picker});
     },
+    'rack-edit-own':editOwn,
     'rack-remove-own':value=>{
       const d=cache.get(R.activeProfile()),pos=d&&position(d,value);
       if(pos?.source!=='closet')return false;
@@ -840,9 +887,31 @@
     once(async()=>{
       if(!target||!current(target.ctx))return;
       await change(d=>{
-        const p=d.closet[target.index],[name,colour]=['name','colour'].map(k=>String(fd.get(k)||'').trim());
-        setHerWord(p,{fit:fd.get('fit')==='no'?'no':'yes',wear:fd.getAll('wear'),name,...(colour!==hueOf(p)?{colour}:{})});
+        setHerWord(d.closet[target.index],{fit:fd.get('fit')==='no'?'no':'yes',wear:fd.getAll('wear')});
       },target.ctx.profile,target.d);
+      if(!current(target.ctx)||$('mirror-sheet').open&&!form.isConnected)return;
+      R.close();
+      if(target.ctx.screen==='wardrobe')await closet(target.use,target.ctx);else R.say('Записано.');
+    })();
+  });
+  document.addEventListener('submit',ev=>{
+    if(ev.target.id!=='rack-edit-form')return;ev.preventDefault();
+    const form=ev.target,fd=new FormData(form),target=editTargets.get(form),name=String(fd.get('name')).trim(),slot=fd.get('slot');
+    once(async()=>{
+      if(!target||!current(target.ctx))return;
+      await change(d=>{
+        const p=d.closet[target.index];
+        // Запис робився без її слова, а на фото речі не видно: тепер її слово є, тож запис — наново.
+        if(p.photoUnseen&&name&&name!==p.name)for(const k of ['запис','recordTry','photoUnseen'])delete p[k];
+        const was=p.slot;
+        describe(d,p,{...(name?{name}:{}),...(slot?setKind(slot):{})});
+        // Вид, обраний рукою, новіший за вид, який вона виправила в розмові.
+        if(slot&&slot!==was)delete p.said?.record?.kind;
+        const colour=String(fd.get('colour')||'').trim();
+        setHerWord(p,{wear:p.wear||[],...(colour!==hueOf(p)?{colour}:{})});
+        saidNow(p,{name,slot});
+      },target.ctx.profile,target.d);
+      void MirrorOwnRecord.wake();
       if(!current(target.ctx)||$('mirror-sheet').open&&!form.isConnected)return;
       R.close();
       if(target.ctx.screen==='wardrobe')await closet(target.use,target.ctx);else R.say('Записано.');
@@ -851,7 +920,8 @@
   document.addEventListener('submit',ev=>{
     if(!['rack-own-form','rack-save-form'].includes(ev.target.id))return;ev.preventDefault();const form=ev.target,fd=new FormData(form),ctx=scope(),pid=ctx.profile,use=picker,occasion=R.pair.occasionLabel();
     const name=String(fd.get('name')).trim();
-    if(!name){formError(form.elements.namedItem('name'),'Введи назву.');return;}
+    if(!name&&form.id==='rack-save-form'){formError(form.elements.namedItem('name'),'Введи назву.');return;}
+    if(!name&&!fd.get('image')?.size){formError(form.elements.image,'Додай фото або назви річ.');return;}
     const submit=form.querySelector('button[type=submit],button:not([type])');if(submit)submit.disabled=true;
     once(async()=>{
       if(form.id==='rack-own-form'){
@@ -862,7 +932,8 @@
           if(current(ctx)&&form.isConnected)formError(form.elements.image,'Фото не прочиталось. Спробуй інше.');
           return;
         }
-        const p={id:'own-'+makeId(),name,image,shop:'',price:null,slot:fd.get('slot'),slotLabel:catalogOptions[fd.get('slot')],color:fd.get('color'),hue:String(fd.get('hue')||'').trim(),url:'',material:''};
+        const slot=fd.get('slot'),unsaid=[...(name?[]:['name']),...(slot?[]:['slot'])];
+        const p={id:'own-'+makeId(),name:name||NAMELESS,image,shop:'',price:null,...setKind(slot),color:fd.get('color'),hue:String(fd.get('hue')||'').trim(),url:'',material:'',...(unsaid.length?{unsaid}:{})};
         await change(d=>{d.closet.unshift(p);d.describeNotice=true;},pid);
         void MirrorOwnRecord.wake();
         // Поки фото читалось, вона могла закрити форму чи відкрити наступну: річ уже її, а відкритого не чіпаємо.
@@ -965,13 +1036,17 @@
         ...(row&&(row.catalog||MirrorOwnRecord.known(it))?{ід:'h'+(n+1),kind:it.slot,запис:row}:{})};
     });
   }
-  // «Ця спідниця тисне», сказане в розмові, — те саме, що форма «Посадка, колір і стан». Повертає річ, як її записано, а
+  // «Ця спідниця тисне», сказане в розмові, — те саме, що форми «Посадка й стан» і «Змінити річ». Повертає річ, як її записано, а
   // null — речі за номером уже нема чи нема що записати.
   async function markThing(id,said){
     const ctx=scope(),thing=(await ownThings()).find(p=>p.ід===id);
     if(!thing||!['fit','wear','colour','record','name'].some(k=>said[k]))return null;
     const same=p=>p.id===thing.запис.id;
-    const d=await change(d=>setHerWord(d.closet.find(same),said),ctx.profile);
+    const d=await change(d=>{
+      const p=d.closet.find(same);
+      if(said.name){describe(d,p,{name:said.name});saidNow(p,{name:said.name});}
+      setHerWord(p,said);
+    },ctx.profile);
     if(current(ctx)&&ctx.screen==='wardrobe'&&!$('mirror-sheet').open)await closet(picker,ctx);
     const p=d.closet.find(same);
     return {name:p.name,...(said.fit?{fit:p.fit||'yes'}:{}),...(said.wear?{wear:p.wear||[],signs:(p.wear||[]).map(k=>WEAR[k].toLowerCase())}:{}),
@@ -1092,7 +1167,7 @@
     return result;
   }
   window.Rack={found,showFound,leaveReplacement,manualLooks,openManual,purpose:()=>picker,resetScreen,ownThings,markThing,chatActions,runAction,library,repaintArtwork,wardrobe,ownImage,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
-  MirrorOwnRecord.start({profile:R.activeProfile,ready:R.modelReady,own:wardrobeId,show:showRecords,
+  MirrorOwnRecord.start({profile:R.activeProfile,ready:R.modelReady,own:wardrobeId,show:showRecords,named:nameFromRecord,
     read:p=>storage(p).then(d=>takeRecords(p,d)),write:(p,edit)=>storage(p,edit,true).then(d=>takeRecords(p,d))});
 
 })();
