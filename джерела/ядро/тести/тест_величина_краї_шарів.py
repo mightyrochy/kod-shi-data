@@ -170,7 +170,8 @@ class КраїШарів(TestCase):
                 self.assertEqual(len([з for з in вирок.заяви if з.правило in _ПРАВИЛА]), заяв)
 
     def test_рівень_на_тілі_судить_без_сантиметрів(self):
-        """Той самий рівень — зауваження; рівні через один — помітна різниця; сусідні — невідомо, бо між ними долоня."""
+        """Той самий рівень — зауваження; рівні через один — помітна різниця; між сусідніми — долоня корпусу, тож м'яке
+        «близько» без замін; два сусідні слова — край між ними; «не знаю» — лише коли запис довжини не каже."""
         def стан(пальто, подол, вид="dress", **як):
             місце = "сукня" if вид == "dress" else "низ"
             речі = [_р("п", f"place outer layer | kind coat | hem {пальто} | closure front single-breasted"),
@@ -188,8 +189,15 @@ class КраїШарів(TestCase):
         self.assertEqual(стан(литка, литка, "trousers"), ({"стан": "нема_чого"}, []))
         self.assertEqual(стан(стегна, литка), (суджено, []))
         self.assertEqual(стан("floor", литка), (суджено, []))
-        self.assertEqual(стан(коліно, "below knee"),
-                         ({"стан": "немає_входу", "поле": "точніші мірки подолів"}, []))
+        майже = [(_БЛИЗЬКО, {"gap": "close", "outer_can_be_shortened": "no"}, ("п", "с"))]
+        for пальто, подол in ((коліно, "below knee"), ("below knee", коліно), ("ankle", "below calf"),
+                              ("mid-thigh", "mid-thigh / above knee"), ("knee / below knee", "below knee / widest calf")):
+            with self.subTest(пальто=пальто, подол=подол):
+                self.assertEqual(стан(пальто, подол), (суджено, майже))
+        self.assertEqual(стан("mid-thigh / above knee", коліно), (суджено, []))    # півтора щабля — уже видно різницю
+        # подол, нижчий за застебнуте пальто, визирає; вищий схований
+        self.assertEqual(стан(коліно, "below knee", смуга="cold"), (суджено, майже))
+        self.assertEqual(стан("below knee", коліно, unbuttoned="no"), (суджено, []))
         self.assertEqual(стан("?", коліно), ({"стан": "немає_входу", "поле": "довжина виробу"}, []))
         невидимо = {"стан": "немає_входу", "поле": "видимість обох подолів"}
         self.assertEqual(стан(литка, литка, смуга="cold"), (невидимо, []))
@@ -237,9 +245,24 @@ class КраїШарів(TestCase):
         self.assertEqual(заяви(річ("jacket", "knee"), піджак), ([], "суджено"))
         self.assertEqual(заяви(річ("jacket", "knee", "elbow"), піджак), ([(код, "sleeve")], "суджено"))
         self.assertEqual(заяви(річ("jacket", "knee", "sleeveless"), піджак), ([], "суджено"))
-        self.assertEqual(заяви(річ("jacket", стегна), піджак), ([], "немає_входу"))
+        self.assertEqual(заяви(річ("jacket", стегна), піджак), ([], "суджено"))    # обидва до стегон: не визирає
         self.assertEqual(заяви(коротка, річ("cardigan", стегна)), ([], "нема_чого"))
-        self.assertEqual(заяви(річ("cardigan", талія), піджак), ([], "немає_входу"))   # порядок невідомий
+        self.assertEqual(заяви(річ("cardigan", талія), піджак), ([], "нема_чого"))    # пальта над жакетом нема
+
+    def test_хто_поверх_кого(self):
+        """K-OUT-05: пальто — поверх куртки, куртка — поверх жакета; верх комплекту — під окремою річчю того самого щабля."""
+        костюм = "place set | kind matching set\n+\nplace outer layer | kind {}\n+\nplace bottom | kind trousers"
+        for верх, під, зовні in (("coat", "jacket", "а"), ("puffer", "bomber", "а"), ("jacket", "blazer", "а"),
+                                 ("jacket", "blazer / jacket", None), ("coat", "blazer / jacket", "а"),
+                                 ("jacket", "denim jacket", None), ("coat", "trench", None), ("cardigan", "blazer", None)):
+            for окремо in (True, False):
+                а = _р("а", f"place outer layer | kind {верх}")
+                б = _р("б", f"place outer layer | kind {під}" if окремо else костюм.format(під))
+                шари = [ш for ш in краї_шарів.шари((б, а), {}) if ш.слот == "верхній_шар"]
+                порядок = краї_шарів._порядок(шари)
+                очікуємо = "а" if not окремо and верх in ("jacket", "coat") else зовні
+                with self.subTest(верх=верх, під=під, окремо=окремо):
+                    self.assertEqual(порядок and порядок[0].ід, очікуємо)
 
     def test_щабель_high_hip_проти_hip_жакет_не_визирає(self):
         """Куртка біля кісток таза над жакетом по стегнах — щабель, узятий на око: не знаємо, не кажемо."""
