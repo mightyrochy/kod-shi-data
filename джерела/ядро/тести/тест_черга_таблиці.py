@@ -9,6 +9,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from фід_фото import ПАРАМ_ГАЛЕРЕЇ  # noqa: E402
 
@@ -105,6 +106,7 @@ class Черга(unittest.TestCase):
         self.assertEqual((підсумок.записано, self.запити), (["ціла@shop.ua"], [["Чоботи ціла"]]))
         self.assertEqual(self.стан(каталог[0]), (Ч.ЧЕКАЄ_ФОТО, Ч.НЕ_ВІДКРИЛОСЬ))
         self.assertEqual([self.стан(р)[0] for р in (річ("зникла", "нова-1"), каталог[1])], [Ч.НОВА, Ч.НОВА])
+        self.assertEqual(self.стан(річ("зникла", "зникла-1"))[0], Ч.НОВА, "крамниця прибрала те, що не відкрилось")
 
     def test_чужа_річ_на_всіх_фото_чекає_фото_хоч_би_скільки_їх_було(self):
         багато = річ("а", *map(str, range(12)))
@@ -231,6 +233,26 @@ class Каталог(unittest.TestCase):
         self.assertEqual(Ч._стан(чужа, None, None, None), (Ч.НЕ_ПІДЛЯГАЄ, Ч.НЕ_ЇЇ_КАНАЛ))
         self.assertIsNone(Ч.колір_варіанта({**рядок, "колір_назва_джерело": "фото"}))
 
+    def test_із_самих_дрібних_фото_запису_не_роблять(self):
+        мала, більша = "https://s.ua/300.jpg", "https://s.ua/нова.jpg"
+        for фото, стан in (([мала], (Ч.ЧЕКАЄ_ФОТО, Ч.ФОТО_ДРІБНЕ)), ([мала, більша], (Ч.НОВА, None))):
+            р, = Ч.речі_каталогу([{"id": "1", "фото": фото}], [{"id": "1", "назва": "Сукня"}], {}, frozenset([мала]))
+            self.assertEqual(Ч._стан(р, None, None, None), стан)
+
+    def test_маніфест_дає_вміст_і_дрібні_кадри(self):
+        with tempfile.TemporaryDirectory() as тека:
+            шлях = Path(тека) / "м.gz"
+            кадри = {"велике": [200, 800, 1200, "а"], "дрібне": [200, 300, 400, "б"], "не міряне": [403, 0, 0, ""]}
+            шлях.write_bytes(gzip.compress(json.dumps({"поля": ["статус", "ш", "в", "sha256"], "кадри": кадри}).encode()))
+            self.assertEqual(Ч.міряні_кадри(шлях), ({"велике": "а", "дрібне": "б"}, {"дрібне"}))
+
+    def test_ціна_наявних_окремо_галерея_один_запит(self):
+        г = галерея("Синій", "Білий")
+        каталог = [*(річ(н) for н in range(6)), річ("нема", є=False), з_галереї("с", "Синій", г), з_галереї("б", "Білий", г)]
+        _, наявні, уся = Ч.ціна(каталог, каталог, 8)
+        self.assertIn("речей 8, запитів 3 без повторних (галерей 1)", наявні)
+        self.assertIn("речей 9, запитів 3 без повторних (галерей 1)", уся)
+
 
 class Виклик(unittest.TestCase):
     def test_відповідь_ліміт_і_збій(self):
@@ -242,6 +264,27 @@ class Виклик(unittest.TestCase):
                 В.відповідь_моделі(рядок(is_error=True, api_error_status=код, result="ні"))
         with self.assertRaises(OSError):
             В.відповідь_моделі(рядок(is_error=True, api_error_status=500, result="ні"))
+
+    def test_межа_спиняє_перед_наступним_запитом(self):
+        def відповідь(**ліміт):
+            події = ({"type": "rate_limit_event", "rate_limit_info": ліміт}, {"type": "result", "result": "= 1", "total_cost_usd": 0.1})
+            return "\n".join(map(json.dumps, події))
+        тиждень = {"unifiedWindows": {"seven_day": {"utilization": 0.6}}}
+        for лічильник, ліміт in ((В.Лічильник(), {"isUsingOverage": True}), (В.Лічильник(тиждень=0.6), тиждень), (В.Лічильник(хвилин=0), {})):
+            with mock.patch.object(В, "ЛІЧИЛЬНИК", лічильник):
+                self.assertEqual(В.відповідь_моделі(відповідь(**ліміт)), "= 1")
+                self.assertEqual((лічильник.запитів, лічильник.доларів), (1, 0.1))
+                with self.assertRaises(В.КрокСпинився):
+                    В.спитати("", [])
+        with mock.patch.object(В, "ЛІЧИЛЬНИК", В.Лічильник(тиждень=0.7)):
+            В.відповідь_моделі(відповідь(**тиждень))
+            В.ЛІЧИЛЬНИК.перевірити()
+
+    def test_обірване_фото_беремо_ще_раз_а_зникле_ні(self):
+        for збій, разів in ((OSError("обрив"), 2), (В.ФотоНеВідкрилось("а"), 1)):
+            with mock.patch.object(В, "_завантажити", side_effect=збій) as взяти, self.assertRaises(type(збій)):
+                В.завантажити("https://s.ua/1.jpg")
+            self.assertEqual(взяти.call_count, разів)
 
 
 if __name__ == "__main__":

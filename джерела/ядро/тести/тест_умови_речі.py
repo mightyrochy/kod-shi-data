@@ -53,7 +53,9 @@ class Словник(unittest.TestCase):
 
     def test_усе_крім_одного_місця_картка_каже_винятком(self):
         решта = [місце for місце in слова("place") if місце != "shoes"]
-        self.assertEqual(слова_умов.умова({"place": решта, "colours.family": ["black"]}), "чорний, усюди, крім: взуття")
+        for місця in (решта, [місце for місце in решта if місце != "set"]):
+            self.assertEqual(слова_умов.умова({"place": місця, "colours.family": ["black"]}),
+                             "чорний, усюди, крім: взуття")
         self.assertEqual(слова_умов.умова({"place": ["shoes"], "colours.family": ["black"]}), "взуття, чорний")
 
     def test_обсяг_усієї_речі_одним_словом(self):
@@ -140,6 +142,20 @@ class Прохання(unittest.TestCase):
         self.assertIs(порушує(костюм, "речі", {"colours.family": ["black"]}), ТАК)
         двійка = річ("place set | kind matching set\n+\nplace top | kind blouse\n+\nplace bottom | kind trousers")
         self.assertIs(порушує(двійка, "речі", {"kind": ["trousers", "trouser suit"]}), ТАК)
+
+    def test_комплект_поруч_з_іншими_місцями(self):
+        """«Нічого коротшого за коліно»: модель то додає до сукні й низу комплект, то ні, а піджак — не спідниця."""
+        короткі = СЛОВНИК["hem"][:СЛОВНИК["hem"].index("knee")]
+
+        def костюм(довжина):
+            return річ("place set | kind skirt suit\n+\nplace outer layer | kind blazer | hem hip bones\n+\n"
+                       "place bottom | kind skirt | hem " + довжина)
+        for комплект in ([], ["set"]):
+            відмова = {"place": ["dress", "bottom", *комплект], "hem": короткі}
+            self.assertIs(порушує(костюм("below knee"), "речі", відмова), НІ, комплект)
+            self.assertIs(порушує(костюм("mid-thigh"), "речі", відмова), ТАК, комплект)
+        for вид in (["skirt"], ["skirt", "skirt suit"]):
+            self.assertIs(порушує(костюм("below knee"), "речі", {"kind": вид, "hem": короткі}), НІ, вид)
 
     def test_паєтки_й_мереживо_тканиною_чи_оздобою(self):
         оздоба = річ("place bottom | kind skirt\nmaterial satin or silk; where outside\ndetails sequins; where waist; seen так")
