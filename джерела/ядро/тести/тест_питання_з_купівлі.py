@@ -103,6 +103,8 @@ class РічВОбраз(unittest.TestCase):
         інша = {**_товар("sku-1", 1800, "сірий", "new"), "url": "https://fixture.invalid/other"}
         with self.assertRaisesRegex(читач.Хибне, "another variant"):
             self._готова([інша])
+        with self.assertRaisesRegex(читач.Хибне, "has not read this thing yet"):
+            self._готова([])
 
 
 if __name__ == "__main__":
