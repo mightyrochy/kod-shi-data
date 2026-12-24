@@ -7,6 +7,9 @@ const ВИДИ_ЗБОЮ_РУКИ_П = {hand_off_schema: 'hand_off_schema', hand_
 const ШАБЛОНИ_БРАКУ_ВИДУ_П = {shoes: 'hand_missing_shoes', bag: 'hand_missing_bag', outerwear: 'hand_missing_outerwear',
   headwear: 'hand_missing_headwear', scarf: 'hand_missing_scarf', gloves: 'hand_missing_gloves',
   tights: 'hand_missing_tights', necklace: 'hand_missing_necklace', jewelry: 'hand_missing_jewelry'};
+/* Види, за яких повтор дасть те саме: гроші, добова межа, відхилений запит, доступ. Скільки разів повторює сам
+   планувальник (`повторів`), тут не важить: недоступна модель за хвилину відповідає. */
+const НЕ_ДЛЯ_ПОВТОРУ_П = new Set(['кредити', 'ліміт_доби', 'вхід', 'доступ']);
 function відмоваРукиДляЕкранаП(збій){
   const причина = збій.що || збій.чому || збій.вид;
   const бракує = збій.дані && збій.дані.бракує;
@@ -20,7 +23,7 @@ function відмоваРукиДляЕкранаП(збій){
     ? збій.вид : видЗбоюЗПричиниП(причина);
   const шаблонРуки = збій.вид ? ВИДИ_ЗБОЮ_РУКИ_П[збій.вид] || 'hand_step_failed' : 'hand_unfinished';
   return {причина, шаблон: ШАБЛОН_ЗБОЮ_МОДЕЛІ_П[модель] || шаблонРуки,
-          можнаПовторити: !модель || ВИДИ_ЗБОЮ_МОДЕЛІ_П[модель].повторів > 0};
+          можнаПовторити: !НЕ_ДЛЯ_ПОВТОРУ_П.has(модель)};
 }
 function збійРукиП(вид, відоме){
   if (ВИДИ_ЗБОЮ_РУКИ_П[вид] !== вид) throw new Error('hand_fallback_unknown_kind: ' + вид);
