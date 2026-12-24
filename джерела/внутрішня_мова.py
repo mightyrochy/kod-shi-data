@@ -929,6 +929,8 @@ def _опис_keep_by():
                                   "her eyes are grey and a grey neutral repeats them. It is the nearest colour family "
                                   "that does stand out, measured from the feature in values.feature, within the "
                                   "colours that suit her",
+    "palette_accent_away_from_face": "the accent is not among the colours that suit her face best: she wears it farther "
+                                     "from the face",
     "palette_accent_her_word": "she named the accent colour herself",
     "palette_accent_muted_low_contrast": "the accent is muted because the light-dark contrast of her features is low",
     "palette_accent_muted_opposite": "the accent is muted because the base is already a strong colour of a far "

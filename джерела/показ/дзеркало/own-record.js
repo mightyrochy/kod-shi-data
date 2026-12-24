@@ -37,7 +37,7 @@
     await save(profile,p.id,(it,d)=>{link.named(d,it,answer.назви?.[p.id],answer.місця?.[p.id]);it.запис=written;delete it.recordTry;if(unseen)it.photoUnseen=true;else delete it.photoUnseen;});
   }
   const save=(profile,id,edit)=>link.write(profile,d=>{
-    const it=d.closet.find(p=>p.id===id);
+    const it=link.things(d).find(p=>p.id===id);
     if(!it||!waits(it))return false;
     edit(it,d);
   });
@@ -45,7 +45,7 @@
   function later(ms){clearTimeout(timer);timer=setTimeout(wake,Math.min(ms,PAUSES.at(-1)));}
   async function drain(profile){
     while(profile===link.profile()){
-      const d=await link.read(profile),queue=d.describeNotice?d.closet.filter(waits):[];
+      const d=await link.read(profile),queue=d.describeNotice?link.things(d).filter(waits):[];
       if(!queue.length)return;
       if(!link.ready()){resting=true;later(REST);return;}
       const p=queue.find(due);
@@ -71,7 +71,7 @@
       while(again){
         again=false;
         const profile=link.profile(),d=await link.read(profile);
-        if(d.describeNotice&&d.closet.some(waits))await exclusive(profile,()=>drain(profile));
+        if(d.describeNotice&&link.things(d).some(waits))await exclusive(profile,()=>drain(profile));
       }
     }catch(err){console.warn('own record · queue · '+(err?.message||err));}
     finally{running=false;link.show();}

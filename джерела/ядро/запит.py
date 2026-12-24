@@ -26,7 +26,7 @@ from .розмір_частин import МіраЧастин
 from .величини import ПРО_ВИБІР, _вдягнено
 from .величини.метали import ТОН_ЇЇ_МЕТАЛУ, тони_металу
 from .величини.палітра import повторює
-from .величини.схема import ЇЇ_АВТОРИ
+from .величини.схема import ЇЇ_АВТОРИ, її_обране
 from .її_барви import її_риси
 
 НАРЯД = None
@@ -1081,16 +1081,19 @@ def _номери_заяви(значення, адреси):
     return значення
 
 
-def _для_ремонту(з):
-    """Чи йде заява в ремонт і вибір: опора — завжди, зауваження — коли на нього можна відповісти складом. Решту каже
-    картка; числа й поради на примірку, для яких у неї ще нема слів, лишаються тут, щоб не зникли зовсім."""
-    from .суд import відповідають_складом, розділ_заяви
+def _для_ремонту(з, обране=()):
+    """Чи йде заява в ремонт і вибір: опора — завжди, зауваження — коли на нього можна відповісти складом. З решти
+    невідоме й опис складеного (`суд.лише_для_опису`) сюди не йдуть, а підказка — лише та, якої не скаже картка, чи про
+    палітру, яку обрала вона сама."""
+    from .суд import відповідають_складом, лише_для_опису, розділ_заяви
 
-    return bool(з.значення.get("опора") or відповідають_складом(з)
-                or розділ_заяви(з) != "без_входу" and not слова_знахідки(з.код, з.значення["факти"]))
+    if з.значення.get("опора") or відповідають_складом(з):
+        return True
+    return not (розділ_заяви(з) == "без_входу" or лише_для_опису(з, обране)
+                or слова_знахідки(з.код, з.значення["факти"]))
 
 
-def _заяви(вирок, адреси, *, опис=False):
+def _заяви(вирок, адреси, *, опис=False, обране=()):
     """Кодує факти тільки з вироку цього складу: (зауваження, опори). Опис дістає всі зауваження, ремонт і вибір — ті, що
     `_для_ремонту`.
 
@@ -1098,7 +1101,7 @@ def _заяви(вирок, адреси, *, опис=False):
     заяви, опори = [], []
     for з in вирок.заяви:
         д = з.значення
-        if not (опис or _для_ремонту(з)):
+        if not (опис or _для_ремонту(з, обране)):
             continue
         факти = силует.факти_опису(з.код, д["факти"]) if опис else д["факти"]
         запис = {"id": з.ід, "code": з.код, "values": _номери_заяви(факти, адреси), "items": з.речі,
@@ -1117,11 +1120,11 @@ def _заяви(вирок, адреси, *, опис=False):
     return заяви, опори
 
 
-def _образ(образ, вирок, *, опис):
+def _образ(образ, вирок, *, опис, обране=()):
     """Подає вирок поточного складу і залишає попередній підпис поза описом."""
     речі = (*образ.речі, *(образ.додатки or ()))
     адреси = {**{р["н"]: р["н"] for р in речі}, **{р["ід"]: р["н"] for р in речі}}
-    зауваження, опори = _заяви(вирок, адреси, опис=опис)
+    зауваження, опори = _заяви(вирок, адреси, опис=опис, обране=обране)
     вихід = {"id": образ.номер, "items": вирок.склад, "findings": зауваження,
              "your_declared": [{к: в for к, в in (("item", х["річ"]), ("finding", х["заява"]), ("why", х["чому_en"]))
                                 if в is not None} for х in образ.свідомі]}
@@ -1752,7 +1755,8 @@ def запит(вид, пул, ситуація, профіль, *, образи
         тіло["needed"] = _потреби_запиту(пул)
     коди = []
     if образи:
-        тіло["verdict"] = [_образ(о, вироки[о.ід], опис=вид == "опис") for о in образи]
+        обране = її_обране(ситуація)
+        тіло["verdict"] = [_образ(о, вироки[о.ід], опис=вид == "опис", обране=обране) for о in образи]
         передано = {з["id"] for о in тіло["verdict"] for з in (*о["findings"], *о.get("supports", ()))}
         коди.extend(код for о in образи for з in вироки[о.ід].заяви if з.ід in передано
                     for код in (з.код, *з.поради))
@@ -2156,6 +2160,12 @@ def кадри_чату(сторони):
                  for ід, сторона in сторони.items())
 
 
+_ПОЛЕ_ПОШУКУ = (
+    "the shop search field, not the chat: these words ask to find this item in the shops now. Request find_item even when "
+    "they are only a name of a thing. They are not about her day: record nothing of them and ask nothing about her plans. When "
+    "they name no kind of item, request nothing and ask in one short sentence what kind of item to look for")
+
+
 def запит_розмови(ситуація, репліки, *, модель=None, спроба=1, повтор=None, зведення=None, від=0, інструменти=None,
                   попередня_відповідь=None, людина=None, результат=None):
     """Запит розмови — один на її репліку (наряд Розмова-одне-розуміння; Ч1 його кличе, Ч4 будує): розмова, записане
@@ -2216,6 +2226,9 @@ def запит_розмови(ситуація, репліки, *, модель=
             "still_unknown": теми_поради.для_моделі(ситуація),
             "conversation": [{**репліка(від + і, р), **_контекст_репліки(р)}
                              for і, р in enumerate(репліки[від:])]}
+    if результат is None and інструменти.get("поле_пошуку"):
+        # при самій репліці: серед правил модель цього не бачила й на «спідниця» розпитувала про день (#5653)
+        тіло["conversation"][-1]["typed_into"] = _ПОЛЕ_ПОШУКУ
     if any(р.get("довідка") or р.get("результат") for р in репліки[від:]):
         правила.append("Use context_only and result for references, never as day requirements or new actions. "
                        "Trust result.done over intentions. Only numbered words can supply facts.")
@@ -2263,11 +2276,13 @@ def запит_розмови(ситуація, репліки, *, модель=
             "look_totals is what the priced items of each look cost together, in hryvnias, and price is what an item costs. Her "
             "question about money (how much it is, how much without the coat, what costs most) you answer yourself with the "
             "sum: need none, no tool. Never send her to the card to look it up or to count.")
-    if результат is None and any(р.get("only") == "new_looks" for р in переліки.get("looks_on_screen", ())):
+    її_опори = {р.get("only") for р in переліки.get("looks_on_screen", ())} & set(договір_розмови.ЇЇ_ОПОРА)
+    if результат is None and її_опори:
         правила.append(
-            "An item of looks_on_screen with only new_looks is hers and the looks are made around it: change_look cannot take "
-            "it out or change it. When she wants something else instead of it, that is new looks: need build, no tool, "
-            "named_items without it, what she wants instead in wishes; say in reply that you put new looks together.")
+            "An item of looks_on_screen with new_looks in only is hers and the looks are made around it: change_look cannot "
+            "swap it" + ("; action remove takes it off this look when only is remove_or_new_looks" if договір_розмови.ЇЇ_ЗНІМНА in її_опори
+                         else " or take it out") + ". When she wants something else instead of it, that is new looks: need "
+            "build, no tool, named_items without it, what she wants instead in wishes; say in reply that you put new looks together.")
     if результат is None and any("price" not in р for р in переліки.get("looks_on_screen", ())):
         правила.append(
             "An item of looks_on_screen without price has no shop: it is described for the look, or it is hers. Asked what it "
@@ -2294,12 +2309,6 @@ def запит_розмови(ситуація, репліки, *, модель=
     if (результат or {}).get("tool") == "find_item" and інструменти.get("поле_пошуку"):
         правила.append("She is on the shop search page: the found items stand right under your answer, and those beyond the "
                        "cards open there with the button «Ще речі»; the button «Відкрити знайдені речі» is not on this page.")
-    if результат is None and інструменти.get("поле_пошуку"):
-        правила.append(
-            "She typed her latest message into the shop search field: it is a request to find this item in the shops now, so "
-            "request find_item, even when it is only a name of a thing. It is not about her day: record nothing of it in "
-            "named_items, wishes, refusals or facts, and ask nothing about her plans. When it names no kind of item, request "
-            "nothing and ask in one short sentence what kind of item to look for.")
     if товари_розмови(репліки[від:]):
         правила.append(
             "found_items in her message are the exact shop items she attached to it, in the order her words name them. "
