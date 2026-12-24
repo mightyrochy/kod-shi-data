@@ -948,6 +948,11 @@ async function звіритиПорадуРучногоОбразу(){
       ізТоваром.outfit.sets[0].some(р=>р.id===товар.id&&р.без_каталогу!==true)&&
       !ізТоваром.outfit.sets[0].some(р=>р.name==="Парасоля")&&/1\s200 ₴/.test(extra.textContent)&&
       !extra.textContent.includes("без ціни"),extra.textContent);
+    const безСукні=await стан();
+    await w.писатиКв(ключ,{...безСукні,closet:безСукні.closet.filter(р=>р.id!==сукня.id)});
+    await Rack.openManual("manual:"+образ.id);
+    тест("Прибрана з гардероба своя річ названа прибраною, а не річчю без ціни",
+      extra.textContent.includes("уже нема в гардеробі: 1")&&!extra.textContent.includes("без ціни"),extra.textContent);
     тест("Ручний образ без винятків",!помилки.length,помилки);
   }finally{дом.window.close();}
 }
@@ -1489,6 +1494,12 @@ async function звіритиОднеРозуміння(){
       await сказати("Саме крига на дорозі.", {reply: "Добре.", need: "case", facts: {surface: {value: "ice", quote: "крига"}}});
       тест("наступний запис поверхні знімає її невдалий рядок", !стан().к.не_прийнято?.length
            && !виразКартки().some(р => р.querySelector("span")?.textContent === "Не записано"), стан().к);
+      w.eval("написРозмовиП('поправити')");
+      const підказка = $("чат-стан").textContent;
+      w.eval("MirrorRoom.pair.stage('mirror')");
+      тест("«Скажи, що не так» не йде за нею на інший екран", /що не так/.test(підказка) && !$("чат-стан").textContent,
+           {підказка, далі: $("чат-стан").textContent});
+      w.eval("MirrorRoom.pair.stage('understood')");
     };
     if (ЛИШЕ_НЕ_ЗАПИСАНО){
       await звіритиНеЗаписано();
@@ -3440,6 +3451,18 @@ async function звіритиДавнюПлиткуОбразу(){
       && JSON.stringify(порожнійКеш.відповідь)===JSON.stringify({tool:"looks",done:true,відкрито:true,looks:[ід]}),порожнійКеш);
     await б.w.eval("оновитиБібліотеку();");
     б.w.eval("П=null;");
+    const дати = await а.w.eval(`(async () => {
+      const день = new Date(); день.setHours(9, 5, 0, 0);
+      const один = {П: {картки: [{речі: []}]}, випадок: 'Робота · дощ'};
+      const було = усіОбрази;
+      const з = async (...час) => { усіОбрази = async () => час.map((ч, i) => ({...один, ключ: 'к' + i, час: ч}));
+        return (await прочитатиБібліотекуП()).плитки.map(пл => пл.дата); };
+      const вечір = new Date(день); вечір.setHours(18, 40);
+      try{ return {дві: await з(день.toISOString(), вечір.toISOString()), одна: await з(день.toISOString())}; }
+      finally{ усіОбрази = було; }
+    })()`);
+    тест("Дві збірки одного дня й нагоди розрізняє час; одній час не потрібен",
+      дати.дві[0].endsWith(", 18:40") && дати.дві[1].endsWith(", 09:05") && !дати.одна[0].includes(":"), дати);
     const плитка = б.d.getElementById("біб-образ-1");
     const заміна = await а.w.eval(`
       перекладачкаКарткиЯдраП=()=>false;
