@@ -62,8 +62,10 @@ _ЛИШЕ_ПЕРЕЛІЧЕНЕ = ("She wears every listed item, and the clothes,
                     "only the listed ones. From photo 1 stay her glasses, her rings, and what covers a part of the "
                     "body for which nothing is listed. Her hands change only to hold a listed bag or umbrella or to "
                     "wear listed gloves.")
-_ВИДНО_ВСЕ = ("Where \"how_to_wear\" says nothing about it, an outer layer over other listed clothes is open, its fronts "
-              "hang apart and the clothes under it are seen; a hood is down.")
+# Порада «застебни» лишається словами картки, а картинка показує весь образ (слово власника 24.12: «розкрити верхній одяг, бо
+# під ним не видно половину образу»).
+_ВИДНО_ВСЕ = ("An outer layer over other listed clothes is always open on the picture, its fronts apart and the "
+              "clothes under it seen, even where \"how_to_wear\" says to fasten, belt or wrap it; a hood is down.")
 _ЇЇ_РІЧ = "draw exactly this one"
 _КРАЙ = ("where the lower edge of the item is on the body", "end the item exactly there on her")
 ПРИМІРЯННЯ = _ЗП.Оголошення(
