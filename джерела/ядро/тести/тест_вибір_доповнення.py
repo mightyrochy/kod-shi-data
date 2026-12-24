@@ -141,7 +141,8 @@ class ВибірДоповнення(TestCase):
             self.assertEqual(поля.keys() & {"additions", "addition_choices"}, set())
         for о in self._тіло(ремонт[0])["verdict"]:
             група, = о["repair_additions"]
-            self.assertEqual(група, {"id": "a1", **назване, "status": "not_in_catalogue", "options": []})
+            self.assertEqual(група, {"id": "a1", **назване, "status": "not_in_catalogue", "stays_by_name": True,
+                                     "options": []})
         готові = self._прочитати(self.склади, ремонт)
         self.assertEqual([о.номер for о in готові], ["o1", "o2"])
         for о in готові:
