@@ -1,6 +1,6 @@
 """R-COL-10: про колір біля обличчя кожне правило судить за тим кольором, який у речі біля шиї (#6944).
 
-Місце біля шиї каже запис (рядок кольору `collar` чи `top part`); не каже — біля шиї основна барва речі."""
+Місце біля шиї каже запис (рядок кольору `collar` чи `top part`); не каже — біля шиї основна барва речі без оздоби."""
 import unittest
 
 from ядро import її_барви
@@ -38,12 +38,21 @@ class Читач(unittest.TestCase):
     def test_колір_коміра_замість_решти(self):
         self.assertEqual(_біля_шиї(_двобарвна("black", "yellowish_white")), ("yellowish_white",))
 
-    def test_місця_не_названо_річ_та_сама(self):
-        for назва, запис in (("без місця", _двобарвна("black", "vivid_green", де="base")),
-                             ("інше місце", _двобарвна("black", "vivid_green", де="bottom part")),
-                             ("кант коміра", _двобарвна("black", "vivid_green", де="trim")),
-                             ("вишивка вирізу", _двобарвна("strong_red", "black", де="pattern")),
-                             ("комір черевика", _двобарвна("black", "vivid_green", слот="взуття")),
+    def test_без_коміра_біля_шиї_основна_барва(self):
+        """Оздоба, рисунок, низ і рукави шиї не торкаються: про обличчя говорить основна барва."""
+        for назва, запис, біля in (
+                ("друга основа", _двобарвна("black", "vivid_green", де="second base"), ("black",)),
+                ("низ", _двобарвна("black", "vivid_green", де="bottom part"), ("black",)),
+                ("рукави", _двобарвна("black", "vivid_green", де="sleeves"), ("black",)),
+                ("кант коміра", _двобарвна("black", "vivid_green", де="trim"), ("black",)),
+                ("вишивка вирізу", _двобарвна("strong_red", "black", де="pattern"), ("strong_red",)),
+                ("дві основні", _з_барвами(барва("black"), барва("vivid_green", "second base")), ("black", "vivid_green"))):
+            with self.subTest(назва):
+                самі = {к for код in біля for к in _біля_шиї(_сукня(код))}
+                self.assertEqual(set(_біля_шиї(запис)), самі)
+
+    def test_нема_чого_відкидати_річ_та_сама(self):
+        for назва, запис in (("комір черевика", _двобарвна("black", "vivid_green", слот="взуття")),
                              ("один колір", _сукня("black"))):
             with self.subTest(назва):
                 річ = читати(запис)
@@ -61,12 +70,14 @@ class Читач(unittest.TestCase):
 
 class ПравилаПроОбличчя(unittest.TestCase):
     def test_K_PAL_09_окрема_річ(self):
+        """Дрібна чи помітна друга барва без місця вироку не міняє; дві основні — чужа й нейтральна — не дають його."""
         чужа, своя = (_річ(_профіль(), _двобарвна(*б)) for б in (("black", "vivid_green"), ("vivid_green", "black")))
         self.assertEqual(_коди(чужа)[БІЛЯ], {"slot": "dress", "outside": ["chroma"]})
         self.assertNotIn(БІЛЯ, _коди(своя), "яскраве далеко від обличчя")
         self.assertNotIn("колір біля обличчя", {м["input"] for м in своя["missing"]})
+        self.assertIn(БІЛЯ, _коди(_річ(_профіль(), _двобарвна("vivid_green", "black", де="base"))))
         self.assertIn("колір біля обличчя", {м["input"] for м in _річ(
-            _профіль(), _двобарвна("vivid_green", "black", де="base"))["missing"]}, "місця не названо — не знаємо")
+            _профіль(), _з_барвами(барва("vivid_green"), барва("black", "second base")))["missing"]}, "котра при шиї — не знаємо")
 
     def test_K_PAL_09_образ(self):
         """Верх під розстебнутою курткою: її слово «біля обличчя» про річ, колір — той, що біля шиї."""
