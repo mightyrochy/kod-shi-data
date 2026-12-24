@@ -23,8 +23,8 @@ class ЧеснаМова(unittest.TestCase):
 
     def _коди_доповнень(self, *додані):
         """Доповнення стають частиною образу: K-EYE-01 і K-WCH-01 дістають їх звідти."""
-        пул = SimpleNamespace(записи={"#1": річ_запису("місце сукня | вид сукня", "сукня"),
-                                      "#2": річ_запису("місце годинник", "год")})
+        пул = SimpleNamespace(записи={"#1": річ_запису("place dress | kind dress", "сукня"),
+                                      "#2": річ_запису("place watch", "год")})
         образ = SimpleNamespace(речі=({"н": "#1"},), додатки=додані)
         return _коди(слова_правил.ОПИС, *додатки.записи_складу(образ, пул)) & {"K-EYE-01", "K-WCH-01"}
 
@@ -41,13 +41,13 @@ class ЧеснаМова(unittest.TestCase):
 
         self.assertEqual(self._коди_доповнень(назване("інше", "glasses")), {"K-EYE-01"})
         self.assertEqual(self._коди_доповнень(назване("інше", "watch")), {"K-WCH-01"})
-        for слот, коди, місце, вид in (("інше", ("tights",), "панчішне", ("колготки",)), ("інше", ("swimsuit",), "купальник", ()),
-                                       ("сережки", ("hoops",), "сережки", ("кільця",)), ("пояс", ("belt",), "пояс", ("ремінь",)),
-                                       ("сережки", ("hoops", "studs"), "сережки", ()), ("сукня", ("dress",), "сукня", ("сукня",)),
-                                       ("кольє", ("chain",), "кольє", ("ланцюжок",)), ("взуття", ("shoes",), "взуття", ("туфлі",))):
+        for слот, коди, місце, вид in (("інше", ("tights",), "hosiery", ("tights",)), ("інше", ("swimsuit",), "swimwear", ()),
+                                       ("сережки", ("hoops",), "earrings", ("hoops",)), ("пояс", ("belt",), "belt", ("buckle belt",)),
+                                       ("сережки", ("hoops", "studs"), "earrings", ()), ("сукня", ("dress",), "dress", ("dress",)),
+                                       ("кольє", ("chain",), "necklace", ("chain",)), ("взуття", ("shoes",), "shoes", ("pumps",))):
             with self.subTest(коди):
                 запис = річ.названа(назване(слот, *коди)).запис
-                self.assertEqual((запис["місце"].слова, запис["вид"].слова), ((місце,), вид))
+                self.assertEqual((запис["place"].слова, запис["kind"].слова), ((місце,), вид))
                 self.assertEqual([к for к, о in таблиця.ВІДПОВІДІ.items() if запис[к].стан == ЗВИЧНЕ
                                   and о["питання"] not in СПИСКИ], [])
         self.assertIsNone(річ.названа(назване("інше", "pocket_square")).запис)
@@ -60,16 +60,16 @@ class ЧеснаМова(unittest.TestCase):
             return річ.названа({"н": "a1", "ід": "a1", "назва": "щось", "слот": слот, "без_каталогу": True,
                                 "коди_виду": [вид], "ознаки": ознаки}).запис
 
-        for тепло, слова in (("light", ("трохи",)), ("medium", ("помірно",)), ("warm", ("добре", "дуже"))):
-            self.assertEqual(запис("верхній_шар", "coat", warmth=тепло)["гріє"].слова, слова)
+        for тепло, слова in (("light", ("slightly",)), ("medium", ("moderately",)), ("warm", ("well", "strongly"))):
+            self.assertEqual(запис("верхній_шар", "coat", warmth=тепло)["warms"].слова, слова)
         for код in ВИМОГИ["material"]:
             with self.subTest(код):
                 з = запис("взуття", "boots", material=код)
                 self.assertEqual({в.чому for в in з.вади} - {"пропущено"}, set())
-                self.assertEqual([м["що"].слова for м in з.матеріали], [] if код in ("textile", "organic") else
+                self.assertEqual([м["what"].слова for м in з.матеріали], [] if код in ("textile", "organic") else
                                  [(річ._МАТЕРІАЛ_НАЗВАНОЇ[код][0],)])
         хутро = запис("верхній_шар", "coat", material="faux_fur")
-        self.assertIn("справжнє хутро штучне", хутро.рядки)
+        self.assertIn("origin fur imitation", хутро.рядки)
 
 
 if __name__ == "__main__":

@@ -38,13 +38,13 @@ class СловаМатеріалів(unittest.TestCase):
         self.спека = replace(self.мороз, погода="hot")
 
     def test_тканина_чужої_пори(self):
-        твід = річ_запису("місце верхній шар | матеріал твід; де зверху")
-        льон = річ_запису("місце низ | матеріал льон; де зверху")
-        на_підкладці = річ_запису("місце верх | матеріал льон; де зверху\nматеріал бавовна чи віскоза, ткана; де всередині")
-        суміш = річ_запису("місце верх | матеріал льон; де зверху\nматеріал бавовна чи віскоза, ткана; де зверху")
+        твід = річ_запису("place outer layer | material tweed; where outside")
+        льон = річ_запису("place bottom | material linen; where outside")
+        на_підкладці = річ_запису("place top | material linen; where outside\nmaterial woven cotton or viscose; where inside")
+        суміш = річ_запису("place top | material linen; where outside\nmaterial woven cotton or viscose; where outside")
         self.assertIn("K-MAT-03", _коди(self.спека, твід))
-        костюм = "місце комплект | вид костюм зі спідницею" + "".join(
-            f"\n+\nмісце {місце_слота(місце)} | матеріал твід; де зверху" for місце in ("верхній шар", "низ"))
+        костюм = "place set | kind skirt suit" + "".join(
+            f"\n+\nplace {місце_слота(місце)} | material tweed; where outside" for місце in ("outer layer", "bottom"))
         self.assertIn("K-MAT-03", _коди(self.спека, річ_запису(костюм)), "твідовий костюм")
         self.assertIn("K-MAT-03", _коди(self.мороз, льон))
         self.assertIn("K-MAT-03", _коди(self.мороз, на_підкладці))
@@ -54,31 +54,31 @@ class СловаМатеріалів(unittest.TestCase):
         холодно = replace(self.мороз, погода="cold")
         self.assertIn("K-MAT-03", _коди(холодно, льон), "льон читається літом і в +5")
         self.assertNotIn("K-MAT-03", _коди(replace(self.мороз, погода="cool"), льон))
-        груба = річ_запису("місце верх | матеріал светрова в'язка; де зверху | товщина груба | рельєф помітне",
+        груба = річ_запису("place top | material sweater knit; where outside | thickness thick | relief visible",
                            код={"surface_prominence": Факт("distinct", "фото")})
         self.assertIn("K-MAT-03", _коди(self.спека, груба))
         self.assertNotIn("K-MAT-03", _коди(холодно, груба))
         self.assertNotIn("K-MAT-03", _коди(self.спека, річ_запису(
-            "місце верх | матеріал светрова в'язка; де зверху | товщина тонка | поверхня ажурна | рельєф помітне")), "ажур літній")
+            "place top | material sweater knit; where outside | thickness thin | surface openwork | relief visible")), "ажур літній")
         self.assertNotIn("K-MAT-03", _коди(replace(self.мороз, погода="невідомо"), льон))
 
     def test_два_вовняні_пальта_з_часткою(self):
         """K-OUT-18: більше вовни — причина для картки, а не те, що вирішує вибір до складання."""
-        def пальто(ід, частка=80, вид="пальто"):
+        def пальто(ід, частка=80, вид="coat"):
             склад = (Волокно("shell", "wool", частка), Волокно("shell", "polyester", 20), Волокно("lining", "wool", 100))
-            return річ_запису(f"місце верхній шар | вид {вид}", ід, дані_крамниці=Крамниця(склад=склад))
+            return річ_запису(f"place outer layer | kind {вид}", ід, дані_крамниці=Крамниця(склад=склад))
 
         self.assertIn("K-OUT-18", _коди(self.мороз, пальто("а"), вид="опис"))
         self.assertNotIn("K-OUT-18", _коди(self.мороз, пальто("а"), пальто("б", 50)))
         self.assertNotIn("K-OUT-18", _коди(self.мороз, пальто("б", 50), вид="опис"))
-        self.assertNotIn("K-OUT-18", _коди(self.мороз, пальто("б", вид="жакет"), вид="опис"))
+        self.assertNotIn("K-OUT-18", _коди(self.мороз, пальто("б", вид="blazer"), вид="опис"))
         self.assertNotIn("K-OUT-18", _коди(self.мороз, пальто("б", частка=None), вид="опис"), "частки не названо")
 
     def test_усі_вовняні_волокна_разом(self):
         """K-OUT-18: кашемір, альпака й мохер — теж вовна; частки вовняних волокон складаються."""
         def пальто(*волокна):
             склад = tuple(Волокно("shell", в, ч) for в, ч in волокна)
-            return річ_запису("місце верхній шар | вид пальто", дані_крамниці=Крамниця(склад=склад))
+            return річ_запису("place outer layer | kind coat", дані_крамниці=Крамниця(склад=склад))
 
         for волокна, є in (((("cashmere", 100),), True), ((("alpaca", 75), ("wool", 25)), True),
                            ((("wool", 50), ("cashmere", 50)), True), ((("mohair", 40), ("alpaca", 30)), True),
@@ -112,10 +112,10 @@ class СловаМатеріалів(unittest.TestCase):
         self.assertIn(матове, _слово(насичений, "T3-17"), "гаму обрала не вона")
 
     def test_відмова_від_рисунка(self):
-        без_квітки = replace(self.мороз, відмови={"речі": [{"рисунок.що": ["квіти"]}]})
+        без_квітки = replace(self.мороз, відмови={"речі": [{"pattern.what": ["floral"]}]})
         self.assertIn("T6-3.4a", _коди(без_квітки))
         self.assertNotIn("T6-3.4a", _коди(self.мороз))
-        квіткові_черевики = replace(self.мороз, відмови={"речі": [{"рисунок.що": ["квіти"], "вид": ["черевики"]}]})
+        квіткові_черевики = replace(self.мороз, відмови={"речі": [{"pattern.what": ["floral"], "kind": ["flat ankle boots"]}]})
         self.assertNotIn("T6-3.4a", _коди(квіткові_черевики), "відмова від однієї речі — не від рисунка")
 
 

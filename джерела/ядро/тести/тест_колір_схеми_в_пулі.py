@@ -31,10 +31,10 @@ class ДілянкаВідтінку(unittest.TestCase):
 
 
 # Колір трьох верхів словами нового запису; решта запису однакова.
-КОЛЬОРИ = {"black": "чорний, чорний, дуже темний, , нейтральний",
-           "red": "червоний, червоний, середній, кричущий, теплий",
-           "blue": "синій, синій, середній, сіруватий, холодний"}
-_ЗАПИС = "місце верх | вид светр\nрівень охайне\nгріє помірно\nк основа, основний, {}: тканина"
+КОЛЬОРИ = {"black": "black, black, very dark, , neutral",
+           "red": "red, red, medium, vivid, warm",
+           "blue": "blue, blue, medium, greyish, cool"}
+_ЗАПИС = "place top | kind sweater\ndressiness neat\nwarms moderately\nc base, main, {}: тканина"
 
 
 class КолірСхемиУРядкуСтилістки(unittest.TestCase):

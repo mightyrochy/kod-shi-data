@@ -78,7 +78,7 @@ class ЕтапиРізноїНагоди(unittest.TestCase):
         смуги = [с for _, с in під_день.смуги_нагоди(д)]
         self.assertEqual(len(смуги), 2)
         офісна, вечірня, домашня = (річ_запису(р) for р in (
-            "місце верх | рівень охайне", "місце сукня | рівень парадне", "місце верх | рівень домашнє"))
+            "place top | dressiness neat", "place dress | dressiness formal", "place top | dressiness home"))
         self.assertEqual(правило._ошатність(офісна, д)[0], під_день.ТАК)
         self.assertEqual(правило._ошатність(вечірня, д)[0], під_день.ТАК)
         вирок = правило._ошатність(домашня, д)

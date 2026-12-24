@@ -25,7 +25,7 @@ def _ситуація(*етапи, подія=None, **сказала):
     return Ситуація(1, поля)
 
 
-_МІСЦЕ = {"сукня": "місце сукня | вид сукня", "верх": "місце верх | вид топ", "низ": "місце низ | вид спідниця"}
+_МІСЦЕ = {"сукня": "place dress | kind dress", "верх": "place top | kind cami or bandeau", "низ": "place bottom | kind skirt"}
 
 
 def _рядки(*відповіді, місце="сукня"):
@@ -37,10 +37,10 @@ def _річ(*відповіді, місце="сукня", **поля):
 
 
 # Міні (ноги), глибокий виріз (декольте), відкриті плечі й відкрита спина — зони корпусу K-KOH-10.
-НОГИ = "край середина стегна"
-ДЕКОЛЬТЕ = "виріз форма V; низ груди"
-ПЛЕЧІ = "виріз форма відкриті плечі; низ ключиці"
-СПИНА = "спина відкрита до талії"
+НОГИ = "hem mid-thigh"
+ДЕКОЛЬТЕ = "neckline shape V; lowest bust"
+ПЛЕЧІ = "neckline shape off shoulder; lowest collarbones"
+СПИНА = "back open to waist"
 
 
 def _вирок(річ, ситуація, прохання=None):
@@ -54,30 +54,30 @@ class Зони(unittest.TestCase):
 
     def test_плечі_й_спина_одна_зона(self):
         self.assertEqual(в.відкриті_зони(_річ(ПЛЕЧІ, СПИНА)), ("shoulders_back",))
-        self.assertEqual(в.відкриті_зони(_річ("спина відкрита до лопаток")), ("shoulders_back",))
-        self.assertEqual(в.відкриті_зони(_річ("спина відкрита до лопаток / закрита")), ())
+        self.assertEqual(в.відкриті_зони(_річ("back open to shoulder blades")), ("shoulders_back",))
+        self.assertEqual(в.відкриті_зони(_річ("back open to shoulder blades / closed")), ())
 
     def test_довжина_трохи_вище_коліна_ще_не_міні(self):
-        for край in ("над коліном", "середина стегна / над коліном", "коліно", "під коліном", "підлога", "?"):
+        for край in ("above knee", "mid-thigh / above knee", "knee", "below knee", "floor", "?"):
             with self.subTest(край=край):
-                self.assertEqual(в.відкриті_зони(_річ(f"край {край}")), ())
-        for край in ("середина стегна", "найширше місце стегон / середина стегна"):
+                self.assertEqual(в.відкриті_зони(_річ(f"hem {край}")), ())
+        for край in ("mid-thigh", "widest hips / mid-thigh"):
             with self.subTest(край=край):
-                self.assertEqual(в.відкриті_зони(_річ(f"край {край}")), ("legs",))
+                self.assertEqual(в.відкриті_зони(_річ(f"hem {край}")), ("legs",))
 
     def test_край_верху_ніг_не_відкриває(self):
-        self.assertEqual(в.відкриті_зони(_річ("край найширше місце стегон", місце="верх")), ())
+        self.assertEqual(в.відкриті_зони(_річ("hem widest hips", місце="верх")), ())
 
     def test_виріз_що_не_сягає_грудей_декольте_не_відкриває(self):
-        for низ in ("ключиці", "верх грудей", "верх грудей / груди", "?"):
+        for низ in ("collarbones", "upper chest", "upper chest / bust", "?"):
             with self.subTest(низ=низ):
-                self.assertEqual(в.відкриті_зони(_річ(f"виріз форма V; низ {низ}")), ())
+                self.assertEqual(в.відкриті_зони(_річ(f"neckline shape V; lowest {низ}")), ())
 
     def test_бретелі_й_одне_плече_відкривають_плечі_а_край_без_рукава_ні(self):
-        for відповідь, зони in (("рукав бретелі", ("shoulders_back",)), ("рукав без рукава", ()),
-                                ("рукав бретелі / без рукава", ()), ("рукав лише плече", ()),
-                                ("виріз форма одне плече; низ верх грудей", ("shoulders_back",)),
-                                ("виріз форма халтер; низ ключиці", ("shoulders_back",))):
+        for відповідь, зони in (("sleeve straps", ("shoulders_back",)), ("sleeve sleeveless", ()),
+                                ("sleeve straps / sleeveless", ()), ("sleeve cap", ()),
+                                ("neckline shape one shoulder; lowest upper chest", ("shoulders_back",)),
+                                ("neckline shape halter; lowest collarbones", ("shoulders_back",))):
             with self.subTest(відповідь=відповідь):
                 self.assertEqual(в.відкриті_зони(_річ(відповідь)), зони)
 
@@ -87,11 +87,11 @@ class Зони(unittest.TestCase):
 
     def test_комплект_рахує_зони_речей_разом_а_верхній_шар_ні(self):
         def комплект(*речі):
-            return річ_запису("\n+\n".join(("місце комплект | вид комплект", *речі)))
+            return річ_запису("\n+\n".join(("place set | kind matching set", *речі)))
 
-        шорти, топ = "місце низ | вид шорти | край середина стегна", _рядки(ДЕКОЛЬТЕ, місце="верх")
+        шорти, топ = "place bottom | kind shorts | hem mid-thigh", _рядки(ДЕКОЛЬТЕ, місце="верх")
         self.assertEqual(в.відкриті_зони(комплект(топ, шорти)), ("legs", "decollete"))
-        жакет = f"місце верхній шар | вид жакет | {ДЕКОЛЬТЕ}"
+        жакет = f"place outer layer | kind blazer | {ДЕКОЛЬТЕ}"
         self.assertEqual(в.відкриті_зони(комплект(жакет, шорти)), ("legs",))
 
 
@@ -101,39 +101,39 @@ class ПрозореЙПроріз(unittest.TestCase):
     РОБОТА = Етап(уривок="в офісі", частина_дня="day", місце="office")
 
     def _верх(self, *відповіді, **поля):
-        return _річ("виріз форма комір; низ шия", "рукав зап'ясток", *відповіді, місце="верх", **поля)
+        return _річ("neckline shape комір; lowest neck", "sleeve wrist", *відповіді, місце="верх", **поля)
 
     def test_прозорий_верх_відкриває_дві_зони_офіс_ні_вечір_так(self):
-        гольф = self._верх("просвічує прозоре")
+        гольф = self._верх("see-through sheer")
         self.assertEqual(в.відкриті_зони(гольф), ("decollete", "shoulders_back"))
         self.assertEqual(_вирок(гольф, _ситуація(self.РОБОТА, подія="work"))[:2], (НЕ, ПРИЧИНА))
         self.assertEqual(_вирок(гольф, _ситуація(ВЕЧІР, подія="date"))[0], ТАК)
 
     def test_трохи_прозоре_підкладка_й_незнана_прозорість_зони_не_відкривають(self):
-        for відповідь in ("просвічує трохи", "просвічує трохи / прозоре", "просвічує ?",
-                          "просвічує прозоре\nматеріал вид тканина; де всередині"):
+        for відповідь in ("see-through slightly", "see-through slightly / sheer", "see-through ?",
+                          "see-through sheer\nmaterial вид тканина; where inside"):
             with self.subTest(відповідь=відповідь):
                 self.assertEqual(в.відкриті_зони(self._верх(відповідь)), ())
 
     def test_підкладка_зі_слів_крамниці_закриває(self):
         for підкладка, зон in (("full", 0), ("partial", 0), ("none", 2), (None, 2)):
             with self.subTest(підкладка=підкладка):
-                річ = self._верх("просвічує прозоре", дані_крамниці=Крамниця(підкладка=підкладка))
+                річ = self._верх("see-through sheer", дані_крамниці=Крамниця(підкладка=підкладка))
                 self.assertEqual(len(в.відкриті_зони(річ)), зон)
 
     def test_прозора_сукня_відкриває_всі_три_а_спідниця_одну(self):
-        сукня, спідниця = (_річ("просвічує прозоре", місце=м) for м in ("сукня", "низ"))
+        сукня, спідниця = (_річ("see-through sheer", місце=м) for м in ("сукня", "низ"))
         self.assertEqual(в.відкриті_зони(сукня), ("legs", "decollete", "shoulders_back"))
         self.assertEqual(_вирок(сукня, _ситуація(ВЕЧІР, подія="date"))[:2], (НЕ, ПРИЧИНА))
         self.assertEqual(в.відкриті_зони(спідниця), ("legs",))
         self.assertEqual(_вирок(спідниця, _ситуація(self.РОБОТА, подія="work"))[0], ТАК)
 
     def test_проріз_відкриває_зону_на_якій_він_є(self):
-        for де, зони in (("груди", ("decollete",)), ("плече", ("shoulders_back",)), ("спина", ("shoulders_back",)),
-                         ("груди / спина", ("decollete", "shoulders_back")), ("живіт", ()), ("боки", ()), ("руки", ()),
-                         ("ноги", ()), ("ні", ())):
+        for де, зони in (("bust", ("decollete",)), ("shoulder", ("shoulders_back",)), ("back", ("shoulders_back",)),
+                         ("bust / back", ("decollete", "shoulders_back")), ("belly", ()), ("sides", ()), ("arms", ()),
+                         ("legs", ()), ("no", ())):
             with self.subTest(де=де):
-                self.assertEqual(в.відкриті_зони(self._верх(f"ще видно тіло {де}")), зони)
+                self.assertEqual(в.відкриті_зони(self._верх(f"skin shown {де}")), зони)
 
     def test_речі_проби(self):
         """Записи за фото: прозорий светр із сіткою на плечах і грудях; топ на бретелях із вирізом до грудей."""
@@ -144,7 +144,7 @@ class ПрозореЙПроріз(unittest.TestCase):
                 self.assertEqual(_вирок(речі[ід], _ситуація(self.РОБОТА, подія="work"))[:2], (НЕ, ПРИЧИНА))
 
     def test_прозоре_яке_вона_попросила_зон_не_додає(self):
-        self.assertEqual(_вирок(self._верх("просвічує прозоре"), _ситуація(ДЕНЬ), {"просвічує": ["прозоре"]}), (ТАК, None))
+        self.assertEqual(_вирок(self._верх("see-through sheer"), _ситуація(ДЕНЬ), {"see-through": ["sheer"]}), (ТАК, None))
 
 
 class День(unittest.TestCase):
@@ -196,15 +196,15 @@ class День(unittest.TestCase):
 
     def test_названа_нею_річ_і_відкрита_нею_зона_правило_пропускає(self):
         річ = _річ(НОГИ, ДЕКОЛЬТЕ)
-        for прохання in ({}, {"край": ["середина стегна"]}, {"виріз.низ": ["груди", "талія"]}):
+        for прохання in ({}, {"hem": ["mid-thigh"]}, {"neckline.lowest": ["bust", "waist"]}):
             with self.subTest(прохання=прохання):
                 self.assertEqual(_вирок(річ, _ситуація(ДЕНЬ), прохання), (ТАК, None))
-        self.assertEqual(_вирок(річ, _ситуація(ДЕНЬ), {"вид": ["сукня"]})[:2], (НЕ, ПРИЧИНА))
+        self.assertEqual(_вирок(річ, _ситуація(ДЕНЬ), {"kind": ["dress"]})[:2], (НЕ, ПРИЧИНА))
 
     def test_не_сукня_верх_без_низу_ліміт_не_порушує(self):
         самий_верх = _річ(ДЕКОЛЬТЕ, СПИНА, місце="верх")
         self.assertEqual(_вирок(самий_верх, _ситуація(ДЕНЬ))[:2], (НЕ, ПРИЧИНА))  # декольте + спина = дві зони
-        self.assertEqual(_вирок(річ_запису("місце сумка | вид сумка"), _ситуація(ДЕНЬ)), None)
+        self.assertEqual(_вирок(річ_запису("place bag | kind bag"), _ситуація(ДЕНЬ)), None)
 
 
 class Ярус(unittest.TestCase):
@@ -237,7 +237,7 @@ class Ярус(unittest.TestCase):
         """20 речей без порушення — порушниця лишається поза пулом місця; менше за підлогу — її бере ярус «м'яко»."""
         ситуація = _ситуація(Етап(уривок="в офісі", частина_дня="day", місце="office"), подія="work")
         порушниці = [рядок_запису(f"п-{і}", _рядки(НОГИ, ДЕКОЛЬТЕ)) for і in range(5)]
-        для_всіх = [рядок_запису(f"в-{і}", _рядки("край коліно")) for і in range(пул._ПІДЛОГА)]
+        для_всіх = [рядок_запису(f"в-{і}", _рядки("hem knee")) for і in range(пул._ПІДЛОГА)]
         з_надлишком = пул.зібрати(ситуація, 1, 17, порушниці + для_всіх)
         мало = пул.зібрати(ситуація, 1, 17, порушниці + для_всіх[:3])
         self.assertEqual({р["ід"] for р in з_надлишком.відкинуто if р["межа"] == "K-KOH-10"},
