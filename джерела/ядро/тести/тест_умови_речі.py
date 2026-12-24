@@ -1,10 +1,10 @@
 """Одна звірка її прохань і відмов із записом речі: слова переліків, сусідні сходинки, списки, комплект, крамниця."""
 import unittest
 
-from ядро import питання_речі as таблиця
+from ядро import питання_речі as таблиця, слова_умов
 from ядро.річ_таблиці import Волокно, Крамниця
 from ядро.тести.тест_річ_таблиці import записи
-from ядро.умови_речі import ДАНІ, ЗОНИ, Збіг, звірити, порушує, слова, тема
+from ядро.умови_речі import ДАНІ, ЗОНИ, ЗОНИ_ОБСЯГУ, СЛОВНИК, Збіг, звірити, порушує, слова, тема
 from читання_запису import прочитати
 
 НІ, НЕ_ЗНАЄМО, МЕЖА, ТАК = Збіг
@@ -29,6 +29,14 @@ class Словник(unittest.TestCase):
             self.assertLessEqual({край["від"], край.get("до", край["від"])}, set(слова(ключ)))
         self.assertEqual(tuple(ДАНІ["підбор_см"]), слова("shoe.heel height"))
         self.assertEqual(set(ДАНІ["зона_темою"]), set(ЗОНИ))
+
+    def test_кожне_слово_стоїть_на_картці_українською(self):
+        """Латинкою лише «V» — форма вирізу."""
+        for ключ, коди in СЛОВНИК.items():
+            for названі in (*((код,) for код in коди), коди):
+                показано = слова_умов.умова({ключ: названі})
+                self.assertTrue(показано, (ключ, названі))
+                self.assertNotRegex(показано, "[A-UW-Za-z]|[.]" + "|: (так|ні)$" * (len(названі) == 1), (ключ, названі))
 
     def test_нема_можна_попросити_там_де_порожнє_це_каже(self):
         self.assertIn("none", слова("metal"))
@@ -69,6 +77,19 @@ class Прохання(unittest.TestCase):
         self.assertIs(звірити(р, {"material.what": ["fur"], "material.where": ["trim"]}), ТАК)
         self.assertIs(звірити(р, {"material.what": ["fur"]}, відмова=True), ТАК)
         self.assertIs(звірити(р, {"material.what": ["fur"], "origin": ["natural"]}, відмова=True), НІ)
+
+    def test_обтисла_вся_річ_це_зони_які_в_неї_є(self):
+        def обтисле(рядки, редакція=таблиця.РЕДАКЦІЯ):
+            return порушує(річ(рядки, редакція), "речі", {зона: ["fitted"] for зона in ЗОНИ_ОБСЯГУ})
+
+        спідниця = "place bottom | kind skirt\nfit waist fitted; hips "
+        self.assertIs(обтисле(спідниця + "fitted"), ТАК)  # верху й живота запис не називає
+        self.assertIs(обтисле(спідниця + "fitted / straight"), МЕЖА)
+        self.assertIs(обтисле(спідниця + "loose"), НІ)
+        self.assertIs(обтисле("place dress | kind dress\nfit top fitted; waist fitted; hips fitted", 1), ТАК)
+        self.assertIs(обтисле("place dress | kind dress\nfit top fitted; waist fitted; belly ?; hips fitted"), НЕ_ЗНАЄМО)
+        self.assertIs(обтисле("place top | kind top"), НЕ_ЗНАЄМО)
+        self.assertIs(обтисле("place bag | kind tote"), НІ)
 
     def test_рисунок(self):
         гладка = річ("place dress | kind dress | pattern none")

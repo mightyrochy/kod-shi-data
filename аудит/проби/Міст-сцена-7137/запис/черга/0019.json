@@ -1,0 +1,1 @@
+{"дія": "js", "код": "(()=>{const x=[...document.querySelectorAll('select')].filter(e=>e.offsetParent)[3];x.value='neutral';x.dispatchEvent(new Event('input',{bubbles:true}));x.dispatchEvent(new Event('change',{bubbles:true}));})()", "чекати": false, "пауза": 10}

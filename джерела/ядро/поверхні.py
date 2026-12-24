@@ -85,6 +85,8 @@ def _можливий_шар(річ):
     from .запис import місце_частини
     from .правила_речі.основа import склад
 
+    if річ.запис is not None:
+        return False
     частини = (річ.код or {}).get("parts")
     return (частини is not None and частини.значення == НЕ_ПЕВНИЙ
             and any(місце_частини(ч) == "верхній_шар" for ч in склад(річ)))

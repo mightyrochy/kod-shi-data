@@ -908,12 +908,15 @@ class ТеплоВОбидваБоки(unittest.TestCase):
                 self.assertEqual(self._знято("плащ", смуга), self.ТЕПЛО)
 
     def test_легкий_плащ_носять_навесні_й_восени(self):
-        """K-OUT-20: плащ не гріє, але 10–18 °C — його пора. Легке пальто того самого тепла цей день знімає."""
+        """K-OUT-20: плащ не гріє, але 10–18 °C — його пора. Легке пальто й вітровка, що гріють «трохи», теж ідуть: ця
+        смуга для них сусідня. Верхню річ, що «не гріє», такий день знімає."""
         день = під_день.день(Ситуація(1, {"смуга_погоди": Факт("cool", "форма")}, {}))
-        for вид, матеріал, очікуване in (("trench", "raincoat fabric", під_день.ТАК), ("coat", "raincoat fabric", під_день.ТАК),
-                                         ("coat", "linen", під_день.НЕ)):
-            with self.subTest(вид=вид, матеріал=матеріал):
-                верхнє = річ_запису(f"place outer layer | kind {вид} | warms slightly\nmaterial {матеріал}; where outside")
+        for вид, матеріал, гріє, очікуване in (
+                ("trench", "raincoat fabric", "slightly", під_день.ТАК), ("coat", "raincoat fabric", "slightly", під_день.ТАК),
+                ("coat", "linen", "slightly", під_день.ТАК), ("windbreaker", "denim", "slightly", під_день.ТАК),
+                ("coat", "linen", "not at all", під_день.НЕ), ("coat", "linen", "not at all / slightly", під_день.НЕ)):
+            with self.subTest(вид=вид, матеріал=матеріал, гріє=гріє):
+                верхнє = річ_запису(f"place outer layer | kind {вид} | warms {гріє}\nmaterial {матеріал}; where outside")
                 self.assertEqual(під_день.судити(верхнє, день).вирок, очікуване)
 
     def test_закритий_чобіт_не_для_тепла(self):

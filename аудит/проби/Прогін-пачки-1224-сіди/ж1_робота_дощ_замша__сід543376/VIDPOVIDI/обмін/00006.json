@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is going to work. She is getting there on foot. It is rainy all day. Her footwear is her suede boots.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"boots\"], \"material\": [\"suede\"]}, \"name\": \"замшеві чоботи\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": true, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"cool\", \"source\": \"форма\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"rain\", \"source\": \"її_слова\"}, \"formality\": {\"value\": \"neat\", \"source\": \"вивела\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": {\"value\": \"neat\", \"source\": \"код\", \"from\": [\"formality\", \"occasion\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"10 to below 18 C\", \"formality_branch\": {\"value\": \"business\", \"source\": \"вивела\"}, \"stages\": [], \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-knit sweater: relaxed-fitted crew neck, hip length, soft ivory (#EDE6D6), merino wool\\nTrousers: straight leg with a pressed crease, ankle length so the hems stay clear of puddles, deep navy (#1F2A44), water-resistant twill with a little stretch\\nBlazer: single-breasted, softly tailored, hip length, charcoal grey (#3C3F44), wool blend\\nTrench coat: belted, classic collar, knee length, dark stone (#8A7F6E), water-repellent cotton gabardine\\nBoots: your own suede boots, in their own color and cut, suede, treated with a water-repellent spray before you head out\\nSocks: smooth, mid-calf, deep navy (#1F2A44), merino blend\\nBag: structured zip-top tote with shoulder straps, medium size, dark chocolate (#3E2C23), water-resistant coated leather\\nUmbrella: compact, windproof, full canopy, burgundy (#6E2233), water-repellent polyester\\n\\nThis gives you a polished work look that still copes with a rainy walk. The knee-length trench shields the blazer and much of the trousers, while the ankle-length hems keep fabric away from wet pavement and let your boots show cleanly. Ivory, navy and charcoal make a calm, professional base, and the burgundy umbrella adds a cheerful note to a grey day. Merino keeps you comfortable both outdoors and at your desk, where you can wear the sweater with or without the blazer.\"}],\"usage\":{\"input_tokens\":2191,\"output_tokens\":759},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.593
+ }
+}

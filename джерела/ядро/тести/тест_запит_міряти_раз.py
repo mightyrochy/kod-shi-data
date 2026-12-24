@@ -63,13 +63,13 @@ def _нова(запис):
 
 
 # Кольори записів верхів і низів: пару тону й світлоти міряють лише там, де запис каже колір.
-_КОЛЬОРИ = ("blue, blue, dark, ?, neutral: синій", "black, black, very dark, ?, neutral: чорний",
-            "white, white, very light, , neutral: білий", "grey, grey, medium, ?, neutral: сірий")
+_КОЛЬОРИ = ("blue, blue, dark, ?, neutral: blue", "black, black, very dark, ?, neutral: black",
+            "white, white, very light, ?, neutral: white", "grey, grey, medium, ?, neutral: grey")
 
 
 def _запис_проби(р):
     колір = f"c base, main, {_КОЛЬОРИ[len(р.назва) % len(_КОЛЬОРИ)]}\n" if р.слот in ("верх", "низ") else ""
-    return f"{колір}місце інше\nmore: {р.назва} " + "опис " * 30
+    return f"{колір}place other\nmore: {р.назва} " + "опис " * 30
 
 
 def _добір(зі_схемою):

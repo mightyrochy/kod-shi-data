@@ -240,8 +240,8 @@ Scenario 'в планувальник' {
     foreach ($d in @($work, "$work/state", "$work/slots", "$tmp/lanes")) { [void][IO.Directory]::CreateDirectory($d) }
     $script:StateDir = "$work/state"; $script:SlotDir = "$work/slots"
     $script:Limits = @{ slots = @{ claude = 2 }; source = 'код'; claude_laptop = @() }
-    $m = [pscustomobject]@{ Valid = $true; Lane = 'claude'; Ref = 'gemini-queue/п/cc-claude-sonnet-5-5-medium/1/gpu'; Name = 'gemini-queue/п/cc-claude-sonnet-5-5-medium/1/gpu'
-        Slug = 'п'; Model = 'cc-claude-sonnet-5-5-medium'; Sha = 'a' * 40; Time = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds(); Gpu = $true; Prio = 5; Deadline = ''; N = '1'; Cond = 'gpu'; Seen = 0 }
+    $m = [pscustomobject]@{ Valid = $true; Lane = 'claude'; Ref = 'gemini-queue/п/cc-claude-sonnet-5-6-medium/1/gpu'; Name = 'gemini-queue/п/cc-claude-sonnet-5-6-medium/1/gpu'
+        Slug = 'п'; Model = 'cc-claude-sonnet-5-6-medium'; Sha = 'a' * 40; Time = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds(); Gpu = $true; Prio = 5; Deadline = ''; N = '1'; Cond = 'gpu'; Seen = 0 }
     function Get-Markers { @($m) }
     function Get-OrderedMarkers($x) { @($x) }
     function Test-SlugBusy { $false }

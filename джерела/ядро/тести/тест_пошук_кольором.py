@@ -87,6 +87,12 @@ class ПошукЇїСловами(unittest.TestCase):
         self.assertEqual(self.знайти(речі, kind=["blouse"], pattern=["any"]), (["горох"], {"гладка": (("pattern",), ())}))
         self.assertEqual(self.знайти(речі, kind=["blouse"], pattern=["none"])[0], ["гладка"])
 
+    def test_обтислу_спідницю_знаходить_хоч_верху_в_неї_нема(self):
+        речі = [_рядок(ід, "низ", f"place bottom | kind skirt\nfit waist fitted; hips {стегна}")
+                for ід, стегна in (("олівець", "fitted"), ("кльош", "loose"))]
+        обтисла = {зона: ["fitted"] for зона in умови_речі.ЗОНИ_ОБСЯГУ}
+        self.assertEqual(self.знайти(речі, kind=["skirt"], **обтисла), (["олівець"], {"кльош": (("fit",), ())}))
+
     def test_поля_спільні_з_розмовою(self):
         self.assertEqual(П.ПАРАМЕТРИ["record"]["$ref"], ЗАПИС_ПОСИЛАННЯ["$ref"])
         ключі = _частковий()["properties"]
