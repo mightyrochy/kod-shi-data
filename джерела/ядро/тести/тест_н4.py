@@ -122,6 +122,7 @@ class Н4(unittest.TestCase):
 
     def test_одна_схема_для_запиту_декодера_й_читача(self):
         from bridge import виклик
+        from ядро import договір_розмови
 
         репліки = її("театр, підбори до п’яти сантиметрів. Так, усе правильно.")
         вхід = {"розмова": "договір", "репліки": репліки, "дата": ситуації.ДАТА, "екран": {}}
@@ -135,7 +136,14 @@ class Н4(unittest.TestCase):
                          "1=театр, 2=підбори 3=до 4=п’яти 5=сантиметрів. 6=Так, 7=усе 8=правильно.")
         схема = дріт["response_format"]
         self.assertEqual(схема["type"], "json_schema")
-        self.assertEqual(схема["json_schema"]["schema"], опис)
+        # текст коротший лише формою ключів запису: ті самі ключі, у кожного ті самі слова, що в декодера
+        повна = схема["json_schema"]["schema"]
+        self.assertEqual(опис, json.loads(json.dumps(договір_розмови.текстом(повна))))
+        ключі = повна["$defs"][договір_розмови.ЗАПИС_РЕЧІ]["properties"]
+        self.assertEqual(опис["$defs"][договір_розмови.ЗАПИС_РЕЧІ]["properties"],
+                         {к: п["items"].get("enum", п["items"]) for к, п in ключі.items()})
+        self.assertEqual({(п["type"], п["minItems"], *(set(п) - {"items", "type", "minItems"})) for п in ключі.values()},
+                         {("array", 1)})
         self.assertEqual(опис["required"], ["reply", "facts", "app_action"])
         поля = опис["properties"]
         факти = поля["facts"]
@@ -296,7 +304,7 @@ class Н4(unittest.TestCase):
         self.assertEqual(запит["conversation"], розмова)
         місце = запит["task"]["answer_schema"]["$defs"][договір_розмови.ЗАПИС_РЕЧІ]["properties"]["місце"]
         прикраси = ("сережки", "кольє", "браслет", "каблучка", "брошка")
-        self.assertTrue(set(прикраси) <= set(місце["items"]["enum"]))
+        self.assertTrue(set(прикраси) <= set(місце))
         self.assertTrue(any("when she names a place or several kinds at once" in п for п in запит["task"]["rules"]))
 
         self.assertEqual(с.сказала["бажання"].значення, ({"місце": прикраси, "метал": ("срібний",)},))
