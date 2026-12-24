@@ -378,10 +378,11 @@ class СловаБарв(unittest.TestCase):
                                    ({"base": "dark_gray", "light": "light_gray"}, False, []),
                                    ({"base": "dark_gray", "accent": "pale_blue"}, False, []),
                                    ({"base": "dark_brown", "accent": "dark_reddish_brown"}, False, []),
+                                   ({"base": "dark_gray", "light": "pale_pink", "accent": "pale_blue"}, False, []),
                                    ({"base": "dark_gray", "dark": "dark_brown", "accent": "pale_blue"}, True, [])):
             with self.subTest(взяті=взяті, у_жалобі=у_жалобі), patch.object(барви, "взяті_кольори", lambda _д, в=взяті: в), \
                     patch.object(барви, "жалоба", lambda _д, _р, ж=у_жалобі: ж):
-                self.assertEqual(барви._барви_пори(день), є, "сіре порою не ведуть, а одна блакитна глибшою не є")
+                self.assertEqual(барви._барви_пори(день), є, "сіре порою не ведуть, а блідо-блакитна глибшою не є")
         без_пори = _з_палітрою(ТЕМНА, None, схема)
         self.assertNotIn("K-COND-05", _коди(_день(риси=СВІТЛЕ), верх), "палітри не взято")
         self.assertNotIn("this season", _слово(без_пори, "K-COMP-03", верх))
