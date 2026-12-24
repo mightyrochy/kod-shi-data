@@ -3,7 +3,7 @@ import json
 import unittest
 from dataclasses import replace
 
-from ядро import запит, картка, під_день, розбір, слова_правил, суд
+from ядро import запит, картка, під_день, пул, розбір, слова_правил, суд
 from ядро.поняття import Етап, Запит, Образ, Пул, Факт, Ситуація
 from ядро.слова_правил import нагода
 from ядро.тести.записи_проб import місце_слота, речі_проб, річ_запису
@@ -93,7 +93,9 @@ class СловаНагоди(unittest.TestCase):
         рубчик = _річ("bottom | kind skirt | relief visible")
         мереживо = _річ("top | kind blouse\nd lace at collar, at once: мереживна стійка")
         меланж, смуга = (_річ(f"bottom | kind skirt | pattern what {р}; where all over") for р in ("melange", "stripe"))
-        for речі, є in (((верх, низ), True), ((верх, рубчик), False), ((мереживо, низ), False), ((верх, меланж), True),
+        люверси, шов = (_річ(f"bottom | kind skirt | relief flat\nd {що} at pocket, main: деталь")
+                        for що in ("eyelets", "panel seam"))
+        for речі, є in (((верх, низ), True), ((верх, рубчик), False), ((верх, люверси), False), ((верх, шов), True), ((мереживо, низ), False), ((верх, меланж), True),
                         ((верх, смуга), False), ((верх, низ, мереживо), True), ((_річ("shoes | kind flat ankle boots"),), False)):
             with self.subTest([р.ід for р in речі]):
                 self.assertEqual("K-INT-04" in _коди(_день(), *речі, вид="ремонт"), є)
@@ -319,6 +321,17 @@ class СловаНагоди(unittest.TestCase):
         self.assertIn("K-GLV-02", _коди(_день(письмовий_код="black_tie"), рукавички))
         self.assertNotIn("K-GLV-02", _коди(_день(письмовий_код="cocktail"), рукавички))
         self.assertNotIn("K-GLV-02", _коди(_день(письмовий_код="black_tie")))
+        self.assertIn("K-GLV-02", _коди(вечір, _річ("gloves | kind gloves | dressiness smart / formal")))
+        self.assertNotIn("K-GLV-02", _коди(вечір, _річ("gloves | kind gloves")), "ошатності запис не каже")
+
+    def test_вечірні_рукавички_на_ошатний_вечір_не_сміливі(self):
+        """K-GLV-02: доза сміливих лічить їх лише там, де вечора `formal` нема; решта речей — як була."""
+        прикмети = "dressiness evening | style dramatic clearly"
+        рукавички, сукня = _річ(f"gloves | kind gloves | {прикмети}"), _річ(f"dress | kind dress | {прикмети}")
+        for день, р, сміливе in ((_день(письмовий_код="black_tie"), рукавички, False), (_день(), рукавички, True),
+                                 (_день(письмовий_код="black_tie"), сукня, True)):
+            with self.subTest(р.ід, сміливе=сміливе):
+                self.assertIs(bool(пул._сміливе_дня(р, день)), сміливе)
 
     def test_дві_зони_коли_пори_дня_не_названо(self):
         """K-KOH-10: пори не вигадуємо — позначка речі й слово складеному кажуть умовою; названий вечір мовчить."""
