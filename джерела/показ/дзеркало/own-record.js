@@ -12,8 +12,11 @@
 
   const recorded=p=>!!p.запис?.рядки;
   const waits=p=>link.own(p)&&!recorded(p);
+  const nameless=p=>!!p.unsaid?.includes('name');
+  // Ні назви від неї, ні речі на фото — сказати ще нема чого.
+  const blank=p=>nameless(p)&&(!!p.photoUnseen||!recorded(p));
   // Чи є що сказати про річ, яку вона назвала: запис, старий запис або хоч місце й барва, коли описати її не вийшло.
-  const known=p=>recorded(p)||!!p.мітки_речі||!!p.recordTry;
+  const known=p=>!blank(p)&&(recorded(p)||!!p.мітки_речі||!!p.recordTry);
   /* Запис для ядра. Стара річ чекає нового опису й сама в добір не йде; не вийшло описати (`record_failed`) — ядро бере
      відоме зі старого запису, і річ не зависає (`річ_гардероба.для_добору`). */
   const row=p=>recorded(p)?{record:p.запис}:known(p)?{record:p.мітки_речі||{},...(p.recordTry?{record_failed:true}:{})}:{};
@@ -27,16 +30,16 @@
   }
   async function record(profile,p){
     const data=photoOf(p).split(',')[1],words=[p.slotLabel,p.hue].filter(Boolean).join(', ');
-    const thing={ід:p.id,назва:p.name,...(words?{слова:words}:{}),фото:data?['ф1']:[]};
+    const thing={ід:p.id,...(nameless(p)?{}:{назва:p.name}),...(words?{слова:words}:{}),фото:data?['ф1']:[]};
     const answer=await записатиРечіП([thing],data?{ф1:{тип:'image/jpeg',дані:data}}:{}),written=answer.записи[p.id];
     if(!written?.рядки)throw Error('own_item: no record');
     const unseen=!!answer.не_видно?.includes(p.id);
-    await save(profile,p.id,it=>{it.запис=written;delete it.recordTry;if(unseen)it.photoUnseen=true;else delete it.photoUnseen;});
+    await save(profile,p.id,(it,d)=>{link.named(d,it,answer.назви?.[p.id],answer.місця?.[p.id]);it.запис=written;delete it.recordTry;if(unseen)it.photoUnseen=true;else delete it.photoUnseen;});
   }
   const save=(profile,id,edit)=>link.write(profile,d=>{
     const it=d.closet.find(p=>p.id===id);
     if(!it||!waits(it))return false;
-    edit(it);
+    edit(it,d);
   });
   const due=p=>!(p.recordTry?.after>Date.now());
   function later(ms){clearTimeout(timer);timer=setTimeout(wake,Math.min(ms,PAUSES.at(-1)));}
