@@ -201,16 +201,26 @@ class Нейтраль(unittest.TestCase):
                 self.assertTrue(all(відтінені in код and код not in чисті for код in коди(родина, яскравість, "warm")))
 
     def test_насиченість_каже_слово_чистоти(self):
-        """K-COL-02 і K-COMP-04: «чистий» і «кричущий» — гучні, «приглушений» і «сіруватий» — ні, два боки — не знаємо;
-        гучній перечить лише «сіруватий»."""
+        """K-COL-02 і K-COMP-04: «кричущий» гучний завжди, «чистий» — середній чи темний; чиста пастель, руда шкіра й золото
+        — ні. «Приглушений / чистий» без виміру гучним не є: око бачить і стриману барву. Гучній перечить лише
+        «сіруватий»."""
         for чистота, гама in (("clear", "насичені"), ("vivid", "насичені"), ("clear / vivid", "насичені"),
                               ("greyish", "приглушені"), ("muted", "середні"),
                               ("greyish / muted", "середні"),
-                              ("muted / clear", None), ("", None)):
+                              ("muted / clear", "середні"), ("", None)):
             with self.subTest(чистота=чистота):
                 барва, = б.барви_слів(прочитати(f"c base, main, red, red, medium, {чистота}, "
                                                 "warm: x\nplace top", 3))
                 self.assertEqual(кольори_схеми.гама_барви_запису(барва), гама)
+        for барва, гама in (("pale baby pink, pink, very light, clear, cool", "середні"),
+                            ("light blue, blue, light, clear, cool", "середні"),
+                            ("fuchsia, pink, light, vivid, cool", "насичені"),
+                            ("emerald, green, dark, clear, cool", "насичені"),
+                            ("cognac, brown, medium, clear, warm", "середні"),
+                            ("gold, gold, medium, clear, warm", "середні")):
+            with self.subTest(барва=барва):
+                пункт, = б.барви_слів(прочитати(f"c base, main, {барва}: x\nplace bag", 3))
+                self.assertEqual(кольори_схеми.гама_барви_запису(пункт), гама)
         нейтраль, = б.барви_слів(прочитати(СИНЯ, 3))
         self.assertEqual(кольори_схеми.гама_барви_запису(нейтраль), "нейтраль")
 

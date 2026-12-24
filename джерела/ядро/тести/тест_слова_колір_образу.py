@@ -9,12 +9,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import портрет_вхід  # noqa: E402
-from ядро import під_день, ситуація as ситуація_м, слова_правил  # noqa: E402
+from ядро import під_день, річ, ситуація as ситуація_м, слова_правил  # noqa: E402
 from ядро.барви_складу import коди_основних  # noqa: E402
 from ядро.відтінки import ВІДТІНКИ  # noqa: E402
 from ядро.кольори_схеми import кольори_схеми, несе_полюс, той_самий_колір  # noqa: E402
 from ядро.поняття import Факт  # noqa: E402
 from ядро.слова_правил import колір_образу, умови  # noqa: E402
+from ядро.тести.записи_проб import рядок_запису  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
 from ядро.тести.тест_слова_барви import М_ЯКЕ, СВІТЛЕ, _річ  # noqa: E402
 from ядро.тести.тест_готові_палітри import ЗЕЛЕНООКА, ТЕМНА, профіль  # noqa: E402
@@ -54,7 +55,16 @@ def _коди(день, *речі):
 
 class СловаКольоруОбразу(unittest.TestCase):
     def test_звичайний_день_без_гучних_речей_мовчить(self):
-        self.assertEqual(_коди(_день(), _річ("верх", "white"), _річ("низ", "dark_blue")), set())
+        """Про барви сказати нема чого; верх із самим низом просить чогось третього (K-CRA-01)."""
+        верх, низ, сукня = _річ("верх", "white"), _річ("низ", "dark_blue"), _річ("сукня", "dark_blue")
+        self.assertEqual(_коди(_день(), верх, низ), {"K-CRA-01"})
+        self.assertEqual(_коди(_день(), сукня), set())
+        self.assertEqual(_коди(_день(подія="mourning"), верх, низ) & {"K-CRA-01"}, set())
+        смуги, квіти = (річ.читати(рядок_запису(м, f"place {п}\nc base, main, white, white, very light, ?, cool: white\n"
+                                                    f"pattern {р}")) for м, п, р in (("верх", "top", "stripe"),
+                                                                                     ("низ", "bottom", "floral")))
+        self.assertEqual(_коди(_день(), смуги, квіти), {"K-CRA-01", "K-COL-10"})
+        self.assertNotIn("K-COL-10", _коди(_день(), смуги, низ))
 
     def test_кожна_схема_має_свої_слова(self):
         for схема, коди in (("тональна", {"K-COL-03"}), ("приглушена_комплементарна", {"K-PAL-05"}),
@@ -109,7 +119,7 @@ class СловаКольоруОбразу(unittest.TestCase):
 
         def слово(речі):
             return next(п["rule"] for п in слова_правил.для("складання", день, речі) if п["id"] == "K-COMP-03")
-        self.assertIn("in every outfit accent moderate_green on purpose: small or one large piece, not every large one", слово(речі))
+        self.assertIn("in every outfit accent moderate_green on purpose: small or one large piece", слово(речі))
         акцентні = {р.слот for р in умови.несуть_акцент(день, речі)}
         self.assertIn("верхній_шар", акцентні)
         self.assertIn("(here only outerwear", слово(речі))
@@ -146,7 +156,7 @@ class СловаКольоруОбразу(unittest.TestCase):
         """K-PAL-07: «Recommended for bold/fashion-forward users or as the bold option» і «High contrast → strong
         colour-block»; м'якому колориту, тихому задумові й жалобі його не радимо."""
         спокійні = (_річ("верх", "white"), _річ("низ", "dark_blue"))
-        self.assertEqual(_коди(_день(схема="колор_блок"), *спокійні), {"K-PAL-07"})
+        self.assertEqual(_коди(_день(схема="колор_блок"), *спокійні), {"K-PAL-07", "K-CRA-01"})
         сміливий = (Факт("statement", "форма"),)
 
         def з(риси, **сказала):
@@ -196,8 +206,9 @@ class СловаКольоруОбразу(unittest.TestCase):
         помітна = _день(намір=(Факт("statement", "форма"),))
         self.assertIn("R-CHEV-10", _коди(помітна, *пара))
         self.assertNotIn("R-CHEV-10", _коди(помітна, пара[0], _річ("сумка", "strong_green")), "велика річ одна")
-        різної_сили = (_річ("верх", "vivid_orange"), _річ("низ", "vivid_blue"))
-        self.assertNotIn("R-CHEV-10", _коди(помітна, *різної_сили))
+        # Обидві насичені — це вже рівна сила: світліша помаранчева синьої не приглушує.
+        self.assertIn("R-CHEV-10", _коди(помітна, _річ("верх", "vivid_orange"), _річ("низ", "vivid_blue")))
+        self.assertNotIn("R-CHEV-10", _коди(помітна, _річ("верх", "vivid_orange"), _річ("низ", "grayish_blue")))
 
     def test_на_звичайний_день_слів_небагато(self):
         слова = [с for с in колір_образу.СЛОВА if с.коли(_день(намір=(Факт("statement", "форма"),)), ГУЧНІ)]

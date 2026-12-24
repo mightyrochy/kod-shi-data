@@ -8692,7 +8692,7 @@
          },
          {
           "const": "outfit_scheme_accent_absent",
-          "description": "the colour scheme chosen for the day gives the accent to some places of the outfit, and the outfit carries no colour accent there: either no item of the outfit stands in those places, or every item in them is a neutral for certain (values: scheme — scheme code; pool — \"held\" only when this judgement saw the pool of the hand and it held an item for those places whose colour cannot be a neutral, so keeping none is a choice against the scheme, not a shortage of stock; absent when the judgement had no pool and says nothing about it). An accent is a colour that cannot be a neutral; there is no chroma threshold. Said only when each item there is surely a neutral by its record: an item whose colour may be a colour, an item whose record is silent, an addition from outside the catalogue, and — for the jewellery places — jewellery she named herself keep it unsaid. Unsaid too when the accent colour named by the plan is certainly visible on another item of the outfit. Repair: for an item named, items for the same place whose colour cannot be a neutral, each already tried in this outfit; taking one is your choice. An empty place has no repair: adding an item is the stylist's choice, the code does not ask for it"
+          "description": "the colour scheme chosen for the day gives the accent to some places of the outfit, and the outfit carries no colour accent there: either no item of the outfit stands in those places, or every item in them is a neutral for certain (values: scheme — scheme code; pool — \"held\" only when this judgement saw the pool of the hand and it held an item for those places whose colour cannot be a neutral, so keeping none is a choice against the scheme, not a shortage of stock; absent when the judgement had no pool and says nothing about it). An accent is a colour that cannot be a neutral; there is no chroma threshold. Said only when each item there is surely a neutral by its record: an item whose colour may be a colour, an item whose record is silent, an addition from outside the catalogue, and — for the jewellery places — jewellery she named herself keep it unsaid. Unsaid too when the accent colour named by the plan (any colour, if it names none) is certainly visible on another item of the outfit. Repair: for an item named, items for the same place whose colour cannot be a neutral, each already tried in this outfit; taking one is your choice. An empty place has no repair: adding an item is the stylist's choice, the code does not ask for it"
          },
          {
           "const": "outfit_scheme_accent_absent_no_pool_item",
@@ -8720,7 +8720,11 @@
          },
          {
           "const": "large_items_share_tone",
-          "description": "the visible large items of different hues share one tone: nearly equally light and equally saturated by their recorded colours (values: families — colour family codes). A support: it holds different hues together. Its absence is no fault"
+          "description": "the visible large items of different hues share one tone: nearly equally light and equally clear by their recorded colours (values: families — colour family codes). A support: it holds different hues together. Its absence is no fault"
+         },
+         {
+          "const": "outfit_lone_bright_accent",
+          "description": "the listed small item is the only brightly coloured thing in view, nothing else shows its colour, and its record does not make it the lead, so it may read as random (values: family — its colour family code). Repeat the colour once more, make the item the clear focus, or keep it if meant"
          },
          {
           "const": "large_items_light_dark_step",
@@ -8756,7 +8760,7 @@
          },
          {
           "const": "outfit_shine_surfaces",
-          "description": "count is the number of confirmed visible surfaces with pronounced, mirror or sparkling shine. This describes visual focus only. No limit or repair applies."
+          "description": "count is the number of confirmed visible surfaces with pronounced, mirror or sparkling shine; metal jewellery counts as one. One or two is plenty; more reads as too much unless she wants to shine. No repair applies."
          },
          {
           "const": "outfit_lustre_backgrounds_several",
@@ -8768,7 +8772,7 @@
          },
          {
           "const": "outfit_no_third_piece",
-          "description": "fewer than three pieces of this outfit are surely in view — a top and a bottom count one each, a dress two, and a third piece is an outer layer, belt, scarf or jewellery; besides the large items the outfit has only shoes; an item under the outer layer is in view when you say it shows or the layer is worn open — and the records of the garments in view (large items and the outer layer) say they carry no details, trim or print, and the day is not hot (values: visible_pieces — how many). No swap mends it: adding a third piece in view — an outer layer, belt, scarf or jewellery — is your choice"
+          "description": "fewer than three pieces of this outfit are surely in view — a top and a bottom count one each, a dress two, and a third piece is an outer layer, belt, scarf or jewellery; besides the large items the outfit has only shoes and an ordinary bag; an item under the outer layer is in view when you say it shows or the layer is worn open — and the records of the garments in view (large items and the outer layer) say they carry no details, trim or print or stay in the background, and the day is not hot (values: visible_pieces — how many). No swap mends it: adding a third piece in view — an outer layer, belt, scarf or jewellery — is your choice"
          },
          {
           "const": "outfit_dress_alone",
@@ -8976,7 +8980,7 @@
          },
          {
           "const": "outfit_multiple_foci",
-          "description": "distinct prominent motifs on separate visible items compete for attention (values: at_least — the minimum number of focal points)"
+          "description": "by their records each of the listed visible items leads an outfit, so together they compete for attention (values: at_least — how many lead). One focus is the usual aim: quieten all but one, or keep them if that is what this outfit means to do"
          },
          {
           "const": "keep_one_focus_quiet_rest",
@@ -11404,7 +11408,7 @@
          },
          {
           "const": "palette_base_missing_on_big_items",
-          "description": "the base colour chosen for the outfit is certainly on none of its visible major items"
+          "description": "the base colour chosen for the outfit is certainly on none of its visible major items. Unless she picked it herself, it is a starting point, not a test: keep the outfit if it works for her day"
          },
          {
           "const": "lightest_item_on_goal_zone",

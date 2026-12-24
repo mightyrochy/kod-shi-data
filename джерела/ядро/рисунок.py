@@ -161,11 +161,35 @@ class Рисунок:
     def тло(self):
         """R-PRN-02, R-PRN-06. Однієї ознаки запису для ролі в образі замало."""
         запис = self.запис or {}
-        return self.роль == "background" and (може_бути_тлом(запис) or приглушений_звіриний(self.річ, запис))
+        return self.роль == "background" and (self.може_тлом or приглушений_звіриний(self.річ, запис))
 
 
-def може_бути_тлом(запис):
-    return "tonal" in контрасти(запис) or "micro" in кандидати_ознаки(запис, "scale")
+    @property
+    def може_тлом(self):
+        """R-PRN-02: ледь видний чи тон у тон — або сама тканина: ялинка й твід, смуги шкурок хутра."""
+        запис = self.запис or {}
+        return ("tonal" in контрасти(запис) or "micro" in кандидати_ознаки(запис, "scale")
+                or _рисунок_тканини(self.річ, запис))
+
+
+# Вовна, у якій дрібний густий повтор — переплетення, і хутро, де смуги — шви шкурок.
+_ТКАНА_ВОВНА = ("wool suiting", "wool coating", "tweed", "boucle", "flannel")
+_ХУТРО = ("fur", "shearling")
+
+
+def _рисунок_тканини(річ, запис):
+    """Чи рисунок — сама будова матеріалу, а не малюнок на ньому: нерізкий, по всій речі, густий."""
+    from .правила_речі.основа import носії
+
+    різкість, розмір = контрасти(запис), кандидати_ознаки(запис, "scale")
+    if not різкість or "high" in різкість or {*кандидати_ознаки(запис, "density")} != {"dense"}:
+        return False
+    матеріали = {слово for носій in носії(річ) for м in носій.списки.get("material") or ()
+                 if м["where"].є("inside", "trim") is not True for слово in м["what"].слова}
+    if запис.get("motif") == "stripes" and not матеріали.isdisjoint(_ХУТРО):
+        return True
+    return (запис.get("motif") in ("geometric", "check") and bool(розмір) and розмір <= {"micro", "small", "medium"}
+            and "small" in розмір and not матеріали.isdisjoint(_ТКАНА_ВОВНА))
 
 
 def на_виду(носії, видимість_кольору, вдягнено):

@@ -2217,8 +2217,8 @@ def _опис_keep_by():
                                    "surely a neutral by its record: an item whose colour may be a colour, an item "
                                    "whose record is silent, an addition from outside the catalogue, and — for the "
                                    "jewellery places — jewellery she named herself keep it unsaid. Unsaid "
-                                   "too when the accent colour named by the plan is certainly visible on another "
-                                   "item of the outfit. Repair: for an item named, items for the same place whose "
+                                   "too when the accent colour named by the plan (any colour, if it names none) is "
+                                   "certainly visible on another item of the outfit. Repair: for an item named, items for the same place whose "
                                    "colour cannot be a neutral, each "
                                    "already tried in this outfit; taking one is your choice. An empty place has no "
                                    "repair: adding an item is the stylist's choice, the code does not ask for it",
@@ -2264,8 +2264,12 @@ def _опис_keep_by():
                                      "loud (values: families — colour family codes; attention — noticeable or quiet, what she "
                                      "wants today). With noticeable it supports the outfit, with quiet it is a remark",
     "large_items_share_tone": "the visible large items of different hues share one tone: nearly equally light and equally "
-                              "saturated by their recorded colours (values: families — colour family codes). A support: it "
+                              "clear by their recorded colours (values: families — colour family codes). A support: it "
                               "holds different hues together. Its absence is no fault",
+    "outfit_lone_bright_accent": "the listed small item is the only brightly coloured thing in view, nothing else shows its "
+                                 "colour, and its record does not make it the lead, so it may read as random (values: "
+                                 "family — its colour family code). Repeat the colour once more, make the item the clear "
+                                 "focus, or keep it if meant",
     "large_items_light_dark_step": "two visible large items are a clear step of lightness apart: side by side the light one "
                                    "looks lighter and the dark one darker than each does alone (values: attention — "
                                    "noticeable or quiet, what she wants today). A fact to weigh, nothing to repair",
@@ -2311,7 +2315,8 @@ def _опис_keep_by():
                                             "an item named, items for the same place that surely remove it, each "
                                             "already tried in this outfit; taking one is your choice",
     "outfit_shine_surfaces": "count is the number of confirmed visible surfaces with pronounced, mirror or "
-                             "sparkling shine. This describes visual focus only. No limit or repair applies.",
+                             "sparkling shine; metal jewellery counts as one. One or two is plenty; more reads as too "
+                             "much unless she wants to shine. No repair applies.",
     "outfit_lustre_backgrounds_several": "count is the number of visible surfaces with confirmed soft lustre. "
                                          "A single soft background is a style habit, not a checked limit. No "
                                          "repair applies.",
@@ -2320,10 +2325,10 @@ def _опис_keep_by():
                            "reads calm and even (K-MAT-04). Information only. No repair applies.",
     "outfit_no_third_piece": "fewer than three pieces of this outfit are surely in view — a top and a bottom count "
                              "one each, a dress two, and a third piece is an outer layer, belt, scarf or jewellery; "
-                             "besides the large items the outfit has only shoes; an item under the outer layer is "
+                             "besides the large items the outfit has only shoes and an ordinary bag; an item under the outer layer is "
                              "in view when you say it shows or the layer is worn open — and the records of the "
                              "garments in view (large items and the outer layer) say they carry no details, trim or "
-                             "print, and the day is not hot (values: "
+                             "print or stay in the background, and the day is not hot (values: "
                              "visible_pieces — how many). No swap mends it: adding a third piece in view — an outer "
                              "layer, belt, scarf or jewellery — is your choice",
     "outfit_dress_alone": "the only large item of this outfit is a dress or a jumpsuit with no outer layer, its record "
@@ -2462,8 +2467,9 @@ def _опис_keep_by():
     "add_layer_or_strong_accessory": "add a layer (jacket, cardigan, vest) or a strong accessory (belt, scarf, bold "
                                      "jewellery)",
     "outfit_no_focus": "the visible outfit has no focal point",
-    "outfit_multiple_foci": "distinct prominent motifs on separate visible items compete for attention "
-                            "(values: at_least — the minimum number of focal points)",
+    "outfit_multiple_foci": "by their records each of the listed visible items leads an outfit, so together they compete for "
+                            "attention (values: at_least — how many lead). One focus is the usual aim: quieten all but one, "
+                            "or keep them if that is what this outfit means to do",
     "keep_one_focus_quiet_rest": "keep one focus and quieten the rest with a quieter item in the same slot: lower "
                                  "chroma, a smaller print scale; not by removing every focus — the outfit keeps one",
     "keep_declared_focus_quiet_others": "keep the declared focus as it is and quieten only the other focuses with "
@@ -4012,7 +4018,8 @@ if _спільні:
     "outfit_leg_line_low_vamp": "the low-cut shoe carries the visible line of the leg towards the toes",
     "outfit_boot_shaft_at_widest_calf": "the visible top edge of the boot shaft sits at the widest part of the calf",
     "palette_base_missing_on_big_items": "the base colour chosen for the outfit is certainly on none of its visible major "
-                                         "items",
+                                         "items. Unless she picked it herself, it is a starting point, not a test: keep "
+                                         "the outfit if it works for her day",
     "lightest_item_on_goal_zone": "the visible item covering the zone she wants to draw attention away from is certainly "
                                   "lighter, by a step of lightness, than every other visible major item, so it pulls "
                                   "the eye there",
