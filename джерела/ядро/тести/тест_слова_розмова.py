@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from ядро import готові_палітри, під_день, ситуація as ситуація_м, слова_правил, її_барви  # noqa: E402
 from ядро.відтінки import ВІДТІНКИ  # noqa: E402
 from ядро.слова_правил import картка, розмова  # noqa: E402
+from ядро.тести.записи_проб import збережений
 from ядро.тести import тест_готові_палітри as готові  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
 from ядро.тести.тест_одне_вікно import ПРОФІЛЬ_ГЛИБОКИЙ, Модель, _виклик, _профіль_ж3, _хід  # noqa: E402
@@ -101,7 +102,7 @@ class ЧогоУникати(unittest.TestCase):
 
 
 ШАФА = [{"name": "Моя сорочка", "slot": "top", "hue": "синій",
-         "code": {"kind": "shirt", "print": "none", "surface": "unknown", "material": "cotton"}},
+         "запис": {"record": збережений("place top | kind shirt | surface ?\npattern none")}},
         {"name": "Спідниця", "slot": "bottom", "hue": None}]
 ПАЛЬТО = {"record": {"kind": ["coat"]}, "words": [1, 2]}
 
@@ -171,7 +172,7 @@ class ВідповідьЗаТемою(unittest.TestCase):
     def test_шафа_несе_лише_відоме(self):
         _, результат, _ = _питання({"topics": ["wardrobe"]}, гардероб=ШАФА)
         сорочка, спідниця = ({к: в for к, в in р.items() if к != "f"} for р in результат["her_wardrobe"])
-        self.assertEqual(сорочка, {"name": "Моя сорочка", "place": "top", "kind": "shirt", "print": "none", "colour": "синій"})
+        self.assertEqual(сорочка, {"name": "Моя сорочка", "place": "top", "kind": "сорочка", "print": "none", "colour": "синій"})
         self.assertEqual(спідниця, {"name": "Спідниця", "place": "bottom"})
         _, результат, _ = _питання({"topics": ["wardrobe"]}, гардероб=[{**ШАФА[0], "fit": "no", "wear": ["pilling"]}])
         річ, = результат["her_wardrobe"]

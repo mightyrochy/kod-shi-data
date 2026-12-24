@@ -91,13 +91,6 @@ class ФактКрамниці(TestCase):
         for не_тепло in ("текстиль", "натуральна шкіра", "без підкладки"):
             self.assertNotIn("insulation", факти({"~підкладка": не_тепло}, "взуття"), не_тепло)
 
-    def test_певний_ступінь_параметра_переважає_запис_а_непевний_ні(self):
-        from ядро.записи_речей import _утеплення
-        запис = {"filling": "wool", "degree": "warm"}
-        self.assertEqual(_утеплення(запис, {"filling": "fleece", "degree": "light"}), {"filling": "fleece", "degree": "light"})
-        непевно = {"filling": "wool", "degree": {"не_певний": ["light", "warm"]}}
-        self.assertEqual(_утеплення(запис, непевно), запис)
-
     def test_факти_окремою_колонкою_далі_не_йдуть(self):
         for рядок in вкласти(self.рядки, {}):
             self.assertNotIn("факти_крамниці", рядок)

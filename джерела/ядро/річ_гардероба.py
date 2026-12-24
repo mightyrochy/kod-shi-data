@@ -163,8 +163,9 @@ def _порада_за_таблицею(запис):
     from . import факти_речі
 
     запис = зі_збереженого(запис)
+    гладка = not any(р.рисунки or any(в.ключ == "pattern" for в in р.вади) for р in запис.речі or (запис,))
     факти = {"kind": факти_речі.слова(запис["kind"], "kind"), "colour": назва_речі.колір(запис),
-             "print": факти_речі.вигляд(запис).get("pattern"), "surface": факти_речі.слова(запис["surface"], "surface")}
+             "print": "none" if гладка else факти_речі.вигляд(запис).get("pattern"), "surface": факти_речі.слова(запис["surface"], "surface")}
     return {п: в for п, в in факти.items() if в}
 
 

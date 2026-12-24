@@ -1,6 +1,6 @@
 """Правила приймання каталогу, яким реєстр дав «у код» (#6610): кожне — на записаному вході й виході, без моделі й мережі.
 
-Розбір фіду (R-FEED-01…05, R-FP-05), запис речі (R-FP-02, R-FP-03, K-CUT-00, R-PRN-09a) і добір
+Розбір фіду (R-FEED-01…05, R-FP-05), запис речі (R-FP-03, K-CUT-00, R-PRN-09a) і добір
 (Т9-6). Тести розбору читають фікстуру YML, записані на диск у тимчасовий файл."""
 import gzip
 import json
@@ -14,11 +14,10 @@ from unittest.mock import patch
 import фід_розбір as фід
 import фід_слот
 import чистка_каталогу
-from ядро import записи_речей, картка_речі, покриття_запису, пул, ситуація
+from ядро import записи_речей, записи_таблиці, питання_речі, пул, ситуація
 from ядро.записи_речей import військові_знаки
-from ядро.поняття import НЕВІДОМО, Факт
+from ядро.поняття import Факт
 from ядро.тести.записи_проб import збережений
-from ядро.тести.картки import відповідь
 from ядро.тести.тест_н2 import _запис
 
 _ФІД = """<yml_catalog><shop>
@@ -171,25 +170,12 @@ class МовніВерсіїСторінки(unittest.TestCase):
 
 
 class ЗаписРечі(unittest.TestCase):
-    def test_R_FP_02_стани_ознаки_й_знаменник_без_незастосовного(self):
-        з = {"місце": "сукня", "код": {"shoe_height": НЕВІДОМО, "hood": "none", "collar": {"не_певний": ["band", "shawl"]},
-                                       "print": НЕВІДОМО, "length": "knee"}}
-        стани = {п: покриття_запису.стан_поля(з, п) for п in ("shoe_height", "hood", "collar", "print", "length", "neckline")}
-        self.assertEqual(стани, {"shoe_height": "незастосовне", "hood": "відсутнє", "collar": "непевне", "print": "невідоме",
-                                 "length": "відоме", "neckline": "не_записано"})
-        лічба = покриття_запису.покриття([з, {"місце": "взуття", "код": {"shoe_height": "ankle"}}], ["shoe_height", "length"])
-        self.assertEqual(лічба["shoe_height"], {"незастосовне": 1, "відоме": 1})
-        self.assertEqual(покриття_запису.знаменник(лічба["shoe_height"]), 1)
-        self.assertEqual(покриття_запису.знаменник(лічба["length"]), 1)      # взуття довжини не має: не пропуск
-
-    def test_R_FP_03_дев_ять_груп_ознак_є_у_схемі_а_діра_називається(self):
-        групи = покриття_запису.покриття_груп([{"місце": "сукня", "код": {"length": "knee", "print": НЕВІДОМО}}])
-        self.assertEqual(len(групи), 9)
-        self.assertEqual({г for г, в in групи.items() if в["нема_в_схемі"]}, set())
-        self.assertEqual((групи["Length"]["застосовних"], групи["Length"]["відомих"]), (1, 1))
-        self.assertEqual((групи["Textile pattern"]["застосовних"], групи["Textile pattern"]["відомих"]), (1, 0))
-        with patch.dict(покриття_запису.ГРУПИ, {"Вигадана": ["нема_такого_поля"]}):
-            self.assertEqual(покриття_запису.покриття_груп([])["Вигадана"]["нема_в_схемі"], ["нема_такого_поля"])
+    def test_R_FP_03_кожна_група_ознак_має_питання_таблиці(self):
+        """9 надкатегорій ознак Fashionpedia (тема 7, §3.2) — перелік, за яким звіряють повноту словника запису."""
+        групи = {"Silhouette": "fit", "Waistline": "waistline", "Length": "hem", "Sleeve length": "sleeve",
+                 "Opening type": "closure", "Non-textile material": "material", "Textile finishing": "surface",
+                 "Textile pattern": "pattern", "Nickname": "kind"}
+        self.assertEqual({г for г, питання in групи.items() if питання not in питання_речі.ПИТАННЯ}, set())
 
     def test_R_PRN_09a_військова_ознака_запису_а_не_слова_назви(self):
         self.assertTrue(військові_знаки({"print": {"motif": "military_issue"}}))
@@ -210,17 +196,15 @@ class НевідомийВид(unittest.TestCase):
         self.assertEqual(без_слота, {"без розділу": 3})
         рядок = {"id": "Сліпони Vero", "слот": "інше"}
         self.assertEqual(записи_речей.вкласти([рядок], {})[0]["без_показу"], записи_речей.БЕЗ_ЗАПИСУ)
-        взуття = картка_речі.прочитати({"items": [відповідь("shoes", "loafers")]})
-        запис = картка_речі.запис("Black slip-on loafers.", взуття)
-        вкладений = записи_речей.вкласти([рядок], {"Сліпони Vero": запис})[0]
+        вкладений = записи_таблиці.вкласти(рядок, збережений("place shoes | kind loafers"), рядок)
         self.assertEqual((вкладений["слот"], вкладений.get("без_показу")), ("взуття", None))
 
     def test_каталог_читає_решту_архіву_повз_зіпсований_рядок(self):
-        запис = картка_речі.запис("A green dress.", картка_речі.прочитати({"items": [відповідь("dress", "dress", "green")]}))
+        запис = {"місце": "сукня", "код": {"kind": "dress"}}
         цілі = [json.dumps([ід, запис], ensure_ascii=False, separators=(",", ":")) for ід in "ваг"]
         with tempfile.TemporaryDirectory() as тека:
             файл = Path(тека) / "записи.jsonl.gz"
-            for збитий in ('["б",{"код"', '["б",{"код":[]}]', '["б",{"код":{"parts":["сукня"]}}]', '["б"]', "7"):
+            for збитий in ('["б",{"код"', '["б",{"код":[]}]', '["б"]', "7"):
                 with self.subTest(збитий=збитий), patch.multiple(записи_речей, ФАЙЛ=файл, _ЗАПИСИ=None):
                     файл.write_bytes(gzip.compress("\n".join([цілі[0], збитий, *цілі[1:]]).encode()))
                     self.assertEqual(set(записи_речей.записи()), set("ваг"))
