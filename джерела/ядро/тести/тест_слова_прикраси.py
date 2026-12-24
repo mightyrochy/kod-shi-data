@@ -64,9 +64,9 @@ class СловаПрикрас(unittest.TestCase):
     def test_метал_її_підтону_названо(self):
         """K-CRA-07 з K-PAL-11: її метал — за словом у профілі, без нього за підтоном; метал дня веде добір."""
         теплий = {"особа": {"metal": ["gold"]}}
-        self.assertIn("gold for her undertone", _слово(_день(план=теплий), "K-CRA-07", КОЛЬЄ, СЕРЕЖКИ))
+        self.assertIn("Metal: gold for her undertone, as advice; ", _слово(_день(план=теплий), "K-CRA-07", КОЛЬЄ, СЕРЕЖКИ))
         сама = {"особа": {"metal": ["silver"]}, "самозвіт": {"метал": "срібло"}}
-        self.assertIn("Metal: silver by her own word; ", _слово(_день(план=сама), "K-CRA-07", КОЛЬЄ, СЕРЕЖКИ))
+        self.assertIn("Metal: silver by her own word, as advice; ", _слово(_день(план=сама), "K-CRA-07", КОЛЬЄ, СЕРЕЖКИ))
         for день in (_день(), _день(план=теплий, прикраси="silver")):
             self.assertIn("Metal: one or two tones", _слово(день, "K-CRA-07", КОЛЬЄ, СЕРЕЖКИ))
 
@@ -187,30 +187,17 @@ class СловаПрикрас(unittest.TestCase):
         self.assertLessEqual(sum(len(п["rule"]) + len(п["id"]) + 16 for п in слова), 800)
 
 
-class МеталПротиПідтону(unittest.TestCase):
-    def _позначки(self, день, річ):
-        return слова_правил.позначки(день, річ)
+class ЇїМеталПорада(unittest.TestCase):
+    def test_речі_не_позначено(self):
+        """K-PAL-11: її метал — порада словом про метал; прикраса іншого тону позначки не дістає."""
+        for план in ({"особа": {"metal": ["gold"]}},
+                     {"особа": {"metal": ["gold"]}, "самозвіт": {"метал": "золото"}}):
+            день = _день(план=план)
+            for річ in (СЕРЕЖКИ, КОЛЬЄ):
+                self.assertEqual(слова_правил.позначки(день, річ), [])
 
-    def test_метал_проти_підтону(self):
-        теплий = _день(план={"особа": {"metal": ["gold"]}})
-        self.assertEqual(self._позначки(теплий, СЕРЕЖКИ), ["metal against her undertone"])
-        self.assertEqual(self._позначки(теплий, КОЛЬЄ), [])
-        self.assertEqual(self._позначки(теплий, _річ("earrings | metal rose gold")), [])
-        self.assertEqual(self._позначки(теплий, _річ("earrings | metal gold, silver")), [], "один із двох її")
-        self.assertEqual(self._позначки(теплий, _річ("earrings | metal ?")), [], "тон невідомий")
-        self.assertEqual(self._позначки(теплий, _річ("top | metal silver")), [], "лише прикраси")
-
-    def test_не_той_метал_що_вона_назвала(self):
-        """K-PAL-11: «self-report gold/silver overrides the photo» — її слово в профілі веде, а не глушить."""
-        срібло = _день(план={"особа": {"metal": ["silver"]}, "самозвіт": {"метал": "срібло"}})
-        self.assertEqual(self._позначки(срібло, КОЛЬЄ), ["not the metal she named"])
-        self.assertEqual(self._позначки(срібло, СЕРЕЖКИ), [])
-
-    def test_мовчить_без_підтону_і_за_металу_дня(self):
-        self.assertEqual(self._позначки(_день(), СЕРЕЖКИ), [], "портрета нема")
-        self.assertEqual(self._позначки(_день(план={"особа": {"metal": ["gold", "silver"]}}), СЕРЕЖКИ), [])
-        день = _день(план={"особа": {"metal": ["gold"]}, "самозвіт": {"метал": "золото"}}, прикраси="gold")
-        self.assertEqual(self._позначки(день, СЕРЕЖКИ), [], "метал дня веде добір")
+    def test_без_портрета_металу_не_вигадано(self):
+        self.assertIn("Metal: one or two tones", _слово(_день(), "K-CRA-07", КОЛЬЄ, СЕРЕЖКИ))
 
 
 if __name__ == "__main__":
