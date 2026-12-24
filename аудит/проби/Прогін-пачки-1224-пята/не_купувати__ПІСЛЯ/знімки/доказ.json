@@ -1,0 +1,72 @@
+{
+ "формат": 1,
+ "прилад": "рв6_стенд",
+ "run_id": "run-my0vdyjl-8884b2e9",
+ "почато": "2026-12-24T01:15:28.929Z",
+ "код": {
+  "дерево": "471835b1c66f280428867a8617efbc7a9d9b315c",
+  "збірка": "76cf6b5d55cef5acff78122de1dbc5e6ebd95468",
+  "відбиток": "4b340f33ba37",
+  "каталог": null
+ },
+ "режим": {
+  "FOTO": "1",
+  "CHAT_TEXT": "Звичайний день: прогулянка містом і кав'ярня, надворі мінус п'ять. Не хочу купувати все нове.",
+  "SCENA": "ж8_зима",
+  "ZHINKA": "/home/user/kod-shi-data/аудит/проби/жінки/ж8.json",
+  "ROZMOVA": "/home/user/kod-shi-data/аудит/проби/Прогін-пачки-1224-пята/сережки_ходи.json",
+  "ZNIMKY": "/home/user/kod-shi-data/аудит/проби/Прогін-пачки-1224-пята/не_купувати__ПІСЛЯ/знімки",
+  "ZHYVA": "sonnet",
+  "ZHYVA_BIN": "/home/user/kod-shi-data/аудит/проби/Прогін-пачки-1224-пята/claude_обгортка.py",
+  "OTSINKA": "0",
+  "VIDPOVIDI": "/home/user/kod-shi-data/аудит/проби/Прогін-пачки-1224-пята/не_купувати__ПІСЛЯ/VIDPOVIDI",
+  "ZHYVA_EFFORT": "low",
+  "CHROMIUM": "/opt/pw-browsers/chromium",
+  "GARDEROB": "/home/user/kod-shi-data/аудит/проби/Прогін-пачки-1224-пята/гардероб.json",
+  "ZVIT_OUT": "/home/user/kod-shi-data/аудит/проби/Прогін-пачки-1224-пята/не_купувати__ПІСЛЯ/вердикти.txt",
+  "PERE_ZBIR": "1",
+  "сід": 3,
+  "сцена": {
+   "id": "ж8_зима",
+   "репліка": "на вулиці мінус десять і сніг, йду на роботу пішки 20 хвилин",
+   "режим": "повне",
+   "як": "SCENA"
+  }
+ },
+ "модель": {
+  "стилістка": "claude:sonnet",
+  "мова": null,
+  "версії": [
+   "sonnet"
+  ]
+ },
+ "входи": {
+  "сторінка": {
+   "шлях": "/tmp/стенд/index.html",
+   "sha256": "5c91e566ab8d506201e1006ac63dfacba8a89c8c5c6a94ecf8fd719d8880911f"
+  },
+  "жінка": {
+   "шлях": "/home/user/kod-shi-data/аудит/проби/жінки/ж8.json",
+   "sha256": "44d857dac0f1ab2f74c90ddf4f2a54166e1f6fa3ff4561e7c06b0b85832d97cc"
+  },
+  "розмова": {
+   "sha256": "dc7c84562885bacd1855571f706aca655ca891cbd5d3e0d4ff05d9705d75f488",
+   "символів": 76
+  }
+ },
+ "очікувано": {
+  "мережа_фото": "так"
+ },
+ "факт": {
+  "мережа_фото": "так"
+ },
+ "подія": null,
+ "кінець": null,
+ "обрив": "кидок: page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#зб-пуск')\u001b[22m\n\u001b[2m    - locator resolved to <button id=\"зб-пуск\" class=\"текст\" type=\"button\">Зібрати ще раз</button>\u001b[22m",
+ "вердикт": {
+  "доведено": false,
+  "чому": [
+   "нема події завершення (кидок: page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#зб-пуск')\u001b[22m\n\u001b[2m    - locator resolved to <button id=\"зб-пуск\" class=\"текст\" type=\"button\">Зібрати ще раз</button>\u001b[22m)"
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"It is an ordinary day. She will take a walk around the city and go to a café. It is minus five outside. She does not want to buy everything new.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"shopping\": {\"value\": \"own_first\", \"source\": \"її_слова\"}, \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"everyday\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"walk\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"walk\", \"stage\": 0, \"formality_range\": \"everyday\"}, {\"place\": \"cafe\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"everyday\", \"stage\": 1, \"formality_range\": \"everyday\"}], \"place\": \"cafe\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Sweater: relaxed crew-neck, hip length, warm oatmeal (#CDBFA7), wool blend\\nBase top: close-fitting long-sleeve crew-neck, hip length, ivory (#F2EDE1), merino jersey\\nTrousers: straight-leg, mid-rise, full length, dark indigo (#26324A), heavyweight cotton denim\\nBase leggings (under the trousers): close-fitting, ankle length, black (#1C1C1C), thermal knit\\nCoat: straight insulated coat with a high collar, knee length, deep olive (#4A4D32), water-resistant shell with down or synthetic fill\\nBoots: lace-up with a low block heel and grippy lugged sole, ankle height, dark chocolate (#3E2A20), leather with a warm lining\\nSocks: ribbed, mid-calf, charcoal (#3A3A3C), wool blend\\nScarf: long rectangular, worn wrapped once, rust (#A4502F), brushed wool\\nBeanie: snug with a folded cuff, covering the ears, rust (#A4502F), wool knit\\nGloves: simple fitted, wrist length, dark chocolate (#3E2A20), lined leather\\nBag: medium crossbody, hip length on the strap, dark chocolate (#3E2A20), leather\\n\\nThis outfit keeps you warm on a frosty walk, and in the café you can take off the coat, scarf and hat and still look put together in the soft sweater and dark jeans. The calm oatmeal, indigo and olive get a lively lift from the rust near your face, while the chocolate leather ties the accessories together. These are everyday pieces, so start with what is already in your wardrobe and accept close shades. If something is missing, buy only that, beginning with whatever keeps you warmest, such as the thermal layer or grippy boots.\"}],\"usage\":{\"input_tokens\":2205,\"output_tokens\":733},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.229
+ }
+}
