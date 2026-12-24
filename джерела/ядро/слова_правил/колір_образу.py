@@ -175,10 +175,10 @@ def _кілька_рисунків(_д, речі):
 
 СЛОВА = (
     Слово("K-CRA-01",
-          "A top and bottom alone look unfinished: add a layer, belt, scarf or jewellery.",
+          "Top and bottom alone look unfinished: add a third piece.",
           усі(є("верх"), є("низ"), не(погода("hot")), не(_проста_пара)), (СКЛАДАННЯ,)),
     Слово("K-COL-10",
-          "Two prints: a shared colour, different scale, one leads.",
+          "Two prints: shared colour, different scale, one lead.",
           усі(_кілька_рисунків, не(тихо), не(жалоба)), (СКЛАДАННЯ,)),
     Слово("K-COL-03",
           _кроки_однієї_сімʼї, _схема("tonal"), (СКЛАДАННЯ,)),

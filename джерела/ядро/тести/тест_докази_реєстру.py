@@ -25,6 +25,8 @@ from ядро.тести.тест_слова_взуття import _день as _�
 
 with gzip.open(Path(__file__).with_name("фікстури") / "речі_доказів_реєстру.json.gz", "rt", encoding="utf-8") as _файл:
     РЯДКИ = {р["id"]: р for р in json.load(_файл)}
+НАСИЧЕНИЙ_ВЕРХ = json.loads((Path(__file__).with_name("фікстури") / "барви_складених_7293.json").read_text("utf-8"))[
+    "речі"]["ж-01917"]
 
 
 def _речі(*іди):
@@ -46,8 +48,10 @@ class ТриОсіКольору(unittest.TestCase):
         self.assertEqual(self._пара("ж-16376@wearme.ua", "ж-05889@fromus.ua"), {"outfit_value_flat"})
 
     def test_насиченість_окремо(self):
-        яскраві = _речі("ж-03012@solmar.com.ua", "ж53-6adc262ece2a728b0f65@wearme.ua",
-                        "ж53-2070d12d59bb3c7d4615@favoriteshoes.com.ua")
+        # Чиста пастель не гучна, тож третій тон — насичений: помаранчевий верх, а не блідо-рожевий.
+        яскраві = [річ.читати(copy.deepcopy(НАСИЧЕНИЙ_ВЕРХ)),
+                   *_речі("ж53-6adc262ece2a728b0f65@wearme.ua",
+                          "ж53-2070d12d59bb3c7d4615@favoriteshoes.com.ua")]
         заяви = {з[0] for з in барви_образу.виміряти(яскраві, _день_барв(), 0, None).заяви}
         self.assertIn(барви_образу.ГУЧНІ, заяви)
         приглушені = _речі("ж-02146@honchstudio.com", "ж-06029@dolcedonna.com.ua",
