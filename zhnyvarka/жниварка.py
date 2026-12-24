@@ -147,7 +147,7 @@ assert all((k + str(v)).isascii() for k, v in ЗАГОЛОВКИ.items()), "за
 # Слот речі читає `фід_слот.вид_речі` з теки джерел, а не друга копія словників: розходження копії
 # з читачем фіду було фейл-кейсом П3. Тека джерел лежить поруч у репозиторії; без неї жниварка не стартує.
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "джерела"))
-from фід_слот import вид_речі as _вид_речі, НЕ_ОДЯГ, ІМЕНА_СЛОТІВ    # noqa: E402
+from фід_слот import вид_речі as _вид_речі, стать_зі_слів, НЕ_ОДЯГ, ІМЕНА_СЛОТІВ    # noqa: E402
 from фід_розбір import ЛИШОК_ПОЛЯ, наявність_за_схемою    # noqa: E402
 СЛОВНИКИ_ЗВІДКИ = "фід_слот.вид_речі"
 
@@ -161,21 +161,6 @@ from фід_розбір import ЛИШОК_ПОЛЯ, наявність_за_с�
                 "для песик", "для собак", "для котик",
                 "blanket", "candle", "umbrella", "sunglass", "perfume",
                 "нижня білизна", "боксери", "бюст", "спортивний топ бра")
-# П4: стать — з тексту крихт/URL/назви. Порядок: дитяче → чоловіче/жіноче → унісекс.
-# #6548: крамниця каже стать і транслітом адреси (`cholovichi`, `dytyachi`, `/men/`), і словами розділу («Для нього»);
-# без цього giardini-shoes, welfare, cultboutique лишали чоловіче «невідомо». Латинські основи — з межею слова
-# `(?<![a-z])…(?![a-z])`, щоб «men» не ловився в «women», а «kids» — у випадковому слузі.
-_ЛАТ = lambda слова: r"(?<![a-z])(?:%s)(?![a-z])" % слова
-_СТАТЬ = [
- ("дитяче",   re.compile(r"дитяч|дівчинк|хлопчик|хлопчач|малюк|немовля|підлітк|для дітей|toddler|infant|newborn|\bchild\b|\bkids?\b|\bchildren\b|\bbaby\b(?![\s-]*doll)|\bgirls?\b|\bboys?\b"
-                         r"|dytyach|dytiach|dityach|ditjach|dytjach|dlya-ditej|dlya-ditey|dlia-ditei|dytyn" + "|" + _ЛАТ("kids?|boys?|girls?|children|baby(?![\\s-]*doll)"), re.I)),
- ("чоловіче", re.compile(r"чоловіч|чоловік|для чоловіків|для нього|мужск|мужчин|\bmen'?s?\b|\bman\b|\bmale\b|/men/|/cholovik|/choloviky|/muzhsk|\bhim\b"
-                         r"|cholovich|cholovik|choloviky|muzhsk|muzhchin|dlya-nogo|dlia-noho" + "|" + _ЛАТ("men|mens|man|male"), re.I)),
- ("жіноче",   re.compile(r"жіноч|жінк|жінок|для жінок|для неї|женск|женщин|\bwomen'?s?\b|\bwoman\b|\bfemale\b|\bladies\b|/women/|/zhinoch|/zhink|/zhinky|/zhenskiy|\bher\b"
-                         r"|zhinoch|zhinok|zhinka|zhinky|zhenskiy|zhenskaya|dlya-neyi|dlia-nei" + "|" + _ЛАТ("women|womens|woman|female|ladies"), re.I)),
- ("унісекс",  re.compile(r"унісекс|унисекс|unisex", re.I)),
-]
-
 # П9: детектор — той самий, що language_gate.російське (копія логіки 04.09.2026).
 _РОС_ЛІТЕРИ = re.compile(r"[ыэъёЫЭЪЁ]")
 _РОС_ЗАКІНЧЕННЯ = re.compile(r"\b[а-яіїєґ]{3,}(ое|ые|ая|яя)\b", re.I)
@@ -2586,17 +2571,9 @@ def стать_речі(крихти, url, назва, теги=(), типова
     джерела = [("json-ld", ld or ""), ("крихти", " / ".join(крихти or [])), ("url", urlparse(url or "").path),
                ("назва", назва or ""), ("теги", " ".join(теги or []))]
     for ім, текст in джерела:
-        if not текст:
-            continue
-        збіги = [с for с, р in _СТАТЬ if р.search(текст)]
-        if "дитяче" in збіги and ("чоловіче" not in збіги and "жіноче" not in збіги):
-            return "дитяче", ім
-        if "унісекс" in збіги or ("чоловіче" in збіги and "жіноче" in збіги):
-            return "унісекс", ім
-        if "чоловіче" in збіги:
-            return "чоловіче", ім
-        if "жіноче" in збіги:
-            return "жіноче", ім
+        стать = стать_зі_слів(текст)
+        if стать:
+            return стать, ім
     if типова and типова != "невідомо":
         return типова, "типова для магазину"
     return "невідомо", "не названо"
