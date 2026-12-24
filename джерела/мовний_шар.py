@@ -57,6 +57,7 @@ from внутрішня_мова import заглушка as _заглушка, �
 from річ_з_фото import її_речі_шару as _її_речі
 import palettes as _ПЛ
 from ядро import вимір_кольору as _cs
+from ядро import договір_розмови as _ДОГОВІР, запит as _ЗАПИТ
 import паспорт_нагоди as _ПН, нагода_з_показу as _НП
 from occasion import ВЕЧІРНІ_ПОРИ
 import сценарій as _СЦ
@@ -613,8 +614,9 @@ _СХЕМА_КОМЕНТАРЯ = _ВМ.схема_коментаря()
         поля=_СХЕМА_КОМЕНТАРЯ["properties"],
         правила=("Use requirements.refusals for what she refuses and requirements.wishes for what she wants to add "
                  "or have instead. Cite the numbers of her words for each requirement. Preserve the scope she gave it. "
-                 "Liking an item or wanting to wear it separately introduces no refusal.",),
-        скелет=_СХЕМА_КОМЕНТАРЯ,
+                 "Liking an item or wanting to wear it separately introduces no refusal.",
+                 *_ЗАПИТ.правила_коментаря()),
+        скелет=_ДОГОВІР.текстом(_СХЕМА_КОМЕНТАРЯ),
         наприкінці=_ФФ.відповідь_за_схемою_en("Translate her comment", "the fields her words give grounds for")),
     # ВИПРАВЛЕННЯ ПЕРЕЛІКУ РЕЧЕЙ СЛОВАМИ: «там не штани, а вершкові ботильйони, чорні — запасні». Вхід —
     # перелік, який вона бачить, кодами (`ядро.образ_з_фото.речі_для_слів`); вихід — ті самі дії, що дають дотики
@@ -1235,20 +1237,6 @@ def _прочитати_вимоги_коментаря(вимоги, слова
     return прийняті
 
 
-def _незгода_з_опорою(внутрішня):
-    """Залишає заперечну думку про річ, коли прочитано також її причину."""
-    речі = внутрішня.get("about_items") or []
-    зняті = [і for і, р in enumerate(речі) if р.get("opinion") == "dislike" and not р.get("reasons")]
-    if not зняті:
-        return []
-    лишити = [р for і, р in enumerate(речі) if і not in зняті]
-    if лишити:
-        внутрішня["about_items"] = лишити
-    else:
-        del внутрішня["about_items"]
-    return [f"about_items[{і}].dislike_without_reasons" for і in зняті]
-
-
 def прийняти_вхід(вид, відповідь, ід_речей=None, слова=None):
     """Відповідь вхідного перекладача → dict(внутрішня, незнайомі, невідомо, заглушки, причина).
 
@@ -1312,8 +1300,6 @@ def прийняти_вхід(вид, відповідь, ід_речей=None, 
         внутрішня["about_items"] = [р for р in внутрішня["about_items"] if р["id"] in ід_речей]
         if not внутрішня["about_items"]:
             del внутрішня["about_items"]
-    if вид == "verdict_comment":
-        незнайомі += _незгода_з_опорою(внутрішня)
     знято = _знято_мовчки(сирий, внутрішня, невідомо, на_своє) if вид == "scenario" else []
     # ЗНЯТЕ — І СКАЗАНО ЇЙ (Е2-межі п.3(є), рішення 08.11, 14095). Поле її слів, якого шар не прочитав, доти
     # лишалось лише рядком `not_read` у журналі, а жінка чула «Розкажи, який стиль…» без слова, що блузу не записано.
