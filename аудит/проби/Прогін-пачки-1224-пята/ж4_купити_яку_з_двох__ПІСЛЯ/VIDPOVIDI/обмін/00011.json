@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"her_items\\\" — her own items; \\\"photo\\\": true — also on the attached photos; they stay in the outfit as they are: build the rest around them, add nothing that takes the place of one of them, give each its own line with its \\\"color_hex\\\" or, when it has none, with no hex\"]}, \"case\": {\"her_day_in_words\": \"She wants looks built with this skirt. They are going to a cafe.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"skirt\"]}, \"name\": \"цією спідницею\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": true, \"source\": \"її_слова\", \"in_every_outfit\": true}], \"day\": {\"occasion\": {\"value\": \"everyday\", \"source\": \"вивела\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"дата\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"cafe\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"everyday\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"social\"}], \"place\": \"cafe\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"her_items\": [{\"id\": \"її-ф1·2\", \"name\": \"Чорна спідниця-олівець міді\", \"description\": \"A black high-waisted pencil skirt that fits closely over the hips and falls straight to just below the knees. It has a clean waistband area and a smooth, plain front with subtle shaping seams. The fabric looks matte, opaque and fairly structured. No shop text about fabric, lining or season is visible.\", \"photo\": false}]}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Black pencil skirt (yours), high-waisted and close-fitting, falling to just below the knees, black, matte structured fabric\\nTurtleneck sweater, fine-gauge and fitted, hip length, worn tucked in, warm cream (#EFE6D5), merino wool\\nTights, opaque fleece-lined, full length, black (#121212), thermal knit\\nCoat, straight single-breasted with a notched collar, long enough to cover the skirt hem, camel (#B48A60), wool with an insulated lining\\nKnee-high boots, sleek close-fitting shaft, rounded toe, low block heel and grippy sole, dark chocolate (#3B2A22), leather with a warm lining\\nScarf, long and softly wrapped, chocolate brown (#5A3D2E), wool and cashmere\\nBeanie, close-fitting with a turned-up cuff, cream (#EFE6D5), ribbed wool\\nGloves, slim and wrist length, dark chocolate (#3B2A22), lined leather\\nShoulder bag, compact and structured with a short strap, cognac (#8A4F2D), leather\\nEarrings, small rounded hoops, gold tone (#C9A45C), polished metal\\n\\nThe fitted cream turtleneck tucks neatly into your high-waisted skirt, giving a clean, polished shape that suits a relaxed café visit. Cream near your face lifts the black, while camel, chocolate and cognac add warmth to a winter look. The long coat, lined boots, thermal tights and warm accessories keep you comfortable in the frost without losing the neat feel.\"}],\"usage\":{\"input_tokens\":2402,\"output_tokens\":736},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.283
+ }
+}
