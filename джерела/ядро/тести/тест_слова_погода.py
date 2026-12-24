@@ -253,7 +253,7 @@ class СловаХолоду(unittest.TestCase):
 
 class ТренчЗаСловомІСудом(unittest.TestCase):
     """K-OUT-20 (#6895): що радить слово в складанні, те суд приймає, на тих самих складах."""
-    ПАЛЬТО, ШАР = "take a warm coat", "put a layer whose row says warm beneath it"
+    ПАЛЬТО, ШАР = "take a warm coat", "whose row says it warms well or strongly"
 
     def _день_і_пул(self, *верхні, названа=None, смуга="cold"):
         def товар(ід, рядки):
@@ -262,7 +262,8 @@ class ТренчЗаСловомІСудом(unittest.TestCase):
         светр = "top | kind sweater | material sweater knit; where outside | warms"
         взуття = "flat ankle boots | warms well | shoe top ends at" if смуга == "frost" else "pumps | shoe top ends at"
         речі = [товар("сукня", "dress | kind dress | hem knee | warms moderately"),
-                товар("светр", f"{светр} well"), товар("легший", f"{светр} moderately"), товар("без тепла", f"{светр} ?"),
+                товар("светр", f"{светр} well"), товар("легший", f"{светр} moderately"),
+                товар("межовий", f"{светр} well / moderately"), товар("без тепла", f"{светр} ?"),
                 товар("туфлі", f"shoes | kind {взуття} {'ankle' if смуга == 'frost' else 'foot'}")]
         речі += [товар(ід, f"outer layer | {рядки} | closure front single-breasted") for ід, рядки in верхні]
         факти = {"смуга_погоди": Факт(смуга, "форма")}
@@ -286,16 +287,16 @@ class ТренчЗаСловомІСудом(unittest.TestCase):
     ТЕПЛЕ = ("coat", "kind coat | material wool coating; where outside | warms well")
 
     def test_у_холод_плащ_над_теплим_шаром_знахідка_а_не_вето(self):
-        """Корпус (т11:447): плащ поверх светра в холод носять масово. Гріє лише шар, чиє тепло певне."""
+        """Корпус (т11:447): плащ поверх светра в холод носять масово. Гріє шар, чиє вище слово тепла — well."""
         вхід = self._день_і_пул(self.ТРЕНЧ, self.ТЕПЛЕ)
         слово = self._слово(*вхід)
         self.assertIn(self.ШАР, слово)
         self.assertNotIn(self.ПАЛЬТО, слово)
-        for верх, приймає in (("светр", True), ("легший", False), ("без тепла", False)):
+        for верх, приймає in (("светр", True), ("межовий", True), ("легший", False), ("без тепла", False)):
             with self.subTest(верх):
                 self.assertIs(self._приймає(*вхід, верх, "trench"), приймає)
         без_пальта = self._день_і_пул(self.ТРЕНЧ)[1]
-        for верх, нестача in (("светр", []), ("легший", ["outerwear"])):
+        for верх, нестача in (("светр", []), ("межовий", []), ("легший", ["outerwear"])):
             номери = {р.ід: н for н, р in без_пальта.записи.items()}
             рядки = [{"н": номери[ід], "ід": ід} for ід in (верх, "trench")]
             self.assertEqual([б["вид"] for б in без_пальта.виконання.нестача_на_картці(рядки, без_пальта.записи)
