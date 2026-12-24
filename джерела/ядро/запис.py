@@ -771,17 +771,19 @@ def місце(код):
 
 
 _ПИШНИЙ_НИЗ = ("tiers", "ruffles", "flare", "pleats", "gathers")
-_НЕ_НА_СПІДНИЦІ = ("sleeves", "cuffs", "shoulders", "neckline", "bust", "yoke", "collar", "waist", "back", "front")
+_НЕ_НА_СПІДНИЦІ = ("sleeves", "cuffs", "shoulders", "neckline", "bust", "yoke", "collar")
 _КИШЕНІ = ("patch", "welt", "flap", "in_seam", "slant", "kangaroo")
 _ШТАНИ_А_НЕ_ЛОСИНИ = ("pockets", "drawstring", "pleats")
 
 
 def _деталі(код):
-    """Деталі запису парами (що, де); слово поза кодом читаємо за його найближчим кодом (`value`)."""
-    def слово(в):
-        return в.get("value") if isinstance(в, dict) else в
+    """Деталі запису парами (що, де); слово поза кодом читаємо за його найближчим кодом (`value`), непевне — кожним із
+    його кодів."""
+    def слова(в):
+        return (в.get(НЕ_ПЕВНИЙ) or [в.get("value")]) if isinstance(в, dict) else [в]
     деталі = код.get("details")
-    return [(слово(д.get("what")), слово(д.get("where"))) for д in деталі if isinstance(д, dict)] if isinstance(деталі, list) else []
+    return [(що, де) for д in (деталі if isinstance(деталі, list) else []) if isinstance(д, dict)
+            for що in слова(д.get("what")) for де in слова(д.get("where"))]
 
 
 def _умови_прізвиська(к):
@@ -808,8 +810,10 @@ def _умови_прізвиська(к):
 
     def не_футляр():
         """Футляр іде вузько від плеча до подолу. Запах, яруси, волан, плісе чи кльош спідниці — інший фасон, хоч верх і
-        приталений (R-FP-07). Збірка на рукаві чи плечі футляра не знімає; де вона, невідомо — прізвиська не даємо."""
-        return (_зн(к, "front_closure") == "wrap" or _є(к, "details", "wrap")
+        приталений (R-FP-07). Збірка на рукаві, плечі чи грудях футляра не знімає; на талії, спереду чи невідомо де —
+        прізвиська не даємо. Плинна тканина на бретелях чи без щільної посадки — сукня-комбінація."""
+        return (_зн(к, "drape") == "fluid" and (_зн(к, "fit") != "tight" or _зн(к, "sleeve_length") in ("straps", "strapless"))
+                or _зн(к, "front_closure") == "wrap" or _є(к, "details", "wrap")
                 or any(що in _ПИШНИЙ_НИЗ and де not in _НЕ_НА_СПІДНИЦІ for що, де in _деталі(к)))
     return {
         "suit": lambda: вид == "set" and костюм(),
