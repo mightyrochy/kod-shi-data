@@ -128,7 +128,7 @@ def _ботильйони_під_спідницею(д, речі):
     # K-SHO-07 і K-SHO-08 на складеному: що поруч із краєм, склад не каже — умова; у тон — опора картці. Певний край
     # каже заява `величини.ноги`.
     Слово("K-SHO-08",
-          "This closed shoe or boot edge cuts the longer leg line she wants unless the tights or skin beside it are close in "
+          "The top edge of these shoes cuts the longer leg line she wants unless the tights or skin beside it are close in "
           "tone: a condition to mention, not a reason to change the pair.",
           _край_взуття(ноги.УМОВНИЙ), (РЕМОНТ, ОПИС)),
     Слово("K-SHO-08-TONE",
