@@ -214,11 +214,10 @@ def _груди(річ, д):
     if річ.слот != МІСЦЕ or "bust" not in _факти(д)["зони"]:
         return None
     комір, поли, верх = (запис(річ)[ключ] for ключ in ("collar.type", "closure.front", "closure.top point"))
-    рівні = [ШКАЛА.index(слово) for слово in верх.слова] if верх.знаємо else []
-    найповніша = ШКАЛА.index("bust")
-    if рівні and set(рівні) != {найповніша}:
+    вище, нижче = верх.до("bust"), верх.від("bust")
+    if вище is not нижче:
         # Два сусідні слова — точка між ними: «груди / під грудьми» — уже нижче найповнішої точки.
-        глухий = min(рівні) < найповніша
+        глухий = вище is True
         if not глухий:
             return ТАК, None
         if поли.є("does not meet") is not False or д.погода not in ПАЛЬТОВІ_СМУГИ and поли.є("single-breasted"):

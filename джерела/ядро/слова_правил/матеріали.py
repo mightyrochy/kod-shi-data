@@ -75,7 +75,7 @@ def _пальто_мало_вовни(_д, речі):
 
 def _не_сьогодні(д):
     чиї = "Tweed, velvet, flannel and chunky knit read winter" if д.погода in _ТЕПЛІ_СМУГИ else "Linen and seersucker read summer"
-    return f"{чиї}: leave them out today, except for climate-controlled rooms."
+    return f"{чиї}: not today, except in climate-controlled rooms."
 
 
 def _ошатний_чи_робочий(д, речі):
@@ -167,7 +167,7 @@ def _тихий_рисунок(д, річ):
           "This coat is mostly wool, which usually keeps warmth and shape better: a reason to give, not a guarantee.",
           _пальто_з_вовною, (ОПИС,)),
     Слово("K-OUT-18.low",
-          "The shop states less than 60% wool in this coat: it may keep warmth and shape less well; do not praise its wool.",
+          "Under 60% wool by the shop: this coat may keep warmth and shape less well; do not praise its wool.",
           _пальто_мало_вовни, (ОПИС,)),
     Слово("K-OUT-18.buying",
           "Choosing between coats: wool of 60-70% or more in the shop's composition usually keeps warmth and shape better, less "
@@ -175,8 +175,8 @@ def _тихий_рисунок(д, річ):
           запити=(РОЗМОВА,), теми=("buying",)),
     Слово("T3-17",
           _охайність, _ошатний_чи_робочий),
-    Слово("T3-17.asked", "If she asks to look expensive or well put together: clean finish, simple construction, shoes and bag as "
-          "well kept as the clothes.", умови.усі(_сказала_інше, умови.не(_ошатний_чи_робочий)), (СКЛАДАННЯ,)),
+    Слово("T3-17.asked", "If she asks to look expensive: clean finish, simple construction, shoes and bag as well kept as the "
+          "clothes.", умови.усі(_сказала_інше, умови.не(_ошатний_чи_робочий)), (СКЛАДАННЯ,)),
     Слово("T6-3.4a", "She refused a print: for interest use two or three solid colour blocks from her palette "
           "instead, not a quieter version of that print.", _відмовилась_від_рисунка),
     Слово("T6-3.4a.first", "If prints are new to her or she hesitates: start with a small stripe or dot as one layer, the rest "

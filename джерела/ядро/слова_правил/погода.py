@@ -150,8 +150,7 @@ def _серед(ознака):
 СЛОВА = (
     # Рядок чекліста K-WEA-01 (`дані/правила.json`) прибере #5652; доти це слово — про місце шару.
     Слово("K-WEA-01.layers",
-          "In frost a cardigan, blazer or vest is a layer under the coat, never the outer one; a thin top goes under a "
-          "warmer one.",
+          "In frost a cardigan, blazer or vest goes under the coat, never outermost; a thin top goes under a warmer one.",
           усі(_МОРОЗ, _серед(_шар_під_пальто)), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-WEA-03",
           "Only if her words or the sun of a stage put her in direct sun: instead of a piece noted hot in direct sun take the "
@@ -165,8 +164,7 @@ def _серед(ознака):
           усі(_колготки_не_відмовлено, _відкриті_ноги_в_холод), (РЕМОНТ, ВИБІР)),
     # У ремонті тренч без пальта, якого день вимагає, не стоїть: такий склад відхиляє читач складання.
     Слово("K-OUT-20",
-          "A trench or raincoat blocks rain and wind but does not warm, so today it cannot be the only outer layer: take a warm "
-          "coat.",
+          "A trench or raincoat blocks rain and wind but does not warm: today it cannot be the only outer layer, take a warm coat.",
           _оболонка_не_закриває, (СКЛАДАННЯ,)),
     Слово("K-OUT-20.under",
           "The trench or raincoat may be the outer layer today, but it blocks rain and wind and does not warm: put a layer "
