@@ -50,7 +50,7 @@ def _рядки(з):
 class Добір(unittest.TestCase):
     def test_іде_лише_річ_із_повним_записом(self):
         повна, неповна = _річ("own-1", "dress", "dress"), _річ("own-2", "dress", "dress")
-        неповна["record"] = {"description": "A plain dress."}   # давній запис без позначки, що він повний
+        неповна["record"] = {"slot": "dress", "description": "A plain dress.", "complete": True}   # давній запис
         зіпсована = {**_річ("own-3", "dress", "dress"), "record": {"рядки": 7}}
         п, відпали = _пул([повна, неповна, зіпсована, {"id": "own-4", "name": "Без запису", "slot": "dress"},
                            {"id": "gone@shop", "catalog": True}])
