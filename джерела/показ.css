@@ -1917,7 +1917,8 @@ html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-heigh
 /* образ без фото речей — самі слова: у трьох вузьких стовпцях телефона вони рвуться посередині */
 @media(max-width:640px){.pair-app .pair-reverse-pieces:not(:has(button>div)) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 12px; }}
 .pair-app .pair-outfit-grid small.pair-work { font-weight:600; color:var(--ink); }
-.pair-app .pair-outfit-grid button[data-іде]>div>img { opacity:.4; }
+.pair-app .pair-outfit-grid button:is([data-іде],.pair-off)>div>img { opacity:.4; }
+.pair-app .pair-outfit-grid .pair-off small { text-decoration:underline; text-underline-offset:3px; }
 .pair-piece-detail .pair-swap-photo { width:100%; height:min(45vh,350px); }
 /* У звичайному перегляді речі відкриваються з плиток. Ховається колаж із плитками речей (`.колаж-вн`); поле з одним описом
    образу без фото речей (руки 3–4, `екран/картка.js`) лишається видимим. */
