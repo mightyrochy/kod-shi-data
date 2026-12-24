@@ -341,7 +341,7 @@
     if(primary[0]==='rack-add')primary[1]+=' · Варіант '+(side+1);
     const list=(primary[0]==='rack-add'&&target.some(q=>sameThing(q,p)))||(primary[0]==='rack-use'&&p.без_каталогу===true)?[]:[primary];
     if(!picker&&p.без_каталогу!==true)list.push(['rack-candidate','Порівняти']);
-    if(inCloset&&inCloset.fit!=='no'&&wardrobeId(inCloset)&&MirrorOwnRecord.recorded(inCloset))list.push(['rack-ask-look','Попросити образ із цією річчю']);
+    if(inCloset&&inCloset.fit!=='no'&&wardrobeId(inCloset)&&MirrorOwnRecord.known(inCloset))list.push(['rack-ask-look','Попросити образ із цією річчю']);
     if(inCloset)list.push(['rack-state','Посадка й стан',closetValue]);
     list.push(inCloset?['rack-remove-own','Прибрати з гардероба',closetValue]:['rack-own','Маю цю річ']);
     return list;
@@ -353,7 +353,7 @@
     R.dialog(p.name,'<div class="rack-detail">'+photo(p)+'<div><b>'+e(own?'Своя річ':cash(p))+'</b><small>'+e(p.shop||kindWord(p))+'</small>'+(own?recordLine(p,d,''):'')+(word?'<p>'+e(word)+'</p>':'')+(p.hue?'<p>'+e(p.hue)+'</p>':'')+(p.material?'<p>'+e(p.material)+'</p>':'')+(p.url&&p.без_каталогу!==true?'<a class="studio-link" target="_blank" rel="noopener noreferrer" href="'+e(p.url)+'">До крамниці</a>':'')+'</div></div>'+toolsLine(buttons));
     if(!own&&catalogId(p))R.pair.stockNote(p.id,'.studio-link',x=>sameThing(p,x));
   }
-  const attachedOwn=p=>({id:p.id,name:p.name,slot:p.slot,hue:p.hue,record:p.запис,...herWord(p)});
+  const attachedOwn=p=>({id:p.id,name:p.name,slot:p.slot,hue:p.hue,...MirrorOwnRecord.row(p),...herWord(p)});
   async function attachedPhoto(p){
     if(!p.image?.startsWith('data:image/jpeg;base64,'))return {};
     const img=new Image();img.src=p.image;await img.decode();
@@ -362,7 +362,7 @@
   // Її річ із готовим записом іде в розмову вкладенням: фото вдруге не читають (`речіГардеробаЯдромП`).
   async function askLook(value){
     const ctx=scope(),d=await load(ctx.profile),p=closetItem(d,await lookup(value,d));
-    if(!p||!wardrobeId(p)||!MirrorOwnRecord.recorded(p)||!current(ctx))return false;
+    if(!p||!wardrobeId(p)||!MirrorOwnRecord.known(p)||!current(ctx))return false;
     const photo=await attachedPhoto(p);
     if(!current(ctx))return false;
     вкластиРічГардеробаП(attachedOwn(p),photo);
@@ -943,7 +943,7 @@
     return null;
   }
   // Її речі для розмови: ті самі рядки, що для добору (`wardrobe`), з назвою, видом і кодами запису, без фото. Номер `ід`
-  // («h1») — для моделі; річ без готового запису його не має: судити її й поставити в образ ще нема з чого.
+  // («h1») — для моделі; річ без жодного запису його не має: судити її й поставити в образ ще нема з чого.
   async function ownThings(){
     const p=R.activeProfile();
     if(!p)return [];
@@ -951,7 +951,7 @@
     return (await load(p)).closet.map((it,n)=>{
       const row=ready.get(it.id);
       return {name:it.name,slot:it.slot,hue:it.hue,...herWord(it),
-        ...(row&&(row.catalog||MirrorOwnRecord.recorded(it))?{ід:'h'+(n+1),kind:it.slot,запис:row}:{})};
+        ...(row&&(row.catalog||MirrorOwnRecord.known(it))?{ід:'h'+(n+1),kind:it.slot,запис:row}:{})};
     });
   }
   // «Ця спідниця тисне», сказане в розмові, — те саме, що форма «Посадка й стан». Повертає річ, як її записано, а

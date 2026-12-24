@@ -2377,6 +2377,12 @@ async function звіритиЗаписСвоєїРечіП(){
     await а.w.MirrorOwnRecord.wake();
     тест("Доки вона не бачила рядка про фото, старі речі моделі не йдуть, а картка каже, що опису ще нема",
          !запити.length && а.рядок("legacy-1") === "Опису ще нема" && а.рядок("own-3") === "У гардеробі", [запити, екран.textContent]);
+    а.w.MirrorIndex.get = async () => null;
+    const чекає0 = (await а.w.Rack.wardrobe()).filter(р => ["legacy-1", "own-2"].includes(р.id));
+    const названі0 = (await а.w.Rack.ownThings()).filter(р => ["Стара сорочка", "Описана"].includes(р.name)).map(р => [р.name, !!р.ід].join());
+    тест("Річ зі старим записом іде в ядро з ним і без позначки невдачі: назвати її можна, сама в добір вона не йде",
+         JSON.stringify(чекає0.map(р => [р.id, р.record?.description || "", "record_failed" in р])) === JSON.stringify([["legacy-1", "", false], ["own-2", старий.description, false]])
+         && названі0.join(";") === "Стара сорочка,false;Описана,true", [чекає0, названі0]);
     а.d.querySelector('[data-ux="rack-new-own"]').click();
     await чекатиНа(() => а.d.getElementById("rack-own-form"), "форма своєї речі");
     const текстФорми = а.d.getElementById("rack-own-form").textContent;
@@ -2478,6 +2484,11 @@ async function звіритиЗаписСвоєїРечіП(){
     await дочекатись(async () => { const [с, в] = await б.шафа(); return готова(с) && в.recordTry; }, "сусідня записана");
     const вада = (await б.шафа())[1];
     тест("Збій однієї речі лишає її на потім і не тримає іншої", вада.recordTry.count === 1 && !вада.запис, вада);
+    б.w.MirrorIndex.get = async () => null;
+    const [рядокСусідньої, рядокВади] = await б.w.Rack.wardrobe();
+    тест("Описати не вийшло — ядро знає про це й бере відоме; у записаної позначки нема",
+         рядокВади.record_failed === true && JSON.stringify(рядокВади.record) === "{}" && !("record_failed" in рядокСусідньої)
+         && рядокСусідньої.record.рядки === РЯДКИ_ЗАПИСУ, [рядокСусідньої, рядокВади]);
 
     /* дві вкладки: одна пише, друга бачить готове */
     модель = звичайна;
