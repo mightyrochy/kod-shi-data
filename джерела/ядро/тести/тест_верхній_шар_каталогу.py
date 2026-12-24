@@ -147,6 +147,6 @@ class НосокНаКартці(TestCase):
                              ("place shoes | kind pumps | shoe toe shape ?", None),
                              ("place scarf | kind square scarf", None)):
             with self.subTest(рядки):
-                вигляд = факти_речі.для_картки(прочитати(рядки, РЕДАКЦІЯ), погода=False)[1]
+                вигляд = факти_речі.для_картки(SimpleNamespace(запис=прочитати(рядки, РЕДАКЦІЯ)), погода=False)[1]
                 self.assertEqual(вигляд.get("toe"), слово)
         self.assertIn("toe", запит.ПОЛЯ_ВИГЛЯДУ)
