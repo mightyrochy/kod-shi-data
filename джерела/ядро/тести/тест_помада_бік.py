@@ -24,16 +24,18 @@ class БікПомадиЗПортрета(unittest.TestCase):
         self.assertEqual(self._підтон(**слова), "not_asserted")
         self.assertEqual(self._поділ(**слова), self._поділ())
 
-    def test_підтон_названо_помади_іншого_боку_у_решті(self):
+    def test_підтон_названо_помади_іншого_боку_поради_з_приміткою(self):
+        """R-MUA-03: підтон не відкидає помади, а каже, чим вона інша: срібній цегляна тепліша, золотій ягідна холодніша."""
         self.assertEqual(self._підтон(метал="срібло"), "cool")
-        срібло, без_слова = self._поділ(метал="срібло"), self._поділ()
-        самі = set(без_слова["рекомендовані"]) - set(срібло["рекомендовані"])
-        self.assertTrue(самі)
-        self.assertEqual({срібло["причини"][к]["statements"][0]["code"] for к in самі}, {"lipstick_warmer_than_undertone"})
+        срібло, золото, без_слова = self._поділ(метал="срібло"), self._поділ(метал="золото"), self._поділ()
+        self.assertEqual(срібло["рекомендовані"], без_слова["рекомендовані"])
+        self.assertLessEqual({"цегляна", "теракота", "какао"}, set(срібло["тепліші"]))
+        self.assertLessEqual({"рожева", "ягідна"}, set(золото["холодніші"]))
+        self.assertFalse(срібло["холодніші"] + золото["тепліші"] + без_слова["холодніші"] + без_слова["тепліші"])
 
 
 class ПомадаЗЇїПалітри(unittest.TestCase):
-    """Жодна порада не лежить у блоці назви, який палітра одягу їй заперечує версією сім'ї."""
+    """Порада з версії сім'ї, якої палітра одягу їй не дає, завжди має примітку про бік."""
     М_ЯКА = ({"skin_depth": "light", "skin_undertone": "warm", "hair_depth": "light", "hair_tone": "golden",
               "eye_family": "blue", "eye_depth": "light", "clarity": "soft"}, {"метал": "золото"})
     ХОЛОДНА = ({"skin_depth": "mid_light", "skin_undertone": "cool", "hair_depth": "deep", "hair_tone": "neutral",
@@ -51,9 +53,9 @@ class ПомадаЗЇїПалітри(unittest.TestCase):
         поділ = json.loads(портрет_вхід.помади(self._вхід(жінка)))["поділ"]
         коди = {к: п["statements"][0]["code"] for к, п in поділ["причини"].items()}
         self.assertEqual(set(поділ["решта"]), set(коди), "причину має кожна з решти й лише вона")
-        self.assertLessEqual({*поділ["гучніші"], *поділ["тихіші"]}, set(поділ["рекомендовані"]))
-        коди.update(dict.fromkeys(поділ["гучніші"], "lipstick_brighter_than_her_palette"))
-        коди.update(dict.fromkeys(поділ["тихіші"], "lipstick_softer_than_her_palette"))
+        for група, код in помада._ГРУПИ_ПРИМІТОК.items():
+            self.assertLessEqual(set(поділ[група]), set(поділ["рекомендовані"]))
+            коди.update(dict.fromkeys(поділ[група], код))
         return поділ["рекомендовані"], коди
 
     def _вікна(self, жінка):
@@ -64,9 +66,11 @@ class ПомадаЗЇїПалітри(unittest.TestCase):
         for жінка in (self.М_ЯКА, self.ХОЛОДНА, self.ЯСНА):
             її = self._вікна(жінка)
             self.assertTrue(її.відомі)
-            радимо, _ = self._поділ(жінка)
+            радимо, коди = self._поділ(жінка)
             self.assertTrue(радимо)
             for ключ in радимо:
+                if коди.get(ключ) in ("lipstick_cooler_than_undertone", "lipstick_warmer_than_undertone"):
+                    continue   # про бік сказано приміткою
                 блок = готові_палітри.блок_кольору(hexи[ключ])
                 if кольори_схеми.нейтраль_коду(блок).роль == "ні":
                     вікна = {**її.вікна, "L": помада._БЕЗ_МЕЖ, "C": помада._БЕЗ_МЕЖ}
