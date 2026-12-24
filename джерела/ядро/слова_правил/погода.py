@@ -167,8 +167,8 @@ def _серед(ознака):
           "A trench or raincoat blocks rain and wind but does not warm: not the only outer layer today, take a warm coat.",
           _оболонка_не_закриває, (СКЛАДАННЯ,)),
     Слово("K-OUT-20.under",
-          "The trench or raincoat may be the outer layer today, but it blocks rain and wind and does not warm: put a layer "
-          "whose row says warm beneath it.",
+          "The trench or raincoat may be the outer layer today, but it blocks rain and wind and does not warm: put beneath "
+          "it a top, dress or set whose row says it warms well or strongly (\"well / moderately\" is enough).",
           _оболонка_закриває, (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-OUT-24",
           "A shearling suits this wind: its leather side stops the wind, its wool warms; do not promise it keeps rain or wet "
