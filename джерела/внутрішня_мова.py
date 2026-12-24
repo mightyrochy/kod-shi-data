@@ -922,7 +922,9 @@ def _опис_keep_by():
     "palette_base_echoes_eyes": "the base repeats her eye colour",
     "palette_base_her_word": "she named the base colour herself",
     "palette_accent_echoes_eyes": "the accent repeats her eye colour",
-    "palette_accent_scheme_partner": "the accent is the partner colour that this palette's scheme gives to the base",
+    "palette_accent_scheme_partner": "the accent is the partner colour that this palette's scheme gives to the base. "
+                                     "values.scheme says which partner: analogous — a neighbouring family, "
+                                     "complementary — the opposite one, triad — one of the two at an equal distance",
     "palette_accent_next_family": "the accent does not repeat her eyes: on this base their colour would not stand out, or "
                                   "her eyes are grey and a grey neutral repeats them. It is the nearest colour family "
                                   "that does stand out, measured from the feature in values.feature, within the "

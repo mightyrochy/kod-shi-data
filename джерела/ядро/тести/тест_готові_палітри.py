@@ -834,6 +834,13 @@ class ФормаЙЦілість(unittest.TestCase):
                 self.assertCountEqual([*заяви, *свої], г["повідомлення"]["statements"])
             self.assertEqual(в["взята"]["відмінне"], в["готові"][0]["відмінне"])
             self.assertEqual(len({г["ід"] for г in в["готові"]}), len(в["готові"]))
+            # Дві схеми від тієї самої основи різняться партнером, і підстава каже яким.
+            за_схемою = {}
+            for г in в["готові"]:
+                за_схемою.setdefault(г["вибір"]["схема"], set()).update(
+                    з["key"] for з in г["повідомлення"]["statements"] if з["code"] == "palette_accent_scheme_partner")
+            партнери = [к for ключі in за_схемою.values() for к in ключі]
+            self.assertEqual(len(партнери), len(set(партнери)))
         self.assertTrue(спільних)
         self.assertIsNone(палітри({"колір": {}})["готові_спільне"])
 
