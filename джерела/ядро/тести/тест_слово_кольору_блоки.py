@@ -6,7 +6,7 @@ from словник_кольору import СЛОВО
 from ядро import річ
 from ядро.відтінки import ВІДТІНКИ
 from ядро.поняття import Факт
-from ядро.слово_кольору import (БЛОКИ_СЛОВА, НЕ_КОЛІР, блоки_коду, збіг_відмови, збіг_речі,
+from ядро.слово_кольору import (БЛОКИ_СЛОВА, НЕ_КОЛІР, блоки_відмови, блоки_коду, збіг_речі,
                                 слово_судиться)
 from ядро.тести.тест_н2 import _запис
 
@@ -34,9 +34,8 @@ class СловоКольоруБлоки(TestCase):
         self.assertEqual(блоки_коду("navy"), ("dark_blue", "blackish_blue", "dark_purplish_blue"))
 
     def test_хочу_блакитне_без_сірого_сіро_блакитне_лишає(self):
-        запис = річ.читати(_рядок("light_bluish_gray"))
-        self.assertTrue(збіг_відмови(запис, ("grey",)).можливий)
-        self.assertFalse(збіг_відмови(запис, ("grey",), ("light_blue",)).можливий)
+        self.assertIn("light_bluish_gray", блоки_відмови("grey"))
+        self.assertNotIn("light_bluish_gray", блоки_відмови("grey", ("light_blue",)))
 
     def test_межове_знімає_відмова_а_прохання_не_бере(self):
         """Описи фото звуть light_bluish_gray сірим у 13 % речей, а блакитним у 86 %; ці два рожеві — рожевим в 11 %,
@@ -46,7 +45,7 @@ class СловоКольоруБлоки(TestCase):
             with self.subTest(код=код, блок=блок):
                 запис = річ.читати(_рядок(блок))
                 self.assertFalse(збіг_речі(запис, (код,)).можливий)
-                self.assertTrue(збіг_відмови(запис, (код,)).певний)
+                self.assertIn(блок, блоки_відмови(код))
                 self.assertNotIn(блок, блоки_коду(код))
 
     def test_слово_не_колір_колірного_збігу_не_дає(self):
