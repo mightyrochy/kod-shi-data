@@ -57,6 +57,17 @@ class ОбсягСилуету(TestCase):
                          [(КОД, адреси, лінія)] if адреси else [])
         return заяви
 
+    def test_низ_на_межі_прямого_й_широкого(self):
+        """K-OUT-21: два сусідні слова про низ до кісточки — широкий, якщо він не вужчає; на фото це палацо й широкі штани."""
+        for стегна, донизу, край, широкий in (
+                ("straight / loose", "even", "ankle", True), ("straight", "even / flares", "floor", True),
+                ("straight / loose", "even / flares", "ankle / floor", True), ("straight", "even", "ankle", False),
+                ("fitted / straight", "even / flares", "ankle", None), ("straight / loose", "tapers", "ankle", None),
+                ("straight / loose", "even / tapers", "ankle", None), ("straight / loose", "even", "above knee", None)):
+            with self.subTest(стегна=стегна, донизу=донизу, край=край):
+                низ = self._річ("низ", обсяг=f"hips {стегна}", донизу=донизу, край=край)
+                self.assertEqual(обсяг_силуету.обʼєм("низ", низ.запис), широкий)
+
     def test_одна_репліка_з_фактами_без_заміни(self):
         """Порядок адрес відповідає тому, де саме лежить об’єм."""
         заяви = self._перевірити("суджено", self.пара[::-1], self.носіння, адреси=("верх", "низ"))

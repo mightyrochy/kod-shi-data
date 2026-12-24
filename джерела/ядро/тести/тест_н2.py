@@ -1986,7 +1986,7 @@ class КласРемонту(TestCase):
             з = Заява("з1", код, {"факти": факти or {}, **решта}, "картка", ("#1",))
             return запит._для_ремонту(з, обране)
 
-        for код in ("outer_length_state_chosen_for_warmth", "outfit_hem_reaches_shoes", "scheme_colour_roles",
+        for код in ("outer_length_state_chosen_for_warmth", "scheme_colour_roles",
                     "outfit_gap_between_hem_and_shoes", "outfit_visible_division_relative_to_midpoint",
                     "outfit_lone_bright_accent", "outfit_shine_surfaces"):
             with self.subTest(код=код):
@@ -2154,10 +2154,11 @@ class ПогодаРуки1Запису(TestCase):
     13.12 про суд, що називав літню річ каталогу на морозі під пальтом: «навіщо?»). Пул їх і далі знімає (`тест_запис_речі.
     ПогодаЗапису`)."""
     # Правило частини «верхній одяг» без рядка в `дані/правила.json` суд каже так само, як погоду (дошка 17762): сніг біля
-    # нуля — сіль на дорозі, пальто з вразливого волокна «так» з умовою догляду K-OUT-44; зимове пальто міряють поверх
-    # шарів (K-OUT-30); замшеву пару того самого дня водою чи оцтом не чистять (K-OUT-45). Усі — поради без гейту.
+    # нуля — сіль на дорозі, пальто з вразливого волокна «так» з умовою догляду K-OUT-44; замшеву пару того самого дня
+    # водою чи оцтом не чистять (K-OUT-45). Усі — поради без гейту.
+    # Міряти пальто поверх шарів (K-OUT-30) тут не радять: під ним по одній тонкій речі.
     _ПОРАДИ = {"ж8_зима": "ж-05054@wearme.ua", "ж7_мороз_без_відкритого": "ж53-01abb7c39deff1b37932@yulashop.com.ua"}
-    _ПРИМІРКА, _СІЛЬ = ("K-OUT-30", "close_winter_layer_needs_room"), ("K-OUT-44", "salt_slush_warmer_wears_faster")
+    _СІЛЬ = ("K-OUT-44", "salt_slush_warmer_wears_faster")
     _ЗАМША = {("K-OUT-45", "suede_under_salt_no_home_cleaning", "ж-09880@emmeliedelage.com", None)}
     _ЗАМША_В_СНІГ = {"ж8_зима": [("K-WEA-05", "pile_on_wet_road", "ж-09880@emmeliedelage.com")]}
     _ВЕРХНЄ = "place outer layer | kind coat | fit waist straight | warms well | "
@@ -2211,7 +2212,7 @@ class ПогодаРуки1Запису(TestCase):
                     self.assertEqual({(з.правило, з.код, ід[н], з.значення["регістр"]) for з in вирок.заяви
                                       if з.правило in знання.ПРАВИЛА_ДНЯ - self.погода for н in з.речі},
                                      {(*п, self._ПОРАДИ[сцена], None)
-                                      for п in (self._ПРИМІРКА, *([self._СІЛЬ] if смуга == "frost" else []))}
+                                      for п in ([self._СІЛЬ] if смуга == "frost" else [])}
                                      | (self._ЗАМША if (сцена, смуга) == ("ж8_зима", "frost") else set()))
                     self.assertEqual({к: вирок.чекліст[к]["стан"] for к in ("K-WEA-06", "K-WEA-04")},
                                      {"K-WEA-06": "суджено", "K-WEA-04": "суджено"})

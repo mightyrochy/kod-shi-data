@@ -305,7 +305,7 @@ _ПОРАДИ_НА_ПРИМІРКУ = frozenset(("layer_test_over_real_layers", 
 # Опис уже складеного образу: стилістці тут нема на що відповідати, тож ремонт і вибір цього не дістають, чи має картка
 # слова, чи ні (рішення #6704). Кожен такий рядок лічився проти образу, і вибір ішов туди, де їх менше.
 _ОПИС_СКЛАДЕНОГО = frozenset((
-    "outer_length_state_chosen_for_warmth", "outfit_hem_reaches_shoes", "outfit_gap_between_hem_and_shoes",
+    "outer_length_state_chosen_for_warmth", "outfit_gap_between_hem_and_shoes",
     "outfit_visible_division_relative_to_midpoint", "scheme_colour_roles", "outfit_lone_bright_accent",
     "outfit_shine_surfaces"))
 

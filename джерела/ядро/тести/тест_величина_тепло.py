@@ -117,6 +117,16 @@ class ТеплоОбразу(unittest.TestCase):
                 self.assertIsNone(величина.тепло([тепла_сукня, чоботи, шарф, шапка, _пальто(гріє="well")],
                                                  _погода(смуга)).бік)
 
+    def test_від_вісімнадцяти_один_шар_не_легший_за_погоду(self):
+        """K-WEA-01: «at 18–26 °C top + bottom is silent» — ні сукня, ні верх із низом легшими за погоду не бувають."""
+        спідниця = _р("сп", f"place bottom | kind skirt | {_ТКАНЕ} | hem above knee | warms slightly")
+        футболка = _р("ф", f"place top | kind t-shirt | {_ТКАНЕ} | sleeve cap | warms slightly")
+        босоніжки = _взуття("б", "sandals")
+        for склад in ([_сукня(), босоніжки], [футболка, спідниця, босоніжки]):
+            for смуга, бік in (("mild", None), ("warm", None), ("hot", None), ("cool", "lighter")):
+                with self.subTest(смуга=смуга, речей=len(склад)):
+                    self.assertEqual(величина.тепло(склад, _погода(смуга)).бік, бік)
+
     def test_мовчить_лише_річ_без_запису_тепла(self):
         # пальто з записаним «помірно» каже тепло, хоч рядка й не має; сукня без тепла в записі — мовчить, але певному
         # «легше» не заважає
@@ -331,9 +341,12 @@ class ТеплоОбразу(unittest.TestCase):
         пальто = _пальто("ж53-01abb7c39deff1b37932@yulashop.com.ua", "well", "hem knee | closure front single-breasted")
         код = "outer_length_state_chosen_for_warmth"
         причини, _, _ = величини._причини([пальто], _погода("frost"))
-        self.assertEqual(причини[код], ({"weather_band": "frost"}, (пальто.ід,)))
+        self.assertNotIn(код, причини, "жодне правило пропорції цьому пальту не заперечує")
+        сукня = _р("с", "place dress | kind dress | hem below knee")
+        причини, _, _ = величини._причини([пальто, сукня], _погода("frost"))
+        self.assertEqual(причини[код], ({"weather_band": "frost", "hems_meet_at": "knee"}, (пальто.ід,)))
         self.assertEqual(величини.ПРАВИЛА[код], "K-OUT-01")
-        self.assertNotIn(код, величини._причини([пальто], _погода("cold"))[0])
+        self.assertNotIn(код, величини._причини([пальто, сукня], _погода("cold"))[0])
         self.assertNotIn(код, величини._причини([], _погода("frost"))[0])
 
     def test_мороз_радить_шар_під_штани_яких_запис_не_засвідчує_теплими(self):
