@@ -96,8 +96,9 @@ class СкладВимог(TestCase):
                 self.assertEqual(len(заяви), int(суперечить))
                 if суперечить:
                     self.assertEqual(заяви[0]["значення"]["request_words"], (слова,))
-                self.assertEqual(запит._прохання_жінки(показ, день, добір.записи),
-                                 {слова: [адреса]} if сукня is молочна else {})
+                зміст = {"unsure": [адреса]} if сукня is непевна else {}
+                self.assertEqual([(у, з, р) for у, з, р, _ in запит._прохання_жінки(показ, день, добір.записи)],
+                                 [(слова, зміст, [адреса] if сукня is молочна else [])])
 
         self.assertEqual(величини.вада_заміни(свідчення["чорна"], свідчення["непевна"]), "lost_evidence")
         self.assertIsNone(величини.вада_заміни(свідчення["чорна"], свідчення["молочна"]))
@@ -399,9 +400,10 @@ class СкладВимог(TestCase):
         про_речі = [н for н, факт in факти.items() if факт["state"] == "item"]
         чоботи, = [н for н in про_речі if факти[н]["slot"] == "shoes"]
         self.assertNotIn("interest_sources_below_floor", {факт["state"] for факт in факти.values()})
-        бажання, = [н for н, факт in факти.items() if факт["state"] == "her_request"]
+        бажання = [н for н, факт in факти.items() if факт["state"] == "her_request"]
+        self.assertEqual([факти[н]["quote"] for н in бажання], ["хочу чоботи", "хочу Арію"])
         колір, = [н for н, факт in факти.items() if факт["state"] == "held" and факт["field"] == "колір"]
-        відповідь = {"text": [{"about": [*про_речі, бажання], "says": "Я залишила твою блузу й сумку Арія та замінила чоботи."},
+        відповідь = {"text": [{"about": [*про_речі, *бажання], "says": "Я залишила твою блузу й сумку Арія та замінила чоботи."},
                               {"about": [колір], "says": "Я не змогла підтвердити кольори цих речей."}],
                      "advice": [{"about": [чоботи], "says": f"Приміряй чоботи ({чоботи}) перед виходом."}]}
         with self.assertRaises(StopIteration) as стоп:
