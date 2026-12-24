@@ -247,7 +247,7 @@ def _оголошення():
             ЗП.Поле("case", "her words, wishes, refusals, intent, jewellery and makeup for today, with their sources. "
                             "For not_said, she left this to your judgment. Treat unknown facts as missing evidence"),
             ЗП.Поле("day", "the occasion and stages of her day, weather, season, light and dress code with their sources"),
-            ЗП.Поле("ready_palettes", "whole palettes already built for her and this day, the most reliable scheme first; "
+            ЗП.Поле("ready_palettes", "whole palettes already built for her and this day; "
                                       "she sees the same ones. For each: id, scheme, saturation, colours by role (base, "
                                       "dark, light, accent as ids of colour blocks) and why: "
                                       "which role comes from which of her traits or words, as a code from ready_reasons",
@@ -267,7 +267,8 @@ def _оголошення():
             ЗП.Поле("reason_codes", "the only codes you may give as reasons, with their meaning", треба=True),
         ),
         правила=(
-            "Look at ready_palettes first. When one of them fits her day, take it whole: give its id in palette, say in "
+            "Look at ready_palettes first: all of them suit her colouring. Weigh them all against her day and her own words, "
+            "then take whole the one that gives this day its own mood, not the safest one: give its id in palette, say in "
             "scheme_reasons and base_reasons why it fits, and leave scheme, base, saturation and accent null. When none "
             "fits, leave palette null and build your own from the lists below.",
             "Choose only fields she left to you. In a palette of your own use one scheme from schemes, one base from bases, a saturation band, "

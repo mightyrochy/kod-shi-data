@@ -185,6 +185,8 @@ class СловаХолоду(unittest.TestCase):
         """K-OUT-01 — у K-WEA-02: у мороз довжину пальта вирішує тепло."""
         слово, = (п["rule"] for п in слова_правил.для("складання", _день("frost"), (self.ПАЛЬТО,)) if п["id"] == "K-WEA-02")
         self.assertIn("Warmth, not proportion, sets the coat's length", слово)
+        # Шапка — не в кожен мороз (#5652): її кличе довгий час надворі або сам образ.
+        self.assertIn("Add a hat, warm scarf or gloves where she spends real time outdoors, or where they make the look", слово)
         self.assertNotIn("K-WEA-02", _коди(_день("frost"), _річ("верх")))
         self.assertNotIn("K-WEA-02", _коди(_день("cool"), self.ПАЛЬТО))
 
