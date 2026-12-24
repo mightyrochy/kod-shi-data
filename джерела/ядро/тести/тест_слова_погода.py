@@ -37,8 +37,8 @@ def _коди(день, *речі, вид="складання"):
 class ТемнеНаСонці(unittest.TestCase):
     """K-WEA-03: темне й облягле; число 55 і саме сонце — не для відсіву."""
 
-    ЧОРНЕ = "к основа, основний, чорний, чорний, дуже темний, , нейтральний: чорна"
-    ОБЛЯГЛЕ = річ_запису(f"місце сукня | обсяг верх облягає; талія облягає; стегна облягає \n{ЧОРНЕ}")
+    ЧОРНЕ = "c base, main, black, black, very dark, , neutral: чорна"
+    ОБЛЯГЛЕ = річ_запису(f"place dress | fit top fitted; waist fitted; hips fitted \n{ЧОРНЕ}")
 
     def test_позначка_й_слово_в_спеку(self):
         день = _день("hot", (Етап("парк", місце="park", надворі=True, частина_дня="day"),))
@@ -47,12 +47,12 @@ class ТемнеНаСонці(unittest.TestCase):
 
     def test_вільне_світле_чи_невідоме_без_позначки(self):
         день = _день("hot")
-        облягає = "обсяг верх облягає; талія облягає; стегна облягає"
+        облягає = "fit top fitted; waist fitted; hips fitted"
         світле_на_фото = replace(self.ОБЛЯГЛЕ, поля={"колір": Факт({"color": "gray", "lab": (60, 0, 0)}, "фото")})
-        for річ in (річ_запису(f"місце сукня | обсяг верх облягає; талія облягає; стегна просторо \n{self.ЧОРНЕ}"),
-                    річ_запису(f"місце сукня | {облягає} \nк основа, основний, білий, білий, дуже світлий, , нейтральний: біла"),
-                    річ_запису(f"місце сукня \n{self.ЧОРНЕ}"), річ_запису(f"місце сукня | {облягає}"), світле_на_фото,
-                    річ_запису(f"місце взуття | {облягає} \n{self.ЧОРНЕ}")):
+        for річ in (річ_запису(f"place dress | fit top fitted; waist fitted; hips loose \n{self.ЧОРНЕ}"),
+                    річ_запису(f"place dress | {облягає} \nc base, main, white, white, very light, , neutral: біла"),
+                    річ_запису(f"place dress \n{self.ЧОРНЕ}"), річ_запису(f"place dress | {облягає}"), світле_на_фото,
+                    річ_запису(f"place shoes | {облягає} \n{self.ЧОРНЕ}")):
             with self.subTest(річ=річ.запис.рядки):
                 self.assertEqual(слова_правил.позначки(день, річ), [])
                 self.assertNotIn("K-WEA-03", _коди(день, річ))
@@ -67,11 +67,11 @@ class ТемнеНаСонці(unittest.TestCase):
     def test_облягає_десь_певно_а_ніде_не_вільніше(self):
         """Між «облягає» й «прямо» — ще не вільна; комплект гріє тією своєю річчю, що облягає."""
         день = _день("hot", (Етап("парк", місце="park", надворі=True, частина_дня="day"),))
-        костюм = "місце комплект | вид костюм зі спідницею\n+\nмісце верхній шар | вид жакет | обсяг верх просторо\n" + self.ЧОРНЕ
-        for рядки, є in ((f"місце сукня | обсяг верх облягає; талія облягає; стегна облягає / прямо \n{self.ЧОРНЕ}", True),
-                         (f"місце сукня | обсяг верх облягає / прямо; талія облягає / прямо \n{self.ЧОРНЕ}", False),
-                         (f"{костюм}\n+\nмісце низ | вид спідниця | обсяг талія облягає; стегна облягає\n{self.ЧОРНЕ}", True),
-                         (f"{костюм}\n+\nмісце низ | вид спідниця | обсяг талія прямо; стегна просторо\n{self.ЧОРНЕ}", False)):
+        костюм = "place set | kind skirt suit\n+\nplace outer layer | kind blazer | fit top loose\n" + self.ЧОРНЕ
+        for рядки, є in ((f"place dress | fit top fitted; waist fitted; hips fitted / straight \n{self.ЧОРНЕ}", True),
+                         (f"place dress | fit top fitted / straight; waist fitted / straight \n{self.ЧОРНЕ}", False),
+                         (f"{костюм}\n+\nplace bottom | kind skirt | fit waist fitted; hips fitted\n{self.ЧОРНЕ}", True),
+                         (f"{костюм}\n+\nplace bottom | kind skirt | fit waist straight; hips loose\n{self.ЧОРНЕ}", False)):
             with self.subTest(рядки):
                 self.assertEqual(слова_правил.позначки(день, річ_запису(рядки)), [СОНЦЕ] if є else [])
 
@@ -104,11 +104,11 @@ class ШариТорса(unittest.TestCase):
     """K-WEA-01: у мороз кардиган — під пальтом, тонкий верх — під теплішим; слово є, лише коли є такий шар."""
 
     def test_лише_в_мороз_і_лише_коли_такий_шар_є(self):
-        кардиган, футболка, пальто, светр = (річ_запису(f"місце {рядки}", ід) for ід, рядки in (
-            ("кардиган", "верхній шар | вид кардиган | гріє помірно"),
-            ("футболка", "верх | вид лонгслів | гріє трохи | рукав зап'ясток | край кістки таза | матеріал тонкий трикотаж; "
-                         "де зверху"),
-            ("пальто", "верхній шар | вид пальто | гріє добре"), ("светр", "верх | вид светр | гріє добре")))
+        кардиган, футболка, пальто, светр = (річ_запису(f"place {рядки}", ід) for ід, рядки in (
+            ("cardigan", "outer layer | kind cardigan | warms moderately"),
+            ("t-shirt", "top | kind long-sleeve tee | warms slightly | sleeve wrist | hem hip bones | material fine jersey; "
+                         "where outside"),
+            ("coat", "outer layer | kind coat | warms well"), ("sweater", "top | kind sweater | warms well")))
         for вид in ("складання", "ремонт"):
             for смуга in ("frost", "deep_frost"):
                 for річ in (кардиган, футболка):
@@ -135,10 +135,10 @@ class ШарНіг(unittest.TestCase):
     def test_береже_короткий_низ_там_де_є_заява_і_картка_радить_колготки(self):
         """#7098: у прохолоду заява про голі ноги є, а слово мовчало (41 склад зі 120). Відмовилась від колготок — картка їх не
         радить, тож слово не каже «радить картка»."""
-        сукня = річ_запису("місце сукня | вид сукня | край коліно")
+        сукня = річ_запису("place dress | kind dress | hem knee")
         for смуга in ХОЛОДНО_НОГАМ:
             день = _день(смуга)
-            без = replace(день, відмови={"речі": ({"вид": ("колготки",)},)})
+            без = replace(день, відмови={"речі": ({"kind": ("tights",)},)})
             for вид in ("ремонт", "вибір"):
                 with self.subTest(смуга=смуга, вид=вид):
                     self.assertIn("K-WEA-07", _коди(день, сукня, вид=вид))
@@ -149,7 +149,7 @@ class ЛегкийШарф(unittest.TestCase):
     """K-WEA-08: легка хустка в холод — прикраса, а не тепло."""
 
     def test_легка_хустка_в_холод_прикраса(self):
-        хустка, теплий = (річ_запису(f"місце шарф чи хустка | гріє {в}") for в in ("трохи", "добре"))
+        хустка, теплий = (річ_запису(f"place scarf | warms {в}") for в in ("slightly", "well"))
         for смуга in ("cold", "frost", "deep_frost"):
             with self.subTest(смуга=смуга):
                 день = _день(смуга)
@@ -164,26 +164,26 @@ class ЛегкийШарф(unittest.TestCase):
                 self.assertEqual("K-WEA-02" in _коди(день, пальто, теплий), смуга != "cold")
 
     def test_улітку_чи_без_запису_тепла_мовчить(self):
-        self.assertEqual(слова_правил.позначки(_день("warm"), річ_запису("місце шарф чи хустка | гріє трохи")), [])
-        self.assertEqual(слова_правил.позначки(_день("frost"), річ_запису("місце шарф чи хустка | гріє ? | пора ?")), [])
+        self.assertEqual(слова_правил.позначки(_день("warm"), річ_запису("place scarf | warms slightly")), [])
+        self.assertEqual(слова_правил.позначки(_день("frost"), річ_запису("place scarf | warms ? | season ?")), [])
 
 
 class ПсуєтьсяВідОпадів(unittest.TestCase):
     """K-WEA-05: про опади дня рядок речі попереджає лише там, де запис певно каже «зіпсується»."""
 
     def test_річ_яку_зіпсують_опади(self):
-        замша = "місце взуття | вид черевики | дощ і сніг"
+        замша = "place shoes | kind flat ankle boots | rain and snow"
         for опади in ("rain", "sleet", "downpour", "snow"):
-            for рядки in (f"{замша} зіпсується", "місце сумка | вид сумка | дощ і сніг зіпсується"):
+            for рядки in (f"{замша} gets ruined", "place bag | kind bag | rain and snow gets ruined"):
                 self.assertEqual(слова_правил.позначки(_день("cool", опади=опади), річ_запису(рядки)), [ЗІПСУЄТЬСЯ], опади)
 
     def test_мовчить(self):
-        замша, дощ = "місце взуття | вид черевики | дощ і сніг", _день("cool", опади="rain")
-        for відповідь in ("витримає", "захищає", "витримає / зіпсується", "?"):
+        замша, дощ = "place shoes | kind flat ankle boots | rain and snow", _день("cool", опади="rain")
+        for відповідь in ("withstands", "protects", "withstands / gets ruined", "?"):
             self.assertEqual(слова_правил.позначки(дощ, річ_запису(f"{замша} {відповідь}")), [], відповідь)
         for опади in ("none", "possible_rain"):
-            self.assertEqual(слова_правил.позначки(_день("cool", опади=опади), річ_запису(f"{замша} зіпсується")), [], опади)
-        просочена = річ_запису(f"{замша} зіпсується", дані_крамниці=Крамниця(водостійкість="water_repellent"))
+            self.assertEqual(слова_правил.позначки(_день("cool", опади=опади), річ_запису(f"{замша} gets ruined")), [], опади)
+        просочена = річ_запису(f"{замша} gets ruined", дані_крамниці=Крамниця(водостійкість="water_repellent"))
         self.assertEqual(слова_правил.позначки(дощ, просочена), [], "захист називає крамниця")
 
 
@@ -198,16 +198,16 @@ class СловаХолоду(unittest.TestCase):
         self.assertNotIn("K-WEA-02", _коди(_день("cool"), self.ПАЛЬТО))
 
     def test_плащ_у_холод(self):
-        плащ = річ_запису("місце верхній шар | вид тренч | матеріал плащова; де зверху")
+        плащ = річ_запису("place outer layer | kind trench | material raincoat fabric; where outside")
         self.assertIn("K-OUT-20", _коди(_день("cold"), плащ))
         self.assertNotIn("K-OUT-20", _коди(_день("cool"), плащ))
         self.assertNotIn("K-OUT-20", _коди(_день("cold"), self.ПАЛЬТО))
 
     def test_вітер_лише_коли_вона_сказала(self):
-        дублянка, продуває = (річ_запису(f"місце верхній шар | вид пальто | матеріал дублянка; де зверху | вітер {в}")
-                              for в in ("захищає", "продуває"))
+        дублянка, продуває = (річ_запису(f"place outer layer | kind coat | material shearling; where outside | wind {в}")
+                              for в in ("protects", "lets through"))
         self.assertIn("K-OUT-24", _коди(_день("frost", смуга_вітру="strong"), дублянка))
-        self.assertIn("K-OUT-24", _коди(_день("frost", смуга_вітру="strong"), річ_запису("місце верхній шар | вид дублянка")))
+        self.assertIn("K-OUT-24", _коди(_день("frost", смуга_вітру="strong"), річ_запису("place outer layer | kind shearling coat")))
         self.assertNotIn("K-OUT-24", _коди(_день("frost", смуга_вітру="strong"), продуває))
         self.assertNotIn("K-OUT-24", _коди(_день("frost"), дублянка))
         self.assertNotIn("K-OUT-24", _коди(_день("warm", смуга_вітру="strong"), дублянка))
@@ -215,7 +215,7 @@ class СловаХолоду(unittest.TestCase):
 
     def test_обсяг_слів_погоди_звичайного_дня(self):
         з_погоди = {с.код for с in слова_правил.ЧАСТИНИ["погода"].СЛОВА}
-        речі = (self.ПАЛЬТО, річ_запису("місце шарф чи хустка | гріє трохи"), _річ("сукня", fit="tight"))
+        речі = (self.ПАЛЬТО, річ_запису("place scarf | warms slightly"), _річ("сукня", fit="tight"))
         for смуга in ("deep_frost", "frost", "cold", "cool", "mild", "warm", "hot"):
             слова = [с for с in слова_правил.для("складання", _день(смуга), речі) if с["id"] in з_погоди]
             self.assertLess(sum(len(с["rule"]) for с in слова), 800, смуга)
@@ -227,17 +227,17 @@ class ТренчЗаСловомІСудом(unittest.TestCase):
 
     def _день_і_пул(self, *верхні, названа=None, смуга="cold"):
         def товар(ід, рядки, kind):
-            рядок = рядок_запису(ід, f"місце {рядки}")
+            рядок = рядок_запису(ід, f"place {рядки}")
             return {**рядок, "мітки_речі": {"місце": рядок["слот"], "код": {"kind": kind}}}
 
-        светр = "верх | вид светр | матеріал светрова в'язка; де зверху | гріє"
-        взуття = "черевики | гріє добре | взуття верх кінчається" if смуга == "frost" else "туфлі | взуття верх кінчається"
-        речі = [товар("сукня", "сукня | вид сукня | край коліно | гріє помірно", "dress"),
-                товар("светр", f"{светр} добре", "pullover"), товар("легший", f"{светр} помірно", "pullover"),
+        светр = "top | kind sweater | material sweater knit; where outside | warms"
+        взуття = "flat ankle boots | warms well | shoe top ends at" if смуга == "frost" else "pumps | shoe top ends at"
+        речі = [товар("сукня", "dress | kind dress | hem knee | warms moderately", "dress"),
+                товар("светр", f"{светр} well", "pullover"), товар("легший", f"{светр} moderately", "pullover"),
                 товар("без тепла", f"{светр} ?", "pullover"),
-                товар("туфлі", f"взуття | вид {взуття} {'щиколотка' if смуга == 'frost' else 'стопа'}",
+                товар("туфлі", f"shoes | kind {взуття} {'ankle' if смуга == 'frost' else 'foot'}",
                       "boots" if смуга == "frost" else "shoes")]
-        речі += [товар(ід, f"верхній шар | {рядки} | застібка поли однобортна", "coat") for ід, рядки in верхні]
+        речі += [товар(ід, f"outer layer | {рядки} | closure front single-breasted", "coat") for ід, рядки in верхні]
         факти = {"смуга_погоди": Факт(смуга, "форма")}
         if названа:
             факти["названі_речі"] = (НазванаРіч(названа, назва=названа, її_річ=False),)
@@ -255,8 +255,8 @@ class ТренчЗаСловомІСудом(unittest.TestCase):
                       речі=tuple({"н": номери[ід], "ід": ід} for ід in ("сукня", "туфлі", *іди)))
         return not isinstance(суд.судити(образ, день, добір, {}), Збій)
 
-    ТРЕНЧ = ("тренч", "вид тренч | матеріал плащова; де зверху | гріє трохи")
-    ТЕПЛЕ = ("пальто", "вид пальто | матеріал вовна пальтова; де зверху | гріє добре")
+    ТРЕНЧ = ("trench", "kind trench | material raincoat fabric; where outside | warms slightly")
+    ТЕПЛЕ = ("coat", "kind coat | material wool coating; where outside | warms well")
 
     def test_у_холод_плащ_над_теплим_шаром_знахідка_а_не_вето(self):
         """Корпус (т11:447): плащ поверх светра в холод носять масово. Гріє лише шар, чиє тепло певне."""
@@ -266,11 +266,11 @@ class ТренчЗаСловомІСудом(unittest.TestCase):
         self.assertNotIn(self.ПАЛЬТО, слово)
         for верх, приймає in (("светр", True), ("легший", False), ("без тепла", False)):
             with self.subTest(верх):
-                self.assertIs(self._приймає(*вхід, верх, "тренч"), приймає)
+                self.assertIs(self._приймає(*вхід, верх, "trench"), приймає)
         без_пальта = self._день_і_пул(self.ТРЕНЧ)[1]
         for верх, нестача in (("светр", []), ("легший", ["outerwear"])):
             номери = {р.ід: н for н, р in без_пальта.записи.items()}
-            рядки = [{"н": номери[ід], "ід": ід} for ід in (верх, "тренч")]
+            рядки = [{"н": номери[ід], "ід": ід} for ід in (верх, "trench")]
             self.assertEqual([б["вид"] for б in без_пальта.виконання.нестача_на_картці(рядки, без_пальта.записи)
                               if б.get("вид") == "outerwear"], нестача)
 
@@ -279,14 +279,14 @@ class ТренчЗаСловомІСудом(unittest.TestCase):
         слово = self._слово(день, добір)
         self.assertIn(self.ПАЛЬТО, слово)
         self.assertNotIn(self.ШАР, слово)
-        self.assertTrue(self._приймає(день, добір, "пальто"))
-        self.assertFalse(self._приймає(день, добір, "светр", "тренч"))
+        self.assertTrue(self._приймає(день, добір, "coat"))
+        self.assertFalse(self._приймає(день, добір, "светр", "trench"))
 
     def test_тренч_назвала_вона_або_теплого_нема_слово_радить_шар_під_ним(self):
-        for назва, вхід in (("назвала", self._день_і_пул(self.ТРЕНЧ, self.ТЕПЛЕ, названа="тренч")),
+        for назва, вхід in (("назвала", self._день_і_пул(self.ТРЕНЧ, self.ТЕПЛЕ, названа="trench")),
                             ("теплого нема", self._день_і_пул(self.ТРЕНЧ))):
             with self.subTest(назва):
                 слово = self._слово(*вхід)
                 self.assertIn(self.ШАР, слово)
                 self.assertNotIn(self.ПАЛЬТО, слово)
-                self.assertTrue(self._приймає(*вхід, "светр", "тренч"))
+                self.assertTrue(self._приймає(*вхід, "светр", "trench"))

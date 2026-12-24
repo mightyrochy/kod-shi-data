@@ -9,7 +9,7 @@ from ядро.правила_речі.основа import НЕ, ТАК
 from ядро.річ import читати
 from ядро.тести.записи_проб import речі_проб, рядок_запису, річ_запису
 
-БЮСТЬЄ = "місце верх | вид топ | рукав без бретель | виріз форма серцем; низ верх грудей | тримається може сповзти"
+БЮСТЬЄ = "place top | kind cami or bandeau | sleeve strapless | neckline shape серцем; lowest upper chest | stays put may slip"
 
 
 def _річ(рядки, ід="р"):
@@ -17,7 +17,7 @@ def _річ(рядки, ід="р"):
 
 
 def _пара(тримається):
-    return річ_запису(f"місце взуття | вид мюлі | тримається {тримається}")
+    return річ_запису(f"place shoes | kind mules | stays put {тримається}")
 
 
 def _день(що="dance", джерело="форма"):
@@ -35,8 +35,8 @@ class Танці(unittest.TestCase):
         for що in ("dance", ("walk", "dance")):
             with self.subTest(рух=що):
                 self.assertEqual(_вирок(мюлі, що), (НЕ, "may_slip_while_dancing"))
-        self.assertEqual(_вирок(_пара("певно")), (ТАК, None))
-        self.assertEqual(_вирок(_пара("певно / може сповзти")), (ТАК, None))
+        self.assertEqual(_вирок(_пара("securely")), (ТАК, None))
+        self.assertEqual(_вирок(_пара("securely / may slip")), (ТАК, None))
 
     def test_без_запису_не_знає(self):
         self.assertIsNone(_вирок(_пара("?")))
@@ -44,16 +44,16 @@ class Танці(unittest.TestCase):
 
     def test_не_танцює_мовчить(self):
         for що in (None, "sit", "walk"):
-            self.assertIsNone(_вирок(_пара("може сповзти"), що))
+            self.assertIsNone(_вирок(_пара("may slip"), що))
         виведене = _день(джерело="вивела")
-        self.assertIsNone(рух._взуття_в_танці(_пара("може сповзти"), виведене))
+        self.assertIsNone(рух._взуття_в_танці(_пара("may slip"), виведене))
 
     def test_одяг_на_вечорі_з_танцями_судить_одне_правило(self):
         випадки = (
-            (_річ("місце верх | вид светр | рукав зап'ясток | виріз форма круглий; низ шия | тримається може сповзти",
+            (_річ("place top | kind sweater | sleeve wrist | neckline shape round; lowest neck | stays put may slip",
                   "светр"), None),
-            (_річ("місце низ | вид штани | край щиколотка | крок вузький", "штани"), None),
-            (_річ("місце сукня | край підлога | рукав бретелі | крок вузький | тримається певно", "вузька сукня"),
+            (_річ("place bottom | kind trousers | hem ankle | stride restricted", "штани"), None),
+            (_річ("place dress | hem floor | sleeve straps | stride restricted | stays put securely", "вузька сукня"),
              "narrow_step_on_active_day"),
             (_річ(БЮСТЬЄ, "бюстьє"), "may_slip_on_active_day"),
         )

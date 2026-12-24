@@ -67,12 +67,12 @@ class Свідчення(unittest.TestCase):
             self.assertEqual(_мірки(_товар("взуття", рядки, номери)), {})
 
     def test_відмова_за_обрисом_і_відкритістю(self):
-        носок = {"взуття.носок": ["квадратний"]}
+        носок = {"shoe.toe shape": ["square"]}
         пара = replace(_товар("взуття", [], []), код={"toe_contour": Факт("square", "фото")}, запис=зі_збереженого(
-            _нова("босоніжки", "взуття пальці відкриті; носок квадратний")))
-        for умови in ({"взуття.пальці": ["відкриті"]}, носок):
+            _нова("heeled sandals", "shoe toes open; toe shape square")))
+        for умови in ({"shoe.toes": ["open"]}, носок):
             self.assertTrue(під_день.відмова(пара, {"речі": [умови]}))
-        self.assertFalse(під_день.відмова(пара, {"речі": [{**носок, "матеріал.що": ["замша"]}]}))
+        self.assertFalse(під_день.відмова(пара, {"речі": [{**носок, "material.what": ["suede"]}]}))
         self.assertFalse(збіг(пара, {"toe_shape": ["square"], "material": ["suede"]}))
         межі = Факт(НЕ_ПЕВНИЙ, "фото", межі=("round", "square"))
         пара = replace(пара, код={"toe_contour": межі})

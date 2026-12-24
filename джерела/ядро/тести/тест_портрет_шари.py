@@ -9,15 +9,15 @@ from ядро.величини.портрет import КОД
 from ядро.тести.записи_проб import місце_слота
 
 
-_ВИДИ = {"dress": "сукня", "boots": "чоботи", "coat": "пальто", "trousers": "штани", "set": "комплект",
-         "scarf": "шарф", "beanie": "шапка"}
+_ВИДИ = {"dress": "dress", "boots": "tall boots", "coat": "coat", "trousers": "trousers", "set": "matching set",
+         "scarf": "long scarf", "beanie": "knit hat"}
 _МІСЦЯ = {"coat": "верхній_шар", "trousers": "низ", "scarf": "шарф", "beanie": "головний_убір"}
 
 
 def _блок(місце, код):
     """Рядки запису однієї речі: колір (коли є) і місце з видом."""
     барви = [фікстури._рядок_барви(б["shade"], б["share"]) for б in код.get("colour") or ()]
-    return "\n".join([*барви, f"місце {місце_слота(місце)} | вид {_ВИДИ[код['kind']]}"])
+    return "\n".join([*барви, f"place {місце_слота(місце)} | kind {_ВИДИ[код['kind']]}"])
 
 
 def _річ(ід, слот, вид, відтінок, **код):

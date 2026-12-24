@@ -20,7 +20,7 @@ def _найближчий(lab):
 
 def _рядок(родина, світлота=(), чистота=(), тепло=()):
     """Рядок `кольори` запису: у кожній частині — слова відповіді."""
-    частини = {"родина": родина, "світлота": світлота, "чистота": чистота, "тепло": тепло}
+    частини = {"family": родина, "lightness": світлота, "purity": чистота, "undertone": тепло}
     return {ч: SimpleNamespace(слова=tuple(с or ())) for ч, с in частини.items()}
 
 
@@ -36,11 +36,11 @@ class Клітинка(unittest.TestCase):
                 self.assertEqual(not к.чистота, set(к.родина) <= К.БЕЗ_ЧИСТОТИ)
 
     def test_кожна_відповідь_має_точку(self):
-        for родина in К.РОДИНИ + ("сріблястий", "золотистий"):
+        for родина in К.РОДИНИ + ("silver", "gold"):
             for світлота in К.СВІТЛОТИ + ("?", None):
                 for чистота in К.ЧИСТОТИ + (None,):
                     self.assertIsNotNone(К.точка(родина, світлота, чистота), (родина, світлота, чистота))
-        self.assertIsNone(К.точка("?", "темний"))
+        self.assertIsNone(К.точка("?", "dark"))
         self.assertIsNone(К.точка(None))
 
     def test_слова_блоку_ведуть_назад_до_нього(self):
@@ -48,7 +48,7 @@ class Клітинка(unittest.TestCase):
             self.assertIn(код, К.відтінки(*К.клітинка(код)), код)
 
     def test_темнішою_за_словом_є_й_точка(self):
-        for родина in ("червоний", "зелений", "синій", "коричневий", "бежевий", "сірий"):
+        for родина in ("red", "green", "blue", "brown", "beige", "grey"):
             L = [К.точка(родина, світлота)[0] for світлота in К.СВІТЛОТИ]
             self.assertEqual(L, sorted(L), родина)
 
@@ -71,16 +71,16 @@ class НесеВідтінок(unittest.TestCase):
             self.assertTrue(несе_відтінок(код, _рядок(*(слова[:1] for слова in К.клітинка(код)))), код)
 
     def test_словами_чужого_не_несе(self):
-        бордова = _рядок(("червоний",), ("темний",), ("приглушений",), ("холодний",))
+        бордова = _рядок(("red",), ("dark",), ("muted",), ("cool",))
         for чужий in ("dark_green", "dark_blue", "vivid_red", "black"):
             self.assertIs(несе_відтінок(чужий, бордова), False, чужий)
 
     def test_без_родини_не_знаємо(self):
-        self.assertIsNone(несе_відтінок("dark_red", _рядок((), ("темний",))))
+        self.assertIsNone(несе_відтінок("dark_red", _рядок((), ("dark",))))
         self.assertIsNone(несе_відтінок("dark_red"))
 
     def test_вимір_старший_за_слова(self):
-        сині = _рядок(("синій",), ("темний",))
+        сині = _рядок(("blue",), ("dark",))
         self.assertTrue(несе_відтінок("dark_red", сині, lab=ВІДТІНКИ["dark_red"]["lab"]))
         self.assertFalse(несе_відтінок("dark_blue", сині, lab=ВІДТІНКИ["dark_red"]["lab"]))
 

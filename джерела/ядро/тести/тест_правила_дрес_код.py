@@ -7,7 +7,7 @@ from ядро.правила_речі import М_ЯКІ, дрес_код
 from ядро.правила_речі.основа import МОВЧИТЬ, НЕ, ТАК
 from ядро.тести.записи_проб import день_прохання, речі_проб, річ_запису
 
-СУКНЯ = "місце сукня | вид сукня | "
+СУКНЯ = "place dress | kind dress | "
 
 
 def _вирок(рядки, код, **прохання):
@@ -25,38 +25,38 @@ class ДресКод(unittest.TestCase):
 
     def test_поділ_за_кодом(self):
         for код, край, очікувано in (
-                ("cocktail", "над коліном", КОРОТКА), ("cocktail", "коліно", (ТАК, None)),
-                ("cocktail", "над коліном / коліно", (ТАК, None)), ("cocktail", "підлога", (ТАК, None)),
-                ("black_tie", "коліно", КОРОТКА), ("black_tie", "найширше місце литки", (ТАК, None)),
-                ("white_tie", "найширше місце литки", КОРОТКА), ("white_tie", "підлога", (ТАК, None)),
-                ("cocktail", "?", None), ("smart_casual", "середина стегна", None), (None, "середина стегна", None)):
+                ("cocktail", "above knee", КОРОТКА), ("cocktail", "knee", (ТАК, None)),
+                ("cocktail", "above knee / knee", (ТАК, None)), ("cocktail", "floor", (ТАК, None)),
+                ("black_tie", "knee", КОРОТКА), ("black_tie", "widest calf", (ТАК, None)),
+                ("white_tie", "widest calf", КОРОТКА), ("white_tie", "floor", (ТАК, None)),
+                ("cocktail", "?", None), ("smart_casual", "mid-thigh", None), (None, "mid-thigh", None)):
             with self.subTest(код=код, край=край):
-                self.assertEqual(_вирок(f"{СУКНЯ}край {край}", код), очікувано)
+                self.assertEqual(_вирок(f"{СУКНЯ}hem {край}", код), очікувано)
 
     def test_спідниця_як_сукня_а_штани_комбінезон_і_річ_без_краю_мовчать(self):
-        self.assertEqual(_вирок("місце низ | вид спідниця | край середина стегна", "cocktail"), КОРОТКА)
-        for рядки in ("місце низ | вид штани | край щиколотка", "місце комбінезон | вид комбінезон | край коліно",
-                      "місце сукня | вид сукня"):
+        self.assertEqual(_вирок("place bottom | kind skirt | hem mid-thigh", "cocktail"), КОРОТКА)
+        for рядки in ("place bottom | kind trousers | hem ankle", "place jumpsuit | kind jumpsuit | hem knee",
+                      "place dress | kind dress"):
             with self.subTest(рядки=рядки):
                 self.assertIsNone(_вирок(рядки, "white_tie"))
 
     def test_прохану_довжину_пропускає(self):
-        self.assertEqual(_вирок(f"{СУКНЯ}край середина стегна", "cocktail", край=["середина стегна"]), (ТАК, None))
+        self.assertEqual(_вирок(f"{СУКНЯ}hem mid-thigh", "cocktail", край=["mid-thigh"]), (ТАК, None))
 
     def test_поділ_комплекту_в_його_речах(self):
-        комплект = річ_запису("місце комплект | вид комплект\n+\nмісце верхній шар | вид жакет\n+\n"
-                              "місце низ | вид спідниця | край середина стегна")
+        комплект = річ_запису("place set | kind matching set\n+\nplace outer layer | kind blazer\n+\n"
+                              "place bottom | kind skirt | hem mid-thigh")
         день = під_день.день(Ситуація(1, {"письмовий_код": Факт("cocktail", "форма")}))
         self.assertEqual(дрес_код._дрес_код(комплект, день)[0], МОВЧИТЬ)
         self.assertEqual(dict(під_день.ОСІ)["K-KOH-05"](комплект, день)[:2], КОРОТКА)
 
     def test_закрите_взуття_лише_для_ділового_коду(self):
-        відкрите, закрите = (f"місце взуття | вид туфлі | взуття пальці {п}" for п in ("відкриті", "закриті"))
+        відкрите, закрите = (f"place shoes | kind pumps | shoe toes {п}" for п in ("open", "closed"))
         self.assertEqual(_вирок(відкрите, "business_formal"), (НЕ, "open_toe_against_dress_code"))
         self.assertEqual(_вирок(закрите, "business_formal"), (ТАК, None))
         self.assertIsNone(_вирок(відкрите, "cocktail"))
-        self.assertIsNone(_вирок("місце взуття | вид туфлі", "business_formal"))
-        self.assertEqual(_вирок(відкрите, "business_formal", **{"взуття.пальці": ["відкриті"]}), (ТАК, None))
+        self.assertIsNone(_вирок("place shoes | kind pumps", "business_formal"))
+        self.assertEqual(_вирок(відкрите, "business_formal", **{"shoe.toes": ["open"]}), (ТАК, None))
 
 
 def _на_роботі(річ, *, код=None, **етап):
@@ -82,17 +82,17 @@ class ДіловийДень(unittest.TestCase):
                 self.assertEqual(_на_роботі(ід, код="business_casual", місце="cafe"), self.ЗАВІДКРИТЕ)
 
     def test_закрите_й_стримане_з_вирізом_лишається(self):
-        for рядки in ("рукав без рукава | виріз форма круглий; низ верх грудей", "рукав лише плече",
-                      "характер стримане | виріз форма V; низ груди", "виріз форма V; низ верх грудей / груди"):
+        for рядки in ("sleeve sleeveless | neckline shape round; lowest upper chest", "sleeve cap",
+                      "character restrained | neckline shape V; lowest bust", "neckline shape V; lowest upper chest / bust"):
             with self.subTest(рядки=рядки):
-                self.assertEqual(_на_роботі("місце верх | вид блуза | " + рядки), (ТАК, None))
-        self.assertEqual(_на_роботі("місце верх | вид топ | характер стримане | рукав бретелі"), self.ЗАВІДКРИТЕ,
+                self.assertEqual(_на_роботі("place top | kind blouse | " + рядки), (ТАК, None))
+        self.assertEqual(_на_роботі("place top | kind cami or bandeau | character restrained | sleeve straps"), self.ЗАВІДКРИТЕ,
                          "стриманість знімає виріз, а не бретелі")
 
     def test_комплект_із_верхнім_шаром_і_річ_без_запису_не_судить(self):
-        топ, жакет, штани = ("місце верх | вид топ | рукав бретелі", "місце верхній шар | вид жакет",
-                             "місце низ | вид штани")
-        комплект = "місце комплект | вид комплект"
+        топ, жакет, штани = ("place top | kind cami or bandeau | sleeve straps", "place outer layer | kind blazer",
+                             "place bottom | kind trousers")
+        комплект = "place set | kind matching set"
         self.assertEqual(_на_роботі("\n+\n".join((комплект, топ, штани))), self.ЗАВІДКРИТЕ)
         self.assertIsNone(_на_роботі("\n+\n".join((комплект, жакет, топ, штани))))
         день = під_день.день(Ситуація(1, {"письмовий_код": Факт("business_casual", "форма")}))

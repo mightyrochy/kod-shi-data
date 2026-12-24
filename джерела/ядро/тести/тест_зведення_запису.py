@@ -8,7 +8,7 @@ from ядро.питання_речі import РЕДАКЦІЯ
 from ядро.поняття import НЕВІДОМО, НЕ_ПЕВНИЙ
 from ядро.тести.записи_проб import збережений
 
-САБО = збережений("місце взуття | вид сабо | взуття верх кінчається стопа; п'ята відкрита | гріє добре")
+САБО = збережений("place shoes | kind clogs | shoe top ends at foot; heel back open | warms well")
 
 
 class ЧитанняВзуттяЙКольору(unittest.TestCase):
@@ -29,8 +29,8 @@ class ЧитанняВзуттяЙКольору(unittest.TestCase):
         код = {"kind": "shoes", "toe_opening": "open", "toe_contour": "almond"}
         пара = річ.читати({"id": "пара", "слот": "взуття", "мітки_речі": {"місце": "взуття", "код": код},
                            "запис": {"редакція": РЕДАКЦІЯ,
-                                     "рядки": "місце взуття | вид туфлі | взуття носок мигдалевий; пальці відкриті"}})
-        self.assertTrue(під_день.відмова(пара, {"речі": [{"взуття.пальці": ["відкриті"]}]}))
+                                     "рядки": "place shoes | kind pumps | shoe toe shape almond; toes open"}})
+        self.assertTrue(під_день.відмова(пара, {"речі": [{"shoe.toes": ["open"]}]}))
         self.assertEqual(пара.код["toe_contour"].значення, "almond")
         self.assertNotIn("toe_shape", код)
 
