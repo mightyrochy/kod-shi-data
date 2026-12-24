@@ -276,7 +276,11 @@ class ПалітраЇї(unittest.TestCase):
         for волосся in ("light", "mid_light", "mid_deep", "deep"):
             теплі = основи({"метал": "золото"}, hair_depth=волосся)
             self.assertFalse(теплі & кс.СІРИЙ_РЯД, (волосся, теплі))
-            self.assertGreater(len(теплі), 1)
+            self.assertTrue(теплі, волосся)
+            р = _портрет(профіль({**СВІТЛА, "eye_family": "brown", "hair_tone": "golden", "hair_depth": волосся}, {"метал": "золото"}))
+            від_волосся = {к for к, _ in гп._Складання(гп._Вона(р.риси, р.самозвіт), гп.День())._нейтраль_волосся()}
+            self.assertGreater(len(від_волосся), 1)   # обидві основи від волосся — теплі
+            self.assertEqual({кс.нейтраль_коду(к).родина for к in від_волосся}, {"тепла"})
             for драп, зміни in (({}, {}), ({"метал": "срібло"}, {}), ({"метал": "золото"}, {"hair_grey": "full"})):
                 self.assertTrue(основи(драп, hair_depth=волосся, **зміни) & кс.СІРИЙ_РЯД, (волосся, драп, зміни))
         self.assertEqual(основи({"метал": "золото"}, гп.День(основа="dark_gray")), {"dark_gray"})
@@ -436,11 +440,12 @@ class АкцентЯкийМожнаВдягнути(unittest.TestCase):
         return self.наявність[код].повтор
 
     def test_зелений_акцент_ж1_є_з_чого_вдягнути(self):
-        """`moderate_green` несли 3 речі: дві верхні й верх. Рівний йому `moderate_yellowish_green` — 55, і дрібні теж."""
+        """`moderate_green` несли 3 речі: дві верхні й верх, і для ж1 він поза її вікнами. `very_light_green` — 51, і дрібні теж."""
         self.assertEqual((self.наявність["moderate_green"].речей, self.повтор("moderate_green")), (3, 0))
         г, = [г for г in self.готові(ПРОГОНИ["ж1"]) if г["вибір"]["схема"] == кс.СХЕМА_АКЦЕНТ]
-        self.assertEqual(кольори(г)["акцент"], "moderate_yellowish_green")
-        self.assertGreater(self.повтор("moderate_yellowish_green"), 0)
+        self.assertEqual(кольори(г)["акцент"], "very_light_green")
+        self.assertIn(("акцент", "palette_accent_echoes_eyes"), {(ч["роль"], ч["код"]) for ч in г["чому"]})
+        self.assertGreater(self.повтор("very_light_green"), 0)
 
     def test_акцент_від_очей_лишається_кольором_її_очей(self):
         """Рожевих і червоних речей сотні, та карим очам лічба їх замість бурого не ставить: у кожній схемі родина
