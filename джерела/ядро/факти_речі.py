@@ -6,9 +6,8 @@
 import json
 from pathlib import Path
 
-from .запис import лицьові_тканини
 from .назва_речі import ВИДИ, слово_кольору
-from .річ_таблиці import ІНШЕ
+from .річ_таблиці import ІНШЕ, лицьові_тканини
 from .слова_запису import українською
 
 with Path(__file__).with_name("дані").joinpath("слова_крамниці.json").open(encoding="utf-8") as _файл:
@@ -114,10 +113,9 @@ def підбор(запис):
 
 def _волокна(запис):
     """Волокна головної тканини від найбільшого; часток картка не каже."""
-    верх = next(iter(лицьові_тканини([{"part": в.частина, "fiber": в.волокно, "share": в.частка}
-                                      for в in запис.крамниця.склад])), [])
-    return ", ".join(dict.fromkeys(_КРАМНИЦЯ["волокно"][п["fiber"]]
-                                   for п in sorted(верх, key=lambda п: -(п["share"] or 0)))) or None
+    верх = next(iter(лицьові_тканини(запис.крамниця.склад)), [])
+    return ", ".join(dict.fromkeys(_КРАМНИЦЯ["волокно"][в.волокно]
+                                   for в in sorted(верх, key=lambda в: -(в.частка or 0)))) or None
 
 
 def _матеріал(запис):
