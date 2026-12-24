@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"her_items\\\" — her own items; \\\"photo\\\": true — also on the attached photos; they stay in the outfit as they are: build the rest around them, add nothing that takes the place of one of them, give each its own line with its \\\"color_hex\\\" or, when it has none, with no hex\"]}, \"case\": {\"her_day_in_words\": \"The day is for work at the office. She wants a look put together with her beige blouse.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"blouse\"]}, \"name\": \"моєї бежевої блузки\", \"shop\": \"unknown\", \"color\": \"beige\", \"owned\": true, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"warm\", \"source\": \"форма\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"22 to below 26 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}], \"place\": \"office\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"her_items\": [{\"id\": \"її-ф1\", \"name\": \"Beige satin halter blouse with neck tie\", \"description\": \"A sleeveless halter-neck blouse in a pale champagne beige with a soft satin sheen. It has a standing band collar that wraps the neck, with a long, narrow tie with a pointed end hanging down the centre front to just below the hem. The front has a deep, narrow vertical opening beneath the collar, edged by soft draped folds, with the inside of the back visible through it. The armholes are cut in sharply towards the neck, leaving the shoulders bare. The fluid body is gathered into an elasticated hem, creating a blouson, slightly balloon shape.\", \"photo\": false}]}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Beige satin halter blouse with neck tie (yours): sleeveless halter neck with a standing band collar, blouson shape with an elasticated hem, pale champagne beige, satin\\nTrousers: high-waisted, straight and gently wide with a pressed crease and clean front, full length, chocolate brown #4A342A, lightweight tropical wool\\nShoes: pointed-toe slingbacks with a low block heel, dark chocolate #3B2A22, smooth leather\\nBag: structured medium top-handle tote, cognac #8A5A36, leather\\nEarrings: small sculpted hoops, warm gold #C9A45C, gold-plated metal\\nWatch: slim round face on a narrow strap, dark brown #3F2B20, leather\\n\\nChocolate brown gives the pale champagne satin a rich, grounded contrast that reads as businesslike. The clean, straight trousers balance the soft drape and balloon shape of the blouse, and the high waist lets its gathered hem sit neatly. Closed-toe slingbacks and a structured tote make the halter neckline feel office-ready while staying comfortable in a warm room. Small gold accents pick up the sheen of the fabric without competing with the neck tie.\"}],\"usage\":{\"input_tokens\":2479,\"output_tokens\":672},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.096
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Sweater: relaxed crew-neck knit, hip length, warm cream #EFE3CC, soft cotton-wool blend\\nJeans: straight leg, mid-to-high rise with a comfortable stretch waistband, full length to the ankle, deep indigo #26344F, stretch denim\\nJacket: easy utility jacket with an open front, straight cut and roomy pockets, mid-thigh length, olive green #5A5F32, water-resistant cotton twill\\nSneakers: low-top lace-ups with a cushioned, grippy sole, ankle height, caramel tan #A9713F, suede and leather\\nSocks: fine-ribbed, crew length, deep indigo #26344F, cotton blend\\nCrossbody bag: medium, soft rounded shape with a zip top and adjustable strap, worn at the hip, cognac #8A4B25, grained leather\\nEarrings: small chunky hoops, close to the lobe, warm gold #C49A45, gold-plated metal\\n\\nThis outfit is made for moving with children: the stretch jeans let you bend and crouch, the cushioned soles handle park paths and shop floors, and the crossbody keeps your hands free. Warm cream near your face makes a clear, fresh contrast with your deep skin and dark hair, while olive, caramel and cognac pick up the warmth in your eyes. The open jacket adds a layer you can take off indoors or if the day turns mild, and its long, straight line keeps the look relaxed and pulled together.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"кремовий светр\\\",\\\"details\\\":\\\"вільний трикотаж із круглим вирізом, довжина до стегон, м'яка суміш бавовни та вовни\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#EFE3CC\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"джинси кольору темного індиго\\\",\\\"details\\\":\\\"прямий крій, середньо-висока посадка зі зручним еластичним поясом, повна довжина до щиколотки, стрейч-денім\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#26344F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"оливкова куртка-утиліті\\\",\\\"details\\\":\\\"легка, з відкритим передом, прямий крій, місткі кишені, довжина до середини стегна, водовідштовхувальний бавовняний твіл\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#5A5F32\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"карамельні кросівки\\\",\\\"details\\\":\\\"низькі, на шнурівці, з амортизуючою нековзною підошвою, висота до щиколотки, замша та шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#A9713F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"шкарпетки кольору темного індиго\\\",\\\"details\\\":\\\"у дрібний рубчик, класичної висоти, суміш із бавовною\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#26344F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"коньячна сумка кросбоді\\\",\\\"details\\\":\\\"середнього розміру, м'яка округла форма, верх на блискавці, регульований ремінь, носиться на стегні, зерниста шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#8A4B25\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"золотисті сережки-кільця\\\",\\\"details\\\":\\\"маленькі масивні кільця, щільно біля мочки, метал із позолотою, теплий золотий колір\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C49A45\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2289,\"output_tokens\":627},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.526
+ }
+}
