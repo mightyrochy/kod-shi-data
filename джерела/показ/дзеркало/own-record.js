@@ -28,9 +28,10 @@
   async function record(profile,p){
     const data=photoOf(p).split(',')[1],words=[p.slotLabel,p.hue].filter(Boolean).join(', ');
     const thing={ід:p.id,назва:p.name,...(words?{слова:words}:{}),фото:data?['ф1']:[]};
-    const written=(await записатиРечіП([thing],data?{ф1:{тип:'image/jpeg',дані:data}}:{})).записи[p.id];
+    const answer=await записатиРечіП([thing],data?{ф1:{тип:'image/jpeg',дані:data}}:{}),written=answer.записи[p.id];
     if(!written?.рядки)throw Error('own_item: no record');
-    await save(profile,p.id,it=>{it.запис=written;delete it.recordTry;});
+    const unseen=!!answer.не_видно?.includes(p.id);
+    await save(profile,p.id,it=>{it.запис=written;delete it.recordTry;if(unseen)it.photoUnseen=true;else delete it.photoUnseen;});
   }
   const save=(profile,id,edit)=>link.write(profile,d=>{
     const it=d.closet.find(p=>p.id===id);
@@ -73,7 +74,7 @@
     finally{running=false;link.show();}
   }
   function status(p,d){
-    if(!waits(p))return '';
+    if(!waits(p))return p.photoUnseen&&link.own(p)?'На фото її не видно':'';
     return d.describeNotice&&!resting&&link.ready()&&due(p)?'Описується…':'Опису ще нема';
   }
   function start(host){
