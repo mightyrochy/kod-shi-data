@@ -7,6 +7,12 @@ from ядро.тести.записи_проб import збережений
 from ядро.тести.ситуації import ситуація
 
 
+def _рукавички(колір, матеріал, тепло):
+    матеріал = "" if матеріал == "?" else f" | material {матеріал}; where outside"
+    return збережений(f"place gloves | kind gloves | warms {тепло}{матеріал}\n"
+                      f"c base, main, {колір}, {колір}, ?, ?, ?: {колір}")
+
+
 class ВидДоповнення(unittest.TestCase):
     def setUp(self):
         """Готує день і малий пул для запиту складання без моделі."""
@@ -28,10 +34,9 @@ class ВидДоповнення(unittest.TestCase):
         коди = [*види_доповнень.КОДИ, "other"]
         self.assertEqual(поля["kind"]["enum"], коди)
         self.assertEqual(тіло["addition_kinds"], коди)
-        for код in ("chain", "beads"):
-            self.assertNotIn(код, коди)
-            self.assertIn(f"necklace.{код}", коди)
-            self.assertIn(f"bracelet.{код}", коди)
+        # вид — слово таблиці речі: спільного для двох місць слова нема
+        for слово in ("chain", "chain bracelet", "beads", "beaded bracelet"):
+            self.assertIn(слово, коди)
         self.assertNotIn("enum", поля["name"])
         обіцянка = тіло["answer_schema"]["properties"]["outfits"]["items"]["properties"]["additions"]
         self.assertEqual(обіцянка["items"]["properties"]["must_match"], поля["must_match"])
@@ -53,16 +58,16 @@ class ВидДоповнення(unittest.TestCase):
         from ядро.поняття import Ситуація
         from ядро.тести.тест_н2 import _запис, _збір
 
-        def товар(ід, тон="dark_brown", матеріал="leather", тепло="well"):
-            код = {"kind": "gloves", "material": матеріал, "colour": [{"shade": тон, "share": 1}]}
+        def товар(ід, колір="brown", матеріал="leather", тепло="well"):
+            код = {"kind": "gloves"}
             return _запис(ід, "рукавички", мітки_речі={"місце": "рукавички", "код": код},
-                          запис=збережений(f"place gloves | kind gloves | warms {тепло}"),
-                          url="https://example.org/" + ід)
+                          запис=_рукавички(колір, матеріал, тепло), url="https://example.org/" + ід)
 
-        каталог = [_запис("с", "сукня"), _запис("в", "взуття"), товар("разом"), товар("тон", тон="light_gray"),
-                   товар("інше", матеріал="textile"), товар("невідоме", тепло="?"), товар("межі", тепло="moderately / well")]
+        каталог = [_запис("с", "сукня"), _запис("в", "взуття"), товар("разом"), товар("тон", колір="grey"),
+                   товар("інше", матеріал="woven cotton or viscose"), товар("невідоме", тепло="?"),
+                   товар("межі", тепло="moderately / well")]
         добір = пул.зібрати(Ситуація(1), 1, 37, каталог)
-        вимоги = {"colour_family": "brown", "material": "leather", "warmth": "warm"}
+        вимоги = {"colour_family": "brown", "material": "leather", "warmth": "well"}
         відповідь = _збір(добір, "с", "в")
         тіло = json.loads(відповідь["текст"])
         тіло["outfits"][0]["additions"] = [{"kind": "gloves", "name": "рукавиці", "must_match": вимоги}]
@@ -78,8 +83,15 @@ class ВидДоповнення(unittest.TestCase):
         група, = json.loads(json.dumps(додатки.для_ремонту(групи)))
         self.assertEqual((група["id"], група["status"]), ("a1", "offered"))
         self.assertEqual(група["must_match"], вимоги)
-        self.assertEqual(група["options"][0]["warmth"], "добре")
-        self.assertEqual(група["options"][0]["colour"], "dark_brown")
+        self.assertIn("warms well", група["options"][0]["record"])
+        # записана давнім кодом відповідь знаходить ту саму річ
+        давня = {"kind": "gloves", "name": "рукавиці",
+                 "must_match": {"colour_family": "brown", "material": "leather", "warmth": "warm"}}
+        тіло["outfits"][0]["additions"] = [давня]
+        записаний, = розбір.прочитати({"текст": json.dumps(тіло, ensure_ascii=False)}, "складання", добір)
+        давні, = додатки.для_образу(добір, записаний.запити_доповнень, (), пул.рядки_за_ід(каталог),
+                                    lambda _вид, кандидати: tuple(кандидати), номер_образу=образ.номер)
+        self.assertEqual((давні.стан, [р["id"] for р in давні.товари]), ("offered", ["разом"]))
         # Усього разом нема: поступаємось по черзі певністю тепла, барвою, матеріалом. Холодну чи невідому за теплом — ні.
         зайняті = ["разом"]
         for чекана in ("межі", "тон", "інше"):
@@ -98,9 +110,9 @@ class ВидДоповнення(unittest.TestCase):
         from ядро.поняття import Ситуація
         from ядро.тести.тест_н2 import _запис
 
-        каталог = [_запис(ід, "рукавички", мітки_речі={"місце": "рукавички", "код": {
-            "kind": "gloves", "colour": [{"shade": тон, "share": 1}]}}, запис=збережений("place gloves | warms well"),
-            url="https://example.org/" + ід) for ід, тон in (("бура", "dark_brown"), ("сіра", "light_gray"))]
+        каталог = [_запис(ід, "рукавички", мітки_речі={"місце": "рукавички", "код": {"kind": "gloves"}},
+                          запис=_рукавички(колір, "?", "well"), url="https://example.org/" + ід)
+                   for ід, колір in (("бура", "brown"), ("сіра", "grey"))]
         добір = пул.зібрати(Ситуація(1), 1, 37, каталог)
         приміряно = []
 
@@ -108,7 +120,8 @@ class ВидДоповнення(unittest.TestCase):
             приміряно.append([р.ід for р in кандидати.values()])
             return tuple(н for н, р in кандидати.items() if р.ід == "сіра")
 
-        запит = {"name": "рукавиці", "kind": "gloves", "must_match": {"colour_family": "brown", "warmth": "warm"}}
+        запит = {"name": "рукавиці", "kind": "gloves",
+                 "must_match": {"colour_family": "brown", "warmth": "well"}}
         група, = додатки.для_образу(добір, [запит], (), пул.рядки_за_ід(каталог), приміряти, номер_образу="o1")
         self.assertEqual((група.стан, [р["id"] for р in група.товари], приміряно),
                          ("closest", ["сіра"], [["бура"], ["сіра"]]))
@@ -145,7 +158,7 @@ class ВидДоповнення(unittest.TestCase):
     def test_непевний_вид_без_місця_не_зникає_мовчки(self):
         from ядро.поняття import Збій
 
-        for вид in ("chain", "no_such_kind"):
+        for вид in ("collar", "no_such_kind"):
             з = {"id": "o1", "items": self.запит.номери, "additions": [{"name": "Прикраса", "kind": вид}]}
             результат = розбір.прочитати({"текст": json.dumps({"outfits": [з]})}, "складання", self.пул)
             self.assertIsInstance(результат, Збій)

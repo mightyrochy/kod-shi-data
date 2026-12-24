@@ -3,15 +3,18 @@ from collections.abc import Mapping
 import unittest
 
 from ядро import додатки, картка, пул, річ
-from ядро.відтінки import ВІДТІНКИ
-from ядро.кольори_схеми import коди_кольору
 from ядро.поняття import Вирок, Образ, Пул, Ситуація
+from ядро.тести.записи_проб import збережений
 from ядро.тести.тест_н2 import _запис
+
+_ВИДИ = {"pullover": ("top", "sweater"), "dress": ("dress", "dress"), "gloves": ("gloves", "gloves"),
+         "hoops": ("earrings", "hoops"), "cuff_earring": ("earrings", "ear cuffs")}
 
 
 def _товар(номер, слот, вид, назва, **ознаки):
-    """Робить рядок із кодом виду й доступною сторінкою товару."""
+    """Робить рядок із записом виду й доступною сторінкою товару."""
     return _запис(номер, слот, назва=назва, url=f"https://example.org/{номер}",
+                  запис=збережений("place {} | kind {}".format(*_ВИДИ[вид])),
                   мітки_речі={"місце": слот, "код": {"kind": вид}}, **ознаки)
 
 
@@ -92,17 +95,22 @@ class Додатки(unittest.TestCase):
         self.assertEqual([(р["н"], р["назва"]) for р in додатки.вибрати(групи, {})], [("a2", колготи["name"])])
 
     def test_назване_без_товару_зберігає_обов_язкові_ознаки(self):
-        """«Щільні чорні колготки» з кодами: суд бачить тепло й родину кольору. Відтінку й решти вона не називала."""
-        вимоги = {"warmth": "warm", "colour_family": "achromatic"}
-        for назване, очікувано in (({"must_match": вимоги}, "warm"), ({}, None)):
-            with self.subTest(назване=назване):
+        """«Щільні чорні колготки»: суд бачить вид, тепло й родину кольору. Решти вона не називала."""
+        for вимоги, тепло, родини in (
+                ({"warmth": "strongly", "colour_family": "black"}, ("strongly",), [("black",)]),
+                # давні коди записаної відповіді
+                ({"warmth": "warm", "colour_family": "achromatic"}, ("well", "strongly"),
+                 [("black", "white", "grey", "silver")]),
+                (None, (), [])):
+            with self.subTest(вимоги=вимоги):
+                назване = {"must_match": вимоги} if вимоги else {}
                 групи = додатки.потреби(Пул(1, 3, 1), [{"name": "Щільні чорні колготки", "kind": "tights", **назване}])
                 рядок, = додатки.вибрати(групи, {})
-                запис = річ.названа(рядок)
-                self.assertEqual(getattr(запис.код.get("warmth"), "значення", None), очікувано)
-                self.assertNotIn("material", запис.код)
-                родини = {ВІДТІНКИ[код]["родина"] for код in коди_кольору(запис.поля["колір"])}
-                self.assertEqual(родини, {"achromatic"} if назване else set())
+                запис = річ.названа(рядок).запис
+                self.assertEqual(запис["kind"].слова, ("tights",))
+                self.assertEqual(запис["warms"].слова, тепло)
+                self.assertEqual(запис.матеріали, ())
+                self.assertEqual([б["family"].слова for б in запис.кольори], родини)
 
     def test_картка_зберігає_названу_річ_і_вибраний_товар_з_різним_походженням(self):
         """Безтоварна порада й підтверджений вибір мають різні дані для картки."""

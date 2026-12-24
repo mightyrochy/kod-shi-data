@@ -85,7 +85,9 @@ class ЧеклістАксесуарів(unittest.TestCase):
                           "accessories.tights_link", "accessories.glove_sleeve_length"} & set(чекліст))
 
     def test_вид_оправи_читається_записом(self):
-        речі = (річ.читати(self._зі_запису("ж53-eb51032b81c884853cb7@nyni.shop")), self._оправа(_ЧОРНА_ОПРАВА))
+        рукавички = {**self._зі_запису("ж53-eb51032b81c884853cb7@nyni.shop"),
+                     "запис": збережений("place gloves | kind gloves")}
+        речі = (річ.читати(рукавички), self._оправа(_ЧОРНА_ОПРАВА))
         стани = знання.стан_правил(self.день, речі, {})
         пункти = знання.стани_чекліста(self.день, речі, {}, стани)
         self.assertEqual(пункти["accessories.glasses_in_chroma"],

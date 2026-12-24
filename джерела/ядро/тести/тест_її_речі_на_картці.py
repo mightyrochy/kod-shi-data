@@ -23,7 +23,7 @@ _ЗАПИСИ = {"dress": "place dress | kind dress", "boots": "place shoes | ki
 
 
 def _товар(ід, слот, вид, **поля):
-    запис = {"запис": звичайна(вид)} if вид in ЗВИЧАЙНІ else {}
+    запис = {"запис": звичайна(вид) if вид in ЗВИЧАЙНІ else збережений(_ЗАПИСИ[вид])}
     return _запис(ід, слот, назва=вид, мітки_речі={"місце": слот, "код": {"kind": вид}}, **запис, **поля)
 
 
@@ -220,7 +220,7 @@ class ЛишеПотрібне(TestCase):
         добір = self._добір(_річ("own-1", "dress", "dress"))
         тіло = json.loads(запит.запит("складання", добір, self.день, {}).модель["messages"][0]["content"])
         self.assertIn("tights", тіло["addition_kinds"])
-        self.assertTrue({"brooch", "watch", "jacket", "belt", "other"}.isdisjoint(тіло["addition_kinds"]))
+        self.assertTrue({"brooch", "watch", "blazer", "buckle belt", "other"}.isdisjoint(тіло["addition_kinds"]))
         групи = додатки.потреби(добір, [{"kind": вид, "name": вид} for вид in ("tights", "brooch", "ring", "other")])
         self.assertEqual([г.стан for г in групи], ["pending", *["no_pool_match"] * 3])
         дощ = self._добір(опади=Факт("rain", "форма"))

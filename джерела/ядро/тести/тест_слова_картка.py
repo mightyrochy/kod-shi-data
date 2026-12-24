@@ -60,14 +60,15 @@ class ЧеснаМова(unittest.TestCase):
             return річ.названа({"н": "a1", "ід": "a1", "назва": "щось", "слот": слот, "без_каталогу": True,
                                 "коди_виду": [вид], "ознаки": ознаки}).запис
 
-        for тепло, слова in (("light", ("slightly",)), ("medium", ("moderately",)), ("warm", ("well", "strongly"))):
+        for тепло, слова in (("slightly", ("slightly",)), ("strongly", ("strongly",)), ("light", ("slightly",)),
+                             ("warm", ("well", "strongly"))):
             self.assertEqual(запис("верхній_шар", "coat", warmth=тепло)["warms"].слова, слова)
-        for код in ВИМОГИ["material"]:
-            with self.subTest(код):
-                з = запис("взуття", "boots", material=код)
+        for слово in ВИМОГИ["material"]:
+            with self.subTest(слово):
+                з = запис("взуття", "tall boots", material=слово)
                 self.assertEqual({в.чому for в in з.вади} - {"пропущено"}, set())
-                self.assertEqual([м["what"].слова for м in з.матеріали], [] if код in ("textile", "organic") else
-                                 [(річ._МАТЕРІАЛ_НАЗВАНОЇ[код][0],)])
+                self.assertEqual([м["what"].слова for м in з.матеріали], [(слово,)])
+        self.assertEqual(запис("взуття", "boots", material="textile").матеріали, ())
         хутро = запис("верхній_шар", "coat", material="faux_fur")
         self.assertIn("origin fur imitation", хутро.рядки)
 

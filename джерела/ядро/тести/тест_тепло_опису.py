@@ -39,7 +39,7 @@ class ТеплоОпису(TestCase):
         self.assertEqual(факт["state"], "item")
         return {поле: факт[поле] for поле in ("warmth", "insulation") if поле in факт}
 
-    def _звірити(self, запис, тепло_варіанта, очікувані):
+    def _звірити(self, запис, очікувані):
         # тепло й утеплення речі йдуть у запит картки лише тоді, коли в її дні є погода (#6352)
         день = ситуація.скласти(1, {"опади": Факт("none", "форма")}, None)
         виріб = "item-coat"
@@ -68,7 +68,7 @@ class ТеплоОпису(TestCase):
         пропозиція, = self._тіло(ремонт)["verdict"][0]["repair_additions"]
         self.assertEqual(пропозиція["status"], "offered")
         варіант, = пропозиція["options"]
-        self.assertEqual(варіант["warmth"], тепло_варіанта)
+        self.assertEqual(варіант["record"], запис["рядки"])  # стилістка читає сам запис
         з_доповненням, = розбір.прочитати(
             _відповідь(outfits=[{"id": "o1", "items": основа,
                                 "addition_choices": {пропозиція["id"]: варіант["n"]}}]),
@@ -81,18 +81,18 @@ class ТеплоОпису(TestCase):
     def test_оцінку_тепла_і_утеплення_передає_однаково(self):
         """Пояснення отримує наявні свідчення й зберігає їхні межі."""
         випадки = (
-            (_пальто("warms well", наповнювач="down"), "добре", {"warmth": "добре", "insulation": "пух"}),
-            (_пальто("warms ?\nmaterial padding; where inside"), "unknown", {"insulation": "утеплювач"}),
-            (_пальто("warms ?"), "unknown", {}),
-            (_пальто("warms ?", наповнювач="down"), "unknown", {"insulation": "пух"}),
-            (_пальто("warms moderately / well"), "unknown", {}),  # два сусідні слова — ще не слово про річ (#6352)
+            (_пальто("warms well", наповнювач="down"), {"warmth": "добре", "insulation": "пух"}),
+            (_пальто("warms ?\nmaterial padding; where inside"), {"insulation": "утеплювач"}),
+            (_пальто("warms ?"), {}),
+            (_пальто("warms ?", наповнювач="down"), {"insulation": "пух"}),
+            (_пальто("warms moderately / well"), {}),  # два сусідні слова — ще не слово про річ (#6352)
             # плащова оболонка, що сама лише захищає: картка каже те саме, що чує стилістка
-            (_пальто("warms moderately\nmaterial raincoat fabric; where outside"), "shell only, no confirmed insulating function",
+            (_пальто("warms moderately\nmaterial raincoat fabric; where outside"),
              {"warmth": "захисний шар без підтвердженого тепла"}),
         )
-        for запис, тепло_варіанта, очікувані in випадки:
+        for запис, очікувані in випадки:
             with self.subTest(запис=запис):
-                self._звірити(запис, тепло_варіанта, очікувані)
+                self._звірити(запис, очікувані)
 
     def _картка(self, образ, день, добір, каталог):
         вирок = суд.судити(образ, день, добір, {}, каталог=каталог)
