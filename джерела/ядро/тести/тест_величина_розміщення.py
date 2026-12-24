@@ -4,30 +4,35 @@ import unittest
 
 from dataclasses import replace
 
-from ядро import під_день, пул, розбір, суд
+from ядро import під_день, пул, розбір, річ, суд
 from ядро.величини import розміщення
 from ядро.поняття import Збій, Факт, Ситуація
-from ядро.тести.записи_проб import річ_запису
-from ядро.тести.тест_н2 import _запис, _колір_запису
+from ядро.тести.записи_проб import місце_слота, рядок_барви, рядок_запису
 from ядро.тести.ситуації import ситуація
-from ядро.тести.тест_слова_барви import _річ
 
 _КОД = "lightest_item_on_goal_zone"
-_СВІТЛИЙ = (92, 0, 3)
-_ТЕМНИЙ = (20, 0, -2)
-_СЕРЕДНІЙ = (52, 0, 0)
+_СВІТЛИЙ, _ТЕМНИЙ, _СЕРЕДНІЙ = "white", "black", "medium_gray"
+# Щабель блиску → відповідь запису.
+_СЯЙВО = {"matte": "shine amount matte", "silky": "shine amount faint", "glossy": "shine amount shiny",
+          "mirror": "shine amount mirror", "sparkly": "shine sparkles yes"}
+
+
+def _річ(слот, відтінок, блиск=None, ще=""):
+    """Річ барви `відтінок` із блиском `блиск`; None — запис про блиск мовчить. `ще` — решта відповідей."""
+    відповіді = " | ".join(filter(None, (_СЯЙВО.get(блиск), ще)))
+    return річ.читати(рядок_барви(f"{слот}-{відтінок}", слот, відтінок, відповіді))
 
 
 class СвітлеНаЗоніМети(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         рядки = [
-            _запис("світлий_низ", "низ", мітки_речі=_колір_запису("низ", _СВІТЛИЙ, kind="trousers")),
-            _запис("темний_низ", "низ", мітки_речі=_колір_запису("низ", _ТЕМНИЙ, kind="trousers")),
-            _запис("темний_верх", "верх", мітки_речі=_колір_запису("верх", _ТЕМНИЙ, kind="sweater")),
-            _запис("середній_верх", "верх", мітки_речі=_колір_запису("верх", _СЕРЕДНІЙ, kind="sweater")),
-            _запис("шар", "верхній_шар", мітки_речі=_колір_запису("верхній_шар", _ТЕМНИЙ, kind="jacket")),
-            _запис("взуття", "взуття", мітки_речі={"місце": "взуття", "код": {"kind": "boots"}}),
+            рядок_барви("світлий_низ", "низ", _СВІТЛИЙ, "kind trousers"),
+            рядок_барви("темний_низ", "низ", _ТЕМНИЙ, "kind trousers"),
+            рядок_барви("темний_верх", "верх", _ТЕМНИЙ, "kind sweater"),
+            рядок_барви("середній_верх", "верх", _СЕРЕДНІЙ, "kind sweater"),
+            рядок_барви("шар", "верхній_шар", _ТЕМНИЙ, "kind jacket"),
+            рядок_запису("взуття", f"place {місце_слота('взуття')} | kind tall boots"),
         ]
         cls.пул = пул.зібрати(Ситуація(1), 1, 37, рядки)
         cls.номери = {р["ід"]: р["н"] for р in cls.пул.речі}
@@ -78,12 +83,12 @@ class ЯскравеЙБлискуче(unittest.TestCase):
     """Світлота речей тут однакова або невизначена, тож заяву дає саме барва чи блиск."""
 
     def test_єдина_насичена_велика_річ_на_зоні(self):
-        червоний, сірий = _річ("низ", "vivid_red", shine="matte"), _річ("верх", "medium_gray", shine="matte")
+        червоний, сірий = _річ("низ", "vivid_red", "matte"), _річ("верх", "medium_gray", "matte")
         for назва, день, речі, чекаємо in (
                 ("на стегнах", _день("hips"), (сірий, червоний), {ЯСКРАВЕ: ("hips", ("низ-vivid_red",))}),
                 ("зона інша", _день("bust"), (сірий, червоний), {}),
                 ("зони не назвала", _день(), (сірий, червоний), {}),
-                ("верх теж насичений", _день("hips"), (_річ("верх", "vivid_blue", shine="matte"), червоний), {}),
+                ("верх теж насичений", _день("hips"), (_річ("верх", "vivid_blue", "matte"), червоний), {}),
                 ("насичена сумка образу не міняє", _день("hips"), (сірий, червоний, _річ("сумка", "vivid_red")),
                  {ЯСКРАВЕ: ("hips", ("низ-vivid_red",))})):
             with self.subTest(назва):
@@ -91,50 +96,44 @@ class ЯскравеЙБлискуче(unittest.TestCase):
                 self.assertEqual({к: в for к, в in заяви.items() if к == ЯСКРАВЕ}, чекаємо)
 
     def test_найблискучіша_річ_на_зоні(self):
-        матовий = _річ("верх", "black", shine="matte")
-        паєтки, атлас, шовк = (_річ("низ", "black", shine=б) for б in ("sparkly", "glossy", "silky"))
+        матовий = _річ("верх", "black", "matte")
+        паєтки, атлас, шовк = (_річ("низ", "black", б) for б in ("sparkly", "glossy", "silky"))
         for назва, речі, є in (("паєтки", (матовий, паєтки), True), ("атлас", (матовий, атлас), True),
                                ("м'який полиск", (матовий, шовк), False),
-                               ("паєтки поруч з атласом", (_річ("верх", "black", shine="glossy"), паєтки), True),
-                               ("обидві в паєтках", (_річ("верх", "black", shine="sparkly"), паєтки), False)):
+                               ("паєтки поруч з атласом", (_річ("верх", "black", "glossy"), паєтки), True),
+                               ("обидві в паєтках", (_річ("верх", "black", "sparkly"), паєтки), False)):
             with self.subTest(назва):
                 заяви, невідомі = _заяви(_день("hips"), *речі)
                 self.assertEqual(заяви, {БЛИСКУЧЕ: ("hips", ("низ-black",))} if є else {})
                 self.assertNotIn(БЛИСКУЧЕ, невідомі)
 
     def test_невідомий_блиск_не_вирок(self):
-        заяви, невідомі = _заяви(_день("hips"), _річ("верх", "black"), _річ("низ", "black", shine="glossy"))
+        заяви, невідомі = _заяви(_день("hips"), _річ("верх", "black"), _річ("низ", "black", "glossy"))
         self.assertEqual(заяви, {})
         self.assertIn(БЛИСКУЧЕ, невідомі)
-        заяви, невідомі = _заяви(_день("hips"), _річ("верх", "black", shine="matte"),
-                                 _річ("низ", "black", shine="glossy"), поза_каталогом=1)
+        заяви, невідомі = _заяви(_день("hips"), _річ("верх", "black", "matte"),
+                                 _річ("низ", "black", "glossy"), поза_каталогом=1)
         self.assertEqual(заяви, {})
         self.assertIn(БЛИСКУЧЕ, невідомі)
 
     def test_кольє_й_пояс_на_зоні(self):
-        сукня = _річ("сукня", "black", shine="matte")
-        def лежить(річ, рядки):
-            return replace(річ, запис=річ_запису(рядки).запис)
-
-        for назва, зона, річ, є in (
-                ("кольє в декольте", "neckline", лежить(_річ("кольє", "black", shine="glossy"),
-                                                        "place necklace | jewellery hangs to collarbones\nshine amount shiny"), True),
-                ("довге кольє", "neckline", лежить(_річ("кольє", "black", shine="glossy"),
-                                                   "place necklace | jewellery hangs to waist\nshine amount shiny"), False),
-                ("пояс на животі", "belly", лежить(_річ("пояс", "black", shine="mirror"),
-                                                   "place belt | accessory worn on waist\nshine amount mirror"), True),
-                ("сережки", "neckline", _річ("сережки", "black", shine="glossy"), False)):
+        сукня = _річ("сукня", "black", "matte")
+        for назва, зона, прикраса, є in (
+                ("кольє в декольте", "neckline", _річ("кольє", "black", "glossy", "jewellery hangs to collarbones"), True),
+                ("довге кольє", "neckline", _річ("кольє", "black", "glossy", "jewellery hangs to waist"), False),
+                ("пояс на животі", "belly", _річ("пояс", "black", "mirror", "accessory worn on waist"), True),
+                ("сережки", "neckline", _річ("сережки", "black", "glossy"), False)):
             with self.subTest(назва):
-                заяви, _ = _заяви(_день(зона), сукня, річ)
-                self.assertEqual(заяви, {БЛИСКУЧЕ: (зона, (річ.ід,))} if є else {})
+                заяви, _ = _заяви(_день(зона), сукня, прикраса)
+                self.assertEqual(заяви, {БЛИСКУЧЕ: (зона, (прикраса.ід,))} if є else {})
 
     def test_одна_річ_одна_заява(self):
-        заяви, _ = _заяви(_день("hips"), _річ("верх", "black", shine="matte"), _річ("низ", "white", shine="sparkly"))
+        заяви, _ = _заяви(_день("hips"), _річ("верх", "black", "matte"), _річ("низ", "white", "sparkly"))
         self.assertEqual(set(заяви), {_КОД})
 
     def test_без_запису_ознаки_заміною_не_буде(self):
         self.assertTrue(розміщення.мовчить(БЛИСКУЧЕ, _річ("низ", "black")))
-        self.assertFalse(розміщення.мовчить(БЛИСКУЧЕ, _річ("низ", "black", shine="matte")))
+        self.assertFalse(розміщення.мовчить(БЛИСКУЧЕ, _річ("низ", "black", "matte")))
         self.assertFalse(розміщення.мовчить(ЯСКРАВЕ, _річ("низ", "black")))
 
 

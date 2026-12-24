@@ -5,11 +5,11 @@ from unittest.mock import patch
 
 import річ_з_фото
 from міст_річ import річ_з_фото as міст
-from ядро import картка_речі, знання, протокол, річ as річ_ядра, річ_гардероба, силует, ситуація
+from ядро import знання, протокол, річ as річ_ядра, річ_гардероба, ситуація, факти_речі
 from ядро.item_record import encode
-from ядро.поняття import НЕВІДОМО, Ситуація
+from ядро.поняття import Ситуація
 from ядро.тести import обвязка
-from ядро.тести.картки import відповідь
+from ядро.тести.записи_проб import збережений
 from ядро.тести.ситуації import ДАТА
 from ядро.тести.тест_н2 import _запис as _запис_каталогу
 from ядро.тести.тест_н3 import _складач
@@ -17,12 +17,15 @@ from ядро.тести.тест_одне_вікно import Модель, _ви
 
 ОПИС = "A plain navy cotton shirt with long sleeves."
 ФОРМА = {"id": "own-1", "name": "Моя сорочка", "slot": "top", "photo": True}
+_СИНІЙ = "c base, main, navy, blue, dark, muted, cool: синій"
 
 
 def _запис(*предмети):
-    """Збережений запис гардероба: опис і відповідь моделі на кожен предмет — (місце, вид, решта полів)."""
-    відповіді = [відповідь(place, kind, "navy", **dict(*решта)) for place, kind, *решта in предмети]
-    return encode(картка_речі.запис(ОПИС, картка_речі.прочитати({"items": відповіді})))
+    """Збережений запис гардероба за таблицею: на кожен предмет — (місце, вид, решта рядків запису); кілька — комплект."""
+    речі = ["\n".join((f"place {місце} | kind {вид}", *решта, _СИНІЙ)) for місце, вид, *решта in предмети]
+    if len(речі) == 1:
+        return збережений(речі[0])
+    return збережений("place set | kind matching set\n" + "\n".join(f"+ {н}\n{р}" for н, р in enumerate(речі, 1)))
 
 
 def _у_розмову(записано, фото=True, досі=(), **річ):
@@ -41,15 +44,22 @@ class УРозмові(unittest.TestCase):
     def test_вид_іншого_місця_не_переписує_її_вибору(self):
         прочитана, = _у_розмову(_запис(("bottom", "skirt")))
         self.assertEqual(прочитана["слот"], "верх")
-        self.assertNotIn("kind", річ_ядра.запис_фото(прочитана)["код"])
+        річ, = знання.закріплені_речі(self._ситуація(прочитана))
+        self.assertNotIn("skirt", річ.запис["kind"].слова)
 
     def test_складання_бере_запис_а_барву_її_слово(self):
-        річ, = знання.закріплені_речі(self._ситуація(*_у_розмову(СИНЯ, hue="синя")))
-        self.assertEqual((річ.слот, річ.чия, річ.код["kind"].значення, річ.опис), ("верх", "моя", "shirt", ОПИС))
-        self.assertIn("colour", річ.код)
-        річ, = знання.закріплені_речі(self._ситуація(*_у_розмову(СИНЯ, hue="червона")))
-        self.assertNotIn("colour", річ.код)
-        self.assertEqual((річ.опис, річ.підпис_її["color"]), (НЕВІДОМО, "red"))
+        for hue, барви in (("синя", ("navy",)), ("червона", ("red",))):
+            with self.subTest(hue):
+                річ, = знання.закріплені_речі(self._ситуація(*_у_розмову(СИНЯ, hue=hue)))
+                основа, = річ.запис.кольори
+                self.assertEqual((річ.слот, річ.чия, річ.запис["kind"].слова, основа["plain name"].слова),
+                                 ("верх", "моя", ("shirt",), барви))
+        self.assertEqual(річ.підпис_її["color"], "red")
+
+    def test_річ_зі_старим_записом_тримає_місце_й_опис(self):
+        старий = encode({"місце": "верх", "опис": ОПИС, "повний_запис": True})
+        річ, = знання.закріплені_речі(self._ситуація(*_у_розмову(старий, hue="синя")))
+        self.assertEqual((річ.слот, річ.опис, річ.запис, річ.підпис_її["color"]), ("верх", ОПИС, None, "blue"))
 
     def test_додана_вдруге_річ_одна(self):
         перша = _у_розмову(СИНЯ)
@@ -70,9 +80,10 @@ class УРозмові(unittest.TestCase):
                 self.assertEqual([з.вид for з in модель.запити], ["розмова", "розмова"], "фото вдруге не читають")
                 self.assertEqual([[к["ід"] for к in з.фото] for з in модель.запити], [["ф1"] if фото else []] * 2)
                 річ, = модель.тіла[0]["her_wardrobe_items"]
-                self.assertEqual((річ["photo"], річ["has_photo"], річ["description"]), ("ф1", фото, ОПИС))
+                self.assertEqual((річ["photo"], річ["has_photo"]), ("ф1", фото))
+                self.assertIn("kind shirt", річ["record"])
                 суджена, = модель.результат["items"]
-                self.assertEqual(суджена["record"]["kind"], "shirt")
+                self.assertIn("kind shirt", суджена["record"])
                 self.assertEqual(модель.результат["unread"], [])
 
 
@@ -105,21 +116,20 @@ class УОбразі(unittest.TestCase):
             self.assertIn("shirt", json.dumps(тіло), "її сорочка — в описі записом")
 
     def test_край_із_фото_лишається_відомим(self):
-        річ, = self._речі(*_у_розмову(_запис(("top", "shirt", {"length": "hip"}))))
+        річ, = self._речі(*_у_розмову(_запис(("top", "shirt", "hem widest hips"))))
         self.assertEqual((річ.фото, річ.фото_ід), ((), "ф1"))
-        self.assertEqual(силует.ознаки(річ), {"length": {"value": "стегно", "source": "фото"}})
+        self.assertEqual(факти_речі.крій_і_край(річ), {"length": "найширше місце стегон"})
 
     def test_частини_комплекту_тримають_крій_і_край_із_фото(self):
-        комплект = _запис(("top", "shirt", {"silhouette": "a_line", "length": "hip"}),
-                          ("bottom", "trousers", {"silhouette": "wide", "length": "ankle"}))
-        for фото, чекаємо in ((True, [("верх", ("a_line", "фото"), ("стегно", "фото")),
-                                      ("низ", ("wide", "фото"), ("щиколотка", "фото"))]),
-                              (False, [(с, (НЕВІДОМО, None), (НЕВІДОМО, None)) for с in ("верх", "низ")])):
+        комплект = _запис(("top", "shirt", "hem widest hips | toward hem flares"),
+                          ("bottom", "trousers", "hem ankle | toward hem tapers"))
+        for фото in (True, False):
             with self.subTest(фото=фото), patch.dict(річ_ядра._ЧАСТИНИ, clear=True):
                 річ, = self._речі(*_у_розмову(комплект, фото, slot="set"))
                 self.assertEqual((річ.фото, bool(річ.фото_ід)), ((), фото))
-                self.assertEqual([(ч.слот, *((ч.поля[п].значення, ч.поля[п].джерело) for п in ("крій", "довжина")))
-                                  for ч in річ_ядра.частини(річ)], чекаємо)
+                self.assertEqual([(ч.слот, факти_речі.крій_і_край(ч)) for ч in річ_ядра.частини(річ)],
+                                 [("верх", {"cut": "донизу розширюється", "length": "найширше місце стегон"}),
+                                  ("низ", {"cut": "донизу звужується", "length": "щиколотка"})])
 
 
 ПАЛЬТО = {"редакція": 3, "рядки": "c base, main, navy, blue, dark, muted, cool: синє\n"
@@ -128,7 +138,7 @@ class УОбразі(unittest.TestCase):
 
 
 class ЗаТаблицею(unittest.TestCase):
-    """Запис за таблицею питань (`record` = редакція, рядки, доповнення): той самий шлях, що й у старого."""
+    """Запис за таблицею питань (`record` = редакція, рядки, доповнення): барва, вид і злиття з річчю з фото."""
 
     def _річ(self, *, правки=None, **річ):
         прочитана, = _у_розмову(ПАЛЬТО, **{"slot": "coat", "name": "Моє пальто", **річ})
@@ -139,7 +149,6 @@ class ЗаТаблицею(unittest.TestCase):
         self.assertEqual((річ.слот, річ.запис.в_json()), ("верхній_шар", ПАЛЬТО))
         опис = знання.опис_закріпленої(річ)
         self.assertIn(ПАЛЬТО["рядки"], опис["record"])
-        self.assertNotIn("code", опис)
         # «Верх» у формі вона обирає й для кардигана: чи це верхній шар, каже запис.
         self.assertEqual(self._річ(slot="top").слот, "верхній_шар")
         self.assertEqual(self._річ(slot="bottom").слот, "низ")
@@ -150,8 +159,10 @@ class ЗаТаблицею(unittest.TestCase):
             self.assertEqual((основа["plain name"].слова, основа["lightness"].знаємо), (("red",), False))
             self.assertEqual(річ.запис["dressiness"].слова, ("everyday",))
 
-    def test_виправлений_вид_знімає_запис(self):
-        self.assertIsNone(self._річ(правки={"вид": "skirt", "слот": "низ", "виправлено": ["вид", "слот"]}).запис)
+    def test_виправлений_вид_лишає_від_запису_саме_її_слова(self):
+        річ = self._річ(правки={"вид": "skirt", "слот": "низ", "виправлено": ["вид", "слот"]})
+        self.assertEqual((річ.запис["kind"].слова, річ.запис.кольори), (("skirt",), ()))
+        self.assertFalse(річ.запис["dressiness"].знаємо)
 
     def test_добір_бере_річ_без_старого_запису(self):
         (_, річ), = річ_гардероба.для_добору([{**ФОРМА, "slot": "coat", "record": ПАЛЬТО}], {})[0]

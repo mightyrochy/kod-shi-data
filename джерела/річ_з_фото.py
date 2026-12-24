@@ -37,6 +37,7 @@ import колір_тон as _КТ
 from ядро import слово_кольору as _СЛК
 from ядро import зайняте as _ЗАЙНЯТЕ
 from ядро.зайняте import закріплені
+from ядро.річ import запис_за_її_словом
 from ядро.вжиток_кольору import сім_я_слова
 import base64 as _b64
 import re as _re
@@ -1884,9 +1885,8 @@ def запис_каталогу(річ):
              закріплена=bool(річ.get("закріплена")))
     if isinstance(річ.get("мітки_речі"), dict):
         з["мітки_речі"] = річ["мітки_речі"]
-    if isinstance(річ.get("запис"), dict):
-        from ядро.річ import запис_за_її_словом
-        з["запис"] = запис_за_її_словом(річ)
+    if (запис := запис_за_її_словом(річ)) is not None:
+        з["запис"] = запис
     if lab or _КР.межі_кольору(вим) is not None:
         з.update(lab=tuple(lab) if lab else None,
                  hex=(_КР.hex_кольору(вим) or cs.hex_з_lab(tuple(lab))) if lab else None,

@@ -3,17 +3,8 @@ from unittest import TestCase
 
 from словник_кольору import СЛОВО
 
-from ядро import річ
 from ядро.відтінки import ВІДТІНКИ
-from ядро.поняття import Факт
-from ядро.слово_кольору import (БЛОКИ_СЛОВА, НЕ_КОЛІР, блоки_відмови, блоки_коду, збіг_речі,
-                                слово_судиться)
-from ядро.тести.тест_н2 import _запис
-
-
-def _рядок(блок):
-    return _запис("top", "верх", мітки_речі={"місце": "верх", "код": {"kind": "top", "colour": [
-        {"shade": блок, "share": 1}]}})
+from ядро.слово_кольору import БЛОКИ_СЛОВА, НЕ_КОЛІР, блоки_відмови, блоки_коду, слово_судиться
 
 
 class СловоКольоруБлоки(TestCase):
@@ -43,28 +34,5 @@ class СловоКольоруБлоки(TestCase):
         for код, блок in (("grey", "light_bluish_gray"), ("pink", "light_yellowish_pink"),
                           ("pink", "pale_yellowish_pink")):
             with self.subTest(код=код, блок=блок):
-                запис = річ.читати(_рядок(блок))
-                self.assertFalse(збіг_речі(запис, (код,)).можливий)
                 self.assertIn(блок, блоки_відмови(код))
                 self.assertNotIn(блок, блоки_коду(код))
-
-    def test_слово_не_колір_колірного_збігу_не_дає(self):
-        """«Срібний», «золотий», «перлинний» блоками ISCC не судяться: метал і блиск ведуть свої шляхи."""
-        for код in ("silvery", "golden", "pearly"):
-            for блок in ("light_gray", "medium_gray", "vivid_yellow", "white"):
-                with self.subTest(код=код, блок=блок):
-                    запис = річ.читати(_рядок(блок))
-                    self.assertEqual(збіг_речі(запис, (код,)).можливий, False)
-
-    def test_виміряна_точка_без_блоку_судиться_ділянкою_словника(self):
-        """Колір речі лише з виміру фото (`lab`) — ділянка словника, найближча до точки; слово судить її блок."""
-        from types import SimpleNamespace
-
-        for код, слово_блок, чужий in (("black", "black", "white"), ("white", "white", "black"),
-                                       ("navy", "dark_blue", "white")):
-            запис = SimpleNamespace(код=None, поля={"колір": Факт({"lab": tuple(ВІДТІНКИ[слово_блок]["lab"])}, "фото")})
-            with self.subTest(код=код):
-                self.assertTrue(збіг_речі(запис, (код,)).можливий)
-            чужа = SimpleNamespace(код=None, поля={"колір": Факт({"lab": tuple(ВІДТІНКИ[чужий]["lab"])}, "фото")})
-            with self.subTest(код=код, чужий=чужий):
-                self.assertFalse(збіг_речі(чужа, (код,)).можливий)

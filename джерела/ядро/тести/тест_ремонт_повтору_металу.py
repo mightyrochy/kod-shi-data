@@ -7,6 +7,7 @@ from unittest import TestCase
 from ядро import картка, пул, розбір, суд, запит
 from ядро.поняття import Ситуація, Збій
 from ядро.тести import ситуації
+from ядро.тести.записи_проб import барва, деталь, збережений
 from ядро.тести.тест_н2 import _запис, _збір
 
 _ФІКСТУРИ = Path(__file__).with_name("фікстури")
@@ -20,16 +21,69 @@ def _вхід(назва):
     return json.loads((_ФІКСТУРИ / назва).read_text(encoding="utf-8"))
 
 
+def _б(*кольори):
+    """Рядки кольору запису: основний, а далі — `(блок, скільки)`."""
+    перший, *решта = кольори
+    return барва(перший) + "".join(барва(код, скільки=скільки) for код, скільки in решта)
+
+
+_СЕРЕЖКИ = "place earrings | surface smooth | material metal; where outside"
+# Записи речей фікстур за ід; метал дописує `_тон`: (запис без металу, його тон).
+_ЗАПИСИ = {
+    "ж53-966f9172413225a20210@morandi.ua":
+        ("place dress | kind dress | surface smooth | shine amount matte | warms moderately | dressiness neat / smart"
+         " | pattern none\n" + _б("dark_grayish_yellow"), "none"),
+    _ПРЯЖКА:
+        ("place belt | kind buckle belt | surface smooth | material leather; where outside | shine amount matte"
+         " | dressiness neat | pattern none\n" + _б("black"), "white"),
+    "ж-10389@giardini-shoes.com":
+        ("place shoes | kind moccasins | surface smooth | material patent leather; where outside | shine amount shiny"
+         " | dressiness evening | pattern none\n" + _б("white"), "none"),
+    _ЖОВТІ: (f"{_СЕРЕЖКИ} | kind drops | shine amount shiny | dressiness everyday\n" + _б("strong_yellow"), "yellow"),
+    "ж-11669@theoriginals.com.ua":
+        (f"{_СЕРЕЖКИ} | kind studs | shine amount shiny; sparkles yes | dressiness smart\n"
+         + _б("light_bluish_gray", ("white", "noticeable")), "white"),
+    "ж-05054@wearme.ua":
+        ("place outer layer | kind coat | hem floor | sleeve wrist | surface smooth | shine amount matte | warms well"
+         " | dressiness neat / smart | pattern none\n" + _б("black"), "black"),
+    "ж-09880@emmeliedelage.com":
+        ("place shoes | kind flat ankle boots | surface short pile | material suede; where outside"
+         " | shine amount matte | dressiness everyday | pattern none\n" + _б("dark_brown", ("black", "small")),
+         "none"),
+    "ж-06269@cultboutique.com.ua":
+        ("place bottom | kind skirt | surface smooth | shine amount faint | dressiness everyday / neat"
+         " | pattern none\n" + _б("moderate_brown", ("dark_brown", "small")), "yellow"),
+    "ж53-ca97c86a61df404a9161@theoriginals.com.ua":
+        ("place set | kind matching set | surface smooth | shine amount shiny; sparkles yes | warms slightly"
+         " | dressiness smart | pattern none\n" + _б("black"), "none"),
+    "ж-07614@natalibolgar.com":
+        (f"{_СЕРЕЖКИ} | kind studs | shine amount mirror | dressiness neat / smart\n"
+         + _б("deep_green", ("dark_yellow", "noticeable")), "yellow"),
+    "ж53-918c3baa60555a1f5675@theoriginals.com.ua":
+        (f"{_СЕРЕЖКИ} | kind hoops | shine amount mirror | dressiness smart\n"
+         + _б("light_yellowish_pink", ("pale_yellowish_pink", "small")), "rose"),
+    "ж-11775@theoriginals.com.ua": (f"{_СЕРЕЖКИ} | kind drops | shine amount mirror\n", "?"),
+}
+_МЕТАЛ = {"yellow": "gold", "white": "silver", "rose": "rose gold", "black": "dark", "none": "none", "?": "?"}
+
+
 def _каталожний_рядок(запис):
     """Вкладає запис і показні поля в рядок пулу."""
-    return _запис(запис["id"], запис["слот"], тип=запис["тип"], назва=запис["назва"],
-                  фото=запис["фото"], мітки_речі=запис["запис"])
+    рядки, тон = _ЗАПИСИ[запис["id"]]
+    ціна = {"ціна": запис["ціна"]} if "ціна" in запис else {}
+    рядок = _запис(запис["id"], запис["слот"], тип=запис["тип"], назва=запис["назва"], фото=запис["фото"],
+                   запис=збережений(рядки), **ціна)
+    return _тон(рядок, тон)
 
 
-def _тон(рядок, значення):
-    """Змінює лише спостереження тону металу для контрольної примірки."""
-    мітки = рядок["мітки_речі"]
-    return {**рядок, "мітки_речі": {**мітки, "код": {**мітки["код"], "metal_tone": значення}}}
+def _тон(рядок, тон, *, видно=True):
+    """Той самий рядок з іншим металом. Прикрасу видно й так, фурнітуру — лише з деталлю: `видно=False` лишає
+    видимість металу незнаною, тож його може бути й не видно."""
+    рядки = [р for р in рядок["запис"]["рядки"].split("\n") if р and not р.startswith(("metal ", "d buckle "))]
+    рядки.append(f"metal {_МЕТАЛ[тон]}")
+    if видно and тон not in ("none", "?") and рядок["слот"] != "сережки":
+        рядки.append(деталь("buckle", "closure"))
+    return {**рядок, "запис": збережений("\n".join(рядки))}
 
 
 class ПовторМеталуВШтатномуСуді(TestCase):
@@ -39,14 +93,14 @@ class ПовторМеталуВШтатномуСуді(TestCase):
         self.речі = [_каталожний_рядок(запис) for запис in вхід["речі"]]
         self.білі = _каталожний_рядок(вхід["срібні"])
         додаткові = {р["id"]: р for р in _вхід("колір_метал_прикрас.json")}
-        self.рожеві = додаткові["ж53-918c3baa60555a1f5675@theoriginals.com.ua"]
-        self.змішані = додаткові["ж-11775@theoriginals.com.ua"]
+        self.рожеві = _каталожний_рядок(додаткові["ж53-918c3baa60555a1f5675@theoriginals.com.ua"])
+        self.змішані = _каталожний_рядок(додаткові["ж-11775@theoriginals.com.ua"])
         self.день = Ситуація(1)
 
-    def _склад(self, тон_взуття, заміна, додаткові=()):
+    def _склад(self, тон_взуття, заміна, додаткові=(), *, видно=True):
         """Будує склад і лишає в пулі рівно одну заміну для примірки."""
         сукня, пояс, взуття, сережки = self.речі
-        рядки = [сукня, пояс, _тон(взуття, тон_взуття), сережки, *додаткові]
+        рядки = [сукня, пояс, _тон(взуття, тон_взуття, видно=видно), сережки, *додаткові]
         кандидати = пул.зібрати(self.день, 1, 37, [*рядки, заміна])
         образи = розбір.прочитати(_збір(кандидати, *(р["id"] for р in рядки)), "складання", кандидати)
         self.assertNotIsInstance(образи, Збій)
@@ -86,12 +140,12 @@ class ПовторМеталуВШтатномуСуді(TestCase):
 
     def test_відрізняє_певний_повтор_від_можливого_неповтореного_тону(self):
         """Певний білий повтор підходить лише якщо залишок образу не може мати сироти."""
-        for тон, адреси, пропонує in (
-                ("none", (_ПРЯЖКА, _ЖОВТІ), True),
-                ({"не_певний": ["white", "none"]}, (_ЖОВТІ,), True),
-                ({"не_певний": ["rose", "none"]}, (_ПРЯЖКА, _ЖОВТІ), False)):
+        for тон, видно, адреси, пропонує in (
+                ("none", True, (_ПРЯЖКА, _ЖОВТІ), True),
+                ("white", False, (_ЖОВТІ,), True),
+                ("rose", False, (_ПРЯЖКА, _ЖОВТІ), False)):
             with self.subTest(тон=тон):
-                образ, кандидати, номери = self._склад(тон, self.білі)
+                образ, кандидати, номери = self._склад(тон, self.білі, видно=видно)
                 знайдено, ремонт = self._вихід(образ, кандидати)
                 self.assertEqual(set(знайдено), {номери[ід] for ід in адреси})
                 нова = номери[self.білі["id"]]
@@ -102,7 +156,9 @@ class ПовторМеталуВШтатномуСуді(TestCase):
 
     def test_можлива_сирота_не_є_частковим_ремонтом(self):
         """Один певний і один можливий неповторені тони можуть лишити ті самі дві сироти."""
-        образ, кандидати, номери = self._склад({"не_певний": ["rose", "none"]}, self.рожеві)
+        # Темні ґудзики сукні, чию видимість запис не каже: друга можлива сирота, якої рожеві сережки не знімають.
+        self.речі[0] = _тон(self.речі[0], "black", видно=False)
+        образ, кандидати, номери = self._склад("rose", self.рожеві, видно=False)
         знайдено, ремонт = self._вихід(образ, кандидати)
         self.assertEqual(set(знайдено), {номери[_ПРЯЖКА], номери[_ЖОВТІ]})
         self.assertEqual(ремонт, ())
@@ -111,7 +167,7 @@ class ПовторМеталуВШтатномуСуді(TestCase):
         self.assertEqual(self._вихід(приміряний, кандидати), ((номери[_ПРЯЖКА],), ()))
 
     def test_двотонний_запис_без_тонів_не_підтверджує_заміну(self):
-        """Запис `mixed` без відомих тонів не дає певного повтору."""
+        """Метал, чиїх тонів запис не називає, не дає певного повтору."""
         образ, кандидати, номери = self._склад("none", self.змішані)
         знайдено, ремонт = self._вихід(образ, кандидати)
         self.assertEqual(set(знайдено), {номери[_ПРЯЖКА], номери[_ЖОВТІ]})

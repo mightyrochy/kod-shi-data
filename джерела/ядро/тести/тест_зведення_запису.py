@@ -4,11 +4,8 @@ import re
 import unittest
 
 from ядро import відтінки, запис
-from ядро.питання_речі import РЕДАКЦІЯ
 from ядро.поняття import НЕВІДОМО, НЕ_ПЕВНИЙ
-from ядро.тести.записи_проб import збережений
-
-САБО = збережений("place shoes | kind clogs | shoe top ends at foot; heel back open | warms well")
+from ядро.тести.записи_проб import річ_запису
 
 
 class ЧитанняВзуттяЙКольору(unittest.TestCase):
@@ -24,37 +21,18 @@ class ЧитанняВзуттяЙКольору(unittest.TestCase):
         self.assertEqual(факти["water_protection"].значення, "waterproof")
 
     def test_відкритий_носок_видно_відмові(self):
-        from ядро import під_день, річ
+        from ядро import під_день
 
-        код = {"kind": "shoes", "toe_opening": "open", "toe_contour": "almond"}
-        пара = річ.читати({"id": "пара", "слот": "взуття", "мітки_речі": {"місце": "взуття", "код": код},
-                           "запис": {"редакція": РЕДАКЦІЯ,
-                                     "рядки": "place shoes | kind pumps | shoe toe shape almond; toes open"}})
+        пара = річ_запису("place shoes | kind pumps | shoe toe shape almond; toes open")
         self.assertTrue(під_день.відмова(пара, {"речі": [{"shoe.toes": ["open"]}]}))
-        self.assertEqual(пара.код["toe_contour"].значення, "almond")
-        self.assertNotIn("toe_shape", код)
 
-    def test_відкриту_пяту_видно_погоді_без_вигаданого_ремінця(self):
-        from ядро import під_день, річ
+    def test_відкриту_пяту_видно_погоді(self):
+        from ядро import під_день
         from ядро.правила_речі import погода
 
-        код = {"kind": "clogs", "heel_opening": "open"}
-        пара = річ.читати({"id": "сабо", "слот": "взуття", "мітки_речі": self.пара(код), "запис": САБО})
-        self.assertEqual(погода._сезон_і_будова(пара, під_день.День(погода="frost")),
+        сабо = річ_запису("place shoes | kind clogs | shoe top ends at foot; heel back open | warms well")
+        self.assertEqual(погода._сезон_і_будова(сабо, під_день.День(погода="frost")),
                          ("не", "item_failed_weather_of_day"))
-        self.assertEqual(пара.код["heel_back"].межі, ("open", "strap"))
-
-    def test_відкритість_пяти_і_фіксація_окремі(self):
-        from ядро import під_день, річ
-        from ядро.правила_речі import погода
-
-        мороз = під_день.День(погода="frost")
-        for фіксація in ("closed", {НЕ_ПЕВНИЙ: ["closed", "strap"]}):
-            with self.subTest(задник=фіксація):
-                код = {"kind": "clogs", "heel_opening": "open", "heel_back": фіксація}
-                пара = річ.читати({"id": "сабо", "слот": "взуття", "мітки_речі": self.пара(код), "запис": САБО})
-                self.assertEqual(пара.код["heel_opening"].значення, "open")
-                self.assertEqual(погода._сезон_і_будова(пара, мороз), ("не", "item_failed_weather_of_day"))
 
     def test_отвір_і_контур_носка_незалежні(self):
         факти = запис.факти(self.пара({"kind": "shoes", "toe_contour": "almond", "toe_opening": "open"}))

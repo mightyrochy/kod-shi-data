@@ -14,7 +14,7 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
-from ядро import під_день, пул, річ, ситуація
+from ядро import під_день, пул, ситуація
 from ядро.правила_речі import постать_і_силует
 from ядро.поняття import Факт
 from ядро.правила_речі.основа import МОВЧИТЬ, НЕ, ТАК

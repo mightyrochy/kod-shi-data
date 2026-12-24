@@ -20,11 +20,11 @@ from ядро.тести.записи_проб import місце_слота, р�
 ПОЯС = "is removable; type buckle; width medium"
 
 
-def _річ(місце="outer layer", чия=None, відповіді=(), крамниця=(), код=(), ід=None, **ще):
+def _річ(місце="outer layer", чия=None, відповіді=(), крамниця=(), ід=None, **ще):
     """`відповіді` — питання таблиці → відповідь; None — рядка нема."""
     рядки = [f"{п} {в}" for п, в in dict(відповіді).items() if в is not None]
-    return річ_запису("\n".join((f"place {місце_слота(місце)}", *рядки)), ід or місце, дані_крамниці=Крамниця(**dict(крамниця)), чия=чия,
-                      код={п: Факт(в, "крамниця") for п, в in dict(код).items()}, **ще)
+    return річ_запису("\n".join((f"place {місце_слота(місце)}", *рядки)), ід or місце,
+                      дані_крамниці=Крамниця(**dict(крамниця)), чия=чия, **ще)
 
 
 def _день(погода=None, етапи=(), **сказала):
@@ -122,10 +122,8 @@ class СловаВерхньогоШару(unittest.TestCase):
         self.assertEqual(кому("K-OUT-11.cold", "cold", видно, пальто, сукня), [["о1"]])
         self.assertIn("о1", *кому("K-OUT-11", "cool", видно, пальто, сукня))
 
-        светр = _річ("верх", ід="в", відповіді={"kind": "sweater", "fit": "top voluminous"},
-                     код={"kind": "pullover", "fit": "oversized"})
-        жакет = _річ(ід="ж", відповіді={**ЖАКЕТ, "shoulder": "natural", "fit": "top fitted"}, код={
-            "kind": "jacket", "front_closure": "single_breasted", "fit": "tight", "sleeve_shape": "slim"})
+        светр = _річ("верх", ід="в", відповіді={"kind": "sweater", "fit": "top voluminous"})
+        жакет = _річ(ід="ж", відповіді={**ЖАКЕТ, "shoulder": "natural", "fit": "top fitted"})
         self.assertEqual(кому("K-OUT-33", "cool", {"ж": {"unbuttoned": "no"}}, светр, жакет), [["о1"]])
 
     def test_комір(self):
@@ -213,10 +211,8 @@ class СловаВерхньогоШару(unittest.TestCase):
                     (м_яко, верх, _річ(відповіді={**вузьке, "holds shape": "drapes"})),
                     (м_яко, верх, _річ(відповіді={**вузьке, "surface": "finely quilted"}))])
         # не лише пишний рукав: светр, якого застебнуте двобортне не вміщає
-        двобортне = _річ(відповіді={**вузьке, "closure": "front double-breasted; with buttons"}, код={
-            "kind": "coat", "front_closure": "double_breasted", "fit": "tight", "sleeve_shape": "slim"})
-        светр, тонкий = (_річ("верх", відповіді={"kind": "sweater", "fit": f"top {о}"}, код={"kind": "pullover", "fit": к})
-                         for к, о in (("oversized", "voluminous"), ("tight", "fitted")))
+        двобортне = _річ(відповіді={**вузьке, "closure": "front double-breasted; with buttons"})
+        светр, тонкий = (_річ("верх", відповіді={"kind": "sweater", "fit": f"top {о}"}) for о in ("voluminous", "fitted"))
         self._лише("K-OUT-33", [(м_яко, светр, двобортне)], [(м_яко, тонкий, двобортне)])
 
     def test_жакет(self):

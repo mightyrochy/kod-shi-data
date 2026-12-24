@@ -3,33 +3,23 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from ядро import величини, пул, розбір, руки, суд
-from ядро.питання_речі import РЕДАКЦІЯ
 from ядро.поняття import Вирок, Ситуація, Факт
+from ядро.тести.записи_проб import збережений
 from ядро.тести.тест_н2 import _відповідь, _облік, _запис
-
-
-def _річ(ід, місце, **код):
-    return _запис(ід, місце, мітки_речі={"місце": місце, "код": код})
 
 
 class НосінняПримірки(TestCase):
     def setUp(self):
         self.день = Ситуація(1, {"смуга_погоди": Факт("cool", "форма")})
-        self.каталог = [
-            _річ("item-top", "верх", kind="pullover", fit="oversized", silhouette="straight"),
-            _річ("item-bottom", "низ", kind="trousers", fit="relaxed", silhouette="wide"),
+        self.каталог = [_запис(ід, місце, запис=збережений(рядки)) for ід, місце, рядки in (
+            ("item-top", "верх",
+             "place top | kind sweater | fit top voluminous; waist loose | sleeve elbow | warms slightly"),
+            ("item-bottom", "низ",
+             "place bottom | kind trousers | fit hips loose | toward hem flares | hem ankle | warms slightly"),
             # Оболонка закриває потрібне місце, але не усуває зауваження про тепло.
-            _річ("item-coat", "верхній_шар", kind="coat"),
-            _річ("item-shoes", "взуття", kind="shoes"),
-            _річ("item-boots", "взуття", kind="boots"),
-        ]
-        for річ_, рядки in zip(self.каталог, (
-                "place top | kind sweater | fit top voluminous; waist loose | sleeve elbow | warms slightly",
-                "place bottom | kind trousers | fit hips loose | toward hem flares | hem ankle | warms slightly",
-                "place outer layer | kind coat | material raincoat fabric; where outside",
-                "place shoes | kind pumps | shoe top ends at foot",
-                "place shoes | kind tall boots | shoe top ends at below knee")):
-            річ_["запис"] = {"редакція": РЕДАКЦІЯ, "рядки": рядки}
+            ("item-coat", "верхній_шар", "place outer layer | kind coat | material raincoat fabric; where outside"),
+            ("item-shoes", "взуття", "place shoes | kind pumps | shoe top ends at foot"),
+            ("item-boots", "взуття", "place shoes | kind tall boots | shoe top ends at below knee"))]
         self.добір = пул.зібрати(self.день, 1, 37, self.каталог)
         адреси = _облік(self.добір)
         self.верх = адреси["item-top"]

@@ -14,7 +14,7 @@ from unittest.mock import patch
 import фід_розбір as фід
 import фід_слот
 import чистка_каталогу
-from ядро import записи_речей, картка_речі, покриття_запису, пул, річ, ситуація
+from ядро import записи_речей, картка_речі, покриття_запису, пул, ситуація
 from ядро.записи_речей import військові_знаки
 from ядро.поняття import НЕВІДОМО, Факт
 from ядро.тести.записи_проб import збережений
@@ -191,15 +191,6 @@ class ЗаписРечі(unittest.TestCase):
         with patch.dict(покриття_запису.ГРУПИ, {"Вигадана": ["нема_такого_поля"]}):
             self.assertEqual(покриття_запису.покриття_груп([])["Вигадана"]["нема_в_схемі"], ["нема_такого_поля"])
 
-    def test_K_CUT_00_крій_без_джерела_невідомий_а_не_типовий(self):
-        без_крою = {"id": "s", "слот": "сукня", "назва": "Сукня", "ціна": 1,
-                    "мітки_речі": {"місце": "сукня", "код": {"kind": "dress"}}}
-        р = річ.читати(без_крою)
-        self.assertEqual(р.поля["крій"].значення, НЕВІДОМО)
-        self.assertNotIn(р.поля["крій"].значення, ("regular", "straight", "прямий"))
-        з_словом = dict(без_крою, крій_крамниці="wrap")
-        self.assertEqual(річ.читати(з_словом).поля["крій"].джерело, "крамниця")
-
     def test_R_PRN_09a_військова_ознака_запису_а_не_слова_назви(self):
         self.assertTrue(військові_знаки({"print": {"motif": "military_issue"}}))
         self.assertTrue(військові_знаки({"details": [{"what": "military_insignia"}]}))
@@ -238,11 +229,10 @@ class НевідомийВид(unittest.TestCase):
 class ФільтрПередРанжуванням(unittest.TestCase):
     def test_Т9_6_відсіяна_фільтром_річ_у_жереб_не_потрапляє(self):
         день = ситуація.скласти(1, {"опади": Факт("downpour", "форма")}, None)
-        каталог = [_запис(ід, слот, мітки_речі={"місце": слот, "код": {"kind": вид}}, запис=збережений(рядки))
-                   for ід, слот, вид, рядки in (
-                       ("suede", "взуття", "shoes", "place shoes | kind pumps | material suede; where outside"),
-                       ("rubber", "взуття", "shoes", "place shoes | kind pumps | material rubber; where outside | rain and snow protects"),
-                       ("dress", "сукня", "dress", "place dress | kind dress | hem knee | sleeve sleeveless | warms moderately"))]
+        каталог = [_запис(ід, слот, запис=збережений(рядки)) for ід, слот, рядки in (
+            ("suede", "взуття", "place shoes | kind pumps | material suede; where outside"),
+            ("rubber", "взуття", "place shoes | kind pumps | material rubber; where outside | rain and snow protects"),
+            ("dress", "сукня", "place dress | kind dress | hem knee | sleeve sleeveless | warms moderately"))]
         with patch.object(пул, "_жереб", wraps=пул._жереб) as жереб:
             добір = пул.зібрати(день, 1, 37, каталог)
         self.assertEqual([(р["ід"], р["межа"]) for р in добір.відкинуто], [("suede", "K-WEA-05")])

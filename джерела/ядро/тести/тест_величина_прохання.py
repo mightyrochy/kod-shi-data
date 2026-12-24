@@ -5,9 +5,9 @@ from pathlib import Path
 from unittest import TestCase
 
 from ядро import величини, відмови, запит, знання, картка, пул, під_день, річ, розбір, суд
-from ядро.питання_речі import РЕДАКЦІЯ
 from ядро.поняття import Збій, Ситуація, Факт
 from ядро.тести import ситуації
+from ядро.тести.записи_проб import збережений
 from ядро.тести.тест_н2 import _збір, _запис
 from внутрішня_мова import визначення_заяв
 
@@ -16,18 +16,18 @@ _КОДИ = {"she_asked_jewellery_none_in_outfit", "she_asked_no_jewellery", "je
          "her_own_item_missing", "requested_item_missing", "outfit_contains_refused_item"}
 
 
-# Відмова «без підборів» умовою нової таблиці.
+# Відмова «без підборів» умовою таблиці.
 _БЕЗ_ПІДБОРІВ = {"shoe.heel": ["wedge", "block", "tapered", "stiletto"]}
 
 
-def _новий(*рядки):
+def _поле_запису(*рядки):
     """Поле `запис` рядка каталогу з рядків запису (нема рядків — запису нема)."""
-    return {"запис": {"редакція": РЕДАКЦІЯ, "рядки": "\n".join(рядки)}} if рядки else {}
+    return {"запис": збережений("\n".join(рядки))} if рядки else {}
 
 
-def _річ(ід, слот, *рядки, **код):
-    """Мінімальний рядок із певними або частковими кодами запису; `рядки` — те саме новою таблицею."""
-    return річ.читати({"id": ід, "слот": слот, "мітки_речі": {"місце": слот, "код": код}, **_новий(*рядки)})
+def _річ(ід, слот, *рядки):
+    """Річ каталогу з рядків запису."""
+    return річ.читати({"id": ід, "слот": слот, **_поле_запису(*рядки)})
 
 
 def _для_прохання(речі, день, **умови):
@@ -40,25 +40,24 @@ def _для_прохання(речі, день, **умови):
 class ПроханняОбразу(TestCase):
     def test_доповнення_вимагає_збігу_з_її_словами(self):
         """Плитці досить металу; названий вид, якого запис не каже, проханням не стає."""
-        def запис(ід, слот, тип, *рядки, **код):
-            return _запис(ід, слот, тип=тип, мітки_речі={"місце": слот, "опис": ід, "код": код}, **_новий(*рядки))
+        def запис(ід, слот, тип, *рядки):
+            return _запис(ід, слот, тип=тип, **_поле_запису(*рядки))
 
-        основа = [запис("dress", "сукня", "сукня", kind="dress"),
-                  запис("pumps", "взуття", "туфлі", kind="pumps")]
+        основа = [запис("dress", "сукня", "сукня", "place dress | kind dress"),
+                  запис("pumps", "взуття", "туфлі", "place shoes | kind pumps")]
         слова = Факт(({"kind": ("studs",), "metal": ("silver",)},), "її_слова", "хочу срібні пусети")
         срібні, золоті = "metal silver", "metal gold"
-        for факти, код, новий, є in (
-            ({"бажання": слова}, {"metal_tone": "white"}, срібні, False),
-            ({"прикраси": Факт("silver", "форма")}, {"metal_tone": "white"}, срібні, True),
-            ({"прикраси": Факт("gold", "форма")}, {"metal_tone": "yellow"}, золоті, True),
-            ({"прикраси": Факт("silver", "форма")}, {"metal_tone": "yellow"}, золоті, False),
-            ({"прикраси": Факт("silver", "форма")}, {"metal_tone": {"не_певний": ["yellow", "white"]}},
-             "metal gold / silver", False),
-            ({}, {"metal_tone": "white"}, срібні, False),
+        for факти, метал, є in (
+            ({"бажання": слова}, срібні, False),
+            ({"прикраси": Факт("silver", "форма")}, срібні, True),
+            ({"прикраси": Факт("gold", "форма")}, золоті, True),
+            ({"прикраси": Факт("silver", "форма")}, золоті, False),
+            ({"прикраси": Факт("silver", "форма")}, "metal gold / silver", False),
+            ({}, срібні, False),
         ):
-            with self.subTest(слова=факти, запис=код):
+            with self.subTest(слова=факти, запис=метал):
                 день = Ситуація(1, факти)
-                п = пул.зібрати(день, 1, 37, [*основа, запис("ear", "сережки", "сережки", f"place earrings | {новий}", **код)])
+                п = пул.зібрати(день, 1, 37, [*основа, запис("ear", "сережки", "сережки", f"place earrings | {метал}")])
                 о, = розбір.прочитати(_збір(п, "dress", "pumps"), "складання", п)
                 вирок = суд.судити(о, день, п, {})
                 дії = [дія for з in вирок.заяви for дія in з.дії if дія.get("action") == "add"]
@@ -67,8 +66,7 @@ class ПроханняОбразу(TestCase):
                 self.assertTrue(вирок.свідчення)
 
         with self.subTest("вид між двома: «пусети / підвіски» — та річ, яку вона просила, і образ без неї неповний"):
-            пусети = запис("ear", "сережки", "сережки", "place earrings | kind studs / drops | metal silver",
-                           kind={"не_певний": ["studs", "drops"]}, metal_tone="white")
+            пусети = запис("ear", "сережки", "сережки", "place earrings | kind studs / drops | metal silver")
             п = пул.зібрати(Ситуація(1, {"бажання": слова}), 1, 37, [*основа, пусети])
             self.assertIsInstance(розбір.прочитати(_збір(п, "dress", "pumps"), "складання", п), Збій)
             self.assertNotIsInstance(розбір.прочитати(_збір(п, "dress", "pumps", "ear"), "складання", п), Збій)
@@ -114,13 +112,13 @@ class ПроханняОбразу(TestCase):
     def test_певний_інший_тон_дає_заміну_на_своє_місце(self):
         код = "jewellery_metal_not_requested"
         день = Ситуація(1, {"прикраси": Факт("silver", "форма")})
-        золоті = _річ("gold", "сережки", metal_tone="yellow")
-        срібні = _річ("silver", "сережки", metal_tone="white")
-        без_тону = _річ("unknown", "сережки")
-        змішані = _річ("mixed", "сережки", metal_tone="mixed")
-        невідомі = _річ("doubt", "сережки", metal_tone={"не_певний": ["yellow", "white"]})
-        чуже_місце = _річ("bag", "сумка", metal_tone="white")
-        інша_прикраса = _річ("ring", "каблучка", metal_tone="white")
+        золоті = _річ("gold", "сережки", "place earrings | metal gold")
+        срібні = _річ("silver", "сережки", "place earrings | metal silver")
+        без_тону = _річ("unknown", "сережки", "place earrings")
+        змішані = _річ("mixed", "сережки", "place earrings | metal gold, silver")
+        невідомі = _річ("doubt", "сережки", "place earrings | metal gold / silver")
+        чуже_місце = _річ("bag", "сумка", "place bag | metal silver")
+        інша_прикраса = _річ("ring", "каблучка", "place ring | metal silver")
         заміни = {р.ід: р for р in (срібні, без_тону, змішані, невідомі, інша_прикраса)}
         знайдено = _для_прохання([золоті, чуже_місце], день)
         self.assertEqual(знайдено[код][0], ("n1",))
@@ -141,25 +139,23 @@ class ПроханняОбразу(TestCase):
                                            ("закриті плечі", "без підборів"),
                                            уривки_умов={'зона:"shoulders"': "закриті плечі",
                                                         відмови.адреса("речі", _БЕЗ_ПІДБОРІВ): "без підборів"})})
-        топ = _річ("top", "верх", sleeve_length="sleeveless")
+        топ = _річ("top", "верх", "place top | sleeve sleeveless")
         на_підборах = ("place shoes | kind pumps", "shoe heel block; heel height 3–5")
-        пара = _річ("heels", "взуття", *на_підборах, heel_cm=5)
+        пара = _річ("heels", "взуття", *на_підборах)
         заява, = _для_прохання([топ, пара], день).values()
         self.assertEqual(заява[0], ("n2",))
         self.assertEqual(заява[1]["факти"]["request_words"], ("без підборів",))
-        for пара in (_річ("flats", "взуття", "place shoes | kind pumps", "shoe heel none", heel_cm=0),
+        for пара in (_річ("flats", "взуття", "place shoes | kind pumps", "shoe heel none"),
                      _річ("unknown", "взуття"),
-                     _річ("range", "взуття", "place shoes | kind pumps", "shoe heel none / wedge",
-                          heel_cm={"не_певний": [0, 5]})):
+                     _річ("range", "взуття", "place shoes | kind pumps", "shoe heel none / wedge")):
             self.assertEqual(_для_прохання([топ, пара], день), {})
 
     def test_давні_уривки_плечей_і_підборів_не_зіставляються_за_порядком(self):
-        """Старий запис зберігає певне порушення підбора без приписаної йому цитати."""
+        """Відмови без адрес уривків: порушення підбора певне, а цитати йому не приписують."""
         день = Ситуація(1, {"відмови": Факт({"зона": ("shoulders",), "речі": (_БЕЗ_ПІДБОРІВ,)}, "її_слова",
                                            ("закриті плечі", "без підборів"))})
-        топ = _річ("top", "верх", sleeve_length="sleeveless")
-        пара = _річ("heels", "взуття", "place shoes | kind pumps", "shoe heel block; heel height 3–5",
-                    heel_cm=5)
+        топ = _річ("top", "верх", "place top | sleeve sleeveless")
+        пара = _річ("heels", "взуття", "place shoes | kind pumps", "shoe heel block; heel height 3–5")
         заява, = _для_прохання([топ, пара], день).values()
         self.assertEqual(заява[0], ("n2",))
         self.assertNotIn("request_words", заява[1]["факти"])
@@ -169,8 +165,7 @@ class ПроханняОбразу(TestCase):
         обмін = обміни["сцени"]["ж1_робота_дощ_замша"]
         день, збій, _ = ситуації.прогнати(обмін["репліки"], [{"текст": обмін["відповідь"]}])
         self.assertIsNone(збій)
-        чужі = _річ("boots", "взуття", "place shoes | kind tall boots", "material suede; where outside",
-                    kind="boots", material="suede")
+        чужі = _річ("boots", "взуття", "place shoes | kind tall boots", "material suede; where outside")
         знахідка = _для_прохання([чужі], день)["her_own_item_missing"]
         self.assertEqual(знахідка[0], ())
         self.assertEqual(знахідка[1]["факти"]["request_words"], ("замшеві чоботи",))
@@ -180,9 +175,9 @@ class ПроханняОбразу(TestCase):
 
     def test_бажання_за_видом_і_записом_мовчить_на_можливому_виконанні(self):
         день = Ситуація(1, {"бажання": Факт(({"kind": ("tall boots",)},), "її_слова", ("хочу чоботи",))})
-        туфлі = _річ("shoes", "взуття", "place shoes | kind pumps", kind="shoes")
+        туфлі = _річ("shoes", "взуття", "place shoes | kind pumps")
         self.assertIn("requested_item_missing", _для_прохання([туфлі], день))
-        чоботи = _річ("boots", "взуття", "place shoes | kind tall boots", kind="boots")
+        чоботи = _річ("boots", "взуття", "place shoes | kind tall boots")
         self.assertEqual(_для_прохання([чоботи], день), {})
         self.assertEqual(_для_прохання([_річ("unknown", "взуття")], день), {})
 
@@ -193,25 +188,18 @@ class ВідмоваВідЧастини(TestCase):
 
         без_великого = {"pattern.size": ["large"]}
         день = Ситуація(1, {"відмови": Факт({"речі": (без_великого,)}, "її_слова", "без великого принту")})
-        великий = {"motif": "floral", "scale": "large"}
-        дрібний = {"motif": "floral", "scale": "small"}
-        спідниця = {"slot": "низ", "kind": "skirt", "print": [великий]}
-        сорочка = {"slot": "верх", "kind": "shirt", "print": "none"}
         ціле = "place set | kind matching set"
         квіти = "pattern what floral; size {}".format
         верх = ("+", "place top | kind shirt", "pattern none")
         низ = ("+", "place bottom | kind skirt")
-        for код, новий, можливе, певне in (
-            ({"parts": [{**спідниця, "print": [дрібний, великий]}]},
-             (ціле, *низ, квіти("small"), квіти("large")), True, True),
-            ({"parts": [сорочка, спідниця]}, (ціле, *верх, *низ, квіти("large")), True, True),
-            ({"parts": [сорочка]}, (ціле, *верх), False, False),
-            ({"parts": [{**спідниця, "print": [{**великий, "scale": {"uncertain": ["large", "small"]}}]}]},
-             (ціле, *низ, квіти("medium / large")), True, False),
+        for склад, можливе, певне in (
+            ((ціле, *низ, квіти("small"), квіти("large")), True, True),
+            ((ціле, *верх, *низ, квіти("large")), True, True),
+            ((ціле, *верх), False, False),
+            ((ціле, *низ, квіти("medium / large")), True, False),
         ):
-            with self.subTest(код=код):
-                каталог = [_запис("set", "комплект", мітки_речі={"місце": "комплект", "код": {"kind": "set", **код}},
-                                  **_новий(*новий))]
+            with self.subTest(склад=склад):
+                каталог = [_запис("set", "комплект", **_поле_запису(*склад))]
                 свіжий = пул.зібрати(день, 1, 37, каталог)
                 self.assertEqual([р["причина"] for р in свіжий.відкинуто], ["запис"] if можливе else [])
                 раніше = пул.зібрати(Ситуація(1), 1, 37, каталог)
@@ -227,16 +215,12 @@ class ВідмоваВідЧастини(TestCase):
     def test_межа_не_склеює_різні_речі_й_не_стверджує_непевного(self):
         межа = {"kind": ("blazer",), "material.what": ("wool suiting", "wool coating")}
         день = Ситуація(1, {"відмови": Факт({"речі": (межа,)}, "її_слова", "без вовняного жакета")})
-        жакет = {"kind": "jacket", "slot": "верх"}
-        вовна = {"fiber": [{"fiber": "wool"}]}
-        підходить = [жакет, {"kind": "trousers", "slot": "низ", **вовна}]
-        порушує = [{**жакет, **вовна}]
         ціле, тканина = "place set | kind matching set", "material wool suiting; where outside"
-        for склад, новий, відмова in (
-                (підходить, ("+", "place outer layer | kind blazer", "material linen; where outside",
-                             "+", "place bottom | kind trousers", тканина), False),
-                (порушує, ("+", "place outer layer | kind blazer", тканина), True)):
+        for склад, відмова in (
+                (("+", "place outer layer | kind blazer", "material linen; where outside",
+                  "+", "place bottom | kind trousers", тканина), False),
+                (("+", "place outer layer | kind blazer", тканина), True)):
             with self.subTest(склад=склад):
-                комплект = _річ("set", "комплект", ціле, *новий, kind="set", parts=склад)
+                комплект = _річ("set", "комплект", ціле, *склад)
                 self.assertEqual(bool(під_день.відмова(комплект, день.сказала["відмови"].значення)), відмова)
                 self.assertEqual("outfit_contains_refused_item" in _для_прохання([комплект], день), відмова)

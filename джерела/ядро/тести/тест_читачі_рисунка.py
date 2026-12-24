@@ -4,23 +4,36 @@ from unittest import TestCase
 
 from ядро import величини, палітра_рисунка, поверхні, суд
 from ядро.поняття import Збій
-from ядро.тести.величини_спільне import _день, _одяг
-from ядро.тести.тест_н2 import _запис
-from ядро.тести.тест_величина_обіцянка_схеми import _ситуація, одяг, скласти
+from ядро.тести.величини_спільне import _день, _р
+from ядро.тести.записи_проб import барва, рядок_запису
+from ядро.тести.тест_величина_обіцянка_схеми import _ситуація, скласти
 from ядро.тести.тест_палітра_рисунка import _ПРИНТ
 from ядро.величини import фокус
+
+_БЕЗ_РИСУНКА = "pattern none"
+
+
+def _мотив(що="floral", де="spot waist"):
+    """Великий окремий мотив на переді речі."""
+    return f"pattern what {що}; size large; contrast sharp; where one spot; {де}"
+
+
+def _частина(місце, *рядки):
+    """Рядки запису речі комплекту."""
+    вид = {"top": "shirt", "bottom": "trousers"}[місце]
+    return "\n".join((f"place {місце} | kind {вид}", *рядки))
+
+
+def _комплект(*частини, ціле="kind matching set"):
+    return _р("к", f"place set | {ціле}\n" + "".join(f"+ {номер}\n{ч}\n" for номер, ч in enumerate(частини, 1)))
 
 
 class ЧитачіРисунка(TestCase):
     def test_видимість_суцільного_рисунка_в_суді_образу(self):
         день = _ситуація()
-        верх = одяг("в", "верх", "vivid_red")
-        верх["мітки_речі"]["код"]["print"] = [_ПРИНТ]
-        низ = одяг("н", "низ", "black")
-        низ["мітки_речі"]["код"]["print"] = "none"
-        шар = _запис("ш", "верхній_шар", тип="пальто", мітки_речі={
-            "місце": "верхній_шар", "код": {"print": "none"},
-        })
+        верх = рядок_запису("в", f"place top | surface ribbed\n{_ПРИНТ}\n{барва('vivid_red')}")
+        низ = рядок_запису("н", f"place bottom | surface ribbed\n{_БЕЗ_РИСУНКА}\n{барва('black')}")
+        шар = рядок_запису("ш", f"place outer layer | kind coat\n{_БЕЗ_РИСУНКА}")
         пул, образ = скласти(день, (верх, низ, шар), "в", "н", "ш")
         адреси = {р.ід: н for н, р in пул.записи.items()}
 
@@ -38,25 +51,24 @@ class ЧитачіРисунка(TestCase):
                     self.assertIn(поле, пункт["поле"])
 
     def test_колір_рисунка_береться_з_його_частини_комплекту(self):
-        for відтінок in (None, "vivid_yellow", "vivid_red"):
+        for відтінок, родина in ((None, None), ("vivid_yellow", ("yellow",)), ("vivid_red", ("red",))):
             with self.subTest(відтінок=відтінок):
-                частина = {"slot": "верх", "kind": "shirt", "print": [_ПРИНТ]}
-                if відтінок:
-                    частина["colour"] = [{"shade": відтінок, "share": 1}]
-                комплект = _одяг("к", "комплект", colour=[{"shade": "vivid_red", "share": 1}],
-                                 parts=[частина, {"slot": "низ", "kind": "trousers", "print": "none"}])
+                колір = (барва(відтінок),) if відтінок else ()
+                комплект = _комплект(_частина("top", _ПРИНТ, *колір), _частина("bottom", _БЕЗ_РИСУНКА),
+                                     ціле="kind matching set\n" + барва("vivid_red"))
                 рисунок, = поверхні.прочитати((комплект,)).рисунки
-                self.assertEqual((рисунок.ід, палітра_рисунка.домінанта(рисунок)), ("к", відтінок))
+                головна = палітра_рисунка.домінанта(рисунок)
+                self.assertEqual((рисунок.ід, головна and головна.родина), ("к", родина))
 
     def test_підтверджене_тло_не_є_рисунком_образу(self):
-        річ = _одяг("в", "верх", print=[dict(_ПРИНТ, contrast="tonal")])
+        річ = _р("в", "place top\n" + _ПРИНТ.replace("sharp", "quiet"))
         for вдягнено, тло in (({"в": {"print_role": "background"}}, True), ({}, False)):
             рисунок, = поверхні.прочитати((річ,), вдягнено).рисунки
             self.assertEqual(bool(рисунок.тло), тло)
 
     def test_невидимий_розміщений_мотив_не_дає_другого_фокуса(self):
-        верх = _одяг("в", "верх", print=[dict(_ПРИНТ, placement="placed", where="front", scale="large")])
-        низ = _одяг("н", "низ", print=[dict(_ПРИНТ, motif="animals", placement="placed", where="front", scale="large")])
+        верх = _р("в", "place top\n" + _мотив())
+        низ = _р("н", "place bottom\n" + _мотив("animals and figures"))
         день = _день()
         for вдягнено, іди in (({}, ("в", "н")), ({"в": {"print_visible": "no"}}, ("н",))):
             with self.subTest(вдягнено=вдягнено):
@@ -64,16 +76,13 @@ class ЧитачіРисунка(TestCase):
                 self.assertEqual(рахунок[фокус][0], іди)
 
     def test_мотив_на_грудях_спереду_так_само_як_нижче(self):
-        верх = _одяг("в", "верх", print=[dict(_ПРИНТ, placement="placed", where="bust", scale="large")])
+        верх = _р("в", "place top\n" + _мотив(де="spot bust"))
         вигляд = поверхні.прочитати((верх,))
         self.assertEqual((вигляд.рисунки[0].видно, фокус.фокуси((верх,), вигляд=вигляд)[0]), ("так", ("в",)))
 
     def test_носіння_єдиного_рисунка_комплекту(self):
-        мотив = dict(_ПРИНТ, placement="placed", where="front", scale="large")
-        верх = {"slot": "верх", "kind": "shirt", "print": [мотив]}
-        низ = {"slot": "низ", "kind": "trousers", "print": "none"}
-        комплект = _одяг("к", "комплект", parts=[верх, низ])
-        інша = _одяг("с", "сумка", print=[dict(мотив, motif="animals")])
+        комплект = _комплект(_частина("top", _мотив()), _частина("bottom", _БЕЗ_РИСУНКА))
+        інша = _р("с", "place bag | kind bag\n" + _мотив("animals and figures"))
         for показано, іди in (("yes", ("к", "с")), ("no", ("с",))):
             як = {"к": {"print_visible": показано, "print_role": "lead"}}
             вигляд = поверхні.прочитати((комплект, інша), як)
@@ -84,13 +93,8 @@ class ЧитачіРисунка(TestCase):
         self.assertFalse(поверхні.прочитати((комплект,), сховано).рисунки)
 
     def test_носіння_не_обирає_між_рисунками_частин(self):
-        мотив = dict(_ПРИНТ, placement="placed", where="front")
-        for другий in (None, [dict(мотив, motif="animals")]):
-            низ = {"slot": "низ", "kind": "trousers"}
-            if другий is not None:
-                низ["print"] = другий
-            комплект = _одяг("к", "комплект", parts=[
-                {"slot": "верх", "kind": "shirt", "print": [мотив]}, низ])
+        for другий in ((), (_мотив("animals and figures"),)):
+            комплект = _комплект(_частина("top", _мотив()), _частина("bottom", *другий))
             без = поверхні.прочитати((комплект,)).рисунки
             self.assertEqual(len(без), 2)
             for показано in ("no", "yes"):
@@ -100,9 +104,8 @@ class ЧитачіРисунка(TestCase):
     def test_добір_і_суд_бачать_ту_саму_частину_комплекту(self):
         from ядро.рисунок import виразний
 
-        частина = {"slot": "верх", "kind": "shirt", "print": [
-            dict(_ПРИНТ, contrast="high", scale="medium", placement="all_over")]}
-        комплект = _одяг("к", "комплект", parts=[частина, {"slot": "низ", "kind": "trousers", "print": "none"}])
+        принт = "pattern what floral; size medium; contrast sharp; where all over"
+        комплект = _комплект(_частина("top", принт), _частина("bottom", _БЕЗ_РИСУНКА))
         self.assertTrue(виразний(комплект))
         рисунок, = поверхні.прочитати([комплект]).рисунки
         self.assertEqual((рисунок.ід, рисунок.річ.слот, рисунок.видно), ("к", "верх", "так"))

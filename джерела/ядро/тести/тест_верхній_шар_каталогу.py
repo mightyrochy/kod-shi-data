@@ -17,7 +17,7 @@ from ядро.тести.величини_спільне import _погода, _
 from ядро.тести.тест_н2 import _запис
 
 _РЯДКИ = json.loads(Path(__file__).with_name("фікстури").joinpath("верхній_шар_6917.json").read_text(encoding="utf-8"))["речі"]
-РЕЧІ = {назва: читати(_запис(р["id"], р["слот"], тип=р["тип"], мітки_речі=р["мітки_речі"])) for назва, р in _РЯДКИ.items()}
+РЕЧІ = {назва: читати(_запис(р["id"], р["слот"], тип=р["тип"])) for назва, р in _РЯДКИ.items()}
 # Крій за таблицею для тих самих речей.
 _КРІЙ = {
     "пальто": "place outer layer | kind coat | fit top straight; waist straight | closure front single-breasted",

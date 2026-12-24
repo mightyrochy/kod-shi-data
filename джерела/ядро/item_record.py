@@ -73,16 +73,3 @@ def decode(record):
     if isinstance(record, dict) and "code" in record:
         return _record(record, False)
     return record
-
-
-def photo_kind_if_missing(code, slot, photo_kind):
-    """Keep a known visual type when the second vocabulary is narrower than the wearing slot."""
-    from slots import ДВОСЛОТОВІ_ТИПИ as flexible
-    from .запис import зведений_вид as canonical, місця_виду as slots
-
-    if code.get("kind") not in (None, "unknown", STATES["unknown"]) or not isinstance(photo_kind, str):
-        return code
-    kind = canonical(photo_kind)
-    if kind and (slot in slots(kind) or SLOT_CODES.get(slot) in flexible.get(photo_kind, ())):
-        return dict(code, kind=kind)
-    return code

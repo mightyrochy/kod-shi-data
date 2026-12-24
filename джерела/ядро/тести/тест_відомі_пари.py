@@ -58,7 +58,8 @@ class ВідомаПара(TestCase):
         self.assertEqual({tuple(п["items"]) for п in пари}, {(а["Явір"], а["Рута"]), (а["Явір"], а["Хміль"])})
         без_кроку, = [п for п in пари if а["Рута"] in п["items"]]
         self.assertTrue(без_кроку["analogous_no_step"])
-        self.assertIs(без_кроку["value_step"], False)
+        # Світлоту речей каталогу кажуть слова запису (ширші за крок), а вимірів різних фото не порівнюють: кроку не знаємо.
+        self.assertNotIn("value_step", без_кроку)
         for номери, очікую in (((а["Явір"], а["Рута"]), [без_кроку]), ((а["Рута"], а["Хміль"]), [])):
             тіло = self._тіло(запит.запит_оцінки(self.пул, self.день, {}, номери, раунд=1, порція=1))
             self.assertEqual(тіло.get("pair_context", []), очікую)
@@ -77,7 +78,7 @@ class ВідомаПара(TestCase):
             пара, = вирок.зіставлення
             self.assertEqual(set(пара["items"]), set(відома["items"]))
             self.assertEqual(пара["chroma_gap"], відома["chroma_gap"])
-            self.assertEqual(пара["value_step"], відома["value_step"])
+            self.assertEqual(пара.get("value_step"), відома.get("value_step"))
             тіло = self._тіло(запит.запит("ремонт", self.пул, self.день, {}, образи=(образ,),
                                           вироки={образ.ід: вирок}, без_фото=True))
             self.assertEqual(тіло["verdict"][0]["pair_context"], [пара])

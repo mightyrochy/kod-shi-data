@@ -4,10 +4,12 @@ import json
 from unittest import TestCase
 from unittest.mock import patch
 
+from запис_покупки import Знайдена
+from читання_запису import зі_збереженого
 from ядро import знання, під_день, протокол, ситуація as ч1, фото_покупки
 from ядро.поняття import НЕВІДОМО
 from ядро.тести import обвязка, ситуації
-from ядро.тести.картки import відповідь, давня_покупка
+from ядро.тести.записи_проб import збережений
 from ядро.тести.тест_н2 import _запис
 from ядро.тести.тест_н3 import _складач
 
@@ -23,15 +25,15 @@ from ядро.тести.тест_н3 import _складач
 
 
 def _речі():
-    def річ(кадр, назва, опис, тип, **картка):
-        return давня_покупка(назва, [кадр], відповідь("top", тип, "beige", **картка), опис)
+    def річ(кадр, назва, рядки):
+        колір = "c base, main, beige, beige, light, muted, warm: бежева"
+        return фото_покупки.готова(Знайдена(назва, збережений(f"{колір}\n{рядки}")), (кадр,))
 
     return фото_покупки.речі([
-        річ("ф1", "Бежева блуза з квадратним вирізом", "A beige crepe blouse with a square neckline.", "blouse",
-            neckline_shape="square", sleeve_length="wrist", fit="relaxed", dressiness=["neat", "smart"],
-            purpose=["office"]),
-        річ("ф2", "Бежевий топ із халтером", "A beige sleeveless satin halter top.", "top",
-            neckline_shape="halter", sleeve_length="sleeveless", dressiness=["smart"], purpose=["evening"])], КАДРИ)["речі"]
+        річ("ф1", "Бежева блуза з квадратним вирізом",
+            "place top | kind blouse | neckline shape square | sleeve wrist | dressiness neat / smart"),
+        річ("ф2", "Бежевий топ із халтером",
+            "place top | kind tank top | neckline shape halter | sleeve sleeveless | dressiness smart")], КАДРИ)["речі"]
 
 
 def _хід(день, репліки, названі, **вхід):
@@ -94,7 +96,8 @@ class ЦяРіч(TestCase):
         self.assertIsNone(збій)
         річ, = знання.закріплені_речі(день)
         self.assertEqual((річ.слот, річ.фото_ід, річ.чия), ("верх", блуза["фото"], "хочу купити"))
-        self.assertEqual(річ.код["kind"].значення, блуза["мітки_речі"]["код"]["kind"])
+        self.assertEqual(річ.запис, зі_збереженого(блуза["запис"]))
+        self.assertEqual(річ.запис["kind"].слова, ("blouse",))
         self.assertEqual(річ.назва, знання.назва_з_фото(блуза))
         прохання, = (п for п in під_день.бажання(день) if п["source"] == "named_items")
         self.assertEqual((прохання["own"], прохання["item_id"]), (True, річ.ід), "схожої до неї не добирають")

@@ -10,13 +10,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from ядро import під_день, річ, слова_правил  # noqa: E402
 from ядро.поняття import Факт  # noqa: E402
 from ядро.річ_таблиці import Волокно, Крамниця  # noqa: E402
-from ядро.тести.записи_проб import місце_слота, річ_запису  # noqa: E402
+from ядро.тести.записи_проб import місце_слота, рядок_барви, річ_запису  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
 from ядро.тести.тест_палітра_рисунка import _з_портретом  # noqa: E402
-
-
-def _річ(слот, ід="а", **код):
-    return річ.читати({"id": ід, "слот": слот, "мітки_речі": {"місце": слот, "код": код}})
 
 
 def _коди(день, *речі, вид="складання"):
@@ -54,8 +50,7 @@ class СловаМатеріалів(unittest.TestCase):
         холодно = replace(self.мороз, погода="cold")
         self.assertIn("K-MAT-03", _коди(холодно, льон), "льон читається літом і в +5")
         self.assertNotIn("K-MAT-03", _коди(replace(self.мороз, погода="cool"), льон))
-        груба = річ_запису("place top | material sweater knit; where outside | thickness thick | relief visible",
-                           код={"surface_prominence": Факт("distinct", "фото")})
+        груба = річ_запису("place top | material sweater knit; where outside | thickness thick | relief visible")
         self.assertIn("K-MAT-03", _коди(self.спека, груба))
         self.assertNotIn("K-MAT-03", _коди(холодно, груба))
         self.assertNotIn("K-MAT-03", _коди(self.спека, річ_запису(
@@ -127,15 +122,14 @@ class ПозначкаРисунка(unittest.TestCase):
     def _день(self, шкіра="very_light", волосся="very_light"):
         return replace(під_день.день(ситуація("с8")), ситуація=_з_портретом(шкіра, волосся), раз_на_день={})
 
-    def _верх(self, барва, контраст="high", слот="верх"):
-        return _річ(слот, colour=[{"shade": барва, "share": 1.0}],
-                    print=[{"motif": "floral", "contrast": контраст, "placement": "all_over"}])
+    def _верх(self, барва, контраст="sharp", слот="верх"):
+        return річ.читати(рядок_барви("а", слот, барва, f"pattern what floral; contrast {контраст}; where all over"))
 
     def test_чужий_колір_і_різкий_рисунок(self):
         м_яка = self._день()
         self.assertIn("print contrast above hers", _позначки(м_яка, self._верх("vivid_red")))
-        self.assertNotIn("print contrast above hers", _позначки(м_яка, self._верх("vivid_red", "tonal")))
-        кольори = [_позначки(м_яка, self._верх(б, "tonal")) for б in ("vivid_red", "light_pink")]
+        self.assertNotIn("print contrast above hers", _позначки(м_яка, self._верх("vivid_red", "quiet")))
+        кольори = [_позначки(м_яка, self._верх(б, "quiet")) for б in ("vivid_red", "light_pink")]
         self.assertIn(["off-palette print"], кольори)
         self.assertIn([], кольори, "колір з її палітри позначки не має")
 

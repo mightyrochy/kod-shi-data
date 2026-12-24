@@ -6,6 +6,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from ядро import готові_палітри, ситуація as ситуація_м  # noqa: E402
+from ядро.питання_речі import РЕДАКЦІЯ  # noqa: E402
+from ядро.тести.записи_проб import барва  # noqa: E402
 from ядро.шафа_і_палітра import звірити  # noqa: E402
 
 ДЕНЬ = ситуація_м.порожня("2026-12-22")
@@ -16,12 +18,24 @@ from ядро.шафа_і_палітра import звірити  # noqa: E402
     "драп": {"метал": "золото"}}
 
 
-def _річ(назва, місце, *відтінки, вид=None, слово=None):
-    види = {"top": "shirt", "bottom": "trousers", "dress": "dress", "coat": "coat", "shoes": "pumps"}
-    код = {"kind": вид or види[місце]}
-    if відтінки:
-        код["colour"] = [{"shade": в, "share": round(1 / len(відтінки), 2)} for в in відтінки]
-    return {"name": назва, "slot": місце, "hue": слово, "code": код}
+МІСЦЯ = {"top": ("top", "shirt"), "bottom": ("bottom", "trousers"), "dress": ("dress", "dress"),
+         "coat": ("outer layer", "coat"), "shoes": ("shoes", "pumps")}
+
+
+def _зі_записом(рядок, рядки):
+    """Рядок «Моїх речей» із записом за таблицею."""
+    return {**рядок, "запис": {"id": рядок["name"], "record": {"редакція": РЕДАКЦІЯ, "рядки": рядки}}}
+
+
+def _річ(назва, місце, *відтінки, вид=None, слово=None, барви=None):
+    """Рядок «Моїх речей»; `відтінки` — блоки її кольорів (перший основний, другий помітний), `барви` — готові рядки
+    кольору. Без кольору запису нема."""
+    рядок = {"name": назва, "slot": місце, "hue": слово}
+    барви = барви or "".join(барва(код, скільки="main" if not н else "noticeable") for н, код in enumerate(відтінки))
+    if not барви:
+        return рядок
+    місце_запису, звичний = МІСЦЯ[місце]
+    return _зі_записом(рядок, f"place {місце_запису} | kind {вид or звичний}\n{барви}")
 
 
 def _ролі(факт, ключ="roles_missing"):
@@ -30,20 +44,20 @@ def _ролі(факт, ключ="roles_missing"):
 
 class Ролі(unittest.TestCase):
     def test_нестача_і_заповнене(self):
-        факт = звірити([_річ("Штани", "bottom", "light_yellowish_brown"), _річ("Блуза", "top", "pale_blue")], МʼЯКА, ДЕНЬ)
+        факт = звірити([_річ("Штани", "bottom", "grayish_yellow"), _річ("Блуза", "top", "pale_blue")], МʼЯКА, ДЕНЬ)
         self.assertLessEqual({"base", "accent"}, set(факт["roles_filled"]))
         self.assertIn("white", _ролі(факт))
-        повний = звірити([_річ("Штани", "bottom", "light_yellowish_brown"), _річ("Молочна", "top", "yellowish_white")], МʼЯКА, ДЕНЬ)
+        повний = звірити([_річ("Штани", "bottom", "grayish_yellow"), _річ("Молочна", "top", "yellowish_white")], МʼЯКА, ДЕНЬ)
         self.assertIn("white", повний["roles_filled"])
 
     def test_колір_речі_із_запису_за_таблицею(self):
         """Роль закриває колір самої речі, а не її оздоби."""
         def річ(де, скільки):
-            рядки = f"c {де}, {скільки}, off-white, white, very light, , warm: колір\nplace top | kind blouse"
-            return {**_річ("Блуза", "top"), "запис": {"id": "1", "record": {"редакція": 3, "рядки": рядки}}}
+            return _річ("Блуза", "top", барви=f"c {де}, {скільки}, off-white, white, very light, , warm: колір\n",
+                        вид="blouse")
 
         self.assertNotIn("Блуза", звірити([річ("base", "main")], МʼЯКА, ДЕНЬ).get("colour_not_known", ()))
-        факт = звірити([{**_річ("Штани", "bottom", "light_yellowish_brown")}, річ("base", "main")], МʼЯКА, ДЕНЬ)
+        факт = звірити([_річ("Штани", "bottom", "grayish_yellow"), річ("base", "main")], МʼЯКА, ДЕНЬ)
         self.assertNotIn("white", _ролі(факт))
 
     def test_її_білий_саме_її(self):
@@ -51,7 +65,7 @@ class Ролі(unittest.TestCase):
         self.assertIn("white", _ролі(звірити([_річ("Біла", "top", "white")], МʼЯКА, ДЕНЬ)))
 
     def test_основу_тримає_велика_поверхня(self):
-        self.assertIn("base", _ролі(звірити([_річ("Туфлі", "shoes", "light_yellowish_brown")], МʼЯКА, ДЕНЬ)))
+        self.assertIn("base", _ролі(звірити([_річ("Туфлі", "shoes", "grayish_yellow")], МʼЯКА, ДЕНЬ)))
 
     def test_узята_палітра_замість_готових(self):
         готова = готові_палітри.для_неї(МʼЯКА, ДЕНЬ)["готові"][0]["вибір"]
@@ -65,7 +79,7 @@ class Ролі(unittest.TestCase):
 
 class БіляОбличчя(unittest.TestCase):
     def test_місце_кольору(self):
-        шафа = [_річ("Блакитна блуза", "top", "pale_blue"), _річ("Коралова блуза", "top", "vivid_pink"),
+        шафа = [_річ("Блакитна блуза", "top", "pale_blue"), _річ("Коралова блуза", "top", "vivid_yellowish_pink"),
                 _річ("Зелені штани", "bottom", "deep_green"), _річ("Чорна сорочка", "top", "black")]
         факт = звірити(шафа, МʼЯКА, ДЕНЬ)
         self.assertEqual((факт["near_face"], факт["outside_near_face"], факт["away_from_face"]),
@@ -75,13 +89,9 @@ class БіляОбличчя(unittest.TestCase):
     def test_багатобарвну_судить_колір_біля_шиї(self):
         """R-COL-10: чорна сукня з блакитним верхом і блакитна з кораловим — за верхом, а не за рештою."""
         def сукня(назва, тулуб, шия):
-            річ = _річ(назва, "dress", тулуб, шия)
-            річ["code"]["colour"][0]["share"], річ["code"]["colour"][1]["share"] = 0.6, 0.4
-            річ["code"]["colour_placements"] = [{"role": "ground", "shade": тулуб, "share": 0.6},
-                                                {"role": "ground", "part": "collar", "shade": шия, "share": 0.4}]
-            return річ
+            return _річ(назва, "dress", барви=барва(тулуб) + барва(шия, "collar", "noticeable"))
 
-        факт = звірити([сукня("Блакитний верх", "black", "pale_blue"), сукня("Кораловий верх", "pale_blue", "vivid_pink")],
+        факт = звірити([сукня("Блакитний верх", "black", "pale_blue"), сукня("Кораловий верх", "pale_blue", "vivid_yellowish_pink")],
                        МʼЯКА, ДЕНЬ)
         self.assertEqual((факт["near_face"], факт["outside_near_face"]), (["Блакитний верх"], ["Кораловий верх"]))
 
@@ -96,7 +106,7 @@ class НеЗнаємо(unittest.TestCase):
         self.assertEqual(факт, {"not_known": ["her_palette", "her_colours_by_the_face"]})
 
     def test_річ_без_кольору_названо(self):
-        шафа = [_річ("Сорочка", "top"), {"name": "Лише назва", "slot": "other", "hue": None, "code": None}]
+        шафа = [_річ("Сорочка", "top"), {"name": "Лише назва", "slot": "other", "hue": None}]
         факт = звірити(шафа, МʼЯКА, ДЕНЬ)
         self.assertEqual(факт["colour_not_known"], ["Сорочка", "Лише назва"])
         self.assertNotIn("roles_missing", факт, "кольору не знаємо в жодної — ролі непевні, а не відсутні")

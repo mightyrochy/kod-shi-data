@@ -7,7 +7,6 @@ from фід_мірки import мірки_крамниці
 from читання_запису import зі_збереженого
 from ядро import запит, під_день, річ
 from ядро.записи_речей import вкласти
-from ядро.поняття import Факт
 from ядро.тести.тест_правила_погода import _нова
 
 
@@ -67,7 +66,7 @@ class Свідчення(unittest.TestCase):
 
     def test_відмова_за_обрисом_і_відкритістю(self):
         носок = {"shoe.toe shape": ["square"]}
-        пара = replace(_товар("взуття", [], []), код={"toe_contour": Факт("square", "фото")}, запис=зі_збереженого(
+        пара = replace(_товар("взуття", [], []), запис=зі_збереженого(
             _нова("heeled sandals", "shoe toes open; toe shape square")))
         for умови in ({"shoe.toes": ["open"]}, носок):
             self.assertTrue(під_день.відмова(пара, {"речі": [умови]}))

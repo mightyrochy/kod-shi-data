@@ -5,7 +5,7 @@ from unittest import TestCase
 
 from ядро import картка, запит, знання, пул, розбір, ситуація, суд
 from ядро.поняття import Ситуація, Вирок
-from ядро.тести.записи_проб import деталь, збережений
+from ядро.тести.записи_проб import деталь, збережений, рядок_запису
 from ядро.тести.тест_н2 import _відповідь, _облік
 
 КОРІНЬ = Path(__file__).resolve().parents[3]
@@ -14,19 +14,17 @@ from ядро.тести.тест_н2 import _відповідь, _облік
 ШАР = "ж-01646@vmma.com.ua"
 КОМПЛЕКТ = "ж-01648@sezone.ua"
 КОД = "outfit_visible_hem_at_widest_point"
-# Край тих самих речей словами нової таблиці.
-НОВІ = {ВЕРХ: "place top | hem widest hips",
-        КОМПЛЕКТ: "place set | kind matching set\n+\nplace top | hem widest hips\n+\nplace bottom | hem floor"}
+# Записи речей записаного каталогу: те, що тут важить, — край.
+ЗАПИСИ = {ВЕРХ: "place top | hem widest hips",
+          НИЗ: "place bottom | kind trousers | hem ankle | rise high",
+          ШАР: "place outer layer | kind jacket | hem widest hips | closure front wrap",
+          КОМПЛЕКТ: "place set | kind matching set\n+\nplace top | hem widest hips\n+\nplace bottom | hem floor"}
 
 
 class СилуетСкладу(TestCase):
     @classmethod
     def setUpClass(cls):
-        файл = Path(__file__).with_name("фікстури") / "силует_записані_краї_v1.json"
-        записи = json.loads(файл.read_text(encoding="utf-8"))["записи"]
-        cls.записи = {ід: {"id": ід, "слот": записи[ід]["місце"], "ціна": 1200, "назва": ід,
-                            "мітки_речі": записи[ід], **({"запис": збережений(НОВІ[ід])} if ід in НОВІ else {})}
-                      for ід in (ВЕРХ, НИЗ, ШАР, КОМПЛЕКТ)}
+        cls.записи = {ід: рядок_запису(ід, запис) for ід, запис in ЗАПИСИ.items()}
         жінка = json.loads((КОРІНЬ / "аудит" / "проби" / "жінки" / "ж5.json").read_text(encoding="utf-8"))
         мірки = жінка["мірки"]
         обхвати = {назва: мірки[назва] for назва in ("плечі", "груди", "талія", "стегна")}
@@ -117,15 +115,10 @@ class СилуетСкладу(TestCase):
                          {"стан": "немає_входу", "поле": "hem_visible"})
 
     def test_поділ_верху_для_пропорцій_має_той_самий_видимий_край(self):
-        запис = self.записи[КОМПЛЕКТ]
-        мітки = запис["мітки_речі"]
-        верх, низ = мітки["код"]["parts"]
-        верх = dict(верх, length="high_hip")
-        for друга_частина, рядки, відомий in ((низ, "place bottom | hem floor", False),
-                                              ({"kind": "belt", "slot": "пояс"}, "place belt", True)):
+        for рядки, відомий in (("place bottom | hem floor", False), ("place belt", True)):
             with self.subTest(відома_видимість=відомий):
-                варіант = dict(запис, мітки_речі=dict(мітки, код=dict(мітки["код"], parts=[верх, друга_частина])),
-                               запис=збережений(f"place set | kind matching set\n+\nplace top | hem hip bones\n+\n{рядки}"))
+                варіант = dict(self.записи[КОМПЛЕКТ], запис=збережений(
+                    f"place set | kind matching set\n+\nplace top | hem hip bones\n+\n{рядки}"))
                 self.записи = {**type(self).записи, КОМПЛЕКТ: варіант}
                 _, _, вирок, *_, номер = self._суд({"hem_visible": "yes"}, верх=КОМПЛЕКТ, вища=True)
                 поділи = [(з.речі, з.значення["факти"]["position"]) for з in вирок.заяви if з.правило == "K-SIL-02"]

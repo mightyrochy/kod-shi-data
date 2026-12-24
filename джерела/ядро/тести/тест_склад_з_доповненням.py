@@ -5,7 +5,8 @@ from unittest import TestCase
 from ядро import протокол, пул, суд
 from ядро.поняття import Образ, Ситуація
 from ядро.тести import обвязка
-from ядро.тести.тест_н2 import _відповідь, _запис
+from ядро.тести.записи_проб import рядок_запису
+from ядро.тести.тест_н2 import _відповідь
 from ядро.тести.тест_н3 import _складач
 
 ПРАВИЛО = "K-WEA-01"
@@ -16,10 +17,9 @@ from ядро.тести.тест_н3 import _складач
 def прогін(з_доповненням, назва=ШАПКА, вид="beanie"):
     """Веде сукню й туфлі від відповіді складання до картки й звіряє її склад окремим судом."""
     каталог = [
-        _запис("dress", "сукня", назва="Сукня", мітки_речі={"місце": "сукня", "код": {
-            "kind": "dress", "construction": "woven", "warmth": "medium", "sleeve_length": "wrist", "length": "knee",
-        }}),
-        _запис("shoes", "взуття", назва="Туфлі", мітки_речі={"місце": "взуття", "код": {"kind": "shoes"}}),
+        рядок_запису("dress", "place dress | kind dress | sleeve wrist | hem knee | material woven cotton or viscose; "
+                              "where outside | warms moderately", назва="Сукня"),
+        рядок_запису("shoes", "place shoes", назва="Туфлі"),
     ]
     вхід = обвязка.вхід_с5(каталог=каталог, факти={"подія": "everyday", "смуга_погоди": "cold", "опади": "dry"})
 
