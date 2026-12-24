@@ -20,6 +20,15 @@ class НосінняВерхньогоШару(unittest.TestCase):
         self.assertEqual(заяви["detachable_hood_configuration_axis"], ("1",))
         self.assertFalse([код for код in заяви if "belt" in код])
 
+    def test_знімна_опушка(self):
+        """K-OUT-40: хутряна опушка знімається так само, як капюшон; підкладка й рукави — не про вигляд коміра."""
+        for знімне, частина in (("hood", "hood"), ("fur trim", "fur_trim"), ("hood, fur trim", "hood_and_fur_trim"),
+                                ("lining", None)):
+            with self.subTest(знімне):
+                річ = _р("п", f"place outer layer | kind puffer | removable {знімне}")
+                заяви = {код: дані for _, код, _, дані in величини.заяви({річ.ід: "1"}, Ситуація(1), [річ])}
+                self.assertEqual(заяви.get("detachable_hood_configuration_axis", {"факти": {}})["факти"].get("part"), частина)
+
     def test_пояс_і_поли_за_новим_записом(self):
         """Слово стилістки, далі мороз (K-OUT-01), далі будова застібки (K-OUT-09); без відповіді запису — невідомо."""
         for пояс, є in (("removable", True), ("sewn on", True), ("none", False), ("?", None)):
