@@ -1198,11 +1198,18 @@ async function звіритиПропозиціїРучногоОбразу(){
     await виконати("Додати до образу","бургунді");
     await виконати("Залишити попередню");
     await R.openScreen("anchor");
-    await виконати("Зібрати під","бургунді");
-    const варіанти=(await стан()).outfit.sets;
-    тест("Під мою річ додає нову пропозицію до обох варіантів",
-      варіанти[0].some(р=>р.url===свіжа.url)&&варіанти[1].some(р=>р.url===свіжа.url)&&
-      варіанти[1].some(р=>р.url===давня.url)&&!помилки.length,варіанти);
+    w.MirrorIndex.get=async()=>({...свіжа,inEngine:false});
+    const безОпису=await виконати("Зібрати образ під","бургунді");
+    тест("Речі без опису в каталозі стилістці не віддаємо: кажемо чому й що зробити",
+      !безОпису&&!w.eval("ФОТО_ВКЛАДЕНІ_П.length")&&sheet.open&&/Додай її фото/.test(sheet.textContent)&&!!дія("rack-new-own",sheet),sheet.textContent);
+    R.close();
+    w.MirrorIndex.get=async()=>({...свіжа,inEngine:true});
+    const до=JSON.stringify((await стан()).outfit.sets), прохання=await виконати("Зібрати образ під","бургунді");
+    const вкладено=w.eval("ФОТО_ВКЛАДЕНІ_П").map(ф=>[ф.ід,ф.річ?.url,ф.річ?.owned].join()).join("|");
+    тест("Під мою річ просить образ у стилістки з самою річчю, а ручного комплекту не чіпає",
+      прохання?.чернетка&&d.getElementById("чат-поле").value==="Збери образ під мою річ «"+свіжа.name+"»."&&
+      вкладено==="a1,"+свіжа.url+",true"&&JSON.stringify((await стан()).outfit.sets)===до&&!помилки.length,
+      [прохання,вкладено,d.getElementById("чат-поле").value]);
   }finally{дом.window.close();}
 }
 
@@ -1356,7 +1363,14 @@ async function звіритиДіїРечей(){
     тест("Імпорт переніс лише речі вибраного профілю й повторно не пропонується",
       перенесено?.done&&(await стан()).closet.map(p=>p.name).sort().join()==="Блуза,Сукня,Шапка"&&!дія("rack-import"));
     await R.openScreen("anchor");
-    await сказати("Збери під сукню",л=>л.find(д=>д.name.includes("Зібрати під")&&д.name.includes("Сукня")));
+    let підБлузу=false, підСукню=false;
+    await сказати("Під що можна зібрати?",л=>{ підБлузу=!!дляБлузи("Зібрати образ під")(л); підСукню=л.some(д=>д.name.includes("Зібрати")&&д.name.includes("Сукня")); });
+    тест("Під мою річ: образ у стилістки просимо і під свою річ, і під куплену в крамниці",підСукню&&підБлузу,[підБлузу,підСукню]);
+    for(const раз of ["перший","другий"]){
+      await R.openScreen("compose");
+      await сказати("Додай у "+раз+" з гардероба",л=>л.find(д=>д.name.startsWith("Додати")&&д.name.includes("Варіант "+(раз==="перший"?1:2))&&д.name.includes("з гардероба")));
+      await сказати("Додай сукню",л=>л.find(д=>д.name.startsWith("Додати")&&д.name.includes("Сукня")));
+    }
     await сказати("Додай у другий з гардероба",л=>л.find(д=>д.name.startsWith("Додати")&&д.name.includes("Варіант 2")&&д.name.includes("з гардероба")));
     await сказати("Додай блузу",дляБлузи("Додати"));
     await сказати("Обери перший",л=>л.find(д=>д.name.includes("Обрати")&&д.name.includes("Варіант 1")));
@@ -2472,6 +2486,64 @@ async function звіритиЗаписСвоєїРечіП(){
     тест("Речі на фото нема — плитка каже це, а не «У гардеробі»; в інших речей рядок той самий",
          уКоробці.name === "Кеди в коробці" && а.рядок(уКоробці.id) === "На фото її не видно" && а.рядок(нова.id) === "У гардеробі",
          [а.рядок(уКоробці.id), а.рядок(нова.id)]);
+
+    /* «Купити чи ні?» з примірочної: річ крамниці — фото; читання й запис ті самі, «Беру» забирає їх у гардероб */
+    {
+      const к = await відкрити(new IDBFactory()), порівняння = async () => (await к.w.читатиКв(к.ключ))?.compare;
+      const сторони = () => к.d.querySelectorAll(".rack-pair>section");
+      const доти = запити.length;
+      await к.w.MirrorRoom.openScreen("buy");
+      const двіДії = [...сторони()[0].querySelectorAll("button")].map(б => б.textContent.trim()).join("|");
+      const сфотографувати = async (поля, зФото = true) => {
+        await чекатиНа(() => к.d.getElementById("rack-shop-form"), "форма речі на фото");
+        const ф = к.d.getElementById("rack-shop-form"), брати = к.w.FormData.prototype.get;
+        for (const [ім, що] of Object.entries(поля)) ф.elements[ім].value = що;
+        к.w.FormData.prototype.get = function(ім){ return ім === "image" ? (зФото ? {size: 9, type: "image/png"} : null) : брати.call(this, ім); };
+        к.w.URL.createObjectURL = () => "blob:x"; к.w.URL.revokeObjectURL = () => {};
+        ф.elements.image.dispatchEvent(new к.w.Event("change", {bubbles: true}));   // обрала фото — помилки поля нема
+        ф.requestSubmit();
+        await пауза(60);
+        к.w.FormData.prototype.get = брати;
+        return ф;
+      };
+      сторони()[0].querySelector('[data-ux="rack-shop-photo"]').click();
+      const безФото = await сфотографувати({price: "1 200"}, false);
+      тест("Без фото форма каже, що треба, а порівняння порожнє",
+           двіДії === "Додати фото|Обрати в каталозі" && безФото.querySelector("[role=alert]")?.textContent === "Додай фото речі." && !(await порівняння())?.left, двіДії);
+      пустити = null;
+      модель = async з => { await new Promise(так => { пустити = так; }); return звичайна(з); };
+      await сфотографувати({price: "1 200"});
+      await чекатиНа(() => пустити, "фото речі з крамниці пішло моделі");
+      await чекатиНа(() => к.d.querySelector('[data-ux="rack-advice"]'), "річ на фото в порівнянні");
+      const доОпису = сторони()[0].textContent;
+      к.d.querySelector('[data-ux="rack-advice"]').click();
+      const поле = к.d.getElementById("чат-поле");
+      await чекатиНа(() => поле.value, "питання до опису");
+      const [саме] = JSON.parse(к.w.eval("JSON.stringify(ФОТО_ВКЛАДЕНІ_П)"));
+      тест("Питати можна, не чекаючи опису: їде саме фото, ціна — в питанні",
+           доОпису.includes("Нова річ") && доОпису.includes("Описується…") && /1\s?200/.test(доОпису) && саме?.дані === "AAAA" && !саме.річ
+           && /^Чи варто купити річ на фото за 1\s?200 ₴\?$/.test(поле.value), [доОпису, саме, поле.value]);
+      модель = звичайна; пустити();
+      await дочекатись(async () => готова((await порівняння())?.left), "запис речі на фото");
+      await чекатиНа(() => /сорочка/.test(сторони()[0]?.querySelector("h3")?.textContent || ""), "назва в порівнянні");
+      const зліва = (await порівняння()).left;
+      поле.value = "";
+      к.d.querySelector('[data-ux="rack-advice"]').click();
+      await чекатиНа(() => поле.value, "питання після опису");
+      const вкладене = JSON.parse(к.w.eval("JSON.stringify(ФОТО_ВКЛАДЕНІ_П)"));
+      тест("Назву й вид дало те саме читання, а в розмову їде готовий запис — як покупка, а не її річ",
+           зліва.slot === "top" && !зліва.unsaid && запити.length === доти + 1 && вкладене.length === 1 && готова({запис: вкладене[0].річ?.record})
+           && вкладене[0].річ.хоче_купити === true && !вкладене[0].річ.лише_питає && !(await к.шафа()).length, [зліва, вкладене]);
+      await к.w.MirrorRoom.openScreen("buy");
+      к.d.querySelector('[data-ux="rack-decide"][data-value="Беру"]').click();
+      await дочекатись(async () => (await к.шафа()).length, "річ у гардеробі");
+      await к.w.MirrorOwnRecord.wake();
+      const [взята] = await к.шафа();
+      тест("«Беру» — і річ у гардеробі з тим самим описом: вдруге фото не читають",
+           взята.id === "own-" + зліва.id.slice(5) && готова(взята) && взята.name === зліва.name && запити.length === доти + 1
+           && сторони()[0].textContent.includes("Є в гардеробі"), [взята, запити.length - доти]);
+      тест("без винятків", к.помилки.length === 0, к.помилки);
+    }
 
     /* досить фото: назву й вид дає запис, вона потім править; сказане нею читання не міняє */
     const форма = async (вікно, поля, зФото) => {
