@@ -1,0 +1,1 @@
+const Т=JSON.parse(fs.readFileSync('/tmp/w/наживо/ж4/своє.json')).текст0; const в=[]; for(const м of ['своє1','своє2','своє3'])в.push(await розм(Т,м)); return в.map(х=>[х.с,х.к,х.репліки.filter(r=>r[1]!=='екран')]);
