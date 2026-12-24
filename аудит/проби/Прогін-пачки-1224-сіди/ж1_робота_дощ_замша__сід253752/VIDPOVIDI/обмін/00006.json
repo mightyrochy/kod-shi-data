@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is going to work. She is getting to work on foot. It will rain all day. She will wear her suede boots.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"boots\"], \"material\": [\"suede\"]}, \"name\": \"замшеві чоботи\", \"shop\": \"unknown\", \"color\": \"unknown\", \"owned\": true, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"cool\", \"source\": \"форма\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"rain\", \"source\": \"її_слова\"}, \"formality\": {\"value\": \"neat\", \"source\": \"вивела\"}, \"movement\": {\"value\": \"walk\", \"source\": \"вивела\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"formality_range\": {\"value\": \"neat\", \"source\": \"код\", \"from\": [\"formality\", \"occasion\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"10 to below 18 C\", \"formality_branch\": {\"value\": \"business\", \"source\": \"вивела\"}, \"stages\": [], \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Trench coat: straight, softly belted, just below the knee, deep navy (#1F2A44), water-repellent cotton blend with a hood\\nFine-knit sweater: slim but not tight, crew neck, hip length, soft ivory (#EFE8DA), merino wool\\nBlazer: single-breasted, lightly structured, hip length, charcoal (#3A3D42), wool blend\\nTrousers: straight leg, mid-rise, ending at the ankle so the hems stay clear of puddles, charcoal (#3A3D42), wool blend\\nBoots: your suede boots, in their own color, suede, treated with a water-repellent suede spray before you leave\\nBag: structured shoulder bag with a zip top, medium size, dark burgundy (#5A1F2B), coated leather\\nUmbrella: compact, windproof frame, dark burgundy (#5A1F2B), water-repellent polyester\\nEarrings: small hoops, close to the ear, silver tone (#C0C0C0), polished metal\\n\\nThe charcoal blazer and trousers read as one polished line for work, while the ivory knit brightens the area near your face. The hooded trench and umbrella keep you covered on the walk, and the ankle-length hems won't soak up water or rub wet against your boots. Deep, calm colors leave room for your boots whatever their shade, and the burgundy adds a warm accent on a grey winter day. Spray the suede ahead of time and let it dry fully, and if you can, keep a spare pair of shoes at work in case the boots get soaked.\"}],\"usage\":{\"input_tokens\":2189,\"output_tokens\":820},\"stop_reason\":\"end_turn\"}",
+  "секунд": 7.42
+ }
+}
