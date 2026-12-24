@@ -434,16 +434,26 @@ _п0 = json.loads(_ПРМ.промпт([{"слот": "взуття", "назва
        and _з(_п0, "завдання", "правила")[0].startswith("Change only the clothes")
        and not any(_re_п1.search(r"\b(do not|don't|never)\b", р, _re_п1.IGNORECASE) for р in _з(_п0, "завдання", "правила")),
        str(_з(_п0, "завдання", "правила")))
-_п1 = json.loads(_ПРМ.промпт([{"слот": "низ", "назва": "спідниця", "власна": True}],
-                             [{"слот": "верх", "назва": "светр", "власна": True, "довжина_рівень": "литка"}],
-                             {"рівень": "помітний", "губи": "#B7343A"}, ["заправити"], повтор=True))
+_вид1 = {"kind": "jeans", "looks": "rise high", "ends_at": "ankle / floor", "colors": "mid-blue (base, main, medium)"}
+_п1 = json.loads(_ПРМ.промпт([{"слот": "низ", "назва": "сині джинси", "власна": True, "для_примірки": _вид1}],
+                             [{"слот": "верх", "назва": "светр", "власна": True, "для_примірки": _вид1},
+                              {"слот": "сумка", "назва": "Сумка", "деталі": "пласка", "hex": "#aa0000"}],
+                             {"рівень": "помітний", "губи": "#B7343A"}, ["заправити"], повтор=True, обличчя=True))
 звірка("приміряння: макіяж — другий стан команди (одяг і макіяж, риси обличчя лишаються), губи hex",
        _п1["makeup"] == {"level": "noticeable", "lips_hex": "#b7343a"}
        and _з(_п1, "завдання", "правила")[0].startswith("Change the clothes and the makeup")
        and "facial features" in _з(_п1, "завдання", "правила")[0], str(_п1["makeup"]))
-звірка("приміряння: фото речей — з № 2; її річ позначено й рядок «hers» один; повтор — полем",
-       _п1["item_photos"][0]["photo"] == 2 and _п1["item_photos"][0]["hers"] is True
-       and _п1["items_without_photo"][0]["length"] == "midi"
+звірка("приміряння: обличчя — фото 2, речі — з № 3, без нього — з № 2",
+       _п1["face_photo"] == 2 and _п1["item_photos"][0]["photo"] == 3 and _п0["item_photos"][0]["photo"] == 2
+       and "face_photo" not in _п0, str(_п1["item_photos"]))
+звірка("приміряння: колір словом — лише речі без фото, і назви з кольором поруч із фото нема; край — окремо",
+       _п1["item_photos"][0] == {"photo": 3, "kind": "jeans", "looks": "rise high", "ends_at": "ankle / floor", "hers": True}
+       and _п1["items_without_photo"][0]["colors"] == _вид1["colors"], str(_п1["item_photos"]))
+звірка("приміряння: річ без запису — назва, деталі й hex, без «unknown» замість кольору",
+       _п1["items_without_photo"][1] == {"slot": "bag", "name": "Сумка", "details": "пласка", "color_hex": "#aa0000"}
+       and _п0["item_photos"][0] == {"photo": 2, "slot": "shoes", "name": "Чоботи"}, str(_п1["items_without_photo"]))
+звірка("приміряння: її річ позначено й рядок «hers» один; повтор — полем",
+       _п1["item_photos"][0]["hers"] is True
        and sum(1 for р in _з(_п1, "завдання", "вхід") if р.startswith('"hers"')) == 1
        and "previous_picture" in _п1 and _п1["how_to_wear"] == ["заправити"], str(_з(_п1, "завдання", "вхід")))
 _п2 = json.loads(_ПРМ.промпт([], [{"слот": "сукня", "назва": "сукня"}], {"рівень": "невідомо"}))
