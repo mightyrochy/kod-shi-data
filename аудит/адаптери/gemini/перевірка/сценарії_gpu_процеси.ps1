@@ -75,8 +75,8 @@ Scenario 'б модель LM Studio' {
     foreach ($d in @($work, "$work/state", "$work/slots", "$tmp/cblanes")) { [void][IO.Directory]::CreateDirectory($d) }
     $script:StateDir = "$work/state"; $script:SlotDir = "$work/slots"
     $script:Limits = @{ slots = @{ claude = 2 }; source = 'код'; claude_laptop = @() }
-    $mk = { param($slug, $cond) $n = "gemini-queue/$slug/cc-claude-sonnet-5-5-medium/1/$cond"
-        [pscustomobject]@{ Valid = $true; Lane = 'claude'; Ref = $n; Name = $n; Slug = $slug; Model = 'cc-claude-sonnet-5-5-medium'; Sha = 'a' * 40
+    $mk = { param($slug, $cond) $n = "gemini-queue/$slug/cc-claude-sonnet-5-6-medium/1/$cond"
+        [pscustomobject]@{ Valid = $true; Lane = 'claude'; Ref = $n; Name = $n; Slug = $slug; Model = 'cc-claude-sonnet-5-6-medium'; Sha = 'a' * 40
             Time = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds(); Gpu = $true; Prio = 2; Deadline = ''; N = '1'; Cond = $cond; Seen = 0 } }
     $script:Marker = & $mk 'п' 'p2-gpu'
     function Get-Markers { @($script:Marker) }
@@ -116,7 +116,7 @@ Scenario 'в сесія GPU' {
         [pscustomobject]@{ status = 'unloaded' } }
     function Write-Log([string]$Text, [switch]$Required) { [void]$script:Logged.Add($Text) }
     function Test-LockFree { $true }
-    $job = { param($id, $slug) [pscustomobject]@{ id = $id; name = "gemini-queue/$slug/cc-claude-sonnet-5-5-medium/1/gpu" } }
+    $job = { param($id, $slug) [pscustomobject]@{ id = $id; name = "gemini-queue/$slug/cc-claude-sonnet-5-6-medium/1/gpu" } }
     $a = & $job 'v-a' 'Б.1-серія-1'; $b = & $job 'v-b' 'Б.1-серія-2'; $c = & $job 'v-c' 'автоживий'
     $session = Join-Path $LaneDir 'gpu-models.json'
     $leases = { @((Read-GpuSession).Leases | Where-Object { -not $_.done } | ForEach-Object { $_.run }) -join ',' }
@@ -206,11 +206,11 @@ Scenario 'г воркер' {
     $script:Ran = 0
     function Invoke-Task { $script:Ran++ }
     $limits = [pscustomobject]@{ slots = [pscustomobject]@{ claude = 2 }; source = 'код' }
-    $script:Job = [pscustomobject]@{ id = 'g-1'; slot = 'claude-1'; ref = 'gemini-queue/г/cc-claude-sonnet-5-5-medium/1/gpu'; name = 'gemini-queue/г/cc-claude-sonnet-5-5-medium/1/gpu'
-        sha = 'b' * 40; time = 0; slug = 'г'; model = 'cc-claude-sonnet-5-5-medium'; n = '1'; cond = 'gpu'; claude = 'claude-sonnet-5-5'; effort = 'medium'
+    $script:Job = [pscustomobject]@{ id = 'g-1'; slot = 'claude-1'; ref = 'gemini-queue/г/cc-claude-sonnet-5-6-medium/1/gpu'; name = 'gemini-queue/г/cc-claude-sonnet-5-6-medium/1/gpu'
+        sha = 'b' * 40; time = 0; slug = 'г'; model = 'cc-claude-sonnet-5-6-medium'; n = '1'; cond = 'gpu'; claude = 'claude-sonnet-5-6'; effort = 'medium'
         gpu = $true; prio = 5; limits = $limits }
     # Інший GPU-наряд (інший процес чи обліковий запис) живий, хоч моделі на карту не клав: воркер лишає наряд у черзі.
-    $other = [pscustomobject]@{ id = 'g-0'; name = 'gemini-queue/проба-локальних-моделей/cc-claude-sonnet-5-5-medium/1/gpu' }
+    $other = [pscustomobject]@{ id = 'g-0'; name = 'gemini-queue/проба-локальних-моделей/cc-claude-sonnet-5-6-medium/1/gpu' }
     $otherWhy = Enter-GpuLease $other; $otherLease = $script:GpuLease
     $code = Invoke-Worker
     $left = @((Read-GpuSession).Leases | Where-Object { -not $_.done } | ForEach-Object { $_.run }) -join ','
@@ -281,8 +281,8 @@ Scenario 'є позначки без старту' {
     $script:Logged = New-Object System.Collections.ArrayList
     function Write-Log([string]$Text) { [void]$script:Logged.Add($Text) }
     $skip = Join-Path $work 'skipped.json'
-    $a = [pscustomobject]@{ Name = 'gemini-queue/автоживий-173ba2da/cc-claude-sonnet-5-5-medium/1/p2-gpu' }
-    $b = [pscustomobject]@{ Name = 'gemini-queue/Е2-вікно-переповнення/cc-claude-sonnet-5-5-medium/1/p3-gpu' }
+    $a = [pscustomobject]@{ Name = 'gemini-queue/автоживий-173ba2da/cc-claude-sonnet-5-6-medium/1/p2-gpu' }
+    $b = [pscustomobject]@{ Name = 'gemini-queue/Е2-вікно-переповнення/cc-claude-sonnet-5-6-medium/1/p3-gpu' }
     Add-Skip $a 'GPU: вільно 2000 з потрібних 8925 MiB'; Add-Skip $b 'GPU: вільно 2000 з потрібних 8925 MiB'; Save-Skips $skip
     $rows = @(Read-NoteRows $skip @('marker', 'since', 'why'))
     $full = @($rows | Where-Object { $_[0] -like 'gemini-queue/*' -and $_[1] -ne '' -and $_[2] -like 'GPU:*' })

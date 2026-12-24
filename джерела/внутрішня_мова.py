@@ -3847,8 +3847,6 @@ _ОПИСИ_КЛІТИНОК = {
                               "the edge of a necklace does not coincide with the edge of the neckline (K-JEW-01)"),
     "price_per_combinations": ("ціна речі виправдана кількістю поєднань із нею",
                                "the price is divided by the combinations the item enters (K-PRC-01)"),
-    "repairable_shoes": ("взуття можна ремонтувати й довше носити",
-                         "repairability lengthens the price denominator of the shoes (K-PRC-02)"),
     "glasses_in_chroma": ("колір оправи врівноважений іншими кольорами образу",
                           "glasses frames count in the chroma budget as a permanent colour near the face "
                           "(K-FCE-04)"),
@@ -3876,7 +3874,7 @@ _ОПИСИ_КЛІТИНОК = {
     "P2": "colours_in_her_pairings", "P3": "print_dominant_hers", "P4": "off_palette_has_carrier",
     "P5": "grey_hair_eyes_lead", "P7": "face_colour_eye_side",
     "P8": "scheme_chosen", "P9": "soft_palette_drama_by_lightness", "A5": "necklace_off_neckline",
-    "A7": "price_per_combinations", "A8": "repairable_shoes",
+    "A7": "price_per_combinations",
     "A10": "glasses_in_chroma", "A11": "jewelry_kind_asked", "A12": "accent_surfaces_differ",
     "A13": "weather_withstood", "A14": "metal_is_surface"}
 _спільні = set(ПУНКТИ_ЧЕКЛІСТА) & set(ЗАЯВИ)

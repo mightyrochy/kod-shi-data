@@ -67,13 +67,13 @@ $admit = {
     param([string]$Id, [string]$Slug, [string]$Slot, [bool]$WithDir = $true)
     $dir = $(if ($WithDir) { Join-Path $script:RunRoot $Id } else { '' })
     if ($dir) { [void][IO.Directory]::CreateDirectory($dir) }
-    $job = [pscustomobject]@{ id = $Id; dir = $dir; slot = $Slot; slug = $Slug; gpu = $true; name = "gemini-queue/$Slug/cc-claude-sonnet-5-5-medium/1/p2-gpu" }
+    $job = [pscustomobject]@{ id = $Id; dir = $dir; slot = $Slot; slug = $Slug; gpu = $true; name = "gemini-queue/$Slug/cc-claude-sonnet-5-6-medium/1/p2-gpu" }
     $why = Enter-GpuLease $job
     $lock = $null
     if (-not $why) {
         $lock = Open-Lock (Join-Path $script:SlotDir "$Slot.lock")
         Write-FileAtomic (Join-Path $script:SlotDir "$Slot.json") (([ordered]@{ slot = $Slot; lane = 'claude'; marker = $job.name; slug = $Slug
-                    model = 'claude-sonnet-5-5 medium'; since = '2026-11-18T05:17:00Z'; gpu = $true; prio = 2; pid = $PID; copy = '' }) | ConvertTo-Json -Compress)
+                    model = 'claude-sonnet-5-6 medium'; since = '2026-11-18T05:17:00Z'; gpu = $true; prio = 2; pid = $PID; copy = '' }) | ConvertTo-Json -Compress)
     }
     [pscustomobject]@{ Job = $job; Why = $why; Lease = $script:GpuLease; SlotLock = $lock }
 }
@@ -186,7 +186,7 @@ Scenario 'д кінець агента' {
     function Invoke-Claude { [void]$script:Seen.Add("агент: оренда=$($null -ne $script:GpuLease) слот-gpu=$(& $slotGpu 'claude-1')"); [pscustomobject]@{ Kind = 'STALL' } }
     function Complete-Task { [void]$script:Seen.Add("кінець: оренда=$($null -ne $script:GpuLease) слот-gpu=$(& $slotGpu 'claude-1') ворота=«$(Get-GpuBusyReason)»") }
     $runDir = Join-Path $script:RunRoot 'f-a'; [void][IO.Directory]::CreateDirectory($runDir)
-    $M = [pscustomobject]@{ Name = $a.Job.name; Slug = 'Річ-кадр-варіант-кадри'; Claude = 'claude-sonnet-5-5'; Effort = '' }
+    $M = [pscustomobject]@{ Name = $a.Job.name; Slug = 'Річ-кадр-варіант-кадри'; Claude = 'claude-sonnet-5-6'; Effort = '' }
     Invoke-ClaudeTask $M $a.Job 'claude' 'текст' '' $runDir 'стан' 'копія'
     $seen = $script:Seen -join ' | '
     Check "д під час агента оренда тримається, після нього — відпущена до кінця наряду, ворота вільні: $seen" ($script:Seen.Count -eq 2 -and $script:Seen[0] -ceq 'агент: оренда=True слот-gpu=True' -and $script:Seen[1] -ceq 'кінець: оренда=False слот-gpu=False ворота=«»')

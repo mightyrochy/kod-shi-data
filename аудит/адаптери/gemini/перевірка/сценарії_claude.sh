@@ -4,7 +4,7 @@
 # на ноутбуці Git Bash + `PWSH=powershell`); git, Python 3 (python3, інакше python). Код 1, якщо хоч одна перевірка ✗.
 # Тека прогону — ${TMPDIR:-/tmp}/claude-run/<випадок>. Шляхи й заглушки на Windows — спільне `середовище.sh` (wp, stub).
 H=$(cd "$(dirname "$0")" && pwd); . "$H/середовище.sh"; PW="${PWSH:-pwsh}"; SRC=$(cd "$H/.." && pwd); auth_hosts_local
-SLUG='проба-рушія-claude'; M=cc-claude-sonnet-5-5-medium; BAD=0
+SLUG='проба-рушія-claude'; M=cc-claude-sonnet-5-6-medium; BAD=0
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@x GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@x
 # errors='replace': локалізований рядок tasklist про живий процес — не UTF-8; без нього помічник падав і казав «мертвий».
 alive() { $PY -c "import os, subprocess, sys
@@ -54,7 +54,7 @@ echo "=== К1 ГОТОВО: модель і зусилля дослівно, aut
 setup k1; mark "$SLUG/$M/1"; cr
 SHA=$(git -C "$W/origin.git" rev-parse "refs/heads/claude/$SLUG" 2>/dev/null)
 chk "рядок ГОТОВО claude/<наряд> <SHA origin> МОДЕЛЬ $M" '[ -n "$SHA" ] && [ "$(lines)" = "GEMINI ОБГОРТКА: ГОТОВО claude/$SLUG $SHA МОДЕЛЬ $M" ]'
-chk "argv: -p --model claude-sonnet-5-5 --effort medium --permission-mode auto stream-json" '[ "$(argv)" = "-p --model claude-sonnet-5-5 --effort medium --permission-mode auto --output-format stream-json --verbose" ]'
+chk "argv: -p --model claude-sonnet-5-6 --effort medium --permission-mode auto stream-json" '[ "$(argv)" = "-p --model claude-sonnet-5-6 --effort medium --permission-mode auto --output-format stream-json --verbose" ]'
 chk "claude -p запущено зі змінною CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0 (є: $(bgc))" '[ "$(bgc)" = 0 ]'
 chk "claude -p запущено з BASH_MAX_TIMEOUT_MS=2147483647: явний timeout Bash понад 10 хв не обрізається (є: $(bmx))" '[ "$(bmx)" = 2147483647 ]'
 chk "промпт: НОУТБУК.md, наряд дослівно, вимикає лише обгортка, без «Продовжуй»" 'P=$(prompt); [[ "$P" == *"аудит/НОУТБУК.md"* && "$P" == *"Підніми й зупини LM Studio."* && "$P" == *"вимикає лише обгортка за позначкою"* && "$P" != *"Продовжуй"* && "$P" != *"запускач —"* ]]'
@@ -80,7 +80,7 @@ code k3e die "$M" EXIT
 code k3e2 network "$M" NETWORK_WAIT
 code k3f hang "$M" HANG
 chk "завислий claude зупинено" '[ -e "$W/cc.log.pid" ] && ! alive "$W/cc.log.pid"'
-code k3g effort cc-claude-sonnet-5-5-ultra EFFORT_INVALID
+code k3g effort cc-claude-sonnet-5-6-ultra EFFORT_INVALID
 code k3h auth "$M" AUTH
 code k3i quota "$M" QUOTA0_CLAUDE_M10
 chk "ліміт: позначка чекає скидання (WAIT), спроба не спалена" 'grep -q "^WAIT " "$W"/cr/state/*.txt'

@@ -109,14 +109,14 @@ const пнг = байтів => {
   вихідні.length = 0;
   в = await М.fetch(new Request("https://w.workers.dev/", {method:"POST",
       headers:{"content-type":"application/json", "Origin":"https://mightyrochy.github.io", "x-lyusterko-token":"tok-a1"},
-      body:JSON.stringify({model:"claude-sonnet-5-5", messages:[{role:"user", content:"x"}]})}), {...env, CLAUDE_EFFORT:"as-is"});
+      body:JSON.stringify({model:"claude-sonnet-5-6", messages:[{role:"user", content:"x"}]})}), {...env, CLAUDE_EFFORT:"as-is"});
   тест("CLAUDE_EFFORT=as-is → поля effort нема, x-thinking=as-is; стеля без max_tokens сторінки — 4000 + запас",
        в.status === 200 && !("output_config" in вихідні[0].body) && вихідні[0].body.max_tokens === 16000
        && в.headers.get("x-thinking") === "as-is", [вихідні[0].body, в.headers.get("x-thinking")]);
   вихідні.length = 0;
   в = await М.fetch(new Request("https://w.workers.dev/", {method:"POST",
       headers:{"content-type":"application/json", "Origin":"https://mightyrochy.github.io", "x-lyusterko-token":"tok-a1"},
-      body:JSON.stringify({model:"claude-sonnet-5-5", messages:[{role:"user", content:"x"}]})}), {...env, CLAUDE_EFFORT:"medium", GEMINI_THINKING:"high"});
+      body:JSON.stringify({model:"claude-sonnet-5-6", messages:[{role:"user", content:"x"}]})}), {...env, CLAUDE_EFFORT:"medium", GEMINI_THINKING:"high"});
   тест("CLAUDE_EFFORT=medium → effort medium; змінна Gemini маршрут claude не чіпає",
        вихідні[0].body.output_config && вихідні[0].body.output_config.effort === "medium", вихідні[0].body);
   {
@@ -136,14 +136,14 @@ const пнг = байтів => {
     відповідач = () => new Response(JSON.stringify({type:"error", error:{type:"invalid_request_error",
         message:"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."}}), {status:400});
     вихідні.length = 0;
-    в = await зап({model:"claude-sonnet-5-5", temperature:0, messages:[{role:"user", content:"x"}]});
+    в = await зап({model:"claude-sonnet-5-6", temperature:0, messages:[{role:"user", content:"x"}]});
     const тк = await в.clone().json().catch(() => ({}));
     тест("кредити скінчились → 402 credits_exhausted, один виклик (каскад і температура не крутяться)",
          в.status === 402 && (тк.error || {}).type === "credits_exhausted" && вихідні.length === 1
          && /credit balance is too low/.test((тк.error || {}).message || ""),
          [в.status, тк, вихідні.length]);
     відповідач = () => new Response(JSON.stringify({type:"error", error:{type:"billing_error", message:"billing issue"}}), {status:402});
-    в = await зап({model:"claude-sonnet-5-5", messages:[{role:"user", content:"x"}]});
+    в = await зап({model:"claude-sonnet-5-6", messages:[{role:"user", content:"x"}]});
     тест("402 billing_error → теж credits_exhausted",
          в.status === 402 && ((await в.clone().json()).error || {}).type === "credits_exhausted", в.status);
     відповідач = () => new Response(JSON.stringify({type:"error", error:{message:"credit balance is too low"}}), {status:400});
@@ -785,7 +785,7 @@ const пнг = байтів => {
       for (let і = 0; і < N; і++){
         виклики.push(М.fetch(new Request("https://w.workers.dev/", {method:"POST",
           headers:{"content-type":"application/json", "Origin":env.ALLOWED_ORIGINS, "x-lyusterko-token":"tok-b2"},
-          body:JSON.stringify({model:"claude-sonnet-5-5", messages:[{role:"user", content:[{type:"text", text:"x"},
+          body:JSON.stringify({model:"claude-sonnet-5-6", messages:[{role:"user", content:[{type:"text", text:"x"},
             {type:"image", source:{type:"url", url:"https://slow.example/" + і + ".png"}}]}]})}), env8));
         await пауза(60);
       }
