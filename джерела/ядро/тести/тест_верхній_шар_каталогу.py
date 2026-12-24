@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import TestCase
 
-from ядро import картка, запит, під_день
+from ядро import картка, запит, під_день, факти_речі
 from ядро.величини import тепло, шар_під_шаром
 from ядро.поняття import Ситуація, Факт
 from ядро.правила_речі import ЧАСТИНИ
@@ -143,7 +143,10 @@ class ШарПідШаром(TestCase):
 class НосокНаКартці(TestCase):
     def test_форма_носка_є_фактом_вигляду(self):
         """K-SHO-12: пояснити вибір пари носком можна лише тоді, коли картка бачить його в записі."""
-        for назва, слово in (("гострий носок", "гострий"), ("хустка", "unknown")):
-            with self.subTest(назва):
-                self.assertIn(слово, запит._ознаки_коду(РЕЧІ[назва])["toe"])
+        for рядки, слово in (("place shoes | kind pumps | shoe toe shape pointed", "гострий"),
+                             ("place shoes | kind pumps | shoe toe shape ?", None),
+                             ("place scarf | kind square scarf", None)):
+            with self.subTest(рядки):
+                вигляд = факти_речі.для_картки(прочитати(рядки, РЕДАКЦІЯ), погода=False)[1]
+                self.assertEqual(вигляд.get("toe"), слово)
         self.assertIn("toe", запит.ПОЛЯ_ВИГЛЯДУ)
