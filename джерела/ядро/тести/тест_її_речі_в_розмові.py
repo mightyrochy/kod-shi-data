@@ -170,8 +170,22 @@ class АргументБезПереліку(unittest.TestCase):
         self.assertNotIn("screen_items", є)
         self.assertIn("ids from her_things", рядок)
 
-    def test_обов_язковий_аргумент_лишається(self):
-        self.assertIn("item", self._аргументи({}, "change_look")[0])
+    def test_інструмента_без_жодного_ід_модель_не_бачить(self):
+        """Нема її речей — нема чого позначати: інструмент, чий обов'язковий ід узяти нізвідки, не стоїть ні в переліку, ні
+        в схемі. Є бодай одна річ чи перелік не прочитався — інструмент на місці, а решта переліку та сама."""
+        def бачить(екран):
+            д = conversation_tools.для_ядра(екран)
+            рядки = [р[2:].split(":")[0] for р in д["перелік"]]
+            self.assertEqual(рядки, д["схема"]["properties"]["name"]["enum"])
+            self.assertEqual(рядки, [г["properties"]["name"]["const"] for г in д["схема"]["oneOf"]])
+            return set(рядки)
+
+        порожньо = бачить({})
+        self.assertEqual(set(conversation_tools.ІНСТРУМЕНТИ) - порожньо,
+                         {"open_screen", "rack_action", "open_scenario", "delete_scenario", "switch_profile", "change_look",
+                          "mark_her_thing"})
+        self.assertEqual(бачить({"гардероб": [{"ід": "w1", "name": "чоботи"}]}) - порожньо, {"mark_her_thing"})
+        self.assertEqual(бачить({"збережені": "saved_cases_unreadable"}) - порожньо, {"open_scenario", "delete_scenario"})
 
 
 if __name__ == "__main__":
