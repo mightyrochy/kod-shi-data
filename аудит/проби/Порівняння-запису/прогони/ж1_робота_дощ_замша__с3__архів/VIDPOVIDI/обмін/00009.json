@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Fine-knit sweater, relaxed straight cut with a crew neck, hip length, warm ivory (#EDE6D6), merino wool\\nTrousers, straight leg with a pressed crease, ankle length ending at the top of the boots, deep navy (#1F2A44), water-repellent stretch twill\\nTrench coat, single-breasted with a belt and storm flap, knee length, stone beige (#B7A78F), waterproof cotton-blend gabardine\\nYour suede boots, ankle cut with a low block heel and grippy sole if yours have them, ankle length, shown here as chocolate brown (#4A3026), suede treated with a water-repellent spray\\nCrew socks, close fit, mid-calf length, deep navy (#1F2A44), merino blend\\nStructured shoulder bag, zip top, medium size with a short-to-medium strap, chocolate brown (#4A3026), water-resistant coated leather\\nUmbrella, windproof with a curved handle, full length, deep navy (#1F2A44), water-repellent polyester\\n\\nThis outfit looks polished for work while standing up to a rainy walk. The knee-length trench keeps you dry, and the light merino layer gives warmth without bulk indoors. Ankle-length trousers stay clear of puddles and won't drip onto the suede, so spray your boots before you leave and let them dry naturally, away from direct heat. Ivory, navy, stone and brown make a calm, coordinated palette, and if your boots are another shade, match the bag to them.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"теплий молочний тонкий светр\\\",\\\"details\\\":\\\"вільний прямий крій, круглий виріз, довжина до стегон, меринос\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#EDE6D6\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-сині прямі штани\\\",\\\"details\\\":\\\"прямі зі стрілкою, довжина до щиколотки біля верху черевиків, водовідштовхувальний стрейчевий твіл\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"бежевий тренч\\\",\\\"details\\\":\\\"однобортний, з поясом і штормовим клапаном, довжина до колін, водонепроникний бавовняний габардин\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#B7A78F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"шоколадні замшеві черевики\\\",\\\"details\\\":\\\"довжина до щиколотки, низький блочний каблук, замша з водовідштовхувальним спреєм\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#4A3026\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-сині шкарпетки\\\",\\\"details\\\":\\\"облягають ногу, довжина до середини литки, суміш із мериносом\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"шоколадна структурована сумка на плече\\\",\\\"details\\\":\\\"на блискавці, середнього розміру, з коротким або середнім ременем, водостійка шкіра з покриттям\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#4A3026\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-синя парасоля\\\",\\\"details\\\":\\\"вітростійка, з вигнутою ручкою, повнорозмірна, водовідштовхувальний поліестер\\\",\\\"slot\\\":\\\"accessory\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2295,\"output_tokens\":591},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.433
+ }
+}
