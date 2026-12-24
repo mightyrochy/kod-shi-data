@@ -959,6 +959,8 @@
   const nativeWorn=id=>!!shownRack()?.wornCards?.includes(id);
   // Фото речі гардероба за її адресою: в образі ядра стоїть лише адреса.
   const ownImage=id=>shownRack()?.closet.find(p=>p.id===id&&wardrobeId(p))?.image||'';
+  // Фото будь-якої речі гардероба, і своєї, і з каталогу: оцінка радить річ за адресою.
+  const closetImage=id=>imageUrl(shownRack()?.closet.find(p=>p.id===id)?.image)||'';
   /* Гардероб для добору образів (`річ_гардероба.для_добору`): своя річ — записом без зображення, річ каталогу з позначкою
      «Маю цю річ» — ідом, коли під ним той самий товар. Котра придатна, вирішує ядро. */
   async function wardrobe(){
@@ -1166,7 +1168,7 @@
     }
     return result;
   }
-  window.Rack={found,showFound,leaveReplacement,manualLooks,openManual,purpose:()=>picker,resetScreen,ownThings,markThing,chatActions,runAction,library,repaintArtwork,wardrobe,ownImage,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
+  window.Rack={found,showFound,leaveReplacement,manualLooks,openManual,purpose:()=>picker,resetScreen,ownThings,markThing,chatActions,runAction,library,repaintArtwork,wardrobe,ownImage,closetImage,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
   MirrorOwnRecord.start({profile:R.activeProfile,ready:R.modelReady,own:wardrobeId,show:showRecords,named:nameFromRecord,
     read:p=>storage(p).then(d=>takeRecords(p,d)),write:(p,edit)=>storage(p,edit,true).then(d=>takeRecords(p,d))});
 

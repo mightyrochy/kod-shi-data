@@ -1035,10 +1035,10 @@ _ЧОМУ = {
     "look_retelling": "речення text про вигляд речі (%s) лише переказує його: скажи, чому ці речі для неї й цього "
                       "дня, а факти вигляду лишай для advice і для її мети силуету",
     "answer_missing": "в answer потрібна відповідь їй про цей образ",
-    "works_missing": "works порожній, а вдале підтверджено (%s): скажи хоч одне речення на такому факті",
-    "works_support": "речення works з about %s не стоїть на підтвердженому вдалому або називає речі поза його items",
-    "change_not_verified": "речення change з about %s не спирається на перевірену заміну стану verified_change",
-    "change_missing": "verdict wear_with_change потребує в change речення про перевірену заміну (%s) або іншого verdict",
+    "works_missing": "works порожній, а вдале підтверджено (%s): скажи, що в цьому образі вдало",
+    "works_support": "речення works з about %s не називає вдягненої речі або називає ту, якої на ній нема",
+    "change_not_verified": "речення change з about %s не каже номера зміни стану verified_change і називає річ, якої на ній нема",
+    "change_missing": "verdict wear_with_change потребує в change речення про одну зміну або іншого verdict",
     "contradicts_gate": "verdict wear_as_is суперечить знахідці (%s)",
     "verdict_outside_list": "verdict — лише один із кодів answer_schema",
     "silhouette_support_missing": "її мірки чи мету (%s) кажи в реченні про крій чи край речі: додай у тому самому "
