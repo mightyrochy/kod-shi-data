@@ -5,6 +5,7 @@ from pathlib import Path
 
 from ядро import знання, картка, пул, річ, розбір, суд
 from ядро.поняття import Збій, Ситуація
+from ядро.тести.записи_проб import збережений
 from ядро.тести.тест_н2 import _збір
 
 
@@ -82,8 +83,9 @@ class ЧеклістАксесуарів(unittest.TestCase):
                           "accessories.tights_link", "accessories.glove_sleeve_length"} & set(чекліст))
 
     def test_вид_оправи_читається_записом(self):
-        речі = tuple(річ.читати(self._зі_запису(ід)) for ід in
-                     ("ж53-eb51032b81c884853cb7@nyni.shop", "ж53-efd19870990d765bccac@gepur.com"))
+        речі = tuple(річ.читати({**self._зі_запису(ід), "запис": збережений(f"місце {вид} | вид {вид}")})
+                     for ід, вид in (("ж53-eb51032b81c884853cb7@nyni.shop", "рукавички"),
+                                     ("ж53-efd19870990d765bccac@gepur.com", "окуляри")))
         стани = знання.стан_правил(self.день, речі, {})
         пункти = знання.стани_чекліста(self.день, речі, {}, стани)
         self.assertEqual(пункти["accessories.glasses_in_chroma"],
