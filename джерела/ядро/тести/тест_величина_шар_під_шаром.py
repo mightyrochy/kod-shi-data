@@ -46,6 +46,22 @@ class Припуск(TestCase):
         self.assertEqual(self._під("straight"), (False, "немає_входу"))
         self.assertEqual(self._під(fit="top loose; waist fitted"), (False, "немає_входу"))
 
+    def test_на_межі_відповідає_запис_шару(self):
+        """K-OUT-06: де таблиця припусків сперечається, шар сам каже, що вміщає: светр — усе; топ — ні грубого, ні
+        об'ємного; незастебнуте лишається за полами."""
+        for вміщає, посадка, товщина, очікуємо in (
+                ("chunky sweater", "voluminous", "thick", (False, "суджено")),
+                ("thin top", "voluminous", "medium", (True, "суджено")),
+                ("thin top", "loose", "thick", (True, "суджено")),
+                ("thin top", "straight", "thin", (False, "суджено")),
+                ("only a tank or cami", "loose", "thin", (True, "суджено")),
+                ("thin top", "loose", "medium", (False, "немає_входу"))):
+            with self.subTest(вміщає=вміщає, посадка=посадка, товщина=товщина):
+                речі = [_пальто(fit="top straight; waist straight" if посадка != "straight" else "top fitted; waist fitted",
+                                fits_under=вміщає), _верх(fit=f"top {посадка}", thickness=товщина)]
+                заяви, стани = _заяви(речі)
+                self.assertEqual(("outer_will_not_fit_over_bulky" in заяви, стани["K-OUT-06"]["стан"]), очікуємо)
+
     def test_розстібнуте_не_судимо(self):
         """K-OUT-36: припуск потрібен лише зведеним полам. Однобортне поза холодом носять відкритим, двобортне — ні."""
         self.assertEqual(self._під(як={"unbuttoned": "yes"}), (False, "суджено"))
@@ -148,6 +164,7 @@ class Обсяг(TestCase):
         """Вужчий низ, коротший шар, відкрита нога, названа лінія — об'єм уже врівноважено."""
         for назва, дані in (("вужчий низ", dict(низ={"fit": "hips straight", "toward_hem": "even"})),
                             ("короткий шар", dict(hem="waist")),
+                            ("до стегон — теж короткий", dict(hem="hip bones / widest hips")),
                             ("ногу видно", dict(низ={"kind": "skirt", "hem": "above knee"})),
                             ("низ сховано", dict(hem="floor")),
                             ("лінію названо", dict(як={"п": {"visible_line": "defined_waist"}}))):
@@ -164,7 +181,7 @@ class Обсяг(TestCase):
 
     def test_непевне_лишається_невідомим(self):
         пояс = _річ("я", "пояс", kind="belt")
-        for назва, дані in (("край на стегнах", dict(hem="widest hips")),
+        for назва, дані in (("край невідомий", dict(hem="")),
                             ("низ без крою", dict(низ={"fit": "", "toward_hem": ""})),
                             ("пояс без слова", dict(ще=(пояс,))), ("відкрите над прилеглим верхом", dict(смуга="cool"))):
             with self.subTest(назва):

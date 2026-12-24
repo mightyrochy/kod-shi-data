@@ -185,6 +185,8 @@ class СловаХолоду(unittest.TestCase):
         """K-OUT-01 — у K-WEA-02: у мороз довжину пальта вирішує тепло."""
         слово, = (п["rule"] for п in слова_правил.для("складання", _день("frost"), (self.ПАЛЬТО,)) if п["id"] == "K-WEA-02")
         self.assertIn("Warmth, not proportion, sets the coat's length", слово)
+        # Шапка — не в кожен мороз (#5652): її кличе довгий час надворі або сам образ.
+        self.assertIn("Add a hat, warm scarf or gloves where she spends real time outdoors, or where they make the look", слово)
         self.assertNotIn("K-WEA-02", _коди(_день("frost"), _річ("верх")))
         self.assertNotIn("K-WEA-02", _коди(_день("cool"), self.ПАЛЬТО))
 
@@ -203,6 +205,29 @@ class СловаХолоду(unittest.TestCase):
         self.assertNotIn("K-OUT-24", _коди(_день("frost"), дублянка))
         self.assertNotIn("K-OUT-24", _коди(_день("warm", смуга_вітру="strong"), дублянка))
         self.assertNotIn("K-OUT-24", _коди(_день("frost", смуга_вітру="strong"), self.ПАЛЬТО), "вітер стримує шкіра")
+
+    def test_пальто_яке_продуває(self):
+        """K-OUT-24, інший бік: вітер крізь пальто названо позначкою і порадою; запис мовчить — мовчимо й ми."""
+        вітер = _день("cold", смуга_вітру="strong")
+        продуває, тримає = (_річ("верхній_шар", f"kind coat | warms well | wind {в}") for в in ("lets through", "protects"))
+        self.assertEqual(слова_правил.позначки(вітер, продуває), ["wind blows through"])
+        self.assertIn("K-OUT-24.through", _коди(вітер, продуває, вид="ремонт"))
+        self.assertNotIn("K-OUT-24.through", _коди(вітер, продуває))
+        for день, річ in ((вітер, тримає), (вітер, self.ПАЛЬТО), (_день("cold"), продуває), (_день("warm", смуга_вітру="strong"), продуває)):
+            with self.subTest(погода=день.погода, річ=річ.запис.рядки):
+                self.assertNotIn("wind blows through", слова_правил.позначки(день, річ))
+                self.assertNotIn("K-OUT-24.through", _коди(день, річ, вид="ремонт"))
+
+    def test_аксесуар_під_парасолею(self):
+        """K-WEA-08: шарф, капелюх і рукавички лишаються в доборі, тож у мокре стилістка каже, як їх вберегти."""
+        дощ, сухо = _день("cold", опади="rain"), _день("cold")
+        for слот in ("шарф", "головний_убір", "рукавички"):
+            псується, витримає = (_річ(слот, f"rain and snow {в}") for в in ("gets ruined", "withstands"))
+            with self.subTest(слот):
+                self.assertIn("K-WEA-08.wet", _коди(дощ, псується, вид="опис"))
+                self.assertNotIn("K-WEA-08.wet", _коди(дощ, витримає, вид="опис"))
+                self.assertNotIn("K-WEA-08.wet", _коди(сухо, псується, вид="опис"))
+        self.assertNotIn("K-WEA-08.wet", _коди(дощ, _річ("сумка", "rain and snow gets ruined"), вид="опис"))
 
     def test_обсяг_слів_погоди_звичайного_дня(self):
         з_погоди = {с.код for с in слова_правил.ЧАСТИНИ["погода"].СЛОВА}

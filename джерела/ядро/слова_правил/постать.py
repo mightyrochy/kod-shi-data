@@ -3,11 +3,13 @@
 на складеному — у `величини/`.
 
 Одне правило — одне слово. K-SIL-01 — разом із K-SIL-03 (лінія за об'єму обох половин; сам запис `visible_line` велить
-завдання, а суд бачить його відсутність). K-SIL-04, довша лінія, — із K-SIL-07, K-FIT-04, K-SHO-04 і т6 §3.1c. K-COL-08, її
-зона, — із K-MAT-06 і половиною K-BOD-02 про деталь деінде; решта K-BOD-02, K-BOD-05 і R-HELM-07 — як про це писати, тож
-лише там, де пишуть причину. K-SIL-09 у холод мовчить: верхній шар дня вже дає сукні третю річ (`величини/третя_річ`)."""
+завдання, а суд бачить його відсутність). K-SIL-04, довша лінія, — із K-SIL-07, K-FIT-04, K-SHO-04 і т6 §3.1c. K-COL-08,
+її зона, — із K-MAT-06 і половиною K-BOD-02 про деталь деінде; куди вона хоче, щоб дивились, каже K-COMP-02 (`нагода`);
+решта K-BOD-02, K-BOD-05 і R-HELM-07 — як про це писати, тож лише там, де пишуть причину. K-SIL-10 складене за речами:
+довжина й крій лише тих спідниць, що є. K-LEN-01 для речей без мірки крамниці знає тільки напрям: край на ній нижче чи
+вище, ніж на моделі. K-SIL-09 у холод мовчить: верхній шар дня вже дає сукні третю річ (`величини/третя_річ`)."""
 from ..величини.обсяг_силуету import об_ємні_місця
-from ..мірка_подолу import край_на_ній
+from ..мірка_подолу import край_на_ній, проти_моделі
 from ..місце_речі import за_записом
 from ..пам_запиту import раз
 from ..питання_речі import ШКАЛА
@@ -45,11 +47,31 @@ def _смуги(запис):
     return є_пункт(запис.рисунки, "stripe")
 
 
-def _край_спідниці(запис):
-    """Спідниця чи сукня міні, міді або максі: довжина до коліна застережень корпусу не має."""
-    край = запис["hem"]
-    return (("dress" in запис.місця or запис["kind"].є("skirt") is True)
-            and край.знаємо and not {"above knee", "knee"}.intersection(край.слова))
+_ДОВЖИНИ = (("widest hips", "mid-thigh", "mini makes legs the focus"),
+            ("below knee", "below calf", "midi ends at calf's narrowest, over bare ankle or slim boot"),
+            ("ankle", "floor", "maxi needs height, lift, volume"))
+
+
+def _мапа_спідниць(запис):
+    """K-SIL-10: що корпус каже про довжину й крій цієї спідниці чи сукні. Довжина до коліна застережень не має; крій —
+    один, найпомітніший: складки, вузька пряма, м'яка тканина, що спадає, чи розширена донизу."""
+    if not ("dress" in запис.місця or запис["kind"].є("skirt") is True):
+        return ()
+    край, донизу = запис["hem"], запис["toward hem"]
+    довжина = tuple(слова for від, до, слова in _ДОВЖИНИ if край.від(від) is True and край.до(до) is True)
+    крій = ("pleats add volume, movement" if є_пункт(запис.деталі, "pleats") else
+            "pencil is strict" if запис["fit.hips"].є("fitted") is True and донизу.є("tapers", "even") is True else
+            "drape flows" if запис["holds shape"].є("drapes") is True else
+            "A-line is universal" if донизу.є("flares") is True else None)
+    return довжина + ((крій,) if крій else ())
+
+
+def _спідниці(д, речі):
+    """Характер лише тих спідниць і суконь, що є серед речей."""
+    є_слова = {слово for р in речі for ч in носії(р) if за_записом(ч) in ("низ", "сукня") for слово in
+               раз(д.раз_на_день, (_мапа_спідниць, id(ч)), ч, lambda ч=ч: _мапа_спідниць(ч))}
+    порядок = [слова for *_, слова in _ДОВЖИНИ] + sorted(є_слова.difference(с for *_, с in _ДОВЖИНИ))
+    return f"Skirts: {'; '.join(с for с in порядок if с in є_слова)}."
 
 
 _ШИРИНА = tuple(f"fit.{місце}" for місце in ("top", "waist", "hips"))
@@ -79,15 +101,17 @@ def _об_ємна_пара(д, речі):
 
 СЛОВА = (
     Слово("K-SIL-01",
-          "One clear shape: wide over narrow, narrow over wide, straight, waisted or cocoon. If both halves are full, show one "
-          "line: waist, a fitted piece, bare wrist, ankle or neck.",
+          "One clear shape: wide with narrow, straight, waisted, cocoon. Both halves full: show waist, a fitted piece, wrist, "
+          "ankle or neck.",
           _об_ємна_пара),
     Слово("K-SIL-10",
-          "A midi ends at the calf's narrowest, with a bare ankle or a slim boot up to the hem, no shaft ending mid-calf; a mini "
-          "makes the legs the focus; a maxi needs height, lift or volume.",
-          _є(("низ", "сукня"), _край_спідниці), (СКЛАДАННЯ, РЕМОНТ)),
+          _спідниці, _є(("низ", "сукня"), _мапа_спідниць), (СКЛАДАННЯ, РЕМОНТ), з_речей=True),
+    Слово("K-LEN-01",
+          lambda д: f"Hems sit {'lower' if проти_моделі(д.профіль) < 0 else 'higher'} on her than on models.",
+          усі(lambda д, _речі: bool(проти_моделі(д.профіль)), _є(МІСЦЯ_КРАЮ, lambda запис: запис["hem"].знаємо)),
+          (СКЛАДАННЯ,)),
     Слово("K-SIL-09",
-          "A dress or jumpsuit alone looks unstyled: add a layer, a structured accessory or shoes in the hem's tone.",
+          "A dress or jumpsuit alone looks unstyled: add a layer or structured accessory.",
           усі(є("сукня"), не(погода(*ТЕПЛО_СМУГИ))), (СКЛАДАННЯ,)),
     Слово("K-FIT-06",
           "Oversized is a choice, not a misfit. One clearer line, such as a slim piece, a bare wrist or ankle, or a waist, can "
@@ -160,8 +184,19 @@ def _у_русі(вада):
     return lambda д, річ: _факти(д).get("сидить") is not True and вада(річ) is True
 
 
+def _крок(д, річ):
+    """Вузький крок у день, про сходи й коліна якого вона не казала."""
+    return not _факти(д).get("сходи_коліна") and _у_русі(вузький_крок)(д, річ)
+
+
+def _сходи_чи_коліна(д, річ):
+    """Вузький крок, коли вона сказала про сходи чи що ставатиме на коліна, — навіть якщо решту дня сидітиме."""
+    return _факти(д).get("сходи_коліна") is True and вузький_крок(річ) is True
+
+
 ПОЗНАЧКИ = (
     *(Позначка("K-LEN-01", слова, _каже(слова)) for слова in (*(с for *_, с in _ВІДТИНКИ), _НИЖЧЕ, _ВИЩЕ)),
-    Позначка("K-P0-01", "narrow hem shortens her step", _у_русі(вузький_крок)),
+    Позначка("K-P0-01", "narrow hem shortens her step", _крок),
+    Позначка("K-P0-01", "narrow hem: hard for her stairs or knees", _сходи_чи_коліна),
     Позначка("K-P0-01", "may slip when she moves", _у_русі(сповзає)),
 )
