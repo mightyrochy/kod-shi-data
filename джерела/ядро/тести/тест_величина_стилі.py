@@ -144,6 +144,9 @@ class Стилі(unittest.TestCase):
                         for і, м in (("т", "взуття"), ("с", "сумка")))
         self.assertEqual(self._вирок(тихі + гладкі), (None, False))
         self.assertIsNotNone(self._вирок(тихі + графіка)[0])
+        self.assertEqual(self._вирок((*тихі, графіка[0], гладкі[1])),
+                         ((["quiet luxury", "streetwear"], {"в", "н", "т", "с"}), False), "графіки досить на одній")
+        self.assertEqual(self._вирок((*тихі, графіка[0], _р("с", "сумка", "quiet luxury"))), (None, False), "цитата")
 
     def test_її_стиль_про_весь_образ_позначає_речі_іншого_стилю(self):
         """K-REG-02 (`вимоги.Прохання.чужий_стиль`): чужий — лише стиль, який запис каже «ясно»."""
