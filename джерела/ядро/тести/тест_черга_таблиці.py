@@ -11,6 +11,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from фід_розбір import чисті_фото  # noqa: E402
 from фід_фото import ПАРАМ_ГАЛЕРЕЇ  # noqa: E402
 
 ТЕКА = Path(__file__).resolve().parent
@@ -171,6 +172,13 @@ class Черга(unittest.TestCase):
         self.запуск([річ("а"), річ("б")])
         self.assertEqual((self.запити, архів.журнал.exists()), ([["Чоботи б"]], False))
 
+    def test_проход_не_йде_далі_з_іншими_правилами(self):
+        self.архів().звірити_правила("правила й питання")
+        self.архів().звірити_правила("правила й питання")
+        with self.assertRaisesRegex(В.КрокСпинився, "змінились посеред проходу"):
+            self.архів().звірити_правила("інші")
+        self.архів().звірити_правила("правила й питання")
+
     def test_зіпсований_рядок_файла_втрата_однієї_речі(self):
         self.запуск([річ("а"), річ("б")])
         файл = self.тека / "записи.jsonl.gz"
@@ -238,6 +246,10 @@ class Каталог(unittest.TestCase):
         for фото, стан in (([мала], (Ч.ЧЕКАЄ_ФОТО, Ч.ФОТО_ДРІБНЕ)), ([мала, більша], (Ч.НОВА, None))):
             р, = Ч.речі_каталогу([{"id": "1", "фото": фото}], [{"id": "1", "назва": "Сукня"}], {}, frozenset([мала]))
             self.assertEqual(Ч._стан(р, None, None, None), стан)
+
+    def test_відео_крамниці_не_фото(self):
+        фото = "https://img.gepur.com/products/50000/45491/webp/origins/45491_1_1.webp?1699875907="
+        self.assertEqual(чисті_фото([фото, "https://img.gepur.com/product-video-thumb/45491/1200_6554b6374f5b4.mp4"]), [фото])
 
     def test_маніфест_дає_вміст_і_дрібні_кадри(self):
         with tempfile.TemporaryDirectory() as тека:
