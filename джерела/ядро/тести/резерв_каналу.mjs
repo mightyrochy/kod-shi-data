@@ -37,7 +37,7 @@ const повідомлення = [{role: "user", content: [{type: "text", text: 
 const вибірка = {temperature: 0};
 
 for (const [модель, стеля, повний, overhead] of [
-  ["claude-sonnet-5-5", 4_000, 16_000, 12_000],
+  ["claude-sonnet-5-6", 4_000, 16_000, 12_000],
   ["claude-haiku-5-5", 2_800, 14_800, 12_000],
   ["gemini-3.5-flash-lite", 4_000, 4_000, 0],
 ]) {
@@ -65,11 +65,11 @@ for (const [url, канал, overhead] of [
   ["http://localhost:7777/міст", "unconfirmed_bridge", 0],
   ["https://other.example/bridge", "unconfirmed_bridge", 0],
 ]) {
-  const дані = сторінка.резерв("claude-sonnet-5-5", url);
+  const дані = сторінка.резерв("claude-sonnet-5-6", url);
   assert.equal(дані.канал, канал);
   assert.equal(дані.надбавка_каналу, overhead);
 }
 МІСТ_П.адреса = "";
-const прямий = await сторінка.дзвінок(повідомлення, "claude-sonnet-5-5", вибірка, 4_000);
+const прямий = await сторінка.дзвінок(повідомлення, "claude-sonnet-5-6", вибірка, 4_000);
 assert.equal(прямий.url, "https://api.anthropic.com/v1/messages");
 assert.equal(прямий.body.max_tokens, 4_000);

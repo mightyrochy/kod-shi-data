@@ -1,0 +1,25 @@
+── ПРОМПТ (2632 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for her case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words", "\"goal_zones\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"her_day_in_words": "It is her grandfather's funeral. The funeral is on Thursday. The funeral is in the morning. She wants silver jewellery.", "goal": "not_said", "goal_priorities": "not_said", "goal_zones": "not_said", "intent": [], "wishes": "not_said", "refusals": "not_said", "jewelry": "not_said", "makeup": "not_said", "palette_scheme": "not_said", "named_items": [{"record": {"kind": ["studs", "hoops", "drops", "cuff_earring", "chain", "pendant", "beads", "collar", "bangle", "cord", "ring", "brooch", "hair_clip", "hairband", "hair_tie", "hairpin", "hair_comb"]}, "name": "прикраси хочу срібні", "shop": "unknown", "color": "silvery", "owned": false, "source": "її_слова"}], "day": {"occasion": {"value": "mourning", "source": "її_слова"}, "role": {"value": "mourner_close", "source": "вивела"}, "month": "unknown", "weekday": {"value": "thursday", "source": "її_слова"}, "weather_band": {"value": "frost", "source": "дата"}, "wind_band": "unknown", "precipitation": "unknown", "movement": "unknown", "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "дата"}, "light": {"value": "daylight", "source": "код", "from": ["stages.part_of_day"]}, "salt": "unknown", "dress_code": "unknown", "weather_band_range": "-8 to below 2 C", "stages": [{"place": "funeral", "outdoors": "unknown", "part_of_day": "morning", "source": "її_слова", "occasion": "mourning", "stage": 0, "formality_range": "neat", "formality_branch": "social"}], "place": "funeral", "unknown": ["month", "wind_band", "precipitation", "movement", "walk_min", "surface", "duration_hours", "salt", "dress_code"]}}}
+
+── ВІДПОВІДЬ (1537 симв., 4.9 с, HTTP 200) ──
+Dress: fitted through the shoulders and softly skimming the body, high round neckline, long sleeves, midi length to mid-calf, black (#111111), dense wool crepe.
+
+Coat: straight, single-breasted with a simple notched collar, long length below the dress hem, black (#141414), heavy wool with a warm lining.
+
+Tights: opaque, full length, black (#0F0F0F), warm thermal knit.
+
+Boots: knee-high with a rounded toe, low block heel and ridged sole, black (#121212), matte water-resistant leather with a warm lining.
+
+Gloves: close-fitting, wrist length, black (#151515), leather with a wool lining.
+
+Scarf: long rectangle, worn tucked into the coat, dark charcoal (#2E2E30), soft cashmere.
+
+Hat: close-fitting beanie with no pom-pom or logo, covering the ears, black (#131313), fine wool knit.
+
+Bag: small structured shoulder bag, short strap, black (#101010), matte leather.
+
+Earrings: small plain studs, silver (#C0C0C0), polished silver-tone metal.
+
+Pendant: small smooth oval on a fine short chain, silver (#BFC1C2), silver-tone metal.
+
+This outfit is quiet and respectful, with all-dark, matte pieces that suit a close family member saying goodbye to her grandfather. The long coat, thermal tights, lined boots and warm accessories keep you comfortable through a freezing winter morning, including any time spent standing outside. The small silver studs and pendant give you the silver jewellery you wanted while staying gentle and understated. Once the coat comes off indoors, the simple long-sleeved dress still looks complete on its own.

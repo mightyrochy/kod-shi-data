@@ -36,6 +36,11 @@ def лічба_сервера(журнал, ч0, ч1):
     return {"викликів": len(ціна_к), "usd": round(sum(з["usd"] for з in ціна_к), 4),
             "вихід": sum(з.get("вихід") or 0 for з in ціна_к), "не200": sum(1 for з in ціна_к if з["статус"] != 200)}
 
+def версії_моделі(знімки):
+    """Версії моделі, які стенд записав у доказ сцени (`ZHYVA=sonnet` версії не називає); нема запису — порожньо."""
+    файл = Path(знімки) / "доказ.json"
+    return (json.loads(файл.read_text(encoding="utf-8")).get("модель") or {}).get("версії") or [] if файл.exists() else []
+
 def main():
     парсер = argparse.ArgumentParser(description=__doc__)
     парсер.add_argument("--лічити", type=Path, nargs="+", help="порахувати записані відповіді")
@@ -72,7 +77,7 @@ def main():
         д.mkdir(exist_ok=True); (д / "знімки").mkdir(exist_ok=True); (д / "VIDPOVIDI").mkdir(exist_ok=True)
         зм = json.loads(subprocess.check_output([sys.executable, str(КОРІНЬ / "аудит/проби/записати_сцену.py"), "--сцена", id_,
             "--режим", режим, "--лише-змінні"], text=True, cwd=КОРІНЬ))
-        назва_моделі = ZHYVA or "claude-sonnet-5-5"
+        назва_моделі = ZHYVA or "claude-sonnet-5-6"
         env = dict(os.environ, **зм)
         env.update(VIDPOVIDI=str(д / "VIDPOVIDI"), ZNIMKY=str(д / "знімки"), ZVIT_OUT=str(д / "вердикти.txt"),
                    CHROMIUM="/opt/pw-browsers/chromium", NODE_PATH="/opt/node-tools/node_modules")
@@ -92,10 +97,14 @@ def main():
             rc = subprocess.run(cmd, cwd=КОРІНЬ, env=env, stdout=л, stderr=subprocess.STDOUT).returncode
         ч1 = time.time()
         ціна = лічба_жива(д) if ZHYVA else лічба_сервера(журнал, ч0, ч1)
+        версії = версії_моделі(д / "знімки")
+        if ZHYVA and версії:
+            підпис_моделі = f"{','.join(версії)} (ZHYVA)"
+            (д / "код.txt").write_text(f"{SHA} {id_} ПІСЛЯ {підпис_моделі}+{підпис_моделі}\n", encoding="utf-8")
         записані_змінні = {к: env[к] for к in (*зм, "DO", "FOTO") if к in env and к != "CHAT_TEXT"}
         записані_змінні.update(MODEL=назва_моделі, MODEL_MOVA=назва_моделі)
         рез = {"початок": п0, "кінець": datetime.now(timezone.utc).isoformat(), "sha": SHA, "сцена": id_, "прохід": прох, "режим": режим,
-               "rc": rc, "секунд": round(ч1 - ч0), "змінні": записані_змінні, "claude_p": ціна,
+               "rc": rc, "секунд": round(ч1 - ч0), "змінні": записані_змінні, "claude_p": ціна, "версії_моделі": версії,
                "hand_2_breakage": поломка_руки_2(д / "знімки")}
         (д / "результат.json").write_text(json.dumps(рез, ensure_ascii=False, indent=1), encoding="utf-8")
         with open(ТЕКА / "done.txt", "a", encoding="utf-8") as f:
