@@ -1,0 +1,93 @@
+"""Форма рядка англійського запису: що читач розуміє прямо, а що ставить на місце сам (#6473)."""
+import unittest
+
+import запит_запису
+from читання_запису import з_її_кольором, прочитати
+from ядро import питання_речі as таблиця
+from ядро.річ_таблиці import ЗВИЧНЕ, НЕ_ЗНАЄМО, ПОЗА_ПЕРЕЛІКОМ
+
+
+def річ(рядки, **ще):
+    return прочитати(рядки, таблиця.РЕДАКЦІЯ, **ще)
+
+
+def деталь(рядок):
+    д, = річ(f"{рядок}\nplace dress | kind dress").деталі
+    return д["what"].слова, д["where"].слова, д["seen"].слова, д.назва
+
+
+def колір(рядок):
+    к, = річ(f"{рядок}\nplace shoes | kind pumps").кольори
+    return к
+
+
+class Деталь(unittest.TestCase):
+    def test_спершу_що_потім_де(self):
+        self.assertEqual(деталь("d pleats at waist, at once: deep pleats at the side"),
+                         (("pleats",), ("waist",), ("at once",), "deep pleats at the side"))
+        self.assertEqual(деталь("d bow / tie or cord at back / waist, main: long bow")[:2],
+                         (("bow", "tie or cord"), ("back", "waist")))
+
+    def test_слова_навпаки_стають_на_місце(self):
+        """Читач міняє їх місцями, лише коли кожне є тільки в чужому переліку."""
+        self.assertEqual(деталь("d waist at pleats, at once: deep pleats")[:2], (("pleats",), ("waist",)))
+        self.assertEqual(деталь("d pocket at chain, up close: charm")[:2], (("pocket",), ("chain",)))
+
+    def test_помітність_після_двокрапки(self):
+        """Коли річ у запиті одна, модель буває дописує назву частини."""
+        self.assertEqual(деталь("d slit at front, seen: at once: high slit"),
+                         (("slit",), ("front",), ("at once",), "high slit"))
+
+    def test_своє_слово_замість_переліку(self):
+        р = річ("d other: strap bar at heel back, up close: metal bar, main: thin\nplace shoes | kind pumps")
+        д, = р.деталі
+        self.assertEqual((д["what"].слова, д["what"].своє, д["where"].слова, д.назва),
+                         (("other",), ("strap bar",), ("heel back",), "metal bar, main: thin"))
+
+    def test_слово_поза_обома_переліками_перепитуємо(self):
+        р = річ("d sparkle at waist, at once: glitter\nplace dress | kind dress")
+        self.assertEqual(р.деталі[0]["where"].слова, ("waist",))
+        self.assertIn(("details.what", ПОЗА_ПЕРЕЛІКОМ, "sparkle"), {(в.ключ, в.чому, в.слово) for в in р.вади})
+
+
+class Колір(unittest.TestCase):
+    def test_частини_й_родина(self):
+        к = колір("c base, main, navy, blue, dark, muted, cool: inky navy")
+        self.assertEqual([к[ч].слова for ч in ("plain name", "family", "lightness", "purity", "undertone")],
+                         [("navy",), ("blue",), ("dark",), ("muted",), ("cool",)])
+        чорний = колір("c sole, small, black, , very dark, , neutral: black")["family"]
+        self.assertEqual((чорний.стан, чорний.слова), (ЗВИЧНЕ, ("black",)))
+        self.assertEqual(колір("c base, main, navy, , dark: navy")["family"].стан, НЕ_ЗНАЄМО)
+
+    def test_своє_слово_має_свою_двокрапку(self):
+        к = колір("c base, main, other: oxblood, red, dark: deep oxblood")
+        self.assertEqual((к["plain name"].слова, к["plain name"].своє, к["family"].слова, к["lightness"].слова, к.назва),
+                         (("other",), ("oxblood",), ("red",), ("dark",), "deep oxblood"))
+
+    def test_її_слово_про_інший_колір(self):
+        збережене = {"редакція": таблиця.РЕДАКЦІЯ, "рядки": "c base, main, black: black\nplace shoes | kind pumps"}
+        for слово, звично, родина in (("червоний", "red", "red"), ("бордовий", "burgundy", None)):
+            рядки = з_її_кольором(збережене, слово)["рядки"]
+            к, = річ(рядки).кольори
+            self.assertEqual((к["plain name"].слова, к["family"].слова[:1]), ((звично,), (родина,) if родина else ()))
+
+
+class Питання(unittest.TestCase):
+    def test_крапка_з_комою_після_назви_питання(self):
+        р = річ("place shoes | kind pumps | shine; amount faint")
+        self.assertEqual((р["shine.amount"].слова, [в for в in р.вади if not в.ключ]), (("faint",), []))
+
+    def test_повторна_відповідь_що_кольорів_нема(self):
+        рядки = "photos show this item\nplace necklace | kind pendant | metal gold"
+        ключі = [{в.ключ for в in річ(рядки, доповнення=ще).вади} for ще in ("", "colours none")]
+        self.assertIn("colours", ключі[0])
+        self.assertNotIn("colours", ключі[1])
+
+    def test_стала_частина_англійською(self):
+        """Українською лишаються тільки розділи корпусу."""
+        своє = запит_запису._ПРАВИЛА["вступ"] + таблиця.текст() + запит_запису.ЩЕ_РАЗ
+        self.assertNotRegex(своє, "[а-яіїєґА-ЯІЇЄҐ]")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -16,17 +16,17 @@ _ЗАМІНА_СУКНІ = "ж-15630@wearme.ua"
 _ВЕРХ_ДО_ТАЛІЇ = "ж53-9614b53551d5552c1a14@wearme.ua"
 _НИЗ_СЕРЕДНІЙ = "ж53-1f7b8a71896ecbac3362@sunwin-store.com"
 _НИЗ_ВИСОКИЙ = "ж-07515@25union.com.ua"
-_ПАЛЬТО = ("місце верхній шар | вид пальто | край коліно | рукав зап'ясток | виріз форма закрита шия; низ шия | "
-           "спина закрита")
+_ПАЛЬТО = ("place outer layer | kind coat | hem knee | sleeve wrist | neckline shape high neck; lowest neck | "
+           "back closed")
 _ЗАПИСИ = {
-    _СУКНЯ: "місце сукня | вид сукня | край найширше місце литки | рукав без рукава | виріз форма квадратний; низ груди",
-    _ЗАМІНА_СУКНІ: "місце сукня | вид сукня | край найширше місце литки | рукав зап'ясток | "
-                   "виріз форма закрита шия; низ шия",
-    _ШАР: _ПАЛЬТО + " | застібка поли однобортна",
-    _ЧОБОТИ: "місце взуття | вид чоботи | взуття верх кінчається коліно",
-    _ВЕРХ_ДО_ТАЛІЇ: "місце верх | вид топ | край талія | рукав без рукава | виріз форма круглий; низ шия",
-    _НИЗ_СЕРЕДНІЙ: "місце низ | вид штани | пояс низу середній",
-    _НИЗ_ВИСОКИЙ: "місце низ | вид спідниця | край підлога | пояс низу високий",
+    _СУКНЯ: "place dress | kind dress | hem widest calf | sleeve sleeveless | neckline shape square; lowest bust",
+    _ЗАМІНА_СУКНІ: "place dress | kind dress | hem widest calf | sleeve wrist | "
+                   "neckline shape high neck; lowest neck",
+    _ШАР: _ПАЛЬТО + " | closure front single-breasted",
+    _ЧОБОТИ: "place shoes | kind tall boots | shoe top ends at knee",
+    _ВЕРХ_ДО_ТАЛІЇ: "place top | kind cami or bandeau | hem waist | sleeve sleeveless | neckline shape round; lowest neck",
+    _НИЗ_СЕРЕДНІЙ: "place bottom | kind trousers | rise mid",
+    _НИЗ_ВИСОКИЙ: "place bottom | kind skirt | hem floor | rise high",
 }
 
 
@@ -112,10 +112,10 @@ class Покриття(unittest.TestCase):
             "піджак-без-поля": піджак("піджак-без-поля"),
         }
         с = ситуація.правка(Ситуація(1), "вето", ["back"], "2026-12-12")
-        спини = {"талія": "відкрита до талії", "груди": "відкрита до лопаток", "ключиці": "закрита",
-                 "піджак-закритий": "закрита"}
-        записи = {к: (("місце верхній шар | вид жакет" if к.startswith("піджак") else "місце сукня | вид сукня")
-                      + (f" | спина {спини[к]}" if к in спини else "")) for к in рядки}
+        спини = {"талія": "open to waist", "груди": "open to shoulder blades", "ключиці": "closed",
+                 "піджак-закритий": "closed"}
+        записи = {к: (("place outer layer | kind blazer" if к.startswith("піджак") else "place dress | kind dress")
+                      + (f" | back {спини[к]}" if к in спини else "")) for к in рядки}
         кандидати = пул.зібрати(Ситуація(с.версія), 1, 37, list(рядки.values()))
         кандидати = _із_записами(кандидати, {рядки[к]["id"]: з for к, з in записи.items()})
         адреси = _облік(кандидати)
@@ -145,13 +145,13 @@ class Покриття(unittest.TestCase):
 
     def test_без_слова_відкриває_лише_перед_що_не_сходиться(self):
         """#7108: відкриває лише перед, що не сходиться; що застібається, судимо за словом стилістки."""
-        сукня = _р("с", "місце сукня | вид сукня | виріз форма V; низ груди")
+        сукня = _р("с", "place dress | kind dress | neckline shape V; lowest bust")
         с = ситуація.правка(Ситуація(1), "вето", ["neckline"], "2026-12-06")
-        for поли, слово, є, певно in (("не сходиться", None, True, True), ("однобортна", None, False, True),
-                                      ("однобортна", "yes", True, True), ("", None, False, None)):
+        for поли, слово, є, певно in (("does not meet", None, True, True), ("single-breasted", None, False, True),
+                                      ("single-breasted", "yes", True, True), ("", None, False, None)):
             with self.subTest(поли=поли, слово=слово):
-                шар = _р("ш", "місце верхній шар | вид пальто | виріз форма круглий; низ шия"
-                         + (f" | застібка поли {поли}" if поли else ""))
+                шар = _р("ш", "place outer layer | kind coat | neckline shape round; lowest neck"
+                         + (f" | closure front {поли}" if поли else ""))
                 входи = {_КОД: False}
                 заяви = величини.заяви({"с": "1", "ш": "2"}, с, (сукня, шар), носіння=[{"item": "2", "unbuttoned": слово}],
                                        входи=входи)

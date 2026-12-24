@@ -82,17 +82,17 @@ def рядки(кеш):
 # Слова її прохань у записах прогонів — старими кодами: нове дерево читає їх словами таблиці. Коду тут нема — день не
 # відновлено, і прилад про це каже, а не судить його без її прохання.
 _ВИДИ_ЗАПИСІВ = {
-    "blouse": "блуза", "dress": "сукня", "skirt": "спідниця", "shorts": "шорти", "coat": "пальто", "boots": "чоботи",
-    "sneakers": "кросівки", "plimsolls": "кеди", "shoes": "туфлі", "bag": "сумка", "clutch": "клатч", "studs": "пусети",
-    "hoops": "кільця", "drops": "підвіски", "cuff_earring": "кафи", "chain": "ланцюжок", "pendant": "кулон",
-    "beads": "намисто", "collar": "чокер", "bangle": "жорсткий браслет", "cord": "шнурок", "ring": "каблучка",
-    "brooch": "брошка", "hair_clip": "заколка", "hairband": "обруч", "hair_tie": "резинка", "hairpin": "шпилька",
-    "hair_comb": "заколка"}
-_СЛОВА_ЗАПИСІВ = {("kind", к): ("вид", (в,)) for к, в in _ВИДИ_ЗАПИСІВ.items()} | {
-    ("nickname", "suit"): ("вид", ("брючний костюм", "костюм зі спідницею")), ("nickname", "jeans"): ("вид", ("джинси",)),
-    ("material", "suede"): ("матеріал.що", ("замша",)), ("metal_tone", "white"): ("метал", ("срібний",)),
-    ("kind", "jewelry"): ("місце", ("сережки", "кольє", "браслет", "каблучка", "брошка", "волосся")),
-    ("colour", "green"): ("кольори.родина", ("зелений",))}
+    "blouse": "blouse", "dress": "dress", "skirt": "skirt", "shorts": "shorts", "coat": "coat", "boots": "tall boots",
+    "sneakers": "sneakers", "plimsolls": "plimsolls", "shoes": "pumps", "bag": "bag", "clutch": "clutch", "studs": "studs",
+    "hoops": "hoops", "drops": "drops", "cuff_earring": "ear cuffs", "chain": "chain", "pendant": "pendant",
+    "beads": "beads", "collar": "choker", "bangle": "bangle", "cord": "cord bracelet", "ring": "ring",
+    "brooch": "brooch", "hair_clip": "hair clip", "hairband": "headband", "hair_tie": "scrunchie", "hairpin": "hairpin",
+    "hair_comb": "hair clip"}
+_СЛОВА_ЗАПИСІВ = {("kind", к): ("kind", (в,)) for к, в in _ВИДИ_ЗАПИСІВ.items()} | {
+    ("nickname", "suit"): ("kind", ("trouser suit", "skirt suit")), ("nickname", "jeans"): ("kind", ("jeans",)),
+    ("material", "suede"): ("material.what", ("suede",)), ("metal_tone", "white"): ("metal", ("silver",)),
+    ("kind", "jewelry"): ("place", ("earrings", "necklace", "bracelet", "ring", "brooch", "hair")),
+    ("colour", "green"): ("colours.family", ("green",))}
 
 
 def новими_словами(відповідь):
@@ -151,9 +151,9 @@ def дні_мети():
     from ядро.тести import ситуації
     from ядро.тести.ситуації import _в, _ф
 
-    замша = {"вид": ["чоботи"], "матеріал.що": ["замша"]} if НОВІ_СЛОВА else {
+    замша = {"kind": ["tall boots"], "material.what": ["suede"]} if НОВІ_СЛОВА else {
         "kind": ["boots"], "material": ["leather"], "surface": ["short_pile"]}
-    бохо = {"стиль": ["бохо"]} if НОВІ_СЛОВА else {"register": ["boho"]}
+    бохо = {"style": ["boho"]} if НОВІ_СЛОВА else {"register": ["boho"]}
     дні = {
         "мета стегна": ("на роботу, +15, хочу прикрити стегна і здаватись вищою",
                         {"occasion": _ф("work", "на роботу"), "weather_band": _ф("cool", "+15"),

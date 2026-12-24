@@ -14,12 +14,12 @@ from ядро.тести.тест_н2 import _відповідь, _запис, _
 
 _КАТАЛОГ = (("ж-1", "сукня", "dress"), ("ж-2", "взуття", "boots"), ("ж-3", "верхній_шар", "coat"), ("ж-4", "сумка", "bag"))
 # Запис таблиці за видом старого коду: з ним звіряють її прохання.
-_ЗАПИСИ = {"dress": "місце сукня | вид сукня", "boots": "місце взуття | вид чоботи",
-           "coat": "місце верхній шар | вид пальто", "bag": "місце сумка | вид сумка",
-           "blouse": "місце верх | вид блуза", "trousers": "місце низ | вид штани",
-           "jacket": "місце верхній шар | вид жакет", "cardigan": "місце верхній шар | вид кардиган",
-           "beanie": "місце убір | вид шапка", "brooch": "місце брошка | вид брошка", "belt": "місце пояс | вид ремінь",
-           "watch": "місце годинник | вид годинник", "tights": "місце панчішне | вид колготки"}
+_ЗАПИСИ = {"dress": "place dress | kind dress", "boots": "place shoes | kind tall boots",
+           "coat": "place outer layer | kind coat", "bag": "place bag | kind bag",
+           "blouse": "place top | kind blouse", "trousers": "place bottom | kind trousers",
+           "jacket": "place outer layer | kind blazer", "cardigan": "place outer layer | kind cardigan",
+           "beanie": "place headwear | kind knit hat", "brooch": "place brooch | kind brooch", "belt": "place belt | kind buckle belt",
+           "watch": "place watch | kind watch", "tights": "place hosiery | kind tights"}
 
 
 def _товар(ід, слот, вид, **поля):
@@ -201,12 +201,12 @@ class ЛишеПотрібне(TestCase):
         self.assertEqual(self._з_крамниць(self._добір()), {*холодне, "blouse", "trousers", "dress"})
 
     def test_річ_яку_просить_сама_йде_з_крамниці_доки_такої_не_має(self):
-        просить = {"бажання": Факт(({"вид": ("жакет",)},), "її_слова", "хочу жакет")}
+        просить = {"бажання": Факт(({"kind": ("blazer",)},), "її_слова", "хочу жакет")}
         сукня = _річ("own-1", "dress", "dress")
         self.assertIn("jacket", self._з_крамниць(self._добір(сукня, **просить)))
         self.assertNotIn("jacket", self._з_крамниць(self._добір(сукня, _річ("own-2", "jacket", "outerwear"), **просить)))
         # просить штани, а своє в неї — сукня: до штанів потрібен верх
-        штани = {"бажання": Факт(({"вид": ("штани",)},), "її_слова", "хочу штани")}
+        штани = {"бажання": Факт(({"kind": ("trousers",)},), "її_слова", "хочу штани")}
         self.assertLessEqual({"trousers", "blouse"}, self._з_крамниць(self._добір(сукня, **штани)))
 
     def test_без_її_слова_добір_той_самий(self):
@@ -242,8 +242,8 @@ class ЇїРечіВДоборі(TestCase):
         каталог = [_товар(f"{ід}-{і}", слот, вид)
                    for ід, слот, вид in _КАТАЛОГ for і in range(25)]
         річ = _річ("own-1", "cardigan", "outerwear")
-        річ["record"] = збережений("місце верхній шар | вид кардиган | гріє помірно | рисунок що квіти; розмір великий; "
-                                   "де одне місце; місце талія")
+        річ["record"] = збережений("place outer layer | kind cardigan | warms moderately | pattern what floral; size large; "
+                                   "where one spot; spot waist")
         речі, відпали = річ_гардероба.для_добору([річ, _річ("own-2", "bag", "bag")], пул.рядки_за_ід(каталог))
         self.assertEqual(відпали, {})
         return пул.зібрати(ситуація.скласти(1, факти, None), 1, 37, каталог, гардероб=речі)
