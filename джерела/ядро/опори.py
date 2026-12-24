@@ -108,7 +108,8 @@ def опори(речі, адреси, вдягнено, *, вигляд=None, �
     for слова, номери in sorted(словесні.items(), key=lambda пара: -len(пара[1])):
         if len(номери) > 1 and not any(номери <= названі for _, названі, _ in знайдені):
             знайдені.append((слова[-1], номери, "close"))
+    порядок = [адреси[р.ід] for р in речі if р.ід in адреси]
     for код, номери, збіг in знайдені:
         if not акцентні.issuperset(номери):
-            yield _опора("РП-32", "accessories_share_shade", dict.fromkeys(sorted(номери), "accessory"),
+            yield _опора("РП-32", "accessories_share_shade", {н: "accessory" for н in порядок if н in номери},
                          {"shade": код, "match": збіг})
