@@ -12,7 +12,8 @@ from ядро.тести.записи_проб import речі_проб, річ_
 
 # Місце ядра → (місце запису, вид, коли тест його не називає).
 _МІСЦЯ = {"верх": ("top", "t-shirt"), "низ": ("bottom", "trousers"), "взуття": ("shoes", "sneakers"),
-          "сумка": ("bag", "bag"), "головний_убір": ("headwear", "knit hat"), "верхній_шар": ("outer layer", "jacket")}
+          "сумка": ("bag", "bag"), "головний_убір": ("headwear", "knit hat"), "верхній_шар": ("outer layer", "jacket"),
+          "сукня": ("dress", "dress"), "сережки": ("earrings", "studs"), "рукавички": ("gloves", "gloves")}
 
 
 def _р(ід, слот, *стилів, сила="clearly", вид=None, ще=(), крамниця=Крамниця()):
@@ -34,8 +35,8 @@ def _день(стиль=None, намір=None, погода="mild", опади=
 
 
 class Стилі(unittest.TestCase):
-    def _вирок(self, речі, день=None, поза=0):
-        заяви, невідомі = стилі.причини(речі, день or _день(), поза)
+    def _вирок(self, речі, день=None, поза=0, вдягнено=None):
+        заяви, невідомі = стилі.причини(речі, день or _день(), поза, вдягнено)
         пара = [з for з in заяви if з[0] == стилі.КОД]
         return (пара[0][1]["registers"], set(пара[0][2])) if пара else None, стилі.КОД in невідомі
 
@@ -61,6 +62,14 @@ class Стилі(unittest.TestCase):
                          ((["romantic", "workwear"], {верх.ід, туфлі.ід, воркер.ід}), False))
         self.assertEqual(self._вирок((верх, туфлі, воркер), _день(намір="statement")), (None, False))
         self.assertEqual(self._вирок((верх, воркер)), (None, False))
+
+    def test_прикраса_стилю_не_веде_а_сукня_лічиться_за_верх_і_низ(self):
+        """K-REG-05: сережки й рукавички «романтичного боку» не дають, а романтична сукня з робочими черевиками — приклад корпусу."""
+        класика, воркер = (_р("в", "верх", "classic"), _р("н", "низ", "classic")), _р("т", "взуття", "workwear")
+        дрібне = tuple(_р(м, м, "romantic") for м in ("сережки", "рукавички", "головний_убір"))
+        self.assertEqual(self._вирок((*класика, *дрібне, воркер)), (None, False))
+        self.assertEqual(self._вирок((_р("с", "сукня", "romantic"), воркер)), ((["romantic", "workwear"], {"с", "т"}), False))
+        self.assertEqual(self._вирок((_р("с", "сукня", "classic"), _р("т", "взуття", "outdoor"))), (None, False), "цитата")
 
     def test_три_стилі_без_ведучого(self):
         """K-REG-01, приклад корпусу на записах проб: романтична блуза, класичні штани, спортивні кросівки."""
@@ -93,12 +102,13 @@ class Стилі(unittest.TestCase):
         self.assertIsNotNone(self._вирок(ДВА_НА_ДВА, _день(стиль="boho"))[0])
 
     def test_захист_від_холоду_й_дощу_не_стиль(self):
-        речі = (_р("т", "взуття", "classic"), _р("с", "сумка", "classic"), _р("ш", "головний_убір", "outdoor"),
+        речі = (_р("т", "взуття", "classic"), _р("н", "низ", "classic"), _р("с", "сумка", "outdoor"),
                 _р("п", "верхній_шар", "outdoor"))
-        self.assertIsNotNone(self._вирок(речі)[0])
-        # Шапку захистом не робить ніщо з її запису, тож у негоду похідною лишається вона одна — цитата.
-        self.assertEqual(self._вирок(речі, _день(погода="frost")), (None, False))
-        self.assertEqual(self._вирок(речі, _день(опади="rain")), (None, False))
+        видно = {"н": {"visible_under_coat": "yes"}}
+        self.assertIsNotNone(self._вирок(речі, вдягнено=видно)[0])
+        # Сумку захистом не робить ніщо з її запису, тож у негоду похідною лишається вона одна — цитата.
+        self.assertEqual(self._вирок(речі, _день(погода="frost"), вдягнено=видно), (None, False))
+        self.assertEqual(self._вирок(речі, _день(опади="rain"), вдягнено=видно), (None, False))
         for вид, сварка in (("flat ankle boots", False), ("sneakers", True)):
             взуті = (*речі[1:3], _р("в", "верх", "classic"), _р("т", "взуття", "outdoor", вид=вид))
             self.assertEqual(self._вирок(взуті, _день(погода="cold"))[0] is not None, сварка, вид)
@@ -106,14 +116,14 @@ class Стилі(unittest.TestCase):
     def test_технічна_тканина_фліс_і_водозахист_теж_захист(self):
         класика = (_р("в", "верх", "classic"), _р("н", "низ", "classic"))
         сухі = _р("т", "взуття", "outdoor")
-        for захист in (_р("ш", "головний_убір", "outdoor", ще=("material fleece; where outside",)),
-                       _р("ш", "головний_убір", "outdoor", ще=("material technical sports; where outside",)),
-                       _р("ш", "головний_убір", "outdoor", крамниця=Крамниця(водостійкість="water_repellent"))):
+        for захист in (_р("ш", "сумка", "outdoor", ще=("material fleece; where outside",)),
+                       _р("ш", "сумка", "outdoor", ще=("material technical sports; where outside",)),
+                       _р("ш", "сумка", "outdoor", крамниця=Крамниця(водостійкість="water_repellent"))):
             речі = (*класика, сухі, захист)
             self.assertIsNotNone(self._вирок(речі)[0])
             self.assertEqual(self._вирок(речі, _день(погода="cold")), (None, False))
         # Фліс лише на оздобі чи всередині не робить річ захистом.
-        оздоба = _р("ш", "головний_убір", "outdoor", ще=("material fleece; where inside",))
+        оздоба = _р("ш", "сумка", "outdoor", ще=("material fleece; where inside",))
         self.assertIsNotNone(self._вирок((*класика, сухі, оздоба), _день(погода="cold"))[0])
 
     def test_не_знає_коли_другу_річ_дав_би_лише_непевний_запис(self):

@@ -51,6 +51,20 @@ class Зони(unittest.TestCase):
     def test_зона_одиниця_а_не_річ_міні_і_виріз_дві_зони_на_одній_сукні(self):
         self.assertEqual(в.відкриті_зони(_річ(НОГИ, ДЕКОЛЬТЕ)), ("legs", "decollete"))
 
+    def test_прозоре_відкриває_лише_зони_які_запис_називає(self):
+        """Прозорі рукави сукні ще не відкривають ні ніг, ні декольте; не сказано, що видно, — як було: усе, що вкрито."""
+        for видно, зони in (("shoulder", ("shoulders_back",)), ("bust / legs", ("legs", "decollete")),
+                             ("?", ("legs", "decollete", "shoulders_back"))):
+            with self.subTest(видно):
+                self.assertEqual(в.відкриті_зони(_річ("see-through sheer", f"skin shown {видно}")), зони)
+
+    def test_пори_дня_не_названо_межу_каже_умова(self):
+        """K-KOH-10: ліміту нема, та день знає, що вдень він був би один; спорт і діловий день умови не мають."""
+        for назва, ситуація, якби in (("прогулянка", _ситуація(подія="walk"), True), ("вечір", _ситуація(ВЕЧІР), False),
+                                      ("робота", _ситуація(подія="work"), False), ("спорт", _ситуація(подія="sport"), False)):
+            with self.subTest(назва):
+                self.assertEqual(bool(в.факти_дня(ситуація, None).get("якби_вдень")), якби)
+
     def test_плечі_й_спина_одна_зона(self):
         self.assertEqual(в.відкриті_зони(_річ(ПЛЕЧІ, СПИНА)), ("shoulders_back",))
         self.assertEqual(в.відкриті_зони(_річ("back open to shoulder blades")), ("shoulders_back",))
