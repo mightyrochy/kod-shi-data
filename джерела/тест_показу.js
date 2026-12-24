@@ -1198,6 +1198,12 @@ async function звіритиПропозиціїРучногоОбразу(){
     await виконати("Додати до образу","бургунді");
     await виконати("Залишити попередню");
     await R.openScreen("anchor");
+    w.MirrorIndex.get=async()=>({...свіжа,inEngine:false});
+    const безОпису=await виконати("Зібрати образ під","бургунді");
+    тест("Речі без опису в каталозі стилістці не віддаємо: кажемо чому й що зробити",
+      !безОпису&&!w.eval("ФОТО_ВКЛАДЕНІ_П.length")&&sheet.open&&/Додай її фото/.test(sheet.textContent)&&!!дія("rack-new-own",sheet),sheet.textContent);
+    R.close();
+    w.MirrorIndex.get=async()=>({...свіжа,inEngine:true});
     const до=JSON.stringify((await стан()).outfit.sets), прохання=await виконати("Зібрати образ під","бургунді");
     const вкладено=w.eval("ФОТО_ВКЛАДЕНІ_П").map(ф=>[ф.ід,ф.річ?.url,ф.річ?.owned].join()).join("|");
     тест("Під мою річ просить образ у стилістки з самою річчю, а ручного комплекту не чіпає",
