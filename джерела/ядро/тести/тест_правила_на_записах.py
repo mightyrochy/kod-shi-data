@@ -183,6 +183,18 @@ class Постать(ПравилаНаЗаписах):
             with self.subTest(рядки):
                 self.assertEqual("плеч" in (примірка.речення(річ_запису(рядки), ()) or ""), є)
 
+    def test_сукня_з_розрізом_чи_відкритою_спиною_каже_як_стати_на_фото(self):
+        """Тема 6 §3.7b: найкращий ракурс — властивість речі. Шліца ззаду й розріз, видний лише зблизька, його не мають."""
+        нога, спина = "вистав уперед ногу", "глянь через плече"
+        for рядки, слова in (("d slit at side, at once: розріз", (нога,)), ("d slit at front, main: розріз", (нога,)),
+                             ("d slit at back, at once: шліца", ()), ("d slit at side, up close: розріз", ()),
+                             ("back open to waist", (спина,)), ("back closed", ()), ("back ?", ()),
+                             ("d slit at side, main: розріз\nback below waist", (нога, спина))):
+            with self.subTest(рядки):
+                речення = примірка.речення(річ_запису("place dress | kind dress\n" + рядки), ()) or ""
+                self.assertEqual(tuple(с for с in (нога, спина) if с in речення), слова)
+        self.assertIsNone(примірка.речення(річ_запису("place top | kind shirt\nback open to waist"), ()))
+
     def test_сукня_зі_зборками_сама_просить_третьої_речі(self):
         """K-SIL-09: зборка — буденна будова, інтересу вона не несе; про драпірування код не знає."""
         день = replace(_день(), погода="mild")
