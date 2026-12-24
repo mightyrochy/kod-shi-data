@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-6",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Dress: wrap-style with a V-neckline, short fluttered sleeves, a defined waist and a softly flowing A-line skirt, midi length, muted emerald #3F7564, silk crepe de chine\\n\\nSandals: open, with a slim ankle strap and a stable mid-height block heel, ankle height, warm caramel #A87C5F, smooth leather\\n\\nClutch: small soft envelope shape with a slim detachable chain, compact size, champagne beige #C9B08C, satin\\n\\nEarrings: fluid drops, short of the shoulders, soft gold #C6A664, gold-plated brass\\n\\nBracelet: slim open cuff, narrow width, soft gold #C6A664, gold-plated brass\\n\\nThis muted emerald picks up the green of your eyes and gives your light hair and warm skin a clear, rich backdrop, while staying well away from bridal white. The wrap bodice and moving skirt follow your shape comfortably, and the light silk suits a hot afternoon outdoors with no extra layer. The midi length and polished accessories feel right for a sister of the couple, both at the ceremony and at the restaurant. The block heel gives you steadier footing than a stiletto if the ceremony is on grass or paving.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"смарагдова сукня на запах\\\",\\\"details\\\":\\\"крій на запах з V-подібним вирізом, короткими рукавами-крильцями, підкресленою талією та м'якою струменистою спідницею А-силуету, довжина міді, шовковий крепдешин приглушеного смарагдового кольору\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#3F7564\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"карамельні босоніжки на блочному підборі\\\",\\\"details\\\":\\\"відкриті, з тонким ремінцем на щиколотці та стійким блочним підбором середньої висоти, гладка шкіра теплого карамельного кольору\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#A87C5F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"бежевий атласний клатч\\\",\\\"details\\\":\\\"невеликий м'який клатч-конверт із тонким знімним ланцюжком, компактний розмір, атлас кольору бежевого шампанського\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#C9B08C\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"золотисті сережки-краплі\\\",\\\"details\\\":\\\"плавні підвіски-краплі, що не сягають плечей, позолочена латунь м'якого золотого кольору\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C6A664\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"золотистий відкритий браслет\\\",\\\"details\\\":\\\"тонкий відкритий браслет-манжета, вузький, позолочена латунь м'якого золотого кольору\\\",\\\"slot\\\":\\\"bracelet\\\",\\\"color_hex\\\":\\\"#C6A664\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2204,\"output_tokens\":515},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.908
+ }
+}

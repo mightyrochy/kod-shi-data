@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She has a job interview at a bank for an analyst position. The interview is tomorrow. The interview is at ten in the morning. She does not want black. She wants no heels.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"колір\": [\"black\"], \"без_підборів\": true}, \"source\": \"її_слова\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"job_interview\", \"source\": \"її_слова\"}, \"role\": {\"value\": \"candidate\", \"source\": \"вивела\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"tomorrow\", \"source\": \"її_слова\"}, \"weather_band\": {\"value\": \"mild\", \"source\": \"форма\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": {\"value\": \"daylight\", \"source\": \"код\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"18 to below 22 C\", \"stages\": [{\"place\": \"job_interview\", \"outdoors\": \"unknown\", \"part_of_day\": \"morning\", \"source\": \"її_слова\", \"occasion\": \"job_interview\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"business\"}], \"place\": \"job_interview\", \"unknown\": [\"month\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Blazer: single-breasted, softly tailored with notch lapels, hip length, deep navy (#1F2A44), wool-blend suiting\\nBlouse: relaxed-fit shell with a clean round neckline, long sleeves, hip length to tuck in, soft ivory (#F3EDE0), matte silk or viscose crepe\\nTrousers: straight leg with a mid-to-high rise and pressed crease, full length grazing the shoe, deep navy (#1F2A44), wool-blend suiting matching the blazer\\nLoafers: flat, sleek almond toe, low-cut, dark chocolate brown (#3B2A22), smooth leather\\nBelt: slim with a small simple buckle, narrow width, dark chocolate brown (#3B2A22), smooth leather\\nBag: structured top-handle tote that fits documents, medium size, dark chocolate brown (#3B2A22), smooth leather\\nEarrings: small polished studs, close to the ear, warm gold (#C9A45C), gold-plated metal\\nWatch: slim round face, narrow strap, dark chocolate brown (#3B2A22), leather\\n\\nA matching navy suit reads as precise and dependable, which suits an analyst role at a bank, and it does so without any black. The ivory blouse brightens your face and gives a crisp, calm contrast across the table. Flat loafers look polished and let you walk in with ease, while the repeated chocolate leather ties the accessories together. The light layers feel comfortable in mild weather, and you can keep the blazer on throughout the interview.\"}],\"usage\":{\"input_tokens\":2206,\"output_tokens\":515},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.54
+ }
+}

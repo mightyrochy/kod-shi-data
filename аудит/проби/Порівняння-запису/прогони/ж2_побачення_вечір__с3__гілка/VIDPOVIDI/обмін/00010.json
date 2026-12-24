@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-6",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Midi knit dress: fitted through the bodice with a softly flared skirt, long sleeves, shallow V-neck, mid-calf length, deep forest green (#2F4A38), fine merino jersey\\nAnkle-strap shoes: almond toe, slim mid-height block heel, dark chocolate (#4A2F25), smooth leather\\nSheer tights: close fit, full length, soft nude matching her skin (#B48E77), fine matte nylon\\nSmall shoulder bag: structured rounded shape, short strap ending at the upper hip, cognac (#8A4F2D), leather\\nDrop earrings: slender, just below the earlobe, warm antique gold (#B08D57), gold-plated metal\\nFine pendant necklace: delicate chain ending just above the neckline's point, warm antique gold (#B08D57), gold-plated metal\\n\\nThe deep green picks up the olive tone of your eyes and gives your warm complexion a rich, calm backdrop for an evening date. The soft V-neck and fine jewelry draw attention to your face, which is what shows most across a restaurant table. A fitted bodice with an easy skirt looks smart and stays comfortable while you sit, and the merino suits a mild evening without a layer on top. Chocolate, cognac and antique gold echo your hair and keep the whole look warm and cohesive.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"темно-зелена трикотажна сукня міді\\\",\\\"details\\\":\\\"прилегла в ліфі, з м’яко розкльошеною спідницею, довгими рукавами та неглибоким V-подібним вирізом, довжина до середини литки, тонкий мериносовий трикотаж\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#2F4A38\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-шоколадні туфлі з ремінцем на щиколотці\\\",\\\"details\\\":\\\"мигдалеподібний носок, стійкий тонкий блочний каблук середньої висоти, гладка шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#4A2F25\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"тілесні напівпрозорі колготки\\\",\\\"details\\\":\\\"щільно прилеглі, повної довжини, тонкий матовий нейлон\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#B48E77\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"коньячна сумка на плече\\\",\\\"details\\\":\\\"невелика, структурована округла форма, короткий ремінь, до верхньої частини стегна, шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#8A4F2D\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"сережки-підвіски кольору античного золота\\\",\\\"details\\\":\\\"тонкі, трохи нижче мочки вуха, метал із позолотою\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#B08D57\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"тонке кольє з підвіскою кольору античного золота\\\",\\\"details\\\":\\\"делікатний ланцюжок, що закінчується трохи вище кінчика вирізу, метал із позолотою\\\",\\\"slot\\\":\\\"necklace\\\",\\\"color_hex\\\":\\\"#B08D57\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2240,\"output_tokens\":562},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.125
+ }
+}

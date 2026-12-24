@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-6",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She has a business meeting. She will walk there for 20 minutes. It is −10 °C outside. It is snowing.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"her_words\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"deep_frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"her_words\"}, \"formality\": {\"value\": \"neat\", \"source\": \"derived\"}, \"movement\": {\"value\": \"walk\", \"source\": \"her_words\"}, \"walk_min\": {\"value\": 20, \"source\": \"her_words\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"formality_range\": {\"value\": \"neat\", \"source\": \"computed\", \"from\": [\"formality\", \"occasion\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"below -8 C\", \"formality_branch\": {\"value\": \"business\", \"source\": \"derived\"}, \"stages\": [], \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Thermal base-layer top: slim fit, crew neck, hip length, ivory (#EDE6D6), merino wool jersey\\nFine turtleneck: close fit, long sleeves, hip length, ivory (#EDE6D6), merino knit\\nBlazer: single-breasted, softly tailored with room for the knit, hip length, deep navy (#1F2A44), wool flannel\\nTrousers: straight leg, mid-rise, full length skimming the top of the boot, deep navy (#1F2A44), heavy wool flannel\\nThermal leggings: close fit, ankle length, worn under the trousers, black (#161616), merino jersey\\nCoat: long, straight cut with a high closing collar and hood, mid-calf length, camel (#B08D61), water-repellent wool-blend shell with down insulation\\nSocks: mid-calf, black (#161616), thick merino wool\\nBoots: ankle boots with a low block heel, rounded toe and lugged non-slip sole, ankle height, black (#161616), waterproof leather with shearling lining\\nScarf: long rectangle, wrapped twice, burgundy (#6E2435), cashmere\\nGloves: close fit, wrist-covering, black (#161616), leather with cashmere lining\\nBag: structured top-handle tote with shoulder strap, medium size, black (#161616), water-resistant grained leather\\nEarrings: small round studs, ear length, gold (#C9A24B), polished metal\\n\\nWhy this works: The navy blazer and trousers read as one composed suit, and the ivory turtleneck brightens your face while keeping your neck warm at the meeting table. The merino layers and long insulated coat are built for a 20-minute walk in deep frost, and the hood keeps the snow off your hair. Lugged soles and waterproof leather let you walk steadily and arrive looking polished, so there is no need to carry a change of shoes. Camel and burgundy add warmth and character without taking away from the business tone.\"}],\"usage\":{\"input_tokens\":2125,\"output_tokens\":652},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.875
+ }
+}
