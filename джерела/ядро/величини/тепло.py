@@ -174,8 +174,8 @@ _КОДИ_РУКАВА = dict(zip(_РУКАВ, ("strapless", "straps", "sleevele
 _ТОВЩИНИ = {0: ("thin",), 1: ("thin", "thick"), 2: ("thick",),
             "thin": ("thin",), "medium": ("thin", "thick"), "thick": ("thick",)}
 _ТОВЩЕ = {"thin": 0, "thick": 1}
-_ПОЗА = frozenset(("bag", "пояс", "сережки", "кольє", "браслет", "ring", "brooch", "волосся", "glasses",
-                   "watch"))
+_ПОЗА = frozenset(("сумка", "пояс", "сережки", "кольє", "браслет", "каблучка", "брошка", "волосся", "окуляри",
+                   "годинник"))
 _КОМБІНЕЗОНИ = ("jumpsuit", "dungarees")
 _ШТАНИ = ("jeans", "trousers", "joggers", "leggings", "culottes")
 # Панчішне й спіднє, що може вкривати ноги під штанами.
