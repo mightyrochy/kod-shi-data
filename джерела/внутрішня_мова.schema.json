@@ -6804,23 +6804,31 @@
          },
          {
           "const": "portrait_black_white",
-          "description": "the photo is black-and-white or under a heavy filter: it carries no true colours"
+          "description": "the photo is black-and-white: it carries no colours"
+         },
+         {
+          "const": "portrait_heavy_filter",
+          "description": "a filter on the photo has replaced the true colours"
          },
          {
           "const": "portrait_face_small",
-          "description": "the face is so small in the photo that the colour of her skin, hair or eyes cannot be made out: a photo taken closer makes them readable"
-         },
-         {
-          "const": "portrait_eyes_hidden",
-          "description": "the eyes are covered by glasses or hair, or squinted"
+          "description": "the face is so small in the photo that no colour of hers can be made out: a photo taken closer makes them readable"
          },
          {
           "const": "portrait_coloured_light",
-          "description": "the photo has coloured light (stage, neon) that tints the skin"
+          "description": "coloured light in the photo tints the skin and hair"
          },
          {
           "const": "portrait_overexposed",
-          "description": "the photo is overexposed: the skin is blown out to white"
+          "description": "the photo is overexposed: the skin and hair are blown out to white"
+         },
+         {
+          "const": "portrait_too_dark",
+          "description": "the photo is too dark: no colour of hers can be made out"
+         },
+         {
+          "const": "portrait_no_face",
+          "description": "there is no face in the photo"
          },
          {
           "const": "scheme_tonal",
