@@ -6653,7 +6653,11 @@
          },
          {
           "const": "palette_accent_scheme_partner",
-          "description": "the accent is the partner colour that this palette's scheme gives to the base"
+          "description": "the accent is the partner colour that this palette's scheme gives to the base. values.scheme says which partner: analogous — a neighbouring family, complementary — the opposite one, triad — one of the two at an equal distance"
+         },
+         {
+          "const": "palette_accent_next_family",
+          "description": "the accent does not repeat her eyes: on this base their colour would not stand out, or her eyes are grey and a grey neutral repeats them. It is the nearest colour family that does stand out, measured from the feature in values.feature, within the colours that suit her"
          },
          {
           "const": "palette_accent_her_word",
@@ -9837,7 +9841,7 @@
          },
          {
           "const": "outer_edges_nearly_coincide",
-          "description": "the visible hem under the outer layer ends at the same body level as the outer layer, which looks accidental; a clear difference either way reads as meant. The longer edge can be hemmed, which on an outer layer moves the pockets, lapels and fastening; a shorter one only another item fixes (values: level — that level; outer_can_be_shortened — no: do not advise hemming this outer layer)"
+          "description": "the visible hem under the outer layer ends level with it, or (gap: close) about a palm off by the record: check. That looks accidental; a clear difference reads as meant. The longer edge can be hemmed, which on an outer layer moves the pockets, lapels and fastening; a shorter one only another item fixes (values: level — that level; outer_can_be_shortened — no: do not advise hemming this outer layer)"
          },
          {
           "const": "shorten_outer_or_other_outer",
@@ -9877,7 +9881,7 @@
          },
          {
           "const": "detachable_hood_configuration_axis",
-          "description": "a detachable hood is a configuration choice"
+          "description": "worn with or without the detachable part (values: part)"
          },
          {
           "const": "remove_hood_when_no_volume_needed",

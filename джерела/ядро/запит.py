@@ -113,10 +113,9 @@ def _ключі_пулу(колонки, з_гардеробом=False):
                           "colours the item carries follow, as in scheme: red; accent — in the accent family of the scheme; "
                           "neutral — a neutral background colour, which may have a hue; other — a known colour outside the scheme, offered with this "
                           "mark; unknown or an empty cell — its colour is not known"),
-        ("palette_colour", "which colours or metal of the palette chosen for today (person.palette, palette_colours and "
-                           "base) this item carries; the outfit is meant to be built from them, and an item without this "
-                           "mark, an empty cell, is still allowed. white tells which white suits her when an item is white, first of "
-                           "all near the face; it does not ask for white items"),
+        ("palette_colour", "which colours of the palette chosen for today (person.palette, palette_colours and base) this "
+                           "item carries; the outfit is meant to be built from them, and an item without this mark, an "
+                           "empty cell, is still allowed"),
     )
     return {к: опис for к, опис in ключі if к in колонки}
 
@@ -350,11 +349,12 @@ def _людина(ситуація, профіль, вид):
     людина = {"palette": _палітра(ситуація, вид)}
     if вид != "опис":
         людина["body"] = силует.мірки(профіль)
-    from .палітра_дня import контраст_для_стилістки, портрет_для_стилістки
+    from .палітра_дня import білий_для_стилістки, контраст_для_стилістки, портрет_для_стилістки
 
     if портрет := портрет_для_стилістки(ситуація):
-        контраст = контраст_для_стилістки(ситуація) if вид != "опис" else []
-        людина["colouring"] = {**портрет, **({"contrast": контраст} if контраст else {})}
+        контраст, білий = ((контраст_для_стилістки(ситуація), білий_для_стилістки(ситуація)) if вид != "опис"
+                           else ([], {}))
+        людина["colouring"] = {**портрет, **({"contrast": контраст} if контраст else {}), **білий}
     return людина
 
 
