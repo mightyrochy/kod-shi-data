@@ -611,10 +611,10 @@ async function звіритиПошукПолемП(){
     await чекатиНа(() => запити.length === 1, "слова з поля дійшли до моделі ходом розмови", 4000);
     тест("поки шукаємо — «Шукаю…» на місці сітки, «Знайти» закрита",
          результати().textContent === "Шукаю…" && $("rack-search").querySelector("button").disabled, результати().innerHTML);
-    const ПРАВИЛО = /She typed her latest message into the shop search field: it is a request to find this item in the shops now, so request find_item/;
+    const ПРАВИЛО = /the shop search field, not the chat: these words ask to find this item in the shops now. Request find_item/;
     тест("запит несе її слова й правило поля пошуку",
-         ПРАВИЛО.test(запити[0]?.task.rules.join("\n")) && запити[0].conversation.at(-1).text === "теплі чобітки без підборів",
-         запити[0]?.task.rules.slice(-2));
+         ПРАВИЛО.test(запити[0]?.conversation.at(-1).typed_into) && запити[0].conversation.at(-1).text === "теплі чобітки без підборів",
+         запити[0]?.conversation.at(-1));
     відпуститиМодель();
     await вільно();
     тест("знайдене — плитками «Варіант N» на екрані каталогу, над ними відповідь стилістки, слова лишились у полі",

@@ -252,6 +252,8 @@ def готова_річ(ід, поле, с, вхід):
         if нема[ід] == "other_variant":
             raise читач.Хибне(поле, f"{ід}: the shop now sells another variant in place of this thing; it cannot be put "
                                     "into looks: leave it out of named_items and tell her")
+        raise читач.Хибне(поле, f"{ід}: the app has not read this thing yet, so no look can be made around it: leave it "
+                                "out of named_items and tell her so; never say the looks are built on it")
     raise читач.Хибне(поле, f"{ід} is not an id of a thing she showed or sees; ids: "
                              f"{', '.join(dict.fromkeys((*фото, *шафа, *записані, *де))) or 'none'}")
 

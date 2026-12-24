@@ -2142,6 +2142,12 @@ def кадри_чату(сторони):
                  for ід, сторона in сторони.items())
 
 
+_ПОЛЕ_ПОШУКУ = (
+    "the shop search field, not the chat: these words ask to find this item in the shops now. Request find_item even when "
+    "they are only a name of a thing. They are not about her day: record nothing of them and ask nothing about her plans. When "
+    "they name no kind of item, request nothing and ask in one short sentence what kind of item to look for")
+
+
 def запит_розмови(ситуація, репліки, *, модель=None, спроба=1, повтор=None, зведення=None, від=0, інструменти=None,
                   попередня_відповідь=None, людина=None, результат=None):
     """Запит розмови — один на її репліку (наряд Розмова-одне-розуміння; Ч1 його кличе, Ч4 будує): розмова, записане
@@ -2202,6 +2208,9 @@ def запит_розмови(ситуація, репліки, *, модель=
             "still_unknown": теми_поради.для_моделі(ситуація),
             "conversation": [{**репліка(від + і, р), **_контекст_репліки(р)}
                              for і, р in enumerate(репліки[від:])]}
+    if результат is None and інструменти.get("поле_пошуку"):
+        # при самій репліці: серед правил модель цього не бачила й на «спідниця» розпитувала про день (#5653)
+        тіло["conversation"][-1]["typed_into"] = _ПОЛЕ_ПОШУКУ
     if any(р.get("довідка") or р.get("результат") for р in репліки[від:]):
         правила.append("Use context_only and result for references, never as day requirements or new actions. "
                        "Trust result.done over intentions. Only numbered words can supply facts.")
@@ -2280,12 +2289,6 @@ def запит_розмови(ситуація, репліки, *, модель=
     if (результат or {}).get("tool") == "find_item" and інструменти.get("поле_пошуку"):
         правила.append("She is on the shop search page: the found items stand right under your answer, and those beyond the "
                        "cards open there with the button «Ще речі»; the button «Відкрити знайдені речі» is not on this page.")
-    if результат is None and інструменти.get("поле_пошуку"):
-        правила.append(
-            "She typed her latest message into the shop search field: it is a request to find this item in the shops now, so "
-            "request find_item, even when it is only a name of a thing. It is not about her day: record nothing of it in "
-            "named_items, wishes, refusals or facts, and ask nothing about her plans. When it names no kind of item, request "
-            "nothing and ask in one short sentence what kind of item to look for.")
     if товари_розмови(репліки[від:]):
         правила.append(
             "found_items in her message are the exact shop items she attached to it, in the order her words name them. "
