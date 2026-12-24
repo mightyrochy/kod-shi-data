@@ -118,6 +118,17 @@ class СловаПостаті(unittest.TestCase):
         self.assertEqual(_коди(_день(**ЗОНА), облягає, смуги, вид="опис"), {"K-BOD-02", "R-HELM-07"})
         self.assertEqual(_коди(_день(**ЗОНА), облягає, вид="опис"), {"K-BOD-02"})
 
+    def test_зона_яку_вона_показує(self):
+        """K-COL-08: за `express` її словами світле й блискуче йдуть туди, а слова, як сховати, мовчать."""
+        с = ситуація("ж3")
+        слова = {"мета": Факт("express", "її_слова", "хочу"), "мета_зони": Факт(("legs",), "її_слова", "підкреслити ноги")}
+        день = під_день.день(replace(с, сказала={**с.сказала, **слова}))
+        смуги = _річ("place bottom | pattern what stripe; where all over", "с")
+        слово, = (с["rule"] for с in слова_правил.для("складання", день, (смуги,)) if с["id"] == "K-COL-08")
+        self.assertIn("wants to show", слово)
+        self.assertNotIn("darker", слово)
+        self.assertNotIn("K-BOD-02", _коди(день, смуги, вид="опис"))
+
     def test_довша_лінія(self):
         речі = (_річ("place bottom | kind trousers | hem widest calf", "а"), _річ("place shoes", "б"),
                 _річ("place belt", "в"))
