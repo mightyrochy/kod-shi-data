@@ -127,9 +127,12 @@ window.createMirrorPair = function(R) {
     const bar=node('пал-стрічка'),strip=bar?.querySelector('.стрічка'),caption=bar?.querySelector('.стрічка-підпис')?.textContent||'';
     const chosen=!!strip?.querySelector('i[style]');
     const note=chosen||strip?.classList.contains('очікує-тону')?'<small>'+e(caption)+'</small>':'<span>Ще не обрано</span>';
+    /* її білий і метал ядро каже раз для всіх палітр; метал — словом, без вигаданого кольору */
+    const {кольори=[]}=ПАЛІТРА?.її_білий_і_метал||{},чому=кольори.length&&ПАЛ_ТЕКСТИ[КЛЮЧ_БІЛОГО_Й_МЕТАЛУ_П];
+    const own=[...family(),...кольори.map(к=>[к.hex&&tone(к.hex),к.роль==='метал'?'Метал — '+к.назва:'Білий'])];
     /* одна дія про її барви на стан: є — «Виправити» під ними, бракує — «Додати барви» */
     const є=кольориЄП();
-    place(host,relation(label('Твої барви',swatches(family())+(є?action('my-colors','Виправити'):'')),'·',label('Барви образу',(chosen?strip.outerHTML:'')+note),'pair-palette')+'<div class="pair-actions">'+(є?'':action('my-colors','Додати барви'))+(chosen?action('pair-build','Зібрати з цими','',true):'')+action('pair-summary','Моя нагода')+'</div>');
+    place(host,relation(label('Твої барви',swatches(own)+(чому?'<p>'+e(чому)+'</p>':'')+(є?action('my-colors','Виправити'):'')),'·',label('Барви образу',(chosen?strip.outerHTML:'')+note),'pair-palette')+'<div class="pair-actions">'+(є?'':action('my-colors','Додати барви'))+(chosen?action('pair-build','Зібрати з цими','',true):'')+action('pair-summary','Моя нагода')+'</div>');
   }
   let reveal=null, pendingBuild=null, buildStarted=0, freshPack=null, freshProfile='';
   const buildingCards=new WeakSet(),decodedImages=new WeakMap();
