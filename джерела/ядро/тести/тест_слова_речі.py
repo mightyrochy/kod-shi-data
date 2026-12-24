@@ -10,13 +10,17 @@ from ядро import (запит, картка, назва_речі, питан�
                   факти_речі)
 from ядро.поняття import Річ, Ситуація, Факт
 from ядро.річ_таблиці import Волокно, КОДИ_КРАМНИЦІ, Крамниця
-from ядро.тести.записи_проб import РЕДАКЦІЇ
+from ядро.тести.записи_проб import РЕДАКЦІЇ, річ_запису
 
 _ПРОБА = Path(__file__).parent / "фікстури"
 
 
 def _річ(рядки, **крамниця):
     return прочитати(рядки, питання_речі.РЕДАКЦІЯ, Крамниця(**крамниця))
+
+
+def _погода(рядки, **крамниця):
+    return факти_речі.для_погоди(річ_запису(рядки, дані_крамниці=Крамниця(**крамниця)))
 
 
 def _назва(рядки):
@@ -107,7 +111,7 @@ class Факти(unittest.TestCase):
     def test_чого_запис_не_каже_того_у_фактах_нема(self):
         річ = _річ("place shoes | kind pumps | warms ?")
         self.assertEqual((факти_речі.силует(річ), факти_речі.вигляд(річ), факти_речі.підбор(річ)), ({}, {}, None))
-        self.assertNotIn("warmth", факти_речі.для_погоди(річ))
+        self.assertNotIn("warmth", _погода("place shoes | kind pumps | warms ?"))
 
     def test_силует_і_край_словами_таблиці(self):
         річ = _річ("place dress | kind dress | hem knee / below knee | fit top fitted; hips loose | toward hem flares | "
@@ -135,18 +139,24 @@ class Факти(unittest.TestCase):
     def test_матеріал_волокно_й_утеплення(self):
         рядки = ("place outer layer | kind coat | material wool coating; where outside | material padding; where inside | "
                  "origin wool natural | warms well")
-        річ = _річ(рядки, склад=(Волокно("shell", "polyamide", 20), Волокно("shell", "wool", 80),
-                                 Волокно("lining", "viscose", 100)), наповнювач="down")
-        self.assertEqual(факти_речі.для_погоди(річ), {
+        факти = _погода(рядки, склад=(Волокно("shell", "polyamide", 20), Волокно("shell", "wool", 80),
+                                      Волокно("lining", "viscose", 100)), наповнювач="down")
+        self.assertEqual(факти, {
             "material": "вовна пальтова (натуральне)", "fiber": "вовна, поліамід", "insulation": "пух", "warmth": "добре"})
-        self.assertEqual(факти_речі.для_погоди(_річ(рядки))["insulation"], "утеплювач")
+        self.assertEqual(_погода(рядки)["insulation"], "утеплювач")
 
     def test_дві_сходинки_тепла_ще_не_слово_про_річ(self):
-        self.assertNotIn("warmth", факти_речі.для_погоди(_річ("place top | kind sweater | warms moderately / well")))
+        self.assertNotIn("warmth", _погода("place top | kind sweater | warms moderately / well"))
+
+    def test_плащова_оболонка_лише_захищає(self):
+        """Картка каже про тепло те саме, що знає стилістка (`придатність.лише_захист`); утеплений плащ гріє."""
+        тренч = "place outer layer | kind trench | material raincoat fabric; where outside | warms moderately"
+        self.assertEqual(_погода(тренч)["warmth"], "захисний шар без підтвердженого тепла")
+        self.assertEqual(_погода(тренч.replace("moderately", "well"), наповнювач="down")["warmth"], "добре")
 
     def test_гладка_поверхня_сама_не_факт_а_поруч_з_іншою_факт(self):
         def поверхня(слова):
-            return факти_речі.для_погоди(_річ(f"place bag | kind tote | surface {слова}")).get("surface")
+            return _погода(f"place bag | kind tote | surface {слова}").get("surface")
         self.assertEqual((поверхня("smooth"), поверхня("smooth / grained")), (None, "гладка / зерниста"))
 
     def test_факти_комплекту_кажуть_про_яку_річ(self):

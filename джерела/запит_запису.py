@@ -93,7 +93,7 @@ def _про_річ(річ, ще=""):
     """Слова про річ і її фото. Чого не сказано, того рядка нема."""
     рядки = [f"{річ.звати}. {річ.назва}", річ.її and _ЇЇ_РІЧ,
              річ.кольори and f"Colours of the product: {json.dumps(річ.кольори, ensure_ascii=False)}",
-             річ.слова and f"{'Her words' if річ.її else 'The shop\'s words'}: {річ.слова}",
+             річ.слова and ("Her words: " if річ.її else "The shop's words: ") + річ.слова,
              річ.параметри and f"Parameters: {json.dumps(річ.параметри, ensure_ascii=False)}", ще,
              not річ.кадри and _БЕЗ_ФОТО]
     return [текст("\n".join(filter(None, рядки))), *підписані(річ.кадри, річ.звати)]

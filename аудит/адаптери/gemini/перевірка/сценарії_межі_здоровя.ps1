@@ -72,7 +72,7 @@ try {
         function Get-TaskRows { @() }
         $sha = 'b' * 40
         $script:FakeMarkers = @(
-            @('наряд-а/cc-claude-sonnet-5-5-medium/1', 600), @('перевірка-12/gpt-6.1-sol-high/1', 7200), @('автоживий-x/gpt-6.1-sol-high/1', 259200),
+            @('наряд-а/cc-claude-sonnet-5-6-medium/1', 600), @('перевірка-12/gpt-6.1-sol-high/1', 7200), @('автоживий-x/gpt-6.1-sol-high/1', 259200),
             @('автоживий-y/gpt-6.1-sol-high/1', 172800), @('наряд-б/gemini-3.8-flash-high/1', 100)
         ) | ForEach-Object { ConvertTo-Marker ("refs/remotes/origin/gemini-queue/$($_[0])`t$sha`t$($now - $_[1])") }
         function Get-Markers { $script:FakeMarkers }
@@ -292,7 +292,7 @@ try {
         # Живий 29.10: самооновлення о 13:14 записало новий active.txt, а claude-run з 08:34 далі брав позначки старою
         # версією. Тут: перший прохід веде наряд (живий процес), під час нього pointer перемикається.
         [IO.File]::WriteAllText("$vroot/active.txt", $old, $utf)
-        $script:Fake = [pscustomobject]@{ Slot = 'claude-1'; Slug = 'x'; Gpu = $false; Marker = 'gemini-queue/x/cc-claude-sonnet-5-5-medium/1'; Proc = [pscustomobject]@{ HasExited = $false } }
+        $script:Fake = [pscustomobject]@{ Slot = 'claude-1'; Slug = 'x'; Gpu = $false; Marker = 'gemini-queue/x/cc-claude-sonnet-5-6-medium/1'; Proc = [pscustomobject]@{ HasExited = $false } }
         $script:OnStart = { if ($script:Starts -eq 1) { [void]$script:Workers.Add($script:Fake); [IO.File]::WriteAllText("$vroot/active.txt", $new, $utf) } }
         $rc = @(Main)[-1]
         Check "5 після перемикання позначок старою версією не взято: проходів $($script:Starts) (ДО — 2: другий прохід старим кодом, ПІСЛЯ — 1)" ($script:Starts -eq 1)
@@ -318,7 +318,7 @@ try {
         Check "6 наступний запуск, fetch успішний: прибирань $($script:Cleans) (1), код $rc" ($script:Fetches -eq 2 -and $script:Cleans -eq 1 -and $rc -eq 0)
         Check '6 журнал: fetch проходу ок з тривалістю' ([IO.File]::ReadAllText("$tmp/m6/claude-run.log", $utf) -cmatch 'fetch проходу: ок за [0-9]+\.[0-9] с')
         # Процес із живим нарядом: fetch падає на другому проході — прибирання першого проходу не повторюється.
-        $script:Fake = [pscustomobject]@{ Slot = 'claude-1'; Slug = 'x'; Gpu = $false; Marker = 'gemini-queue/x/cc-claude-sonnet-5-5-medium/1'; Proc = [pscustomobject]@{ HasExited = $false } }
+        $script:Fake = [pscustomobject]@{ Slot = 'claude-1'; Slug = 'x'; Gpu = $false; Marker = 'gemini-queue/x/cc-claude-sonnet-5-6-medium/1'; Proc = [pscustomobject]@{ HasExited = $false } }
         $script:OnStart = { if ($script:Starts -eq 1) { [void]$script:Workers.Add($script:Fake) } }
         $script:Fetches = 0; $script:Cleans = 0; $script:Starts = 0; $script:Waits = 0; $script:FailFetch = 0
         $rc = @(Main)[-1]
