@@ -99,6 +99,8 @@
     const was=extraKey();
     if(was==='replacement')window.Rack?.leaveReplacement();
     if(Екран.стан.аркуш)закритиАркуш();close();
+    /* «Скажи, що не так» — про картку, з якої вона пішла; на новому екрані воно ні про що */
+    if(зрізРозмовиП().напис==='поправити')написРозмовиП('');
     if(extra){
       const changed=was!==extra.key;
       Екран.змінити({додатковий:extra.key});offerContext(...(extra.context||[]));document.documentElement.dataset.extra=extra.key;

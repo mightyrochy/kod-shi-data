@@ -2555,13 +2555,15 @@ class Е3_СудженняДоходитьДоСтилістки(unittest.TestCa
                 dict(id="ж-09877@emmeliedelage.com", слот="взуття", тип="черевики", тканина="замша"),
             ), мороз),
         )
+        розстібнуто = {"K-OUT-01": ({"item": "#3", "unbuttoned": "yes"},)}    # чим поступилися теплу (#7326)
 
         for правило_сцени, каталог, день in сцени:
             with self.subTest(сцена=правило_сцени):
                 записи = {f"#{і}": річ.читати(рядок) for і, рядок in enumerate(каталог, 1)}
                 адреси = {запис.ід: н for н, запис in записи.items()}
                 рядки = tuple(dict(н=н, ід=запис.ід, за=None) for н, запис in записи.items())
-                образ = Образ("о1", 1, "модель", день.версія, речі=рядки, номер="o1")
+                образ = Образ("о1", 1, "модель", день.версія, речі=рядки, номер="o1",
+                              носіння=розстібнуто.get(правило_сцени, ()))
                 пул = Пул(1, 1, день.версія, речі=рядки, записи=записи)
                 вирок = суд.судити(образ, день, пул, {})
                 self.assertNotIsInstance(вирок, Збій)
@@ -2583,7 +2585,7 @@ class Е3_СудженняДоходитьДоСтилістки(unittest.TestCa
                     в_описі = json.loads(опис.в_json()["модель"]["messages"][0]["content"])["verdict"][0]["findings"]
                     про_тепло, = (з for з in в_описі if з["rule"] == правило_сцени)
                     self.assertEqual(про_тепло["code"], "outer_length_state_chosen_for_warmth")
-                    self.assertEqual(про_тепло["values"], {"weather_band": "deep_frost"})
+                    self.assertEqual(про_тепло["values"], {"weather_band": "deep_frost", "outer_state": "unbuttoned"})
                     self.assertEqual(про_тепло["items"], [верхній_шар])
                     self.assertNotIn("strength", про_тепло)
                 # Порівнюємо з усіма живими заявами. Адреса відрізняє дві однакові за кодом заяви на різних речах.
@@ -3837,7 +3839,6 @@ class Е2_ТекстКарткиЯдра(unittest.TestCase):
         ("outfit_scheme_accent_absent", {"scheme": "neutrals_plus_accent"}),
         ("outfit_lustre_backgrounds_several", {}),
         ("outfit_shine_surfaces", {}),
-        ("outfit_hem_reaches_shoes", {}),
     )
 
     def test_картка_каже_лише_про_цей_образ(self):

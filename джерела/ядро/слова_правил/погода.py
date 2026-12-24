@@ -25,9 +25,11 @@
 - K-OUT-20 — плащова оболонка захищає, а не гріє: «теплий шар під неї або тепле пальто». Котре з двох, вирішує той
   самий перелік, за яким читач і суд приймають склад (`Виконання.групи`): тренч закриває верхній шар дня, лише коли він її
   власний чи названий нею або теплого верхнього в пулі нема. Інакше склад із самим тренчем відхилять, і слово радить пальто.
-- K-OUT-24 — «у дублянки шкіра стримує вітер, а утеплювач гріє»: слово — лише про дублянку, за сильного вітру в холод, і
-  без обіцянки захисту від дощу чи мокрого снігу, якого тип речі не засвідчує. Пальто, про яке запис певно каже, що вітер
-  іде крізь нього, того самого дня дістає позначку й пораду про щільний шар."""
+- K-WEA-08 каже ще «фетр боїться дощу»: фетровий капелюх чи берет вода псує й тоді, коли про нього записано «витримає».
+- K-OUT-24 — «у дублянки шкіра стримує вітер, а утеплювач гріє»: слово — лише про дублянку «з такою конструкцією» (справжня
+  шкіра чи замша зовні, овчина чи хутро всередині), за сильного вітру в холод, і без обіцянки захисту від дощу чи мокрого
+  снігу, якого тип речі не засвідчує. Пальто, про яке запис певно каже, що вітер іде крізь нього, того самого дня дістає
+  позначку й пораду про щільний шар."""
 from ..барви_складу import точка_речі
 from ..величини import ноги
 from ..дорога import МОКРІ, СНІГ
@@ -40,6 +42,7 @@ from .взуття import _відкриті_ноги_в_холод
 from .умови import запис, носії, опади, певно, погода, сказала, усі, є_пункт
 
 ТЕМНЕ_НА_СОНЦІ = 55   # K-WEA-03, L*
+_ФЕТР = frozenset(("felt", "wool felt", "rabbit fur felt"))   # K-WEA-08: фетру в переліку матеріалів нема, модель пише його сама
 _МОРОЗ = погода("frost", "deep_frost")
 _ОПАДИ = опади(*{*МОКРІ, *СНІГ})
 _СИЛЬНИЙ_ВІТЕР = сказала("смуга_вітру", "strong")
@@ -87,9 +90,14 @@ def _лише_прикраса(д, річ):
     return д.погода in ТЕПЛО_СМУГИ and прикраса_шиї(річ, д.погода)
 
 
+def _з_фетру(річ):
+    return any(_ФЕТР.intersection(м["what"].своє) for м in запис(річ).матеріали if м["where"].є("outside"))
+
+
 def _псується_від_опадів(д, річ):
-    """K-WEA-05: запис певно каже «зіпсується», а крамниця захисту не обіцяє. Слово крамниці старше."""
-    return (_ОПАДИ(д, ()) and певно(річ, "rain and snow", "gets ruined")
+    """K-WEA-05: запис певно каже «зіпсується» або це фетровий капелюх (K-WEA-08), а крамниця захисту не обіцяє. Слово
+    крамниці старше."""
+    return (_ОПАДИ(д, ()) and (певно(річ, "rain and snow", "gets ruined") or річ.слот == "головний_убір" and _з_фетру(річ))
             and запис(річ).крамниця.водостійкість not in ЗАХИСТ_ВІД_ВОЛОГИ)
 
 
@@ -121,10 +129,15 @@ def _шар_під_пальто(_д, річ):
 
 
 def _дублянка(_д, річ):
-    """K-OUT-24: шкіра назовні стримує вітер, вовна всередині гріє."""
+    """K-OUT-24: справжня шкіра назовні стримує вітер, овчина чи хутро всередині гріє."""
     з = запис(річ)
+
+    def справжнє(де, *що):
+        return any(м["what"].є(*що) and м["where"].є(де) and з.справжнє(м).є("natural") for м in з.матеріали)
+
     return (річ.слот == "верхній_шар" and з["wind"].є("lets through") is not True
-            and (з["kind"].є("shearling coat") is True or є_пункт(з.матеріали, "shearling", where=("outside",))))
+            and певно(річ, "kind", *ВИДИ_ВЕРХНЬОГО_НА_МОРОЗ)
+            and справжнє("outside", "leather", "suede", "shearling") and справжнє("inside", "shearling", "fur"))
 
 
 def _продувається(д, річ):
@@ -150,7 +163,7 @@ def _серед(ознака):
 СЛОВА = (
     # Рядок чекліста K-WEA-01 (`дані/правила.json`) прибере #5652; доти це слово — про місце шару.
     Слово("K-WEA-01.layers",
-          "In frost a cardigan, blazer or vest goes under the coat, never outermost; a thin top goes under a warmer one.",
+          "In frost a cardigan, blazer or vest goes under the coat, not outermost; a thin top under a warmer one.",
           усі(_МОРОЗ, _серед(_шар_під_пальто)), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-WEA-03",
           "Only if her words or the sun of a stage put her in direct sun: instead of a piece noted hot in direct sun take the "
@@ -164,15 +177,14 @@ def _серед(ознака):
           усі(_колготки_не_відмовлено, _відкриті_ноги_в_холод), (РЕМОНТ, ВИБІР)),
     # У ремонті тренч без пальта, якого день вимагає, не стоїть: такий склад відхиляє читач складання.
     Слово("K-OUT-20",
-          "A trench or raincoat blocks rain and wind but does not warm: not the only outer layer today, take a warm coat.",
+          "A trench or raincoat blocks rain and wind, not cold: today take a warm coat.",
           _оболонка_не_закриває, (СКЛАДАННЯ,)),
     Слово("K-OUT-20.under",
           "The trench or raincoat may be the outer layer today, but it blocks rain and wind and does not warm: put beneath "
           "it a top, dress or set whose row says it warms well or strongly (\"well / moderately\" is enough).",
           _оболонка_закриває, (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-OUT-24",
-          "A shearling suits this wind: its leather side stops the wind, its wool warms; do not promise it keeps rain or wet "
-          "snow out.",
+          "A shearling suits this wind: its leather stops the wind, its pile warms; do not promise it keeps rain or snow out.",
           усі(погода(*ТЕПЛО_СМУГИ), _СИЛЬНИЙ_ВІТЕР, _серед(_дублянка))),
     Слово("K-OUT-24.through", "Today's wind blows through this coat: a dense layer beneath it, or a windproof one instead.",
           _серед(_продувається), (РЕМОНТ, ОПИС)),

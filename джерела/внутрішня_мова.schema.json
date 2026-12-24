@@ -9444,6 +9444,10 @@
           "description": "the day has wet precipitation, and no outer layer in the outfit keeps water out: each of them gets wet by its record (values: precipitation — the precipitation code, outer_moisture — no)"
          },
          {
+          "const": "outer_layer_soaks_in_rain",
+          "description": "this outer layer lets the wet through today and dries unharmed: an umbrella or a raincoat goes with it (values: precipitation — the precipitation code)"
+         },
+         {
           "const": "possible_rain_no_rain_layer",
           "description": "rain is only possible, and no outer layer of the look keeps it off (values: precipitation — the precipitation code)"
          },
@@ -11478,10 +11482,6 @@
          {
           "const": "outfit_gap_between_hem_and_shoes",
           "description": "a visible interval separates the lower hem from the footwear edge, without implying bare skin"
-         },
-         {
-          "const": "outfit_hem_reaches_shoes",
-          "description": "the lower hem meets or covers the footwear edge"
          },
          {
           "const": "outfit_footwear_lighter_than_bottom",

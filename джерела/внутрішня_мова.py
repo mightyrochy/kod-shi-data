@@ -2736,6 +2736,8 @@ def _опис_keep_by():
     "no_rain_layer_on_rainy_day": "the day has wet precipitation, and no outer layer in the outfit keeps water out: "
                                   "each of them gets wet by its record (values: precipitation — the "
                                   "precipitation code, outer_moisture — no)",
+    "outer_layer_soaks_in_rain": "this outer layer lets the wet through today and dries unharmed: an umbrella or a raincoat "
+                                 "goes with it (values: precipitation — the precipitation code)",
     "possible_rain_no_rain_layer": "rain is only possible, and no outer layer of the look keeps it off (values: "
                                    "precipitation — the precipitation code)",
     "smooth_protected_leather_or_rubber_or_treat": "replace it with smooth protected leather or rubber, or "
@@ -4019,7 +4021,6 @@ if _спільні:
                                "so their edges may coincide",
     "necklace_edge_on_neckline": "the lowest point of the necklace coincides with the neckline edge",
     "outfit_gap_between_hem_and_shoes": "a visible interval separates the lower hem from the footwear edge, without implying bare skin",
-    "outfit_hem_reaches_shoes": "the lower hem meets or covers the footwear edge",
     "outfit_footwear_lighter_than_bottom": "the footwear may look too delicate for the weight and texture of the lower garment",
     "outfit_footwear_heavier_than_bottom": "the footwear may outweigh the light fabric of the lower garment",
     "outfit_leg_line_high_vamp": "a closed, high-cut shoe stands out against the visible leg and cuts the longer line "

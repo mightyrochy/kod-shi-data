@@ -212,8 +212,9 @@
   }
   const closetItem=(d,p)=>d.closet.find(it=>sameThing(it,p));
   const owned=(d,p)=>!!p&&(p.owned===true||!!closetItem(d,p));
-  function amount(items,d){return items.reduce((s,p)=>{if(owned(d,p)||p.без_каталогу===true)return s;if(typeof p.price==='number')s.sum+=p.price;else s.unknown++;return s;},{sum:0,unknown:0});}
-  function receipt(items,d){const a=amount(items,d);return R.money(a.sum)+(a.unknown?' · без ціни '+a.unknown:'');}
+  /* Її річ, яку вона прибрала з гардероба, не купують: ціни в неї не бракує, її вже нема. */
+  function amount(items,d){return items.reduce((s,p)=>{if(owned(d,p)||p.без_каталогу===true)return s;if(typeof p.price==='number')s.sum+=p.price;else if(!p.url&&String(p.id).startsWith('own-'))s.gone++;else s.unknown++;return s;},{sum:0,unknown:0,gone:0});}
+  function receipt(items,d){const a=amount(items,d);return R.money(a.sum)+(a.unknown?' · без ціни '+a.unknown:'')+(a.gone?' · уже нема в гардеробі: '+a.gone:'');}
   function photo(p){const src=imageUrl(p?.image);return '<span class="rack-photo">'+(src?'<img alt="'+e(p.name)+'" src="'+e(src)+'" loading="lazy" referrerpolicy="no-referrer">':'')+'<span class="rack-noimage">'+ik('вішак')+'<small>Фото недоступне</small></span></span>';}
   document.addEventListener('error',ev=>{const im=ev.target;if(im?.tagName==='IMG'&&im.closest('.rack-photo'))im.hidden=true;},true);
   // Чи запис її речі готовий: `own-record.js` міняє цей рядок на місці, коли він готовий.
