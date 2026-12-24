@@ -30,11 +30,13 @@ class Щабель:
     Щабель("neat", (5, 6), ("Охайне", "звична норма місця чи людей"), (
         Норма("business", "the usual one of her workplace or of the colleagues she joins as one of them",
               ("business_casual",)),
-        Норма("social", "the usual one of the place or the people she joins for her own leisure as one of them",
+        Норма("social", "the usual one of the place or the people she joins for her own leisure as one of them, a birthday or "
+              "another party of friends or family included",
               ("smart_casual", "dressy_casual")))),
     Щабель("smart", (7, 7), ("Ошатне", "господарі вшановують нагоду"), (
         Норма("business", "her workplace's, one step up because her look is judged there or she represents others"),
-        Норма("social", "the hosts' when they mark an occasion with a reception and she is a guest",
+        Норма("social", "the hosts' when the event itself asks every guest to dress for it: a ceremony with its reception, a "
+              "banquet, an invitation that says so",
               ("cocktail", "semi_formal", "festive")))),
     Щабель("formal", (8, 8), ("Строге", "строга норма господарів чи місця"), (
         Норма("business", "a strict dress code her workplace keeps", ("business_formal",)),
