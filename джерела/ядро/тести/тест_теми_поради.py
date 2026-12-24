@@ -7,7 +7,7 @@ from ядро.поняття import НЕВІДОМО, Етап, Факт
 from ядро.тести.ситуації import _в, прогнати
 
 ЛІТО, ЗИМА = "2026-07-10", "2026-12-22"
-ЗАГАЛЬНІ = {"weather", "will_not_wear", "movement", "goal"}
+ВАЖЛИВЕ = "what_matters_to_her_that_day_and_what_she_will_not_wear"
 
 
 def день(*етапи, **факти):
@@ -61,7 +61,7 @@ def діють(с):
 
 class Теми(TestCase):
     def test_кожна_тема_лише_за_своєю_умовою_і_раз(self):
-        self.assertEqual(set(ТАБЛИЦЯ), {т.код for т in теми_поради.ТЕМИ if not т.загальна})
+        self.assertEqual(set(ТАБЛИЦЯ), {т.код for т in теми_поради.ТЕМИ if not т.щодня})
         for тема, (є, нема) in ТАБЛИЦЯ.items():
             for н, с in enumerate(є):
                 with self.subTest(тема, є=н):
@@ -76,15 +76,34 @@ class Теми(TestCase):
                 with self.subTest(тема, нема=н):
                     self.assertNotIn(тема, json.dumps(теми_поради.теми(с)))
 
-    def test_загальна_тема_лише_коли_конкретнішої_нема(self):
-        self.assertFalse(ЗАГАЛЬНІ & set(діють(день(подія="work"))))
-        self.assertEqual(діють(день(подія="home")), ["weather", "will_not_wear", "movement", "goal"])
-        self.assertEqual(діють(ситуація.порожня(ЗИМА)),
-                         ["occasion", "weather", "will_not_wear", "movement", "goal"])
+    def test_погода_й_важливе_щодня_і_в_порядку_ваги(self):
+        """K-IO-01, K-PER-00: погоду й «що важливо, чого не вдягне» питають і тоді, коли день має конкретнішу тему.
+        Було: загальні теми йшли, лише коли конкретної нема, — погоди не питали у 32 випадках із 57."""
+        self.assertEqual(діють(день(подія="work")), ["weather", ВАЖЛИВЕ, "hours_on_her_feet_and_the_ground"])
+        self.assertEqual(діють(день(подія="home")), [ВАЖЛИВЕ])
+        self.assertEqual(діють(день(етап("home"), етап("cafe"), подія="home")), ["weather", ВАЖЛИВЕ])
+        self.assertEqual(діють(ситуація.порожня(ЗИМА)), ["occasion", "weather", ВАЖЛИВЕ])
+        self.assertNotIn("weather", діють(день(подія="work", смуга_погоди="cold")))
 
-    def test_чого_не_вдягне_лише_коли_нема_жодної_відмови(self):
-        відмова = Факт((), "її_слова", "без обмежень")
-        self.assertNotIn("will_not_wear", діють(день(подія="home", відмови=відмова)))
+    def test_важливе_питають_доки_бракує_мети_чи_меж(self):
+        відмови, мета = Факт((), "її_слова", "без обмежень"), {"мета_важливо": ("comfort",)}
+        for назва, факти, є in (("нічого", {}, True), ("лише відмови", {"відмови": відмови}, True), ("лише мета", мета, True),
+                                ("і мета, і відмови", {"відмови": відмови, **мета}, False)):
+            with self.subTest(назва):
+                self.assertEqual(ВАЖЛИВЕ in діють(день(подія="home", **факти)), є)
+
+    def test_щоденна_забирає_лише_себе(self):
+        """Після питання про погоду лишається питання про важливе, а після нього — одне про сам день."""
+        с, черга = день(подія="celebration"), []
+        while дано := теми_поради.подані(с, с):
+            черга.append(дано)
+            с = ситуація.replace(с, запропоновано=(*(с.запропоновано or ()), *дано))
+        self.assertEqual(черга[:2], [("weather",), (ВАЖЛИВЕ,)])
+        self.assertEqual(len(черга), 3)
+        self.assertIn("dancing", черга[2])
+        # письмовий код весілля задає рівень усього образу, тож він перед її метою
+        гостя = ситуація.replace(день(подія="wedding_guest"), запропоновано=("weather",))
+        self.assertEqual(теми_поради.подані(гостя, гостя)[0], "invitation_wording_or_requested_colours")
 
     def test_запит_каже_що_змінить_відповідь(self):
         for т in теми_поради.для_моделі(день(подія="wedding_guest")):
@@ -116,9 +135,12 @@ class Сонце(TestCase):
         self.assertIn({"topic": "direct_sun_or_shade", "for": "dark tight items",
                        "when": {"weather_band": ["warm", "hot"], "outdoors": [True],
                                 "part_of_day": ["morning", "day", "unknown"]}}, тіло["still_unknown"])
+        # погоду сказано, тож першим іде питання про важливе; сонце лишається наступному ходу
+        self.assertEqual(с.запропоновано, (ВАЖЛИВЕ,))
+        с, _ = хід([СКАЗАЛА, "без різниці"], с)
         self.assertIn("direct_sun_or_shade", с.запропоновано)
         self.assertNotIn("dancing", с.запропоновано)
-        _, далі = хід([СКАЗАЛА, "дякую"], с)
+        _, далі = хід([СКАЗАЛА, "без різниці", "дякую"], с)
         self.assertNotIn("direct_sun_or_shade", json.dumps(далі["still_unknown"]))
 
     def test_доки_нема_нагоди_решта_тем_не_згоряє(self):

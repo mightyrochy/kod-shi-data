@@ -16,6 +16,6 @@ def _має(слід):
 ПОЗНАЧКИ = (
     *(Позначка("K-MAT-05", f"she says it is {слово}" if код != "worn_heels" else f"she says it has {слово}", _має(код))
       for код, слово in СЛІДИ.items()),
-    Позначка("K-MAT-05", "too worn for this occasion unless repaired",
+    Позначка("K-MAT-05", "too worn for this day unless repaired",
              lambda д, річ: bool(річ.сліди) and _ОХАЙНО(д, (річ,))),
 )
