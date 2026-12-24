@@ -457,4 +457,4 @@ def тепло_стилістці(річ):
 
     if лише_захист(річ):
         return "shell only, no confirmed insulating function"
-    return для_погоди(_запис(річ)).get("warmth") or "unknown"
+    return для_погоди(річ).get("warmth") or "unknown"
