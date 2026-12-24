@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Dress: fitted knit midi dress with a soft V-neckline and long sleeves, straight skirt ending mid-calf, deep burgundy #6D1A2E, fine merino-blend rib knit\\nTights: sheer, smooth, soft black #2B2628, 20-denier nylon\\nShoes: slingback pumps with a pointed toe and slim mid-height heel, black #141212, smooth leather\\nBag: small structured top-handle bag, compact rectangle, black #141212, smooth leather\\nEarrings: short sculptural drops, warm gold #C9A24B, polished metal\\nBracelet: slim single bangle, warm gold #C9A24B, polished metal\\n\\nA burgundy knit dress is warm and romantic for a winter evening date, and it feels dressed up without looking formal for a restaurant. The long sleeves and fine knit are comfortable in mild temperatures, so you can sit through dinner without an extra layer. Black shoes, bag and sheer tights frame the colour and keep the line clean. Gold at the ears and wrist catches the evening light and draws attention up toward your face across the table.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"бордова трикотажна сукня міді\\\",\\\"details\\\":\\\"приталена, м'який V-подібний виріз, довгі рукави, пряма спідниця до середини литки, тонкий трикотаж у рубчик із вмістом мериносової вовни\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#6d1a2e\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорні прозорі колготки\\\",\\\"details\\\":\\\"м'який чорний, гладкий нейлон 20 ден\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#2b2628\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорні туфлі-слінгбеки\\\",\\\"details\\\":\\\"загострений носок, тонкий каблук середньої висоти, гладка шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#141212\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорна структурована сумка з верхньою ручкою\\\",\\\"details\\\":\\\"маленька, компактна прямокутна форма, гладка шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#141212\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"золотисті скульптурні сережки\\\",\\\"details\\\":\\\"короткі підвіски, теплий золотий полірований метал\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#c9a24b\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"золотистий тонкий браслет\\\",\\\"details\\\":\\\"один жорсткий браслет, теплий золотий полірований метал\\\",\\\"slot\\\":\\\"bracelet\\\",\\\"color_hex\\\":\\\"#c9a24b\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2162,\"output_tokens\":476},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.49
+ }
+}

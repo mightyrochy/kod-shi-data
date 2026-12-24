@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-6",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Dress: wrap-style, V-neckline, short fluttery sleeves, softly flared skirt, midi length to mid-calf, muted jade green #4F7F6E, silk georgette with a light viscose lining\\n\\nSandals: slim ankle strap, open toe, mid-height block heel, soft bronze #9A7453, leather\\n\\nClutch: small soft pouch, compact length, warm champagne #C9AD8B, satin\\n\\nEarrings: fluid drops, just above the jawline, soft gold #C6A15B, gold-plated brass\\n\\nBracelet: slim open cuff, narrow width, soft gold #C6A15B, gold-plated brass\\n\\nWhy this works: The muted jade picks up the green of your eyes and gives gentle contrast to your skin and light hair, so you look polished without competing with the bride. The wrap shape and flowing skirt define your waist and move comfortably through a hot afternoon ceremony and on into dinner. A midi length in silk georgette feels right for close family at a smart celebration, while the block heel gives you steadier footing outdoors.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"нефритова сукня на запах\\\",\\\"details\\\":\\\"на запах, V-подібний виріз, короткі рукави-крильця, м'яко розкльошена спідниця, довжина міді до середини литки, шовковий жоржет із легкою віскозною підкладкою\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#4F7F6E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"бронзові босоніжки на блочних підборах\\\",\\\"details\\\":\\\"тонкий ремінець на щиколотці, відкритий носок, блочні підбори середньої висоти, шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#9A7453\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"клатч кольору теплого шампанського\\\",\\\"details\\\":\\\"невеликий м'який клатч компактної довжини, атлас\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#C9AD8B\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"золотисті сережки-краплі\\\",\\\"details\\\":\\\"плавні краплі трохи вище лінії щелепи, м'який золотий колір, позолочена латунь\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C6A15B\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"золотистий відкритий браслет\\\",\\\"details\\\":\\\"тонкий відкритий браслет-манжета, вузький, м'який золотий колір, позолочена латунь\\\",\\\"slot\\\":\\\"bracelet\\\",\\\"color_hex\\\":\\\"#C6A15B\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2153,\"output_tokens\":460},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.758
+ }
+}

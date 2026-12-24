@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Wrap-effect midi dress, fitted through the bodice with a soft V-neck, long sleeves and a gently flowing bias skirt, mid-calf length, deep burgundy #6E1F32, matte viscose crepe\\nSlingback pumps, almond toe, slim mid-height heel of the kitten-to-block kind, dark chocolate #3E2A24, smooth leather\\nSheer tights, fine and matte, full length, soft smoky taupe #8A6F63, thin nylon\\nSmall structured shoulder bag, rounded flap, short strap, dark chocolate #3E2A24, smooth leather\\nDrop earrings, slim and short, warm gold #B8935A, polished metal\\nFine pendant necklace, short chain resting within the V-neck, warm gold #B8935A, polished metal\\n\\nThis look suits a dinner date because it is polished and romantic without feeling too formal for a relaxed restaurant. The deep burgundy gives warmth against your skin and brings out the olive tone of your eyes, especially in evening light. The wrap shape and fluid skirt follow your figure softly and stay comfortable while you sit through a long meal. Chocolate accessories and warm gold echo your hair and tie everything together quietly, with no outer layer needed in this mild weather.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"бордова сукня міді з ефектом запаху\\\",\\\"details\\\":\\\"Приталений ліф із м'яким V-подібним вирізом, довгі рукави, м'яко струмлива спідниця косого крою, довжина до середини литки, матовий віскозний креп\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#6E1F32\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-шоколадні туфлі слінгбек\\\",\\\"details\\\":\\\"Мигдалеподібний носок, тонкий підбір середньої висоти, щось між kitten і блочним, гладка шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#3E2A24\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"димчасто-бежеві прозорі колготки\\\",\\\"details\\\":\\\"Тонкі матові, повної довжини, тонкий нейлон\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#8A6F63\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-шоколадна структурована сумка на плече\\\",\\\"details\\\":\\\"Невелика, округлий клапан, короткий ремінець, гладка шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#3E2A24\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"золотисті сережки-підвіски\\\",\\\"details\\\":\\\"Тонкі й короткі, поліроване металеве тепле золото\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#B8935A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"золотистий ланцюжок із кулоном\\\",\\\"details\\\":\\\"Тонкий, короткий ланцюжок, лежить у межах V-подібного вирізу, поліроване металеве тепле золото\\\",\\\"slot\\\":\\\"necklace\\\",\\\"color_hex\\\":\\\"#B8935A\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2220,\"output_tokens\":546},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.154
+ }
+}

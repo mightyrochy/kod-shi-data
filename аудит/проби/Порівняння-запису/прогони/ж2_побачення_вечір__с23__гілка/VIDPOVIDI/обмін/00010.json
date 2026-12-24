@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-6",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Deep teal fine-knit sweater, fitted through the body with a soft V-neck and long sleeves, hip length worn with a front tuck, #1F5557, merino wool blend\\nMidi skirt, high-waisted bias cut that skims the hips and flares gently, mid-calf length, warm chocolate #4A2F27, matte satin\\nAnkle boots, sleek pointed toe, slim mid heel, close-fitting shaft that sits under the skirt hem, dark chocolate #3B2721, smooth leather\\nShoulder bag, small structured shape on a slim strap, cognac #8A4B2A, leather\\nEarrings, small sculptural drops, warm gold #C29A4E, gold-plated brass\\nPendant necklace, fine chain ending just inside the neckline, warm gold #C29A4E, gold-plated brass\\n\\nThe deep teal flatters your warm skin and picks up the green in your hazel eyes, so attention goes to your face across the table. A fitted knit tucked into a fluid skirt shows your waist and moves softly, which feels romantic without being overdone. Chocolate and cognac echo your hair and keep the palette warm and rich for a winter evening. It is polished enough for a smart restaurant yet comfortable for a long, relaxed dinner in mild weather.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"темно-бірюзовий светр тонкої в'язки\\\",\\\"details\\\":\\\"приталений, з м'яким V-подібним вирізом і довгими рукавами, довжиною до стегон, спереду трохи заправлений; суміш мериносової вовни\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#1F5557\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"шоколадна атласна спідниця міді\\\",\\\"details\\\":\\\"висока талія, крій по косій, облягає стегна й м'яко розширюється, довжина до середини литки; матовий атлас\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#4A2F27\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-шоколадні шкіряні ботильйони\\\",\\\"details\\\":\\\"гострий гладкий носок, тонкий середній каблук, прилегла халява, що ховається під поділ спідниці; гладка шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#3B2721\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"коньячна шкіряна сумка на плече\\\",\\\"details\\\":\\\"невелика, структурованої форми, на тонкому ремінці; шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#8A4B2A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"золотисті скульптурні сережки-краплі\\\",\\\"details\\\":\\\"невеликі скульптурні краплі теплого золотого кольору; позолочена латунь\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C29A4E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"золотиста підвіска на тонкому ланцюжку\\\",\\\"details\\\":\\\"тонкий ланцюжок, що закінчується трохи нижче горловини всередині вирізу; позолочена латунь\\\",\\\"slot\\\":\\\"necklace\\\",\\\"color_hex\\\":\\\"#C29A4E\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2225,\"output_tokens\":572},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.132
+ }
+}
