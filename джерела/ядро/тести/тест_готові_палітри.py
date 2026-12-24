@@ -113,6 +113,38 @@ class ВидимоРізні(unittest.TestCase):
             self.assertIn(("основа", "palette_base_echoes_eyes", "очі"), підстави)
             self.assertNotIn("palette_accent_echoes_eyes", {код for _, код, _ in підстави})
 
+    def test_K_PAL_09_палітра_й_позначка_речі_судять_одним_вироком(self):
+        """Барва палітри не буває тією, що її позначка на речі назве чужою; виняток — акцент, про який це сказано."""
+        from ядро.її_барви import вирок_точки, вікна, прочитати as портрет_профілю
+
+        звірено = 0
+        for очі, шкіра, ясність in itertools.product(("green", "olive", "brown", "blue"), ("light", "deep"),
+                                                     ("soft", "mid_chroma", "clear")):
+            п = профіль({**self.КАРООКА, "eye_family": очі, "skin_depth": шкіра, "clarity": ясність})
+            портрет = портрет_профілю(п, Ситуація(1))
+            її = вікна(портрет.риси, портрет.самозвіт)
+            with з_каталогом(self.лічба):
+                готові = палітри(п)["готові"]
+            for г in готові:
+                далі = "palette_accent_away_from_face" in {ч["код"] for ч in г["чому"]}
+                for роль, код in кольори(г).items():
+                    if кс.нейтраль_коду(код).роль == "ні" and not (далі and роль == "акцент"):
+                        звірено += 1
+                        self.assertNotEqual(вирок_точки(tuple(ВІДТІНКИ[код]["lab"]), її), "ні", (очі, шкіра, ясність, код))
+        self.assertGreater(звірено, 60)
+
+    def test_без_акценту_не_лишається_жодна(self):
+        """Вікна її барв не лишили видимого акценту жодній схемі: акцент — найближчий видимий поза ними, і про це сказано."""
+        жінка = {**self.КАРООКА, "skin_depth": "deep", "hair_depth": "mid_light", "eye_family": "olive",
+                 "eye_depth": "light", "clarity": "clear"}
+        готові = self.готові(жінка, {"метал": "золото"})
+        self.різні(готові, жінка)
+        self.assertEqual([кольори(г).get("акцент") is None for г in готові], [True, True, False])
+        self.assertIn("palette_accent_away_from_face", {ч["код"] for ч in готові[-1]["чому"]})
+        with з_каталогом(self.лічба):
+            взята = палітри(профіль(жінка, {"метал": "золото"}), готові[-1]["вибір"])["взята"]
+        self.assertEqual({к: взята[к] for к in ("кольори", "чому", "заміни")}, {к: готові[-1][к] for к in ("кольори", "чому", "заміни")})
+
     def test_видно_той_самий_крок_що_в_корпусі(self):
         for а, б in itertools.combinations(sorted(ВІДТІНКИ)[::9], 2):
             self.assertEqual(гп.видно(а, б), розрізнити(а, б))
