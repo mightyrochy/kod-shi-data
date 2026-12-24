@@ -15,7 +15,7 @@ import фід_розбір as фід
 import фід_слот
 import чистка_каталогу
 from ядро import записи_речей, записи_таблиці, питання_речі, пул, ситуація
-from ядро.записи_речей import військові_знаки
+from ядро.питання_речі import РЕДАКЦІЯ
 from ядро.поняття import Факт
 from ядро.тести.записи_проб import збережений
 from ядро.тести.тест_н2 import _запис
@@ -178,9 +178,11 @@ class ЗаписРечі(unittest.TestCase):
         self.assertEqual({г for г, питання in групи.items() if питання not in питання_речі.ПИТАННЯ}, set())
 
     def test_R_PRN_09a_військова_ознака_запису_а_не_слова_назви(self):
-        self.assertTrue(військові_знаки({"print": {"motif": "military_issue"}}))
-        self.assertTrue(військові_знаки({"details": [{"what": "military_insignia"}]}))
-        self.assertFalse(військові_знаки({"print": {"motif": "camouflage"}}))
+        def чому(слово):
+            рядок = {"id": "1", "слот": "верх", "назва": "Сорочка військова"}
+            запис = збережений(f"place top | kind shirt | pattern camouflage\nreal military uniform or insignia {слово}")
+            return записи_таблиці.вкласти(рядок, запис, рядок).get("без_показу")
+        self.assertEqual((чому("yes"), чому("no")), (записи_речей.ВІЙСЬКОВІ_ЗНАКИ, None))
 
 
 class НевідомийВид(unittest.TestCase):
@@ -214,15 +216,17 @@ class НевідомийВид(unittest.TestCase):
                          "жіноче")
         self.assertIsNone(канал(розділ="Головна > Взуття > Лофери", стать="невідомо"))
 
-    def test_каталог_читає_решту_архіву_повз_зіпсований_рядок(self):
-        запис = {"місце": "сукня", "код": {"kind": "dress"}}
+    def test_каталог_читає_решту_записів_повз_зіпсований_рядок(self):
+        запис = {"редакція": РЕДАКЦІЯ, "рядки": "place dress | kind dress"}
         цілі = [json.dumps([ід, запис], ensure_ascii=False, separators=(",", ":")) for ід in "ваг"]
+        self.addCleanup(записи_таблиці.записи.cache_clear)
         with tempfile.TemporaryDirectory() as тека:
             файл = Path(тека) / "записи.jsonl.gz"
-            for збитий in ('["б",{"код"', '["б",{"код":[]}]', '["б"]', "7"):
-                with self.subTest(збитий=збитий), patch.multiple(записи_речей, ФАЙЛ=файл, _ЗАПИСИ=None):
+            for збитий in ('["б",{"рядки"', '["б",{"рядки":[]}]', '["б"]', "7"):
+                with self.subTest(збитий=збитий), patch.object(записи_таблиці, "ФАЙЛ", файл):
                     файл.write_bytes(gzip.compress("\n".join([цілі[0], збитий, *цілі[1:]]).encode()))
-                    self.assertEqual(set(записи_речей.записи()), set("ваг"))
+                    записи_таблиці.записи.cache_clear()
+                    self.assertEqual(set(записи_таблиці.записи()), set("ваг"))
 
 
 class ФільтрПередРанжуванням(unittest.TestCase):
