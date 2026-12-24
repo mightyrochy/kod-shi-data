@@ -49,8 +49,8 @@ def _смуги(запис):
 
 
 _ДОВЖИНИ = (("widest hips", "mid-thigh", "mini makes legs the focus"),
-            ("below knee", "below calf", "midi ends at the calf's narrowest, over bare ankle or slim boot"),
-            ("ankle", "floor", "maxi needs height, lift or volume"))
+            ("below knee", "below calf", "midi ends at calf's narrowest, over bare ankle or slim boot"),
+            ("ankle", "floor", "maxi needs height, lift, volume"))
 
 
 def _мапа_спідниць(запис):
@@ -62,7 +62,7 @@ def _мапа_спідниць(запис):
     довжина = tuple(слова for від, до, слова in _ДОВЖИНИ if край.від(від) is True and край.до(до) is True)
     крій = ("pleats add volume, movement" if є_пункт(запис.деталі, "pleats") else
             "pencil is strict" if запис["fit.hips"].є("fitted") is True and донизу.є("tapers", "even") is True else
-            "bias or drape flows" if запис["holds shape"].є("drapes") is True else
+            "bias flows" if запис["holds shape"].є("drapes") is True else
             "A-line is universal" if донизу.є("flares") is True else None)
     return довжина + ((крій,) if крій else ())
 
@@ -72,8 +72,7 @@ def _спідниці(д, речі):
     є_слова = {слово for р in речі for ч in носії(р) if за_записом(ч) in ("низ", "сукня") for слово in
                раз(д.раз_на_день, (_мапа_спідниць, id(ч)), ч, lambda ч=ч: _мапа_спідниць(ч))}
     порядок = [слова for *_, слова in _ДОВЖИНИ] + sorted(є_слова.difference(с for *_, с in _ДОВЖИНИ))
-    текст = "; ".join(с for с in порядок if с in є_слова)
-    return f"{текст[:1].upper()}{текст[1:]}."
+    return f"Skirts: {'; '.join(с for с in порядок if с in є_слова)}."
 
 
 _ШИРИНА = tuple(f"fit.{місце}" for місце in ("top", "waist", "hips"))
