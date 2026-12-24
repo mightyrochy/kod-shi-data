@@ -112,7 +112,7 @@
     const d=cache.get(R.activeProfile());
     if(d)for(const line of document.querySelectorAll('[data-own-record]')){
       const it=d.closet.find(p=>p.id===line.dataset.ownRecord);
-      if(it)line.textContent=MirrorOwnRecord.status(it,d)||line.dataset.ready;
+      if(it){line.textContent=MirrorOwnRecord.status(it,d)||line.dataset.ready;станРоботи(line,MirrorOwnRecord.writing(it,d));}
     }
   }
   const scope=()=>({profile:R.activeProfile(),screen:R.currentExtra(),mode:режимЕкрана()});
@@ -181,7 +181,7 @@
   // Чи запис її речі готовий: `own-record.js` міняє цей рядок на місці, коли він готовий.
   function recordLine(p,d,ready){
     const it=d&&closetItem(d,p);
-    return it&&wardrobeId(it)?'<span data-own-record="'+e(it.id)+'" data-ready="'+e(ready)+'">'+e(MirrorOwnRecord.status(it,d)||ready)+'</span>':'<span>'+e(ready)+'</span>';
+    return it&&wardrobeId(it)?'<span'+(MirrorOwnRecord.writing(it,d)?' data-іде':'')+' data-own-record="'+e(it.id)+'" data-ready="'+e(ready)+'">'+e(MirrorOwnRecord.status(it,d)||ready)+'</span>':'<span>'+e(ready)+'</span>';
   }
   function slim(p){return {id:p.id,name:p.name,...(p.owned?{owned:true}:{}),...(p.instanceId?{instanceId:p.instanceId}:{}),...(p.catalog?{catalog:true}:{}),...(p.без_каталогу===true?{без_каталогу:true}:{}),price:p.price??null,shop:p.без_каталогу===true?'':p.shop||'',slot:p.slot||'other',slotLabel:p.slotLabel||'',color:R.tone(p.color),hue:p.hue||'',image:p.image||'',url:p.без_каталогу===true?'':safeLink(p.url),material:p.material||'',...(p.мітки_речі?{мітки_речі:p.мітки_речі}:{})};}
   // Плитка позначає позицію в показаній редакції даних профілю.
@@ -283,7 +283,7 @@
   }
   async function browseShelf(more){
     const ticket=++seq,div=$('rack-results');if(!div)return;
-    if(!more){offset=0;shown=[];div.innerHTML='<p>Шукаю…</p>';}
+    if(!more){offset=0;shown=[];div.innerHTML='<p data-іде>Шукаю…</p>';}
     try{
       const result=await I.shelf({offset:more?offset:0,limit:18,seed:shelfSeed});
       if(ticket!==seq||!div.isConnected)return false;
@@ -305,7 +305,7 @@
     if(!query)return browseShelf(false);
     const div=$('rack-results'),button=$('rack-search').querySelector('button[type=submit]');
     if(looking===div)return false;
-    const ticket=++seq;looking=div;button.disabled=true;shown=[];div.innerHTML='<p>Шукаю…</p>';
+    const ticket=++seq;looking=div;button.disabled=true;shown=[];div.innerHTML='<p data-іде>Шукаю…</p>';
     let turn;
     try{turn=await шукатиХодомРозмовиП(query);}
     finally{if(looking===div)looking=null;button.disabled=false;}

@@ -73,9 +73,10 @@
     }catch(err){console.warn('own record · queue · '+(err?.message||err));}
     finally{running=false;link.show();}
   }
+  const writing=(p,d)=>!!(waits(p)&&d.describeNotice&&!resting&&link.ready()&&due(p));
   function status(p,d){
     if(!waits(p))return p.photoUnseen&&link.own(p)?'На фото її не видно':'';
-    return d.describeNotice&&!resting&&link.ready()&&due(p)?'Описується…':'Опису ще нема';
+    return writing(p,d)?'Описується…':'Опису ще нема';
   }
   function start(host){
     link=host;
@@ -83,5 +84,5 @@
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});
     void wake();
   }
-  window.MirrorOwnRecord={start,wake,status,recorded,known,row};
+  window.MirrorOwnRecord={start,wake,status,writing,recorded,known,row};
 })();
