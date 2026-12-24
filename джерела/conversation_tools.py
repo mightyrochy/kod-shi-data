@@ -194,9 +194,9 @@ _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
             "her_things": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
                            "description": "ids from her_things: her own things she asks about; no photo is needed"},
             "for_day": {"type": "boolean", "description": "true only when she asks about it for her day"},
-            # Про що питання, крім самої речі: слова корпусу цих тем дістає друга відповідь ходу (#6864)
+            # Загальне питання, на яке потрібні факти: її шафа чи її барви (#6864)
             "topics": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": list(_ТЕМИ_ПИТАННЯ)},
-                       "description": "only when she asks about it, not for how an item suits her: "
+                       "description": "facts for a question that is not about one item: "
                                       + "; ".join(f"{код} ({про})" for код, про in _ТЕМИ_ПИТАННЯ.items())}}},
         "переліки": {"screen_items": "looks_on_screen", "look_items": "last_looks", "found_items": "found_items", "her_things": "her_things"},
         "вихід": {"type": "object", "required": ["done"], "properties": {
