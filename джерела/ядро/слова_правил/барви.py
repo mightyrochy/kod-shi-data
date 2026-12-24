@@ -6,14 +6,15 @@
 палітри з барвою: золотоволосій восени з її світло- й темно-жовтавобрунатного — темний. За жалоби пора мовчить: барви дня дає
 K-OCC-01. R-CHEV-15 і K-COND-05 називають кольори палітри, взятої на день; нема кого назвати — слова нема: «її найкращий
 колір» без імені стилістка вгадувала б. R-CHEV-15 ще й лише той колір, який серед речей запиту справді стоїть біля шиї: у
-ремонті вітрини не видно, тож там його нема. Колір поза палітрою біля обличчя позначено в рядку речі (K-PAL-09). Відтінок за
+ремонті вітрини не видно, тож там його нема. Колір поза палітрою біля обличчя позначено в рядку речі (K-PAL-09), на її краю —
+теж (K-PAL-16), як і те, чи дуже він забарвить обличчя (R-CHEV-13). Відтінок за
 очима (R-COL-17), близькі кроки (K-CON-01) і тканина біля шиї (R-CHEV-15) у корпусі — підказки, тож і звучать підказками;
 твердо сказано лише, що очі важать більше за шкіру. K-CON-01 мовчить лише в складанні, коли ту саму міру кроків каже K-COL-03 (`колір_образу`)."""
 from ..величини.макіяж import є_річ_кольору_губ
 from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
 from ..відтінки import ВІДТІНКИ
-from .умови import (_значення, близькі_кроки, будь, взяті_кольори, жалоба, місце_дня, намір, не, певно, ролі_схеми,
-                    своя, сказала, усі, її_контраст)
+from .умови import (_значення, близькі_кроки, будь, взяті_кольори, жалоба, місце_дня, намір, не, ролі_схеми, своя, сказала,
+                    усі, її_контраст)
 
 # Її риса ясності, за якої приглушені барви — її (`колір_простір_риси`).
 _М_ЯКА = "soft"
@@ -33,17 +34,9 @@ def _вирок(річ, д):
     """Вирок вікон її палітри про колір, який у речі біля обличчя."""
     from .. import її_барви
     from ..барви_складу import біля_обличчя
-    from ..кольори_схеми import колір_для_схеми
 
-    річ = біля_обличчя(річ)
-    вікна, колір, світлота = _вікна(д), колір_для_схеми(річ), річ.поля.get("світлота_кадру")
-    if вікна is None or not колір:
-        return None
-    # Вирок залежить лише від кольору й світлоти в кадрі, а кольорів у пулі на порядок менше за речі.
-    ключ = ("вирок_вікон", repr((колір.значення, світлота and світлота.межі)))
-    if ключ not in д.раз_на_день:
-        д.раз_на_день[ключ] = її_барви.вирок_вікон(річ, вікна)
-    return д.раз_на_день[ключ]
+    вікна = _вікна(д)
+    return None if вікна is None else її_барви.вирок_вікон(біля_обличчя(річ), вікна)
 
 
 def _поза_вікнами(річ, д):
@@ -61,19 +54,8 @@ def _бік_відомий(д, _речі):
 
 
 def _хустка_її_кольору(д, речі):
-    """Є шарф чи хустка кольору з її палітри. Слово барви майже завжди ширше за вікно, тож своя вона, коли у вікнах лежить
-    її типовий колір — середина слова чи вимір, — а не лише край."""
-    from колір_річ import у_вікнах_палітри
-
-    from ..барви_складу import барви_запису
-    from ..клітинка_кольору import точка
-
-    def у_вікнах(барва):
-        lab = барва.lab or точка(барва.родина, барва.світлота, барва.чистота, барва.тепло)
-        return lab is not None and у_вікнах_палітри(
-            {"колір_тип": "вимір", "lab": lab, "опора": True}, _вікна(д).вікна) == "так"
-    return any(р.слот == "шарф" and _вирок(р, д) in ("так", "невідомо") and all(map(у_вікнах, барви_запису(р)))
-               for р in речі)
+    """Є шарф чи хустка, чия основна барва — з її палітри."""
+    return any(р.слот == "шарф" and _вирок(р, д) == "так" for р in речі)
 
 
 def _просила_чужий_колір(д, речі):
@@ -104,11 +86,18 @@ def _приглушена(річ, _д):
 
 
 def _блискуча_барва(_д, р):
-    """R-CHEV-16: відблиск на шкірі дає блиск разом із насиченою барвою; глибокий виріз відводить його від обличчя."""
-    from ..її_барви import дотик_до_обличчя
+    """R-CHEV-16: відблиск на шкірі дає блиск разом із насиченою барвою; глибокий виріз відводить його від обличчя. Два
+    сусідні слова — річ між двома щаблями: судимо за гучнішим («faint / shiny» — атлас, що блищить)."""
+    from ..барви_складу import барви_запису, біля_обличчя, основні_барви
+    from ..її_барви import барвні_основні, дотик_до_обличчя
+    from ..правила_речі.основа import запис
 
-    return (р.слот in _ДО_ОБЛИЧЧЯ and дотик_до_обличчя(р) != -1
-            and певно(р, "shine.amount", "shiny", "mirror") and _чистоти(р, "clear", "vivid"))
+    if р.слот not in _ДО_ОБЛИЧЧЯ or not {"shiny", "mirror"}.intersection(запис(р)["shine.amount"].слова):
+        return False
+    там = біля_обличчя(р)
+    барвні = барвні_основні(там)
+    return (дотик_до_обличчя(р) != -1 and bool(барвні) and len(барвні) == len(основні_барви(барви_запису(там)))
+            and all({"clear", "vivid"}.intersection(б.чистота) for б in барвні))
 
 
 def _м_яка(д, _речі):
@@ -149,19 +138,48 @@ def _контраст_певний(д, _речі):
     return її_контраст(д) in (["low"], ["high"])
 
 
+def _губи_додають_крок(д):
+    """K-CLR-03: помітні губи дня додають обличчю крок контрасту; нюдові — ні."""
+    from face_contrast import ВАЖІЛЬ_МАКІЯЖУ_L, важіль_макіяжу
+
+    from ..її_барви import _L_шкіри, макіяж_дня
+
+    L, губи = _L_шкіри(д.ситуація.риси_портрета), (макіяж_дня(д.ситуація) or {}).get("губи")
+    return L is not None and bool(губи) and важіль_макіяжу({"губи": губи}, L)[0] >= ВАЖІЛЬ_МАКІЯЖУ_L
+
+
 def _контраст_образу(д):
-    if її_контраст(д) == ["low"]:
-        return "Her face is low in contrast: soft, close light-dark steps usually suit it."
-    return "Her face is high in contrast: one clear light-dark meeting usually suits it, even if only jewellery or a scarf."
+    if її_контраст(д) == ["high"]:
+        return ("Her hair, skin and eyes differ much in lightness: one clear light-dark meeting usually suits her, even if only "
+                "jewellery or a scarf.")
+    if _губи_додають_крок(д):
+        return "Her hair, skin and eyes are close in lightness, but her lips today carry one stronger light-dark step near the face."
+    return "Her hair, skin and eyes are close in lightness: soft, close light-dark steps usually suit her."
+
+
+def _чорне_тримає_обличчя(д):
+    return _глибина_очей(д) == "deep" or її_контраст(д) == ["high"]
+
+
+def _жалоба_не_її(д, речі):
+    """За жалоби вдягають чорне; воно не її, коли його не тримає обличчя й нема в її палітрі."""
+    return жалоба(д, речі) and not _чорне_тримає_обличчя(д) and "black" not in взяті_кольори(д).values()
 
 
 def _не_її_колір(д):
     """K-PAL-08; за жалоби — без білого й блиску біля обличчя, яких не хоче K-OCC-01."""
     if жалоба(д, ()):
         return ("Mourning colours are not hers: keep them from her face with an open neckline or a dark scarf in her colour "
-                "(near_face).")
+                "(near_face), and the look's contrast close to her face's.")
     return ("The day calls for a colour that is not hers: keep it from her face, or break it there with her own white, metal "
-            "or a scarf in her colour (near_face).")
+            "or scarf (near_face); keep the look's contrast close to her face's.")
+
+
+def _помітність(д):
+    """K-PAL-12: м'які барви роблять помітними не кольором; за низького контрасту обличчя — і не чорним на білому."""
+    чим, без = (("rich texture, big scale and shine", "bright colour or black on white") if її_контраст(д) == ["low"] else
+                ("light-dark contrast, rich texture and shine", "bright saturated colour"))
+    return f"She wants impact but her colouring is soft: create drama with {чим}, not with {без}."
 
 
 def _глибина_очей(д):
@@ -185,7 +203,7 @@ def _кольори_біля_шиї(д):
         решта = sorted((к for роль, к in взяті.items() if роль not in ("accent", "base")), key=_світлота_блоку,
                        reverse=очі != "deep")
         перші = [взяті.get(роль) for роль in ("accent", "base") if роль == "base" or not жалоба(д, ())]
-        без_чорного = очі != "deep" and її_контраст(д) != ["high"]
+        без_чорного = not _чорне_тримає_обличчя(д)
         д.раз_на_день["біля_шиї"] = tuple(к for к in (*перші, *решта) if к and напрям_коду(к, д) != "проти"
                                           and not (к == "black" and без_чорного))
     return д.раз_на_день["біля_шиї"]
@@ -226,6 +244,13 @@ def _є_що_вести_порі(д, _речі):
     return за_порою(д) is not None and bool(_барви_палітри(д))
 
 
+def _пору_сказано(д, речі):
+    """Чи пору вже каже слово про ролі схеми (K-COMP-03): у довге вона не вміщається."""
+    from .колір_образу import _ролі
+
+    return ролі_схеми(д, речі) and за_порою(д) in _ролі(д, речі)
+
+
 def _за_порою(д):
     """K-COND-05 з іменами: восени й узимку — без найсвітлішої барви палітри, навесні й улітку — без найтемнішої."""
     пора = за_порою(д)
@@ -242,27 +267,30 @@ def _є_за_очима(д, речі):
 
 
 def _до_очей(річ, д):
-    """«за» / «проти» — куди веде колір речі біля обличчя за світлотою її очей (R-COL-17); None — нікуди чи невідомо."""
+    """«за» / «проти» — куди веде колір речі біля обличчя за її очима (R-COL-17); None — нікуди чи невідомо."""
     from ..величини.річ_проти_колориту import напрям_за_очима
-    from ..барви_складу import біля_обличчя, відтінки
+    from ..барви_складу import барви_запису, біля_обличчя
 
     if річ.слот not in _ДО_ОБЛИЧЧЯ:
         return None
-    ключ = ("за_очима", відтінки(біля_обличчя(річ)))
+    ключ = ("за_очима", барви_запису(біля_обличчя(річ)))
     if ключ not in д.раз_на_день:
         д.раз_на_день[ключ] = напрям_за_очима(річ, д)
     return д.раз_на_день[ключ]
 
 
 def _за_очима(д, речі):
-    бік = "warmer" if _глибина_очей(д) == "deep" else "cooler"
+    from ..величини.річ_проти_колориту import тепло_за_очима
+
+    бік = {1: "warmer, deeper", -1: "cooler, lighter"}.get(тепло_за_очима(д)) or (
+        "deeper, richer" if _глибина_очей(д) == "deep" else "lighter, softer")
     підказка = (f"A {бік} colour, noted \"leans with her eyes\", may suit her" if any(_до_очей(р, д) == "за" for р in речі)
                 else "One noted \"leans away from her eyes\" may sit better lower")
     return f"Near her face her eyes lead over her skin. {підказка}. Her stated taste wins."
 
 
 # K-PAL-08: колір, якого вимагає нагода чи просить вона сама, а не її палітра.
-_чужий_колір_дня = усі(_колорит_відомий, будь(жалоба, _просила_чужий_колір))
+_чужий_колір_дня = усі(_колорит_відомий, будь(_жалоба_не_її, _просила_чужий_колір))
 
 СЛОВА = (
     Слово("K-CON-01",
@@ -275,7 +303,7 @@ _чужий_колір_дня = усі(_колорит_відомий, будь(
     Слово("R-CHEV-15",
           _біля_шиї, усі(_колорит_відомий, lambda д, речі: _при_шиї(д, речі) is not None), (СКЛАДАННЯ,), з_речей=True),
     Слово("K-COND-05",
-          _за_порою, усі(_колорит_відомий, _є_що_вести_порі, не(ролі_схеми)), (СКЛАДАННЯ,)),
+          _за_порою, усі(_колорит_відомий, _є_що_вести_порі, не(_пору_сказано)), (СКЛАДАННЯ,)),
     Слово("K-IO-03",
           "Her colouring is unknown: let shape, texture and cloth that skims lead, with a quiet colour near her face unless she "
           "named it.",
@@ -290,7 +318,7 @@ _чужий_колір_дня = усі(_колорит_відомий, будь(
     Слово("K-COND-04",
           "She will be seen from a distance on stage: let the whole silhouette and one large clear colour carry the look; small "
           "echoes of her eye colour will not read.",
-          будь(сказала("роль", "speaker"), місце_дня("conference", "presentation"))),
+          будь(сказала("роль", "speaker"), місце_дня("presentation"))),
     Слово("K-MUA-01",
           "Do not repeat her exact lip colour on a large garment; use a neighbouring shade or a small echo, unless a "
           "head-to-lips monochrome is the deliberate idea.",
@@ -298,13 +326,12 @@ _чужий_колір_дня = усі(_колорит_відомий, будь(
     Слово("K-PAL-08",
           _не_її_колір, _чужий_колір_дня),
     Слово("K-PAL-12",
-          "She wants impact but her colouring is soft: create drama with light-dark contrast, rich texture and shine, not with "
-          "bright saturated colour.",
+          _помітність,
           усі(намір("statement"), _м_яка)),
     Слово("K-PAL-16",
-          "A borderline colour becomes hers beside muted pieces on her own warm or cool side; do not surround it with the "
-          "opposite side.",
-          усі(_бік_відомий, _є_за_вікнами("невідомо", *_ДО_ОБЛИЧЧЯ))),
+          "A colour noted \"borderline\" becomes hers beside muted pieces on her own warm or cool side; do not surround it with "
+          "the opposite side.",
+          усі(_бік_відомий, _є_за_вікнами("межа", *_ДО_ОБЛИЧЧЯ))),
     Слово("R-CHEV-11",
           "Her own piece is a muted colour: if it looks faded, revive it with a clearly contrasting neighbour in hue or "
           "lightness rather than replacing it.",
@@ -314,33 +341,32 @@ _чужий_колір_дня = усі(_колорит_відомий, будь(
           "take the matte version or open the neckline.",
           lambda д, речі: any(_блискуча_барва(д, р) for р in речі), (РЕМОНТ, ВИБІР)),
     Слово("R-MUA-04",
-          "Her makeup is already the loud accent. Keep clothes and jewellery near the face quieter and let one feature lead, "
-          "unless she asked for a bold look all over.",
+          "Her makeup is already the loud accent: keep clothes and jewellery near the face quieter; interest comes from cut or "
+          "texture, not one more accent, unless she asked for bold all over.",
           _помітний_макіяж),
 )
 
 
-def _чужа_біля_обличчя(дія):
-    """Колір поза її палітрою біля обличчя, який забарвлює його саме так (R-CHEV-13, R-CHEV-15, R-CHEV-19)."""
+def _забарвлює(дія):
+    """Барвна річ біля обличчя, яка забарвить його саме так (R-CHEV-13, R-CHEV-15, R-CHEV-19)."""
     def умова(д, річ):
         from ..барви_складу import біля_обличчя
         from ..її_барви import забарвлює_обличчя
 
-        return (річ.слот in _ДО_ОБЛИЧЧЯ and _поза_вікнами(річ, д)
-                and забарвлює_обличчя(біля_обличчя(річ), д.ситуація.риси_портрета) == дія)
+        return річ.слот in _ДО_ОБЛИЧЧЯ and забарвлює_обличчя(біля_обличчя(річ), д.ситуація.риси_портрета) == дія
     return умова
 
 
 def _безбарвна_біля_обличчя(проти_шкіри):
     """Чорне, біле чи сіре біля обличчя, світлота якого проти її шкіри саме така (R-CHEV-04)."""
     def умова(д, річ):
-        from ..барви_складу import біля_обличчя, відтінки
+        from ..барви_складу import барви_запису, біля_обличчя
         from ..її_барви import світлота_проти_шкіри
 
         if річ.слот not in _ДО_ОБЛИЧЧЯ:
             return False
         річ = біля_обличчя(річ)
-        ключ = ("проти_шкіри", відтінки(річ))
+        ключ = ("проти_шкіри", барви_запису(річ))
         if ключ not in д.раз_на_день:
             д.раз_на_день[ключ] = світлота_проти_шкіри(річ, д.ситуація.риси_портрета)
         return д.раз_на_день[ключ] == проти_шкіри
@@ -354,7 +380,11 @@ def _безбарвна_біля_обличчя(проти_шкіри):
     Позначка("R-COL-17", "leans with her eyes", lambda д, річ: _до_очей(річ, д) == "за"),
     Позначка("R-COL-17", "leans away from her eyes", lambda д, річ: _до_очей(річ, д) == "проти"),
     Позначка("R-CHEV-16", "glossy, saturated: tints chin and neck", _блискуча_барва),
-    Позначка("K-PAL-09", "colour outside her palette", _чужа_біля_обличчя(None)),
-    Позначка("K-PAL-09", "off-palette colour, tints her face more", _чужа_біля_обличчя("дужче")),
-    Позначка("K-PAL-09", "off-palette colour, tints her face less", _чужа_біля_обличчя("м'якше")),
+    Позначка("R-CHEV-13", "tints her face more", _забарвлює("дужче")),
+    Позначка("R-CHEV-13", "vivid tint, partly softened", _забарвлює("пригашено")),
+    Позначка("K-PAL-09", "outside her palette",
+             lambda д, річ: річ.слот in _ДО_ОБЛИЧЧЯ and _поза_вікнами(річ, д)),
+    Позначка("K-PAL-09", "tints her face less", lambda д, річ: _поза_вікнами(річ, д) and _забарвлює("м'якше")(д, річ)),
+    Позначка("K-PAL-16", "borderline",
+             lambda д, річ: річ.слот in _ДО_ОБЛИЧЧЯ and _бік_відомий(д, ()) and _вирок(річ, д) == "межа"),
 )
