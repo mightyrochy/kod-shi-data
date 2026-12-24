@@ -341,9 +341,12 @@ class ТеплоОбразу(unittest.TestCase):
         пальто = _пальто("ж53-01abb7c39deff1b37932@yulashop.com.ua", "well", "hem knee | closure front single-breasted")
         код = "outer_length_state_chosen_for_warmth"
         причини, _, _ = величини._причини([пальто], _погода("frost"))
-        self.assertEqual(причини[код], ({"weather_band": "frost"}, (пальто.ід,)))
+        self.assertNotIn(код, причини, "жодне правило пропорції цьому пальту не заперечує")
+        сукня = _р("с", "place dress | kind dress | hem below knee")
+        причини, _, _ = величини._причини([пальто, сукня], _погода("frost"))
+        self.assertEqual(причини[код], ({"weather_band": "frost", "hems_meet_at": "knee"}, (пальто.ід,)))
         self.assertEqual(величини.ПРАВИЛА[код], "K-OUT-01")
-        self.assertNotIn(код, величини._причини([пальто], _погода("cold"))[0])
+        self.assertNotIn(код, величини._причини([пальто, сукня], _погода("cold"))[0])
         self.assertNotIn(код, величини._причини([], _погода("frost"))[0])
 
     def test_мороз_радить_шар_під_штани_яких_запис_не_засвідчує_теплими(self):

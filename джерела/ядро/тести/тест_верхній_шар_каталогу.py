@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import TestCase
 
-from ядро import картка, запит, під_день, факти_речі
+from ядро import картка, запит, знання, під_день, факти_речі
 from ядро.величини import тепло, шар_під_шаром
 from ядро.поняття import Ситуація, Факт
 from ядро.правила_речі import ЧАСТИНИ
@@ -60,18 +60,38 @@ class ПравилаРечі(TestCase):
                 self.assertEqual([с for с in ("рукавички", "шарф") if с in речення], list(чим))
         self.assertIsNone(ПРАВИЛА["K-OUT-38"](_крій("вузьке пальто"), холод))
 
+    @staticmethod
+    def _у_складі(правило, пальто, *решта, погода="frost"):
+        """Факти заяви правила про пальто в цьому складі чи None."""
+        речі = [_р("п", _КРІЙ[пальто]), *(_р(f"р{н}", рядки) for н, рядки in enumerate(решта))]
+        заяви = знання._заяви_дня({р.ід: н for н, р in enumerate(речі, 1)}, речі, _день(погода))
+        return next((дані["факти"] for код, _, _, дані in заяви if код == правило), None)
+
     def test_оверсайз_не_радить_того_що_вже_вдягнено(self):
-        """Звірка #6942: у 147 із 625 складів картка радила шарф чи рукавички, які в образі вже є."""
-        від = {"open": "sleeves_and_neck"}
-        for місця, лишилось in (((), від), (("сукня", "взуття"), від), (("шарф",), {"open": "sleeves"}),
-                                (("рукавички",), {"open": "neck"}), (("шарф", "рукавички"), None)):
-            with self.subTest(місця=місця):
-                self.assertEqual(картка._без_прикритого(від, місця), лишилось)
-        заява = SimpleNamespace(ід="з1", код="oversize_lets_wind_in", правило="K-OUT-38", речі=(1,), адресат="картка",
-                                значення={"факти": {"open": "neck"}})
-        for місця, скільки in ((("взуття",), 1), (("шарф",), 0)):
-            знахідки, _ = картка._заяви_вироку(SimpleNamespace(заяви=(заява,)), {1: "п"}, (), місця=місця)
-            self.assertEqual(len(знахідки), скільки)
+        """Звірка #6942: у 147 із 625 складів картка радила шарф чи рукавички, які в образі вже є. Суд каже лише про те,
+        чого образ не закриває (#7326)."""
+        шарф, рукавички = "place scarf | kind scarf", "place gloves | kind gloves"
+        гольф = "place top | kind fine roll-neck | collar type turtleneck | sleeve wrist | sleeve volume narrow"
+        for решта, лишилось in (((), "sleeves_and_neck"), (("place shoes | kind pumps",), "sleeves_and_neck"),
+                                ((шарф,), "sleeves"), ((рукавички,), "neck"), ((шарф, рукавички), None), ((гольф,), None),
+                                (("place top | kind sweater | collar type stand | sleeve wrist | sleeve volume wide",), "sleeves"),
+                                (("place top | kind blouse | collar type none | sleeve elbow | sleeve volume narrow",),
+                                 "sleeves_and_neck")):
+            with self.subTest(решта=решта):
+                факти = self._у_складі("K-OUT-38", "рукави й комір", *решта)
+                self.assertEqual(факти and факти["open"], лишилось)
+
+    def test_місце_під_пальтом_лише_коли_є_що_вміщати(self):
+        """K-OUT-30 (тема 11, XIV): «лише там, де під низ реально йдуть шари» — товсте, дуже вільне чи два шари."""
+        тонка = "place top | kind shirt | thickness thin | fit top straight"
+        for решта, каже in (((), False), ((тонка,), False), (("place dress | kind dress | thickness medium",), False),
+                            (("place top | kind sweater | thickness thick",), True),
+                            (("place top | kind sweater | thickness medium / thick",), True),
+                            (("place top | kind blouse | thickness thin | fit top loose / voluminous",), True),
+                            ((тонка, "place outer layer | kind blazer | thickness medium"), True),
+                            ((тонка, "place bottom | kind trousers | thickness thick"), False)):
+            with self.subTest(решта=решта):
+                self.assertEqual(self._у_складі("K-OUT-30", "пальто", *решта) is not None, каже)
 
     def test_зимове_міряють_поверх_шарів_і_за_звичайної_посадки(self):
         """K-OUT-30: корпус виймає лише оголошений оверсайз і те, що тягнеться."""
@@ -126,18 +146,18 @@ class ШарПідШаром(TestCase):
                 self.assertEqual(self._заяви(шар, "штани")[1].get("volume_not_cancelled_by_volume"), {"bulk": чим})
 
     def test_довжину_проти_краю_під_нею_вирішило_тепло(self):
-        """K-OUT-01: у мороз картка каже про довжину лише там, де край сходиться з подолом під ним."""
+        """K-OUT-01: у мороз про довжину кажуть лише там, де край сходиться чи майже сходиться з подолом під ним."""
         букле = replace(РЕЧІ["букле"], запис=прочитати(
             "place outer layer | kind coat | hem knee | closure front single-breasted", РЕДАКЦІЯ))
-        сукні = {рівень: _р("с", f"place dress | kind dress | hem {рівень}") for рівень in ("knee", "floor")}
-        for рівень, каже in (("knee", True), ("floor", False)):
+        сукні = {рівень: _р("с", f"place dress | kind dress | hem {рівень}") for рівень in ("knee", "below knee", "floor")}
+        for рівень, каже in (("knee", True), ("below knee", True), ("floor", False)):
             with self.subTest(рівень):
                 речі, день = [букле, сукні[рівень]], _погода("frost")
-                факти, = (ф for код, ф, _, _ in тепло.причини(речі, день, вдягнено={"с": {"hem_visible": "yes"}})[0]
-                          if код == "outer_length_state_chosen_for_warmth")
-                self.assertEqual("hems_meet_at" in факти, каже)
-                self.assertEqual("заради тепла" in (картка.слова_знахідки("outer_length_state_chosen_for_warmth", факти) or ""),
-                                 каже)
+                заяви = [ф for код, ф, _, _ in тепло.причини(речі, день, вдягнено={"с": {"hem_visible": "yes"}})[0]
+                         if код == "outer_length_state_chosen_for_warmth"]
+                self.assertEqual(заяви, [{"weather_band": "frost", "hems_meet_at": "knee"}] if каже else [])
+                for факти in заяви:
+                    self.assertIn("заради тепла", картка.слова_знахідки("outer_length_state_chosen_for_warmth", факти))
 
 
 class НосокНаКартці(TestCase):
