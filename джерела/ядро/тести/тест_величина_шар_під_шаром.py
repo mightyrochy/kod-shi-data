@@ -146,7 +146,7 @@ class Обсяг(TestCase):
 
     def test_два_розвʼязки_й_видима_лінія(self):
         """Вужчий низ, коротший шар, відкрита нога, названа лінія — об'єм уже врівноважено."""
-        for назва, дані in (("вужчий низ", dict(низ={"fit": "hips straight", "toward hem": "even"})),
+        for назва, дані in (("вужчий низ", dict(низ={"fit": "hips straight", "toward_hem": "even"})),
                             ("короткий шар", dict(hem="waist")),
                             ("ногу видно", dict(низ={"kind": "skirt", "hem": "above knee"})),
                             ("низ сховано", dict(hem="floor")),
@@ -165,7 +165,7 @@ class Обсяг(TestCase):
     def test_непевне_лишається_невідомим(self):
         пояс = _річ("я", "пояс", kind="belt")
         for назва, дані in (("край на стегнах", dict(hem="widest hips")),
-                            ("низ без крою", dict(низ={"fit": "", "toward hem": ""})),
+                            ("низ без крою", dict(низ={"fit": "", "toward_hem": ""})),
                             ("пояс без слова", dict(ще=(пояс,))), ("відкрите над прилеглим верхом", dict(смуга="cool"))):
             with self.subTest(назва):
                 self.assertEqual(self._над(**дані), (None, "немає_входу"))

@@ -170,12 +170,12 @@ class Н4(unittest.TestCase):
                          [договір_розмови.ЗАПИС_РЕЧІ, "body_scale", договір_розмови.НОМЕРИ_СЛІВ])
         self.assertEqual(текст.count(f'"#/$defs/{договір_розмови.ЗАПИС_РЕЧІ}"'), 3)
         self.assertEqual(текст.count(договір_розмови.СЛОВА["description"]), 1)
-        self.assertEqual(текст.count('"короткий ворс"'), 1)
+        self.assertEqual(текст.count('"short pile"'), 1)
         відповідь = ситуації.повна_відповідь({
             "reply": "Записала.", "need": "case", "facts": {},
             "refusals": [{"kind": "item", "record": {"material.what": ["suede"]},
                           "words": [1]}],
-            "wishes": [{"record": {"kind": ["chelsea boots"]}, "words": [2]}, {"record": {"вид": ["spaceship"]},
+            "wishes": [{"record": {"kind": ["chelsea boots"]}, "words": [2]}, {"record": {"kind": ["spaceship"]},
                                                                            "words": [3]}],
             "named_items": [{"record": {"kind": ["trench"]}, "hers": "yes", "words": [4]}]})
         прочитане = читач.читати(json.dumps(відповідь, ensure_ascii=False), межа)
@@ -186,7 +186,7 @@ class Н4(unittest.TestCase):
                          [{"record": {"kind": ["trench"]}, "hers": "yes", "words": [4]}])
         self.assertNotIn("wishes", прочитане.прийняті)
         self.assertEqual([(в.ключ, в.поле, в.чому) for в in прочитане.відкинуті],
-                         [("wishes", "wishes[1].record.вид[0]", "value 'spaceship' is not in the list")])
+                         [("wishes", "wishes[1].record.kind[0]", "value 'spaceship' is not in the list")])
 
     def test_повний_перелік_значень_поля_не_запис_речі(self):
         """Вада 11 області розмови: «прикраси хочу срібні» (ж2_похорон_срібло, прогін 06.12) — місцева модель записала
@@ -203,7 +203,7 @@ class Н4(unittest.TestCase):
         self.assertEqual(договір_розмови.нумеровані(договір_розмови.слова_її(репліки), 0), розмова[0]["words"])
         дані = json.loads(обмін["відповідь"])
         дані["wishes"][0]["record"] = {"kind": ["tights", "socks"],
-                                       "поверхня": list(умови_речі.СЛОВНИК["surface"])}
+                                       "surface": list(умови_речі.СЛОВНИК["surface"])}
         текст = json.dumps(дані, ensure_ascii=False)
         причина = "lists every answer of this key; name only the ones her words cover"
 
@@ -211,14 +211,14 @@ class Н4(unittest.TestCase):
         self.assertNotIn("wishes", прочитане.прийняті)
         self.assertNotIn("бажання", нове)
         self.assertEqual([(в.ключ, в.поле, в.чому) for в in прочитане.відкинуті],
-                         [("wishes", "wishes[0].record.поверхня", причина)])
+                         [("wishes", "wishes[0].record.surface", причина)])
         self.assertEqual(нове["подія"].значення, "mourning")
         self.assertEqual([р["про"] for р in нове["опис_дня"].значення], ["occasion", "wishes"])
 
         с, збій, запити = прогнати(репліки, [{"текст": текст}] * 2)
         self.assertEqual(json.loads(запити[1].модель["messages"][0]["content"])["retry"]["rejected"],
-                         [{"field": "wishes[0].record.поверхня", "reason": причина}])
-        self.assertEqual((збій.вид, збій.поле), ("схема", "wishes[0].record.поверхня"))
+                         [{"field": "wishes[0].record.surface", "reason": причина}])
+        self.assertEqual((збій.вид, збій.поле), ("схема", "wishes[0].record.surface"))
         self.assertEqual(с.сказала["бажання"].значення, НЕВІДОМО)
         self.assertEqual(с.сказала["подія"].значення, "mourning")
 
@@ -269,7 +269,7 @@ class Н4(unittest.TestCase):
         self.assertEqual(знято(відмови({"pattern.what": ["floral"]}, {"pattern.what": ["stripe"]})), {"квіти", "смужка"})
 
         for поле, ключ in (("refusals", "відмови"), ("wishes", "бажання")):
-            for запис_ in ({"рисунок.що": мотиви}, {"pattern": ["none", "any"]}):
+            for запис_ in ({"pattern.what": мотиви}, {"pattern": ["none", "any"]}):
                 with self.subTest(поле=поле, запис=list(запис_)):
                     нове, відкинуті = розібрати(поле, запис_)
                     self.assertNotIn(ключ, нове)
@@ -293,12 +293,12 @@ class Н4(unittest.TestCase):
         self.assertEqual(len(запити), 1)
         запит = json.loads(запити[0].модель["messages"][0]["content"])
         self.assertEqual(запит["conversation"], розмова)
-        місце = запит["task"]["answer_schema"]["$defs"][договір_розмови.ЗАПИС_РЕЧІ]["properties"]["місце"]
-        прикраси = ("сережки", "кольє", "браслет", "каблучка", "брошка")
+        місце = запит["task"]["answer_schema"]["$defs"][договір_розмови.ЗАПИС_РЕЧІ]["properties"]["place"]
+        прикраси = ("earrings", "necklace", "bracelet", "ring", "brooch")
         self.assertTrue(set(прикраси) <= set(місце["items"]["enum"]))
         self.assertTrue(any("when she names a place or several kinds at once" in п for п in запит["task"]["rules"]))
 
-        self.assertEqual(с.сказала["бажання"].значення, ({"місце": прикраси, "metal": ("silver",)},))
+        self.assertEqual(с.сказала["бажання"].значення, ({"place": прикраси, "metal": ("silver",)},))
         self.assertEqual(с.сказала["бажання"].уривок, ("прикраси хочу срібні",))
         self.assertEqual(знання.метал_її_прикрас(с), "silver")
 
@@ -822,13 +822,13 @@ class Н4(unittest.TestCase):
         """Т10. «Без підборів»: пар з каблуком у пулі нема, пара з невідомим каблуком лишається, запит каже відмову."""
         from ядро.питання_речі import РЕДАКЦІЯ
 
-        на_підборах = ["танкетка", "стійкий", "вузький донизу", "шпилька"]
+        на_підборах = ["wedge", "block", "tapered", "stiletto"]
         відповідь = ситуації._в({"occasion": ситуації._ф("work", "на роботу")},
-                                refusals=[{"kind": "item", "record": {"взуття.підбор": на_підборах},
+                                refusals=[{"kind": "item", "record": {"shoe.heel": на_підборах},
                                            "quote": "без підборів"}])
         с, збій, _ = прогнати(її("на роботу, без підборів"), [{"текст": відповідь}])
         self.assertIsNone(збій)
-        межі = {"речі": [{"взуття.підбор": tuple(на_підборах)}]}
+        межі = {"речі": [{"shoe.heel": tuple(на_підборах)}]}
         self.assertEqual(с.сказала["відмови"].значення, межі)
         фото = {"місце": "взуття", "код": {"heel_cm": {"uncertain": [6, 9]}}}
 
@@ -849,7 +849,7 @@ class Н4(unittest.TestCase):
         self.assertEqual({(в["ід"], в["причина"]) for в in п.відкинуто if в["межа"] == "її_відмова"},
                          {("підбори", "запис"), ("з_фото", "запис")})
         тіло = тіло_руки1(с, каталог)
-        self.assertEqual(тіло["case"]["refusals"]["value"], {"речі": [{"взуття.підбор": на_підборах}]})
+        self.assertEqual(тіло["case"]["refusals"]["value"], {"речі": [{"shoe.heel": на_підборах}]})
 
     def test_картка_сценарію_з_полів_ситуації(self):
         """Т36. Рядок картки — поле `Ситуації` раз, зі своїм джерелом; невідомого поля на картці нема."""
@@ -922,11 +922,11 @@ class Н4(unittest.TestCase):
         с = ситуації.ситуація("ж1_213")
         self.assertEqual(с.сказала["подія"].значення, "walk")
         р, = с.сказала["названі_речі"]
-        теракотова = ("помаранчевий", "коричневий")
+        теракотова = ("orange", "brown")
         self.assertEqual((р.назва, р.крамниця, р.запис), ("Амора", "vilni.store", {
-            "kind": ("dress",), "composition": ("linen",), "кольори.родина": теракотова}))
+            "kind": ("dress",), "composition": ("linen",), "colours.family": теракотова}))
         названа, = тіло_руки1(с)["case"]["named_items"]
-        self.assertEqual((названа["name"], названа["shop"], названа["record"]["кольори.родина"]),
+        self.assertEqual((названа["name"], названа["shop"], названа["record"]["colours.family"]),
                          ("Амора", "vilni.store", list(теракотова)))
 
     def test_її_річ_дане_бажана_прохання(self):
@@ -961,10 +961,10 @@ class Н4(unittest.TestCase):
                 бажання = бажання if isinstance(бажання, tuple) else ()
                 self.assertEqual(len([н for н in названі if н.її_річ is not True]) + len(бажання), с["прохань"])
                 # «її» фікстури — кодами виду; записи відповідей — словами таблиці речі
-                види = {"boots": ("чоботи",), "sneakers": ("кросівки", "кеди"), "blouse": ("блуза",)}
+                види = {"boots": ("tall boots",), "sneakers": ("sneakers", "plimsolls"), "blouse": ("blouse",)}
                 її_види = [види[в] for в in с["її"]]
-                self.assertEqual([н.запис.get("вид", ()) for н in названі if н.її_річ is True], її_види)
-                self.assertEqual([р.підпис_її["record"]["вид"] for р in знання.закріплені_речі(нова)], її_види)
+                self.assertEqual([н.запис.get("kind", ()) for н in названі if н.її_річ is True], її_види)
+                self.assertEqual([р.підпис_її["record"]["kind"] for р in знання.закріплені_речі(нова)], її_види)
 
     def test_бажання_лише_з_її_слів(self):
         """17771 (доробка області розмови, ЗНАХІДКА складання 10.12): бажання — річ чи її ознака, яку вона просить; слова
@@ -993,10 +993,10 @@ class Н4(unittest.TestCase):
                 записи[сцена] = ([dict(з) for з in бажання] if isinstance(бажання, tuple) else []) + \
                     ([dict(н.запис) for н in названі] if isinstance(названі, tuple) else [])
         for сцена in ("ж7_1", "ж7_2", "ж7_3"):
-            self.assertEqual(sorted(з.get("вид", ()) for з in записи[сцена]), [("пальто",), ("чоботи",)], сцена)
-            self.assertFalse([к for з in записи[сцена] for к in з if к.startswith("обсяг")], сцена)
-        self.assertIn(("срібний",), [з.get("метал") for з in записи["ж2_срібло"]])
-        self.assertIn(("брючний костюм", "костюм зі спідницею"), [з.get("вид") for з in записи["ж1_костюм"]])
+            self.assertEqual(sorted(з.get("kind", ()) for з in записи[сцена]), [("coat",), ("tall boots",)], сцена)
+            self.assertFalse([к for з in записи[сцена] for к in з if к.startswith("fit")], сцена)
+        self.assertIn(("silver",), [з.get("metal") for з in записи["ж2_срібло"]])
+        self.assertIn(("trouser suit", "skirt suit"), [з.get("kind") for з in записи["ж1_костюм"]])
         self.assertEqual(записи["вільний_светр"], [{"kind": ("sweater",), "fit.top": ("loose",)}])
 
     def test_а_якщо_день_інший_при_образах(self):
@@ -1447,7 +1447,7 @@ class Н4(unittest.TestCase):
         с = ч1.речі_з_фото(с, речі, "2026-12-10")
 
         картка = next(р for р in знання.закріплені_речі(с) if р.ід == "її-ф1")
-        self.assertEqual((картка.підпис_її["record"]["вид"], картка.назва), (("блуза",), "блуза"))
+        self.assertEqual((картка.підпис_її["record"]["kind"], картка.назва), (("blouse",), "блуза"))
 
 
 if __name__ == "__main__":

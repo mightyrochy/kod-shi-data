@@ -151,7 +151,7 @@ class СезонВзуття(unittest.TestCase):
 
     def _без_утеплення(self, назва):
         """Пара з тим самим записом, але утеплення запис не каже: тоді свідчення про тепло — сезон крамниці."""
-        return _відповідь(self.каталог[назва], "гріє трохи", "гріє ?", наповнювач=None)
+        return _відповідь(self.каталог[назва], "warms slightly", "warms ?", наповнювач=None)
 
     def test_надвірна_погода_стосується_дня_з_виходом(self):
         пара = self._без_утеплення("літо")
@@ -490,7 +490,7 @@ class ДоказВорсу(unittest.TestCase):
         for у_воді, очікуємо in (("gets ruined", (під_день.НЕ, "not_protected_from_wet")), ("withstands", (під_день.ТАК, None)),
                                  ("protects", (під_день.ТАК, None)), ("?", (під_день.МОВЧИТЬ, "wet_protection_unknown"))):
             with self.subTest(у_воді=у_воді):
-                річ = читати(_пара("р", "pumps", матеріал="satin or silk", дощ_і_сніг=у_воді))
+                річ = читати(_пара("р", "pumps", матеріал="satin or silk", rain_and_snow=у_воді))
                 вісь = під_день.судити(річ, під_день.День(опади="rain")).свідчення["K-WEA-05"]
                 self.assertEqual(вісь[:2], очікуємо)
 
@@ -657,16 +657,16 @@ class ВзуттяВМорозЗаТеплом(unittest.TestCase):
 
         for тепло, очікуємо in (("strongly", None), ("well", None), ("moderately", "shoes_not_warm"), ("slightly", "shoes_not_warm")):
             with self.subTest(тепло=тепло):
-                self.assertEqual(причина(гріє=тепло), очікуємо)
+                self.assertEqual(причина(warms=тепло), очікуємо)
         self.assertEqual(причина(), "shoes_warmth_unknown")
         # наповнювач крамниці каже першим
-        self.assertIsNone(причина(гріє="slightly", крамниця={"наповнювач": "fur"}))
+        self.assertIsNone(причина(warms="slightly", крамниця={"наповнювач": "fur"}))
         # сезон крамниці без «winter» — свідчення, лише коли мовчить і тепло запису (п.29; #6434): тепло, що закриває
         # мороз, пару тримає, тепло, що не закриває, і мовчання тепла — знімають
         осінь = {"сезон": ("spring_autumn",)}
-        self.assertIsNone(причина(гріє="well", крамниця={"сезон": ("summer",)}))
-        self.assertIsNone(причина(гріє="moderately / well", крамниця=осінь))
-        self.assertEqual(причина(гріє="moderately", крамниця=осінь), "shoes_not_warm")
+        self.assertIsNone(причина(warms="well", крамниця={"сезон": ("summer",)}))
+        self.assertIsNone(причина(warms="moderately / well", крамниця=осінь))
+        self.assertEqual(причина(warms="moderately", крамниця=осінь), "shoes_not_warm")
         self.assertEqual(причина(крамниця=осінь), "shoes_not_warm")
 
     def test_її_пара_в_мороз_лишається_з_порадою(self):
@@ -677,12 +677,12 @@ class ВзуттяВМорозЗаТеплом(unittest.TestCase):
             названа = {"source": "named_items", "name": "пара", "item_id": "пара", "her_wish": {}}
             return _сезон_і_будова(пара, під_день.День(погода=погода, бажання=(названа,) if її else ()))
 
-        кеди = self._п("plimsolls", "foot", гріє="slightly")
+        кеди = self._п("plimsolls", "foot", warms="slightly")
         self.assertEqual(вісь(кеди, "frost"), ("так", "her_pair_cold_in_frost"))
         self.assertEqual(вісь(кеди, "frost", її=False), ("не", "shoes_not_boots"))
-        self.assertEqual(вісь(self._п(гріє="slightly"), "deep_frost"), ("так", "her_pair_cold_in_frost"))
+        self.assertEqual(вісь(self._п(warms="slightly"), "deep_frost"), ("так", "her_pair_cold_in_frost"))
         # тепла пара, невідоме тепло й день без морозу поради не мають
-        for пара, погода in ((self._п(), "frost"), (self._п(гріє="well"), "deep_frost"), (self._п(), "deep_frost"),
+        for пара, погода in ((self._п(), "frost"), (self._п(warms="well"), "deep_frost"), (self._п(), "deep_frost"),
                              (кеди, "mild")):
             with self.subTest(погода=погода, пара=пара.запис.рядки):
                 self.assertEqual(вісь(пара, погода), ("так", None))
@@ -693,7 +693,7 @@ class ЇїСловоПроПаруВзимку(unittest.TestCase):
 
     @staticmethod
     def _запис(ід, вид, край="foot", код=None, **поля):
-        return _пара(ід, вид, край, код=код, **{"дощ_і_сніг": "withstands", **поля})
+        return _пара(ід, вид, край, код=код, **{"rain_and_snow": "withstands", **поля})
 
     def _добір(self, каталог, погода, опади="none", **слова):
         день = Ситуація(1, {"смуга_погоди": Факт(погода, "форма"), "опади": Факт(опади, "форма"), **слова})
@@ -710,7 +710,7 @@ class ЇїСловоПроПаруВзимку(unittest.TestCase):
         лофери = {"код": {"kind": "loafers"}}
         каталог = [self._запис("tall boots", "tall boots", "below knee"),
                    self._запис("хутро", "loafers", "ankle", крамниця={"наповнювач": "fur"}, **лофери),
-                   self._запис("літні", "loafers", гріє="slightly", **лофери)]
+                   self._запис("літні", "loafers", warms="slightly", **лофери)]
         порада = {"K-WEA-04": "her_pair_cold_in_frost"}
         self.assertEqual(self._добір(каталог, "frost", "snow"), {"tall boots": {}})
         self.assertEqual(self._добір(каталог, "frost", **self._хоче({"kind": ("loafers",)})),
@@ -723,7 +723,7 @@ class ЇїСловоПроПаруВзимку(unittest.TestCase):
         хутро = {"warms": "well", "крамниця": {"наповнювач": "fur"}}
         фліс = {"warms": "moderately", "матеріал": "leather; where outside | material fleece; where inside | origin leather natural"}
         каталог = [self._запис("tall boots", "tall boots", "below knee", **хутро), self._запис("хутро", "loafers", **хутро),
-                   self._запис("тепло", "pumps", гріє="well"), self._запис("фліс", "sneakers", **фліс),
+                   self._запис("тепло", "pumps", warms="well"), self._запис("фліс", "sneakers", **фліс),
                    # зимові лише за крамницею
                    self._запис("човники", "pumps", крамниця={"сезон": ("winter",)}),
                    self._запис("шпилька", "pumps", підбор="stiletto", **хутро),
@@ -759,7 +759,7 @@ class ЇїСловоПроПаруВзимку(unittest.TestCase):
     def test_замша_в_сніг_лише_за_її_словом(self):
         тепла = {"warms": "well", "крамниця": {"наповнювач": "fur"}}
         каталог = [self._запис("шкіра", "heeled ankle boots", "ankle", **тепла),
-                   self._запис("замша", "heeled ankle boots", "ankle", матеріал="suede", **{**тепла, "дощ_і_сніг": "gets ruined"}),
+                   self._запис("замша", "heeled ankle boots", "ankle", матеріал="suede", **{**тепла, "rain_and_snow": "gets ruined"}),
                    self._запис("просочена", "heeled ankle boots", "ankle", матеріал="suede",
                                **{**тепла, "крамниця": {"наповнювач": "fur", "водостійкість": "water_repellent"}})]
         for погода, опади in (("frost", "snow"), ("deep_frost", "snow"), ("cold", "snow"), ("cold", "sleet")):
@@ -767,10 +767,10 @@ class ЇїСловоПроПаруВзимку(unittest.TestCase):
                 self.assertEqual(set(self._добір(каталог, погода, опади)), {"шкіра", "просочена"})
                 хоче = self._хоче({"kind": ("heeled ankle boots",), "material.what": ("suede",)})
                 self.assertEqual({к: в.get("K-WEA-05") for к, в in self._добір(каталог, погода, опади, **хоче).items()},
-                                 {"шкіра": None, "просочена": None, "suede": "pile_on_wet_road"})
+                                 {"шкіра": None, "просочена": None, "замша": "pile_on_wet_road"})
         # сухий мороз і дощ — як доти
-        self.assertIn("suede", self._добір(каталог, "frost"))
-        self.assertEqual(self._добір(каталог, "cold", "rain")["suede"]["K-WEA-05"], "pile_on_wet_road")
+        self.assertIn("замша", self._добір(каталог, "frost"))
+        self.assertEqual(self._добір(каталог, "cold", "rain")["замша"]["K-WEA-05"], "pile_on_wet_road")
 
     def test_у_мене_є_ці_лофери_в_сніг(self):
         лофери = речі_проб()["ж53-9efdfe5e659f7288efae@giardini-shoes.com"]
@@ -790,17 +790,17 @@ class ЇїСловоПроПаруВзимку(unittest.TestCase):
             with self.subTest(місце=місце, опади=опади, сіль=сіль):
                 річ = річ_запису(f"place {місце} | material suede; where outside")
                 д = під_день.День(погода="frost", опади=опади, сіль=сіль)
-                вісь = "K-WEA-05" if місце == "взуття" else "K-WEA-08"
+                вісь = "K-WEA-05" if місце == "shoes" else "K-WEA-08"
                 self.assertEqual(під_день.судити(річ, д).свідчення[вісь][:2], (вирок, "pile_on_wet_road"))
 
     def test_без_задника_в_холод_лише_за_її_словом(self):
-        каталог = [self._запис("mules", "mules", пʼята="open", гріє="not at all", код={"kind": "mules"}),
-                   self._запис("сабо", "clogs", пʼята="open", гріє="slightly"),
-                   self._запис("капці", "sheepskin boots", "ankle", пʼята="open", гріє="well"),
-                   self._запис("слінгбеки", "pumps", пʼята="strap", гріє="slightly"),
-                   self._запис("лофери", "loafers", гріє="slightly")]
+        каталог = [self._запис("mules", "mules", пʼята="open", warms="not at all", код={"kind": "mules"}),
+                   self._запис("сабо", "clogs", пʼята="open", warms="slightly"),
+                   self._запис("капці", "sheepskin boots", "ankle", пʼята="open", warms="well"),
+                   self._запис("слінгбеки", "pumps", пʼята="strap", warms="slightly"),
+                   self._запис("лофери", "loafers", warms="slightly")]
         порада = {"K-WEA-04": "open_shoe_in_cold"}
-        самі = {"слінгбеки": порада, "loafers": {}}
+        самі = {"слінгбеки": порада, "лофери": {}}
         self.assertEqual(self._добір(каталог, "cold"), самі)
         self.assertEqual(self._добір(каталог, "cold", **self._хоче({"kind": ("mules",)})),
                          {**самі, "mules": порада})
@@ -934,7 +934,7 @@ class ТеплоВОбидваБоки(unittest.TestCase):
     def test_її_річ_і_її_прохання_лишаються_на_кожному_місці(self):
         """Річ, яку вона назвала, погода не знімає ні в спеку, ні в мороз; прохання про тепло чи тканину — теж. Вид, з
         якого погода не тримає нічого, лишає найближче: літні шорти в мороз, чоботи в спеку."""
-        літні = _відповідь(self.речі["шорти"], "гріє трохи / помірно", "гріє трохи")
+        літні = _відповідь(self.речі["шорти"], "warms slightly / moderately", "warms slightly")
         self.enterContext(patch.dict(self.речі, {"літні_шорти": літні}))
         спека = ("джемпер", "сукня", "костюм", "пальто", "куртка", "піджак", "черевики", "чоботи",
                  "шапка", "шарф")
@@ -962,11 +962,11 @@ class ТеплоВОбидваБоки(unittest.TestCase):
 
         for назви, вид, лишились in (
                 (("тепле_пальто", "пальто", "легке_пальто", "куртка"), ("coat",), {"легке_пальто"}),
-                (("тепле_пальто", "coat", "куртка"), ("coat",), {"coat"}),
+                (("тепле_пальто", "пальто", "куртка"), ("coat",), {"пальто"}),
                 (("тепле_пальто", "куртка"), ("coat",), {"тепле_пальто"}),
                 (("чоботи", "відкриті_чоботи", "лофери"), ("flat ankle boots", "tall boots"), {"відкриті_чоботи", "лофери"}),
                 (("чоботи", "замшеві_чоботи", "лофери"), ("flat ankle boots", "tall boots"),
-                 {"tall boots", "замшеві_чоботи", "лофери"}),
+                 {"чоботи", "замшеві_чоботи", "лофери"}),
                 (("теплий_джемпер", "джемпер", "легкий_джемпер"), ("sweater", "fine roll-neck"), {"легкий_джемпер"}),
                 (("теплий_джемпер", "джемпер", "куртка"), ("sweater", "fine roll-neck"), {"теплий_джемпер", "джемпер"})):
             with self.subTest(вид=вид, каталог=назви):
@@ -1010,7 +1010,7 @@ class ТеплоШарами(unittest.TestCase):
         футболку порожнім не лишається."""
         for смуга in self.ХОЛОД:
             with self.subTest(смуга=смуга):
-                назви = ("t-shirt", "зимове_пальто", "лляний_жилет", "штани")
+                назви = ("футболка", "зимове_пальто", "лляний_жилет", "штани")
                 _, добір = self._добір(смуга, назви)
                 self.assertNotIn(self.речі["футболка"]["id"], {р["ід"] for р in добір.речі})
                 self.assertIn(("K-WEA-01", "warmth_off_temperature"),

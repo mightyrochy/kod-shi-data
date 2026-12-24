@@ -47,21 +47,21 @@ class ЗапитЗапису(unittest.TestCase):
         (стала, блоки), = модель.виклики
         self.assertEqual(стала, стала_частина())
         self.assertEqual(sum(б["type"] == "image" for б in блоки), 2)
-        self.assertIn("Слова крамниці: Нові мюлі", тексти(блоки))
-        self.assertIn("Річ 2, фото 1:", тексти(блоки))
+        self.assertIn("The shop's words: Нові мюлі", тексти(блоки))
+        self.assertIn("Item 2, photo 1:", тексти(блоки))
         self.assertEqual(записи["2"], {"редакція": таблиця.РЕДАКЦІЯ, "рядки": "рядок"})
 
     def test_перепитує_раз_і_лише_про_речі_з_вадами(self):
-        перша = f"= 1\n{ПОВНИЙ} | характер вигадане\n= 2\n{ПОВНИЙ}"
-        модель = Модель(перша, "= 1\nхарактер стримане")
+        перша = f"= 1\n{ПОВНИЙ} | character вигадане\n= 2\n{ПОВНИЙ}"
+        модель = Модель(перша, "= 1\ncharacter restrained")
         бракує = запит_запису.бракує
-        with mock.patch.object(запит_запису, "бракує", lambda р, з: "характер" in з["рядки"] and бракує(р, з)):
+        with mock.patch.object(запит_запису, "бракує", lambda р, з: "character" in з["рядки"] and бракує(р, з)):
             записи = записати(речі("1", "2"), модель)
         self.assertEqual(len(модель.виклики), 2)
         друге = тексти(модель.виклики[1][1])
-        self.assertIn("`характер` — слова «вигадане» нема в переліку", друге)
-        self.assertNotIn("Річ 2.", друге)
-        self.assertEqual(записи["1"]["рядки"], f"{ПОВНИЙ} | характер вигадане")
+        self.assertIn("`character` — the word «вигадане» is not in the list", друге)
+        self.assertNotIn("Item 2.", друге)
+        self.assertEqual(записи["1"]["рядки"], f"{ПОВНИЙ} | character вигадане")
         self.assertEqual(зі_збереженого(записи["1"])["character"].слова, ("restrained",))
         self.assertNotIn("доповнення", записи["2"])
 
@@ -90,15 +90,15 @@ class ЇїРіч(unittest.TestCase):
         стала, *решта = self.міст()["блоки"]
         self.assertEqual((стала["text"], стала["cache_control"]), (стала_частина(), {"type": "ephemeral", "ttl": "1h"}))
         self.assertEqual([б for б in решта if б["type"] == "image"], [{"type": "image", "фото": "ф1"}])
-        self.assertIn("Її слова: зручні", тексти(решта))
-        self.assertNotIn("Слова крамниці", тексти(решта))
-        self.assertEqual(тексти(решта).count("Фото нема."), 1)
+        self.assertIn("Her words: зручні", тексти(решта))
+        self.assertNotIn("The shop's words", тексти(решта))
+        self.assertEqual(тексти(решта).count("There are no photos."), 1)
 
     def testбракує_питаємо_ще_раз_а_річ_без_фото_ні(self):
         перша = self.міст(відповідь_моделі=self.ПЕРША)
-        self.assertIn("Річ 1.", тексти(перша["блоки"][1:]))
-        self.assertNotIn("Річ 2.", тексти(перша["блоки"][1:]))
-        друга = self.міст(записи=перша["записи"], відповідь_моделі="= 1\nрівень буденне")
+        self.assertIn("Item 1.", тексти(перша["блоки"][1:]))
+        self.assertNotIn("Item 2.", тексти(перша["блоки"][1:]))
+        друга = self.міст(записи=перша["записи"], відповідь_моделі="= 1\ndressiness everyday")
         self.assertNotIn("блоки", друга)
         self.assertEqual(друга["місця"], {"own-1": "взуття", "own-2": "верх"})
         self.assertEqual(зі_збереженого(друга["записи"]["own-1"])["dressiness"].слова, ("everyday",))

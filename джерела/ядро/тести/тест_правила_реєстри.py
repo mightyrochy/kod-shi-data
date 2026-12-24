@@ -102,23 +102,23 @@ class ЧерезОшатність(unittest.TestCase):
         день = _день()
         вироки = []
         for стиль in (None, "classic", "sporty", "streetwear", "quiet luxury", "dramatic"):
-            в = self._вирок(_річ(стиль and f"{стиль} clearly", рівень="neat"), день)
+            в = self._вирок(_річ(стиль and f"{стиль} clearly", dressiness="neat"), день)
             вироки.append((в.вирок, в.правило, в.причина, в.щаблів))
         self.assertEqual(len(set(вироки)), 1, вироки)
         self.assertEqual(вироки[0][1:3], ("K-KOH-07", "below_event_level"))
 
     def test_ошатність_а_не_реєстр_каже_що_річ_під_день(self):
         день = _день()
-        спорт = self._вирок(_річ("sporty clearly", рівень="formal"), день)
-        класика = self._вирок(_річ("classic clearly", рівень="home"), день)
+        спорт = self._вирок(_річ("sporty clearly", dressiness="formal"), день)
+        класика = self._вирок(_річ("classic clearly", dressiness="home"), день)
         self.assertEqual((спорт.вирок, класика.вирок), ("так", "не"))
 
     def test_рельєф_поверхні_ошатність_не_міняє(self):
         день = _день()
-        вироки = {рельєф: self._вирок(_річ(рівень="formal", рельєф=рельєф), день).вирок
+        вироки = {рельєф: self._вирок(_річ(dressiness="formal", relief=рельєф), день).вирок
                   for рельєф in ("faint", "visible", "strong")}
         self.assertEqual(set(вироки.values()), {"так"})
-        низька = {рельєф: self._вирок(_річ(рівень="home", рельєф=рельєф), день).вирок
+        низька = {рельєф: self._вирок(_річ(dressiness="home", relief=рельєф), день).вирок
                   for рельєф in ("faint", "visible", "strong")}
         self.assertEqual(set(низька.values()), {"не"})
 
@@ -128,12 +128,12 @@ class ЧерезОшатність(unittest.TestCase):
         for файл in sorted(ТЕКА.glob("*.py")):
             текст = файл.read_text(encoding="utf-8")
             with self.subTest(файл=файл.name):
-                self.assertNotRegex(текст, r"""surface_prominence|["']рельєф["']""")
+                self.assertNotRegex(текст, r"""surface_prominence|["'](рельєф|relief)["']""")
                 if файл.name != "реєстри.py":
-                    self.assertNotRegex(текст, r"""["'](register|стиль)["']|\.стилі\b""")
+                    self.assertNotRegex(текст, r"""["'](register|стиль|style)["']|\.стилі\b""")
         for файл in (ЯДРО / "під_день.py", ЯДРО / "пул.py"):
             with self.subTest(файл=файл.name):
-                self.assertIsNone(re.search(r"surface_prominence|[\"'](register|рельєф|стиль)[\"']|\.стилі\b", файл.read_text(encoding="utf-8")))
+                self.assertIsNone(re.search(r"surface_prominence|[\"'](register|рельєф|relief|стиль|style)[\"']|\.стилі\b", файл.read_text(encoding="utf-8")))
 
 
 def _реєстр(*пари):
@@ -219,7 +219,7 @@ class ПростішеГіршеЗаОшатніше(unittest.TestCase):
         день = під_день.день(Ситуація(
             1, {"етапи": (Етап(уривок="вона сказала", частина_дня="day"),), **сказала},
             {"смуги_етапів": Факт(((0, *смуга),), "код", з_чого=("етапи.ошатність",))}))
-        return {рівень: під_день.судити(_річ(рівень=рівень), день).щаблів for рівень in ("neat", "formal")}
+        return {рівень: під_день.судити(_річ(dressiness=рівень), день).щаблів for рівень in ("neat", "formal")}
 
     def test_роль_і_код_роблять_нерівно(self):
         звичайно = self._щаблі()

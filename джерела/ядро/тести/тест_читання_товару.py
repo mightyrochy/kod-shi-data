@@ -10,7 +10,7 @@ from читання_товару import НЕ_РОЗРІЗНИТИ, НЕМА, Є,
 
 ТОВАРИ = json.loads((Path(__file__).parent / "фікстури/товари_з_кольорами.json").read_text(encoding="utf-8"))
 ФОТО = {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": ""}}
-СПІЛЬНЕ = "place bottom | kind skirt\nчужі фото нема"
+СПІЛЬНЕ = "place bottom | kind skirt\nother photos none"
 
 
 def товар(номер, котре=0):
@@ -42,12 +42,12 @@ class ЗаКольорами(unittest.TestCase):
     def test_те_саме_слово_двічі_один_колір(self):
         фото = {к.номери for к in товар("18", 1).кольори.values()}
         self.assertEqual(len(фото), 2)
-        самі = розкладка(f"{СПІЛЬНЕ}\n~ Синій\nфото 1 / 2\n~ синій \nфото ?", ("Синій", "синій"), 2)
+        самі = розкладка(f"{СПІЛЬНЕ}\n~ Синій\nphotos 1 / 2\n~ синій \nphotos ?", ("Синій", "синій"), 2)
         self.assertEqual([к.номери for к in самі.кольори.values()], [(1, 2)] * 2)
         self.assertEqual(самі.вади, ())
 
     def test_не_розрізнила_і_нема_окремі_стани(self):
-        різні = розкладка(f"{СПІЛЬНЕ}\n~ Синій\nфото ?\n~ Волошка\nфото ?\n~ Білий\nфото нема\n~ Чорний\nфото 1",
+        різні = розкладка(f"{СПІЛЬНЕ}\n~ Синій\nphotos ?\n~ Волошка\nphotos ?\n~ Білий\nphotos none\n~ Чорний\nphotos 1",
                           ("Синій", "Волошка", "Білий", "Чорний"), 2)
         self.assertEqual([к.стан for к in різні.кольори.values()], [НЕ_РОЗРІЗНИТИ, НЕ_РОЗРІЗНИТИ, НЕМА, Є])
         self.assertIsNone(різні.кольори["Білий"].запис)
@@ -65,16 +65,16 @@ class ЗаКольорами(unittest.TestCase):
 
 class Розкладка(unittest.TestCase):
     def test_номер_у_двох_місцях_і_ніде(self):
-        вади = розкладка(f"{СПІЛЬНЕ}\n~ Синій\nфото 1 / 2\n~ Білий\nфото 2 / 9", ("Синій", "Білий", "Чорний"), 3).вади
-        self.assertEqual(вади, ("кольору «Чорний» нема", "фото 9 нема в галереї", "фото 2 стоять у двох місцях",
-                                "фото 3 не вписано ні до кольору, ні до чужих"))
+        вади = розкладка(f"{СПІЛЬНЕ}\n~ Синій\nphotos 1 / 2\n~ Білий\nphotos 2 / 9", ("Синій", "Білий", "Чорний"), 3).вади
+        self.assertEqual(вади, ("the colour «Чорний» is missing", "photos 9 are not in the gallery", "photos 2 stand in two places",
+                                "photos 3 are neither under a colour nor in `other photos`"))
 
     def test_два_слова_про_той_самий_колір(self):
         self.assertEqual(товар("12", 1).вади, ())
 
     def test_повторна_відповідь_виправляє_розкладку(self):
-        рядки = f"{СПІЛЬНЕ}\n~ Синій\nфото 1 / 2\nголос наскільки помітна\n~ Білий\nфото 2"
-        стало = розкладка(рядки, ("Синій", "Білий"), 2, доповнення="рівень буденне\n~ Синій\nфото 1")
+        рядки = f"{СПІЛЬНЕ}\n~ Синій\nphotos 1 / 2\npresence strength noticeable\n~ Білий\nphotos 2"
+        стало = розкладка(рядки, ("Синій", "Білий"), 2, доповнення="dressiness everyday\n~ Синій\nphotos 1")
         self.assertEqual([к.номери for к in стало.кольори.values()], [(1,), (2,)])
         синій = зі_збереженого(стало.кольори["Синій"].запис)
         self.assertEqual((синій["dressiness"].слова, синій["presence.strength"].слова), (("everyday",), ("noticeable",)))
@@ -82,12 +82,12 @@ class Розкладка(unittest.TestCase):
 
 class Накласти(unittest.TestCase):
     def test_частина_відповіді_заступає_лише_себе(self):
-        self.assertEqual(накласти("dressiness everyday | presence strength noticeable; eye goes to спина", "голос наскільки головна"),
-                         "dressiness everyday | presence eye goes to спина\npresence strength lead")
+        self.assertEqual(накласти("dressiness everyday | presence strength noticeable; eye goes to back", "presence strength lead"),
+                         "dressiness everyday | presence eye goes to back\npresence strength lead")
 
     def test_річ_комплекту_міняється_окремо(self):
-        self.assertEqual(накласти("місце комплект\n+ 1\nметал нема\n+ 2\nметал нема", "+ 2\nметал срібний"),
-                         "місце комплект\n+ 1\nметал нема\n+ 2\nметал срібний")
+        self.assertEqual(накласти("place set\n+ 1\nmetal none\n+ 2\nmetal none", "+ 2\nmetal silver"),
+                         "place set\n+ 1\nmetal none\n+ 2\nmetal silver")
 
 
 class ЗапитТовару(unittest.TestCase):
@@ -99,23 +99,23 @@ class ЗапитТовару(unittest.TestCase):
         def модель(_, блоки):
             виклики.append("\n".join(б["text"] for б in блоки if б["type"] == "text"))
             if len(виклики) > 1:
-                return "= 7\n~ Білий\nфото 2"
-            return f"= 7\n{СПІЛЬНЕ}\n~ Синій\nфото 1\nметал вигаданий\n~ Білий\nфото нема"
+                return "= 7\n~ Білий\nphotos 2"
+            return f"= 7\n{СПІЛЬНЕ}\n~ Синій\nphotos 1\nmetal вигаданий\n~ Білий\nphotos none"
 
         записи = записати([self.ТОВАР], модель)
-        self.assertIn('Кольори товару: ["Синій", "Білий"]', виклики[0])
-        self.assertIn("Товар 7, фото 2:", виклики[0])
-        self.assertIn("фото 2 не вписано", виклики[1])
-        self.assertEqual(виклики[1].count("`рівень` — нема відповіді"), 1)
+        self.assertIn('Colours of the product: ["Синій", "Білий"]', виклики[0])
+        self.assertIn("Product 7, photo 2:", виклики[0])
+        self.assertIn("photos 2 are neither", виклики[1])
+        self.assertEqual(виклики[1].count("`dressiness` — no answer"), 1)
         self.assertEqual(за_кольорами(записи["7"], self.ТОВАР.кольори, 2).кольори["Білий"].номери, (2,))
 
     def test_чогобракує_одному_кольору(self):
-        запис = {"редакція": 3, "рядки": f"{СПІЛЬНЕ}\n~ Синій\nфото 1\nметал вигаданий\n~ Білий\nфото 2\nметал нема"}
-        self.assertIn("колір «Синій»: `метал` — слова «вигаданий» нема", запит_запису.бракує(self.ТОВАР, запис))
+        запис = {"редакція": 3, "рядки": f"{СПІЛЬНЕ}\n~ Синій\nphotos 1\nmetal вигаданий\n~ Білий\nphotos 2\nmetal none"}
+        self.assertIn("colour «Синій»: `metal` — the word «вигаданий» is not in the list", запит_запису.бракує(self.ТОВАР, запис))
 
     def test_номер_якого_в_речі_нема(self):
-        запис = {"редакція": 3, "рядки": "photos show this item; номери 2 / 5"}
-        self.assertIn("фото 5 у цієї речі нема", запит_запису.бракує(Річ("1", "Мюлі", (ФОТО, ФОТО)), запис))
+        запис = {"редакція": 3, "рядки": "photos show this item; numbers 2 / 5"}
+        self.assertIn("this item has no photo 5", запит_запису.бракує(Річ("1", "Мюлі", (ФОТО, ФОТО)), запис))
 
 
 if __name__ == "__main__":

@@ -7583,7 +7583,7 @@ class Розмова_ФотоНеОбриваєРозмову(unittest.TestCase)
                     self.assertEqual({к["сторона"] for к in з.фото}, {768})
                     порція = [к["ід"] for к in з.фото]
                     читання.append(порція)
-                    з = г.send({"текст": "\n".join(вікно.запис(н, на=f"на фото ця річ; номери {н}")
+                    з = г.send({"текст": "\n".join(вікно.запис(н, photos=f"photos show this item; numbers {н}")
                                                    for н in range(1, len(порція) + 1))})
                     continue
                 тіло = json.loads(з.модель["messages"][0]["content"])
