@@ -15,9 +15,12 @@ window.createMirrorPair = function(R) {
   const bodyPhoto=()=>photoURL(node('ф-зріст')?.querySelector('img')?.getAttribute('src'));
   const image=(url,label,cls='')=>photoURL(url)?'<img class="'+cls+'" src="'+e(url)+'" alt="'+e(label)+'">':'';
   const action=(key,name,val='',primary=false)=>b(key,name,'',val,primary?'studio-primary':'studio-text');
+  /* Та сама розмітка лишається на місці, лише поки в елементі стоять вузли, які сюди поклали: вміст могли забрати
+     (малюнок збору переходить на картку) чи змінити повз `place` — тоді він малюється наново. */
   function place(el,html){
-    if(el._pairMarkup===html)return;
-    el._pairMarkup=html;el.innerHTML=html;
+    const now=[...el.childNodes],own=el._pairNodes;
+    if(el._pairMarkup===html&&own?.length===now.length&&now.every((n,i)=>n===own[i]))return;
+    el._pairMarkup=html;el.innerHTML=html;el._pairNodes=[...el.childNodes];
   }
   function relation(left,sign,right,cls='',name=''){
     return '<div class="pair-spread '+cls+'"><section class="pair-left">'+left+'</section><span class="pair-axis" aria-label="'+e(name||sign)+'">'+e(sign)+'</span><section class="pair-right">'+right+'</section></div>';
@@ -174,7 +177,7 @@ window.createMirrorPair = function(R) {
     reveal?.setStage(workStage(mode));
   }
   function workStage(mode){
-    if(mode==='очікування')return 0;
+    if(mode==='очікування')return зрізЗбиранняП().стадія||0;
     const state=показПриміркиП(Number(Екран.стан.образ?.поз||0));
     if(['повернення','мова','підпис','не_повернуто'].includes(state.код)||!state.іде)return 5;
     return state.малює||['за_фото','за_описом','повтор'].includes(state.код)?4:3;
