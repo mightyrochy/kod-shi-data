@@ -76,7 +76,7 @@ def _пальто_мало_вовни(_д, речі):
 
 def _не_сьогодні(д):
     чиї = "Tweed, velvet, flannel and chunky knit read winter" if д.погода in _ТЕПЛІ_СМУГИ else "Linen and seersucker read summer"
-    return f"{чиї}: not today, except in climate-controlled rooms."
+    return f"{чиї}: today only for climate-controlled rooms."
 
 
 def _ошатний_чи_робочий(д, речі):
@@ -164,10 +164,10 @@ def _тихий_рисунок(д, річ):
     Слово("K-MAT-03",
           _не_сьогодні, _чужа_пора, (СКЛАДАННЯ, РЕМОНТ, ВИБІР)),
     Слово("K-OUT-18",
-          "Mostly wool, this coat usually keeps warmth and shape better: a reason, not a guarantee.",
+          "Mostly wool: usually keeps warmth and shape better, a reason, not a guarantee.",
           _пальто_з_вовною, (ОПИС,)),
     Слово("K-OUT-18.low",
-          "Under 60% wool by the shop: may keep warmth and shape less well; do not praise its wool.",
+          "Under 60% wool by the shop: may keep warmth and shape less; do not praise its wool.",
           _пальто_мало_вовни, (ОПИС,)),
     Слово("K-OUT-18.buying",
           "Choosing between coats: wool of 60-70% or more in the shop's composition usually keeps warmth and shape better, less "
@@ -176,8 +176,7 @@ def _тихий_рисунок(д, річ):
     Слово("T3-17",
           _охайність, _ошатний_чи_робочий),
     Слово("T3-17.asked", _просить_дорого, умови.усі(_сказала_інше, умови.не(_ошатний_чи_робочий)), (СКЛАДАННЯ, РЕМОНТ)),
-    Слово("T9-5", "Presence and relief are read unevenly on a tee, sweatshirt, jumper or coat: word a reason resting on them "
-          "alone as an impression.", _хитка_назва, (ОПИС,)),
+    Слово("T9-5", "Word reasons from presence or relief alone on a tee, sweatshirt, jumper or coat as impressions.", _хитка_назва, (ОПИС,)),
     Слово("T6-3.4a", "She refused a print: for interest use two or three solid colour blocks from her palette "
           "instead, not a quieter version of that print.", _відмовилась_від_рисунка),
     Слово("T6-3.4a.first", "If prints are new to her or she hesitates: start with a small stripe or dot as one layer, the rest "
