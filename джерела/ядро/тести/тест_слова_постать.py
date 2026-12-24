@@ -165,7 +165,7 @@ class ПозначкиПостаті(unittest.TestCase):
         self.assertEqual(self._позначки(_день(), вузька), ["narrow hem shortens her step"])
         self.assertEqual(self._позначки(_день(), бюстьє), ["may slip when she moves"])
         self.assertEqual(self._позначки(_день(рух="sit"), вузька), [], "вона лише сидітиме")
-        for поле in ({"поверхня": "stairs"}, {"рух": "kneel"}):
+        for поле in ({"поверхня": "stairs"}, {"рух": "kneel"}, {"рух": "sit", "поверхня": "stairs"}):
             self.assertEqual(self._позначки(_день(**поле), вузька), ["narrow hem: hard for her stairs or knees"], поле)
         self.assertEqual(self._позначки(_день(), _річ("place dress | kind dress | hem ankle | stride ?", "н")), [], "запис мовчить")
 

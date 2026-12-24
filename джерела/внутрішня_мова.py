@@ -4084,6 +4084,8 @@ if _спільні:
                                  "and she said the day has dancing, much walking or sport (values: movement)",
     "may_slip_on_active_day": "only the fit holds this strapless item up, and she said the day has dancing, much walking "
                               "or sport (values: movement)",
+    "narrow_step_on_stairs_or_knees": "the skirt line is narrow and has no opening, so it shortens her step, and she said "
+                                      "the day has stairs or kneeling",
     "freedom_of_movement_unknown": "the item record does not say whether this long skirt or dress leaves room for a full "
                                    "step, or what holds this strapless item up",
     # K-MAT-06, R-PRN-07, K-COL-08, K-FIT-04 — м'які осі добору за її метою: суд складу цих речень не пише (`правила_речі.М_ЯКІ`).
