@@ -264,7 +264,7 @@ def чого_забракло(пул, каталог, образ, стара, с
     чи жодна до образу не стає. Порожньо — нема іншої речі того самого виду."""
     if просить is not None:
         return {"просила_таку": True}
-    if слот == пул.записи[стара].слот:
+    if стара is None or слот == пул.записи[стара].слот:
         return {}
     за_місцем = {с: _відповідники(пул, каталог, образ, с, відхилені) for с in (слот, слот_пари) if с}
     if порожні := [СЛОТИ[с] for с, ряд in за_місцем.items() if not ряд]:
@@ -297,19 +297,20 @@ def вибір(образ, пул, рядки, ситуація, профіль,
     номери = tuple(р["н"] for р in рядки)
     пари = {р["н"]: р["разом"] for р in рядки if р.get("разом")}
     другі = tuple(dict.fromkeys(н for ряд in пари.values() for н in ряд))
-    зняті = {н: list(ряд) for н in номери if (ряд := розбір.зняті_заміною(образ, пул, стара, н))}
+    зняті = {н: list(ряд) for н in номери if стара and (ряд := розбір.зняті_заміною(образ, пул, стара, н))}
     день = під_день.день(ситуація, профіль=профіль, виконання=пул.виконання)
     сирі = {н: запит._рядок(н, пул.записи[н], за_номером[н], день) for н in (*склад, *номери, *другі)}
     колонки = запит._колонки_з_фактом(запит._КОЛОНКИ, сирі.values())
     відмови = _відмови_дротом(((р.слот, рядок_запису.опис(р.запис), коди) for р, коди in відмови),
-                              {слот, пул.записи[стара].слот, *(пул.записи[н].слот for н in другі)})
+                              {слот, *([пул.записи[стара].слот] if стара else []), *(пул.записи[н].слот for н in другі)})
 
     def рядок(н):
         return [сирі[н][к] for к in колонки]
 
     тіло = {
         "task": {
-            "role": "Choose one replacement for the indicated item in the outfit you styled.",
+            "role": "Choose one replacement for the indicated item in the outfit you styled." if стара else
+                    "Choose one item of replacement.kind to add to the outfit you styled. Nothing leaves the outfit.",
             "rules": ["Keep every other item in the outfit. Consider her request, the day and how the pieces work together.",
                       силует.ПРАВИЛО_МЕТИ, силует.ПРАВИЛО_МІРОК,
                       *(["Items listed in replacement.leaves_with_old for a candidate go out together with the old "
@@ -378,12 +379,13 @@ def вигадана(образ, сід, ситуація, профіль, мо�
     скільки = ("exactly one new worn item. It must not be her own." if слот_пари is None else
                "exactly two new worn items: one of replacement.kind and one of replacement.also_kind, chosen together. "
                "They must not be her own.")
-    слот_старої = next(р["слот"] for р in образ.речі if р["н"] == стара)
+    слот_старої = next((р["слот"] for р in образ.речі if р["н"] == стара), None)
     відмови = _відмови_дротом(((р["слот"], "; ".join(т for т in (р["назва"], р.get("деталі")) if т), коди)
                                for р, коди in відмови), {слот, слот_пари, слот_старої})
     тіло = {
         "task": запит.задача_переліку({
-            "role": "Describe one new item to replace the indicated piece in the outfit you styled.",
+            "role": "Describe one new item to replace the indicated piece in the outfit you styled." if стара else
+                    "Describe one new item of replacement.kind to add to the outfit you styled. Nothing leaves the outfit.",
             "rules": ["Keep every other item and follow her request and the kind of item in replacement.",
                       *(["Items in replacement.leaves_with_old go out together with the old one."] if зняті else []),
                       *_правила_причини(слова, відмови),

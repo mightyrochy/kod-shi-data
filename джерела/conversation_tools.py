@@ -27,7 +27,7 @@ from ядро.слова_правил.розмова import ТЕМИ as _ТЕМ�
 
 # Якою має бути нова річ образу: місце — коли просить іншого виду, решта — тими самими ключами, що й у пошуку.
 _НОВЕ_МІСЦЕ = {"type": "string", "enum": list(_СЛОТИ.КЛЮЧІ),
-               "description": "kind of the new item only when she asks to swap to a different kind"}
+               "description": "kind of the new item, only when she asks to swap to a different kind or to add one"}
 _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
              "description": "what she asks the new item to be: only the qualities she names that have a key, read against the old "
                             "item when she compares (warmer than moderately is well and strongly)"}
@@ -285,19 +285,22 @@ _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
             "item": {"type": "string", "minLength": 1,
                      "description": "from looks_on_screen: the item she wants changed (front look unless she names another); "
                                     "with add — any item of the look"},
+            "new_item": {"type": "string", "minLength": 1,
+                         "description": "when she points at the very item to put in: its id from found_items, or the id of her "
+                                        "photo of it from photos of her messages. Nothing else about the item is needed"},
             "wish": {"type": "string", "minLength": 1, "maxLength": 300,
                      "description": "her exact words asking for the change"},
             "action": {"type": "string", "enum": ["replace", "add", "remove", "undo"],
                        "description": "remove means take the item out with no new item; undo — put the look back as it was before "
-                                      "its last change, when she wants that and its items have undo true; add — her_thing joins the look and nothing is taken out, "
-                                      "when she names nothing it should stand instead of; omit or use replace for a swap"},
+                                      "its last change, when she wants that and its items have undo true; add — the new item joins the look and nothing is taken out, "
+                                      "when she asks to add or names nothing it should stand instead of (slot says its kind); omit or use replace for a swap"},
             "slot": _НОВЕ_МІСЦЕ,
             "record": _ЯКА_НОВА,
             "max_price": ПАРАМЕТРИ_ПОШУКУ["max_price"],
             "also": {"type": "array", "minItems": 1, "maxItems": 5, "items": {
                 "type": "object", "additionalProperties": False, "required": ["item"], "properties": {
                     "item": {"type": "string", "minLength": 1},
-                    "action": {"type": "string", "enum": ["replace", "remove"]},
+                    "action": {"type": "string", "enum": ["replace", "add", "remove"]},
                     "slot": _НОВЕ_МІСЦЕ, "record": _ЯКА_НОВА, "max_price": ПАРАМЕТРИ_ПОШУКУ["max_price"]}},
                      "description": "the other items of the same look to change with the same request, each as above"},
             "her_thing": {"type": "string", "minLength": 1,
