@@ -513,7 +513,7 @@ def провести(до, після):
                     ast.parse(текст, шлях)
         місце.parent.mkdir(parents=True, exist_ok=True)
         місце.write_bytes(байти)
-    git("add", "-A")
+    git("add", "-A", "--sparse")
 
 
 if __name__ == "__main__":
