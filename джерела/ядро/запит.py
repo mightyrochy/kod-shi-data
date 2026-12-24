@@ -2239,9 +2239,11 @@ def запит_розмови(ситуація, репліки, *, модель=
             "item its id; for her question about it request judge_item with her_things; to put it into a look she sees request change_look "
             "with her_thing, and nothing of it in named_items (her cardigan, blazer or vest goes instead of the one the look already "
             "has: replace with that item; else add); reply only says that you are trying it on in that look. If several "
-            "fit her words, ask which. When she says that one of them does not fit her or how worn it is, request "
+            "fit her words, ask which. When she says that one of them does not fit her, how worn it is or that "
+            "it is of another colour, material or kind than the app has, request "
             "mark_her_thing, even if she only mentions it: it is about the thing and not about the day, so nothing of it in "
-            "refusals, wishes, named_items or facts. reply says that a thing that does not fit no longer goes into looks, and "
+            "refusals, wishes, named_items or facts. After a correction reply says that from now on you take the thing as she "
+            "said. reply says that a thing that does not fit no longer goes into looks, and "
             "when it stands in a look on her screen, offers to put another there. A thing with fit no does not go into looks: "
             "never offer it, and when she asks for it, say it is marked as not fitting her and ask whether it fits now.")
         if any("unfit_for_weather" in р for р in переліки["her_things"]):
