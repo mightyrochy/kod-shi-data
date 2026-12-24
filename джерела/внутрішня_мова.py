@@ -923,6 +923,10 @@ def _опис_keep_by():
     "palette_base_her_word": "she named the base colour herself",
     "palette_accent_echoes_eyes": "the accent repeats her eye colour",
     "palette_accent_scheme_partner": "the accent is the partner colour that this palette's scheme gives to the base",
+    "palette_accent_next_family": "the accent does not repeat her eyes: on this base their colour would not stand out, or "
+                                  "her eyes are grey and a grey neutral repeats them. It is the nearest colour family "
+                                  "that does stand out, measured from the feature in values.feature, within the "
+                                  "colours that suit her",
     "palette_accent_her_word": "she named the accent colour herself",
     "palette_accent_muted_low_contrast": "the accent is muted because the light-dark contrast of her features is low",
     "palette_accent_muted_opposite": "the accent is muted because the base is already a strong colour of a far "
