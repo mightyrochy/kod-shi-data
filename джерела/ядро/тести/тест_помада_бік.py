@@ -50,7 +50,10 @@ class ПомадаЗЇїПалітри(unittest.TestCase):
     def _поділ(self, жінка):
         поділ = json.loads(портрет_вхід.помади(self._вхід(жінка)))["поділ"]
         коди = {к: п["statements"][0]["code"] for к, п in поділ["причини"].items()}
-        self.assertLessEqual(set(поділ["решта"]), set(коди), "кожна з решти має причину")
+        self.assertEqual(set(поділ["решта"]), set(коди), "причину має кожна з решти й лише вона")
+        self.assertLessEqual({*поділ["гучніші"], *поділ["тихіші"]}, set(поділ["рекомендовані"]))
+        коди.update(dict.fromkeys(поділ["гучніші"], "lipstick_brighter_than_her_palette"))
+        коди.update(dict.fromkeys(поділ["тихіші"], "lipstick_softer_than_her_palette"))
         return поділ["рекомендовані"], коди
 
     def _вікна(self, жінка):
