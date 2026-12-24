@@ -68,7 +68,7 @@ class ЗаписПрогону(unittest.TestCase):
                 сцени.write_text(json.dumps([["сцена", "повне", "1"]]), encoding="utf-8")
                 змінні = {"FOTO": "0", "MODEL": "qwen/qwen3.5-9b", "MODEL_MOVA": "mamaylm"}
                 команда = [str(шлях), str(тека), str(сцени), "0", "1", "sha"]
-                очікувана = "sonnet" if жива else "claude-sonnet-5-5"
+                очікувана = "sonnet" if жива else "claude-sonnet-5-6"
                 оточення = {"DO": "kartky", "MODEL": "успадкована", "MODEL_MOVA": "успадкована"}
                 if жива:
                     оточення["ZHYVA"] = очікувана
@@ -83,10 +83,18 @@ class ЗаписПрогону(unittest.TestCase):
                     patch.object(драйвер.time, "sleep"),
                 ):
                     запуск.return_value.returncode = 0
+                    def стенд(*_, env, **__):
+                        (Path(env["ZNIMKY"]) / "доказ.json").write_text(
+                            json.dumps({"модель": {"версії": ["claude-sonnet-5-6"]}}), encoding="utf-8")
+                        return запуск.return_value
+                    запуск.side_effect = стенд
                     драйвер.main()
 
                 результат = json.loads((тека / "сцена__1/результат.json").read_text(encoding="utf-8"))
                 self.assertEqual(результат["змінні"]["MODEL"], очікувана)
+                self.assertEqual(результат["версії_моделі"], ["claude-sonnet-5-6"])
+                if жива:  # ZHYVA=sonnet версії не називає: підпис сцени бере її із запису стенда
+                    self.assertIn("claude-sonnet-5-6 (ZHYVA)", (тека / "сцена__1/код.txt").read_text(encoding="utf-8"))
                 self.assertEqual(результат["змінні"],
                                  {"MODEL": очікувана, "MODEL_MOVA": очікувана, "DO": "kartky", "FOTO": "0"})
 

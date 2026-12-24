@@ -183,7 +183,7 @@ try {
         Reset-Budget
     }
     Scenario '5 збій плану має свій код і будить диспетчера' {
-        $m = ConvertTo-Marker ("refs/remotes/origin/gemini-queue/автоживий-$('1' * 40)/cc-claude-sonnet-5-5-medium/1/gpu-p1`t$buildMain`t1")
+        $m = ConvertTo-Marker ("refs/remotes/origin/gemini-queue/автоживий-$('1' * 40)/cc-claude-sonnet-5-6-medium/1/gpu-p1`t$buildMain`t1")
         $script:StateDir = Join-Path $tmp 'state-plan'; [void][IO.Directory]::CreateDirectory($script:StateDir)
         $sp = Get-StatePath (Get-MarkerKey $m)
         $script:Clock = 1000000
@@ -196,7 +196,7 @@ try {
         Check '5 останнє чекання записане з лічильником, часом +300 с, причиною й продовженням (head, base)' ($state.Kind -ceq 'WAIT' -and [int]$state.Wait.retakes -eq 5 -and [long]$state.Wait.until -eq 1000300 -and $state.Wait.reason -ceq 'AUTO_PAGES' -and $state.Wait.group -ceq 'PLAN_WAIT' -and $state.Wait.head -ceq ('c' * 40) -and $state.Wait.base -ceq ('d' * 40))
         Check '5 причина збою: код обгортки, статус HTTP або PLAN_ERROR — без тексту сервера' ((Get-PlanFailReason 'AUTO_PAGES') -ceq 'AUTO_PAGES' -and (Get-PlanFailReason 'The remote server returned an error: (403) rate limit exceeded.') -ceq 'HTTP_403' -and (Get-PlanFailReason 'Response status code does not indicate success: 429 (Too Many Requests).') -ceq 'HTTP_429' -and (Get-PlanFailReason 'щось інше') -ceq 'PLAN_ERROR')
         # AUTO_BUDGET — чекання вікна, а не вада: лічильник не росте, межі нема.
-        $n = ConvertTo-Marker ("refs/remotes/origin/gemini-queue/автоживий-$('2' * 40)/cc-claude-sonnet-5-5-medium/1/gpu-p1`t$buildMain`t1")
+        $n = ConvertTo-Marker ("refs/remotes/origin/gemini-queue/автоживий-$('2' * 40)/cc-claude-sonnet-5-6-medium/1/gpu-p1`t$buildMain`t1")
         $budgetOk = $true
         for ($i = 1; $i -le 12; $i++) { $budgetOk = $budgetOk -and [bool](Enter-PlanWait $n 'AUTO_BUDGET') }
         Check '5 AUTO_BUDGET: двічі по шість разів чекання без PLAN_FAILED, retakes не росте' ($budgetOk -and (Get-Retakes (Get-StatePath (Get-MarkerKey $n))) -eq 0 -and $(Get-MarkerState $n).Wait.group -ceq 'REVIEW_API')
@@ -227,7 +227,7 @@ try {
         Check '6 нема файла стану — це не старт' (-not (Test-RunStarted (Join-Path $tmp 'нема.txt')))
         $mk = {
             param([string]$Slug, [string]$Cond, [int]$Seen)
-            $m = ConvertTo-Marker ("refs/remotes/origin/gemini-queue/$Slug/cc-claude-sonnet-5-5-medium/1/$Cond`t$buildMain`t1")
+            $m = ConvertTo-Marker ("refs/remotes/origin/gemini-queue/$Slug/cc-claude-sonnet-5-6-medium/1/$Cond`t$buildMain`t1")
             $m
         }
         $p1 = & $mk ('автоживий-' + ('3' * 40)) 'gpu-p1'

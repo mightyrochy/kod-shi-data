@@ -238,6 +238,22 @@ class ТеплоОбразу(unittest.TestCase):
         self.assertIsNone(величина.тепло(образ, _погода("cool")).бік)
         self.assertEqual(величина.тепло([*образ, _кардиган()], _погода("cool")).бік, "warmer")
 
+    def test_легка_куртка_має_свій_рядок(self):
+        """Куртка, вітровка й джинсівка без утеплення, що гріють «трохи», — рядки «Jackets» 0,25–0,35, тож про них на
+        майці в прохолоду суд каже «захолодно», а на светрі — ні. Утеплена, тепліша й легке пальто рядка не мають."""
+        def куртка(вид="windbreaker", гріє="slightly", матеріал="material raincoat fabric; where outside"):
+            return _р("л", f"place outer layer | kind {вид} | {матеріал} | sleeve wrist | warms {гріє}")
+
+        for вид in ("jacket", "windbreaker", "denim jacket"):
+            self.assertEqual(величина.тепло_речі(куртка(вид, матеріал="material denim; where outside")), (0.25, 0.35))
+        утеплена = куртка(матеріал="material raincoat fabric; where outside\nmaterial padding; where inside")
+        for інша in (утеплена, куртка(гріє="moderately"), куртка("coat", матеріал="material linen; where outside")):
+            self.assertNotEqual(величина.тепло_речі(інша), (0.25, 0.35))
+        майка = _р("м", "place top | kind cami or bandeau | material fine jersey; where outside | sleeve straps | warms slightly")
+        низ = [_штани(гріє="slightly"), _взуття()]
+        self.assertEqual(величина.тепло([куртка(), майка, *низ], _погода("cool")).бік, "lighter")
+        self.assertIsNone(величина.тепло([куртка(), _светр(), *низ], _погода("cool")).бік)
+
     def test_у_морозі_тепліше_не_кажуть(self):
         # двобортний піджак на підкладці, светр, кардиган, тепла сукня з довгим рукавом і чоботи: 1,77–1,81 clo — вище
         # за звичне і в cold (до 1,49), і в frost (до 1,66); у frost і deep_frost «тепліше» нема
