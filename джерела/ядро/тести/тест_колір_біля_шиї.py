@@ -1,36 +1,33 @@
 """R-COL-10: про колір біля обличчя кожне правило судить за тим кольором, який у речі біля шиї (#6944).
 
-Місце біля шиї каже запис (`colour_placements`, `part` — `collar`); не каже — багатобарвна річ лишається багатобарвною."""
+Місце біля шиї каже запис (рядок кольору `collar` чи `top part`); не каже — біля шиї основна барва речі."""
 import unittest
 
 from ядро import її_барви
 from ядро.барви_складу import біля_обличчя, відтінки
 from ядро.величини import портрет, річ_проти_колориту
-from ядро.питання_речі import РЕДАКЦІЯ
 from ядро.річ import читати
 from ядро.слова_правил import барви
-from ядро.тести.картки import відповідь
-from ядро.тести.тест_величина_портрет import _рядок_барви
-from ядро.тести.тест_величина_річ_проти_колориту import _коди, _профіль, _річ, _сукня
-from ядро.тести.тест_картка_речі import річ as картка_речі
+from ядро.тести.записи_проб import барва, рядок_запису
+from ядро.тести.тест_величина_річ_проти_колориту import _коди, _профіль, _річ
 from ядро.тести.тест_слова_барви import М_ЯКЕ, _день
 
 БІЛЯ = ("K-PAL-09", "item_colour_outside_her_palette_near_face")
+_РЕЧІ = {"сукня": "place dress | kind dress", "взуття": "place shoes | kind pumps"}
 
 
-def _двобарвна(тулуб, шия, слот="сукня", роль="ground", **місце):
-    """Запис, як у прикладі #6473: чорна сукня з кремовим верхом. `місце` — чим іще позначено барву біля шиї."""
-    місце = місце or {"part": "collar"}
-    return _сукня(слот=слот, colour=[{"shade": тулуб, "share": 0.6}, {"shade": шия, "share": 0.4}],
-                  colour_placements=[{"role": "ground", "shade": тулуб, "share": 0.6},
-                                     {"role": роль, "shade": шия, "share": 0.4, **місце}])
+def _з_барвами(*барви_речі, слот="сукня"):
+    """Рядок каталогу речі з такими рядками кольору."""
+    return рядок_запису("р", _РЕЧІ[слот] + "\n" + "".join(барви_речі))
 
 
-def _з_коміром(тулуб, шия):
-    """Та сама двобарвна сукня із записом за таблицею: основа й комір."""
-    рядки = "\n".join((_рядок_барви(тулуб, 0.6), _рядок_барви(шия, 0.4).replace("c base", "c collar", 1),
-                        "place dress | kind dress"))
-    return {**_двобарвна(тулуб, шия), "запис": {"редакція": РЕДАКЦІЯ, "рядки": рядки}}
+def _сукня(колір):
+    return _з_барвами(барва(колір))
+
+
+def _двобарвна(тулуб, шия, слот="сукня", де="collar"):
+    """Запис, як у прикладі #6473: чорна сукня з кремовим верхом. `де` — де лежить друга барва."""
+    return _з_барвами(барва(тулуб), барва(шия, де, "noticeable"), слот=слот)
 
 
 def _біля_шиї(запис):
@@ -42,39 +39,24 @@ class Читач(unittest.TestCase):
         self.assertEqual(_біля_шиї(_двобарвна("black", "yellowish_white")), ("yellowish_white",))
 
     def test_місця_не_названо_річ_та_сама(self):
-        for назва, запис in (("без місця", _двобарвна("black", "vivid_green", part=None)),
-                             ("інше місце", _двобарвна("black", "vivid_green", part="skirt")),
-                             ("кант коміра", _двобарвна("black", "vivid_green", роль="trim")),
-                             ("вишивка вирізу", _двобарвна("strong_red", "black", роль="motif")),
+        for назва, запис in (("без місця", _двобарвна("black", "vivid_green", де="base")),
+                             ("інше місце", _двобарвна("black", "vivid_green", де="bottom part")),
+                             ("кант коміра", _двобарвна("black", "vivid_green", де="trim")),
+                             ("вишивка вирізу", _двобарвна("strong_red", "black", де="pattern")),
                              ("комір черевика", _двобарвна("black", "vivid_green", слот="взуття")),
-                             ("один колір", _сукня("black", colour_placements=[
-                                 {"role": "ground", "part": "collar", "shade": "vivid_green"}]))):
+                             ("один колір", _сукня("black"))):
             with self.subTest(назва):
                 річ = читати(запис)
                 self.assertIs(біля_обличчя(річ), річ)
 
-    def test_відповідь_картки(self):
-        """Те, що пише `картка_речі` з `at_neck`: чорна сукня в горох із білим коміром."""
-        кольори = [{"name": "black", "share": 0.8, "on": "body", "at_neck": False},
-                   {"name": "white", "share": 0.12, "on": "pattern", "at_neck": False},
-                   {"name": "cream", "share": 0.08, "on": "body", "at_neck": True}]
-        р = картка_речі({**відповідь("dress", "dress"), "colours": кольори})
-        self.assertEqual(відтінки(біля_обличчя(р)), ("yellowish_white",))
-        for к in кольори:
-            к["at_neck"] = None
-        р = картка_речі({**відповідь("dress", "dress"), "colours": кольори})
-        self.assertIs(біля_обличчя(р), р)
-
     def test_назва_поза_словником_невідома_а_не_колір_решти(self):
-        запис = _двобарвна("vivid_green", "black")
-        запис["мітки_речі"]["код"]["colour_placements"][1] = {"role": "ground", "part": "collar", "name": "pewter"}
+        запис = _з_барвами(барва("vivid_green"), "c collar, noticeable, ?, ?, ?, ?, ?: pewter\n")
         self.assertEqual(_біля_шиї(запис), ())
 
     def test_кілька_барв_біля_шиї(self):
-        запис = _двобарвна("black", "vivid_green")
-        запис["мітки_речі"]["код"]["colour_placements"].append(
-            {"role": "motif", "part": "collar", "shade": "vivid_pink", "share": 0.1})
-        self.assertEqual(_біля_шиї(запис), ("vivid_green", "vivid_pink"))
+        запис = _з_барвами(барва("white"), барва("vivid_red", "collar", "noticeable"),
+                           барва("black", "collar", "small"))
+        self.assertEqual(_біля_шиї(запис), ("vivid_red", "black"))
 
 
 class ПравилаПроОбличчя(unittest.TestCase):
@@ -84,7 +66,7 @@ class ПравилаПроОбличчя(unittest.TestCase):
         self.assertNotIn(БІЛЯ, _коди(своя), "яскраве далеко від обличчя")
         self.assertNotIn("колір біля обличчя", {м["input"] for м in своя["missing"]})
         self.assertIn("колір біля обличчя", {м["input"] for м in _річ(
-            _профіль(), _двобарвна("vivid_green", "black", part=None))["missing"]}, "місця не названо — не знаємо")
+            _профіль(), _двобарвна("vivid_green", "black", де="base"))["missing"]}, "місця не названо — не знаємо")
 
     def test_K_PAL_09_образ(self):
         """Верх під розстебнутою курткою: її слово «біля обличчя» про річ, колір — той, що біля шиї."""
@@ -99,10 +81,10 @@ class ПравилаПроОбличчя(unittest.TestCase):
         """Колір біля шиї з її палітри не робить із палітри решту речі."""
         річ = читати(_двобарвна("vivid_green", "yellowish_white"))
         вимір = річ_проти_колориту.виміряти_образ((річ,), None, 0, її_барви.вікна(М_ЯКЕ), окрема_річ=True)
-        self.assertEqual([н.уся for ч in вимір.прочитання for н in ч], [False])
+        self.assertEqual([н.уся for н in вимір.частини], [False])
 
     def test_R_COL_16_бік_очей(self):
-        тепла_шия, холодна_шия = (читати(_з_коміром(*б)) for б in (("vivid_blue", "vivid_orange"),
+        тепла_шия, холодна_шия = (читати(_двобарвна(*б)) for б in (("vivid_blue", "vivid_orange"),
                                                                     ("vivid_orange", "vivid_blue")))
         self.assertIs(портрет._проти_очей(холодна_шия, 1), True)
         self.assertIs(портрет._проти_очей(тепла_шия, 1), False)

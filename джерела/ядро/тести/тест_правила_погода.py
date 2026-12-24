@@ -6,17 +6,18 @@ from dataclasses import replace
 from unittest.mock import patch
 from pathlib import Path
 
-from ядро import вимоги, запит, кольори_схеми, під_день, покупка, придатність, пул, розбір, суд
+from ядро import вимоги, запит, кольори_схеми, під_день, покупка, придатність, пул, розбір, суд, факти_речі
 from ядро.питання_речі import ВИДИ, РЕДАКЦІЯ
 from ядро.драбина import смуга_щабля
 from ядро.поняття import НЕВІДОМО, Етап, Збій, НазванаРіч, Ситуація, Факт
 from ядро.річ import читати
 from ядро.річ_таблиці import Волокно, Крамниця
+from ядро.слова_запису import українською
 from ядро.тести.записи_проб import речі_проб, річ_запису
 from ядро.тести.тест_н2 import _запис, _збір, _облік
 from ядро.умови_речі import Збіг
 
-# Вид старих міток фікстур — словами нової таблиці.
+# Короткі назви виду, якими їх кличуть фікстури, — словами таблиці.
 _ВИД = {"ankle_boots": "flat ankle boots", "beanie": "knit hat", "bodysuit": "bodysuit", "boots": "tall boots", "cardigan": "cardigan",
         "clogs": "clogs", "coat": "coat", "dress": "dress", "jacket": "blazer", "kimono": "kimono",
         "lace_ups": "oxfords", "loafers": "loafers", "moccasins": "moccasins", "mules": "mules", "outer_jacket": "jacket",
@@ -41,23 +42,22 @@ def _відповідь(рядок, було, стало, **крамниця):
     return рядок
 
 
-def _проба(ід, **код):
-    """Рядок каталогу з записом проби; `код` — старі коди, за якими добір поки пізнає її слова."""
+def _проба(ід):
+    """Рядок каталогу з записом проби."""
     ід, = (повний for повний in речі_проб() if повний.startswith(ід))
     р = речі_проб()[ід]
-    return _запис(ід, р.слот, назва=р.назва, магазин=р.крамниця, мітки_речі={"місце": р.слот, "код": код},
-                  запис=р.запис.в_json())
+    return _запис(ід, р.слот, назва=р.назва, магазин=р.крамниця, запис=р.запис.в_json())
 
 
 def _пара(ід, вид, край="foot", *, підбор="block", пальці="closed", пʼята="closed", підошва="light tread",
-          матеріал="leather", крамниця=None, код=None, **відповіді):
+          матеріал="leather", крамниця=None, **відповіді):
     """Рядок каталогу з парою, чий запис відповідає лише на названі питання."""
     відповіді = {"warms": "?", "season": "?", "rain and snow": "?", **{к.replace("_", " "): в for к, в in відповіді.items()}}
     рядки = (f"place shoes | kind {вид} | material {матеріал}; where outside | shoe top ends at {край}; "
              f"heel {підбор}; toes {пальці}; heel back {пʼята}; sole {підошва} | "
              + " | ".join(f"{к} {в}" for к, в in відповіді.items()))
     запис = річ_запису(рядки, ід, дані_крамниці=Крамниця(**(крамниця or {}))).запис
-    return _запис(ід, "взуття", мітки_речі={"місце": "взуття", "код": код or {}}, запис=запис.в_json())
+    return _запис(ід, "взуття", запис=запис.в_json())
 
 
 class ЗамшевіЧоботи(unittest.TestCase):
@@ -68,8 +68,7 @@ class ЗамшевіЧоботи(unittest.TestCase):
         """Читає п’ять пар із записаними протектором і теплом."""
         шлях = Path(__file__).with_name("фікстури") / "волога_взуття_мороз.json"
         дані = json.loads(шлях.read_text(encoding="utf-8"))
-        cls.каталог = [_запис(ід, "взуття", тип=дані["типи"][ід], мітки_речі=запис, запис=дані["записи"][ід])
-                       for ід, запис in дані["речі"].items()]
+        cls.каталог = [_запис(ід, "взуття", тип=дані["типи"][ід], запис=запис) for ід, запис in дані["записи"].items()]
         cls.чоботи = "ж-08704@emmeliedelage.com"
         шлях = Path(__file__).with_name("фікстури") / "тепло_в_обидва_боки.json"
         cls.демісезонні = json.loads(шлях.read_text(encoding="utf-8"))["речі"]["замшеві_чоботи"]
@@ -129,25 +128,21 @@ class ЗамшевіЧоботи(unittest.TestCase):
                       [(р["ід"], р["межа"], р["причина"]) for р in добір.відкинуто])
 
 
-def _пальці(код):
-    return ("взуття пальці відкриті",) if код.get("toe_shape") == "open" else ()
-
-
 class СезонВзуття(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        """Читає незмінені коди й описи пар зі знімка каталогу."""
+        """Читає незмінені записи пар зі знімка каталогу."""
         шлях = Path(__file__).with_name("фікстури") / "сезон_взуття.json"
         пари = json.loads(шлях.read_text(encoding="utf-8"))["пари"]
-        cls.каталог = {назва: _запис(пара["id"], "взуття", тип=пара["тип"], мітки_речі=пара["мітки_речі"], запис=пара["запис"],
+        cls.каталог = {назва: _запис(пара["id"], "взуття", тип=пара["тип"], запис=пара["запис"],
                                      фото=["https://example.org/shoes.jpg"], магазин=пара["id"].split("@", 1)[1])
                        for назва, пара in пари.items()}
         cls.пари = {назва: читати(запис) for назва, запис in cls.каталог.items()}
         шлях = Path(__file__).with_name("фікстури") / "волога_взуття_мороз.json"
         теплі_пари = json.loads(шлях.read_text(encoding="utf-8"))
         ід_уггі = "ж-08732@vittorossi.ua"
-        cls.уггі = _запис(ід_уггі, "взуття", тип=теплі_пари["типи"][ід_уггі],
-                          мітки_речі=теплі_пари["речі"][ід_уггі], запис=теплі_пари["записи"][ід_уггі], магазин="vittorossi.ua")
+        cls.уггі = _запис(ід_уггі, "взуття", тип=теплі_пари["типи"][ід_уггі], запис=теплі_пари["записи"][ід_уггі],
+                          магазин="vittorossi.ua")
 
     def _без_утеплення(self, назва):
         """Пара з тим самим записом, але утеплення запис не каже: тоді свідчення про тепло — сезон крамниці."""
@@ -155,7 +150,7 @@ class СезонВзуття(unittest.TestCase):
 
     def test_надвірна_погода_стосується_дня_з_виходом(self):
         пара = self._без_утеплення("літо")
-        сукня = _запис("сукня", "сукня", мітки_речі={"місце": "сукня", "код": {"kind": "dress"}})
+        сукня = _запис("сукня", "сукня")
         факти = {"смуга_погоди": Факт("cold", "форма"), "опади": Факт("rain", "форма")}
         зустріч = Етап("зустріч у приміщенні", надворі=False)
         дорога = Етап("йду пішки на зустріч", надворі=True)
@@ -290,7 +285,7 @@ class СезонВзуття(unittest.TestCase):
 
     def test_прохання_відкритого_носка_закриває_взуття_на_мороз(self):
         """Без назви товару й крамниці дозволена пара виконує її прохання й загальну вимогу дня."""
-        self._закриває(_пара("ж-чоботи@k.ua", "tall boots", "below knee", пальці="open", код={"kind": "boots"}),
+        self._закриває(_пара("ж-чоботи@k.ua", "tall boots", "below knee", пальці="open"),
                        {"kind": ("tall boots",), "shoe.toes": ("open",)}, "чоботи з відкритим носком")
 
     def test_прохання_про_лофери_закриває_взуття_на_мороз(self):
@@ -422,30 +417,27 @@ class СезонВзуття(unittest.TestCase):
 
 class ДоказВорсу(unittest.TestCase):
     def test_стара_колонка_не_засвідчує_ворсу_ані_матеріалу(self):
-        from ядро import знання
-
         пара = читати(_запис("р", "взуття", назва="замша", волокно="замша"))
-        for значення in (("замша", "оксамит", "вельвет"), ("замша",)):
+        for значення in (("suede", "velvet", "corduroy"), ("suede",)):
             with self.subTest(матеріал=значення):
                 # ні виконання, ні спростування: запис матеріалу не каже
-                прохання = {"her_wish": {"матеріал.що": значення}}
+                прохання = {"her_wish": {"material.what": значення}}
                 self.assertIs(придатність.збіг_прохання(пара, прохання), Збіг.НЕ_ЗНАЄМО)
         день = під_день.День(опади="downpour", непогода="downpour")
-        self.assertNotIn("surface", знання.відоме_для_опису(пара))
+        self.assertNotIn("surface", факти_речі.для_погоди(пара))
         self.assertEqual(під_день.судити(пара, день).свідчення["K-WEA-05"][:2],
                          (під_день.МОВЧИТЬ, "wet_protection_unknown"))
 
     def test_ворс_опису(self):
-        from ядро import знання
-
-        for код, ворс in (
-                ({"surface": "short_pile"}, True),
-                ({"surface": "short_pile", "material": "textile", "fabric_type": "velvet"}, True),
-                ({"surface": "short_pile", "material": {"не_певний": ["suede", "faux_leather"]}}, True),
-                ({"surface": {"не_певний": ["short_pile", "smooth"]}, "material": "leather"}, False)):
-            with self.subTest(код=код):
-                річ = читати(_запис("р", "взуття", мітки_речі={"місце": "взуття", "код": код}))
-                self.assertEqual(знання.відоме_для_опису(річ).get("surface") == "short_pile", ворс)
+        ворс = українською("surface", "short pile")
+        for поверхня, матеріал, є in (
+                ("short pile", "?; where outside", True),
+                ("short pile", "velvet; where outside", True),
+                ("short pile", "suede / leather; where outside", True),
+                ("short pile / smooth", "leather; where outside", False)):
+            with self.subTest(поверхня=поверхня, матеріал=матеріал):
+                річ = річ_запису(f"place shoes | surface {поверхня} | material {матеріал}")
+                self.assertEqual(факти_речі.для_погоди(річ).get("surface") == ворс, є)
 
     def test_верх_без_певної_замші_не_дає_поради_чи_вето(self):
         """Оксамит, замшева оздоба й матеріал, про який запис вагається, — не замша."""
@@ -479,8 +471,8 @@ class ДоказВорсу(unittest.TestCase):
             with self.subTest(сіль=сіль, захист=захист):
                 день = Ситуація(1, {"смуга_погоди": Факт("frost", "форма"), "опади": Факт("sleet", "форма"),
                                     "реагенти": Факт(сіль, "форма")})
-                річ = читати(_пара("р", "flat ankle boots", "ankle", матеріал="suede", крамниця={"водостійкість": захист},
-                                   код={"material": "suede"}))
+                річ = читати(_пара("р", "flat ankle boots", "ankle", матеріал="suede",
+                                   крамниця={"водостійкість": захист}))
                 в = під_день.судити(річ, під_день.день(день)).свідчення
                 self.assertEqual(в["K-WEA-05"][:2], (вирок, "pile_on_wet_road" if захист is None else None))
                 self.assertEqual("K-OUT-45" in в, сіль)
@@ -497,28 +489,25 @@ class ДоказВорсу(unittest.TestCase):
     def test_матеріал_запису_для_погоди_прохання_й_відмови(self):
         from ядро.правила_речі.погода import волога
 
-        for матеріал in ("suede", "nubuck"):
-            код = {"kind": "boots", "material": матеріал}
-            річ = читати(_запис("п", "взуття", запис=_нова("tall boots", "material suede"),
-                                мітки_речі={"місце": "взуття", "код": код}))
-            for бажання, збігається, залишити in (
-                    ({"material.what": ("suede",)}, True, True),
-                    ({"material.what": ("suede", "velvet", "corduroy")}, True, True),
-                    ({"kind": ("tall boots",)}, True, False),
-                    ({"material.what": ("leather",)}, False, False),
-                    ({"material.what": ("suede",), "kind": ("pumps",)}, False, False)):
-                with self.subTest(матеріал=матеріал, бажання=бажання):
-                    день = під_день.День(опади="downpour", непогода="downpour",
-                                         бажання=({"source": "wishes", "her_wish": бажання},))
-                    звірка = придатність.збіг_прохання(річ, {"her_wish": бажання})
-                    self.assertEqual(звірка >= Збіг.МЕЖА, збігається)
-                    self.assertEqual(звірка is Збіг.НІ, not збігається)
-                    self.assertEqual(волога(річ, день), (під_день.ТАК if залишити else під_день.НЕ,
-                                                         "pile_on_wet_road", {"precipitation": "downpour"}))
+        # нубук таблиця пише замшею, тож окремого слова для нього в записі нема
+        річ = читати(_запис("п", "взуття", запис=_нова("tall boots", "material suede")))
+        for бажання, збігається, залишити in (
+                ({"material.what": ("suede",)}, True, True),
+                ({"material.what": ("suede", "velvet", "corduroy")}, True, True),
+                ({"kind": ("tall boots",)}, True, False),
+                ({"material.what": ("leather",)}, False, False),
+                ({"material.what": ("suede",), "kind": ("pumps",)}, False, False)):
+            with self.subTest(бажання=бажання):
+                день = під_день.День(опади="downpour", непогода="downpour",
+                                     бажання=({"source": "wishes", "her_wish": бажання},))
+                звірка = придатність.збіг_прохання(річ, {"her_wish": бажання})
+                self.assertEqual(звірка >= Збіг.МЕЖА, збігається)
+                self.assertEqual(звірка is Збіг.НІ, not збігається)
+                self.assertEqual(волога(річ, день), (під_день.ТАК if залишити else під_день.НЕ,
+                                                     "pile_on_wet_road", {"precipitation": "downpour"}))
 
     def test_прохання_тримає_в_пулі_саме_цю_тканину_з_порадою_суду(self):
-        пара = _запис("п", "взуття", запис=_нова("tall boots", "material suede"),
-                      мітки_речі={"місце": "взуття", "код": {"kind": "boots", "material": "suede"}})
+        пара = _запис("п", "взуття", запис=_нова("tall boots", "material suede"))
         for матеріал, допуск in (("suede", True), ("leather", False)):
             день = Ситуація(1, {"опади": Факт("downpour", "форма"),
                                 "бажання": Факт(({"material.what": (матеріал,)},), "її_слова", матеріал)})
@@ -692,8 +681,8 @@ class ЇїСловоПроПаруВзимку(unittest.TestCase):
     """#7046: чого мороз, сніг і холод самі не дають, те лишає її слово — з порадою."""
 
     @staticmethod
-    def _запис(ід, вид, край="foot", код=None, **поля):
-        return _пара(ід, вид, край, код=код, **{"rain_and_snow": "withstands", **поля})
+    def _запис(ід, вид, край="foot", **поля):
+        return _пара(ід, вид, край, **{"rain_and_snow": "withstands", **поля})
 
     def _добір(self, каталог, погода, опади="none", **слова):
         день = Ситуація(1, {"смуга_погоди": Факт(погода, "форма"), "опади": Факт(опади, "форма"), **слова})
@@ -707,10 +696,9 @@ class ЇїСловоПроПаруВзимку(unittest.TestCase):
         return {"бажання": Факт((умови,), "її_слова", "хочу")}
 
     def test_хочу_лофери_в_мороз_лишає_найтепліші_з_порадою(self):
-        лофери = {"код": {"kind": "loafers"}}
         каталог = [self._запис("tall boots", "tall boots", "below knee"),
-                   self._запис("хутро", "loafers", "ankle", крамниця={"наповнювач": "fur"}, **лофери),
-                   self._запис("літні", "loafers", warms="slightly", **лофери)]
+                   self._запис("хутро", "loafers", "ankle", крамниця={"наповнювач": "fur"}),
+                   self._запис("літні", "loafers", warms="slightly")]
         порада = {"K-WEA-04": "her_pair_cold_in_frost"}
         self.assertEqual(self._добір(каталог, "frost", "snow"), {"tall boots": {}})
         self.assertEqual(self._добір(каталог, "frost", **self._хоче({"kind": ("loafers",)})),
@@ -794,7 +782,7 @@ class ЇїСловоПроПаруВзимку(unittest.TestCase):
                 self.assertEqual(під_день.судити(річ, д).свідчення[вісь][:2], (вирок, "pile_on_wet_road"))
 
     def test_без_задника_в_холод_лише_за_її_словом(self):
-        каталог = [self._запис("mules", "mules", пʼята="open", warms="not at all", код={"kind": "mules"}),
+        каталог = [self._запис("mules", "mules", пʼята="open", warms="not at all"),
                    self._запис("сабо", "clogs", пʼята="open", warms="slightly"),
                    self._запис("капці", "sheepskin boots", "ankle", пʼята="open", warms="well"),
                    self._запис("слінгбеки", "pumps", пʼята="strap", warms="slightly"),
@@ -814,7 +802,7 @@ class ЛегкаХусткаВХолод(unittest.TestCase):
     ХУСТКА, ШАРФ = "ж-17187@wearme.ua", "ж-12391@musthave.ua"
 
     def _добір(self, смуга, **сказала):
-        каталог = [_проба(self.ХУСТКА, kind="kerchief"), _проба(self.ШАРФ, kind="scarf")]
+        каталог = [_проба(self.ХУСТКА), _проба(self.ШАРФ)]
         return пул.зібрати(Ситуація(1, {"смуга_погоди": Факт(смуга, "форма"), **сказала}), 1, 3, каталог)
 
     def test_легка_лишається_а_затеплий_шарф_ні(self):

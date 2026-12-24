@@ -25,7 +25,7 @@ class СловоКольору(TestCase):
             ([_барва("white, white"), _барва("black, black", "noticeable", "second base")], True, True),
         ):
             with self.subTest(рядки=рядки):
-                верх = _річ("top", "верх", "place top | kind cami or bandeau", *рядки, kind="top")
+                верх = _річ("top", "верх", "place top | kind cami or bandeau", *рядки)
                 self.assertEqual(bool(під_день.відмова(верх, день.сказала["відмови"].значення)), зняти)
                 self.assertEqual("outfit_contains_refused_item" in _для_прохання([верх], день), сказати)
 
@@ -33,7 +33,7 @@ class СловоКольору(TestCase):
         """Дві речі однієї назви: та, що її кольору."""
         речі = []
         for ід, родина in (("чорна", "black"), ("біла", "white")):
-            рядок = _запис(ід, "верх", назва="Топ «Ода»", мітки_речі={"місце": "верх", "код": {"kind": "top"}})
+            рядок = _запис(ід, "верх", назва="Топ «Ода»")
             рядок["запис"] = {"редакція": РЕДАКЦІЯ, "рядки": "place top | kind cami or bandeau\n" + _барва(f"{родина}, {родина}")}
             речі.append((рядок, річ.читати(рядок)))
         for родина, знайдена in (("black", речі[0][1]), ("white", речі[1][1]), ("blue", None)):

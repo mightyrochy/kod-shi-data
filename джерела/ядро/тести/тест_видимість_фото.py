@@ -24,7 +24,6 @@ class ВидимістьПодолуФото(TestCase):
         }))
         self.assertIsNone(вихід["причина"], вихід)
         річ, = вихід["речі"]
-        річ["мітки_речі"] = {"місце": "сукня", "код": {"kind": "dress", "length": "mid_calf"}}
         річ["запис"] = збережений("place dress | hem widest calf")
         return річ
 

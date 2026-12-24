@@ -5,11 +5,10 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from ядро import картка, запит, знання, протокол, пул, розбір, ситуація, суд
-from ядро.питання_речі import РЕДАКЦІЯ
 from ядро.поняття import Факт, Ситуація, Збій
 from ядро.тести import обвязка, ситуації
 from ядро.річ_таблиці import Волокно, Крамниця
-from ядро.тести.записи_проб import збережений
+from ядро.тести.записи_проб import вимір, збережений, місце_слота
 from ядро.тести.тест_н2 import _відповідь, _запис, _збір, _опис, _складений_каталог
 from ядро.тести.тест_н3 import _складач
 
@@ -101,10 +100,9 @@ class Н5(TestCase):
         """Т44: за відомої основи й кольору суд міряє тріаду, за відсутнього портрета називає поле."""
         день = ситуації.ситуація("с5")
         день = ситуація.правка(день, "схема", "triad", ситуації.ДАТА)
-        from ядро.відтінки import ВІДТІНКИ
-        from ядро.тести.тест_н2 import _колір_запису
 
-        каталог = [_запис(ід, слот, мітки_речі=_колір_запису(слот, ВІДТІНКИ[відтінок]["lab"]))
+        каталог = [_запис(ід, слот, запис=збережений(f"place {місце_слота(слот)}\nc base, main, ?, ?, ?, ?, ?: x"),
+                          **вимір(відтінок))
                    for ід, слот, відтінок in (("coat", "верхній_шар", "vivid_red"), ("dress", "сукня", "vivid_yellow"),
                                               ("shoes", "взуття", "vivid_blue"))]
         профіль = {"колір": {"шкіра": "#dbab95", "волосся": "#473227", "очі": "#625448"},
@@ -157,15 +155,11 @@ class Н5(TestCase):
         """Т45: модель бачить зауваження до сміливого образу і все одно може обрати його."""
         день = Ситуація(1, {"намір": (Факт("statement", "форма"),)})
         каталог = _складений_каталог()
-        код = {"kind": "dress", "fabric_type": "chiffon", "thickness": "thin", "surface": "smooth",
-               "print": [{"motif": "floral", "contrast": "high", "scale": "large", "placement": "all_over"}]}
-        каталог.append(_запис("bold", "сукня", мітки_речі={"місце": "сукня", "код": код}))
+        сукня = ("place dress | kind dress | thickness thin | material chiffon; where outside | surface smooth | "
+                 "pattern what floral; size large; contrast sharp; where all over")
+        каталог.append(_запис("bold", "сукня", запис=збережений(сукня)))
         чоботи = next(р for р in каталог if р["id"] == "boots")
-        чоботи["мітки_речі"] = {"місце": "взуття", "код": {"kind": "boots", "shoe_height": "knee"}}
-        for річ_, рядки in ((каталог[-1], "place dress | kind dress | thickness thin | material chiffon; where outside | "
-                                          "surface smooth | pattern what floral; size large; contrast sharp; where all over"),
-                            (чоботи, "place shoes | kind tall boots | shoe top ends at knee")):
-            річ_["запис"] = {"редакція": РЕДАКЦІЯ, "рядки": рядки}
+        чоботи["запис"] = збережений("place shoes | kind tall boots | shoe top ends at knee")
         вхід = обвязка.вхід_с5(каталог=каталог, ситуація=день.в_json())
         відбиток_сміливого = []
 

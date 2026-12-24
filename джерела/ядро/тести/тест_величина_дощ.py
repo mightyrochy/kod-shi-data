@@ -19,23 +19,22 @@ def _день(опади="rain", **поля):
     return ситуація.скласти(1, факти, None)
 
 
-def _товар(ід, слот, **код):
-    return _запис(ід, слот, мітки_речі={"місце": слот, "код": код,
-                                       "крамниця": ["water_resistance"] if "water_resistance" in код else []})
+def _товар(ід, слот, **_):
+    """Рядок каталогу; іменовані аргументи тестів-сусідів нічого не важать."""
+    return _запис(ід, слот)
 
 
 def _шар(ід, вода="withstands", *, вид="coat", гріє="slightly", матеріал=None):
     матеріал = матеріал or ("fine jersey" if вид == "cardigan" else "woven cotton or viscose")
-    рядок = рядок_запису(ід, f"place outer layer | kind {вид} | warms {гріє} | sleeve wrist | material {матеріал}; where "
+    return рядок_запису(ід, f"place outer layer | kind {вид} | warms {гріє} | sleeve wrist | material {матеріал}; where "
                              f"outside | closure front single-breasted | rain and snow {вода}")
-    return {**рядок, "мітки_речі": {"місце": "верхній_шар", "код": {"kind": "cardigan" if вид == "cardigan" else "coat"}}}
 
 
 class ДощУСуді(TestCase):
     def setUp(self):
         сукня = збережений("place dress | kind dress | hem knee | sleeve sleeveless | warms moderately")
-        self.основа = ({**_товар("сукня", "сукня", kind="dress"), "запис": сукня}, {**_товар("туфлі", "взуття", kind="shoes"),
-                       "запис": збережений("place shoes | kind pumps | shoe top ends at foot")})
+        туфлі = збережений("place shoes | kind pumps | shoe top ends at foot")
+        self.основа = ({**_товар("сукня", "сукня"), "запис": сукня}, {**_товар("туфлі", "взуття"), "запис": туфлі})
 
     def _пул(self, день, *верхні):
         return пул.зібрати(день, 1, 37, [*self.основа, *верхні])
@@ -143,7 +142,6 @@ class ДощУСуді(TestCase):
         self.assertNotIn(_ДОЩ, {з.код for з in self._суд(self._образ(добір, "плащ"), день, добір).заяви})
 
         замша = _шар("замша", "gets ruined", матеріал="suede")
-        замша["мітки_речі"]["код"]["material"] = "suede"  # K-OUT-45 читає ще старий запис
         for опади, зауваження in (("rain", {_ДОЩ}), ("snow", set())):
             with self.subTest(опади=опади):
                 день = _день(опади, реагенти=True)

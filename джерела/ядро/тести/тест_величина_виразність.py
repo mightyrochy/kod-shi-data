@@ -2,17 +2,25 @@
 
 import unittest
 
-from ядро.тести.величини_спільне import _одяг, фактура_запису
+from ядро import річ
 from ядро.виразність import прочитати
+from ядро.тести.величини_спільне import _одяг
+from ядро.тести.записи_проб import деталь, рядок_барви, рядок_комплекту
+
+_ГЛАДКЕ = "surface smooth | relief flat"
+_РУБЧИК = "surface ribbed | relief visible"
+
+
+def _барвна(ід, слот, код, рядки):
+    return річ.читати(рядок_барви(ід, слот, код, рядки))
 
 
 class Виразність(unittest.TestCase):
     def test_розстебнутий_шар_і_видимість_сукні(self):
         """Видима під розстебнутим пальтом сукня додає фактуру й колір; невідома чи схована — ні."""
-        пальто = _одяг("пальто", "верхній_шар", kind="coat", **фактура_запису("smooth"), print="none",
-                       colour=[{"shade": "dark_gray", "share": 1}])
-        сукня = _одяг("сукня", "сукня", kind="dress", **фактура_запису("ribbed"), print="none",
-                      colour=[{"shade": "strong_blue", "share": 1}], details=[{"what": "embroidery", "where": "hem"}])
+        пальто = _барвна("пальто", "верхній_шар", "dark_gray", f"kind coat | {_ГЛАДКЕ} | pattern none")
+        сукня = _барвна("сукня", "сукня", "strong_blue",
+                        f"kind dress | {_РУБЧИК} | pattern none\n{деталь('embroidery', 'hem')}")
         речі = (пальто, сукня)
         розстебнуто = {пальто.ід: {"unbuttoned": "yes"}}
         невідомо = прочитати(речі, розстебнуто, 0)
@@ -29,38 +37,32 @@ class Виразність(unittest.TestCase):
 
     def test_певний_контраст_фактур_при_неповному_складі(self):
         """Друга певна фактура засвідчує контраст, навіть коли є доповнення без запису."""
-        верх = _одяг("сорочка", "верх", kind="shirt", **фактура_запису("smooth"))
-        непевна = _одяг("спідниця", "низ", kind="skirt", surface={"не_певний": ["smooth", "short_pile"]})
+        верх = _одяг("сорочка", "верх", рядки=f"kind shirt | {_ГЛАДКЕ}")
+        непевна = _одяг("спідниця", "низ", рядки="kind skirt | surface smooth, short pile")
         нижня = прочитати((верх, непевна), {}, 1)
         self.assertFalse(нижня.фактури)
 
-        певна = _одяг("спідниця", "низ", kind="skirt", **фактура_запису("short_pile"))
+        певна = _одяг("спідниця", "низ", рядки="kind skirt | surface short pile | relief visible")
         нижня = прочитати((верх, певна), {}, 1)
         self.assertTrue(нижня.фактури)
 
     def test_місце_аксесуара_в_образі_невідоме(self):
         """Запис аксесуара сам по собі не повідомляє, як він розміщений на людині."""
-        сукня = _одяг("сукня", "сукня", **фактура_запису("smooth"), print="none",
-                      colour=[{"shade": "dark_gray", "share": 1}])
-        шарф = _одяг("шарф", "шарф", **фактура_запису("smooth"), print="none",
-                     colour=[{"shade": "dark_gray", "share": 1}])
+        сукня = _барвна("сукня", "сукня", "dark_gray", f"kind dress | {_ГЛАДКЕ} | pattern none")
+        шарф = _барвна("шарф", "шарф", "dark_gray", f"kind long scarf | {_ГЛАДКЕ} | pattern none")
         ознаки = прочитати((сукня, шарф), {}, 0)
         self.assertEqual(ознаки.ролі, (True, True))
         self.assertIsNone(ознаки.колір)
 
     def test_видимий_виразний_принт(self):
         """Тема 10, K-ACC-06 прямо називає принт джерелом виразності."""
-        сукня = _одяг("сукня", "сукня", print=[
-            {"motif": "stripes", "placement": "all_over", "scale": "large", "contrast": "high"},
-        ])
+        сукня = _одяг("сукня", "сукня", рядки="pattern what stripe; size large; contrast sharp; where all over")
         ознаки = прочитати((сукня,), {}, 0)
         self.assertTrue(ознаки.формула)
 
     def test_фактури_видимих_частин_комплекту(self):
         """Запис комплекту може дати певний контраст фактур у полях його частин."""
-        комплект = _одяг("комплект", "комплект", parts=[
-            {"slot": "верх", "kind": "shirt", **фактура_запису("smooth")},
-            {"slot": "низ", "kind": "trousers", **фактура_запису("ribbed")},
-        ])
+        комплект = річ.читати(рядок_комплекту(
+            "комплект", f"place top | kind shirt | {_ГЛАДКЕ}", f"place bottom | kind trousers | {_РУБЧИК}"))
         ознаки = прочитати((комплект,), {}, 0)
         self.assertTrue(ознаки.фактури)

@@ -2,41 +2,35 @@
 from unittest import TestCase
 
 from ядро import картка, пул, розбір, суд
-from ядро.питання_речі import РЕДАКЦІЯ
 from ядро.поняття import Вирок
+from ядро.річ_таблиці import Крамниця
 from ядро.тести.величини_спільне import _ситуація
 from ядро.тести.тест_н2 import _відповідь, _запис, _облік
-from ядро.тести.записи_проб import деталь, місце_слота
+from ядро.тести.записи_проб import деталь, збережений
 
 
 _ПОРАДА = "outfit_dress_alone"
-_ДЕТАЛІ = {"embroidery": "embroidery"}
 _НЕ_ДО_НАГОДИ = "outfit_dressiness_off_occasion"
 _ВИШИТА = "embroidered-dress"
 _ГЛАДКА = "plain-dress"
 _БУДЕННА = "plain-everyday-dress"
 _ВЗУТТЯ = "fixture-shoes"
+_СУКНЯ = "place dress | kind dress | hem widest calf | toward hem flares | warms moderately\npattern none"
 
 
-def _річ(ід, слот, рівень=None, **код):
-    """Рядок зі старим кодом і записом за таблицею: деталі — з коду (`none` — жодної), рисунка нема, щабель — `рівень`."""
-    деталі = код.get("details") if isinstance(код.get("details"), list) else ()
-    рядки = [деталь(_ДЕТАЛІ[д]).strip() for д in деталі]
-    рядки.append(f"place {місце_слота(слот)} | kind {'dress' if слот == 'сукня' else 'pumps'} | warms moderately"
-                 + (f" | dressiness {рівень}" if рівень else ""))
-    return _запис(ід, слот, мітки_речі={"місце": слот, "код": код},
-                  запис={"редакція": РЕДАКЦІЯ, "рядки": "\n".join(рядки)})
+def _річ(ід, слот, рядки):
+    return _запис(ід, слот, запис=збережений(рядки))
 
 
 class ПорадаУПримірці(TestCase):
     def setUp(self):
         self.день = _ситуація("smart")
-        сукня = dict(kind="dress", length="mid_calf", silhouette="a_line", print="none", warmth="medium")
+        взуття = збережений("place shoes | kind pumps | warms moderately", Крамниця(підбор_см=2))
         каталог = (
-            _річ(_ВИШИТА, "сукня", **сукня, details=["embroidery"], рівень="smart"),
-            _річ(_ГЛАДКА, "сукня", **сукня, details="none", рівень="smart"),
-            _річ(_БУДЕННА, "сукня", **сукня, details="none", рівень="everyday"),
-            _річ(_ВЗУТТЯ, "взуття", kind="shoes", heel_cm=2, shoe_height="foot"),
+            _річ(_ВИШИТА, "сукня", деталь("embroidery") + _СУКНЯ + "\ndressiness smart"),
+            _річ(_ГЛАДКА, "сукня", _СУКНЯ + "\ndressiness smart\ndetails none"),
+            _річ(_БУДЕННА, "сукня", _СУКНЯ + "\ndressiness everyday\ndetails none"),
+            _запис(_ВЗУТТЯ, "взуття", запис=взуття),
         )
         self.пул = пул.зібрати(self.день, 1, 37, каталог)
         self.адреси = _облік(self.пул)

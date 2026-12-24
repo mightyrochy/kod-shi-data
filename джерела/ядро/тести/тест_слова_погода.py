@@ -5,19 +5,17 @@ from dataclasses import replace
 
 from ядро import запит, пул, під_день, слова_правил, суд
 from ядро.величини.ноги import ХОЛОДНО_НОГАМ
-from ядро.поняття import Етап, Збій, НЕВІДОМО, НазванаРіч, Образ, Річ, Ситуація, Факт
+from ядро.поняття import Етап, Збій, НЕВІДОМО, НазванаРіч, Образ, Ситуація, Факт
 from ядро.річ_таблиці import Крамниця
-from ядро.тести.записи_проб import рядок_запису, річ_запису
+from ядро.тести.записи_проб import місце_слота, рядок_запису, річ_запису
 from ядро.тести.ситуації import ситуація
 
 СОНЦЕ, ПРИКРАСА = "hot in direct sun", "decorative, not warm"
 ЗІПСУЄТЬСЯ = "spoils in today's rain or snow"
 
 
-def _річ(слот, колір="black", **код):
-    барва = {"color": колір, "відтінки": [(колір, 1.0)]}
-    return Річ(ід=f"{слот}-{колір}-{код}", слот=слот, код={п: Факт(в, "крамниця") for п, в in код.items()},
-               поля={"колір": Факт(барва, "крамниця") if колір else Факт()})
+def _річ(слот, рядки=""):
+    return річ_запису(f"place {місце_слота(слот)} | {рядки}", f"{слот} {рядки}")
 
 
 def _день(погода=None, етапи=None, **сказала):
@@ -56,13 +54,6 @@ class ТемнеНаСонці(unittest.TestCase):
             with self.subTest(річ=річ.запис.рядки):
                 self.assertEqual(слова_правил.позначки(день, річ), [])
                 self.assertNotIn("K-WEA-03", _коди(день, річ))
-
-    def test_давній_код_кольору_за_вимір_не_править(self):
-        """Центроїд давнього коду — не вимір: темне каже слово запису."""
-        давнє = {"color": "white", "lab": (95, 0, 2), "відтінки": [{"shade": "white"}]}
-        річ = replace(self.ОБЛЯГЛЕ, поля={"колір": Факт(давнє, "модель_каталогу")})
-        день = _день("hot", (Етап("парк", місце="park", надворі=True, частина_дня="day"),))
-        self.assertEqual(слова_правил.позначки(день, річ), [СОНЦЕ])
 
     def test_облягає_десь_певно_а_ніде_не_вільніше(self):
         """Між «облягає» й «прямо» — ще не вільна; комплект гріє тією своєю річчю, що облягає."""
@@ -127,7 +118,7 @@ class ШарНіг(unittest.TestCase):
         for слот in ("низ", "сукня", "комплект"):
             for вид, код in (("складання", "K-HOS-01"), *((в, "K-WEA-07") for в in ("ремонт", "вибір") if слот == "сукня")):
                 with self.subTest(слот=слот, вид=вид):
-                    річ = _річ(слот, **({"kind": "dress", "length": "knee"} if слот == "сукня" else {}))
+                    річ = _річ(слот, "kind dress | hem knee" if слот == "сукня" else "")
                     self.assertIn(код, _коди(_день("frost"), річ, вид=вид))
                     self.assertNotIn(код, _коди(_день("frost"), _річ("верх"), вид=вид))
                     self.assertNotIn(код, _коди(_день("mild"), річ, вид=вид))
@@ -158,7 +149,7 @@ class ЛегкийШарф(unittest.TestCase):
                 self.assertIn("K-WEA-08", _коди(день, хустка, теплий, вид="ремонт"))
                 self.assertNotIn("K-WEA-08", _коди(день, теплий, вид="ремонт"))
                 # До складання те саме каже слово про тепло, коли є верхній шар, під який обирають шарф.
-                пальто = _річ("верхній_шар", kind="coat")
+                пальто = _річ("верхній_шар", "kind coat")
                 слово, = (п["rule"] for п in слова_правил.для("складання", день, (пальто, хустка)) if п["id"] == "K-WEA-02")
                 self.assertIn("only decorates", слово)
                 self.assertEqual("K-WEA-02" in _коди(день, пальто, теплий), смуга != "cold")
@@ -188,7 +179,7 @@ class ПсуєтьсяВідОпадів(unittest.TestCase):
 
 
 class СловаХолоду(unittest.TestCase):
-    ПАЛЬТО = _річ("верхній_шар", kind="coat", warmth="warm")
+    ПАЛЬТО = _річ("верхній_шар", "kind coat | warms well")
 
     def test_мороз(self):
         """K-OUT-01 — у K-WEA-02: у мороз довжину пальта вирішує тепло."""
@@ -215,7 +206,7 @@ class СловаХолоду(unittest.TestCase):
 
     def test_обсяг_слів_погоди_звичайного_дня(self):
         з_погоди = {с.код for с in слова_правил.ЧАСТИНИ["погода"].СЛОВА}
-        речі = (self.ПАЛЬТО, річ_запису("place scarf | warms slightly"), _річ("сукня", fit="tight"))
+        речі = (self.ПАЛЬТО, річ_запису("place scarf | warms slightly"), _річ("сукня", "fit top fitted; waist fitted; hips fitted"))
         for смуга in ("deep_frost", "frost", "cold", "cool", "mild", "warm", "hot"):
             слова = [с for с in слова_правил.для("складання", _день(смуга), речі) if с["id"] in з_погоди]
             self.assertLess(sum(len(с["rule"]) for с in слова), 800, смуга)
@@ -226,18 +217,15 @@ class ТренчЗаСловомІСудом(unittest.TestCase):
     ПАЛЬТО, ШАР = "take a warm coat", "put a layer whose row says warm beneath it"
 
     def _день_і_пул(self, *верхні, названа=None, смуга="cold"):
-        def товар(ід, рядки, kind):
-            рядок = рядок_запису(ід, f"place {рядки}")
-            return {**рядок, "мітки_речі": {"місце": рядок["слот"], "код": {"kind": kind}}}
+        def товар(ід, рядки):
+            return рядок_запису(ід, f"place {рядки}")
 
         светр = "top | kind sweater | material sweater knit; where outside | warms"
         взуття = "flat ankle boots | warms well | shoe top ends at" if смуга == "frost" else "pumps | shoe top ends at"
-        речі = [товар("сукня", "dress | kind dress | hem knee | warms moderately", "dress"),
-                товар("светр", f"{светр} well", "pullover"), товар("легший", f"{светр} moderately", "pullover"),
-                товар("без тепла", f"{светр} ?", "pullover"),
-                товар("туфлі", f"shoes | kind {взуття} {'ankle' if смуга == 'frost' else 'foot'}",
-                      "boots" if смуга == "frost" else "shoes")]
-        речі += [товар(ід, f"outer layer | {рядки} | closure front single-breasted", "coat") for ід, рядки in верхні]
+        речі = [товар("сукня", "dress | kind dress | hem knee | warms moderately"),
+                товар("светр", f"{светр} well"), товар("легший", f"{светр} moderately"), товар("без тепла", f"{светр} ?"),
+                товар("туфлі", f"shoes | kind {взуття} {'ankle' if смуга == 'frost' else 'foot'}")]
+        речі += [товар(ід, f"outer layer | {рядки} | closure front single-breasted") for ід, рядки in верхні]
         факти = {"смуга_погоди": Факт(смуга, "форма")}
         if названа:
             факти["названі_речі"] = (НазванаРіч(названа, назва=названа, її_річ=False),)

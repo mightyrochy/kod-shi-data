@@ -1,7 +1,6 @@
 """A partial mention of a wardrobe item must not erase its richer observations."""
 import unittest
 
-from ядро.item_record import encode
 from ядро import знання as knowledge, ситуація as situation
 from ядро.питання_речі import РЕДАКЦІЯ
 from ядро.поняття import НазванаРіч as Named, Ситуація as Scenario
@@ -13,7 +12,7 @@ FLORAL = "pattern what floral; size small; contrast sharp; where all over"
 
 def her_photo(*lines):
     photo = {"ід": "f1", "фото": "f1", "слот": "сукня", "закріплена": True,
-             "мітки_речі": encode({"місце": "сукня", "опис": DESCRIPTION, "код": {"kind": "dress"}}),
+             "опис": DESCRIPTION,
              "запис": {"редакція": РЕДАКЦІЯ, "рядки": "\n".join(("place dress | kind dress", *lines))}}
     return situation.речі_з_фото(Scenario(1, {}), [photo], None)
 

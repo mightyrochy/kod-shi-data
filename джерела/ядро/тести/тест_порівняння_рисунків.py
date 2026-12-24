@@ -1,27 +1,47 @@
 """Перевірка входу для порівняння принтів на записах пари та контрольних змінах окремих полів."""
-from dataclasses import replace
 from unittest import TestCase
 
-from ядро import поверхні, рисунок, річ
-from ядро.поняття import НЕ_ПЕВНИЙ, Факт
+from ядро import поверхні, рисунок
 from ядро.порівняння_рисунків import вхід, зіставити
-from ядро.тести.записи_проб import місце_слота, річ_запису
-from ядро.тести.тест_пара_рисунків import _записи
+from ядро.тести.записи_проб import барва, місце_слота, річ_запису
+
+_БАРВИ_СУКНІ = барва("black") + барва("white", "pattern", "noticeable") + барва("medium_gray", "pattern", "small")
+_БАРВИ_ЖИЛЕТА = (барва("moderate_brown") + барва("light_grayish_brown", "pattern", "noticeable")
+                  + барва("dark_grayish_red", "pattern", "small") + барва("white", "pattern", "small"))
 
 
-def _зміна(запис, **поля):
-    """Змінює ознаки одного мотиву для контролю, залишаючи решту фікстури як є."""
-    факт = запис.код["print"]
-    мотив, = факт.значення
-    return replace(запис, код=dict(запис.код, print=replace(факт, значення=(dict(мотив, **поля),))))
+def _сукня(розмір="small", де="all over"):
+    """Твідова сукня в дрібну різку клітинку."""
+    return річ_запису(f"place dress | kind sundress | material tweed; where outside | surface looped\n"
+                      f"pattern what check; size {розмір}; contrast sharp; lines straight; where {де}\n{_БАРВИ_СУКНІ}", "сукня")
+
+
+def _жилет(розмір="small", де="all over", поверхня="smooth", барви=_БАРВИ_ЖИЛЕТА):
+    """Гладкий жилет у дрібну клітинку."""
+    return річ_запису(f"place outer layer | kind vest | surface {поверхня}\n"
+                      f"pattern what check; size {розмір}; contrast medium; lines straight; where {де}\n{барви}", "жилет")
+
+
+def _комплект(*рисунки):
+    """Комплект зі зведеним кольором і пунктами рисунка `рисунки`."""
+    return річ_запису("\n".join(("place set | kind matching set", *рисунки, барва("dark_grayish_green"))), "комплект")
+
+
+_СМУЖКА = "pattern what stripe; size barely visible; contrast medium; lines straight; direction lengthwise; where all over"
+
+
+def _шапка():
+    return річ_запису("place headwear | kind knit hat\n"
+                      "pattern what animal skin; size medium; contrast sharp; lines round; density dense; where all over\n"
+                      + барва("moderate_olive_green") + барва("dark_olive_green", "pattern", "noticeable")
+                      + барва("olive_black", "pattern", "small"), "шапка")
 
 
 class ПорівнянняРисунків(TestCase):
     """Видимість, виміри та роль рисунка в готовому образі."""
 
     def setUp(self):
-        """Читає ті самі записи, що й наскрізна перевірка суду."""
-        self.сукня, self.жилет, self.комплект, self.шапка = map(річ.читати, _записи())
+        self.сукня, self.жилет, self.комплект, self.шапка = _сукня(), _жилет(), _комплект(_СМУЖКА), _шапка()
         self.видно = {self.сукня.ід: {"visible_under_coat": "yes"}}
 
     def test_невідомо_чи_видно_і_сховано(self):
@@ -32,7 +52,7 @@ class ПорівнянняРисунків(TestCase):
         self.assertEqual(вхід(пара, сховано), (False, ()))
         розстебнуто = {self.жилет.ід: {"unbuttoned": "yes"}}
         self.assertEqual(вхід(пара, розстебнуто), вхід(пара, self.видно))
-        локальний = _зміна(self.сукня, placement="placed")
+        локальний = _сукня(де="one spot")
         self.assertEqual(вхід([локальний, self.жилет], розстебнуто), (None, ("видимість рисунка",)))
 
     def test_клітинка_на_різних_фактурах(self):
@@ -43,10 +63,10 @@ class ПорівнянняРисунків(TestCase):
 
     def test_зіставні_класи(self):
         """Споріднені мотиви: один клас чи рознесені — вхід є; сусідні, непевний і невідомий «≥ ×2» не доводять."""
-        for клас, досить in (("small", True), ("large", True), ("medium", False), ("невідомо", False),
-                             ({НЕ_ПЕВНИЙ: ["small", "large"]}, False)):
+        for клас, досить in (("small", True), ("large", True), ("medium", False), ("?", False),
+                             ("small / large", False)):
             with self.subTest(клас=клас):
-                брак = вхід([self.сукня, _зміна(self.жилет, scale=клас)], self.видно)[1]
+                брак = вхід([self.сукня, _жилет(розмір=клас)], self.видно)[1]
                 self.assertEqual("масштаб рисунка" in брак, not досить)
 
     def test_роль_у_готовому_образі(self):
@@ -57,7 +77,7 @@ class ПорівнянняРисунків(TestCase):
         тло = ("домінанта рисунків", "роль рисунка в образі")
         # Зведений колір комплекту не є барвою окремого мотиву.
         self.assertEqual(вхід([self.комплект, self.шапка]), (None, (тло[0], "колір рисунка", тло[1])))
-        self.assertEqual(вхід([_зміна(self.сукня, scale="micro"), self.шапка]),
+        self.assertEqual(вхід([_сукня("barely visible"), self.шапка]),
                          (None, (*тло, "спільна барва рисунків")))
 
     def test_можливий_другий_принт(self):
@@ -65,12 +85,8 @@ class ПорівнянняРисунків(TestCase):
         self.assertEqual(вхід([self.шапка]), (False, ()))
         self.assertEqual(вхід([], поза_каталогом=1), (False, ()))
         self.assertEqual(вхід([self.шапка], поза_каталогом=1), (None, ("візерунок",)))
-        дані = self.комплект.код
-        варіанти = Факт(НЕ_ПЕВНИЙ, "фото", межі=("none", дані["print"].значення))
-        непевний = replace(self.комплект, код=dict(дані, print=варіанти))
-        self.assertEqual(вхід([непевний, self.шапка]), (None, ("візерунок",)))
-        однотонний = replace(self.комплект, код=dict(дані, print=Факт("none", "фото")))
-        self.assertEqual(вхід([однотонний, self.шапка]), (False, ()))
+        self.assertEqual(вхід([_комплект(), self.шапка]), (None, ("візерунок",)))
+        self.assertEqual(вхід([_комплект("pattern none"), self.шапка]), (False, ()))
 
     def _суд(self, а, б, ролі=("lead", "support"), невідомих=0):
         from ядро import суд
@@ -86,7 +102,7 @@ class ПорівнянняРисунків(TestCase):
 
     def test_порівнює_мірки_навіть_коли_інший_вхід_відсутній(self):
         """Ті самі два записи з контролем тільки класу масштабу, ролі й невідомої третьої речі."""
-        а, б = self.сукня, _зміна(self.жилет, scale="large")
+        а, б = self.сукня, _жилет("large")
         пункт, заяви = self._суд(а, б)
         self.assertEqual(пункт, {"стан": "суджено", "результат": 0})
         for код in ("print_family_separated", "print_colour_echo"):
@@ -102,19 +118,18 @@ class ПорівнянняРисунків(TestCase):
         self.assertIn("print_colour_echo", заяви)
 
     def test_відіграє_роль_фактура_й_масштаб_разом(self):
-        а = _зміна(self.сукня, scale="small")
-        б = _зміна(self.жилет, scale="large")
+        а, б = self.сукня, _жилет("large")
         self.assertIn("print_family_separated", self._суд(а, б)[1])
-        б = replace(б, код=а.код | {"print": б.код["print"]}, поля=а.поля)
+        б = _жилет("large", поверхня="looped", барви=_БАРВИ_СУКНІ)
         self.assertNotIn("print_family_separated", self._суд(а, б)[1])
-        суміжний = _зміна(self.жилет, scale="medium")
+        суміжний = _жилет("medium")
         self.assertNotIn("print_family_separated", self._суд(а, суміжний)[1])
-        непевний = _зміна(self.жилет, scale={НЕ_ПЕВНИЙ: ["small", "large"]})
+        непевний = _жилет("small / large")
         self.assertNotIn("print_family_separated", self._суд(а, непевний)[1])
 
     def test_задум_не_підміняє_властивості_й_колір_ділянки(self):
-        а = _зміна(self.сукня, scale="micro")
-        б = _зміна(self.жилет, placement="border")
+        а = _сукня("barely visible")
+        б = _жилет(де="edge")
         пункт, заяви = self._суд(а, б, ("lead", "lead"))
         self.assertIn("колір рисунка", пункт["поле"])
         self.assertNotIn("print_colour_echo", заяви)
