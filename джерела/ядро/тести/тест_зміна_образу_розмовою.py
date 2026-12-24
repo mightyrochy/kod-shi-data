@@ -192,6 +192,16 @@ class ПроОбразУРозмові(unittest.TestCase):
                 self.assertIn("need is build", запити[1])
         self.assertEqual(len(self._хід({"item": "0·bag-1", "action": "add", "slot": "scarf"}, на_екрані=її)[-1]), 1)
 
+    def test_її_знімну_річ_розмова_знімає_а_не_міняє(self):
+        """«Зніми моє пальто» словами робить те саме, що дотик: річ сходить з цього образу; «інше замість нього» — нові."""
+        її = [НА_ЕКРАНІ[0], {**НА_ЕКРАНІ[1], "лише": "remove_or_new_looks"}]
+        *_, частини, запити = self._хід({"item": "0·trousers-1", "action": "remove"}, на_екрані=її)
+        self.assertEqual((частини["tool"]["args"]["action"], len(запити)), ("remove", 1))
+        self.assertIn("action remove takes it off", запити[0])
+        self.assertIn("need is build", self._хід({"item": "0·trousers-1"}, {"item": "0·bag-1"}, на_екрані=її)[-1][1])
+        сама = [НА_ЕКРАНІ[0], {**НА_ЕКРАНІ[1], "лише": "new_looks"}]
+        self.assertIn("or take it out", self._хід({"item": "0·bag-1"}, на_екрані=сама)[-1][0])
+
     def test_місця_нової_речі_ті_що_має_складання(self):
         for код in conversation_tools._НОВЕ_МІСЦЕ["enum"]:
             self.assertIn(протокол._одна_зміна({"прибрати": "а", "слот_нової": код})["слот_нової"], пул.СЛОТИ)

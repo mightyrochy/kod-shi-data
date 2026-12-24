@@ -147,6 +147,7 @@ class ЇїРечіВРозмові(unittest.TestCase):
                  {"поле_пошуку": поле})
             with self.subTest(поле=поле):
                 self.assertEqual(any("shop search page" in п for п in модель.тіла[1]["task"]["rules"]), поле)
+                self.assertEqual("Request find_item" in модель.тіла[0]["conversation"][-1].get("typed_into", ""), поле)
 
 
 class АргументБезПереліку(unittest.TestCase):
