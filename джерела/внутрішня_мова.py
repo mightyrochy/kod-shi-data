@@ -3142,8 +3142,9 @@ def _опис_keep_by():
                                         "eyes (item_side vs eyes)",
     "item_colour_toward_eye_class": "support: the item's lightness and saturation class (ISCC-NBS word) goes the "
                                     "way her eye class leads (light eyes: lighter, less saturated; deep eyes: "
-                                    "darker, more saturated); values eyes (light/deep), lightness and saturation "
-                                    "(toward/middle/away), eyes_source. A direction by class, never a verdict",
+                                    "darker, more saturated); values eyes (light/deep), lightness, saturation and "
+                                    "warmth (toward/middle/away; light eyes: cooler, deep eyes: warmer), eyes_source. "
+                                    "A direction by class, never a verdict",
     "item_colour_away_from_eye_class": "the item's lightness or saturation class goes against the way her eye "
                                        "class leads (light eyes: lighter, less saturated; deep eyes: darker, more "
                                        "saturated); values as in item_colour_toward_eye_class. A direction by "
@@ -3152,8 +3153,8 @@ def _опис_keep_by():
                                   "(lightness, chroma, family side; the numbers are a hint)",
     "item_colour_outside_her_palette_near_face": "the item's colour lies outside the windows of her practitioner "
                                                  "palette and the item sits at the neckline (values: slot, outside "
-                                                 "- lightness, chroma, tone), every possible shade of the recorded "
-                                                 "colour being outside the windows. The windows are a hint without "
+                                                 "- lightness, chroma, tone) even at the typical shade of its "
+                                                 "recorded main colour. The windows are a hint without "
                                                  "draping (K-PAL-01), not a verdict that it does not suit her",
     "item_colour_outside_her_palette_far_from_face": "support: the item's colour lies outside the windows of her "
                                                      "practitioner palette and the item sits far from the face "
