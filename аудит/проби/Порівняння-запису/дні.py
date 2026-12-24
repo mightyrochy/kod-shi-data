@@ -78,8 +78,8 @@ def з(нагода, щабель, місце=None, гілка=None, відмо�
     "ж5_співбесіда_без": з("job_interview", "smart", "job_interview", відмови={
         # Відмови сторони пишуть по-різному: схема розмови в деревах різна.
         "архів": [{"kind": "color_name", "value": "black"}, {"kind": "feature", "value": "heels"}],
-        "гілка": [{"kind": "item", "record": {"кольори.родина": ["чорний"]}},
-                  {"kind": "item", "record": {"взуття.підбор": ["танкетка", "стійкий", "вузький донизу", "шпилька"]}}]}),
+        "гілка": [{"kind": "item", "record": {"colours.family": ["black"]}},
+                  {"kind": "item", "record": {"shoe.heel": ["wedge", "block", "tapered", "stiletto"]}}]}),
     "ж1_весілля_гостя": з("wedding_guest", "smart", "wedding", "social"),
     "ж2_побачення_вечір": з("date", "neat", "restaurant_casual", "social"),
     "ж4_звичайний_день": з("walk", "everyday", "park"),
