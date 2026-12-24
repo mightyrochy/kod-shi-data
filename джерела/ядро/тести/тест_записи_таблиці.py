@@ -54,7 +54,7 @@ class ЗаписиТаблиці(unittest.TestCase):
 
     def test_зіпсований_рядок_лишає_без_запису_одну_річ(self):
         (ід, запис), (інший, _), *_ = _записи()
-        self._файл([json.dumps([ід, запис], ensure_ascii=False), '["обірвано', json.dumps([інший, {"рядки": "вид сукня"}])])
+        self._файл([json.dumps([ід, запис], ensure_ascii=False), '["обірвано', json.dumps([інший, {"рядки": "kind dress"}])])
         self.assertEqual(list(записи_таблиці.записи()), [ід])
         self.assertNotIn(записи_таблиці.ЗАПИС, записи_речей.вкласти([{"id": інший, "слот": "сукня"}])[0])
 

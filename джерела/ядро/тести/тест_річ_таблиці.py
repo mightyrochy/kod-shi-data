@@ -217,8 +217,8 @@ class Читання(unittest.TestCase):
         self.assertEqual(річ("photos show other item").вади, ())
 
     def test_відповідь_ділиться_на_речі(self):
-        self.assertEqual(розділити("=01\nмісце верх\nвид топ\n\n= 2\nмісце низ"),
-                         {"01": "місце верх\nвид топ", "2": "місце низ"})
+        self.assertEqual(розділити("=01\nplace top\nkind cami or bandeau\n\n= 2\nplace bottom"),
+                         {"01": "place top\nkind cami or bandeau", "2": "place bottom"})
 
 
 class СправжніЗаписи(unittest.TestCase):
