@@ -137,7 +137,8 @@ def _інтерес(д):
     if намір(*_СМІЛИВІ)(д, ()):
         return ("Give two sources of interest, one of them shape or register; the other may be texture, colour, "
                 "craft, an accessory or a gesture.")
-    решта = ("then shape or craft, before colour or print" if _тихий_день(д, ())
+    # Поруч T6-3.5B чи R-MUA-04 уже кажуть «simple shapes», «not one more accent»: прикраси й барви тут не радимо.
+    решта = ("then shape or craft, before colour or print" if будь(_тихий_день, _виразна, _помітний_макіяж)(д, ())
              else "then shape, palette colour, craft, accessory")
     return f"Give one thing worth looking at: texture first, smooth against raised, {решта}."
 

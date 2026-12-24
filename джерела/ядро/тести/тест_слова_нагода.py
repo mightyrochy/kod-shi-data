@@ -95,8 +95,8 @@ class СловаНагоди(unittest.TestCase):
         меланж, смуга = (_річ(f"bottom | kind skirt | pattern what {р}; where all over") for р in ("melange", "stripe"))
         люверси, шов = (_річ(f"bottom | kind skirt | relief flat\nd {що} at pocket, main: деталь")
                         for що in ("eyelets", "panel seam"))
-        for речі, є in (((верх, низ), True), ((верх, рубчик), False), ((верх, люверси), False), ((верх, шов), True), ((мереживо, низ), False), ((верх, меланж), True),
-                        ((верх, смуга), False), ((верх, низ, мереживо), True), ((_річ("shoes | kind flat ankle boots"),), False)):
+        for речі, є in (((верх, низ), True), ((верх, рубчик), False), ((верх, люверси), False), ((верх, шов), True),
+                        ((мереживо, низ), False), ((верх, меланж), True), ((верх, смуга), False), ((верх, низ, мереживо), True), ((_річ("shoes | kind flat ankle boots"),), False)):
             with self.subTest([р.ід for р in речі]):
                 self.assertEqual("K-INT-04" in _коди(_день(), *речі, вид="ремонт"), є)
         сміливий = _день(намір=(Факт("fashion_forward", "форма"),))
@@ -447,6 +447,13 @@ class СловаНагоди(unittest.TestCase):
             with self.subTest(назва):
                 self.assertNotIn("T6-3.5", _коди(д, *цікаві))
         self.assertIn("T6-3.5B", _коди(день("very_deep", "very_light")))
+        # Акцент уже вона чи її губи: K-INT-04 не просить поруч ані прикраси, ані барви.
+        for назва, д, з_прикрасою in (("звичайний", день("light"), True), ("контраст", день("very_deep", "very_light"), False),
+                                      ("губи", день("light", макіяж={"рівень": "bold"}), False)):
+            with self.subTest(назва):
+                слово, = [п["rule"] for п in слова_правил.для("складання", д, ПУЛ) if п["id"] == "K-INT-04"]
+                self.assertEqual("accessory" in слово, з_прикрасою)
+                self.assertEqual("before colour or print" in слово, not з_прикрасою)
         for назва, д in (("низький", день("light")), ("на межі", день("very_deep")), ("портрета нема", _день()),
                          ("сміливо", день("very_deep", "very_light", намір=(Факт("statement", "форма"),))),
                          ("траур", день("very_deep", "very_light", подія="mourning"))):
