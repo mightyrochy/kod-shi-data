@@ -1,8 +1,8 @@
 """Виклики черги запису (`черга_таблиці.py`): фото крамниці й модель за підпискою, `claude -p`.
 
 Фото — такі, на яких перевірено запис: сторона до 1000, без рівного порожнього тла довкола; річ на кадрі від цього не меншає.
-Одного хоста питаємо не частіше двох разів на секунду. Правила й питання йдуть системною частиною: наступний запит читає їх
-із пам'яті моделі, а не платить удруге.
+Одного хоста питаємо не частіше двох разів на секунду; обірване фото беремо ще раз. Правила й питання йдуть системною
+частиною: наступний запит читає їх із пам'яті моделі, а не платить удруге. `Лічильник` рахує витрачене й спиняє запис на межі запуску.
 """
 import base64
 import io
@@ -15,6 +15,8 @@ import time
 import urllib.error
 import urllib.request
 from collections import defaultdict
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from urllib.parse import quote, urlsplit
 
 МОДЕЛЬ, ЗУСИЛЛЯ = "sonnet", "low"  # ними зроблено проби таблиці (#6704, `ПРОБА.md`, кроки 12–14)
@@ -34,6 +36,45 @@ class ФотоНеВідкрилось(Exception):
     """Крамниця цього фото більше не віддає: річ чекає нових адрес."""
 
 
+@dataclass
+class Лічильник:
+    """Витрачене за відповідями самої моделі. Межі запуску: `хвилин` і `тиждень` — частка тижневого ліміту підписки, спільного з
+    рештою сесій. На межі `КрокСпинився` настає перед наступним запитом, тож оплачене не губиться."""
+    хвилин: float | None = None
+    тиждень: float | None = None
+    запитів: int = 0
+    доларів: float = 0.0
+    частка: float | None = None
+    за_гроші: bool = False
+    _початок: float = field(default_factory=time.monotonic)
+    _замок: object = field(default_factory=threading.Lock)
+
+    def минуло(self):
+        return (time.monotonic() - self._початок) / 60
+
+    def додати(self, долари, частка, за_гроші):
+        with self._замок:
+            self.запитів += 1
+            self.доларів += долари
+            self.частка = self.частка if частка is None else частка
+            self.за_гроші |= за_гроші
+
+    def перевірити(self):
+        if self.за_гроші:
+            raise КрокСпинився("підписку вичерпано, далі запис коштував би грошей")
+        if self.хвилин is not None and self.минуло() >= self.хвилин:
+            raise КрокСпинився(f"минуло {self.хвилин:g} хв, відведених на запуск")
+        if None not in (self.тиждень, self.частка) and self.частка >= self.тиждень:
+            raise КрокСпинився(f"тижневого ліміту використано {self.частка:.0%}, межа запуску — {self.тиждень:.0%}")
+
+    def __str__(self):
+        частка = "" if self.частка is None else f"; тижневого ліміту використано {self.частка:.0%}"
+        return f"запитів {self.запитів}, {self.доларів:.2f} $ за цінником, {self.минуло():.0f} хв{частка}"
+
+
+ЛІЧИЛЬНИК = Лічильник()
+
+
 def _почекати(хост):
     with _МЕЖА:
         коли = max(time.monotonic(), _НАСТУПНИЙ[хост])
@@ -42,7 +83,14 @@ def _почекати(хост):
 
 
 def завантажити(адреса):
-    """Знімок крамниці → блок зображення. Крамниця його більше не має — `ФотоНеВідкрилось`; інший збій — OSError."""
+    """Знімок крамниці → блок зображення. Крамниця його більше не має — `ФотоНеВідкрилось`; інший збій, і вдруге теж, — OSError."""
+    try:
+        return _завантажити(адреса)
+    except OSError:
+        return _завантажити(адреса)
+
+
+def _завантажити(адреса):
     from PIL import Image
 
     _почекати(urlsplit(адреса).hostname)
@@ -52,7 +100,7 @@ def завантажити(адреса):
         with urllib.request.urlopen(запит, timeout=60) as відповідь:
             байти = відповідь.read()
     except urllib.error.HTTPError as збій:
-        if збій.code in (404, 410):
+        if збій.code in (404, 410):  # 403 і 429 крамниця дає й тоді, коли на час закрилась: це збій, а не зникле фото
             raise ФотоНеВідкрилось(адреса) from збій
         raise
     return блок(Image.open(io.BytesIO(байти)))
@@ -108,6 +156,7 @@ def _порожніх(смуги):
 
 def спитати(стала, блоки):
     """Один виклик `claude -p` → текст відповіді."""
+    ЛІЧИЛЬНИК.перевірити()
     репліка = json.dumps({"type": "user", "message": {"role": "user", "content": блоки}}) + "\n"
     # Порожня тека: інакше модель дістала б ще й правила репозиторію.
     with tempfile.TemporaryDirectory() as тека, tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".txt") as правила:
@@ -127,18 +176,22 @@ def спитати(стала, блоки):
 
 def відповідь_моделі(потік, помилки=""):
     """Рядки `stream-json` → текст відповіді. Ліміт чи відмова входу — `КрокСпинився`, інший збій — OSError."""
-    підсумок, ліміт = None, False
+    підсумок, ліміт, частка = None, {}, None
     for рядок in потік.splitlines():
         if not рядок.startswith("{"):
             continue
         подія = json.loads(рядок)
         if подія.get("type") == "rate_limit_event":
-            ліміт = (подія.get("rate_limit_info") or {}).get("status") == "rejected"
+            ліміт = подія.get("rate_limit_info") or {}
+            частка = ((ліміт.get("unifiedWindows") or {}).get("seven_day") or {}).get("utilization", частка)
         elif подія.get("type") == "result":
             підсумок = подія
+    ЛІЧИЛЬНИК.додати((підсумок or {}).get("total_cost_usd") or 0, частка, bool(ліміт.get("isUsingOverage")))
     if підсумок is not None and not підсумок.get("is_error"):
         return підсумок["result"]
     текст = str((підсумок or {}).get("result") or помилки or потік)[-300:]
-    if ліміт or (підсумок or {}).get("api_error_status") in (401, 403, 429):
-        raise КрокСпинився(текст)
+    if ліміт.get("status") == "rejected" or (підсумок or {}).get("api_error_status") in (401, 403, 429):
+        знову = ліміт.get("resetsAt")
+        коли = f"; ліміт відновиться {datetime.fromtimestamp(знову, timezone.utc):%d.%m %H:%M} UTC" if знову else ""
+        raise КрокСпинився(текст + коли)
     raise OSError(f"модель не відповіла: {текст}")
