@@ -2,18 +2,23 @@
 
 Розбір фіду (R-FEED-01…05, R-FP-05), запис речі (R-FP-02, R-FP-03, K-CUT-00, R-PRN-09a) і добір
 (Т9-6). Тести розбору читають фікстуру YML, записані на диск у тимчасовий файл."""
+import gzip
+import json
 import os
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from pathlib import Path
 from unittest.mock import patch
 
 import фід_розбір as фід
+import фід_слот
 import чистка_каталогу
-from ядро import покриття_запису, пул, річ, ситуація
+from ядро import записи_речей, картка_речі, покриття_запису, пул, річ, ситуація
 from ядро.записи_речей import військові_знаки
 from ядро.поняття import НЕВІДОМО, Факт
 from ядро.тести.записи_проб import збережений
+from ядро.тести.картки import відповідь
 from ядро.тести.тест_н2 import _запис
 
 _ФІД = """<yml_catalog><shop>
@@ -199,6 +204,35 @@ class ЗаписРечі(unittest.TestCase):
         self.assertTrue(військові_знаки({"print": {"motif": "military_issue"}}))
         self.assertTrue(військові_знаки({"details": [{"what": "military_insignia"}]}))
         self.assertFalse(військові_знаки({"print": {"motif": "camouflage"}}))
+
+
+class НевідомийВид(unittest.TestCase):
+    def test_річ_без_виду_в_назві_іде_в_базу_без_місця_а_чоловіче_дитяче_й_не_одяг_ні(self):
+        def офер(назва, стать=None):
+            о = {"id": назва, "назва": назва, "категорія": "без розділу", "параметри": {"стать": стать} if стать else {}}
+            return {**о, "запис_речі": фід.побудувати_запис_речі(о)}
+        по_слотах, без_слота = фід_слот.розкласти_по_слотах(
+            [офер("Сліпони Vero"), офер("Сукня Vero"), офер("Сліпони Marco", "чоловіче"), офер("Сліпони Lina", "дитяче"),
+             офер("Чохол для одягу")])
+        self.assertEqual({місце: [о["id"] for о in речі] for місце, речі in по_слотах.items()},
+                         {"інше": ["Сліпони Vero"], "сукня": ["Сукня Vero"]})
+        self.assertEqual(без_слота, {"без розділу": 3})
+        рядок = {"id": "Сліпони Vero", "слот": "інше"}
+        self.assertEqual(записи_речей.вкласти([рядок], {})[0]["без_показу"], записи_речей.БЕЗ_ЗАПИСУ)
+        взуття = картка_речі.прочитати({"items": [відповідь("shoes", "loafers")]})
+        запис = картка_речі.запис("Black slip-on loafers.", взуття)
+        вкладений = записи_речей.вкласти([рядок], {"Сліпони Vero": запис})[0]
+        self.assertEqual((вкладений["слот"], вкладений.get("без_показу")), ("взуття", None))
+
+    def test_каталог_читає_решту_архіву_повз_зіпсований_рядок(self):
+        запис = картка_речі.запис("A green dress.", картка_речі.прочитати({"items": [відповідь("dress", "dress", "green")]}))
+        цілі = [json.dumps([ід, запис], ensure_ascii=False, separators=(",", ":")) for ід in "ваг"]
+        with tempfile.TemporaryDirectory() as тека:
+            файл = Path(тека) / "записи.jsonl.gz"
+            for збитий in ('["б",{"код"', '["б",{"код":[]}]', '["б",{"код":{"parts":["сукня"]}}]', '["б"]', "7"):
+                with self.subTest(збитий=збитий), patch.multiple(записи_речей, ФАЙЛ=файл, _ЗАПИСИ=None):
+                    файл.write_bytes(gzip.compress("\n".join([цілі[0], збитий, *цілі[1:]]).encode()))
+                    self.assertEqual(set(записи_речей.записи()), set("ваг"))
 
 
 class ФільтрПередРанжуванням(unittest.TestCase):
