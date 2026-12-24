@@ -26,8 +26,8 @@ class ФормаТканиниКартки(unittest.TestCase):
     def test_певна_форма_тканини_поруч_із_кроєм_і_в_реченні(self):
         річ_запису = self._прочитати()
         опис = запит._річ_для_опису(річ_запису)
-        self.assertEqual(опис.get("structure"), {"value": "soft", "source": "фото"})
-        self.assertEqual(опис.get("drape"), {"value": "fluid", "source": "фото"})
+        self.assertEqual(опис.get("structure"), {"value": "soft", "source": "photo"})
+        self.assertEqual(опис.get("drape"), {"value": "fluid", "source": "photo"})
 
         склад, межа, номер = self._межа(річ_запису)
         факт = межа.факти[номер]
@@ -54,7 +54,7 @@ class ФормаТканиниКартки(unittest.TestCase):
         опис = запит._річ_для_опису(річ_запису)
         self.assertNotIn("structure", опис)
         self.assertEqual(опис.get("drape"),
-                         {"value": "uncertain", "source": "крамниця", "range": ("fluid", "medium")})
+                         {"value": "uncertain", "source": "shop", "range": ("fluid", "medium")})
         _, межа, номер = self._межа(річ_запису)
         факт = межа.факти[номер]
         self.assertNotIn("structure", факт)

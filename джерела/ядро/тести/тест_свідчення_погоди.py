@@ -30,5 +30,20 @@ class МіркиТекстуКартки(unittest.TestCase):
         товар, = записи_речей.вкласти([{"id": "1", "слот": "сукня", "фото_ід": "1", "мірки_крамниці": мірки}],
                                       {"1": сукня})
         рядок = запит._рядок(1, річ.читати(json.loads(json.dumps(товар))), {"за": None})
-        self.assertEqual(рядок["shop"], "garment length (Довжина виробу) 120 ±3 cm from шийний_хребець; "
-                                        "Довжина рукава від горловини 63 cm from горловина")
+        self.assertEqual(рядок["shop"], "garment length 120 ±3 cm; "
+                                        "sleeve length from the neckline 63 cm")
+
+    def test_назва_крамниці_яку_переклад_не_знає_не_йде_а_мірка_лишається(self):
+        мірки = {"ширина": {"value": 26, "unit": "cm", "source": "крамниця", "name": "Ширина лоскута"},
+                 "посадка_пояса": {"value": "висока", "unit": "class", "source": "крамниця"},
+                 "таблиця_мірок": {"source": "крамниця", "джерело": "таблиця",
+                                   "columns": [["Розмір", "size"], ["Груди, см (A)", "cm"], ["Мірка лоскута", "cm"]],
+                                   "rows": [["S", 88, 30]]}}
+        товар, = записи_речей.вкласти([{"id": "1", "слот": "сукня", "фото_ід": "1", "мірки_крамниці": мірки}],
+                                      {"1": {"місце": "сукня", "код": {"kind": "dress"}, "опис": "Long black dress."}})
+        річ_ = річ.читати(json.loads(json.dumps(товар)))
+        self.assertEqual(запит._слова_крамниці(річ_), "width 26 cm; waist rise high")
+        опис = запит.мірки_для_опису(річ_)
+        self.assertEqual(опис["size_chart"], {"source": "shop", "rows": [["S", 88, 30]],
+                                              "columns": [["size", "size"], ["bust (A)", "cm"], ["Мірка лоскута", "cm"]]})
+        self.assertEqual(опис["shop_measurements"]["width"], {"value": 26, "unit": "cm", "source": "shop"})

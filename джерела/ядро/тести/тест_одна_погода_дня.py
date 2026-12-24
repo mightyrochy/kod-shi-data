@@ -144,13 +144,13 @@ class НормаМісяця(TestCase):
         self.assertEqual(запит._день(день)["weather_band"], "unknown")
         self.assertEqual(під_день.день(день).погода, "невідомо")
         надворі = _з_її_словом("2026-12-17", етапи=(Етап("надворі", надворі=True),))
-        self.assertEqual(запит._день(надворі)["weather_band"], {"value": "frost", "source": "дата"})
+        self.assertEqual(запит._день(надворі)["weather_band"], {"value": "frost", "source": "date"})
 
     def test_непідтверджена_дорога_надворі_вважається_надвірною(self):
         """Чи буде вона надворі — невідомо: беремо, що буде (паспорт `Е2-смуга-погоди`, п.11)."""
         день = ситуація.порожня("2026-12-17")
         self.assertEqual(під_день.день(день).погода, "frost")
-        self.assertEqual(запит._день(день)["weather_band"], {"value": "frost", "source": "дата"})
+        self.assertEqual(запит._день(день)["weather_band"], {"value": "frost", "source": "date"})
 
     def test_розмова_знає_на_яку_погоду_складено_образи(self):
         """18049: погоди вона не назвала, образи складено на грудневий мороз. На «буде холодно» модель, що цього не
@@ -229,7 +229,7 @@ class ОднаПогодаВПулі(TestCase):
         for назва, (дані, *_) in self.сцени.items():
             with self.subTest(сцена=назва):
                 тіло = тіло_запиту(дані)
-                self.assertEqual(тіло["day"]["weather_band"], {"value": "frost", "source": "дата"})
+                self.assertEqual(тіло["day"]["weather_band"], {"value": "frost", "source": "date"})
                 self.assertEqual(тіло["day"]["weather_band_range"], "-8 to below 2 C")
                 self.assertNotIn("kind_coverage", тіло)
                 self.assertNotIn("weather_bands", json.dumps(тіло, ensure_ascii=False))

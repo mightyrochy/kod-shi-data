@@ -37,7 +37,7 @@ class Свідчення(unittest.TestCase):
                                              "source": "крамниця", "unit": "cm", "джерело": "параметр"})
         self.assertEqual(мірки["платформа"]["value"], 2)
         self.assertCountEqual(запит._слова_крамниці(товар).split("; "),
-                              ["устілка 23 (36), 23.5 (37) cm", "платформа 2 cm"])
+                              ["insole length 23 (36), 23.5 (37) cm", "platform height 2 cm"])
 
     def test_кілька_значень_без_привязки_до_розміру(self):
         числа = [23, 23.5, 25.5]
@@ -47,7 +47,7 @@ class Свідчення(unittest.TestCase):
         товар = _товар("взуття", рядки, [[2], [3], [4]], {"устілка": фіду})
         self.assertEqual(_мірки(товар)["устілка"], {"values": числа, "value": [23, 25.5],
                                                    "source": "крамниця", "unit": "cm", "джерело": "параметр"})
-        self.assertEqual(запит._слова_крамниці(товар), "устілка 23, 23.5, 25.5 cm")
+        self.assertEqual(запит._слова_крамниці(товар), "insole length 23, 23.5, 25.5 cm")
 
     def test_сумка_лише_підтверджені_рядки(self):
         рядки = [{"what": "depth", "value": 7, "to_value": 9}, {"what": "width", "value": 25},
@@ -56,7 +56,7 @@ class Свідчення(unittest.TestCase):
         товар = _товар("сумка", рядки, [[3], [4]], {"ширина": ширина})
         self.assertEqual(_мірки(товар), {"глибина": {"value": [7, 9], "source": "крамниця", "unit": "cm", "джерело": "параметр"},
                                          "ширина": ширина})
-        self.assertCountEqual(запит._слова_крамниці(товар).split("; "), ["глибина 7–9 cm", "ширина 26 cm"])
+        self.assertCountEqual(запит._слова_крамниці(товар).split("; "), ["depth 7–9 cm", "width 26 cm"])
 
     def test_непевні_рядки_не_стають_заявою_крамниці(self):
         рядки = [{"what": "insole_length", "value": 23, "size": "36"},

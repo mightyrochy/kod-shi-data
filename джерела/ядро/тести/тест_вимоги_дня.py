@@ -60,7 +60,7 @@ class ПогодаДняЗаПороюРоку(TestCase):
         from ядро import запит, ситуація
 
         день = запит._день(ситуація.порожня("2026-12-14"))
-        self.assertEqual(день["weather_band"], {"value": "frost", "source": "дата"})
+        self.assertEqual(день["weather_band"], {"value": "frost", "source": "date"})
         self.assertEqual(день["weather_band_range"], "-8 to below 2 C")
         self.assertNotIn("weather_band", день["unknown"])
         # її слово про погоду — сильніше за дату
