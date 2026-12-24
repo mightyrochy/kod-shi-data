@@ -12,8 +12,11 @@
 
   const recorded=p=>!!p.запис?.рядки;
   const waits=p=>link.own(p)&&!recorded(p);
+  const nameless=p=>!!p.unsaid?.includes('name');
+  // Ні назви від неї, ні речі на фото — сказати ще нема чого.
+  const blank=p=>nameless(p)&&(!!p.photoUnseen||!recorded(p));
   // Чи є що сказати про річ, яку вона назвала: запис, старий запис або хоч місце й барва, коли описати її не вийшло.
-  const known=p=>recorded(p)||!!p.мітки_речі||!!p.recordTry;
+  const known=p=>!blank(p)&&(recorded(p)||!!p.мітки_речі||!!p.recordTry);
   /* Запис для ядра. Стара річ чекає нового опису й сама в добір не йде; не вийшло описати (`record_failed`) — ядро бере
      відоме зі старого запису, і річ не зависає (`річ_гардероба.для_добору`). */
   const row=p=>recorded(p)?{record:p.запис}:known(p)?{record:p.мітки_речі||{},...(p.recordTry?{record_failed:true}:{})}:{};
@@ -26,23 +29,23 @@
     return work();
   }
   async function record(profile,p){
-    const data=photoOf(p).split(',')[1],words=[p.slotLabel,p.hue].filter(Boolean).join(', ');
-    const thing={ід:p.id,назва:p.name,...(words?{слова:words}:{}),фото:data?['ф1']:[]};
+    const data=photoOf(p).split(',')[1],words=[p.slotLabel,p.said?.colour||p.hue].filter(Boolean).join(', ');
+    const thing={ід:p.id,...(nameless(p)?{}:{назва:p.name}),...(words?{слова:words}:{}),фото:data?['ф1']:[]};
     const answer=await записатиРечіП([thing],data?{ф1:{тип:'image/jpeg',дані:data}}:{}),written=answer.записи[p.id];
     if(!written?.рядки)throw Error('own_item: no record');
     const unseen=!!answer.не_видно?.includes(p.id);
-    await save(profile,p.id,it=>{it.запис=written;delete it.recordTry;if(unseen)it.photoUnseen=true;else delete it.photoUnseen;});
+    await save(profile,p.id,(it,d)=>{link.named(d,it,answer.назви?.[p.id],answer.місця?.[p.id]);it.запис=written;delete it.recordTry;if(unseen)it.photoUnseen=true;else delete it.photoUnseen;});
   }
   const save=(profile,id,edit)=>link.write(profile,d=>{
-    const it=d.closet.find(p=>p.id===id);
+    const it=link.things(d).find(p=>p.id===id);
     if(!it||!waits(it))return false;
-    edit(it);
+    edit(it,d);
   });
   const due=p=>!(p.recordTry?.after>Date.now());
   function later(ms){clearTimeout(timer);timer=setTimeout(wake,Math.min(ms,PAUSES.at(-1)));}
   async function drain(profile){
     while(profile===link.profile()){
-      const d=await link.read(profile),queue=d.describeNotice?d.closet.filter(waits):[];
+      const d=await link.read(profile),queue=d.describeNotice?link.things(d).filter(waits):[];
       if(!queue.length)return;
       if(!link.ready()){resting=true;later(REST);return;}
       const p=queue.find(due);
@@ -68,7 +71,7 @@
       while(again){
         again=false;
         const profile=link.profile(),d=await link.read(profile);
-        if(d.describeNotice&&d.closet.some(waits))await exclusive(profile,()=>drain(profile));
+        if(d.describeNotice&&link.things(d).some(waits))await exclusive(profile,()=>drain(profile));
       }
     }catch(err){console.warn('own record · queue · '+(err?.message||err));}
     finally{running=false;link.show();}

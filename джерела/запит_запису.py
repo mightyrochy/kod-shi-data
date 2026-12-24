@@ -31,6 +31,10 @@ _РОЗДІЛИТИ = "\n\n"
 
 _ЇЇ_РІЧ = ("This item is from the woman's own wardrobe: there are no shop's words, she named it herself. If her photos do not "
            "show it, say so in the `photos show` line, then write what her words say about the item or directly imply.")
+_ЇЇ_РІЧ_БЕЗ_НАЗВИ = (
+    "This item is from the woman's own wardrobe: there are no shop's words, and she gave it no name. It is the thing the "
+    "photo was taken for. If she is wearing a whole outfit, it is the garment that takes up most of the photo; record only "
+    "that one. If the photo shows no thing to wear, say so in the `photos show` line.")
 _БЕЗ_ФОТО = "There are no photos. Write what the words say about the item or directly imply, and \"?\" for the other questions."
 
 
@@ -41,7 +45,7 @@ class ПравилаЗмінились(ValueError):
 @dataclass(frozen=True)
 class Річ:
     """Що модель дістає про річ. `кадри` — блоки зображень виклику; `слова` — що каже крамниця, а про річ гардероба
-    (`її`) — жінка. `кольори` — товар, чиї фото всіх кольорів лежать разом: слова крамниці про кожен."""
+    (`її`) — жінка; назви вона може й не дати. `кольори` — товар, чиї фото всіх кольорів лежать разом: слова крамниці про кожен."""
     номер: str
     назва: str
     кадри: tuple
@@ -92,7 +96,7 @@ def підписані(кадри, чиї=""):
 
 def _про_річ(річ, ще=""):
     """Слова про річ і її фото. Чого не сказано, того рядка нема."""
-    рядки = [f"{річ.звати}. {річ.назва}", річ.її and _ЇЇ_РІЧ,
+    рядки = [f"{річ.звати}. {річ.назва}".rstrip(), річ.її and (_ЇЇ_РІЧ if річ.назва else _ЇЇ_РІЧ_БЕЗ_НАЗВИ),
              річ.кольори and f"Colours of the product: {json.dumps(річ.кольори, ensure_ascii=False)}",
              річ.слова and ("Her words: " if річ.її else "The shop's words: ") + річ.слова,
              річ.параметри and f"Parameters: {json.dumps(річ.параметри, ensure_ascii=False)}", ще,

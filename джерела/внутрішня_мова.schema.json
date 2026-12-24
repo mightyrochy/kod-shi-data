@@ -6443,6 +6443,22 @@
             ]
            },
            "description": "every sign of wear the thing has now, with those already in her_things; [] when none is left"
+          },
+          "colour": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 45,
+           "description": "the true colour of the thing itself, in her word: Ukrainian, masculine («темно-синій»)"
+          },
+          "record": {
+           "type": "object",
+           "description": "what else she says the thing really is, only the keys she corrects; colour is not here"
+          },
+          "name": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 110,
+           "description": "the name in her_things put right, only when it says what she corrects («Чорні штани» → «Темно-сині штани»)"
           }
          }
         }
@@ -6658,6 +6674,10 @@
          {
           "const": "palette_accent_next_family",
           "description": "the accent does not repeat her eyes: on this base their colour would not stand out, or her eyes are grey and a grey neutral repeats them. It is the nearest colour family that does stand out, measured from the feature in values.feature, within the colours that suit her"
+         },
+         {
+          "const": "palette_accent_away_from_face",
+          "description": "the accent is not among the colours that suit her face best: she wears it farther from the face"
          },
          {
           "const": "palette_accent_her_word",

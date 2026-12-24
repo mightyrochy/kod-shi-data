@@ -144,28 +144,46 @@ window.createMirrorPair = function(R) {
   // Чи чекає образ свіжої пачки на самочинну примірку. «Нема фото» спробою не є: доки фото нема, про це каже стан
   // примірки, а коли фото з'явилось (змінився слот) — образ приміряється сам.
   const awaitsFitting=(card,index)=>{
-    const {іде,код}=показПриміркиП(index);
+    const {іде,код}=показПриміркиП(index),state=показПриміркиП_стан(card),attempt=fittingAttempts.get(card);
+    // Почала примірку сама — самочинної для цього складу вже не треба.
+    const tried=attempt?.речі===card.речі||state.речі===card.речі;
     return automaticFittingCard(card)&&!кадрПоказуП(card)&&!іде&&код!=='нема_фото'&&
-      (fittingAttempts.get(card)?.речі!==card.речі||показПриміркиП_стан(card).код==='нема_фото'&&fittingAttempts.get(card).фото!==ЗМІНА_ФОТО_П);
+      (!tried||state.код==='нема_фото'&&attempt?.фото!==ЗМІНА_ФОТО_П);
   };
+  // Образ, який вона змінила, приміряється сам — хоч би звідки його відкрито. Міняє кілька речей підряд — примірка одна,
+  // після останньої: чекаємо, доки йде заміна, відкрита річ і ще трохи після них.
+  const FITTING_PAUSE=5000;
+  let pauseTimer=0,sheetClosed=0;
+  node('mirror-sheet').addEventListener('close',()=>{sheetClosed=Date.now();R.refresh();});
+  const fitsItself=card=>!testing&&(freshLooks()||СКЛАД_ЗМІНЕНО_П.has(card));
+  function stillChanging(card,index){
+    const changed=СКЛАД_ЗМІНЕНО_П.get(card);
+    if(показЗаміниП(index).іде)return true;
+    if(!changed)return false;
+    if(node('mirror-sheet').open)return true;
+    const left=Math.max(changed,sheetClosed)+FITTING_PAUSE-Date.now();
+    if(left<=0)return false;
+    clearTimeout(pauseTimer);pauseTimer=setTimeout(()=>R.refresh(),left);
+    return true;
+  }
   function waitView(){
     const s=зрізЗбиранняП(),failed=s.готово&&!s.успіх;
     const target=node('mirror-making');if(!target)return;
     place(target,failed?'<div class="pair-making-art">'+M.error()+'</div>':'<div class="pair-making-art" data-reveal-art aria-label="Збираю образ"></div>');
   }
-  // Свіжий збір приміряє лише відкриту картку, кожен її склад — один раз; збережені записи й сліпий перегляд — без автозапуску.
+  // Сама приміряється лише відкрита картка, кожен її склад — один раз: зі свіжого збору або змінена. Збережений запис, якого
+  // вона не міняла, і сліпий перегляд — без автозапуску.
   function advance(mode,extra){
     const s=зрізЗбиранняП();
     if(mode==='очікування'&&s.є&&!s.готово){
       pendingBuild=Number(s.почато)||Date.now();buildStarted=pendingBuild;freshPack=null;
     }
-    if(mode==='образи'&&!extra&&freshLooks()){
-      const pack=typeof П!=='undefined'?П:null;
-      const index=Number(Екран.стан.образ?.поз||0);
-      const card=pack?.картки?.[index];
+    const pack=mode==='образи'&&!extra&&typeof П!=='undefined'?П:null;
+    const index=Number(Екран.стан.образ?.поз||0),card=pack?.картки?.[index];
+    if(mode==='образи'&&!extra&&(freshLooks()||card&&fitsItself(card))){
       if(automaticFittingCard(card)){
-        freshPack=pack;freshProfile=АКТИВНИЙ;pendingBuild=null;
-        if(awaitsFitting(card,index)){
+        if(freshLooks()){freshPack=pack;freshProfile=АКТИВНИЙ;pendingBuild=null;}
+        if(awaitsFitting(card,index)&&!stillChanging(card,index)){
           buildingCards.add(card);fittingAttempts.set(card,{речі:card.речі,фото:ЗМІНА_ФОТО_П});void приміряти(index,{автоматично:true});
         }
       }
@@ -269,7 +287,7 @@ window.createMirrorPair = function(R) {
     const off=testing?[]:знятоЗОбразуП(c);
     off.forEach(({річ:p,місце},j)=>tiles.splice(місце,0,'<button type="button" class="pair-off" data-ux="pair-undo" data-value="'+i+'" aria-label="Повернути · '+e(p.назва||'Річ')+'">'+(безФото(p)?'':'<div>'+pieceImage(pieces.length+j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span><small class="pair-work">знято · повернути</small></button>'));
     const fitState=показПриміркиП(i);
-    const fitting=fitState.іде||(freshLooks()&&!fitted&&awaitsFitting(c,i));
+    const fitting=fitState.іде||(fitsItself(c)&&!fitted&&awaitsFitting(c,i)&&!stillChanging(c,i));
     if(fitting)buildingCards.add(c);
     const picture=fittingPicture(c,i,fitted,fitting,fitState,target._card===c);
     const colors=pieces.map(x=>tone(x.hex)).filter(Boolean),worn=!!window.Rack?.nativeWorn(key);
