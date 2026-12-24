@@ -78,7 +78,7 @@ class СловаПравил(unittest.TestCase):
             with self.subTest(с.код):
                 if not callable(с.текст):
                     self._англійське_й_коротке(с.код, с.текст)
-                self.assertTrue(set(с.запити) <= {"складання", "ремонт", "вибір", "опис", "відбір", "розмова"})
+                self.assertTrue(set(с.запити) <= {"складання", "ремонт", "вибір", "опис", "відбір", "розмова", "розмова-результат"})
                 self.assertIsInstance(с.коли(self.мороз, ()), bool)
         for п in слова_правил.ПОЗНАЧКИ:
             with self.subTest(п.код):

@@ -320,7 +320,7 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
     Слово("K-OUT-08", "Belt this coat looser over a thick jumper, drawn in over a thin one.", усі(_ХОЛОД, _шар(_тримає_пояс)), (РЕМОНТ, ОПИС)),
     # K-OUT-43 до розміру (K-OUT-42, `розмова`): довжину кравець лише забирає.
     Слово("K-OUT-43", "Unsure of a coat's or sleeve's length: the longer one, since it can be shortened but hardly lengthened "
-          "(not a puffer, fur or shearling).", запити=(РОЗМОВА,), теми=("size_fit",)),
+          "(not a puffer, fur or shearling).", запити=(РОЗМОВА,)),
     Слово("K-MEN-02", "If this blazer looks short, its high button and short lapels are one fault, not three.",
           _шар(_короткий_жакет), (РЕМОНТ, ВИБІР, ОПИС)),
     Слово("K-MEN-02.casual", "On this casual cloth a stiff, sharp-shouldered build looks borrowed: prefer a softer blazer.", _шар(_буденний_жакет), (РЕМОНТ, ВИБІР)),

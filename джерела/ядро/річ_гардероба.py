@@ -132,7 +132,7 @@ def _прочитати(рядок, каталожний):
         raise Непрочитна("record_unreadable") from збій
     if річ.слот not in СЛОТИ:
         raise Непрочитна("no_outfit_place")
-    return replace(річ, ід=ід, крамниця=НЕВІДОМО, ціна=НЕВІДОМО, url=НЕВІДОМО)
+    return replace(річ, ід=ід, крамниця=НЕВІДОМО, ціна=НЕВІДОМО, url=НЕВІДОМО, сліди=tuple(рядок.get("wear") or ()) or None)
 
 
 def _вид_відомо(річ):

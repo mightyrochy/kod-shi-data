@@ -6169,14 +6169,11 @@
            "items": {
             "type": "string",
             "enum": [
-             "size_fit",
-             "buying",
              "wardrobe",
-             "her_colours",
-             "fashion"
+             "her_colours"
             ]
            },
-           "description": "only when she asks about it, not for how an item suits her: size_fit (sizes, fit, alteration, what pinches or slips); buying (whether to buy, worth its price, how long it lasts, shopping); wardrobe (her own clothes: where to start, what lies unworn, what is missing); her_colours (colours to avoid, colour by her face, lipstick, too bright or noticeable); fashion (what is in or out of fashion now, not her age)"
+           "description": "facts for a question that is not about one item: wardrobe (her own clothes as a whole: what is missing, where to start, what lies unworn); her_colours (which colours suit her or to avoid)"
           }
          }
         }
