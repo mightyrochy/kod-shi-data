@@ -213,7 +213,7 @@ class СудРечіЗФото(unittest.TestCase):
         річ = self._суд(ситуація.порожня("2026-12-14"))
         self.assertNotIn("description", річ)
         self.assertEqual(річ["name"], "Зелена сукня")
-        self.assertIn("лінія талії на талії", річ["record"])
+        self.assertIn("waistline at waist", річ["record"])
         self.assertNotIn("назва Зелена", річ["record"])
 
     def test_без_дня_зони_уваги_судять_край_сукні(self):

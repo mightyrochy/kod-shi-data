@@ -54,7 +54,7 @@ class Н5(TestCase):
                 self.assertEqual(відомі[капелюх["н"]]["material"], "светрова в'язка")
                 # тканина — факт речі, а не суд сезону (власник 17.12; паспорт Річ-запис-речі, п.29)
                 self.assertNotIn("fabric_season", відомі[капелюх["н"]])
-                підошва = ", ".join(filter(None, ("полімер" if коди else None, протектор)))
+                підошва = ", ".join(filter(None, ("полімер" if коди else None, протектор and "глибокий протектор")))
                 self.assertEqual(відомі[пара["н"]].get("sole", ""), підошва)
                 правила = " ".join(тіло["task"]["rules"])
                 self.assertIn("does not establish tread or grip", правила)

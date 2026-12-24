@@ -198,16 +198,16 @@ class ВідмоваВідЧастини(TestCase):
         спідниця = {"slot": "низ", "kind": "skirt", "print": [великий]}
         сорочка = {"slot": "верх", "kind": "shirt", "print": "none"}
         ціле = "place set | kind matching set"
-        квіти = "рисунок що квіти; розмір {}".format
+        квіти = "pattern what floral; size {}".format
         верх = ("+", "place top | kind shirt", "pattern none")
         низ = ("+", "place bottom | kind skirt")
         for код, новий, можливе, певне in (
             ({"parts": [{**спідниця, "print": [дрібний, великий]}]},
-             (ціле, *низ, квіти("дрібний"), квіти("великий")), True, True),
-            ({"parts": [сорочка, спідниця]}, (ціле, *верх, *низ, квіти("великий")), True, True),
+             (ціле, *низ, квіти("small"), квіти("large")), True, True),
+            ({"parts": [сорочка, спідниця]}, (ціле, *верх, *низ, квіти("large")), True, True),
             ({"parts": [сорочка]}, (ціле, *верх), False, False),
             ({"parts": [{**спідниця, "print": [{**великий, "scale": {"uncertain": ["large", "small"]}}]}]},
-             (ціле, *низ, квіти("середній / великий")), True, False),
+             (ціле, *низ, квіти("medium / large")), True, False),
         ):
             with self.subTest(код=код):
                 каталог = [_запис("set", "комплект", мітки_речі={"місце": "комплект", "код": {"kind": "set", **код}},

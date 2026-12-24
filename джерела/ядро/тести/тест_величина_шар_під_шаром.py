@@ -7,8 +7,8 @@ from ядро.тести.величини_спільне import _погода, _
 from ядро.тести.записи_проб import місце_слота, питання_поля
 
 # Рядки запису за назвою рядка; порожнє значення — запис про це не каже.
-_ПАЛЬТО = dict(вид="coat", обсяг="top fitted; waist fitted", товщина="medium", застібка="front single-breasted",
-               поверхня="smooth", свій_пояс="is none", край="widest calf")
+_ПАЛЬТО = dict(kind="coat", fit="top fitted; waist fitted", thickness="medium", closure="front single-breasted",
+               surface="smooth", own_belt="is none", hem="widest calf")
 
 
 def _річ(ід, місце, **поля):
@@ -33,7 +33,7 @@ def _заяви(речі, смуга="frost", вдягнено=None, **день)
 
 class Припуск(TestCase):
     def _під(self, під="voluminous", смуга="frost", як=None, **зміни):
-        светр = _верх(обсяг=під and f"top {під}", товщина="medium")
+        светр = _верх(fit=під and f"top {під}", thickness="medium")
         заяви, стани = _заяви([_пальто(**зміни), светр], смуга, {"п": як} if як else None)
         return "outer_will_not_fit_over_bulky" in заяви, стани["K-OUT-06"]["стан"]
 
@@ -42,34 +42,34 @@ class Припуск(TestCase):
         між ними таблиця сперечається, і правило не знає."""
         self.assertEqual(self._під(), (True, "суджено"))
         self.assertEqual(self._під("fitted"), (False, "суджено"))
-        self.assertEqual(self._під(обсяг="top voluminous; waist fitted"), (False, "суджено"))
+        self.assertEqual(self._під(fit="top voluminous; waist fitted"), (False, "суджено"))
         self.assertEqual(self._під("straight"), (False, "немає_входу"))
-        self.assertEqual(self._під(обсяг="top loose; waist fitted"), (False, "немає_входу"))
+        self.assertEqual(self._під(fit="top loose; waist fitted"), (False, "немає_входу"))
 
     def test_розстібнуте_не_судимо(self):
         """K-OUT-36: припуск потрібен лише зведеним полам. Однобортне поза холодом носять відкритим, двобортне — ні."""
         self.assertEqual(self._під(як={"unbuttoned": "yes"}), (False, "суджено"))
         self.assertEqual(self._під(смуга="cool"), (False, "суджено"))
-        self.assertEqual(self._під(смуга="cool", застібка="front double-breasted"), (True, "суджено"))
-        self.assertEqual(self._під(смуга="cool", застібка=""), (False, "немає_входу"))
+        self.assertEqual(self._під(смуга="cool", closure="front double-breasted"), (True, "суджено"))
+        self.assertEqual(self._під(смуга="cool", closure=""), (False, "немає_входу"))
 
     def test_запах_стретч_і_пуховик_поза_драбиною(self):
         """K-OUT-08 і межі таблиці: пояс міняє припуск, тканина тягнеться, об'єм дає наповнювач."""
-        for зміни in (dict(застібка="front wrap", свій_пояс="is removable"),
-                      dict(застібка="front does not meet", свій_пояс="is removable"), dict(тягнеться="well"),
-                      dict(матеріал="sweater knit; where outside"), dict(поверхня="finely quilted")):
+        for зміни in (dict(closure="front wrap", own_belt="is removable"),
+                      dict(closure="front does not meet", own_belt="is removable"), dict(тягнеться="well"),
+                      dict(material="sweater knit; where outside"), dict(surface="finely quilted")):
             with self.subTest(зміни=зміни):
                 self.assertEqual(self._під(**зміни), (False, "суджено"))
 
     def test_без_посадки_не_знаємо(self):
         self.assertEqual(self._під(""), (False, "немає_входу"))
-        self.assertEqual(self._під(обсяг=""), (False, "немає_входу"))
+        self.assertEqual(self._під(fit=""), (False, "немає_входу"))
 
     def test_жакет_між_верхом_і_пальтом(self):
         """Вільний жакет під прилеглим пальтом — тісно; під вільним — ні."""
         for посадка, тісно in (("fitted", True), ("loose", False)):
-            речі = [_пальто(обсяг=f"top {посадка}; waist fitted"),
-                    _річ("ж", "outer layer", вид="blazer", обсяг="top loose", застібка="front single-breasted")]
+            речі = [_пальто(fit=f"top {посадка}; waist fitted"),
+                    _річ("ж", "outer layer", kind="blazer", fit="top loose", closure="front single-breasted")]
             self.assertEqual("outer_will_not_fit_over_bulky" in _заяви(речі)[0], тісно)
 
 
@@ -86,38 +86,38 @@ class Товщина(TestCase):
                                      ("medium", "", False, "немає_входу"), ("thick", "", False, "суджено"),
                                      ("", "thin", False, "суджено"), ("", "thick", False, "немає_входу")):
             with self.subTest(шар=шару, верх=верху):
-                заяви, стани = _заяви([_пальто(обсяг="top loose", товщина=шару),
-                                       _верх(обсяг="top straight", товщина=верху)])
+                заяви, стани = _заяви([_пальто(fit="top loose", thickness=шару),
+                                       _верх(fit="top straight", thickness=верху)])
                 self.assertEqual("thick_layer_under_thin_outer" in заяви, є)
                 self.assertEqual(стани["K-CRA-06"]["стан"], стан)
 
     def test_плащ_сам_просить_теплого_шару(self):
         """K-OUT-20 радить теплу річ під плащову оболонку, тож за неї не дорікаємо."""
-        плащ = _пальто(обсяг="top loose", товщина="thin", матеріал="raincoat fabric; where outside")
+        плащ = _пальто(fit="top loose", thickness="thin", material="raincoat fabric; where outside")
         self.assertNotIn("thick_layer_under_thin_outer",
-                         _заяви([плащ, _верх(обсяг="top straight", товщина="thick")])[0])
+                         _заяви([плащ, _верх(fit="top straight", thickness="thick")])[0])
 
 
 class Обсяг(TestCase):
-    _ПУХОВИК = dict(обсяг="top voluminous; waist straight", поверхня="finely quilted", товщина="thick",
-                    край="mid-thigh")
-    _ШТАНИ = dict(вид="trousers", обсяг="hips voluminous", донизу="flares", край="floor")
+    _ПУХОВИК = dict(fit="top voluminous; waist straight", surface="finely quilted", thickness="thick",
+                    hem="mid-thigh")
+    _ШТАНИ = dict(kind="trousers", fit="hips voluminous", toward_hem="flares", hem="floor")
 
     def _над(self, низ=None, смуга="frost", як=None, ще=(), **зміни):
         штани = _річ("н", "низ", **{**self._ШТАНИ, **(низ or {})})
-        речі = [_пальто(**{**self._ПУХОВИК, **зміни}), _верх(обсяг="top straight", товщина="thin"), штани, *ще]
+        речі = [_пальто(**{**self._ПУХОВИК, **зміни}), _верх(fit="top straight", thickness="thin"), штани, *ще]
         заяви, стани = _заяви(речі, смуга, як)
         return заяви.get("volume_not_cancelled_by_volume"), стани["K-OUT-21"]["стан"]
 
     def test_обʼємний_шар_над_широким_низом(self):
         вільний = "top loose; waist straight"
         self.assertEqual(self._над(), (({"bulk": "cut"}, ("п", "н")), "суджено"))
-        self.assertEqual(self._над(обсяг=вільний), (({"bulk": "filling"}, ("п", "н")), "суджено"))
-        self.assertEqual(self._над(обсяг=вільний, поверхня="fluffy", рельєф="strong"),
+        self.assertEqual(self._над(fit=вільний), (({"bulk": "filling"}, ("п", "н")), "суджено"))
+        self.assertEqual(self._над(fit=вільний, surface="fluffy", relief="strong"),
                          (({"bulk": "pile"}, ("п", "н")), "суджено"))
 
     def test_обʼємну_річ_яку_вона_просила_не_судимо(self):
-        речі = [_пальто(**self._ПУХОВИК), _верх(обсяг="top straight", товщина="thin"), _річ("н", "низ", **self._ШТАНИ)]
+        речі = [_пальто(**self._ПУХОВИК), _верх(fit="top straight", thickness="thin"), _річ("н", "низ", **self._ШТАНИ)]
         for слово, мовчить in (("voluminous", True), ("loose", False)):
             with self.subTest(слово):
                 прохання = {"source": "wishes", "her_wish": {"place": ("bottom",), "fit.hips": (слово,)}}
@@ -147,24 +147,24 @@ class Обсяг(TestCase):
     def test_два_розвʼязки_й_видима_лінія(self):
         """Вужчий низ, коротший шар, відкрита нога, названа лінія — об'єм уже врівноважено."""
         for назва, дані in (("вужчий низ", dict(низ={"fit": "hips straight", "toward hem": "even"})),
-                            ("короткий шар", dict(край="waist")),
+                            ("короткий шар", dict(hem="waist")),
                             ("ногу видно", dict(низ={"kind": "skirt", "hem": "above knee"})),
-                            ("низ сховано", dict(край="floor")),
+                            ("низ сховано", dict(hem="floor")),
                             ("лінію названо", dict(як={"п": {"visible_line": "defined_waist"}}))):
             with self.subTest(назва):
                 self.assertEqual(self._над(**дані), (None, "суджено"))
 
     def test_оверсайз_верх_видно_лише_між_полами(self):
         """K-OUT-21: «оверсайз-светр під оверсайз-пальтом» — теж об'єм на об'ємі, поки поли розведено."""
-        речі = [_пальто(**self._ПУХОВИК), _верх(обсяг="top voluminous", товщина="medium"),
-                _річ("н", "низ", вид="trousers", обсяг="hips straight", донизу="even", край="ankle")]
+        речі = [_пальто(**self._ПУХОВИК), _верх(fit="top voluminous", thickness="medium"),
+                _річ("н", "низ", kind="trousers", fit="hips straight", toward_hem="even", hem="ankle")]
         for розстебнуто, очікуємо in (("yes", ({"bulk": "cut"}, ("п", "в"))), ("no", None)):
             заяви, _ = _заяви(речі, "cool", {"п": {"unbuttoned": розстебнуто}})
             self.assertEqual(заяви.get("volume_not_cancelled_by_volume"), очікуємо)
 
     def test_непевне_лишається_невідомим(self):
-        пояс = _річ("я", "пояс", вид="belt")
-        for назва, дані in (("край на стегнах", dict(край="widest hips")),
+        пояс = _річ("я", "пояс", kind="belt")
+        for назва, дані in (("край на стегнах", dict(hem="widest hips")),
                             ("низ без крою", dict(низ={"fit": "", "toward hem": ""})),
                             ("пояс без слова", dict(ще=(пояс,))), ("відкрите над прилеглим верхом", dict(смуга="cool"))):
             with self.subTest(назва):

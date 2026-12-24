@@ -120,7 +120,7 @@ def _дублянка(_д, річ):
     """K-OUT-24: шкіра назовні стримує вітер, вовна всередині гріє."""
     з = запис(річ)
     return (річ.слот == "верхній_шар" and з["wind"].є("lets through") is not True
-            and (з["kind"].є("shearling coat") is True or є_пункт(з.матеріали, "shearling", де=("outside",))))
+            and (з["kind"].є("shearling coat") is True or є_пункт(з.матеріали, "shearling", where=("outside",))))
 
 
 def _серед(ознака):

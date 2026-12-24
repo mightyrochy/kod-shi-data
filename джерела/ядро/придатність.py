@@ -58,7 +58,7 @@ _ВИДИ_З_ВИСОКИМ_ВЕРХОМ = ("oxfords", "monks", "sneakers", "pli
 _ХОЛОДНІ = frozenset(("deep_frost", "frost", "cold"))
 СМУГИ_СЕЗОНУ = {"winter": _ХОЛОДНІ, "spring_autumn": frozenset(("cold", "cool", "mild")), "summer": ЛІТНІ_СМУГИ,
                 "all_season": frozenset(СМУГИ_ПОГОДИ)}
-_СЕЗОН_ПОРИ = {"літня": "summer", "зимова": "winter", "будь-яка": "all_season"}
+_СЕЗОН_ПОРИ = {"summer": "summer", "winter": "winter", "any": "all_season"}
 
 
 # Паспорт `Річ-запис-речі`, п.29 (рішення менеджера 06.12 (15)): речі під верхнім шаром запис знімає, лише коли їхні
@@ -77,7 +77,7 @@ _ВОВНЯНІ = ("wool suiting", "wool coating")
 # Плечі, яких верх не вкриває: під светром він не нижній шар.
 _ГОЛІ_ПЛЕЧІ = ("halter", "one shoulder", "off shoulder", "strapless")
 # Край рівно впоперек грудей чи серцем (бандо, бюстьє); «човник» на бретелях — той самий край.
-_КРАЙ_БАНДО = {"sleeveless": ("серце",), "straps": ("sweetheart", "boat")}
+_КРАЙ_БАНДО = {"sleeveless": ("sweetheart",), "straps": ("sweetheart", "boat")}
 _ТРИКОТАЖ = ("fine jersey", "sweater knit", "sweatshirt fabric", "fleece")
 # Джерела — у шапці модуля. Порядок — від найлегшого щабля.
 СМУГИ_ТЕПЛА = (ЛІТНІ_СМУГИ, frozenset(СМУГИ_ПОГОДИ) - {"warm", "hot"}, _ХОЛОДНІ)
@@ -309,8 +309,8 @@ def основне_волокно(річ):
         if м["what"].є(*_ВОВНЯНІ, "tweed") and справжнє.є("imitation") is not True:
             return "wool"
         if м["what"].є("fine jersey", "sweater knit"):
-            for назва, волокно in (("вовна", "wool"), ("кашемір", "cashmere")):
-                if назва in запис.походження and запис.походження[назва].є("натуральне", "суміш"):
+            for назва, волокно in (("wool", "wool"), ("cashmere", "cashmere")):
+                if назва in запис.походження and запис.походження[назва].є("natural", "blend"):
                     return волокно
         if м["what"].є("satin or silk") and справжнє.є("natural"):
             return "silk"

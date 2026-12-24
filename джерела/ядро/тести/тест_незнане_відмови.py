@@ -11,8 +11,8 @@ from ядро.умови_речі import Збіг
 
 ДАТА = "2026-12-21"
 # Вид запису таблиці за кодом виду, яким річ читають правила дня й картка.
-_КОДИ = {"t-shirt": "t_shirt", "sweater": "sweater", "сумка": "bag", "heeled ankle boots": "ankle_boots",
-         "trousers": "trousers", "skirt": "skirt", "сукня": "dress", "shirt": "shirt", "pumps": "shoes"}
+_КОДИ = {"t-shirt": "t_shirt", "sweater": "sweater", "bag": "bag", "heeled ankle boots": "ankle_boots",
+         "trousers": "trousers", "skirt": "skirt", "dress": "dress", "shirt": "shirt", "pumps": "shoes"}
 
 
 def _річ(ід, вид="t-shirt", рядки="", місце="верх", склад=None, **код):

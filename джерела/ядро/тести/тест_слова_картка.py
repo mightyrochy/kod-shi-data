@@ -42,9 +42,9 @@ class ЧеснаМова(unittest.TestCase):
         self.assertEqual(self._коди_доповнень(назване("інше", "glasses")), {"K-EYE-01"})
         self.assertEqual(self._коди_доповнень(назване("інше", "watch")), {"K-WCH-01"})
         for слот, коди, місце, вид in (("інше", ("tights",), "hosiery", ("tights",)), ("інше", ("swimsuit",), "swimwear", ()),
-                                       ("earrings", ("hoops",), "earrings", ("hoops",)), ("belt", ("belt",), "belt", ("buckle belt",)),
-                                       ("earrings", ("hoops", "studs"), "earrings", ()), ("dress", ("dress",), "dress", ("dress",)),
-                                       ("necklace", ("chain",), "necklace", ("chain",)), ("shoes", ("shoes",), "shoes", ("pumps",))):
+                                       ("сережки", ("hoops",), "earrings", ("hoops",)), ("пояс", ("belt",), "belt", ("buckle belt",)),
+                                       ("сережки", ("hoops", "studs"), "earrings", ()), ("сукня", ("dress",), "dress", ("dress",)),
+                                       ("кольє", ("chain",), "necklace", ("chain",)), ("взуття", ("shoes",), "shoes", ("pumps",))):
             with self.subTest(коди):
                 запис = річ.названа(назване(слот, *коди)).запис
                 self.assertEqual((запис["place"].слова, запис["kind"].слова), ((місце,), вид))
@@ -69,7 +69,7 @@ class ЧеснаМова(unittest.TestCase):
                 self.assertEqual([м["what"].слова for м in з.матеріали], [] if код in ("textile", "organic") else
                                  [(річ._МАТЕРІАЛ_НАЗВАНОЇ[код][0],)])
         хутро = запис("верхній_шар", "coat", material="faux_fur")
-        self.assertIn("справжнє хутро штучне", хутро.рядки)
+        self.assertIn("origin fur imitation", хутро.рядки)
 
 
 if __name__ == "__main__":

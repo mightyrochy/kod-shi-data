@@ -43,10 +43,10 @@ class РядокЗапису(unittest.TestCase):
 
     def test_ключ_пояснює_шкали_й_звичне(self):
         ключ = запит._ключі_пулу(запит._КОЛОНКИ)["record"]
-        self.assertIn("рівень: домашнє < буденне < охайне < ошатне < парадне < вечірнє < урочисте", ключ)
-        self.assertIn("просвічує — ні", ключ)
-        self.assertIn("комір вид — нема", ключ)
-        self.assertNotIn("плече — ", ключ)  # у нинішній редакції пропуск уже не звичне
+        self.assertIn("dressiness: home < everyday < neat < smart < formal < evening < ceremonial", ключ)
+        self.assertIn("see-through — no", ключ)
+        self.assertIn("collar type — none", ключ)
+        self.assertNotIn("shoulder — ", ключ)  # у нинішній редакції пропуск уже не звичне
 
 
 if __name__ == "__main__":

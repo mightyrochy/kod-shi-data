@@ -137,8 +137,8 @@ class Читання(unittest.TestCase):
         self.assertEqual((розріз.назва, розріз["where"].слова), ("високий розріз", ("side", "front")))
         self.assertEqual((гумка.назва, гумка["seen"].слова), ("гумка", ("up close",)))
         хакі, чорний = р.кольори
-        self.assertEqual((хакі.звично, хакі["family"].слова, хакі["undertone"].слова),
-                         ("хакі", ("olive", "green"), ("warm",)))
+        self.assertEqual((хакі["plain name"].слова, хакі["family"].слова, хакі["undertone"].слова),
+                         (("khaki",), ("olive", "green"), ("warm",)))
         self.assertEqual((чорний["family"].слова, чорний["family"].стан, чорний["purity"].стан),
                          (("black",), ЗВИЧНЕ, НЕ_ПИТАЛИ))
         шкіра, хутро = р.матеріали

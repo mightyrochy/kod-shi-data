@@ -18,13 +18,13 @@ from ядро.тести.тест_н2 import _запис, _збір, _облік
 _ОБМІНИ = Path(__file__).with_name("фікстури") / "розмова_її_річ_дане-1012.json"
 _ПОВІДОМЛЕННЯ = "named_request_unfulfilled"
 # Місце й вид запису нової таблиці за видом старого коду.
-_ВИДИ = {"sweater": ("верх", "sweater"), "trousers": ("низ", "trousers"), "coat": ("верхній шар", "coat"),
-         "boots": ("взуття", "tall boots"), "dress": ("сукня", "сукня"), "sandals": ("взуття", "heeled sandals"),
-         "jacket": ("верхній шар", "blazer"), "top": ("верх", "cami or bandeau"), "shoes": ("взуття", "pumps"), "pumps": ("взуття", "pumps"),
-         "bag": ("сумка", "сумка"), "drops": ("сережки", "drops"), "jeans": ("низ", "jeans"),
+_ВИДИ = {"sweater": ("верх", "sweater"), "trousers": ("низ", "trousers"), "coat": ("верхній_шар", "coat"),
+         "boots": ("взуття", "tall boots"), "dress": ("сукня", "dress"), "sandals": ("взуття", "heeled sandals"),
+         "jacket": ("верхній_шар", "blazer"), "top": ("верх", "cami or bandeau"), "shoes": ("взуття", "pumps"), "pumps": ("взуття", "pumps"),
+         "bag": ("сумка", "bag"), "drops": ("сережки", "drops"), "jeans": ("низ", "jeans"),
          "blouse": ("верх", "blouse"), "shirt": ("верх", "shirt"), "pullover": ("верх", "sweater"), "skirt": ("низ", "skirt"),
          "cardigan": ("верх", "cardigan")}
-_МЕТАЛ = {"white": " | metal silver", "yellow": " | metal gold", "none": " | метал нема"}
+_МЕТАЛ = {"white": " | metal silver", "yellow": " | metal gold", "none": " | metal none"}
 
 
 def _барва(частка):
@@ -82,9 +82,9 @@ class ВимогиДоКартки(TestCase):
             чоботи = tuple(р for р in день.сказала["названі_речі"] if р.назва != "пальтом")
             день = replace(день, сказала={**день.сказала, "названі_речі": чоботи})
         день = ситуація.з_профілем(день, _план("тональна"), {})
-        чоботи = _рядок("її-вибір-чобіт", "shoes", "зимовими чоботами", kind="boots",
+        чоботи = _рядок("її-вибір-чобіт", "взуття", "зимовими чоботами", kind="boots",
                         запис="kind tall boots | shoe top ends at below knee | warms well")
-        каталог = [_рядок("верх", "top", kind="sweater", запис="kind sweater | sleeve wrist | warms well"),
+        каталог = [_рядок("верх", "верх", kind="sweater", запис="kind sweater | sleeve wrist | warms well"),
                    _рядок("низ", "низ", kind="trousers"),
                    _рядок("низ-інша-фактура", "низ", kind="trousers", **фактура_запису("ribbed")),
                    _рядок("пальто", "верхній_шар", "пальтом", kind="coat"),

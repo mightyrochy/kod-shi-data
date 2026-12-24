@@ -147,7 +147,7 @@ class ЗаТаблицею(unittest.TestCase):
     def test_її_колір_старший_за_запис(self):
         for річ in (self._річ(hue="червона"), self._річ(правки={"колір": "red", "виправлено": ["колір"]})):
             основа, = річ.запис.кольори
-            self.assertEqual((основа.звично, основа["lightness"].знаємо), ("червоний", False))
+            self.assertEqual((основа["plain name"].слова, основа["lightness"].знаємо), (("red",), False))
             self.assertEqual(річ.запис["dressiness"].слова, ("everyday",))
 
     def test_виправлений_вид_знімає_запис(self):

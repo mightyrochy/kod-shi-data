@@ -208,11 +208,11 @@ class ФільтрПередРанжуванням(unittest.TestCase):
                    for ід, слот, вид, рядки in (
                        ("suede", "взуття", "shoes", "place shoes | kind pumps | material suede; where outside"),
                        ("rubber", "взуття", "shoes", "place shoes | kind pumps | material rubber; where outside | rain and snow protects"),
-                       ("dress", "dress", "dress", "place dress | kind dress | hem knee | sleeve sleeveless | warms moderately"))]
+                       ("dress", "сукня", "dress", "place dress | kind dress | hem knee | sleeve sleeveless | warms moderately"))]
         with patch.object(пул, "_жереб", wraps=пул._жереб) as жереб:
             добір = пул.зібрати(день, 1, 37, каталог)
         self.assertEqual([(р["ід"], р["межа"]) for р in добір.відкинуто], [("suede", "K-WEA-05")])
-        self.assertNotIn("замша", {a[0][2] for a in жереб.call_args_list})
+        self.assertNotIn("suede", {a[0][2] for a in жереб.call_args_list})
         self.assertIn("rubber", {a[0][2] for a in жереб.call_args_list})
 
 

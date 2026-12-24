@@ -101,7 +101,7 @@ class ЗаписиТаблиці(unittest.TestCase):
         військова = рядки + "\nreal military uniform or insignia yes"
         for слова, з_фіду, чому in ((рядки, None, None), (рядки, "нема фото", "нема фото"),
                                     (військова, None, записи_речей.ВІЙСЬКОВІ_ЗНАКИ),
-                                    (рядки + "\nphotos show another colour", None, "на фото крамниці — інший колір")):
+                                    (рядки + "\nphotos show other colour", None, "на фото крамниці — інший колір")):
             with self.subTest(чому=чому, з_фіду=з_фіду):
                 self._файл([json.dumps([ід, {**запис, "редакція": 2, "рядки": слова}], ensure_ascii=False)])
                 перший, = записи_речей.вкласти([{"id": ід, "слот": "інше", **({"без_показу": з_фіду} if з_фіду else {})}])
@@ -143,7 +143,7 @@ class ЗаписиТаблиці(unittest.TestCase):
         (ід, запис), *_ = _записи()
         кадри = [f"https://к/{н}.jpg" for н in range(1, 5)]
         вимір = {"колір_тип": "вимір", "lab": [50, 0, 0], "hex": "#777777", "придатний": True, "чому": None}
-        for номери, фото, придатний in (("", кадри, True), ("; photos 3 / 4", кадри[2:], False), ("; photos 1 / 3", [кадри[0], кадри[2]], True)):
+        for номери, фото, придатний in (("", кадри, True), ("; numbers 3 / 4", кадри[2:], False), ("; numbers 1 / 3", [кадри[0], кадри[2]], True)):
             with self.subTest(номери=номери):
                 self._файл([json.dumps([ід, {**запис, "редакція": РЕДАКЦІЯ, "кадри": кадри,
                                              "рядки": запис["рядки"] + f"\nphotos show this item{номери}"}], ensure_ascii=False)])
@@ -153,7 +153,7 @@ class ЗаписиТаблиці(unittest.TestCase):
 
     def test_фото_знайдені_в_галереї_товару_повертають_річ(self):
         (ід, запис), *_ = _записи()
-        for номери, фото, чому in (("; photos 2", ["https://к/2.jpg"], None), ("", None, "no_photo_feed_gave_none")):
+        for номери, фото, чому in (("; numbers 2", ["https://к/2.jpg"], None), ("", None, "no_photo_feed_gave_none")):
             self._файл([json.dumps([ід, {**запис, "редакція": РЕДАКЦІЯ, "кадри": ["https://к/1.jpg", "https://к/2.jpg"],
                                          "рядки": запис["рядки"] + f"\nphotos show this item{номери}"}], ensure_ascii=False)])
             рядок, = записи_речей.вкласти([{"id": ід, "слот": "сукня", "без_показу": "no_photo_feed_gave_none"}])

@@ -103,7 +103,7 @@ def _велика_площина(річ, д):
     гучні = {_гучна(р) for р in _речі(річ)}
     if True in гучні:
         return (ТАК, None) if _назвала(річ, д) else (НЕ, "large_bright_or_light_area_in_mourning")
-    return (МОВЧИТЬ, "rule_input_missing", {"fields": ("кольори",)}) if None in гучні else (ТАК, None)
+    return (МОВЧИТЬ, "rule_input_missing", {"fields": ("colours",)}) if None in гучні else (ТАК, None)
 
 
 def _блищить(річ, д):
@@ -113,7 +113,7 @@ def _блищить(річ, д):
     if not (скільки.є("shiny", "mirror") or іскриться.є("yes")) or (
             річ.слот in ОДЯГ and своє["shine.where"].є("bottom part", "small areas")):
         return False
-    просила = (("блиск.скільки", скільки), ("блиск.іскриться", іскриться), ("метал", своє["metal"]))
+    просила = (("shine.amount", скільки), ("shine.sparkles", іскриться), ("metal", своє["metal"]))
     return not any(просить(річ, д, питання, слово) for питання, відповідь in просила for слово in відповідь.слова)
 
 

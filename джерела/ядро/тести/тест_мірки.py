@@ -68,7 +68,7 @@ class Мірки(TestCase):
                              ({"обхвати": {"груди": 91}}, (None, None, None))):
             профіль = мірки.профіль_суду(дані)
             self.assertEqual(tuple(_поділ_відносно_середини(профіль, клас)
-                                   for клас in ("талія", "найширше місце стегон", "коліно")), очікую)
+                                   for клас in ("waist", "widest hips", "knee")), очікую)
 
     def test_суд_видимого_подолу_верху_називає_відсутню_мірку(self):
         низ = _одяг("ф2", "низ", kind="trousers", length="ankle", рядки="kind trousers | hem ankle")
