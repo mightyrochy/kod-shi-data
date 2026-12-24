@@ -10,7 +10,7 @@ from читання_запису import прочитати
 from ядро import придатність, під_день, пул, ситуація, суд
 from ядро.поняття import Річ, Ситуація, Факт
 from ядро.правила_речі import верхній_одяг as в
-from ядро.правила_речі.основа import НЕ, ТАК
+from ядро.правила_речі.основа import МОВЧИТЬ, НЕ, ТАК
 from ядро.питання_речі import РЕДАКЦІЯ
 from ядро.річ import читати
 from ядро.річ_таблиці import Волокно, Крамниця
@@ -311,6 +311,22 @@ class ЗаЇїЗоною(unittest.TestCase):
             with self.subTest(комір=комір, застібка=застібка):
                 self.assertEqual(self._вирок("K-OUT-12", д, f"collar type {комір} | closure front {застібка}"), вирок)
 
+    def test_груди_за_висотою_застібки(self):
+        """K-OUT-12: вище найповнішої точки — полиця, нижче — вертикаль; комір свідчить, коли точки нема чи вона на грудях."""
+        холод, прохолода = _зона("bust", смуга_погоди="cold"), _зона("bust", смуга_погоди="cool")
+        for точка, решта, у_холод, у_прохолоду in (
+                ("neck", "closure front single-breasted | collar type stand", НЕ, None),
+                ("collarbones / upper chest", "closure front single-breasted | collar type lapels", НЕ, None),
+                ("upper chest / bust", "closure front double-breasted | collar type lapels", НЕ, НЕ),
+                ("bust / under bust", "closure front double-breasted | collar type lapels", ТАК, ТАК),
+                ("under bust", "closure front double-breasted | collar type stand", ТАК, ТАК),
+                ("waist", "closure front single-breasted", ТАК, ТАК),
+                ("bust", "closure front single-breasted | collar type lapels", ТАК, ТАК),
+                ("bust", "closure front double-breasted | collar type lapels", None, None)):
+            with self.subTest(точка=точка, решта=решта):
+                рядки = f"closure top point {точка} | {решта}"
+                self.assertEqual([self._вирок("K-OUT-12", д, рядки) for д in (холод, прохолода)], [у_холод, у_прохолоду])
+
     def test_плечі_і_знімне(self):
         """Знімний капюшон чи комір можна зняти, тож пальто зі знімною опушкою лишається."""
         д = _зона("shoulders")
@@ -323,7 +339,10 @@ class ЗаЇїЗоною(unittest.TestCase):
                 ("collar type hood | removable ?" + опушка, None),
                 ("collar type fur | removable none", НЕ), ("collar type fur | removable fur trim", None),
                 ("collar type none | removable none\nd fur at cuff, at once: хутро на манжетах", None),
-                ("collar type lapels | removable ? | adds width shoulders", НЕ),
+                ("collar type lapels | removable ? | adds width shoulders | sleeve volume wide", НЕ),
+                ("collar type lapels | adds width shoulders\nd epaulettes at shoulders, at once: погони", НЕ),
+                # Т9-5: хитку відповідь про ширину більше ніщо не підтверджує
+                ("collar type lapels | removable ? | adds width shoulders | sleeve volume straight", МОВЧИТЬ),
                 ("collar type hood | removable hood | adds width shoulders", None),
                 ("collar type lapels | adds width shoulders / nowhere", None), ("collar type lapels | adds width hips", None),
                 ("shoulder raglan", None), ("", None)):

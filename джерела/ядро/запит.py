@@ -113,10 +113,9 @@ def _ключі_пулу(колонки, з_гардеробом=False):
                           "colours the item carries follow, as in scheme: red; accent — in the accent family of the scheme; "
                           "neutral — a neutral background colour, which may have a hue; other — a known colour outside the scheme, offered with this "
                           "mark; unknown or an empty cell — its colour is not known"),
-        ("palette_colour", "which colours or metal of the palette chosen for today (person.palette, palette_colours and "
-                           "base) this item carries; the outfit is meant to be built from them, and an item without this "
-                           "mark, an empty cell, is still allowed. white tells which white suits her when an item is white, first of "
-                           "all near the face; it does not ask for white items"),
+        ("palette_colour", "which colours of the palette chosen for today (person.palette, palette_colours and base) this "
+                           "item carries; the outfit is meant to be built from them, and an item without this mark, an "
+                           "empty cell, is still allowed"),
     )
     return {к: опис for к, опис in ключі if к in колонки}
 
@@ -346,11 +345,12 @@ def _людина(ситуація, профіль, вид):
     людина = {"palette": _палітра(ситуація, вид)}
     if вид != "опис":
         людина["body"] = силует.мірки(профіль)
-    from .палітра_дня import контраст_для_стилістки, портрет_для_стилістки
+    from .палітра_дня import білий_для_стилістки, контраст_для_стилістки, портрет_для_стилістки
 
     if портрет := портрет_для_стилістки(ситуація):
-        контраст = контраст_для_стилістки(ситуація) if вид != "опис" else []
-        людина["colouring"] = {**портрет, **({"contrast": контраст} if контраст else {})}
+        контраст, білий = ((контраст_для_стилістки(ситуація), білий_для_стилістки(ситуація)) if вид != "опис"
+                           else ([], {}))
+        людина["colouring"] = {**портрет, **({"contrast": контраст} if контраст else {}), **білий}
     return людина
 
 
@@ -2203,6 +2203,20 @@ def запит_розмови(ситуація, репліки, *, модель=
             "enough, does it suit her), request judge_item with look_items; about rain or cold with no item named — the "
             "outerwear and the shoes. changed marks the look she last changed herself: when she names no look, «те, що ми "
             "вибрали» is that one — request its items only.")
+    if результат is None and "look_totals" in переліки:
+        правила.append(
+            "look_totals is what the priced items of each look cost together, in hryvnias, and price is what an item costs. Her "
+            "question about money (how much it is, how much without the coat, what costs most) you answer yourself with the "
+            "sum: need none, no tool. Never send her to the card to look it up or to count.")
+    if результат is None and any(р.get("only") == "new_looks" for р in переліки.get("looks_on_screen", ())):
+        правила.append(
+            "An item of looks_on_screen with only new_looks is hers and the looks are made around it: change_look cannot take "
+            "it out or change it. When she wants something else instead of it, that is new looks: need build, no tool, "
+            "named_items without it, what she wants instead in wishes; say in reply that you put new looks together.")
+    if результат is None and any("price" not in р for р in переліки.get("looks_on_screen", ())):
+        правила.append(
+            "An item of looks_on_screen without price has no shop: it is described for the look, or it is hers. Asked what it "
+            "costs or where to buy it, say so, never that its price is on the card, and offer to find a real one like it.")
     if результат is None and переліки.keys() & {"looks_on_screen", "last_looks"}:
         # Погоди вона не назвала — образи складено на звичайну для дати (`Ситуація.смуга_погоди_дня`). Без неї модель на
         # «буде холодно» записувала «холодно» поверх морозу й казала, що образи складено без цієї погоди.

@@ -219,7 +219,9 @@ class Відмови(unittest.TestCase):
         р = річ("place top | kind sweatshirt | style streetwear clearly / sporty slightly")
         self.assertIs(порушує(р, "речі", {"style": ["sporty"]}), НІ)
         self.assertIs(порушує(р, "речі", {"style": ["streetwear"]}), ТАК)
-        self.assertIs(звірити(р, {"style": ["sporty"]}), ТАК)
+        # Прохання «хочу спортивне» — виконує, але після речі, яка спортивна ясно (K-REG-02).
+        self.assertIs(звірити(р, {"style": ["sporty"]}), МЕЖА)
+        self.assertIs(звірити(р, {"style": ["sporty", "streetwear"]}), ТАК)
 
     def test_зони_й_чого_не_знаємо(self):
         міні = річ("place dress | kind dress | hem mid-thigh | sleeve wrist | skin shown none")
@@ -231,7 +233,8 @@ class Відмови(unittest.TestCase):
         self.assertIs(порушує(річ("place bag | kind tote"), "зона", "arms"), НІ)
 
     def test_кожна_відповідь_звіряється_на_справжніх_записах(self):
-        """340 записів: жодне слово жодного питання не ламає звірки, а відповідь моделі збігається сама з собою."""
+        """340 записів: жодне слово жодного питання не ламає звірки, а відповідь моделі збігається сама з собою
+        (стиль, названий лише «трохи», — межею)."""
         for р in записи().values():
             for ключ in таблиця.ВІДПОВІДІ:
                 for слово in слова(ключ)[:2]:
@@ -239,4 +242,5 @@ class Відмови(unittest.TestCase):
             for ч in р.речі or (р,):
                 for ключ, в in ч.сказане.items():
                     if ключ in таблиця.ВІДПОВІДІ and (свої := set(в.слова) & set(слова(ключ))) == set(в.слова) and свої:
-                        self.assertIs(звірити(ч, {ключ: в.слова}), ТАК, (ключ, в.слова))
+                        трохи = ключ == "style" and all(сила == "slightly" for _, сила in ч.стилі)
+                        self.assertIs(звірити(ч, {ключ: в.слова}), МЕЖА if трохи else ТАК, (ключ, в.слова))

@@ -922,7 +922,13 @@ def _опис_keep_by():
     "palette_base_echoes_eyes": "the base repeats her eye colour",
     "palette_base_her_word": "she named the base colour herself",
     "palette_accent_echoes_eyes": "the accent repeats her eye colour",
-    "palette_accent_scheme_partner": "the accent is the partner colour that this palette's scheme gives to the base",
+    "palette_accent_scheme_partner": "the accent is the partner colour that this palette's scheme gives to the base. "
+                                     "values.scheme says which partner: analogous — a neighbouring family, "
+                                     "complementary — the opposite one, triad — one of the two at an equal distance",
+    "palette_accent_next_family": "the accent does not repeat her eyes: on this base their colour would not stand out, or "
+                                  "her eyes are grey and a grey neutral repeats them. It is the nearest colour family "
+                                  "that does stand out, measured from the feature in values.feature, within the "
+                                  "colours that suit her",
     "palette_accent_her_word": "she named the accent colour herself",
     "palette_accent_muted_low_contrast": "the accent is muted because the light-dark contrast of her features is low",
     "palette_accent_muted_opposite": "the accent is muted because the base is already a strong colour of a far "
@@ -2950,10 +2956,10 @@ def _опис_keep_by():
     "shorter_outer_or_fitted_version": "a shorter outer layer, or this one fitted at the waist",
     "outer_length_share_of_height": "the outer layer's length as a share of her height (values: length_cm — "
                                     "the length, share_pct — the share as a percentage)",
-    "outer_edges_nearly_coincide": "the visible hem under the outer layer ends at the same body level as the outer layer, "
-                                   "which looks accidental; a clear difference either way reads as meant. The longer "
-                                   "edge can be hemmed, which on an outer layer moves the pockets, lapels and fastening; a "
-                                   "shorter one only another item fixes (values: level — that level; "
+    "outer_edges_nearly_coincide": "the visible hem under the outer layer ends level with it, or (gap: close) about a palm "
+                                   "off by the record: check. That looks accidental; a clear difference reads as meant. The "
+                                   "longer edge can be hemmed, which on an outer layer moves the pockets, lapels and "
+                                   "fastening; a shorter one only another item fixes (values: level — that level; "
                                    "outer_can_be_shortened — no: do not advise hemming this outer layer)",
     "shorten_outer_or_other_outer": "shorten the outer layer to a clean difference (this moves the pockets, "
                                     "the lapels and the fastening), or another item in the outer-layer slot",
@@ -2972,7 +2978,7 @@ def _опис_keep_by():
                                            "follows the figure — or shorten the outer layer and leave the "
                                            "bottom as it is",
     "quilting_geometry_visible_axis": "quilting geometry is a visible axis of volume",
-    "detachable_hood_configuration_axis": "a detachable hood is a configuration choice",
+    "detachable_hood_configuration_axis": "worn with or without the detachable part (values: part)",
     "remove_hood_when_no_volume_needed": "remove the hood when shoulder volume is not wanted",
     "shoulder_levers_vs_her_widest": "the outer layer's levers at the shoulders against the place where she "
                                      "is widest (values: levers — add, remove or cancel volume; widest — "

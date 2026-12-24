@@ -3,8 +3,9 @@ import json
 from dataclasses import replace
 from unittest import TestCase
 
-from ядро import запит, картка, пул, розбір, руки, ситуація, суд
+from ядро import запит, картка, придатність, пул, розбір, руки, ситуація, суд
 from ядро.поняття import Збій, Факт
+from ядро.річ import читати
 from ядро.тести.записи_проб import збережений, рядок_запису
 from ядро.тести.тест_н2 import _відповідь, _запис, _збір, _облік
 
@@ -24,7 +25,7 @@ def _товар(ід, слот, **_):
     return _запис(ід, слот)
 
 
-def _шар(ід, вода="withstands", *, вид="coat", гріє="slightly", матеріал=None):
+def _шар(ід, вода="gets ruined", *, вид="coat", гріє="slightly", матеріал=None):
     матеріал = матеріал or ("fine jersey" if вид == "cardigan" else "woven cotton or viscose")
     return рядок_запису(ід, f"place outer layer | kind {вид} | warms {гріє} | sleeve wrist | material {матеріал}; where "
                              f"outside | closure front single-breasted | rain and snow {вода}")
@@ -135,6 +136,22 @@ class ДощУСуді(TestCase):
             {"н": "a1", "ід": "a1", "назва": "накидка", "слот": "верхній_шар", "без_каталогу": True},))
         self.assertNotEqual(суд.вхід_складу(образ), суд.вхід_складу(self._образ(добір, "плащ")))
         self.assertNotIn(_ДОЩ, {з.код for з in self._суд(образ, день, добір).заяви})
+
+    def test_витримає_не_означає_не_захищає(self):
+        """K-WEA-01: плащ, тренч, пуховик із технічної тканини й шкіра дощ тримають; жакет, кофта й те, що псується, — ні; про
+        вовняне чи бавовняне пальто, яке намокне й висохне, суд мовчить. Добір за «витримає» захисту не лічить."""
+        for вид, матеріал, вода, тримає in (
+                ("raincoat", "?", "withstands", True), ("trench", "woven cotton or viscose", "withstands", True),
+                ("puffer", "technical sports", "withstands", True), ("biker jacket", "leather", "withstands", True),
+                ("coat", "raincoat fabric", "withstands", True), ("coat", "wool coating", "protects", True),
+                ("coat", "wool coating", "withstands", None), ("denim jacket", "denim", "withstands", None),
+                ("coat", "raincoat fabric", "withstands / gets ruined", None), ("coat", "wool coating", "?", None),
+                ("coat", "wool coating", "gets ruined", False), ("blazer", "smooth suiting", "withstands", False),
+                ("cardigan", "sweater knit", "withstands / gets ruined", False), ("blazer", "leather", "withstands", None)):
+            with self.subTest(вид=вид, матеріал=матеріал, вода=вода):
+                річ = читати(_шар("ш", вода, вид=вид, матеріал=матеріал))
+                self.assertIs(придатність.захист_від_опадів(річ), тримає)
+                self.assertEqual(придатність.захист_від_води(річ) is True, вода == "protects")
 
     def test_дощ_судиться_окремо_від_ворсу_солі_й_можливих_опадів(self):
         день = _день("possible_rain")
