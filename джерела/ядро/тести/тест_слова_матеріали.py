@@ -81,7 +81,7 @@ class СловаМатеріалів(unittest.TestCase):
                         (пальто(("cotton", 100), тканина="denim"), False)):
             with self.subTest(склад=річ_.запис.крамниця.склад):
                 self.assertEqual("K-OUT-18.low" in _коди(self.мороз, річ_, вид="опис"), є)
-        self.assertIn("wool of 60-70%", " ".join(с["rule"] for с in слова_правил.для_тем(("buying",), self.мороз)))
+        self.assertIn("wool of 60-70%", " ".join(с["rule"] for с in слова_правил.для(слова_правил.РОЗМОВА, self.мороз, ())))
 
     def test_льон_складу_й_двох_слів(self):
         """K-MAT-03: лляну річ називає й крамниця, і два сусідні слова запису."""
