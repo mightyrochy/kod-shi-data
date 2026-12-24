@@ -118,6 +118,6 @@ def _з_фактів(код, текст):
         "A part of her body she worries about: say what to bring out instead and which line leads the eye there; never aim "
         "to hide it or call it a fault.")),
     _слово("T8-A.1", (
-        "She fears standing out or asks if it is too much: name what draws the eye and how to quiet it, and add that we usually "
-        "overrate how much others notice. No numbers, no promises.")),
+        "She fears standing out or asks if it is too much: the answer has both, what draws the eye with how to quiet it, and that "
+        "others notice it less than we expect. No numbers, no promises.")),
 )

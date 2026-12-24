@@ -28,9 +28,7 @@ class НосінняВМороз(TestCase):
     def test_не_вигадує_як_вдягли_шар(self):
         for носіння in ((), ({"item": 1, "unbuttoned": "yes"},), ({"item": 2, "unbuttoned": "no"},)):
             with self.subTest(носіння=носіння):
-                (_, факти, слова, _), = _висновки("deep_frost", носіння)
-                self.assertEqual(факти, {"weather_band": "deep_frost"})
-                self.assertIsNone(слова)  # загальне правило довжини — не про цей образ (#6778)
+                self.assertEqual(_висновки("deep_frost", носіння), [])  # теплу тут нічого не поступилося (#7326)
 
     def test_пояснення_суду_доходить_до_запиту_картки(self):
         from dataclasses import replace
