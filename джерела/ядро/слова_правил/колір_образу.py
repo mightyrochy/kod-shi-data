@@ -206,7 +206,6 @@ def _кілька_рисунків(_д, речі):
           "Opposite colours: mute one of the two or keep it small; for soft colouring mute both.",
           _схема("muted_complementary", "triad"), (СКЛАДАННЯ,)),
     Слово("R-CHEV-10",
-          "Two large vivid pieces in opposite hues read loud: pair them when she wants to be noticed; for a quiet day mute one "
-          "or make it small.",
+          "Opposite vivid hues on two large pieces read loud: right for being noticed; for a quiet day mute or shrink one.",
           усі(_намір_уваги, _гучна_протилежна_пара), (СКЛАДАННЯ,)),
 )
