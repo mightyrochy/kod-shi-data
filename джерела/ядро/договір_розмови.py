@@ -18,6 +18,11 @@ with Path(__file__).with_name("дані").joinpath("ситуація_v1.json").o
     ДАНІ = json.load(_файл)
 
 
+# `looks_on_screen.only` її речі, навколо якої складено образи: міняють її лише нові образи, а знімна сходить і з цього.
+ЇЇ_ЗНІМНА = "remove_or_new_looks"
+ЇЇ_ОПОРА = ("new_looks", ЇЇ_ЗНІМНА)
+
+
 def _обʼєкт(поля, *обовʼязкові):
     return {"type": "object", "properties": поля, "required": list(обовʼязкові), "additionalProperties": False}
 

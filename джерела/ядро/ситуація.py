@@ -273,12 +273,13 @@ class _Записи:
             рядки = {р["id"]: р for р in (self.інструменти.get("переліки") or {}).get("looks_on_screen") or ()}
             образ = {ід: р.get("look") for ід, р in рядки.items()}
             її = {р.get("kind") for р in рядки.values()
-                  if р.get("only") == "new_looks" and р.get("look") == образ.get(аргументи["item"])}
+                  if р.get("only") in договір_розмови.ЇЇ_ОПОРА and р.get("look") == образ.get(аргументи["item"])}
             for зміна in (аргументи, *аргументи.get("also", ())):
                 if (зміна.get("slot") in її if зміна.get("action") == "add"
-                        else зміна.get("action") != "undo" and рядки.get(зміна["item"], {}).get("only") == "new_looks"):
-                    raise Хибне("app_action.tool", "the looks are made around this item of hers: change_look cannot take it "
-                                                   "out; when she wants something else instead, need is build, with no tool")
+                        else зміна.get("action") != "undo" and (лише := рядки.get(зміна["item"], {}).get("only")) in договір_розмови.ЇЇ_ОПОРА
+                        and not (зміна.get("action") == "remove" and лише == договір_розмови.ЇЇ_ЗНІМНА)):
+                    raise Хибне("app_action.tool", "the looks are made around this item of hers: change_look cannot do this "
+                                                   "with it; when she wants something else instead, need is build, with no tool")
         if ім == "change_look" and "also" in аргументи:
             for і, інша in enumerate(аргументи["also"]):
                 if образ.get(інша["item"]) != образ.get(аргументи["item"]) or інша["item"] == аргументи["item"]:
