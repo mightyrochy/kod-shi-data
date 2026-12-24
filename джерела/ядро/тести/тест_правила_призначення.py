@@ -126,9 +126,7 @@ class Сон(unittest.TestCase):
 
 
 def _купальник(призначення="beach and water"):
-    # Вид доповнення каталог ще читає старим кодом (`види_доповнень.види_речі`).
-    return річ_запису(f"place swimwear | kind one-piece swimsuit | purpose {призначення}",
-                      код={"kind": Факт("swimsuit", "фото")}, url="https://x.ua/k")
+    return річ_запису(f"place swimwear | kind one-piece swimsuit | purpose {призначення}", url="https://x.ua/k")
 
 
 def _погода(смуга, *етапи, подія=None):

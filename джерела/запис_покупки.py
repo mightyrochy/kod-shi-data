@@ -10,20 +10,21 @@ from запит_запису import ЩЕ_РАЗ, Річ, бракує, допо�
 from читання_запису import зі_збереженого, розділити
 from ядро import питання_речі as таблиця
 
-_НЕМА = "речей нема"
+_НЕМА = "no items"
 _ЗНАЙТИ = (
-    "Жінка думає, чи купувати речі на цих фото. Знайди кожну річ, про яку вона питає: кілька знімків тієї самої речі — "
-    "одна річ, різні речі — окремі, навіть коли вони того самого виду чи на одному фото. Речей, які лише поруч у "
-    "кадрі, не записуй. Дай речам номери від 1 і запиши кожну за формою; одразу після рядка `=` —\n"
-    "назва <коротка назва речі українською>\n"
-    "мірка <позначка>: <значення> — по рядку на кожну мірку виробу, яку видно на скрині; позначка дослівно, значення — "
-    "`118 см`, а коли крамниця називає розмір — `S - 118 см; M - 120 см`; мірок людини й нечитних не пиши; нема — "
-    "жодного рядка.\n"
-    "Слова на скрині про склад, підкладку й сезон — це слова крамниці. Коли річ не на всіх фото, номери в рядку "
-    f"`photos show` обов'язкові. Речі на фото нема — напиши лише «{_НЕМА}».")
+    "A woman is thinking of buying the items in these photos. Find every item she asks about: several shots of the same "
+    "item are one item; different items are separate, even when they are of the same kind or in the same photo. Do not "
+    "record items that are merely next to it in the frame. Number the items from 1 and record each one by the form; "
+    "right after the line `=` write\n"
+    "name <a short name of the item, in Ukrainian: she will see it>\n"
+    "measurement <label>: <value> — one line for each measurement of the garment that can be seen on a screenshot; the "
+    "label word for word, in the shop's language; the value is `118 cm`, or, when the shop names sizes, "
+    "`S - 118 cm; M - 120 cm`; leave out body measurements and unreadable ones; there are none — no such line.\n"
+    "Words on a screenshot about composition, lining and season are the shop's words. When an item is not in all the "
+    f"photos, the numbers in the line `photos show` are required. There is no item in the photos — write only «{_НЕМА}».")
 
-_НАЗВА = re.compile(r"^назва[ \t:]+(.*)$", re.M)
-_МІРКА = re.compile(r"^мірка[ \t]+(.+?):[ \t]*(.+)$", re.M)
+_НАЗВА = re.compile(r"^name[ \t:]+(.*)$", re.M)
+_МІРКА = re.compile(r"^measurement[ \t]+(.+?):[ \t]*(.+)$", re.M)
 
 
 @dataclass(frozen=True)
@@ -41,7 +42,7 @@ class Знайдена:
 
 def запит(кадри, питання):
     """Блоки першого запиту після сталої частини; `кадри` — блоки зображень."""
-    return [текст(f"{_ЗНАЙТИ}\nЇї питання: {питання}"), *підписані(кадри)]
+    return [текст(f"{_ЗНАЙТИ}\nHer question: {питання}"), *підписані(кадри)]
 
 
 def прийняти(відповідь):
@@ -74,9 +75,9 @@ def чого_бракує(знайдені, кадри):
 
 
 def повторний_запит(кадри, знайдені, чого):
-    речі = [текст(f"Річ {номер}. {знайдені[номер].назва}\nТвій запис:\n{знайдені[номер].запис['рядки']}\nБракує: {вади}")
+    речі = [текст(f"Item {номер}. {знайдені[номер].назва}\nYour record:\n{знайдені[номер].запис['рядки']}\nMissing: {вади}")
             for номер, вади in чого.items()]
-    return [текст("Фото речей, які жінка думає купити:"), *підписані(кадри), *речі, текст(ЩЕ_РАЗ)]
+    return [текст("Photos of the items the woman is thinking of buying:"), *підписані(кадри), *речі, текст(ЩЕ_РАЗ)]
 
 
 def доповнені(знайдені, відповідь):

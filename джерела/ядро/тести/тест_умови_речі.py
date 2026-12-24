@@ -38,6 +38,29 @@ class Словник(unittest.TestCase):
                 self.assertTrue(показано, (ключ, названі))
                 self.assertNotRegex(показано, "[A-UW-Za-z]|[.]" + "|: (так|ні)$" * (len(названі) == 1), (ключ, названі))
 
+    def test_деталей_не_записано_матеріал_відомий(self):
+        гладка = "place bottom | kind skirt\nmaterial satin or silk; where outside"
+        for редакція in (1, 2):
+            self.assertIs(звірити(річ(гладка, редакція), {"material.what": ["fur"]}, відмова=True), НІ)
+            self.assertIs(звірити(річ("place bottom | kind skirt", редакція), {"material.what": ["fur"]}, відмова=True),
+                          НЕ_ЗНАЄМО)
+
+    def test_без_синтетики_лише_про_тканину(self):
+        синтетика = {"composition": ["polyester", "polyamide", "acrylic"]}
+        for текст, збіг in (("place earrings | kind studs", НІ), ("place bag | kind tote", НІ),
+                            ("place shoes | kind pumps", НІ), ("place bottom | kind skirt", НЕ_ЗНАЄМО)):
+            self.assertIs(звірити(річ(текст), синтетика, відмова=True), збіг, текст)
+
+    def test_усе_крім_одного_місця_картка_каже_винятком(self):
+        решта = [місце for місце in слова("place") if місце != "shoes"]
+        self.assertEqual(слова_умов.умова({"place": решта, "colours.family": ["black"]}), "чорний, усюди, крім: взуття")
+        self.assertEqual(слова_умов.умова({"place": ["shoes"], "colours.family": ["black"]}), "взуття, чорний")
+
+    def test_обсяг_усієї_речі_одним_словом(self):
+        for код in слова("fit.top"):
+            картка = слова_умов.умова({"kind": ["skirt"], **{зона: [код] for зона in ЗОНИ_ОБСЯГУ}})
+            self.assertRegex(картка, "^спідниця, (в обтяжку|[^:]+ крою)$", код)
+
     def test_нема_можна_попросити_там_де_порожнє_це_каже(self):
         self.assertIn("none", слова("metal"))
         self.assertEqual(слова("pattern"), ("none", "any"))

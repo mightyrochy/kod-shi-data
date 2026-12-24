@@ -19,7 +19,7 @@ from ядро.поняття import Збій
 ДЖЕРЕЛА = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 СУКНЯ = "ж-00514@dolcedonna"   # зелена сукня міді Гуера — запис каталогу давнім кодом
 # та сама сукня так, як її записує модель за таблицею питань (`запис_покупки`)
-ЗАПИС_СУКНІ = """назва Зелена сукня
+ЗАПИС_СУКНІ = """name Зелена сукня
 photos show this item
 d panel seam at waist, up close: шов по талії
 c base, main, green, green, medium, clear, neutral: насичений зелений
@@ -214,7 +214,7 @@ class СудРечіЗФото(unittest.TestCase):
         self.assertNotIn("description", річ)
         self.assertEqual(річ["name"], "Зелена сукня")
         self.assertIn("waistline at waist", річ["record"])
-        self.assertNotIn("назва Зелена", річ["record"])
+        self.assertNotIn("name Зелена", річ["record"])
 
     def test_без_дня_зони_уваги_судять_край_сукні(self):
         """Вона хоче відвести погляд від ніг, сукня закінчується на литці: K-FIT-03 каже це й без дня."""
