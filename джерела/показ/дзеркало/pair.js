@@ -258,7 +258,9 @@ window.createMirrorPair = function(R) {
     const кадрРечі=p=>кадриРечі(p).find(photoURL);
     // Та сама умова, що в «твоя річ» картки (`картка.js`): «річ з фото», яка не її, підпису не дістає.
     const її=p=>p.власна&&p.чия==='моя';
-    const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'" aria-label="'+e((p.назва||'Річ')+(її(p)?', твоя річ':''))+'">'+(безФото(p)?'':'<div>'+pieceImage(j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span>'+(її(p)?'<small>твоя річ</small>':'')+(безФото(p)?деталіРечі(p,'span','підказка'):'')+'</button>').join('');
+    // Плитка, якої вона торкнулась, сама каже, що робота йде, а потім — чим скінчилась.
+    const work=p=>testing?null:станРечіЗаміниП(i,p.id);
+    const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'"'+(work(p)?.іде?' data-іде':'')+' aria-label="'+e((p.назва||'Річ')+(її(p)?', твоя річ':'')+(work(p)?', '+work(p).слова:''))+'">'+(безФото(p)?'':'<div>'+pieceImage(j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span>'+(її(p)?'<small>твоя річ</small>':'')+(work(p)?'<small class="pair-work" role="status">'+e(work(p).слова)+'</small>':'')+(безФото(p)?деталіРечі(p,'span','підказка'):'')+'</button>').join('');
     const fitState=показПриміркиП(i);
     const fitting=fitState.іде||(freshLooks()&&!fitted&&awaitsFitting(c,i));
     if(fitting)buildingCards.add(c);
@@ -303,13 +305,20 @@ window.createMirrorPair = function(R) {
     });
     const oldArt=reveal?.host;
     const carryArt=oldArt?.isConnected&&(target._card===c||node('mirror-making')?.contains(oldArt));
+    const sameCard=target._card===c;
     target._itemDetails=itemRows;target._pieces=pieces;target._card=c;
     const signature=[key,testing,M.get(),worn,reverseKey,recent,itemRows,picture,tiles,попередження,JSON.stringify(pieces.map(p=>кадриРечі(p))),bodyPhoto(),entry?.дата,group?.нагода].join('·');
     if(target._renderKey===signature)return;target._renderKey=signature;
+    // Та сама картка перемальовується під її рукою: плитка, на яку вона дивиться, лишається на місці.
+    const scroll=node('mirror-work'),seen=sameCard&&[...target.querySelectorAll('[data-ux="pair-piece"]')].findIndex(x=>{
+      const r=x.getBoundingClientRect(),box=scroll.getBoundingClientRect();return r.height&&r.top>=box.top&&r.bottom<=box.bottom;});
+    const tileTop=()=>target.querySelectorAll('[data-ux="pair-piece"]')[seen]?.getBoundingClientRect().top;
+    const before=seen>=0?tileTop():null;
     place(target,попередження+spread+stampButton+recent+'<div class="pair-outfit-grid pair-reverse-pieces" aria-label="Речі образу">'+tiles+'</div>'+
       (testing?action('pair-result','До мого образу'):''));
     const nextArt=target.querySelector('[data-reveal-art]');
     if(carryArt&&nextArt&&oldArt!==nextArt)nextArt.replaceWith(oldArt);
+    if(before!=null&&tileTop()!=null)scroll.scrollTop+=tileTop()-before;
     bindPiecePhotos(target,pieces);
     const question=target.querySelector('[data-pair-same-piece]');
     if(question)question.replaceChildren(...питанняТієїСамоїРечі(i,''));

@@ -166,6 +166,13 @@ svg.і{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;str
 .ком-запис summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:.3em}
 .ком-запис-текст{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .статус:empty{display:none}
+/* ── РОБОТА ЙДЕ (`показ/екран/робота.js`) — один вигляд для всього, що триває: нитка біжить під словами на тому місці,
+   якого вона торкнулась. Без руху (prefers-reduced-motion) нитка стоїть цілою. */
+[data-іде]{color:var(--чорнило)}
+[data-іде]::after{content:"";display:block;width:100%;max-width:180px;height:3px;margin-top:6px;
+  background:linear-gradient(var(--золото),var(--золото)) 0 0/38% 100% no-repeat,var(--межа);animation:робота 1.5s ease-in-out infinite alternate}
+@keyframes робота{from{background-position:0 0,0 0}to{background-position:100% 0,0 0}}
+@media (prefers-reduced-motion:reduce){[data-іде]::after{background:var(--золото)}}
 #збій-панель{position:fixed;top:12px;left:16px;right:16px;z-index:1000;padding:12px 16px;background:var(--полотно);border:1px solid var(--чорнило);box-shadow:0 3px 16px #0002}
 #збій-панель:has(#збій-стан:empty){display:none}
 #збій-панель .статус{margin:0 0 8px}
@@ -1909,6 +1916,8 @@ html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-heigh
 .pair-app .pair-reverse-pieces { grid-template-columns:repeat(3,minmax(0,1fr)); margin-block:12px; }
 /* образ без фото речей — самі слова: у трьох вузьких стовпцях телефона вони рвуться посередині */
 @media(max-width:640px){.pair-app .pair-reverse-pieces:not(:has(button>div)) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 12px; }}
+.pair-app .pair-outfit-grid small.pair-work { font-weight:600; color:var(--ink); }
+.pair-app .pair-outfit-grid button[data-іде]>div>img { opacity:.4; }
 .pair-piece-detail .pair-swap-photo { width:100%; height:min(45vh,350px); }
 /* У звичайному перегляді речі відкриваються з плиток. Ховається колаж із плитками речей (`.колаж-вн`); поле з одним описом
    образу без фото речей (руки 3–4, `екран/картка.js`) лишається видимим. */
