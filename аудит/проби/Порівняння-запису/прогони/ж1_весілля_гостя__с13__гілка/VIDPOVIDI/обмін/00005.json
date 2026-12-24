@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-6",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is a guest at her sister's wedding. The wedding is in August. The ceremony is outdoors at 16:00. After the ceremony there is a restaurant.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"wedding_guest\", \"source\": \"her_words\"}, \"role\": {\"value\": \"guest\", \"source\": \"her_words\"}, \"month\": {\"value\": \"august\", \"source\": \"her_words\"}, \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"hot\", \"source\": \"hand\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"summer\", \"source\": \"computed\", \"from\": [\"month\"]}, \"light\": {\"value\": \"daylight\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"26 C and above\", \"stages\": [{\"place\": \"wedding\", \"outdoors\": true, \"part_of_day\": \"day\", \"source\": \"her_words\", \"occasion\": \"wedding_guest\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}, {\"place\": \"festive_dinner\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"wedding_guest\", \"stage\": 1, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}], \"place\": \"wedding\", \"unknown\": [\"weekday\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#b48e77\", \"hair_hex\": \"#c4b3a4\", \"eyes_hex\": \"#4a6b4b\", \"height_cm\": 168, \"girths_cm\": {\"shoulders\": 98, \"bust\": 92, \"waist\": 74, \"hips\": 99}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Dress: fitted bodice with a softly draped V-neckline, short flutter sleeves, defined waist and fluid A-line skirt; midi length, ending at mid-calf; sage green (#8FA58A); silk-blend chiffon with a light viscose lining.\\n\\nShoes: slingback sandals with a slim ankle-side strap and a sturdy block heel of moderate height; warm champagne (#CDB08C); soft leather.\\n\\nBag: small structured clutch with a slim detachable chain; clean envelope shape; warm champagne (#CDB08C); satin.\\n\\nEarrings: fine drop earrings; short, ending just below the lobe; soft gold (#C9A86A); gold-plated metal with small pale green stones.\\n\\nBracelet: slim open cuff; narrow; soft gold (#C9A86A); gold-plated metal.\\n\\nThis sage green picks up the green of your eyes and sits gently beside your light hair and warm skin, so you look fresh in daylight without competing with the bride. Light chiffon with short sleeves keeps you comfortable in August heat and still looks polished enough to carry you from the outdoor ceremony to the restaurant. The defined waist and flowing skirt give a graceful line that moves easily when you sit, stand and dance. A block heel stays steadier than a stiletto if the ceremony is on grass or paving, and the champagne and soft gold tie the look together quietly.\"}],\"usage\":{\"input_tokens\":2404,\"output_tokens\":466},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.754
+ }
+}

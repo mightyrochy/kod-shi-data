@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-6",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Dress: fitted through the bodice with a soft A-line skirt, long sleeves and a shallow V-neck, midi length, deep wine (#6E1F32), matte crepe\\nTights: sheer, full length, soft black (#2B2626), fine-denier nylon\\nShoes: pointed-toe slingback pumps with a slim mid heel, ankle height, black (#141414), smooth leather\\nBag: small structured shoulder bag with a short strap, compact size, black (#141414), smooth leather\\nEarrings: slim drop earrings, just below the earlobe, warm gold (#C9A24B), polished gold-plated metal\\nBracelet: thin chain, close to the wrist, warm gold (#C9A24B), gold-plated metal\\n\\nDeep wine feels warm and romantic in evening light and suits a winter date without looking like a party costume. The fitted bodice and flowing skirt are polished enough for a smart restaurant while staying comfortable through a seated dinner. Long sleeves and sheer tights are enough for a mild evening, so no extra layer is needed. Black accessories keep the look clean, and small touches of gold catch the light near your face and hands across the table.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"винна сукня міді\\\",\\\"details\\\":\\\"прилягаючий ліф, м'яка спідниця А-силуету, довгі рукави, неглибокий V-виріз, довжина міді, матовий креп\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#6E1F32\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"прозорі чорні колготки\\\",\\\"details\\\":\\\"прозорі, повної довжини, тонкий нейлон\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#2B2626\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорні гостроносі слінгбеки\\\",\\\"details\\\":\\\"туфлі з гострим носком і відкритою п'ятою на ремінці, тонкий середній каблук, висота до щиколотки, гладка шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#141414\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорна структурована сумка на плече\\\",\\\"details\\\":\\\"маленька, компактна, жорсткої форми, на короткому ремені, гладка шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#141414\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"золотисті сережки-підвіски\\\",\\\"details\\\":\\\"тонкі, трохи нижче мочки вуха, полірований метал із позолотою\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C9A24B\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"золотистий браслет-ланцюжок\\\",\\\"details\\\":\\\"тонкий ланцюжок, прилягає до зап'ястя, метал із позолотою\\\",\\\"slot\\\":\\\"bracelet\\\",\\\"color_hex\\\":\\\"#C9A24B\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2180,\"output_tokens\":508},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.883
+ }
+}

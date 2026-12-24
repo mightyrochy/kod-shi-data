@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Blazer, softly tailored single-breasted with lightly structured shoulders and a gently shaped waist, ending at the high hip, deep navy #1F2A44, lightweight wool blend\\nBlouse, relaxed straight fit with a small open V-neck and long sleeves, tucked in, warm ivory #F3EBDD, matte silk or viscose crepe\\nTrousers, high-waisted straight leg with a pressed front crease and a smooth flat front, full length just touching the tops of the shoes, deep navy #1F2A44, the same wool blend as the blazer\\nLoafers, flat with an almond toe and a slim sole, clean and unembellished, dark chocolate #4A2F25, smooth leather\\nBelt, narrow with a small simple gold-tone buckle, standard fit at the waist, dark chocolate #4A2F25, smooth leather\\nBag, structured medium tote with room for documents, short shoulder-length handles, dark chocolate #4A2F25, grained leather\\nEarrings, small rounded studs, close to the ear, soft gold #C6A15B, gold-plated metal\\n\\nA matching navy suit reads as prepared and precise for an analyst role at a bank, while feeling softer than black. The warm ivory near your face and the gold and chocolate details pick up the warmth of your skin, eyes and hair. The shaped blazer, V-neck and unbroken line of the trousers create a neat, elongated silhouette, and the loafers keep it polished without any heel.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"темно-синій блейзер\\\",\\\"details\\\":\\\"м'який однобортний крій, легко структуровані плечі, злегка окреслена талія, довжина до верхньої лінії стегон; легка вовняна суміш\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"блуза кольору теплої слонової кістки\\\",\\\"details\\\":\\\"вільний прямий крій, невеликий відкритий V-подібний виріз, довгі рукави, заправлена; матовий шовк або віскозний креп\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#F3EBDD\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-сині прямі штани\\\",\\\"details\\\":\\\"висока посадка, прямі штанини з відпрасованою стрілкою, гладкий плаский перед, повна довжина до верху взуття; вовняна суміш, як у блейзера\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-шоколадні лофери\\\",\\\"details\\\":\\\"пласкі, мигдалеподібний носок, тонка підошва, без оздоблення; гладка шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#4A2F25\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-шоколадний ремінь\\\",\\\"details\\\":\\\"вузький, з невеликою простою золотистою пряжкою, стандартна посадка на талії; гладка шкіра\\\",\\\"slot\\\":\\\"belt\\\",\\\"color_hex\\\":\\\"#4A2F25\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-шоколадна сумка-тоут\\\",\\\"details\\\":\\\"структурована, середнього розміру, з місцем для документів, короткі ручки на плече; зерниста шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#4A2F25\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"сережки-пусети кольору м'якого золота\\\",\\\"details\\\":\\\"невеликі округлі, близько до вуха; позолочений метал\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C6A15B\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2286,\"output_tokens\":657},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.539
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-6",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Blazer: single-breasted, softly tailored with slim notch lapels, ending at the high hip, deep navy (#1F2D48), wool-blend suiting\\nBlouse: relaxed but neat, small stand collar with a concealed button front, hip length and tucked in, warm ivory (#F1E8D8), matte silk-blend crepe\\nTrousers: mid-rise, straight leg with a pressed crease, ankle length, deep navy (#1F2D48), the same wool-blend suiting as the blazer\\nShoes: classic loafers with an almond toe, flat sole, dark chocolate brown (#4A3026), smooth leather\\nBelt: slim, with a small brushed-gold buckle, narrow width, dark chocolate brown (#4A3026), smooth leather\\nBag: structured top-handle tote, medium size and large enough for documents, dark chocolate brown (#4A3026), grained leather\\nEarrings: small round studs, close to the ear, soft gold (#C2A15A), gold-plated metal\\nWatch: slim round face on a narrow strap, wrist-fitted, dark brown (#4A3026) with a gold case (#C2A15A), leather and metal\\n\\nA matching navy blazer and trousers read as precise and dependable, which suits an analyst interview at a bank, while staying softer than black. The warm ivory blouse brightens your face and sits beautifully with your skin tone, and the chocolate leather and gold pick up the warmth of your hair and eyes. The ankle-length straight leg and flat loafers give a clean, polished line and let you walk in with ease.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"темно-синій блейзер\\\",\\\"details\\\":\\\"однобортний, м'якого крою з вузькими лацканами, довжиною до верху стегна, вовняна суміш\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#1f2d48\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"блуза кольору теплої слонової кістки\\\",\\\"details\\\":\\\"вільна, але охайна, з маленьким коміром-стійкою та прихованою застібкою, довжиною до стегон, заправлена, матовий шовковмісний креп\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#f1e8d8\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-сині штани\\\",\\\"details\\\":\\\"із середньою посадкою, прямі, з запрасованою стрілкою, довжиною до щиколотки, та сама вовняна суміш, що й у блейзера\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#1f2d48\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-шоколадні лофери\\\",\\\"details\\\":\\\"класичні, з мигдалеподібним носком, на пласкій підошві, гладка шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#4a3026\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-шоколадний ремінь\\\",\\\"details\\\":\\\"тонкий, вузький, з маленькою матовою золотистою пряжкою, гладка шкіра\\\",\\\"slot\\\":\\\"belt\\\",\\\"color_hex\\\":\\\"#4a3026\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-шоколадна сумка-тоут\\\",\\\"details\\\":\\\"структурована, з верхньою ручкою, середнього розміру, вміщує документи, зерниста шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#4a3026\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"золотисті сережки-гвоздики\\\",\\\"details\\\":\\\"маленькі круглі, близько до вуха, позолочений метал\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#c2a15a\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-коричневий годинник\\\",\\\"details\\\":\\\"тонкий круглий циферблат у золотому корпусі на вузькому ремінці, по зап'ястю, шкіра та метал\\\",\\\"slot\\\":\\\"watch\\\",\\\"color_hex\\\":\\\"#4a3026\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2321,\"output_tokens\":709},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.804
+ }
+}

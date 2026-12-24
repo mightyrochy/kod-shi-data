@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "claude-sonnet-5-6",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Midi dress: A-line with a softly fitted bodice, V-neckline, short flutter sleeves and a fluid skirt, mid-calf length, dusty blue #8EA9C1, silk-blend chiffon with a light viscose lining\\nSandals: slim crossing straps, closed heel counter with ankle strap, mid-height block heel that stays steady on grass or paving, champagne #D8C3A5, smooth leather\\nClutch: small soft envelope shape, hand-held, champagne #D8C3A5, satin\\nEarrings: fine drops with a single pearl, short length, warm ivory #F1E9DA and gold #C9A55C, freshwater pearl and gold-plated metal\\nBracelet: thin open cuff, narrow, gold #C9A55C, gold-plated metal\\n\\nThis outfit suits a guest at a sister's wedding: it looks festive and polished while leaving white and ivory dresses to the bride. The light chiffon and short sleeves stay comfortable at an outdoor ceremony in August heat, with no extra layer needed. The mid-calf length and block heel move easily from the ceremony to the restaurant table. Dusty blue with champagne and gold reads soft and fresh in daylight and still looks dressed for the evening.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"сукня міді пильно-блакитна\\\",\\\"details\\\":\\\"А-силует із м'яко прилеглим ліфом, V-подібний виріз, короткі рукави-крильця та плинна спідниця, довжина до середини литки; шовковий шифон із легкою віскозною підкладкою\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#8EA9C1\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"босоніжки кольору шампанського\\\",\\\"details\\\":\\\"тонкі перехресні ремінці, закрита п'ята з ремінцем на щиколотці, стійкий блочний каблук середньої висоти; гладка шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#D8C3A5\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"клатч кольору шампанського\\\",\\\"details\\\":\\\"невеликий м'який конверт, носиться в руці; атлас\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#D8C3A5\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"сережки з перлиною кольору теплої слонової кістки\\\",\\\"details\\\":\\\"витончені короткі підвіски з однією перлиною; прісноводна перлина та позолочений метал\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#F1E9DA\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"браслет золотистий\\\",\\\"details\\\":\\\"тонкий вузький відкритий манжет; позолочений метал\\\",\\\"slot\\\":\\\"bracelet\\\",\\\"color_hex\\\":\\\"#C9A55C\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2211,\"output_tokens\":472},\"stop_reason\":\"end_turn\"}",
+  "секунд": 3.623
+ }
+}
