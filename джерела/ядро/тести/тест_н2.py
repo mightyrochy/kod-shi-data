@@ -171,7 +171,7 @@ class ПалітраУШтатномуЗапуску(TestCase):
                 волосся = [р for р in рядки if р["kind"] == "hair"]
                 self.assertEqual(len(волосся), 24)
                 # Запис без кольору (слово крамниці його не задає) — колір невідомий; плану кольорів нема — колонки нема.
-                self.assertEqual({р.get("scheme_colour") for р in волосся}, {"unknown"} if вибір else {None})
+                self.assertEqual({р.get("scheme_colour") for р in волосся}, {""} if вибір else {None})
                 self.assertNotIn("slot_roles", тіло["person"]["palette"]["value"])
         тіло, рядки = self._перший_запит(каталог, схема="аналогова", записи="без")
         self.assertNotIn("slot_roles", тіло["person"]["palette"]["value"])
@@ -1667,7 +1667,7 @@ class ДоговірН2(TestCase):
             пакет = дріт["pool"]
             by_n = {р[пакет["cols"].index("n")]: р for р in пакет["rows"]}
             self.assertNotIn("heel", пакет["cols"])
-            self.assertEqual(by_n[self.адреси["sandals"]][пакет["cols"].index("record")], "unknown")
+            self.assertEqual(by_n[self.адреси["sandals"]][пакет["cols"].index("record")], "")
 
     def test_картка_лише_з_розібраних_полів(self):
         """Т48. Рядок поза JSON об'єктом не стає текстом картки: читач бере лише об'єкт, текст довкола — у журнал,

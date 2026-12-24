@@ -86,7 +86,7 @@ class ВзятаПалітраВДоборі(unittest.TestCase):
                 self.assertEqual(sum(к == код for к, _ in рядки), 3, (частина, код))
                 self.assertIn(частина, з_міткою[код].split(", "))
             self.assertIn(інша, з_міткою)     # вибір веде, а не відсіває: решта кольорів схеми теж тут
-            self.assertEqual(з_міткою[інша], "unknown")
+            self.assertEqual(з_міткою[інша], "")
             self.assertEqual(len(готовий.речі), len(каталог))
             бачені.append(з_палітри)
         self.assertNotEqual(*бачені)

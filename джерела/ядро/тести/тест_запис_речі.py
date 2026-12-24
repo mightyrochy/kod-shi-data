@@ -49,7 +49,7 @@ class РядокКандидата(unittest.TestCase):
         рядок = запит._рядок("#1·01", р_, {"за": None, "факти_рангу": {"колір": "схема", "щабель": 0}})
         self.assertEqual(tuple(рядок), запит._КОЛОНКИ)
         self.assertEqual((рядок["n"], рядок["price"], рядок["kind"], рядок["record"], рядок["scheme_colour"]),
-                         ("#1·01", 3000, "shoes", "place shoes | kind flat ankle boots", "scheme"))
+                         ("#1·01", 3000, "shoes", "|kind flat ankle boots", "scheme"))
 
 class ЧитанняВРіч(unittest.TestCase):
     def test_закрити_плечі_знімає_відкриті_а_невідомий_виріз_лишає(self):

@@ -41,7 +41,7 @@ _ПОЛЯ_ДНЯ = {
 }
 # поля її дня в картці (`картка.ПОЛЯ_ДНЯ`), що кажуть погоду, а не нагоду
 _ПОГОДА_ДНЯ = ("смуга_погоди", "опади")
-# Кандидат стилістці: номер, ціна, місце, запис речі дослівно (`рядок_запису.опис`) і лише те, чого запис не каже: чим
+# Кандидат стилістці: номер, ціна, місце, запис речі стисло, але відновно до знака (`рядок_запису.опис_у_пулі`), і лише те, чого запис не каже: чим
 # колір речі є для схеми дня, чому річ у доборі й одним рядком `shop` усе, що про річ каже крамниця: склад, погода,
 # мірки (`_слова_крамниці`; паспорт Посадка, п.17). Що це слова крамниці, раз називають ключі пулу (`_ключі_пулу`;
 # Посадка, п.4). Жоден факт про річ не йде стилістці двічі.
@@ -89,13 +89,14 @@ def _її_речі_у_запиті(тіло, пул, номери, *, склад
 
 
 def _ключі_пулу(колонки, з_гардеробом=False):
-    """Що означають колонки рядка кандидата; як читати сам запис речі, каже `рядок_запису.легенда`."""
+    """Що означають колонки рядка кандидата й порожня клітинка в кожній; як читати сам запис речі, каже
+    `рядок_запису.легенда`."""
+    гардероб = (f"{_ЇЇ_ЦІНА} marks an item from her own wardrobe: a candidate like the rest, you decide whether to use "
+                "it. Other values are " if з_гардеробом else "")
     ключі = (
         ("n", "exact item number"),
-        *([("price", f"{_ЇЇ_ЦІНА} marks an item from her own wardrobe: " + (
-            "a candidate like the rest, you decide whether to use it. Other values are shop prices"))]
-          if з_гардеробом else ()),
-        ("record", рядок_запису.легенда()),
+        ("price", f"{гардероб}shop prices; an empty cell means the price is not known"),
+        ("record", f"{рядок_запису.легенда()}. An empty cell means nothing is recorded about the item from photos"),
         ("shop", "what the shop itself states about the item; empty or absent means the shop does not say. Fibres "
                  "come first: the shell without a label, then lining, trim or filling by name. Then lining, sole, the "
                  "shop's season, filling, water resistance, heel and denier: use these alongside warms, which does "
@@ -103,16 +104,17 @@ def _ключі_пулу(колонки, з_гардеробом=False):
                  "in brackets is for that size, a list without sizes is not tied to sizes, and from is where it is "
                  "measured from. A sleeve, from the waist, to the waist or front-top length is a part of the item, "
                  "not its garment length"),
-        ("notes", "facts about this item for her and today; each is a reason to weigh, never a ban"),
-        ("reason", "why this item is here, if known"),
+        ("notes", "facts about this item for her and today; each is a reason to weigh, never a ban; an empty list "
+                  "means there is no note"),
+        ("reason", "why this item is here; no_reason means no particular reason is recorded"),
         ("scheme_colour", "what the item's colour is for today's palette scheme: scheme — in a colour family of the "
                           "scheme (and in her chosen saturation); in a scheme of two or three colours the "
                           "colours the item carries follow, as in scheme: red; accent — in the accent family of the scheme; "
                           "neutral — a neutral background colour, which may have a hue; other — a known colour outside the scheme, offered with this "
-                          "mark; unknown — its colour is not known"),
+                          "mark; unknown or an empty cell — its colour is not known"),
         ("palette_colour", "which colours or metal of the palette chosen for today (person.palette, palette_colours and "
                            "base) this item carries; the outfit is meant to be built from them, and an item without this "
-                           "mark is still allowed. white tells which white suits her when an item is white, first of "
+                           "mark, an empty cell, is still allowed. white tells which white suits her when an item is white, first of "
                            "all near the face; it does not ask for white items"),
     )
     return {к: опис for к, опис in ключі if к in колонки}
@@ -1004,10 +1006,16 @@ def _рядок(н, річ, кандидат, день=None):
     """Кандидат стилістці: опис запису речі й лише те, чого опис не каже (`_КОЛОНКИ`); без дня позначок про неї нема."""
     факти = кандидат.get("факти_рангу", {})
     полюси = ", ".join(map(_полюс_дротом, факти.get("полюси", ())))
-    return {"n": н, "price": _ЇЇ_ЦІНА if річ.з_гардероба else _значення(річ.ціна), "kind": СЛОТИ[річ.слот],
-            "record": рядок_запису.опис(річ.запис) or "unknown",
-            "scheme_colour": КОЛІР_ДРОТОМ.get(факти.get("колір"), "unknown") + (f": {полюси}" if полюси else ""),
-            "palette_colour": ", ".join(факти.get("взяте", ())) or "unknown",
+    ціна = _значення(річ.ціна)
+    if isinstance(ціна, float) and ціна.is_integer():
+        ціна = int(ціна)
+    вид = СЛОТИ[річ.слот]
+    колір = КОЛІР_ДРОТОМ.get(факти.get("колір"), "unknown") + (f": {полюси}" if полюси else "")
+    # «unknown» — порожньою клітинкою; що вона означає в кожній колонці, каже `_ключі_пулу`
+    return {"n": н, "price": _ЇЇ_ЦІНА if річ.з_гардероба else "" if ціна == "unknown" else ціна, "kind": вид,
+            "record": рядок_запису.опис_у_пулі(річ.запис, вид),
+            "scheme_colour": "" if колір == "unknown" else колір,
+            "palette_colour": ", ".join(факти.get("взяте", ())),
             "shop": _слова_крамниці(річ),
             "notes": слова_правил.позначки(день, річ) if день is not None else [],
             "reason": кандидат["за"] or {"code": "no_reason"}}

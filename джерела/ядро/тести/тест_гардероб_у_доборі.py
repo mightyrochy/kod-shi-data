@@ -152,7 +152,7 @@ class Запит(unittest.TestCase):
         усі = складання(п)
         self.assertEqual(set(усі.номери) - set(п.гардероб), set(каталожні.номери))
         self.assertEqual(len(set(усі.номери) & set(п.гардероб)), 12)
-        межа = (каталожні.розмір["messages_utf16_units"] + усі.розмір["messages_utf16_units"]) // 2
+        межа = (каталожні.розмір["messages_utf16_units"] + 3 * усі.розмір["messages_utf16_units"]) // 4
         тісно = складання(п, межа_повідомлень=межа)
         self.assertEqual(set(тісно.номери) - set(п.гардероб), set(каталожні.номери))
         self.assertTrue(0 < len(set(тісно.номери) & set(п.гардероб)) < 12)
