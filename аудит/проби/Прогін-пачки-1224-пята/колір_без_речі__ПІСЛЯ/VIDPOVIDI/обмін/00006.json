@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"It is an ordinary working day. She will be at the office. It is minus five degrees outside. She wants something green.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": \"unknown\", \"name\": \"щось зелене\", \"shop\": \"unknown\", \"color\": \"green\", \"owned\": false, \"source\": \"її_слова\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"її_слова\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"її_слова\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"дата\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"її_слова\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}], \"place\": \"office\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-knit turtleneck sweater, close but relaxed fit, hip length, warm ivory (#EFE8D8), merino wool\\nTailored trousers, straight leg with a pressed crease, full length, deep forest green (#1F4D3A), wool flannel with a stretch lining\\nSingle-breasted blazer, softly structured with notched lapels, hip length, charcoal grey (#3C3F43), wool blend\\nLong coat, straight cut with a wrap belt, mid-calf length, dark camel (#A57C52), wool and cashmere blend with a quilted lining\\nAnkle boots, almond toe with a low block heel and grippy rubber sole, ankle length, dark chocolate (#3B2A22), waterproofed leather\\nWarm socks, ribbed, mid-calf length, deep forest green (#1F4D3A), merino wool\\nScarf, wide and rectangular, long enough to wrap twice, muted sage (#9CAF88), brushed wool\\nGloves, slim fit, wrist length, dark chocolate (#3B2A22), leather with cashmere lining\\nStructured tote, clean rectangular shape, medium size, dark chocolate (#3B2A22), grained leather\\nSmall hoop earrings, smooth and rounded, short, soft gold (#C9A45C), gold-plated metal\\n\\nThe forest green trousers give you the green you wanted in a deep shade that feels at home in the office. Ivory and charcoal keep the top polished, while the sage scarf repeats the green near your face. The merino, flannel, lined coat and grippy boots are made for a frosty commute, and you can take off the blazer if the office runs warm.\"}],\"usage\":{\"input_tokens\":2151,\"output_tokens\":678},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.746
+ }
+}

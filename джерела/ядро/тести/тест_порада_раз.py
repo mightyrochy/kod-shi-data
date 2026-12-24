@@ -9,6 +9,8 @@ from ядро import ситуація, теми_поради
 from ядро.поняття import Факт, Ситуація
 from ядро.тести.ситуації import повна_відповідь
 
+ВАЖЛИВЕ = "what_matters_to_her_that_day_and_what_she_will_not_wear"
+
 
 def _хід(день, репліки, відповідь):
     """Один хід розмови з записаною відповіддю моделі: (запит розмови, нова Ситуація)."""
@@ -32,12 +34,12 @@ class ПорадаРаз(TestCase):
     def test_тема_дається_раз_а_нагоду_питають_поки_нема(self):
         день = ситуація.порожня("2026-12-18")
         самі = lambda с: [т for т in теми_поради.теми(с) if isinstance(т, str)]  # noqa: E731
-        self.assertEqual(самі(день), ["occasion", "weather", "will_not_wear", "movement", "goal"])
+        self.assertEqual(самі(день), ["occasion", "weather", ВАЖЛИВЕ])
         # нагоду питають, поки її нема, і запропонованою вона не стає
-        вдома = ситуація.правка(день, "подія", "home", "2026-12-18")
+        робота = ситуація.правка(день, "подія", "work", "2026-12-18")
         self.assertEqual(теми_поради.подані(день, день), ())
-        self.assertEqual(теми_поради.подані(день, вдома), ("weather", "will_not_wear", "movement", "goal"))
-        вже = Ситуація(1, {}, {}, запропоновано=("weather", "will_not_wear", "movement", "goal"))
+        self.assertEqual(теми_поради.подані(день, робота), ("weather",))
+        вже = Ситуація(1, {}, {}, запропоновано=("weather", ВАЖЛИВЕ))
         self.assertEqual(самі(вже), ["occasion"])
 
     def test_хід_без_нового_не_повторює_раніше_дане(self):
@@ -47,19 +49,18 @@ class ПорадаРаз(TestCase):
         з1, день1, збій = _хід(день, репліки, вістка)
         self.assertIsNone(збій)
         self.assertEqual(json.loads(з1.модель["messages"][0]["content"])["still_unknown"][0], "occasion")
-        self.assertEqual(set(день1.запропоновано), {"weather", "will_not_wear", "movement", "goal"})
+        self.assertEqual(день1.запропоновано, (ВАЖЛИВЕ,))
         репліки2 = [*репліки, {"хто": "ші", "текст": "Записала."}, {"хто": "вона", "текст": "Яка сукня краща?"}]
         з2, день2, _ = _хід(день1, репліки2, вістка)
         тіло2 = json.loads(з2.модель["messages"][0]["content"])
         подані = [т if isinstance(т, str) else т["topic"] for т in тіло2["still_unknown"]]
-        self.assertFalse({"weather", "will_not_wear", "movement", "goal"} & set(подані))
+        self.assertNotIn(ВАЖЛИВЕ, подані)
 
     def test_названа_потім_тема_записується_як_завжди(self):
-        день = Ситуація(1, {}, {}, запропоновано=("weather", "will_not_wear", "movement", "goal"))
-        self.assertEqual(день.в_json()["запропоновано"], ["weather", "will_not_wear", "movement", "goal"])
-        вона = Ситуація(1, {"пішки_хв": Факт(30, "її_слова", "піших пів години")}, {},
-                        запропоновано=("movement",))
-        self.assertNotIn("movement", теми_поради.теми(вона))
+        день = Ситуація(1, {}, {}, запропоновано=("weather", ВАЖЛИВЕ))
+        self.assertEqual(день.в_json()["запропоновано"], ["weather", ВАЖЛИВЕ])
+        вона = Ситуація(1, {"смуга_погоди": Факт("frost", "її_слова", "мороз")}, {}, запропоновано=("weather",))
+        self.assertNotIn("weather", теми_поради.теми(вона))
 
     def test_пам_ять_переживає_json_і_ручні_правки(self):
         день = Ситуація(2, {}, {}, запропоновано=("goal", "goal", "weather"))
