@@ -2477,6 +2477,8 @@ async function звіритиЗаписСвоєїРечіП(){
          JSON.stringify(рядокЯдра(2)) === JSON.stringify({...старий, ...після.closet[2].запис})
          && JSON.stringify(рядокЯдра(0)) === JSON.stringify({slot: після.closet[0].slot, code: {}, complete: true, ...після.closet[0].запис}),
          [рядокЯдра(0), рядокЯдра(2)]);
+    const зЧужим = а.w.MirrorOwnRecord.row({...після.closet[2], мітки_речі: {...старий, доповнення: "x", крамниця: {}, річ: 1}}).record;
+    тест("Чого новий запис не має, того ядру зі старого не йде", JSON.stringify(зЧужим) === JSON.stringify(рядокЯдра(2)), зЧужим);
     тест("Один запит — правила першим блоком у кеші, її слова й кадр; усе сказане про річ модель дістає",
          запити.every(з => з.правила.text.length > 20000 && з.правила.cache_control.ttl === "1h" && з.правила.text === запити[0].правила.text)
          && запити[1].текст.includes("Her words: Верх, лимонний"), запити.map(з => ({...з, правила: з.правила.text.length})));
@@ -6420,6 +6422,31 @@ async function звіритиРедакціюВидалення(){
       !вміст.querySelector('img')&&недоступне()&&!вміст.textContent.includes('Чорна сумка'),вміст.innerHTML.slice(0,300));
     тест('…а на плитці розвороту назва як була',підпис(плитки[1])==='Чорна сумка',плитки[1].innerHTML);
     w.MirrorRoom.close();
+    тест('без винятків',помилки.length===0,помилки);
+    дом.window.close();
+  }
+
+  розділ("1п-б2. КРАМНИЦЯ НЕ ВІДДАЛА ПЕРШЕ ФОТО — КАРТКА БЕРЕ НАСТУПНЕ ЦІЄЇ Ж РЕЧІ (#5653)");
+  {
+    const {w,d,дом,помилки}=сторінка();
+    await чекатиНа(()=>w.MirrorRoom?.available(), 'Люстерко не відкрилося');
+    w.__кя={рука:'1',збій:null,опис_en:'Look',речення:{text:[],fallback:[]},речі:[
+      {ід:'к@0',слот:'верх',назва:'Кардиган',фото:['https://example.com/a.jpg','https://example.com/b.jpg'],ціна:100},
+      {ід:'с@0',слот:'сумка',назва:'Сумка',фото:['https://example.com/c.jpg'],ціна:100}]};
+    w.eval(`П={ід:'запасні',картки:[карткаЯдраНаЕкранП(__кя,1)]};
+      Екран.змінити({образ:{поз:0}});
+      document.getElementById('картки').replaceChildren(рендерКартку(0));MirrorRoom.route('образи');`);
+    const host=d.getElementById('mirror-look-sides');
+    await чекатиНа(()=>host.querySelector('[data-ux=pair-piece]'), 'нема плиток');
+    const впало=і=>{і.dispatchEvent(new w.Event('error'));return і.src;};
+    тест('плитка речі з картки ядра йде до другого фото', впало(host.querySelector('[data-ux=pair-piece] img'))==='https://example.com/b.jpg');
+    тест('одне фото — ряду картка не несе', w.eval('П.картки[0].речі[1].фото_усі')===undefined);
+    w.eval(`П.картки[0].речі[0]={id:'н@0',слот:'верх',назва:'Светр',фото:'https://example.com/d.jpg',фото_усі:['https://example.com/d.jpg','https://example.com/e.jpg']};
+      П.картки[0].етапи.заміни=[{ід:'к@0',зняті:['к@0'],нові:['н@0']}];MirrorRoom.refresh();`);
+    await чекатиНа(()=>host.querySelectorAll('.pair-replacement img').length===2, 'нема «Була → Тепер»');
+    тест('«Була → Тепер»: обидва фото йдуть до запасного',
+      [...host.querySelectorAll('.pair-replacement img')].map(впало).join()==='https://example.com/b.jpg,https://example.com/e.jpg',
+      host.querySelector('.pair-replacement').innerHTML);
     тест('без винятків',помилки.length===0,помилки);
     дом.window.close();
   }
