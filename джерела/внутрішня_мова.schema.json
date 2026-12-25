@@ -6357,6 +6357,15 @@
            },
            "description": "what the item must not be or have, one entry for each thing she rules out; never list in record all that is left instead"
           },
+          "made_by": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "string",
+            "minLength": 1
+           },
+           "description": "the brand or the shop whose items she wants, when she names one: its name in Latin letters as on its label; it never goes in beyond_record"
+          },
           "max_price": {
            "type": "integer",
            "minimum": 1,

@@ -137,6 +137,48 @@ class ПошукЗвичноюНазвою(unittest.TestCase):
                 self.знайти(назви, річ("кемел", self.КЕМЕЛ))
 
 
+class ПошукЗаБрендом(unittest.TestCase):
+    """«Щось від Вовк»: котрі з назв каталогу це — каже модель (тут заглушка), код лише відбирає за ними."""
+
+    def знайти(self, *відповіді, **опис):
+        ряд = (("своя", "VOVK", "a.ua"), ("премія", "Vovk Premium", "a.ua"), ("чужа", "Gepur", "a.ua"),
+               ("без бренду", None, "b.ua"), ("крамниці", None, "vovk.com"))
+        каталог = [{**_рядок(ід, "низ", "place bottom | kind trousers\n" + колір("black")), "назва": ід, "бренд": бренд,
+                    "магазин": магазин, "фото": [f"https://a.ua/{н}.jpg"], "ціна": 900}
+                   for н, (ід, бренд, магазин) in enumerate(ряд)]
+        запити, черга = [], list(відповіді)
+
+        def модель(з):
+            запити.append(json.loads(з.модель["messages"][0]["content"]))
+            if (так := черга.pop(0)) is None:
+                return {"збій": {"вид": "час"}}
+            номер = {назва: н for н, назва in запити[-1]["names"]}
+            return {"текст": json.dumps({"yes": [номер[н] for н in так], "near": []})}
+
+        дані, картка, _ = до_кінця(інструменти_розмови._пошук({"made_by": ["Vovk"], **опис}, ситуація.порожня("2026-12-25"),
+                                                              {"дата": "2026-12-25", "каталог": каталог, "профіль": {}}), модель)
+        return запити, дані, картка
+
+    def test_знаходить_і_за_брендом_і_за_крамницею(self):
+        (запит,), дані, картка = self.знайти(("VOVK", "Vovk Premium", "vovk.com"))
+        self.assertEqual(запит["she_names"], ["Vovk"])
+        self.assertEqual([назва for _, назва in запит["names"]], ["VOVK", "a.ua", "Vovk Premium", "Gepur", "b.ua", "vovk.com"])
+        self.assertCountEqual([в["id"] for в in картка["варіанти"]], ["своя", "премія", "крамниці"])
+        self.assertEqual({р["name"]: (р.get("differs", []), р.get("not_stated", [])) for р in дані["closest"]},
+                         {"чужа": (["made_by"], []), "без бренду": ([], ["made_by"])})
+
+    def test_бренду_в_каталозі_нема(self):
+        _, дані, картка = self.знайти(())
+        self.assertEqual((дані["made_by_unknown"], дані["search"]["result"], картка["варіанти"]),
+                         (["Vovk"], "catalogue_has_none", []))
+        _, дані, картка = self.знайти((), record={"kind": ["trousers"]})
+        self.assertEqual((дані["made_by_unknown"], len(картка["варіанти"])), (["Vovk"], 5), "річ від інших — із застереженням")
+
+    def test_не_звірено_не_те_саме_що_нема(self):
+        запити, дані, _ = self.знайти(None, None)
+        self.assertEqual((len(запити), дані["done"], "made_by_unknown" in дані), (2, False, False))
+
+
 class ПошукПозаСловником(unittest.TestCase):
     """Чого перелік не має («палаццо»), те в описах речей читає модель: код звужує каталог рештою названого, а слів не
     читає. Модель тут — заглушка: тест міряє, що їй дано і що стає з її відповіді."""
