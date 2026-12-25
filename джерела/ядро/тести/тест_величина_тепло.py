@@ -3,31 +3,54 @@
 import unittest
 from dataclasses import replace
 from math import inf
+from unittest.mock import patch
 
 from ядро import величини
 from ядро.величини import тепло as величина
 from ядро.поняття import НЕВІДОМО
-from ядро.тести.величини_спільне import _одяг, _погода
+from ядро.річ_таблиці import Волокно, Крамниця
+from ядро.тести.величини_спільне import _погода, _р
 
 
 # Сукня без рукава до коліна з тонкої тканини й туфлі — найлегший запис рядків таблиці; светр — кардиган із довгим
 # рукавом; пальто середнього тепла (демісезонне) рядка не має, та не тепліше за зимове — проміжок рядків пальта, пуховика й
 # парки.
-def _сукня(ід="с", warmth="light"):
-    return _одяг(ід, "сукня", kind="dress", construction="woven", sleeve_length="sleeveless", length="knee",
-                 warmth=warmth)
+_ПЛАЩ = "place outer layer | kind coat | material raincoat fabric; where outside | warms moderately"
+_ТКАНЕ = "material smooth suiting; where outside"
+_ВЯЗАНЕ = "material sweater knit; where outside"
 
 
-def _туфлі(ід="т"):
-    return _одяг(ід, "взуття", kind="shoes")
+def _сукня(ід="с", гріє="slightly", рукав="sleeveless", край="knee", матеріал=_ТКАНЕ):
+    return _р(ід, f"place dress | kind dress | {матеріал} | sleeve {рукав} | hem {край} | warms {гріє}")
 
 
-def _кардиган(ід="к", warmth="warm"):
-    return _одяг(ід, "верхній_шар", kind="cardigan", construction="knit", sleeve_length="wrist", warmth=warmth)
+def _взуття(ід="т", вид="pumps"):
+    return _р(ід, f"place shoes | kind {вид}")
 
 
-def _пальто(ід="п", warmth="medium"):
-    return _одяг(ід, "верхній_шар", kind="coat", construction="woven", sleeve_length="wrist", warmth=warmth)
+def _кардиган(ід="к", гріє="well"):
+    return _р(ід, f"place outer layer | kind cardigan | {_ВЯЗАНЕ} | sleeve wrist | warms {гріє}")
+
+
+def _пальто(ід="п", гріє="moderately", решта="closure front single-breasted"):
+    return _р(ід, f"place outer layer | kind coat | {_ТКАНЕ} | sleeve wrist | warms {гріє} | {решта}")
+
+
+def _светр(ід="в", гріє="well", рукав="wrist"):
+    return _р(ід, f"place top | kind sweater | {_ВЯЗАНЕ} | sleeve {рукав} | warms {гріє}")
+
+
+def _штани(ід="ш", гріє="well", край="ankle", матеріал=_ТКАНЕ):
+    return _р(ід, f"place bottom | kind trousers | {матеріал} | hem {край} | warms {гріє}")
+
+
+def _спідниця(ід, край):
+    return _р(ід, f"place bottom | kind skirt | {_ТКАНЕ} | hem {край} | warms well")
+
+
+def _комплект(*речі, ід="к", **поля):
+    """Комплект, чиї речі названо рядками `речі`."""
+    return _р(ід, "\n+\n".join(("place set | kind matching set", *речі)), **поля)
 
 
 class ТеплоОбразу(unittest.TestCase):
@@ -37,181 +60,175 @@ class ТеплоОбразу(unittest.TestCase):
     def test_рядок_за_будовою_запису_а_не_за_назвою(self):
         # кардиган із довгим рукавом — рядок светра (рішення, п.3); тонкий — 0,25, теплий — 0,36; середнє тепло —
         # між ними
-        self.assertEqual(величина.тепло_речі(_кардиган(warmth="warm")), (0.36, 0.36))
-        self.assertEqual(величина.тепло_речі(_кардиган(warmth="light")), (0.25, 0.25))
-        self.assertEqual(величина.тепло_речі(_кардиган(warmth="medium")), (0.25, 0.36))
+        self.assertEqual(величина.тепло_речі(_кардиган()), (0.36, 0.36))
+        self.assertEqual(величина.тепло_речі(_кардиган(гріє="slightly")), (0.25, 0.25))
+        self.assertEqual(величина.тепло_речі(_кардиган(гріє="moderately")), (0.25, 0.36))
         # той самий запис тепла — та сама цифра, хоч як річ названо
         for назва in ("Легка сукня", "Зимова пухова сукня"):
             self.assertEqual(величина.тепло_речі(replace(_сукня(), назва=назва)), (0.23, 0.23))
-        # без запису тепла — поле товщини, як у пулі (`придатність.смуги_запису`)
-        self.assertEqual(величина.тепло_речі(_одяг("ш", "низ", kind="trousers", construction="woven",
-                                                   length="ankle", thickness="thick")), (0.24, 0.24))
+        # без запису тепла — товщина, як у пулі (`придатність.смуги_запису`)
+        self.assertEqual(величина.тепло_речі(_р("ш", f"place bottom | kind trousers | {_ТКАНЕ} | hem ankle | "
+                                                     "thickness thick")), (0.24, 0.24))
 
     def test_між_рядками_межі_а_не_найближчий_рядок(self):
         # светр із коротким рукавом: рядка нема — між жилетом і довгим рукавом тієї самої товщини
-        self.assertEqual(величина.тепло_речі(_одяг("с", "верх", construction="knit", sleeve_length="elbow",
-                                                   warmth="light")), (0.13, 0.25))
+        self.assertEqual(величина.тепло_речі(_светр(гріє="slightly", рукав="elbow")), (0.13, 0.25))
         # спідниця коротша за коліно — не тепліша за рядок; довша — не легша й вкриває ще хіба гомілки (ISO 9920:
         # 0,0061 clo на відсоток тіла, гомілки — 14)
-        спідниця = dict(kind="skirt", construction="woven", warmth="warm")
-        self.assertEqual(величина.тепло_речі(_одяг("а", "низ", length="above_knee", **спідниця)), (0.0, 0.23))
-        self.assertEqual(величина.тепло_речі(_одяг("б", "низ", length="mid_calf", **спідниця)),
-                         (0.23, 0.23 + 0.0061 * 14))
+        self.assertEqual(величина.тепло_речі(_спідниця("а", "above knee")), (0.0, 0.23))
+        self.assertEqual(величина.тепло_речі(_спідниця("б", "widest calf")), (0.23, 0.23 + 0.0061 * 14))
 
-    def test_від_до_й_кандидати_запису_несуть_межі_всіх_своїх_щаблів(self):
-        # «від–до» шкали — тепло всіх щаблів між межами, а не мовчазна річ: міді (`below_knee–mid_calf`) — не легша
-        # за рядок, як і кожен її щабель; коротша за коліно — не тепліша
-        спідниця = dict(kind="skirt", construction="woven", warmth="warm")
-        self.assertEqual(величина.тепло_речі(_одяг("а", "низ", length="below_knee–mid_calf", **спідниця)),
+    def test_сусідні_слова_несуть_межі_обох_своїх_щаблів(self):
+        # два сусідні слова — тепло обох щаблів, а не мовчазна річ: міді — не легша за рядок, як і кожен її щабель;
+        # коротша за коліно — не тепліша
+        self.assertEqual(величина.тепло_речі(_спідниця("а", "below knee / widest calf")),
                          (0.23, 0.23 + 0.0061 * 14))
-        self.assertEqual(величина.тепло_речі(_одяг("б", "низ", length="mid_thigh–above_knee", **спідниця)),
-                         (0.0, 0.23))
-        # «не певний» із «від–до» серед кандидатів — межі всіх кандидатів, а не лише того, що без тире
-        светр = dict(construction="knit", warmth="light")
-        self.assertEqual(величина.тепло_речі(_одяг("в", "верх", sleeve_length="shoulder–above_elbow", **светр)),
-                         (0.13, 0.25))
-        self.assertEqual(величина.тепло_речі(_одяг("г", "верх", sleeve_length={
-            "uncertain": ["shoulder–above_elbow", "sleeveless"]}, **светр)), (0.13, 0.25))
+        self.assertEqual(величина.тепло_речі(_спідниця("б", "mid-thigh / above knee")), (0.0, 0.23))
+        for рукав in ("cap / above elbow", "sleeveless / cap"):
+            with self.subTest(рукав=рукав):
+                self.assertEqual(величина.тепло_речі(_светр(гріє="slightly", рукав=рукав)), (0.13, 0.25))
 
     def test_річ_без_рядка_має_верх_а_не_нуль_і_не_безмежність(self):
         # рядка нема, та відомо, що річ вкриває: демісезонне пальто й накидка — не тепліші за найтепліший рядок
         # вуличного (парка, 0,70), шарф — за ISO 9920 від шиї й тулуба, шапка — від голови й шиї; сумка тепла не несе
-        for річ, верх in ((_пальто(), 0.70), (_одяг("н", "верхній_шар", kind="cape", warmth="medium"), 0.70),
-                          (_одяг("ш", "шарф", kind="scarf", warmth="warm"), 0.0061 * 28),
-                          (_одяг("г", "головний_убір", kind="beanie", warmth="warm"), 0.0061 * 9)):
+        for річ, верх in ((_пальто(), 0.70), (_р("н", "place outer layer | kind cape | warms moderately"), 0.70),
+                          (_р("ш", "place scarf | kind long scarf | warms well"), 0.0061 * 28),
+                          (_р("г", "place headwear | kind knit hat | warms well"), 0.0061 * 9)):
             with self.subTest(річ=річ.ід):
                 self.assertEqual(величина.тепло_речі(річ)[0], 0.0)
                 self.assertAlmostEqual(величина.тепло_речі(річ)[1], верх)
-        self.assertIsNone(величина.тепло_речі(_одяг("м", "сумка", kind="bag")))
+        self.assertIsNone(величина.тепло_речі(_р("м", "place bag | kind bag")))
         # комбінезон — верх і штани одним полотном: сума їхніх рядків
-        комбінезон = величина.тепло_речі(_одяг("к", "сукня", kind="jumpsuit", construction="woven", warmth="light",
-                                               sleeve_length="wrist", length="ankle"))
+        комбінезон = величина.тепло_речі(_р("к", f"place jumpsuit | kind jumpsuit | {_ТКАНЕ} | "
+                                             "sleeve wrist | hem ankle | warms slightly"))
         self.assertAlmostEqual(комбінезон[0], 0.25 + 0.15)
         self.assertAlmostEqual(комбінезон[1], 0.25 + 0.15)
         # речі, місця якої запис не каже, код не знає: межі нема, і вона мовчить
-        т = величина.тепло([_сукня(), _туфлі(), _одяг("?", НЕВІДОМО)], _погода("cold"))
+        т = величина.тепло([_сукня(), _взуття(), _р("?", "place ?")], _погода("cold"))
         self.assertEqual((т.образ[1], т.мовчить, т.бік), (inf, 1, None))
 
     def test_шарф_і_шапка_не_ховають_образу_без_пальта(self):
         # склади приладу `правила_діють` на морозі: сукня чи светр зі спідницею, чоботи й шарф, а пальта нема
-        шарф, шапка = _одяг("ш", "шарф", kind="scarf", warmth="warm"), _одяг("г", "головний_убір", kind="beanie")
-        чоботи = _одяг("ч", "взуття", kind="boots")
-        тепла_сукня = _одяг("с", "сукня", kind="dress", construction="woven", sleeve_length="wrist",
-                            length="mid_calf", warmth="warm")
+        шарф, шапка = _р("ш", "place scarf | kind long scarf | warms well"), _р("г", "place headwear | kind knit hat")
+        чоботи, тепла_сукня = _взуття("ч", "tall boots"), _сукня(гріє="well", рукав="wrist", край="widest calf")
         for смуга in ("frost", "deep_frost"):
             with self.subTest(смуга=смуга):
                 self.assertEqual(величина.тепло([тепла_сукня, чоботи, шарф, шапка], _погода(смуга)).бік, "lighter")
                 # під зимовим пальтом той самий образ уже не певно легший
-                self.assertIsNone(величина.тепло([тепла_сукня, чоботи, шарф, шапка, _пальто(warmth="warm")],
+                self.assertIsNone(величина.тепло([тепла_сукня, чоботи, шарф, шапка, _пальто(гріє="well")],
                                                  _погода(смуга)).бік)
 
+    def test_від_вісімнадцяти_один_шар_не_легший_за_погоду(self):
+        """K-WEA-01: «at 18–26 °C top + bottom is silent» — ні сукня, ні верх із низом легшими за погоду не бувають."""
+        спідниця = _р("сп", f"place bottom | kind skirt | {_ТКАНЕ} | hem above knee | warms slightly")
+        футболка = _р("ф", f"place top | kind t-shirt | {_ТКАНЕ} | sleeve cap | warms slightly")
+        босоніжки = _взуття("б", "sandals")
+        for склад in ([_сукня(), босоніжки], [футболка, спідниця, босоніжки]):
+            for смуга, бік in (("mild", None), ("warm", None), ("hot", None), ("cool", "lighter")):
+                with self.subTest(смуга=смуга, речей=len(склад)):
+                    self.assertEqual(величина.тепло(склад, _погода(смуга)).бік, бік)
+
     def test_мовчить_лише_річ_без_запису_тепла(self):
-        # пальто з записаним «medium» каже тепло, хоч рядка й не має; сукня без тепла в записі — мовчить, але певному
+        # пальто з записаним «помірно» каже тепло, хоч рядка й не має; сукня без тепла в записі — мовчить, але певному
         # «легше» не заважає
         день = _погода("cold")
-        self.assertEqual(величина.тепло([_сукня(), _туфлі(), _пальто()], день).мовчить, 0)
-        без_тепла = _одяг("с", "сукня", kind="dress", construction="woven", sleeve_length="sleeveless", length="knee")
-        т = величина.тепло([без_тепла, _туфлі()], день)
+        self.assertEqual(величина.тепло([_сукня(), _взуття(), _пальто()], день).мовчить, 0)
+        без_тепла = _сукня(гріє="?")
+        т = величина.тепло([без_тепла, _взуття()], день)
         self.assertEqual((т.мовчить, т.бік), (1, "lighter"))
-        комплект = _одяг("к", "комплект", parts=[{"kind": "pullover", "construction": "knit"},
-                                                  {"kind": "trousers", "construction": "woven", "warmth": "warm"}])
-        self.assertEqual(величина.тепло([комплект, _туфлі()], день).мовчить, 1)
+        комплект = _комплект(f"place top | kind sweater | {_ВЯЗАНЕ} | warms ?",
+                             f"place bottom | kind trousers | {_ТКАНЕ} | warms well")
+        self.assertEqual(величина.тепло([комплект, _взуття()], день).мовчить, 1)
 
     def test_доповнення_без_коду_виду_не_одяг(self):
         # «килимок для йоги» (ж2_йога_зранку, 19.12) і парасоля: коди виду перелічують увесь одяг. Вони не роблять
         # тепло образу невідомим; «легше» лише рахує, що під таким словом могла бути спідня річ (0,20 + 0,15)
         день = _погода("cold")
-        без = величина.тепло([_сукня(), _туфлі()], день)
-        з = величина.тепло([_сукня(), _туфлі()], день, поза_каталогом=1)
+        без = величина.тепло([_сукня(), _взуття()], день)
+        з = величина.тепло([_сукня(), _взуття()], день, поза_каталогом=1)
         self.assertEqual((з.мовчить, з.бік), (0, "lighter"))
         self.assertAlmostEqual(з.образ[1] - без.образ[1], 0.35)
         # де образ бракує до звичного менше за спідню річ, «легше» не кажуть
-        одяг = [_сукня(warmth="warm"), _кардиган(), _туфлі()]
+        одяг = [_сукня(гріє="well"), _кардиган(), _взуття()]
         self.assertEqual(величина.тепло(одяг, день).бік, "lighter")
         self.assertIsNone(величина.тепло(одяг, день, поза_каталогом=1).бік)
 
     def test_в_язані_штани_між_прямими_й_трикотажними(self):
-        # легінси з начосом і штани комплекту з прогону 19.12 — в'язані (`knit`) чи без полотна в записі: рядка саме в'язаних
-        # штанів нема, тож межі — рядки прямих і трикотажних штанів тієї самої товщини, а не (0, ∞)
-        def штани(**код):
-            return _одяг("ш", "низ", kind="trousers", length="ankle", **код)
-
-        self.assertEqual(величина.тепло_речі(штани(construction="knit", warmth="medium–warm")), (0.15, 0.28))
-        self.assertEqual(величина.тепло_речі(штани(construction="knit", warmth="light")), (0.15, 0.15))
-        self.assertEqual(величина.тепло_речі(штани(construction="knit", warmth="warm")), (0.24, 0.28))
-        self.assertEqual(величина.тепло_речі(штани(warmth="medium")), (0.15, 0.28))
-        комплект = _одяг("к", "комплект", parts=[
-            {"kind": "pullover", "construction": {"uncertain": ["jersey", "knit"]}, "sleeve_length": "wrist",
-             "warmth": "medium–warm"},
-            {"kind": "trousers", "construction": {"uncertain": ["jersey", "knit"]}, "length": "ankle",
-             "warmth": "medium"}])
-        lo, hi = величина.тепло_речі(комплект)
+        # рядка саме в'язаних штанів нема, тож межі — рядки прямих і трикотажних штанів тієї самої товщини, а не (0, ∞)
+        self.assertEqual(величина.тепло_речі(_штани(матеріал=_ВЯЗАНЕ, гріє="moderately / well")), (0.15, 0.28))
+        self.assertEqual(величина.тепло_речі(_штани(матеріал=_ВЯЗАНЕ, гріє="slightly")), (0.15, 0.15))
+        self.assertEqual(величина.тепло_речі(_штани(матеріал=_ВЯЗАНЕ)), (0.24, 0.28))
+        self.assertEqual(величина.тепло_речі(_штани(матеріал="material ?", гріє="moderately")), (0.15, 0.28))
+        обидва = "material fine jersey / sweater knit; where outside"
+        lo, hi = величина.тепло_речі(_комплект(
+            f"place top | kind sweater | {обидва} | sleeve wrist | warms moderately / well",
+            f"place bottom | kind trousers | {обидва} | hem ankle | warms moderately"))
         self.assertAlmostEqual(lo, 0.35)
         self.assertAlmostEqual(hi, 0.64)
 
     def test_без_довжини_штани_не_довші_за_рядок(self):
         # рядок штанів — на всю довжину, довшими за підлогу вони не бувають: без довжини в записі верх відомий, а низ —
         # ні (можуть бути короткі). Спідниця без довжини буває довша за рядок «до коліна» — ще на гомілки
-        запис = dict(construction="woven", warmth="warm")
-        self.assertEqual(величина.тепло_речі(_одяг("ш", "низ", kind="trousers", **запис)), (0.0, 0.24))
-        self.assertEqual(величина.тепло_речі(_одяг("с", "низ", kind="skirt", **запис)), (0.0, 0.23 + 0.0061 * 14))
+        self.assertEqual(величина.тепло_речі(_штани(край="?")), (0.0, 0.24))
+        self.assertEqual(величина.тепло_речі(_спідниця("с", "?")), (0.0, 0.23 + 0.0061 * 14))
 
     def test_вуличний_одяг_рядками_ISO_7730_за_відтвореннями(self):
-        # зимове пальто чи куртка — запис не розрізняє пальта (0,60), пуховика (0,55) й парки (0,70): проміжок рядків;
-        # тонше за зимове — рядка нема; утеплений жилет — не костюмний рядок, але й не тепліший за вуличні
-        self.assertEqual(величина.тепло_речі(_пальто(warmth="warm")), (0.55, 0.70))
-        self.assertEqual(величина.тепло_речі(_одяг("к", "верхній_шар", kind="outer_jacket", warmth="warm")),
-                         (0.55, 0.70))
-        self.assertEqual(величина.тепло_речі(_одяг("ж", "верхній_шар", kind="vest", construction="woven",
-                                                   insulation={"degree": "warm"}, warmth="warm")), (0.0, 0.70))
-        self.assertEqual(величина.тепло_речі(_одяг("ж", "верхній_шар", kind="vest", construction="woven",
-                                                   warmth="warm")), (0.0, 0.70))
-        self.assertEqual(величина.тепло_речі(_одяг("ж", "верхній_шар", kind="vest", construction="woven",
-                                                   insulation="none", lining="full", warmth="warm")), (0.17, 0.17))
+        # зимове пальто чи куртка — проміжок рядків пальта (0,60), пуховика (0,55) й парки (0,70); тонше за зимове —
+        # рядка нема; утеплений жилет — не костюмний рядок, але й не тепліший за вуличні
+        self.assertEqual(величина.тепло_речі(_пальто(гріє="well")), (0.55, 0.70))
+        for вид in ("jacket", "puffer", "shearling coat"):
+            self.assertEqual(величина.тепло_речі(_р("к", f"place outer layer | kind {вид} | warms strongly")), (0.55, 0.70))
+        жилет = f"place outer layer | kind vest | {_ТКАНЕ} | warms well"
+        for рядки, поля, межі in (
+                (f"{жилет} | material padding; where inside", {}, (0.0, 0.70)),
+                (жилет, {"дані_крамниці": Крамниця(наповнювач="down")}, (0.0, 0.70)),
+                (жилет.replace(_ТКАНЕ, "material ?"), {}, (0.0, 0.70)),
+                (жилет, {"дані_крамниці": Крамниця(наповнювач="none", підкладка="full")}, (0.17, 0.17)),
+                (жилет, {}, (0.0, 0.17))):
+            with self.subTest(рядки=рядки, поля=поля):
+                self.assertEqual(величина.тепло_речі(_р("ж", рядки, **поля)), межі)
         # рукавички, шкарпетки, взуття — рядки «Sundries»; тонкі колготи — між «Panty hose» і «Nylon stockings»
-        self.assertEqual(величина.тепло_речі(_одяг("р", "рукавички", kind="gloves")), (0.05, 0.05))
-        # місця запис не каже — місце її виду: рукавички бувають лише в «рукавичках»
-        self.assertEqual(величина.тепло_речі(_одяг("р", НЕВІДОМО, kind="gloves")), (0.05, 0.05))
-        self.assertEqual(величина.тепло_речі(_одяг("ш", "інше", kind="socks")), (0.02, 0.10))
-        self.assertEqual(величина.тепло_речі(_туфлі()), (0.02, 0.04))
-        self.assertEqual(величина.тепло_речі(_одяг("о", "інше", kind="tights", warmth="light")), (0.02, 0.03))
+        for рядки, межі in (("place gloves | kind gloves", (0.05, 0.05)),
+                            ("place hosiery | kind socks", (0.02, 0.10)),
+                            ("place shoes | kind pumps", (0.02, 0.04)),
+                            ("place hosiery | kind tights | warms slightly", (0.02, 0.03)),
+                            ("place glasses | kind glasses", None)):
+            with self.subTest(рядки=рядки):
+                self.assertEqual(величина.тепло_речі(_р("р", рядки)), межі)
         # тонка сукня й туфлі під зимовим пальтом — до 1,01 clo: у frost легше, ніж зазвичай (від 1,17), і за
         # верхньої межі проміжку пальта; під демісезонним — так само: воно не тепліше за зимове
-        self.assertEqual(величина.тепло([_сукня(), _туфлі(), _пальто(warmth="warm")], _погода("frost")).бік,
+        self.assertEqual(величина.тепло([_сукня(), _взуття(), _пальто(гріє="well")], _погода("frost")).бік,
                          "lighter")
-        self.assertEqual(величина.тепло([_сукня(), _туфлі(), _пальто()], _погода("frost")).бік, "lighter")
+        self.assertEqual(величина.тепло([_сукня(), _взуття(), _пальто()], _погода("frost")).бік, "lighter")
 
     def test_плащова_оболонка_дає_те_саме_свідчення_тепла_що_й_її_відсутність(self):
-        плащ = _одяг("п", "верхній_шар", kind="coat", fabric_type="raincoat_fabric", warmth="medium")
-        светр = _одяг("в", "верх", construction="knit", sleeve_length="wrist", warmth="warm")
-        основа = [_сукня(warmth="warm"), светр, _туфлі()]
+        плащ = _р("п", _ПЛАЩ)
+        основа = [_сукня(гріє="well"), _светр(), _взуття()]
         день = _погода("frost")
         без_плаща = величина.тепло(основа, день)
         self.assertEqual(без_плаща.бік, "lighter")
         self.assertIsNone(величина.тепло_речі(плащ))
         self.assertEqual(величина.тепло([*основа, плащ], день), без_плаща)
         self.assertEqual(величина.причини([*основа, плащ], день), величина.причини(основа, день))
-        self.assertIsNone(величина.тепло([*основа, _пальто(warmth="warm")], день).бік)
+        self.assertIsNone(величина.тепло([*основа, _пальто(гріє="well")], день).бік)
 
         фото = replace(день, лише_видиме=True)
         self.assertEqual(величина.тепло([*основа, плащ], фото), величина.тепло(основа, фото))
 
     def test_та_сама_межа_для_частини_комплекту_з_вовною_або_утепленням(self):
-        плащ = {"kind": "coat", "fabric_type": "raincoat_fabric", "warmth": "medium"}
-        сукня = {"kind": "dress", "construction": "woven", "sleeve_length": "sleeveless", "length": "knee",
-                 "warmth": "light"}
-        комплект = _одяг("к", "комплект", parts=[плащ, сукня])
-        self.assertEqual(величина.тепло_речі(комплект), величина.тепло_речі(_сукня()))
-        self.assertIsNone(величина.тепло_речі(_одяг("к", "комплект", parts=[плащ])))
-        self.assertEqual(величина.тепло_речі(_одяг("к", "комплект")), (0.0, inf))
+        self.assertEqual(величина.тепло_речі(_комплект(_ПЛАЩ, _сукня().запис.рядки)), величина.тепло_речі(_сукня()))
+        self.assertIsNone(величина.тепло_речі(_комплект(_ПЛАЩ, "place belt | kind buckle belt")))
+        self.assertEqual(величина.тепло_речі(_комплект()), (0.0, inf))
 
-        # «Пальто зимове з плащівки»: тепло «warm», про утеплення запис мовчить — тепла річ не втрачає.
-        for виняток in ({}, {"fiber": [{"fiber": "wool", "part": "shell", "share": 100}]},
-                        {"insulation": {"degree": "warm"}}):
-            with self.subTest(виняток=виняток):
-                теплий = {**плащ, "warmth": "warm", **виняток}
-                self.assertEqual(величина.тепло_речі(_одяг("п", "верхній_шар", **теплий)), (0.55, 0.70))
-                self.assertEqual(величина.тепло_речі(_одяг("к", "комплект", parts=[теплий])), (0.55, 0.70))
+        # «Пальто зимове з плащівки»: гріє добре, про утеплення запис мовчить — тепла річ не втрачає.
+        for рядки, поля in ((_ПЛАЩ.replace("moderately", "well"), {}),
+                            (_ПЛАЩ.replace("moderately", "well"),
+                             {"дані_крамниці": Крамниця(склад=(Волокно("shell", "wool", 100),))}),
+                            (_ПЛАЩ.replace("moderately", "well") + " | material padding; where inside", {})):
+            with self.subTest(рядки=рядки, поля=поля):
+                self.assertEqual(величина.тепло_речі(_р("п", рядки, **поля)), (0.55, 0.70))
+                if not поля:
+                    self.assertEqual(величина.тепло_речі(_комплект(рядки, "place belt | kind buckle belt")), (0.55, 0.70))
 
     def test_звичне_з_UTCI_на_краях_смуги(self):
         # Havenith et al. (2012), Icl = 1.372 − .01866t − .0004849t² − .000009333t³.
@@ -225,49 +242,74 @@ class ТеплоОбразу(unittest.TestCase):
         self.assertAlmostEqual(разом[0], 0.967577)
         self.assertEqual(разом[1], inf)
 
+    def test_пальто_що_гріє_добре_в_прохолоду(self):
+        """Прохолода міряється холодним краєм смуги (+10, до 1,29 clo): пальто зі светром і штанами — під день, ще й із
+        теплим кардиганом під ним — затепло."""
+        образ = [_пальто(гріє="well"), _светр(), _штани(), _взуття()]
+        self.assertIsNone(величина.тепло(образ, _погода("cool")).бік)
+        self.assertEqual(величина.тепло([*образ, _кардиган()], _погода("cool")).бік, "warmer")
+
+    def test_легка_куртка_має_свій_рядок(self):
+        """Куртка, вітровка й джинсівка без утеплення, що гріють «трохи», — рядки «Jackets» 0,25–0,35, тож про них на
+        майці в прохолоду суд каже «захолодно», а на светрі — ні. Утеплена, тепліша й легке пальто рядка не мають."""
+        def куртка(вид="windbreaker", гріє="slightly", матеріал="material raincoat fabric; where outside"):
+            return _р("л", f"place outer layer | kind {вид} | {матеріал} | sleeve wrist | warms {гріє}")
+
+        for вид in ("jacket", "windbreaker", "denim jacket"):
+            self.assertEqual(величина.тепло_речі(куртка(вид, матеріал="material denim; where outside")), (0.25, 0.35))
+        утеплена = куртка(матеріал="material raincoat fabric; where outside\nmaterial padding; where inside")
+        for інша in (утеплена, куртка(гріє="moderately"), куртка("coat", матеріал="material linen; where outside")):
+            self.assertNotEqual(величина.тепло_речі(інша), (0.25, 0.35))
+        майка = _р("м", "place top | kind cami or bandeau | material fine jersey; where outside | sleeve straps | warms slightly")
+        низ = [_штани(гріє="slightly"), _взуття()]
+        self.assertEqual(величина.тепло([куртка(), майка, *низ], _погода("cool")).бік, "lighter")
+        self.assertIsNone(величина.тепло([куртка(), _светр(), *низ], _погода("cool")).бік)
+
     def test_у_морозі_тепліше_не_кажуть(self):
         # двобортний піджак на підкладці, светр, кардиган, тепла сукня з довгим рукавом і чоботи: 1,77–1,81 clo — вище
         # за звичне і в cold (до 1,49), і в frost (до 1,66); у frost і deep_frost «тепліше» нема
-        речі = [_одяг("п", "верхній_шар", kind="jacket", construction="woven", sleeve_length="wrist",
-                      front_closure="double_breasted", lining="full", warmth="warm"),
-                _одяг("в", "верх", construction="knit", sleeve_length="wrist", warmth="warm"), _кардиган(),
-                _одяг("с", "сукня", kind="dress", construction="knit", sleeve_length="wrist", length="knee",
-                      warmth="warm"), _одяг("ч", "взуття", kind="boots")]
+        речі = [_р("п", f"place outer layer | kind blazer | {_ТКАНЕ} | sleeve wrist | closure front double-breasted | "
+                        "warms well", дані_крамниці=Крамниця(підкладка="full")),
+                _светр(), _кардиган(), _сукня(гріє="well", рукав="wrist", матеріал=_ВЯЗАНЕ), _взуття("ч", "tall boots")]
         self.assertEqual(величина.тепло(речі, _погода("cold")).бік, "warmer")
         self.assertIsNone(величина.тепло(речі, _погода("frost")).бік)
         self.assertIsNone(величина.тепло(речі, _погода("deep_frost")).бік)
         # без піджака й сукні — 1,10 clo: у frost це легше, ніж зазвичай (нижня межа 1,17)
-        self.assertEqual(величина.тепло(речі[1:3] + [_одяг("ш", "низ", kind="trousers", construction="woven",
-                                                          length="ankle", warmth="warm"), речі[4]],
-                                        _погода("frost")).бік, "lighter")
+        self.assertEqual(величина.тепло(речі[1:3] + [_штани(), речі[4]], _погода("frost")).бік, "lighter")
 
     def test_лише_вулиця(self):
         from ядро.поняття import Етап
-        речі = [_сукня(), _туфлі()]
+        речі = [_сукня(), _взуття()]
         вдома = (Етап("вдома", місце="home", надворі=False),)
         self.assertIsNone(величина.тепло(речі, _погода("cold", етапи=вдома)).бік)
-        self.assertEqual(величина.причини([*речі, _пальто(warmth="warm")], _погода("frost", етапи=вдома))[0], ())
+        self.assertEqual(величина.причини([*речі, _пальто(гріє="well")], _погода("frost", етапи=вдома))[0], ())
         з_дорогою = (*вдома, Етап("іду пішки", місце="walk", надворі=True))
         self.assertEqual(величина.тепло(речі, _погода("cold", етапи=з_дорогою)).бік, "lighter")
         # смуги нема й пори нема — порівняння нема
         self.assertIsNone(величина.тепло(речі, _погода()).звичне)
 
     def test_заява_легше_з_ремонтом_тепліших_речей_а_тепліше_без_ремонту(self):
-        речі = [_сукня(), _туфлі()]
+        речі = [_сукня(), _взуття()]
         причини, _, _ = величини._причини(речі, _погода("cold"))
         self.assertEqual(причини["outfit_lighter_than_weather"], ({"weather_band": ["cold"]}, ("с", "т")))
         # Тепліша сукня і чоботи поліпшують тепло. Пальто має інше місце, легша сукня й сукня без меж не допомагають.
-        заміни = {"1": _одяг("с2", "сукня", kind="dress", construction="woven", sleeve_length="wrist",
-                             length="knee", warmth="warm"),
-                  "2": _пальто("п2"), "3": _сукня("с3", warmth="light"), "4": _одяг("ч", "взуття", kind="boots"),
-                  "5": _одяг("с4", "сукня", kind="dress")}
+        заміни = {"1": _сукня("с2", "well", "wrist"),
+                  "2": _пальто("п2"), "3": _сукня("с3"), "4": _взуття("ч", "tall boots"),
+                  "5": _р("с4", "place dress | kind dress")}
         варіанти = dict(величини.варіанти(речі, _погода("cold"), заміни, сід=3)["outfit_lighter_than_weather"])
         self.assertEqual(варіанти, {"с": ("1",), "т": ("4",)})
-        важкі = [_кардиган(), _одяг("в", "верх", construction="knit", sleeve_length="wrist", warmth="warm"),
-                 _одяг("ш", "низ", kind="trousers", construction="woven", length="ankle", warmth="warm"),
-                 _одяг("ч", "взуття", kind="boots")]
+        # Сукню без тепліших меж знято до примірки, і ремонт від цього той самий.
+        з_примірок, приміряти = [], величини._Спільне
+        with patch.object(величини, "_Спільне", side_effect=lambda склад, *решта: (
+                з_примірок.extend(р.ід for р in склад), приміряти(склад, *решта))[1]):
+            величини.варіанти(речі, _погода("cold"), заміни, сід=3)
+        self.assertNotIn("с3", з_примірок)
+        self.assertIn("с2", з_примірок)
+        with patch.object(величина, "марна_заміна", return_value=False):
+            self.assertEqual(варіанти, dict(величини.варіанти(речі, _погода("cold"), заміни, сід=3)["outfit_lighter_than_weather"]))
+        важкі = [_кардиган(), _светр(), _штани(), _взуття("ч", "tall boots")]
         self.assertIn("outfit_warmer_than_weather", величини._причини(важкі, _погода("mild"))[0])
-        легший = _кардиган("к2", warmth="light")
+        легший = _кардиган("к2", "slightly")
         день = _погода("mild")
         self.assertLess(величина.тепло([легший, *важкі[1:]], день).образ[0], величина.тепло(важкі, день).образ[0])
         self.assertEqual(величини.варіанти(важкі, день, {"1": легший}, сід=3), {})
@@ -275,12 +317,10 @@ class ТеплоОбразу(unittest.TestCase):
     def test_суд_рахує_тепло_названого_доповнення(self):
         from ядро import пул, розбір, суд
         from ядро.поняття import Збій, Ситуація, Факт
+        from ядро.тести.записи_проб import рядок_запису
         from ядро.тести.тест_н2 import _збір
 
-        рядки = [{"id": ід, "слот": слот, "назва": ід, "ціна": 1200, "мітки_речі": {"місце": слот, "код": код}}
-                 for ід, слот, код in (("с", "сукня", dict(kind="dress", construction="woven", warmth="medium",
-                                                           sleeve_length="wrist", length="knee")),
-                                        ("т", "взуття", dict(kind="shoes")))]
+        рядки = [рядок_запису(р.ід, р.запис.рядки) for р in (_сукня(гріє="moderately", рукав="wrist"), _взуття())]
         день = Ситуація(1, {"смуга_погоди": Факт("cold", "її_слова", "холодно")})
         кандидати = пул.зібрати(день, 1, 37, рядки)
         образ, = розбір.прочитати(_збір(кандидати, "с", "т"), "складання", кандидати)
@@ -308,41 +348,42 @@ class ТеплоОбразу(unittest.TestCase):
 
     def test_мороз_пояснює_довжину_й_носіння_верхнього_шару(self):
         # ж7_мороз_без_відкритого, рука 1, filter_and_rank_01. Поля з каталогу записів цієї речі.
-        пальто = _одяг("ж53-01abb7c39deff1b37932@yulashop.com.ua", "верхній_шар", kind="coat", warmth="warm",
-                      construction="woven", sleeve_length="wrist", length="knee", front_closure="single_breasted")
+        пальто = _пальто("ж53-01abb7c39deff1b37932@yulashop.com.ua", "well", "hem knee | closure front single-breasted")
         код = "outer_length_state_chosen_for_warmth"
         причини, _, _ = величини._причини([пальто], _погода("frost"))
-        self.assertEqual(причини[код], ({"weather_band": "frost"}, (пальто.ід,)))
+        self.assertNotIn(код, причини, "жодне правило пропорції цьому пальту не заперечує")
+        сукня = _р("с", "place dress | kind dress | hem knee / below knee")
+        причини, _, _ = величини._причини([пальто, сукня], _погода("frost"))
+        self.assertEqual(причини[код], ({"weather_band": "frost", "hems_meet_at": "knee"}, (пальто.ід,)))
         self.assertEqual(величини.ПРАВИЛА[код], "K-OUT-01")
-        self.assertNotIn(код, величини._причини([пальто], _погода("cold"))[0])
+        self.assertNotIn(код, величини._причини([пальто, сукня], _погода("cold"))[0])
         self.assertNotIn(код, величини._причини([], _погода("frost"))[0])
 
     def test_мороз_радить_шар_під_штани_яких_запис_не_засвідчує_теплими(self):
-        # ж7_мороз_без_відкритого, рука 2 (прогін 21.12): −15, штани класичні medium–warm без ступеня утеплення.
+        # ж7_мороз_без_відкритого, рука 2 (прогін 21.12): −15, штани класичні «помірно / добре» без утеплення.
         код = "trousers_only_layer_on_legs_in_frost"
-        def штани(**поля):
-            return _одяг("ш", "низ", **{"kind": "trousers", "construction": "woven", "length": "ankle",
-                                        "warmth": "medium–warm", **поля})
-        def каже(*речі, погода="deep_frost"):
-            return величини._причини([_пальто(warmth="warm"), *речі], _погода(погода))[0].get(код)
+        штани = _штани(гріє="moderately / well")
 
-        self.assertEqual(каже(штани()), ({"weather_band": "deep_frost"}, ("ш",)))
-        self.assertIsNotNone(каже(_одяг("ш", "сукня", kind="jumpsuit", warmth="medium"), погода="frost"))
-        self.assertIsNotNone(каже(штани(), _одяг("н", "інше", kind="socks")))
+        def каже(*речі, погода="deep_frost"):
+            return величини._причини([_пальто(гріє="well"), *речі], _погода(погода))[0].get(код)
+
+        self.assertEqual(каже(штани), ({"weather_band": "deep_frost"}, ("ш",)))
+        self.assertIsNotNone(каже(_р("ш", "place jumpsuit | kind jumpsuit | warms moderately"), погода="frost"))
+        self.assertIsNotNone(каже(штани, _р("н", "place hosiery | kind socks")))
+        self.assertIsNotNone(каже(штани, _р("н", "place glasses | kind glasses")))
         # запис каже про тепло сам
-        self.assertIsNone(каже(штани(warmth="warm")))
+        self.assertIsNone(каже(_штани()))
         # утеплення комплекту — одне на всі частини
-        частини = [{"kind": "sweatshirt", "warmth": "medium"},
-                   {"kind": "trousers", "warmth": "medium"}]
-        self.assertIsNotNone(каже(_одяг("ш", "комплект", kind="set", parts=частини)))
-        self.assertIsNone(каже(_одяг("ш", "комплект", kind="set", parts=частини, insulation={"degree": "warm"})))
+        частини = "place top | kind sweatshirt | warms moderately", "place bottom | kind trousers | warms moderately"
+        self.assertIsNotNone(каже(_комплект(*частини, ід="ш")))
+        self.assertIsNone(каже(_комплект(*частини, ід="ш", дані_крамниці=Крамниця(наповнювач="fleece"))))
         # шар під штанами вже є або може бути
-        for вид in ("tights", "underwear", "невідомо"):
-            with self.subTest(вид=вид):
-                self.assertIsNone(каже(штани(), _одяг("н", "інше", kind=вид)))
+        for рядки in ("place hosiery | kind tights", "place underwear and sleepwear | kind thermal underwear", "place ?"):
+            with self.subTest(рядки=рядки):
+                self.assertIsNone(каже(штани, _р("н", рядки)))
         # не мороз, не штани
-        self.assertIsNone(каже(штани(), погода="cold"))
-        self.assertIsNone(каже(_одяг("ш", "низ", kind="skirt", warmth="medium")))
+        self.assertIsNone(каже(штани, погода="cold"))
+        self.assertIsNone(каже(_р("ш", "place bottom | kind skirt | warms moderately")))
         self.assertEqual(величини.ПРАВИЛА[код], "K-WEA-07")
         self.assertIn(код, величина.ПІДКАЗКИ)
 
@@ -355,13 +396,13 @@ class ТеплоОбразу(unittest.TestCase):
 
 class СвідченняШарів(unittest.TestCase):
     @staticmethod
-    def верх(ід, **ознаки):
-        return _одяг(ід, "верхній_шар", kind="coat", warmth="warm", **ознаки)
+    def верх(ід, рядки, **поля):
+        return _р(ід, f"place outer layer | kind coat | warms well | {рядки}", **поля)
 
     def test_довжина_й_будова_в_ремонті_не_диктують_наступну_річ(self):
-        до = self.верх("а", length="mid_thigh", sleeve_length="wrist", insulation={"degree": "warm"})
-        інша = self.верх("б", length="knee", sleeve_length="elbow")
-        без = self.верх("в", length="knee", sleeve_length="elbow", insulation="none")
+        до = self.верх("а", "hem mid-thigh | sleeve wrist | material padding; where inside")
+        інша = self.верх("б", "hem knee | sleeve elbow")
+        без = self.верх("в", "hem knee | sleeve elbow", дані_крамниці=Крамниця(наповнювач="none"))
         а, б, в = (величина.тепло([р], _погода("deep_frost")) for р in (до, інша, без))
         self.assertEqual(а.образ, б.образ)
         self.assertTrue(величина.зберігає(а, б, до.ід, інша.ід))
@@ -374,8 +415,8 @@ class СвідченняШарів(unittest.TestCase):
             self.assertEqual(величина.зміна_захисту(*(величина.тепло([р], день) for р in (до, інша))), {})
 
     def test_фактичне_носіння_і_відсутність_носіння_дають_різні_висновки(self):
-        а = self.верх("а", front_closure="single_breasted")
-        б = self.верх("б", front_closure="open")
+        а = self.верх("а", "closure front single-breasted")
+        б = self.верх("б", "closure front does not meet")
         день = _погода("frost")
         закрито = величина.тепло([а], день, вдягнено={"а": {"unbuttoned": "no"}})
         відкрито = величина.тепло([а], день, вдягнено={"а": {"unbuttoned": "yes"}})
@@ -386,8 +427,8 @@ class СвідченняШарів(unittest.TestCase):
         self.assertTrue(величина.зберігає(закрито, з_другим, None, None))
 
     def test_захист_частини_комплекту_має_адресу_комплекту(self):
-        р = _одяг("к", "комплект", parts=[{"slot": "верхній_шар", "kind": "coat", "length": "ankle",
-                                            "warmth": "warm", "sleeve_length": "wrist"}])
+        р = _комплект("place outer layer | kind coat | hem ankle | warms well | sleeve wrist",
+                      "place belt | kind buckle belt")
         виміри = величини.виміри([р], _погода("frost"), вдягнено={"к": {"unbuttoned": "yes"}})
         п = виміри[величина].покриття
         self.assertEqual(п.розстібнуті, ("к",))
@@ -395,8 +436,8 @@ class СвідченняШарів(unittest.TestCase):
 
     def test_мовчазний_шар_не_ховає_зміну_певної_нижньої_межі_цілого(self):
         день = _погода("frost")
-        верх = self.верх("а", length="knee")
-        речі = [_одяг("ш", НЕВІДОМО), верх]
+        верх = self.верх("а", "hem knee")
+        речі = [_р("ш", "place ?"), верх]
         до = величина.тепло([*речі, _кардиган("к"), _кардиган("л")], день)
         після = величина.тепло(речі, день)
         self.assertEqual(до.образ[1], inf)
@@ -406,7 +447,7 @@ class СвідченняШарів(unittest.TestCase):
         self.assertFalse(величина.зберігає(до, після, None, None))
         self.assertTrue(величина.зберігає(після, до, None, None))
         # Зміна способу утеплення без утрати доведеного висновку про ціле не дає окремого вето.
-        заміна = величина.тепло([речі[0], _пальто("б", "medium–warm")], день)
+        заміна = величина.тепло([речі[0], _пальто("б", "moderately / well")], день)
         self.assertTrue(величина.зберігає(після, заміна, "а", "б"))
 
     def test_поглиблення_тієї_самої_нестачі(self):

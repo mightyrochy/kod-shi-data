@@ -113,7 +113,7 @@ function записатиРежимФото(доказ, фото, режимСц
 }
 
 /* Словник ISCC–NBS і рішення #6204 (Річ-колір-межі, п. 14) задають очікування екрана #6213. */
-function блокиОсновПалітри({відтінки, модифікатори}){
+function блокиОсновПалітри({відтінки, модифікатори}, {назви}){
   const гами = {
     насичені: ['vivid', 'brilliant', 'strong', 'deep', 'very_deep'],
     середні: ['moderate', 'light', 'very_light', 'dark', 'very_dark'],
@@ -126,8 +126,8 @@ function блокиОсновПалітри({відтінки, модифіка�
   const бурі = /^(?:strong|deep|(?:light_|dark_)?grayish|light|moderate|dark)_(?:yellowish_)?brown$/;
   const оливкові = /^(?:(?:light|moderate|dark)_olive_brown|(?:(?:light_|dark_)?grayish|light|moderate|dark)_olive|(?:moderate|dark|grayish|dark_grayish)_olive_green)$/;
   const нейвіТаКрем = /^(?:(?:dark|dark_grayish|blackish|deep|dark_purplish)_blue|pale_(?:orange_)?yellow)$/;
-  return Object.entries(відтінки).map(([ключ, {uk: назва, hex, родина, lab: [, а, б]}]) => ({
-    ключ, назва, hex, сім_я: сімʼї[родина] ?? родина,
+  return Object.entries(відтінки).map(([ключ, {uk, hex, родина, lab: [, а, б]}]) => ({
+    ключ, назва: назви[ключ] ?? uk, hex, сім_я: сімʼї[родина] ?? родина,
     нейтраль: родина === 'achromatic' || Math.hypot(а, б) < 8 || бурі.test(ключ) || оливкові.test(ключ) || нейвіТаКрем.test(ключ),
     гама: родина === 'achromatic' ? null
       : гамаМодифікатора.get(найдовшіСпочатку.find(м => ключ.startsWith(м + '_'))) ?? гамиБезМодифікатора[ключ],
@@ -207,6 +207,7 @@ const {дочитуванняВердикту} = require('./дочитуванн
 const {лічбаВердиктівФайла} = require('./звіт_вердиктів_стенда.js');
 const {знятиВікнами, довантажитиФото} = require('./знімок_вікнами.js');
 const {сказатиВЧат, станОбразів, різницяОбразів} = require('./ходи_чату.js');
+const {реченняКартки, судОбразу, розділиОцінки} = require('./звірки_показаного.js');
 const ЗАПИСАНИЙ_ОБМІН = process.env.REPLAY_EXCHANGE ? new ЗаписанийОбмін(process.env.REPLAY_EXCHANGE)
   : process.env.REPLAY_RECORDINGS ? new ТекстовіВідповіді(process.env.REPLAY_RECORDINGS) : null;
 const ДАТА_ПОВТОРУ = ЗАПИСАНИЙ_ОБМІН && process.env.REPLAY_DATE;
@@ -818,9 +819,9 @@ const ОПОРА_КОМЕНТАРЯ = {
   не_моє: /не\s+мо[єяїу]|не\s+для\s+мене|не\s+подоба/i,
   слоти: {shoes: /взутт|туфл|чобот|босон|черевик|каблук|підбор/i, bag: /сумк|клатч|рюкзак/i,
           dress: /сукн/i, top: /верх|блуз|сороч|светр|футболк/i, bottom: /низ|спідниц|штан|джинс/i},
-  межі: [[/без\s+каблук|без\s+підбор|на\s+пласк/i, {feature: 'heels'}],
-         [/без\s+принт|без\s+візерунк/i, {pattern: 'print_generic'}]],
-  бажання: [[/кросівк|кеди/i, {item_type: 'sneakers'}]]};
+  межі: [[/без\s+(?:каблук|підбор)\p{L}*|на\s+пласк\p{L}*/iu, {'shoe.heel': ['wedge', 'block', 'tapered', 'stiletto']}],
+         [/без\s+(?:принт|візерунк)\p{L}*/iu, {'pattern': ['any']}]],
+  бажання: [[/кросівк\p{L}*|кеди/iu, {'kind': ['sneakers']}]]};
 /* ЦИТАТА (М-1, В-4): шов бере поле лише з дослівним уривком її слів (`мовний_шар._тримається`),
    тож сумлінна заглушка несе й уривок — те, чим опора збіглась у її словах; накладка PASPORT
    почута за визначенням, і її уривок — уся репліка. `цитати` — {поле паспорта: уривок}. */
@@ -1335,24 +1336,69 @@ const ОЦІНКА_РЕЧІ = [
    frame: {left: 80, top: 230, right: 490, bottom: 850}},
   {photo: 'ф2', name: 'burgundy ankle boots', description: 'burgundy leather ankle boots', slot: 'shoes', color: 'burgundy', pattern: 'solid', formality: 6, in_outfit: false,
    frame: {left: 510, top: 230, right: 920, bottom: 850}}];
-/* Скільки опор «що вдало» суд дав останньому запиту оцінки: блок «Що вдало» на картці — лише з них. */
+/* Скільки опор «що вдало» суд дав останньому запиту оцінки: є хоч одна — блок «Що вдало» на картці мусить бути. */
 let ОПОР_В_ЗАПИТІ_ОЦІНКИ = null;
-/* Відповіді на запит кодів для речей сцени 6 за їхніми описами: показ питає кожну річ окремим викликом (`картка_речі.запит_картки`),
-   як живий шлях. Відповіді — моделі на ці самі описи, крім того, чого описи не кажуть, а сцена потребує: жакет — для
-   ділової зустрічі, кремові черевики — вуличні (їх мусить розвести суд цілого образу), каблука на обох парах нема (вона
-   просила без підборів). */
-const КАРТКИ_ОЦІНКИ = {
-  "fitted khaki blazer, plain weave, single-breasted":
-    {"place": "outerwear", "kind": "jacket", "colours": [{"name": "khaki", "share": 1, "on": "body"}], "neckline_shape": "collar", "neckline_depth": null, "collar": "lapels", "sleeve_length": "wrist", "sleeve_shape": "straight", "armhole": "set_in", "shoulder_position": "at_shoulder", "length": "hip", "silhouette": "fitted", "fit": "regular", "waistline": "none", "rise": 0, "front_closure": "single_breasted", "fastening": [{"means": "buttons", "where": "front"}], "hood": "none", "extras_what": [], "exposure_back_depth": 0, "hold_security": 0, "stride_room": 0, "shoe_height": 0, "vamp_depth": 0, "toe_contour": 0, "toe_opening": 0, "heel_back": 0, "heel_opening": 0, "heel_thickness": 0, "heel_profile": 0, "heel_cm": 0, "sole_thickness": 0, "tread": 0, "construction": "woven", "fabric_type": "plain", "material": "textile", "surface": "smooth", "surface_prominence": "none", "shine": null, "sheerness": "opaque", "thickness": "medium", "knit_gauge": 0, "structure": "semi_rigid", "drape": "crisp", "insulation_degree": "light", "print_motif": [], "print_scale": 0, "print_direction": 0, "print_geometry": 0, "print_contrast": 0, "print_placement": 0, "print_where": 0, "details": [], "pockets": null, "metal_tone": 0, "handles": 0, "bag_size": 0, "brim": 0, "worn_at": 0, "drop": 0, "settings_what": 0, "warmth": ["medium"], "dressiness": ["formal"], "purpose": ["office"], "register": [{"style": "classic", "confidence": "high"}, {"style": "minimalism", "confidence": "medium"}]},
-  "light blue draped shirt, plain":
-    {"place": "top", "kind": "shirt", "colours": [{"name": "light blue", "share": 1, "on": "body"}], "neckline_shape": null, "neckline_depth": null, "collar": "shirt_collar", "sleeve_length": "wrist", "sleeve_shape": null, "armhole": null, "shoulder_position": null, "length": "hip", "silhouette": null, "fit": "regular", "waistline": null, "rise": 0, "front_closure": "single_breasted", "fastening": [{"means": "buttons", "where": "front"}], "hood": "none", "extras_what": [], "exposure_back_depth": null, "hold_security": 0, "stride_room": 0, "shoe_height": 0, "vamp_depth": 0, "toe_contour": 0, "toe_opening": 0, "heel_back": 0, "heel_opening": 0, "heel_thickness": 0, "heel_profile": 0, "heel_cm": 0, "sole_thickness": 0, "tread": 0, "construction": "woven", "fabric_type": "plain", "material": "textile", "surface": "smooth", "surface_prominence": "none", "shine": null, "sheerness": null, "thickness": null, "knit_gauge": 0, "structure": "soft", "drape": "fluid", "insulation_degree": null, "print_motif": [], "print_scale": 0, "print_direction": 0, "print_geometry": 0, "print_contrast": 0, "print_placement": 0, "print_where": 0, "details": [{"what": "draping", "where": "all_over"}], "pockets": [], "metal_tone": 0, "handles": 0, "bag_size": 0, "brim": 0, "worn_at": 0, "drop": 0, "settings_what": 0, "warmth": ["medium"], "dressiness": ["neat", "smart"], "purpose": ["office"], "register": [{"style": "minimalism", "confidence": "medium"}]},
-  "burgundy leather mini skirt":
-    {"place": "bottom", "kind": "skirt", "colours": [{"name": "burgundy", "share": 1, "on": "body"}], "neckline_shape": 0, "neckline_depth": 0, "collar": 0, "sleeve_length": 0, "sleeve_shape": 0, "armhole": 0, "shoulder_position": 0, "length": "mid_thigh", "silhouette": "straight", "fit": "regular", "waistline": null, "rise": "mid", "front_closure": 0, "fastening": null, "hood": 0, "extras_what": null, "exposure_back_depth": 0, "hold_security": 0, "stride_room": "free", "shoe_height": 0, "vamp_depth": 0, "toe_contour": 0, "toe_opening": 0, "heel_back": 0, "heel_opening": 0, "heel_thickness": 0, "heel_profile": 0, "heel_cm": 0, "sole_thickness": 0, "tread": 0, "construction": 0, "fabric_type": 0, "material": "leather", "surface": null, "surface_prominence": null, "shine": null, "sheerness": "opaque", "thickness": null, "knit_gauge": 0, "structure": null, "drape": null, "insulation_degree": null, "print_motif": 0, "print_scale": 0, "print_direction": 0, "print_geometry": 0, "print_contrast": 0, "print_placement": 0, "print_where": 0, "details": null, "pockets": null, "metal_tone": 0, "handles": 0, "bag_size": 0, "brim": 0, "worn_at": 0, "drop": 0, "settings_what": 0, "warmth": ["medium"], "dressiness": ["neat", "smart"], "purpose": ["office"], "register": [{"style": "rock_grunge", "confidence": "medium"}]},
-  "cream leather ankle boots":
-    {"place": "shoes", "kind": "ankle_boots", "colours": [{"name": "cream", "share": 1, "on": "body"}], "neckline_shape": 0, "neckline_depth": 0, "collar": 0, "sleeve_length": 0, "sleeve_shape": 0, "armhole": 0, "shoulder_position": 0, "length": 0, "silhouette": 0, "fit": null, "waistline": 0, "rise": 0, "front_closure": 0, "fastening": null, "hood": 0, "extras_what": [], "exposure_back_depth": 0, "hold_security": "secure", "stride_room": 0, "shoe_height": "ankle", "vamp_depth": "closed", "toe_contour": "round", "toe_opening": "closed", "heel_back": "closed", "heel_opening": "closed", "heel_thickness": "none", "heel_profile": "none", "heel_cm": 0, "sole_thickness": "medium", "tread": "ridged", "construction": 0, "fabric_type": 0, "material": "leather", "surface": "smooth", "surface_prominence": null, "shine": "silky", "sheerness": "opaque", "thickness": null, "knit_gauge": 0, "structure": null, "drape": null, "insulation_degree": null, "print_motif": [], "print_scale": 0, "print_direction": 0, "print_geometry": 0, "print_contrast": 0, "print_placement": 0, "print_where": 0, "details": [], "pockets": [], "metal_tone": 0, "handles": 0, "bag_size": 0, "brim": 0, "worn_at": 0, "drop": 0, "settings_what": [], "warmth": ["medium"], "dressiness": ["everyday"], "purpose": ["everyday"], "register": [{"style": "minimalism", "confidence": "medium"}]},
-  "burgundy leather ankle boots":
-    {"place": "shoes", "kind": "ankle_boots", "colours": [{"name": "burgundy", "share": 1, "on": "body"}], "neckline_shape": 0, "neckline_depth": 0, "collar": 0, "sleeve_length": 0, "sleeve_shape": 0, "armhole": 0, "shoulder_position": 0, "length": 0, "silhouette": 0, "fit": null, "waistline": 0, "rise": 0, "front_closure": 0, "fastening": null, "hood": 0, "extras_what": [], "exposure_back_depth": 0, "hold_security": "secure", "stride_room": 0, "shoe_height": "ankle", "vamp_depth": "closed", "toe_contour": "round", "toe_opening": "closed", "heel_back": "closed", "heel_opening": "closed", "heel_thickness": "none", "heel_profile": "none", "heel_cm": 0, "sole_thickness": "medium", "tread": "ridged", "construction": 0, "fabric_type": 0, "material": "leather", "surface": "smooth", "surface_prominence": null, "shine": "silky", "sheerness": "opaque", "thickness": "thick", "knit_gauge": 0, "structure": null, "drape": 0, "insulation_degree": null, "print_motif": [], "print_scale": 0, "print_direction": 0, "print_geometry": 0, "print_contrast": 0, "print_placement": 0, "print_where": 0, "details": [], "pockets": [], "metal_tone": 0, "handles": 0, "bag_size": 0, "brim": 0, "worn_at": 0, "drop": 0, "settings_what": 0, "warmth": ["medium"], "dressiness": ["smart", "formal"], "purpose": ["office"], "register": [{"style": "classic", "confidence": "medium"}]}
-};
+const опориОцінки = об => (/^works — що вдало:.*?Підтверджене судом: ([f\d, ]+)\./m.exec((об.task.rules || []).join('\n'))?.[1] || '').match(/f\d+/g) || [];
+/* Запис речей сцени 6 рядками таблиці (`запит_запису.py`), за назвою речі: показ записує всі речі з фото одним запитом. Рядки
+   кажуть те, що видно на речах сцени, крім того, що їй потрібне: жакет парадний, для ділової зустрічі, кремові черевики буденні (їх мусить
+   розвести суд цілого образу), підбора на обох парах нема (вона просила без підборів). */
+const ЗАПИСИ_ОЦІНКИ = {
+  'fitted blazer': `photos show this item
+d visible buttons at front, up close: один ряд ґудзиків
+c base, main, khaki, olive, medium, muted, warm: сіруватий хакі
+place outer layer | kind blazer | worn as over a thin top
+hem hip bones | sleeve wrist | neckline shape V; lowest bust | back closed | waistline at waist
+fit top straight; waist fitted; hips straight | toward hem even | sleeve volume straight | shoulder natural
+holds shape holds | stretch no | see-through no | skin shown none | adds width nowhere | vertical lines yes
+collar type lapels | closure front single-breasted; with buttons; top point under bust | own belt is none | fits under thin top | removable none
+material smooth suiting; where outside | thickness medium | surface smooth | relief flat | shine amount matte | metal none
+pattern none
+presence strength noticeable; eye goes to waist | dressiness formal | character restrained | warms slightly | season any | rain and snow gets ruined | wind lets through
+style classic clearly / minimalism slightly | composition none
+more: приталений жакет кольору хакі`,
+  'draped shirt': `photos show this item
+d draping at front, at once: м'які складки полотна
+c base, main, light blue, blue, light, muted, cool: світлий блакитний
+place top | kind shirt | worn as on the body
+hem hip bones | sleeve wrist | neckline shape V; lowest collarbones | back closed | waistline none
+fit top straight; waist straight; hips straight | toward hem even | sleeve volume straight | shoulder natural
+holds shape drapes | stretch no | see-through ? | skin shown none | adds width nowhere | vertical lines none
+collar type shirt | closure front single-breasted; with buttons; top point neck | own belt is none
+material crepe; where outside | thickness thin | surface smooth | relief flat | shine amount matte | metal none
+pattern none
+presence strength background; eye goes to whole item | dressiness neat / smart | character restrained | warms slightly | season any
+style minimalism clearly | composition none
+more: блакитна сорочка з м'яким драпуванням`,
+  'leather mini skirt': `photos show this item
+c base, main, burgundy, red, dark, muted, neutral: темний винний
+place bottom | kind skirt
+hem mid-thigh | rise mid | stride free
+fit waist fitted; hips straight | toward hem even
+holds shape holds | stretch no | see-through no | skin shown none | adds width nowhere | vertical lines none
+own belt is none
+material leather; where outside | origin leather ? | thickness medium | surface smooth | relief flat | shine amount faint | metal none
+pattern none | details none
+presence strength noticeable; eye goes to whole item | dressiness neat / smart | character ordinary | warms slightly | season any
+style rock slightly | composition none
+more: коротка шкіряна спідниця`,
+  'cream ankle boots': `photos show this item
+c base, main, cream, beige, very light, muted, warm: теплий вершковий
+place shoes | kind flat ankle boots | stays put securely
+shoe top ends at ankle; heel none; toe shape round; toes closed; heel back closed; instep closed; straps none; sole light tread; sole thickness medium
+material leather; where outside | origin leather ? | thickness thick | surface smooth | relief flat | shine amount faint | metal none
+pattern none | details none
+presence strength background; eye goes to whole item | dressiness everyday | character restrained | warms moderately | season any | rain and snow withstands
+style minimalism slightly
+more: вершкові шкіряні черевики без підбора`,
+  'burgundy ankle boots': `photos show this item
+c base, main, burgundy, red, dark, muted, neutral: темний винний
+place shoes | kind flat ankle boots | stays put securely
+shoe top ends at ankle; heel none; toe shape round; toes closed; heel back closed; instep closed; straps none; sole light tread; sole thickness medium
+material leather; where outside | origin leather ? | thickness thick | surface smooth | relief flat | shine amount faint | metal none
+pattern none | details none
+presence strength background; eye goes to whole item | dressiness smart / formal | character restrained | warms moderately | season any | rain and snow withstands
+style classic clearly
+more: бордові шкіряні черевики без підбора`};
 /* П-4: відповіді помічниці й стилістки англійською (з шаром) — їхнім українським відповідником,
    як їх переклала б перекладачка; інше — null (далі — інші таблиці заглушки) */
 const українськоюВідповіді = т => {
@@ -1376,7 +1422,7 @@ const ОЦІНКА_УК = {
   'The hems of your coat and dress are clearly apart.': 'Подоли пальта й сукні мають виразний відступ.',
   'I cannot establish how the two hems line up.': 'Не можу достовірно визначити відступ між подолами пальта й сукні.',
   'I cannot give a definite conclusion for these parts of the outfit.': 'Щодо цих ознак образу певного висновку не маю.',
-  'Every color here is yours.': 'Усі кольори тут — твої.',
+  'The burgundy boots complete the outfit.': 'Бордові ботильйони завершують образ.',
   'Your burgundy pair from the photo continues the skirt down to the feet.': 'Твоя бордова пара з фото продовжує спідницю до самих ступнів.',
   'Where you are going: without it I did not judge formality.': 'Куди ти йдеш: без цього ошатність я не судила.',
   'The weather: without it I did not judge warmth.': 'Яка погода: без цього тепло я не судила.',
@@ -1583,6 +1629,14 @@ async function клодомCLI(тіло, тип){
   let фотоНеДійшло = 0;
   const пов = тіло.messages || [];
   if (пов.length > 1) клодІсторій++;
+  /* Фото крамниць — по чотири разом, як у мості («підготувати»): по одному стенд додавав до картки секунди, яких
+     жінка не чекає. */
+  const адреси = пов.flatMap(м => Array.isArray(м.content) ? м.content : [])
+    .filter(б => б.type === 'image' && (б.source || {}).type !== 'base64').map(б => (б.source || {}).url || '');
+  const кадри = new Map(), черга = [...new Set(адреси)];
+  await Promise.all(Array.from({length: 4}, async () => {
+    while (черга.length){ const а = черга.shift(); кадри.set(а, await кадрБазою(а, true)); }
+  }));
   const блоки = [];
   for (const м of пов){
     if (пов.length > 1) блоки.push({type: 'text',
@@ -1599,7 +1653,7 @@ async function клодомCLI(тіло, тип){
           media_type: дж.media_type || 'image/jpeg', data: дж.data}});
         continue;
       }
-      const url = await кадрБазою(дж.url || '', true);
+      const url = кадри.get(дж.url || '');
       if (url) блоки.push(клодКадром(url));
       else { фотоНеДійшло++; блоки.push({type: 'text', text: '(image not delivered)'}); }  // ФОТО-513, як у воркері
     }
@@ -2030,6 +2084,10 @@ function номериСлів(репліка, уривок){
 /* Уривок у формі, яку дає запит: репліка з `words` — номери її слів (договір після Межа-один-читач), без них — текстом
    (записана збірка #5239 кроку «Стенд-звірки-чинного-шляху» ще просить `quote`). */
 const уривокЗа = (репліка, уривок) => typeof репліка?.words === 'string' ? {words: номериСлів(репліка, уривок)} : {quote: уривок};
+/* «Без підборів» словами таблиці речі, як її записує модель розмови: відмова від кожного виду підбора, крім пласких. */
+const ПИТАННЯ_ПІДБОРА = 'shoe.heel';
+const ПІДБОРИ = ['wedge', 'block', 'tapered', 'stiletto'];
+const безУсіхПідборів = речі => (речі || []).some(р => ПІДБОРИ.every(с => (р?.[ПИТАННЯ_ПІДБОРА] || []).includes(с)));
 /* Офісна репліка диму. Ситуацію записує її штатний читач за `ситуація_v1.json`. */
 function ходомРозмовиЯдра(розмова, схема){
   const її = розмова.findLast(р => р.who === 'her'), слова = її?.text || '', н = у => уривокЗа(її, у);
@@ -2045,7 +2103,7 @@ function ходомРозмовиЯдра(розмова, схема){
   if (робота) відповідь.facts.occasion = {value: 'work', ...н(робота)};
   if (офіс) відповідь.stages = [{place: 'office', outdoors: false, ...н(офіс)}];
   if (ошатність) відповідь.facts.formality = {value: 'neat', ...н(ошатність), derived: true};
-  if (безПідборів) відповідь.refusals = [{kind: 'feature', value: 'heels', ...н(безПідборів)}];
+  if (безПідборів) відповідь.refusals = [{kind: 'item', record: {[ПИТАННЯ_ПІДБОРА]: ПІДБОРИ}, ...н(безПідборів)}];
   return JSON.stringify(відповідь);
 }
 
@@ -2152,20 +2210,22 @@ function перекладачкоюВходу(текст){
   if (вид === 'verdict_comment'){
     /* КОМЕНТАР ДО ОБРАЗУ — ТЕЖ СУМЛІННО (наряд С-2). Доти заглушка віддавала лише
        `note` з усім текстом, тож жоден прилад не бачив шляху «коментар → пул»:
-       `about_items`, `vetoes` і `wants` не приходили нізвідки. Опора та сама, що в
+       `about_items` і `requirements` не приходили нізвідки. Опора та сама, що в
        `ОПОРА_ЗАГЛУШКИ` для сценарію, — заглушка ГРАЄ мовну модель, тож слова читає
        вона, а не код продукту (аудит/ПРОДУКТ.md п.12). Речі вона знає з `items` промпта
        (id + код слота), як і жива модель: своїх словників речей тут нема. */
-    const слова = String(об.her_comment || '');
+    /* її слова приходять пронумеровані («1=взуття 2=не»): опору шукаємо в самих словах, а вимогу адресуємо номерами */
+    const слова = String(об.her_comment || '').replace(/(^| )\d+=/g, '$1');
+    const вимоги = опора => опора.map(([р, запис]) => [р.exec(слова)?.[0], запис]).filter(([уривок]) => уривок)
+      .map(([уривок, record]) => ({record, words: номериСлів({words: об.her_comment}, уривок)}));
     const в = {note: {free_text: слова, lang: 'uk'}};
     const про = (об.items || []).filter(р => р && р.id && ОПОРА_КОМЕНТАРЯ.слоти[р.slot]
       && ОПОРА_КОМЕНТАРЯ.слоти[р.slot].test(слова) && ОПОРА_КОМЕНТАРЯ.не_моє.test(слова))
-      .map(р => ({id: р.id, opinion: 'dislike', reasons: ['not_my_style']}));
+      .map(р => ({id: р.id, opinion: 'dislike', reasons: ['style']}));
     if (про.length) в.about_items = про;
-    const межі = ОПОРА_КОМЕНТАРЯ.межі.filter(([р]) => р.test(слова)).map(([, річ]) => річ);
-    if (межі.length) в.vetoes = межі;
-    const бажання = ОПОРА_КОМЕНТАРЯ.бажання.filter(([р]) => р.test(слова)).map(([, річ]) => річ);
-    if (бажання.length) в.wants = бажання;
+    const межі = вимоги(ОПОРА_КОМЕНТАРЯ.межі).map(р => ({kind: 'item', ...р})), бажання = вимоги(ОПОРА_КОМЕНТАРЯ.бажання);
+    if (межі.length || бажання.length)
+      в.requirements = {...(межі.length ? {refusals: межі} : {}), ...(бажання.length ? {wishes: бажання} : {})};
     return {тип, текст: JSON.stringify(в)};
   }
   /* Крок 9 оцінки показу: заглушка перекладає одну репліку цієї сцени; ід бере з реального
@@ -2186,8 +2246,11 @@ function перекладачкоюВходу(текст){
 function збираннямЯдра(промпт){
   const поля = промпт?.answer_schema?.properties;
   if (поля?.outfits && промпт?.pool && Array.isArray(промпт.required_kinds) && !промпт.verdict) {
-    const кандидати = new Map();
-    for (const річ of рядкиПулу(промпт.pool) || [])
+    // Перша річ виду; верхній одяг на холод — перший, про який запис каже, що гріє: жакет поверх сукні мороз не закриває.
+    const кандидати = new Map(), холодно = ['frost', 'cold'].includes(промпт.day?.weather_band?.value);
+    const гріє = річ => /\bwarms (well|strongly)( \/ (well|strongly))?\s*([|¦]|$)/.test(річ.record || '');
+    const усі = рядкиПулу(промпт.pool) || [];
+    for (const річ of [...(холодно ? усі.filter(р => р.kind === 'outerwear' && гріє(р)) : []), ...усі])
       if (!кандидати.has(річ.kind)) кандидати.set(річ.kind, річ.n);
     const основа = кандидати.has('top') && кандидати.has('bottom') ? ['top', 'bottom']
       : кандидати.has('dress') ? ['dress'] : ['set'];
@@ -2369,12 +2432,11 @@ function відповісти(текст) {
               текст: 'Based on the stylized images provided:\n' + '*   Left: ~200 (if 600px wide). No, wait. '.repeat(320)};
     return {тип: 'ОЦІНКА: речі на фото (повтор після обриву)', текст: JSON.stringify({items: ОЦІНКА_РЕЧІ})};
   }
-  /* Запит картки речі (`картка_речі.запит_картки`): опис — JSON-рядок під «## description (data)». */
-  const описРечі = /^An app that puts outfits together knows an item only by your answers/.test(текст || '')
-    && /^## description \(data\)\n("(?:[^"\\]|\\.)*")$/m.exec(текст);
-  const описЗапиту = описРечі && JSON.parse(описРечі[1]);
-  if (описЗапиту && КАРТКИ_ОЦІНКИ[описЗапиту])
-    return {тип: 'ОЦІНКА: запис речі з опису', текст: JSON.stringify({items: [КАРТКИ_ОЦІНКИ[описЗапиту]]})};
+  /* Запит запису (`запит_запису.запит`): речі підписано «Item N. назва»; назва — та, що в переліку, англійська чи вже українська. */
+  const доЗапису = [...(текст || '').matchAll(/^Item (\d+)\. (.+)$/gm)].map(([, номер, назва]) => [номер,
+    Object.entries(ЗАПИСИ_ОЦІНКИ).find(([звати]) => звати === назва || ОЦІНКА_УК[звати] === назва)?.[1]]);
+  if (доЗапису.length && доЗапису.every(([, рядки]) => рядки))
+    return {тип: 'ОЦІНКА: запис речей', текст: доЗапису.map(([номер, рядки]) => `= ${номер}\n${рядки}`).join('\n')};
   if (об && об.task && відповідьЗадачі(об) === 'PHOTO_ITEMS' && об.outfit === true)
     return {тип: 'ОЦІНКА: речі на фото', текст: JSON.stringify({items: process.env.OTSINKA === 'poroznia' ? []
       : process.env.OTSINKA === 'bezfoto' ? ОЦІНКА_РЕЧІ.map(({photo, ...р}) => р) : ОЦІНКА_РЕЧІ})};
@@ -2389,16 +2451,15 @@ function відповісти(текст) {
     if (допитОцінки(об))
       return {тип: 'ОЦІНКА: допит', текст: JSON.stringify({verdict: 'unknown', works: [], change: [], unknown: [],
         answer: речення('Yes: with the darker pair the outfit is calmer, because the leg line is no longer cut.', речі)})};
-    const опори = (/^works — що вдало:.*?із фактів ([f\d, ]+) і/m.exec(правила)?.[1] || '').match(/f\d+/g) || [];
-    ОПОР_В_ЗАПИТІ_ОЦІНКИ = опори.length;
+    const опори = опориОцінки(об);
     const зміна = усі(ф => ф.state === 'verified_change').slice(0, 1);
     const краї = process.env.OTSINKA_KRAI ? усі(ф => /подол|нижн/.test(ф.topic || ф.label || '')).slice(0, 1) : [];
     /* неназвані нагода й погода — окремими реченнями: сцена 6 звіряє, що картка каже саме про них */
     const неНазвано = про => усі(ф => ф.state === 'held' && new RegExp(`${про}: ти її не назвала`).test(ф.topic || ''));
     const безНагоди = неНазвано('нагоді'), безПогоди = неНазвано('погоді');
     const утримані = усі(ф => ф.state === 'held').filter(н => ![...краї, ...безНагоди, ...безПогоди].includes(н));
-    /* навмисна хиба: «усі кольори твої» без опори — читач мусить її не пустити */
-    const хиба = речення('Every color here is yours.', усі(ф => ф.state === 'item').slice(0, 1));
+    /* навмисна хиба: похвала парі, якої на ній нема, — читач мусить її не пустити */
+    const хиба = речення('The burgundy boots complete the outfit.', усі(ф => ф.state === 'item' && ф.worn !== 'на ній').slice(0, 1));
     return {тип: 'ОЦІНКА: відповідь', текст: JSON.stringify({
       answer: речення('Yes, these colors go together; one change would make the outfit calmer.', речі),
       verdict: зміна.length ? 'wear_with_change' : 'unknown',
@@ -3172,7 +3233,7 @@ function підсумокМоделі(){
       const крок = поля.text && поля.advice ? 'текст картки' : !запит.verdict ? 'складання' : поля.outfits ? 'ремонт' : 'вибір';
       запитиЯдра.push({крок, фото, фото_в_запиті: (запит.photos || []).length,
         розмір: текст.length, схема: запит.answer_schema.type,
-        вето: запит.case?.refusals?.value?.без_підборів === true,
+        вето: безУсіхПідборів(запит.case?.refusals?.value?.речі),
         вироки: запит.verdict?.map(в => ({ід: в.id, речей: в.items?.length || 0, знахідки: Array.isArray(в.findings)}))});
     }
     /* ── СКІЛЬКИ СИМВОЛІВ ПІШЛО НАСПРАВДІ, І СТЕЛЯ ЯК У СПРАВЖНЬОГО МОСТА (наряд Л-2) ──
@@ -3183,6 +3244,7 @@ function підсумокМоделі(){
        перевищенні віддає такий самий 413. Без цього стенд ніколи не бачив би вади. */
     const разом = JSON.stringify(тіло.messages || []).length;
     РОЗМІРИ.push({номер: промпти.length + 1, тип: типПромпту(текст), текст: текст.length, фото, разом});
+    if (типПромпту(текст) === 'ОЦІНКА: відповідь') ОПОР_В_ЗАПИТІ_ОЦІНКИ = опориОцінки(запит).length;
     if (разом > СТЕЛЯ_ВХОДУ_СТЕНДА){
       console.log('   ⊘ 413 як на мості: запит ' + разом + ' симв — понад стелю ' + СТЕЛЯ_ВХОДУ_СТЕНДА
                   + ' (текст ' + текст.length + ', фото ' + фото + ')');
@@ -4214,13 +4276,13 @@ function підсумокМоделі(){
   {
     const {картка, записане, відповідь} = с1.ядро;
     const рядки = картка?.рядки || [];
-    const межа = рядки.find(р => р.поле === 'відмови.без_підборів');
+    const межа = рядки.find(р => String(р.поле).startsWith('відмови.речі:') && безУсіхПідборів(р.значення));
     const репліка = с1.записи_шару.find(з => з.ядро === true);
     const питань = (с1.репліка_ші.match(/\?+/g) || []).length;
     const нагода = рядки.find(р => р.поле === 'подія');
     const уривкиНагоди = [нагода?.уривок ?? []].flat().map(String).filter(Boolean);
     ф('чат ядра: межа про підбори відповідає її словам', !!картка && (сказаноПроПідбори
-      ? межа?.значення === true && межа.джерело === 'її_слова' && межа.уривок === сказаноПроПідбори
+      ? межа?.словами === 'підбори' && межа.джерело === 'її_слова' && межа.уривок === сказаноПроПідбори
       : !межа), {сказаноПроПідбори, межа: межа ?? null});
     ф('чат ядра: записана нагода показує уривок її слів', уривкиНагоди.length > 0
       && уривкиНагоди.every(уривок => уривокЇЇСлів(уривок, ЧАТ_ТЕКСТ))
@@ -4318,7 +4380,8 @@ function підсумокМоделі(){
     null, 600000);
   // Відтворення #5239 передає версію історичного меню разом із записом обміну.
   const палітра5239 = ЗАПИСАНИЙ_ОБМІН && process.env.REPLAY_PALETTE_VERSION === '5239';
-  const блокиПалітри = палітра5239 ? null : блокиОсновПалітри(require('../../джерела/ядро/дані/відтінки.json'));
+  const блокиПалітри = палітра5239 ? null : блокиОсновПалітри(require('../../джерела/ядро/дані/відтінки.json'),
+    require('../../джерела/ядро/дані/звичні_назви.json'));
   const п5 = await стор.evaluate(({палітра5239, блокиПалітри}) => {
     const го = document.getElementById('пал-основа');
     const чипи = [...го.children].filter(е => е.classList && е.classList.contains('чип'));
@@ -4365,7 +4428,8 @@ function підсумокМоделі(){
       if (!ч.dataset.ключ?.startsWith(префікс) || !о) return true;
       колір.background = '';
       колір.background = о.hex;
-      const підпис = о.назва + (о.нейтраль ? ' · нейтраль' : '')
+      /* «твій» — рівно на кольорах її переліку (`її_кольори`, #7391): зайва чи загублена позначка — теж вада */
+      const підпис = о.назва + (о.нейтраль ? ' · нейтраль' : '') + (ПАЛІТРА.її_кольори?.усі.includes(о.ключ) ? ' · твій' : '')
         + (ч.classList.contains('стилістка') ? ' · стилістка' : '');
       return (о.сім_я ?? 'achromatic') !== ч.dataset.сімя || підпис !== ч.textContent.trim()
         || !колір.background || ч.querySelector('.зразки i')?.style.background !== колір.background;
@@ -4878,16 +4942,16 @@ function підсумокМоделі(){
     console.log('   рядок 152 — закріплено:', JSON.stringify(закр), '· картки:', JSON.stringify(к152).slice(0, 1600));
     /* КОМПЛЕКТ-2 (рядок 1491): комплект поруч із її верхом без окремого низу — не друга річ у її місці, коли
        ядро його лишає: `пул._знімає_її_річ` (паспорт п.31) читає склад запису (`parts`), не слова назви. Стенд
-       питає ядро в pyodide сторінки тією самою функцією; верх-комплект (сорочка + штани) ядро знімає — він
-       рахується другою річчю, як доти. Не відповіло — у лог іде що саме, і виняток не діє. */
+       питає ядро в pyodide сторінки тим самим `зайняте.знімає`, що й пул: жакет зі штанами її верху не
+       займає, а комплект із власним верхом чи з невідомим складом ядро знімає — він рахується другою річчю. Не відповіло — у лог іде що саме, і виняток не діє. */
     const ідКомпл152 = [...new Set(к152.flatMap(к => к.речі.filter(р => р.слот === 'комплект').map(р => р.id)))];
     const відповідь152 = ідКомпл152.length ? await стор.evaluate(async ids => {
       try {
-        return JSON.parse(await приладМостуП({}, 'import json\nfrom types import SimpleNamespace as С\n' +
-          'from ядро import пул\n' +
+        return JSON.parse(await приладМостуП({}, 'import json\n' +
+          'from ядро import пул, зайняте\n' +
           'за_ід = {р.ід: р for _, р in пул._ПРОЧИТАНИЙ["речі"]}\n' +
-          'її = [С(слот="верх")]\n' +
-          'json.dumps({"знімає": {i: пул._знімає_її_річ(за_ід[i], її, False) for i in ' + JSON.stringify(ids) +
+          'її = [зайняте.місце("верх")]\n' +
+          'json.dumps({"знімає": {i: зайняте.знімає(її, за_ід[i], просить_комплект=False) for i in ' + JSON.stringify(ids) +
           ' if i in за_ід}, "нема": [i for i in ' + JSON.stringify(ids) + ' if i not in за_ід], "прочитано": len(за_ід)})'));
       } catch (e) { return {знімає: {}, помилка: String(e && e.message || e).slice(0, 400)}; }
     }, ідКомпл152) : {знімає: {}};
@@ -5010,7 +5074,8 @@ function підсумокМоделі(){
       /* рядок 1447: питань, які шар пише для картки, — без `для_всіх` (ті лише у звіті) */
       питань_картці: (к.питання || []).filter(п => п && п.повідомлення && п.повідомлення.kind && !п.для_всіх && !п.на_розгортання).length,
       ядро: к.ядро ? {вирок: к.ядро.вирок, образ: к.ядро.образ, опис: к.опис,
-        речення: (к.речення_ядра?.text || []).map(р => р.says),
+        речення: ['text', 'fallback'].map(ряд => (к.речення_ядра?.[ряд] || []).map(р => ({says: р.says, about: р.about,
+          сторож: (стан => стан === 'translated' ? null : стан)(станТекстуЖінціП(р.says))}))),
         назви: (к.речі || []).filter(р => р.вигадана).map(р => String(р.назва || '').trim()),
         слоти: (к.речі || []).map(р => р.слот),
         неперевірене: (к.рядки_невідомого || []).length + (к.входи_неперевіреного || []).length} : null,
@@ -5493,9 +5558,12 @@ function підсумокМоделі(){
         && з.вироки.every(в => в.ід && в.речей > 0 && в.знахідки)), вироки);
     const зРечами = с2.картки.filter(к => к.речей > 0).map(к => ({рука: к.рука, ...к.ядро,
       текст: с2.дом[с2.картки.indexOf(к)]?.опис}));
-    ф('картки ядра: прийняті образи мають відповідний вирок і текст до своїх речей',
+    ф('картки ядра: прийняті образи мають відповідний вирок і назви речей',
       зРечами.length === 4 && зРечами.every(к => к.вирок && к.образ === к.вирок && к.опис && к.текст
-        && к.речення.length > 0 && к.речення.every(р => к.текст.includes(р)) && к.назви.every(Boolean)), зРечами);
+        && к.назви.every(Boolean)), зРечами);
+    const неТе = зРечами.map(({рука, речення: [речення, запасні], текст}) =>
+      [рука, реченняКартки({речення, запасні, текст: текст || ''})]).filter(([, чому]) => чому.length);
+    ф('картки ядра: на кожній картці — усе, що ядро прийняло про цей образ, і нічого понад це', !неТе.length, неТе);
     if (process.env.NEPOTRIBNA){
       const безКаталогу = зРечами.filter(к => к.рука >= 3);
       ф('руки 3–4: колготи зі списку з worn=false відсутні на картках', безКаталогу.length === 2
@@ -6519,9 +6587,10 @@ function підсумокМоделі(){
       || (доРечі.find(р => р && р.слот === слотЇїРечі) || {}).id || null;
     await знімок('koment_do_poz' + поз1 + '_ruka1', '#к-' + поз1);
     const межіПаспорта = () => стор.evaluate(() => {
-      /* межі — у Ситуації ядра: «без каблука» — `без_підборів`/`підбор_до_см`, «без принта» — ознака `large_print` */
-      const сказала = ситуаціяЯдраП()?.сказала || {}, м = (сказала.відмови?.значення && typeof сказала.відмови.значення === 'object') ? сказала.відмови.значення : {};
-      return {типи: (м.без_підборів || м.підбор_до_см) ? ['підбори'] : [], принти: (м.ознака || []).some(о => /print/.test(о)) ? ['принт'] : [],
+      /* межі — у Ситуації ядра словами таблиці речі: «без каблука» — види підбора чи `підбор_до_см`, «без принта» — рисунок `any` */
+      const сказала = ситуаціяЯдраП()?.сказала || {}, речі = сказала.відмови?.межі?.речі || [];
+      return {типи: [...речі.filter(р => р['shoe.heel']), ...(сказала.відмови?.значення?.підбор_до_см ? [1] : [])].map(() => 'підбори'),
+              принти: речі.filter(р => (р['pattern'] || []).includes('any')).map(() => 'принт'),
               бажання: сказала.бажання?.значення || []}; });
     const межіДо = await межіПаспорта();
     await стор.click('#к-' + поз1 + ' .чип[data-з="вдягну, якщо змінити одну річ"]');
@@ -7324,10 +7393,13 @@ function підсумокМоделі(){
           : п === 'опади' ? (ОПАДИ.find(([к]) => к === с_.сцена?.опади)?.[1] || null) : null).filter(Boolean),
         знахідок: (с_.знахідки || []).length,
         пар: (с_.знахідки || []).filter(з => new Set(з.речі || []).size > 1).map(з => з.правило),
+        вирок: с_.суд && {склад: с_.суд.склад, чекліст: с_.суд.чекліст}, знахідки: с_.знахідки || [],
+        прийняте: е.відповідь?.поля || {}, картка: ОЦ.результат?.картка || {},
         зміни: (с_.зміни || []).map(з => ({ід: з.ід, звідки: з.звідки, нова: з.нова, дельта: з.дельта})),
         крамниця: (с_.зміни_звіт || {}).крамниця || null, мс_суду: с_.мс,
         відкинуто: ((е.відповідь || {}).відкинуто_до_повтору || (е.відповідь || {}).відкинуто || []).map(х => (х.частина || '') + ' ' + х.чому),
-        порядок: к ? [...к.querySelectorAll('.оц-відповідь, h3, details summary, .вердикт .мітка')].map(х => х.textContent.trim().slice(0, 40)) : [],
+        порядок: к ? [...к.querySelectorAll('.оц-відповідь, h3, details summary, .вердикт .мітка')].map(х =>
+          х.matches('.оц-відповідь') ? '§відповідь' : х.textContent.trim().slice(0, 40)) : [],
         згорнуто: !!(к && к.querySelector('details.оц-не-знаю') && !к.querySelector('details.оц-не-знаю').open),
         текст: к ? (к.querySelector('.к-текст') || к).innerText : ''};
     });
@@ -7453,23 +7525,23 @@ function підсумокМоделі(){
       && (НАГОДИ_СЦЕНИ.some(к => о6.сцена[к]) || о6.не_знаю.some(т => /куди ти йдеш|where you are going/i.test(т)))
       && (о6.сцена.смуга_погоди || о6.не_знаю.some(т => /погод|weather/i.test(т))),
       [о6.сцена, о6.звідки, о6.день, о6.екран, о6.не_знаю]);
-    ф('6: образ судиться ЦІЛИМ — є знахідка про кілька речей одразу', о6.пар.length >= 1, о6.пар);
-    /* Заглушка навмисно кладе хибне «усі кольори — твої», і сторож мусить його зняти. Жива модель такого не
-       пише — вона помиляється в іншому, і тут міряється наслідок, спільний для обох: коли є річ поза палітрою,
-       картка не стверджує, що всі кольори в палітрі (зняв це сторож чи моделі й не спало на думку). */
-    ф('6: коли є річ поза палітрою, картка НЕ каже «усі кольори — твої» (заглушка: сторож зняв навмисну хибу)',
-      (МОДЕЛЬ_ЖИВА || !о6.виміри.some(в => в.палітра === 'поза палітрою') || о6.відкинуто.some(х => /works_support/.test(х)))
-      && !/Усі кольори тут — твої|Every color here is yours/.test(о6.текст)
+    /* Вади в образі може й не бути, тож живий прогін чекає виконаного суду всього складу, а не знахідки. Речі заглушки
+       сталі, і знахідка про пару серед них є завжди. */
+    const судНеТой = судОбразу(о6);
+    ф('6: образ судиться ЦІЛИМ' + (МОДЕЛЬ_ЖИВА ? '' : ' — є знахідка про кілька речей одразу'),
+      !судНеТой.length && (МОДЕЛЬ_ЖИВА || о6.пар.length >= 1), [судНеТой, о6.пар]);
+    /* Стилістка хвалить сама, але лише вдягнене. Заглушка навмисно хвалить запасну пару, і читач мусить це зняти. Жива
+       модель такого може й не написати; для обох міряється наслідок: коли є річ поза палітрою, картка не стверджує, що
+       всі кольори — її. */
+    ф('6: «Що вдало» — лише про вдягнене (заглушка: читач зняв похвалу запасної пари), і річ поза палітрою не стає «твоїм кольором»',
+      (МОДЕЛЬ_ЖИВА || о6.відкинуто.some(х => /works_support/.test(х)))
+      && !/Бордові ботильйони завершують образ|The burgundy boots complete the outfit/.test(о6.текст)
       && !(о6.виміри.some(в => в.палітра === 'поза палітрою') && /(усі|всі) кольори[^.]{0,40}(твої|палітр)/i.test(о6.текст)), о6.відкинуто);
-    /* Спільний суд дає «що вдало» лише засвідченою опорою, а «що змінити» — лише зміною, що пройшла суд: блок є на
-       картці тоді й лише тоді, коли суд його дав (заглушка бере `works` з опор, названих у запиті). */
-    const блоки6 = [...((МОДЕЛЬ_ЖИВА || ОПОР_В_ЗАПИТІ_ОЦІНКИ) ? ['Що вдало'] : []),
-      ...((о6.зміни.length && !(МОДЕЛЬ_ЖИВА && !о6.порядок.includes('Що змінити'))) ? ['Що змінити'] : []), 'Чого я не знаю', 'Вдягнеш?'];
+    /* Є в суду опора — «що вдало» на картці є; «що змінити» — лише зміна, що пройшла примірку, або як носити вдягнене
+       (заглушка бере `works` з опор, названих у запиті). */
+    const розділиНеТі = розділиОцінки({...о6, опор: ОПОР_В_ЗАПИТІ_ОЦІНКИ});
     ф('6: картка — відповідь першою → «Що вдало» (є опора) → «Що змінити» (є зміна) → «Чого я не знаю» (згорнуто) → «Вдягнеш?»',
-      /* рядок 1456: жива модель може не мати що змінити — блоку «Що змінити» тоді нема (4 з 4 живих ж6); порядок решти той самий */
-      о6.порядок[1] === блоки6[0] && о6.порядок.filter(х => ['Що вдало', 'Що змінити', 'Чого я не знаю', 'Вдягнеш?'].includes(х))
-        .join('|') === блоки6.join('|')
-      && о6.згорнуто, [о6.порядок, ОПОР_В_ЗАПИТІ_ОЦІНКИ, о6.зміни.length]);
+      !розділиНеТі.length && о6.згорнуто, [розділиНеТі, о6.порядок, ОПОР_В_ЗАПИТІ_ОЦІНКИ, о6.зміни.length]);
     ф('6: на картці нема номерів, hex, кодів правил і ідів фото',
       !НОМЕР.test(о6.текст) && !HEX.test(о6.текст) && !КОД.test(о6.текст) && !ІД_ОЦІНКИ.test(о6.текст), о6.текст.slice(0, 400));
     await знімок('otsinka_kartka', '#оц-картка');
@@ -7517,7 +7589,9 @@ function підсумокМоделі(){
        картка оцінки та сама, що в сцені 6. Суд і колір уже зважені там — тут їх не
        переміряємо, бо це той самий код. */
     console.log('\n6б. «Оціни мій образ» СЛОВАМИ В ЧАТ (Ф-143): фото в репліці + питання → оцінка');
-    const нагодаДо = await стор.evaluate(() => JSON.stringify(ситуаціяЯдраП()?.сказала?.подія ?? null));
+    /* ядро могло ще не відповісти (`null`) або вже сказати «невідомо» — нагоди нема в обох */
+    const нагодаСлово = факт => факт && факт.значення !== 'невідомо' ? JSON.stringify(факт.значення) : null;
+    const нагодаДо = нагодаСлово(await стор.evaluate(() => ситуаціяЯдраП()?.сказала?.подія ?? null));
     await діяІЧекати(стор, () => стор.evaluate(() => режим('сценарій')), 'режим');
     await стор.setInputFiles('#чат-фото-вхід', фото);
     await чекатиСтан(стор, 'два вкладення в чаті', () => document.querySelectorAll('#чат-вкладення img').length === 2, null, 60000);
@@ -7563,7 +7637,7 @@ function підсумокМоделі(){
         const подія = ситуаціяЯдраП()?.сказала?.подія ?? null;
         return {помилка: (ОЦ.етапи || {}).помилка || null, режим: Екран.стан.режим, фото: (ОЦ.фото || []).length,
                 питання: ((document.getElementById('оц-питання') || {}).value || ''),
-                нагода: JSON.stringify(подія),
+                нагода: подія,
                 речей: (((ОЦ.етапи || {}).речі || {}).речі || []).length, речіЗчитано: !!(ОЦ.етапи || {}).речі && !ОЦ.етапи.речі.причина,
                 текст: к ? (к.querySelector('.к-текст') || к).innerText : '',
                 чат: Екран.стан.режим === 'оцінка' ? '' : String((ЧАТ_П[ЧАТ_П.length - 1] || {}).текст || '').slice(0, 300),
@@ -7593,7 +7667,7 @@ function підсумокМоделі(){
       else ф('6б: репліка з фото й питанням про образ відкрила ОЦІНКУ, а не сценарій, і дійшла до картки',
         о6б.режим === 'оцінка' && !о6б.помилка && о6б.фото === 2 && о6б.текст.length > 0, о6б);
       ф('6б: її слова стали питанням оцінки', о6б.питання === ПИТАННЯ_ОЦІНКИ_З_ЧАТУ, о6б.питання);
-      ф('6б: репліка про оцінку не змінила нагоду', о6б.нагода === нагодаДо, [нагодаДо, о6б.нагода],
+      ф('6б: репліка про оцінку не змінила нагоду', нагодаСлово(о6б.нагода) === нагодаДо, [нагодаДо, о6б.нагода],
         '6б: паспорт від цієї репліки не склався — нагоди ніхто не вигадав');
       if (!розкид6б) ф('6б: на картці нема номерів, hex, кодів правил і ідів фото',
         !НОМЕР.test(о6б.текст) && !HEX.test(о6б.текст) && !КОД.test(о6б.текст) && !ІД_ОЦІНКИ.test(о6б.текст),

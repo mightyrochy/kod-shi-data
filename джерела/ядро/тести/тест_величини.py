@@ -7,6 +7,7 @@ import unittest
 from ядро import картка, величини
 from ядро.тести import ситуації
 from ядро.тести.величини_спільне import _день, _річ
+from ядро.тести.записи_проб import місце_слота, рядок_запису, рядок_комплекту
 
 
 def _заміни(*пари):
@@ -94,11 +95,12 @@ class РемонтЗаПричиною(unittest.TestCase):
                          {"outfit_dressiness_gap": (("а", ("1",)),)})
 
     def test_заміна_з_новою_причиною_не_пропонується(self):
-        # нагода neat: взуття everyday прибирає розрив, але кладе рівень нижче нагоди — його нема
-        речі = [_річ("а", "верх", "everyday"), _річ("б", "низ", "everyday"), _річ("в", "взуття", "formal")]
-        заміни = _заміни(("взуття", "everyday"), ("взуття", "neat"))
-        self.assertEqual(величини.варіанти(речі, _день("neat"), заміни, сід=1),
-                         {"outfit_dressiness_gap": (("в", ("2",)),)})
+        # нагода smart: взуття everyday прибирає розрив і «ошатніший», але саме стає на два щаблі під нагодою — його нема
+        речі = [_річ("а", "верх", "smart"), _річ("б", "низ", "smart"), _річ("в", "взуття", "ceremonial")]
+        заміни = _заміни(("взуття", "everyday"), ("взуття", "smart"))
+        self.assertEqual(величини.варіанти(речі, _день("smart"), заміни, сід=1),
+                         {"outfit_dressiness_gap": (("в", ("2",)),),
+                          "outfit_dressiness_off_occasion": (("в", ("2",)),)})
 
     def test_її_річ_без_варіантів_а_придатність_складу_відсіює(self):
         речі = [_річ("а", "верх", "everyday"), _річ("б", "низ", "everyday"),
@@ -164,9 +166,8 @@ class РемонтЗаПричиною(unittest.TestCase):
         from ядро.поняття import Збій, Ситуація
         from ядро.тести.тест_н2 import _збір
 
-        def рядок(ід, слот, ошатність):
-            return {"id": ід, "слот": слот, "назва": ід, "ціна": 1200,
-                    "мітки_речі": {"місце": слот, "код": {"dressiness": ошатність}}}
+        def рядок(ід, слот, рівень):
+            return рядок_запису(ід, f"place {місце_слота(слот)} | dressiness {рівень}")
 
         рядки = [рядок("а", "верх", "everyday"), рядок("б", "низ", "everyday"), рядок("в", "взуття", "formal"),
                  рядок("г", "взуття", "neat")]
@@ -240,9 +241,8 @@ class МісцяЗапитуРемонту(unittest.TestCase):
         from ядро.поняття import Збій, Ситуація
         from ядро.тести.тест_н2 import _збір
 
-        def рядок(ід, слот, ошатність):
-            return {"id": ід, "слот": слот, "назва": ід, "ціна": 1200,
-                    "мітки_речі": {"місце": слот, "код": {"dressiness": ошатність}}}
+        def рядок(ід, слот, рівень):
+            return рядок_запису(ід, f"place {місце_слота(слот)} | dressiness {рівень}")
 
         рядки = [рядок("а", "верх", "everyday"), рядок("б", "низ", "everyday"), рядок("в", "взуття", "formal"),
                  рядок("г", "взуття", "neat")]
@@ -265,23 +265,37 @@ class ЛишеТеЩоКорпусДаєКоду(unittest.TestCase):
     й без нього, а з чорною сумкою він грає ту саму роль». Підстава — дві заяви старого суду: K-CRA-04 «річ можна
     зняти — жодна метрика не падає» і K-ACC-13 «речі одного роду грають одну роль». Обидва правила корпус кодові не
     дає — віднімання й дубль ролі зважує стилістка словом, — тож суд їх стилістці не передає (`дані/правила.json`,
-    «не_передавати»). Вхід — записи каталогу тих самих п'яти речей руки і сцена с8 (мінус десять і сніг, 20 хвилин
+    «не_передавати»). Вхід — ті самі п'ять речей руки записом таблиці й сцена с8 (мінус десять і сніг, 20 хвилин
     пішки)."""
 
-    РЕЧІ = ("ж-07026@feelyou.com.ua", "ж-09872@emmeliedelage.com", "ж-04773@alot.com.ua", "ж-13353@nyni.shop",
-            "ж53-bfbd4cf0b212eaa924af@favoriteshoes.com.ua")
+    РЕЧІ = {
+        "костюм": (("place outer layer | kind jacket | fit top loose | waistline at waist | sleeve wrist | hem widest hips | "
+                    "closure front double-breasted | material wool suiting | warms moderately\nc base, main, navy, blue, "
+                    "dark, muted, cool: синій",
+                    "place bottom | kind skirt | fit hips fitted | hem knee | material wool suiting | warms moderately\n"
+                    "c base, main, navy, blue, very dark, muted, cool: синій"), "kind skirt suit"),
+        "черевики": ("place shoes | kind flat ankle boots | shoe toe shape round | material leather | "
+                     "shine amount matte | warms strongly\nc base, main, black, black, very dark, ?, ?: чорний"),
+        "пальто": ("place outer layer | kind coat | fit top voluminous | sleeve wrist | hem widest calf | "
+                   "closure front wrap | thickness thick | warms well | shine amount matte\n"
+                   "c base, main, black, black, very dark, ?, ?: чорний"),
+        "шарф": ("place scarf | kind long scarf | material sweater knit | shine amount matte | warms well\n"
+                 "c base, main, grey, grey, dark, muted, ?: темно-сірий"),
+        "сумка": ("place bag | kind tote | material leather | shine amount faint | metal gold\n"
+                  "c base, main, black, black, very dark, ?, ?: чорний"),
+    }
     НЕ_КОДОМ = ("K-CRA-04", "K-ACC-13", "K-SHO-10", "K-SHO-04", "K-COMP-05",
                 "K-COL-05", "K-OUT-24")
 
     def test_суд_не_передає_правил_які_корпус_дає_стилістці_словом(self):
         from ядро import пул, розбір, суд
-        from ядро.записи_речей import записи
         from ядро.поняття import Збій
         from ядро.тести.тест_н2 import _збір
 
-        з = записи()
-        рядки = [{"id": ід, "слот": з[ід]["місце"], "назва": ід, "ціна": 1000, "фото": ["https://example.org/x.jpg"],
-                  "мітки_речі": з[ід]} for ід in self.РЕЧІ]
+        фото = ["https://example.org/x.jpg"]
+        костюм, ціле = self.РЕЧІ["костюм"]
+        рядки = [рядок_комплекту("костюм", *костюм, ціле=ціле, фото=фото, ціна=1000),
+                 *(рядок_запису(ід, self.РЕЧІ[ід], фото=фото, ціна=1000) for ід in self.РЕЧІ if ід != "костюм")]
         день = ситуації.ситуація("с8")
         кандидати = пул.зібрати(день, 1, 37, рядки)
         self.assertEqual(sorted(р["ід"] for р in кандидати.речі), sorted(self.РЕЧІ))

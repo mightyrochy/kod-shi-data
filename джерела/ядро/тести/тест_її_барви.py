@@ -8,6 +8,7 @@ import unittest
 from ядро import її_барви
 from ядро.палітра_дня import портрет_і_палітра
 from ядро.поняття import Ситуація, Факт
+from ядро.тести.записи_проб import річ_запису
 from ядро.тести.тест_одне_вікно import ПРОФІЛЬ_ГЛИБОКИЙ
 
 ГЛИБИНИ_ШКІРИ = ("very_light", "light", "mid_light", "mid_deep", "deep", "very_deep")
@@ -43,6 +44,17 @@ class ПідтонКлючОчі(unittest.TestCase):
         self.assertEqual(len(сім_ї), 1, "сім'ї вікна залежать від глибини шкіри")
         self.assertGreater(len({tuple(в["L"]) for в in вікна.values()}), 1, "L вікна має рухатись за глибиною")
 
+    def test_K_COND_02_засмага_на_другому_фото_вікон_не_міняє(self):
+        """Друге читання тієї самої жінки: очі й волосся ті самі, шкіра темніша й тепліша. Глибину лишає екран
+        (`показ/кольори.js`, `шкіраСталаП`), а відтінок шкіри вікон не міняє за жодного металу — ні з її словом, ні без."""
+        for слова in ({}, {"метал": "золото"}, {"метал": "срібло"}):
+            вікна = set()
+            for підтон in ("neutral", "warm", "cool", "olive"):
+                риси, _ = _день(_профіль(skin_undertone=підтон))
+                вікна.add(repr(її_барви.вікна(риси, слова).вікна))
+            with self.subTest(слова=слова):
+                self.assertEqual(len(вікна), 1)
+
     def test_K_COND_02_бік_очей_береться_з_очей(self):
         риси, _ = _день(_профіль())
         self.assertIn(її_барви.бік_очей(риси)["бік"], (-1, 0, 1))
@@ -66,6 +78,13 @@ class СивеВолоссяПереміряти(unittest.TestCase):
         колорит = {"поля": {"hair_grey": "none", "hair_depth": None}, "невідомо": {"hair_depth": "dyed"}, "слово": []}
         self.assertEqual(її_барви.переміряти_волосся(колорит), "dyed")
         self.assertIsNone(її_барви.переміряти_волосся({"поля": {"hair_grey": "none"}, "невідомо": {}, "слово": []}))
+
+    def test_K_TIME_01_фарба_що_сховала_глибину_волосся_помітки_не_губить(self):
+        """Доти без глибини волосся профіль лишався без кодів, і їй казали «волосся не видно» замість «воно змінилось»."""
+        профіль = _профіль(hair_depth=None, hair_tone=None)
+        профіль["колір"]["колорит"]["невідомо"] = {"hair_depth": "dyed", "hair_tone": "dyed"}
+        ситуація, план = _день(профіль)
+        self.assertEqual(план["особа"]["hair"]["re_measure"], "dyed")
 
 
 class ПідтонЗФото(unittest.TestCase):
@@ -170,6 +189,17 @@ class РЧ17ЧитаєТойСамийКолорит(unittest.TestCase):
             ситуація = type("С", (), {"план_палітри": план})()
         self.assertEqual(в._особа(Д), план["особа"])
 
+
+
+class ДотикЗаНовимЗаписом(unittest.TestCase):
+    """R-CHEV-15: комір при шиї й глибокий виріз новий запис каже словами `комір.вид` і `виріз.низ`."""
+
+    def test_комір_і_виріз(self):
+        for рядки, чекаємо in (("collar type turtleneck; height to chin", 1), ("neckline shape V; lowest bust", -1),
+                               ("neckline shape round; lowest neck", 0), ("", 0)):
+            with self.subTest(рядки=рядки):
+                річ = річ_запису(f"place top | kind верх\n{рядки}")
+                self.assertEqual(її_барви.дотик_до_обличчя(річ), чекаємо)
 
 if __name__ == "__main__":
     unittest.main()

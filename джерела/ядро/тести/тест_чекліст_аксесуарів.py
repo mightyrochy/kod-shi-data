@@ -1,22 +1,33 @@
 """Входи аксесуарів від запису через суд до запиту ремонту й картки."""
 import json
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 from ядро import знання, картка, пул, річ, розбір, суд
-from ядро.поняття import Збій, Ситуація
+from ядро.поняття import Збій, Ситуація, Факт
+from ядро.тести.записи_проб import збережений, рядок_запису
 from ядро.тести.тест_н2 import _збір
 
 
 _ФІКСТУРИ = Path(__file__).with_name("фікстури")
+_ЧОРНА_ОПРАВА = "\nc base, main, black, black, very dark, ?, ?: чорний"
 
 
 def _фікстура(імʼя):
     return json.loads((_ФІКСТУРИ / імʼя).read_text(encoding="utf-8"))
 
 
-def _рядок(ід, запис):
-    return {"id": ід, "назва": ід, "слот": запис["місце"], "мітки_речі": запис, "ціна": 900}
+# Склад `метал_прохання_ж2`: сукня, ремінь зі сріблястою пряжкою, човники без металу й золотисті сережки.
+_РЕМІНЬ = "place belt | kind buckle belt\nd buckle at front, at once: пряжка"
+_СКЛАД = {"ж53-966f9172413225a20210@morandi.ua": "place dress | kind dress | metal none",
+          "ж53-fcca880d0b7aafec4711@welfare.ua": _РЕМІНЬ + "\nmetal silver",
+          "ж-10389@giardini-shoes.com": "place shoes | kind moccasins | metal none",
+          "ж-13265@nyni.shop": "place earrings | kind drops | metal gold"}
+
+
+def _рядок(ід, рядки):
+    return рядок_запису(ід, рядки, ціна=900)
 
 
 def _нема():
@@ -34,8 +45,7 @@ def _суджено(скільки):
 class ЧеклістАксесуарів(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        запис = _фікстура("метал_прохання_ж2.json")
-        cls.речі = [_рядок(р["id"], р["запис"]) for р in запис["речі"]]
+        cls.речі = [_рядок(ід, рядки) for ід, рядки in _СКЛАД.items()]
         cls.записи = _фікстура("чекліст_аксесуарів_5949.json")["записи"]
         cls.день = Ситуація(1)
 
@@ -50,8 +60,7 @@ class ЧеклістАксесуарів(unittest.TestCase):
         return вирок.чекліст, картка_
 
     def _зі_запису(self, ключ):
-        запис = self.записи[ключ]
-        return _рядок(ключ, запис)
+        return _рядок(ключ, self.записи[ключ])
 
     def test_тон_прикраси_і_пряжки_доходить_до_суду_і_картки(self):
         чекліст, картка_ = self._суд_і_картка(self.речі)
@@ -66,12 +75,10 @@ class ЧеклістАксесуарів(unittest.TestCase):
 
     def test_невідомий_тон_і_відсутній_метал_різні(self):
         ремінь = self.речі[1]
-        for тон, очікується in (("невідомо", _брак("metal_tone")), ("none", _нема())):
-            with self.subTest(тон=тон):
-                запис = ремінь["мітки_речі"]
-                код = {**запис["код"], "metal_tone": тон}
+        for метал, очікується in (("?", _брак("metal_tone")), ("none", _нема())):
+            with self.subTest(метал=метал):
                 речі = self.речі.copy()
-                речі[1] = {**ремінь, "мітки_речі": {**запис, "код": код}}
+                речі[1] = _рядок(ремінь["id"], f"{_РЕМІНЬ}\nmetal {метал}")
                 чекліст, картка_ = self._суд_і_картка(речі)
                 self.assertEqual(чекліст["excess.one_metal"], очікується)
                 self.assertFalse(any(з["код"] == "outfit_metal_tone_unrepeated" for з in картка_.заяви_картки))
@@ -82,23 +89,25 @@ class ЧеклістАксесуарів(unittest.TestCase):
                           "accessories.tights_link", "accessories.glove_sleeve_length"} & set(чекліст))
 
     def test_вид_оправи_читається_записом(self):
-        речі = tuple(річ.читати(self._зі_запису(ід)) for ід in
-                     ("ж53-eb51032b81c884853cb7@nyni.shop", "ж53-efd19870990d765bccac@gepur.com"))
+        рукавички = self._зі_запису("ж53-eb51032b81c884853cb7@nyni.shop")
+        речі = (річ.читати(рукавички), self._оправа(_ЧОРНА_ОПРАВА))
         стани = знання.стан_правил(self.день, речі, {})
         пункти = знання.стани_чекліста(self.день, речі, {}, стани)
         self.assertEqual(пункти["accessories.glasses_in_chroma"],
                          _брак("носіння оправи біля обличчя", "видима площа оправи"))
 
-    def test_відома_неремонтопридатність_і_здогад_про_шов(self):
-        for ід, стан in (("ж-10498@cultboutique.com.ua", None),
-                        ("ж-09845@emmeliedelage.com", _брак("resoleable"))):
-            with self.subTest(ід=ід):
-                речі = [*self.речі[:2], self._зі_запису(ід), self.речі[3]]
-                чекліст, _ = self._суд_і_картка(речі)
-                if стан is None:
-                    self.assertNotIn("accessories.repairable_shoes", чекліст)
-                else:
-                    self.assertEqual(чекліст["accessories.repairable_shoes"], стан)
+    def _оправа(self, барви):
+        рядок = self._зі_запису("ж53-efd19870990d765bccac@gepur.com")
+        return річ.читати({**рядок, "запис": збережений("place glasses | kind glasses" + барви)})
+
+    def test_світлоту_оправи_каже_слово_запису(self):
+        for барви, поле in (("", "колір оправи, "), (_ЧОРНА_ОПРАВА, "")):
+            with self.subTest(барви=барви):
+                оправа = self._оправа(барви)
+                оправа = replace(оправа, поля={**оправа.поля, "колір": Факт()})
+                пункти = знання.стани_чекліста(self.день, (оправа,), {}, знання.стан_правил(self.день, (оправа,), {}))
+                self.assertEqual(пункти["accessories.glasses_in_chroma"]["поле"],
+                                 поле + "носіння оправи біля обличчя, видима площа оправи")
 
     def test_чекліст_не_чекає_досвіду_носіння_якого_ніхто_не_пише(self):
         """K-END-02: чому річ не підійшла, вона каже словами заміни; в образі, який ще складають, такого входу нема."""

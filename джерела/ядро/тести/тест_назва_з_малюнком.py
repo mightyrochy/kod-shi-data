@@ -1,54 +1,38 @@
-"""Малюнок деталі не заступає кольору; доповнення зветься з запису (#6777).
-
-Прогін пачки 21.12: «чоботи з геометричним візерунком» (чорні замшеві, візерунок на табличці), «берет … та у горох»
-(горошок лише на вуалі), «блакитна брошка» (срібна), рядок крамниці замість назви шкарпеток. Тест без моделі: записи
-каталогу (`фікстури/назва_з_малюнком_6777.json`) → назва, факт `pattern` і назва доповнення."""
-import json
-from pathlib import Path
+"""Назва з рисунком і назва доповнення із запису (#6777). Тест без моделі."""
 from types import SimpleNamespace
 from unittest import TestCase
 
-from ядро import додатки, запит, назва_з_запису, річ, ситуація
-from ядро.поняття import Факт
-
-_РЯДКИ = json.loads(Path(__file__).with_name("фікстури").joinpath("назва_з_малюнком_6777.json")
-                    .read_text(encoding="utf-8"))["рядки"]
-_ОЧІКУВАНО = {
-    "ж-09972@favoriteshoes.com.ua": ("чорні чоботи", None),
-    "ж-07744@honchstudio.com": ("чорний берет", None),
-    "ж53-ccef6de4e9f4883c176b@miraton.ua": ("жовті черевики", None),
-    "ж53-cd8905c91a5ff965d3ee@ricamare.com.ua": ("бежева сорочка", None),
-    "ж-00674@alot.com.ua": ("сукня з квітковим візерунком", "квітковий"),
-    "ж-07627@likeangel.com.ua": ("брошка", None),
-    "ж-13362@nyni.shop": ("чорні шкарпетки", None),
-}
-
-
-def _принт(*пункти):
-    return {"print": Факт([{"motif": м, "placement": п} for м, п in пункти], "фото")}
+from ядро import додатки, запит, назва_речі, ситуація
+from ядро.тести.записи_проб import річ_запису, рядок_запису
 
 
 class НазваЗМалюнком(TestCase):
-    def test_речі_прогону_звуться_кольором_а_факт_не_розходиться_з_назвою(self):
-        for рядок in _РЯДКИ:
-            with self.subTest(річ=рядок["id"]):
-                р = річ.читати(рядок)
-                self.assertEqual((назва_з_запису.назва(р)["н"], назва_з_запису.слово_візерунка(р)),
-                                 _ОЧІКУВАНО[рядок["id"]])
-
     def test_суцільний_малюнок_один_перший_за_порядком_запису(self):
-        код = {"kind": Факт("dress", "фото"),
-               **_принт(("hearts", "border"), ("check", "all_over"), ("stripes", "all_over"))}
-        self.assertEqual(назва_з_запису.назва_речі(код, "сукня", "black")["н"], "сукня у клітинку")
+        річ = річ_запису("place dress | kind dress\npattern what hearts; where edge\npattern what check; where all over\n"
+                         "pattern what stripe; where all over\nc base, main, black, black: black")
+        self.assertEqual(назва_речі.назва(річ.запис)["н"], "чорна сукня в клітинку")
 
-    def test_без_кольору_в_записі_називає_малюнок_який_є(self):
-        код = {"kind": Факт("dress", "фото"), **_принт(("hearts", "placed"))}
-        self.assertEqual(назва_з_запису.назва_речі(код, "сукня", None)["н"], "сукня із сердечками")
+    def test_рисунок_тон_у_тон_назви_не_дає(self):
+        """Берет ж-07689: тиснення під крокодила звалось «анімалістичним принтом», і примірка малювала тигра."""
+        берет = ("place headwear | kind beret\nmaterial leather; where outside\nsurface embossed | shine amount shiny\n"
+                 "pattern animal skin; name tonal dark green embossed reptile scales; size small; contrast quiet; where all over\n"
+                 "c base, main, dark green, green, dark, muted, cool: bottle green")
+        self.assertEqual(назва_речі.назва(річ_запису(берет).запис)["н"], "темно-зелений глянцевий берет")
+        сукня = ("place dress | kind dress\npattern floral; size small; contrast quiet; where all over\n"
+                 "c base, main, white, white, very light: white")
+        for рядок, назва in (("", "біла сукня"),
+                             ("\nc pattern, noticeable, white, white, light: cream", "біла сукня"),
+                             ("\nc pattern, noticeable, pink, pink, light: blush", "біла сукня з квітковим візерунком")):
+            with self.subTest(рядок):
+                self.assertEqual(назва_речі.назва(річ_запису(сукня + рядок).запис)["н"], назва)
+        крапка = сукня.replace("small; contrast quiet", "barely visible; contrast sharp")
+        self.assertEqual(назва_речі.назва(річ_запису(крапка).запис)["н"], "біла сукня")
 
     def test_доповнення_з_каталогу_зветься_з_запису_з_відмінками(self):
-        шкарпетки = next(р for р in _РЯДКИ if р["id"] == "ж-13362@nyni.shop")
+        шкарпетки = рядок_запису("ш", "place hosiery | kind socks\nc base, main, black, black: black",
+                                 url="https://example.org/1")
         група = додатки.Група("a1", {"name": "шкарпетки", "kind": "socks"}, frozenset({"socks"}), "offered",
-                              (("o1.a1-1", {**шкарпетки, "url": "https://example.org/1"}),))
+                              (("o1.a1-1", шкарпетки),))
         товар, = додатки.вибрати((група,), {"a1": "o1.a1-1"})
         self.assertEqual((товар["назва"], товар["форми"]["о"]), ("чорні шкарпетки", "чорними шкарпетками"))
         склад = SimpleNamespace(речі=[{**товар, "н": "a1", "вид_доповнення": товар["слот"]}], заяви_картки=(),

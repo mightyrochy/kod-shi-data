@@ -250,6 +250,7 @@ html:has(#нова-версія:not([hidden])){scroll-padding-top:56px}
 .вкладення button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;padding:0;border-radius:50%;clip-path:none;
   background:var(--чорнило);color:var(--полотно);border:0;display:inline-flex;align-items:center;justify-content:center}
 .вкладення button svg.і{width:14px;height:14px}
+.вкладення button{z-index:1}.вкладення button::after{content:"";position:absolute;inset:-9px}
 
 /* фото в її репліці: мініатюри над словами; без слів — лише фото */
 /* ── «ОЦІНИ МІЙ ОБРАЗ» (Л-6): вхід — дія на головному, фото з «+», картка тим самим візерунком ── */
@@ -259,6 +260,11 @@ html:has(#нова-версія:not([hidden])){scroll-padding-top:56px}
 .оц-поле .поле{margin-top:4px}
 .оц-опади{margin-top:10px;gap:8px}
 .оц-дія{padding:18px 0 0}
+.оц-чого{display:block;margin-bottom:8px;text-align:center;font-size:.85rem;color:var(--muted)}.оц-чого[hidden]{display:none}
+.оц-прочитано{margin:0;padding:0;list-style:none;font-size:.9rem;line-height:1.35}.оц-прочитано li+li{margin-top:6px}
+#оц-картка,#оц-стан{scroll-margin-top:12px}
+:is(.studio-weather,.оц-не-знаю)>summary{padding:10px 0}
+#mirror-review-mic.слухає{color:var(--полотно);background:var(--чорнило);padding-inline:14px;border-radius:var(--radius)}
 .оц-речі{margin-top:14px}
 .оц-речі h3{font:600 16px var(--текст);margin:0 0 6px}
 .оц-річ{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 0;border-top:1px solid var(--межа-темна)}
@@ -296,9 +302,8 @@ html:has(#нова-версія:not([hidden])){scroll-padding-top:56px}
 /* Рядок 3321: рядки «Що змінити» з'являються разом із карткою, без виїзду з нуля (спільний `.річ` без анімації — рядок 3463;
    до нього `нанизати` лишав блок блідим: виміряно .79 і .62 на двох рядках за ~200 мс, а решта картки вже темна). */
 /* 5200: порада й назва заміни читаються повністю; спільний clamp назв речей тут не діє. */
-.оц-зміни .річ .н .назва,.оц-зміни .річ .н a{display:block;overflow:visible;
-  -webkit-line-clamp:unset;overflow-wrap:anywhere}
-.оц-зміни .річ a{display:block;font-size:12.5px;color:var(--олівець);margin-top:3px}
+.оц-зміни .річ .н .назва{display:block;overflow:visible;-webkit-line-clamp:unset;overflow-wrap:anywhere}
+.оц-зміни .оц-носити{grid-template-columns:1fr}
 .оц-не-знаю .задум{margin-top:8px}
 .оц-допит{margin:10px 18px 0;padding-top:4px}
 .оц-допит .репліка{margin:8px 0}
@@ -479,6 +484,8 @@ html:not([data-режим="старт"]) .лише-старт{display:none}
   background:var(--аркуш);border:1px solid var(--межа-темна);color:var(--олівець);display:flex;align-items:center;justify-content:center;z-index:2}
 .слот.полароїд .геть{right:auto;left:8px;bottom:8px;width:24px;height:24px}
 .слот .геть svg{width:14px;height:14px}
+/* палець більший за хрестик: дотик ловить поле довкола нього */
+.слот .геть::after{content:'';position:absolute;inset:-10px}
 .підпис-фото{display:flex;justify-content:space-between;font:400 13px/1.35 var(--текст);color:var(--олівець);margin-top:10px}
 
 /* ── ПОЛЯ: рядок на полотні — підкреслені. Фокус — золота нитка. ───────── */
@@ -621,7 +628,7 @@ button.як-слово{min-height:24px;background:none;border:0;padding:0;font:i
 .однаково{display:block;width:100%;text-align:center;margin-top:2px}
 .кадр{display:flex;gap:12px;align-items:center;margin:8px 0}
 .кадр span{font-size:12.5px;color:var(--олівець);min-width:78px}
-.кадр input[type=range]{flex:1;accent-color:var(--чорнило);height:22px;border:0}
+.кадр input[type=range]{flex:1;accent-color:var(--чорнило);height:40px;border:0}
 /* порожній стан: аркуш «біле по білому» з витинанкою праворуч */
 .порожньо-текст,#біб-стан:not(:empty){padding:20px 100px 20px 16px;color:var(--олівець);font-size:14px;line-height:1.5;margin-top:12px;
   background:var(--витинанка) right 14px center/78px no-repeat,var(--фактура),var(--папір);
@@ -642,16 +649,22 @@ button.як-слово{min-height:24px;background:none;border:0;padding:0;font:i
 .пал-смуга i{display:flex;align-items:center;justify-content:center;height:46px;border:1px solid rgba(0,0,0,.08);font-style:normal}
 /* акцент — вузький мазок у своїй колонці: ширину колонки тримає підпис */
 .пал-смуга i.вузько{width:46%;justify-self:center}
-.пал-смуга i.словом{border-color:var(--межа-темна);font-size:12px}
 .пал-смуга span{margin-top:4px;font-size:11.5px;line-height:1.2;color:var(--олівець);text-align:center;overflow-wrap:anywhere}
 .пал-чому{display:block;margin-top:8px}
 #пал-брак{margin:6px 0 12px}
 #пал-брак button{margin-top:6px}
 #пал-взята{margin:0 0 18px}
 #пал-взята:empty{margin:0}
+#пал-її h2,#пал-перелік h2{margin:0 0 6px}
+#пал-її{margin-bottom:20px}
+#пал-її button{margin:10px 0 6px}
+.пал-її-ряд{padding:7px 0 9px;border-bottom:1px solid var(--межа)}
+.пал-її-родина{display:block;margin-bottom:4px;font-size:14px;line-height:1.3}
+.пал-її-ряд ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.пал-її-ряд .пал-зразок{display:block;width:100%;height:32px}
+.пал-її-ряд li span{display:block;margin-top:3px;font-size:12px;line-height:1.25;overflow-wrap:anywhere}
 .пал-роль-ряд{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--межа)}
 .пал-зразок{width:36px;height:36px;flex:none;border:1px solid rgba(0,0,0,.12)}
-.пал-зразок.без{border-style:dashed;border-color:var(--межа-темна)}
 .пал-роль-назва{flex:1;min-width:0;display:flex;flex-direction:column;font-size:14px;line-height:1.3}
 .пал-роль-назва small{font-size:12px;color:var(--олівець)}
 #пал-увесь>summary{min-height:44px;display:flex;align-items:center;margin-top:12px;font:500 18px/1.25 var(--дисплей);cursor:pointer;list-style:none}
@@ -825,7 +838,7 @@ button.як-слово{min-height:24px;background:none;border:0;padding:0;font:i
 .задум{margin-top:6px}
 /* «На фото нема …» картки оцінки (рядки 6555, 8112, п.9) — шрифтом і кеглем тексту картки («Що вдало»), а не рубленим
    16 px; повний перелік у видимому тексті, на вузькому екрані переноситься на кілька рядків і не обрізається */
-.оц-нема-на-фото{font:400 15.5px/1.55 var(--голос);font-variation-settings:"CONT" 140;overflow-wrap:anywhere}
+.оц-нема-на-фото,.оц-інше-вбрання{font:400 15.5px/1.55 var(--голос);font-variation-settings:"CONT" 140;overflow-wrap:anywhere}
 .задум div,.задум p.задум-чекає{position:relative;padding-left:18px;font:400 15.5px/1.55 var(--голос);font-variation-settings:"CONT" 140;margin:4px 0 0}
 .задум p.задум-чекає{color:var(--олівець)}
 .задум div::before,.задум p.задум-чекає::before{content:"";position:absolute;left:0;top:11px;width:4px;height:4px;border-radius:50%;
@@ -1022,7 +1035,9 @@ label:not(.ан):has(input:focus-visible),.слот:has(input:focus-visible){
 /* фокус ставиться один раз — на обгортці; власне кільце поля всередині неї давало другу рамку поверх першої */
 label:not(.ан):has(input:focus-visible) input:focus-visible,.слот:has(input:focus-visible) input:focus-visible,
 #аркуш label:not(.ан):has(input:focus-visible) input:focus-visible,#аркуш .слот:has(input:focus-visible) input:focus-visible{outline:none}
-.розширені label:has(input:focus-visible){outline-offset:3px}
+.розширені label:has(input:focus-visible),.studio-sheet label:has(input:focus-visible){outline-offset:3px}
+/* назва поля стоїть упритул над списком: кільце не заходить на неї */
+#аркуш select:focus-visible{outline-offset:0}
 /* обхвати: рядок тісний, тож кільце — лише на самому полі й замість його лінії */
 .ан input:focus-visible{outline-offset:1px;border-bottom-color:transparent;box-shadow:none}
 .лише-читач{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
@@ -1360,7 +1375,7 @@ html.mirror-ready .аркуш{border-radius:var(--radius) var(--radius) 0 0;bord
 .studio-assessment>.оц-поле{margin:0;border:0!important;padding:0!important}.studio-assessed-items{grid-column:2}.studio-assessment .коробка{min-height:100px}.studio-assessment #оц-фото{margin:9px 0}
 .studio-weather{margin-top:16px;border-bottom:1px solid var(--fine);padding:8px 0}.студія-усі{display:flex}
 #mirror-making{height:clamp(195px,30vw,370px);background:var(--surface);border-block:1px solid var(--hair)}#mirror-making svg{height:100%;width:100%}
-#mirror-my-colors{padding:12px 0;border-block:1px solid var(--hair);margin-bottom:16px}.studio-tone-title{font-weight:650}.studio-tone-list{display:flex;gap:12px;flex-wrap:wrap}.studio-tone-list button{min-height:40px;display:flex;gap:6px;align-items:center}.studio-tone-list i{width:18px;height:18px;border:1px solid var(--hair);border-radius:50%}
+#mirror-my-colors .pair-swatches+p{margin:10px 0 4px;font-size:.85rem;line-height:1.4}#пал-спільне{margin:10px 0}#mirror-my-colors{padding:12px 0;border-block:1px solid var(--hair);margin-bottom:16px}.studio-tone-title{font-weight:650}.studio-tone-list{display:flex;gap:12px;flex-wrap:wrap}.studio-tone-list button{min-height:40px;display:flex;gap:6px;align-items:center}.studio-tone-list i{width:18px;height:18px;border:1px solid var(--hair);border-radius:50%}
 .studio-print{display:flex;align-items:center;gap:20px;padding:18px;background:var(--wash)}
 #mirror-step-actions #ніг-дії{gap:14px;align-items:center;margin-block:15px}#mirror-step-actions #н-далі{margin-inline-start:auto}
 
@@ -1395,6 +1410,8 @@ html.mirror-ready .паспорт::after{display:none}
 #mirror-input #чат-слати.порожньо{visibility:hidden}
 #mirror-input #чат-ввід .чат-низ #чат-слати.studio-note-action{width:auto;min-width:42px;border-radius:22px;gap:6px;padding:5px 11px;display:flex;align-items:center;font-size:13px;font-weight:550}
 .studio-note-action .мі-ік{width:16px!important;height:16px!important}
+.studio :is(#чат-зібрати,#чат-повторити){justify-self:start;margin:0 0 4px 41px}
+.studio :is(#чат-зібрати,#чат-повторити)[hidden]{display:none}
 .studio-thread .studio-note-edit{display:block;font-size:13px;min-height:30px;padding:4px 0 0;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 .studio-sheet textarea{width:100%;min-height:110px;resize:vertical;background:var(--surface);color:var(--ink);font:400 17px/1.45 var(--body-font);border:1.5px solid var(--ink);border-radius:4px 18px 18px;padding:10px 12px}
 
@@ -1426,6 +1443,7 @@ html.mirror-ready .паспорт::after{display:none}
 @media(hover:hover){.rack-tile:hover b,.rack-mini:hover b,.rack-saved-card:hover b{text-decoration:underline;text-underline-offset:3px}}
 @media(max-width:640px){.rack-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.rack-search{gap:6px}.rack-saved{grid-template-columns:1fr}.rack-search .studio-primary{padding:9px 12px}.studio .rack-mini{grid-template-columns:36px minmax(0,1fr);font-size:.88rem}.rack-mini small{font-size:.76rem}.rack-pair .studio-text{font-size:.88rem;line-height:1.2;gap:3px}.rack-pair .studio-text .мі-ік{width:15px}.rack-pair>section{padding:9px}.rack-detail{gap:13px}}
 .rack-pair{position:relative}.rack-pair::before{display:none}
+.rack-own-words>*+*{margin-top:12px}.rack-own-words summary{min-height:44px;display:flex;align-items:center;gap:6px}
 .rack-sampler{display:grid;justify-items:start;gap:5px}.rack-sampler canvas{display:block;width:auto;height:auto;max-width:100%;max-height:160px;cursor:crosshair}.rack-sampler small{color:var(--muted);font-size:.85rem}
 
 /* The seam describes two real alternatives. Their photos keep their own colours. */
@@ -1457,7 +1475,8 @@ html .studio.pair-app .studio-work{display:block;height:auto;grid-row:2;grid-col
   background:var(--bg);
 }
 .pair-brand-block { display:grid; align-content:center; justify-items:start; }
-.pair-mast .studio-brand { margin:0; min-height:35px; align-self:center; }
+.pair-mast .studio-brand { margin:0; min-height:35px; align-self:center; position:relative; }
+.pair-mast .studio-brand::after { content:''; position:absolute; inset:-8px 0 0; }
 .studio .pair-mast .hand-wordmark { width:clamp(122px,34vw,159px); height:25px; }
 .studio .pair-style,.studio .pair-my,.studio .pair-person,.studio .pair-directory {
   display:inline-flex; align-items:center; justify-content:center; gap:7px;
@@ -1905,8 +1924,13 @@ html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-heigh
 .pair-app .pair-outfit-grid img { display:block; width:100%; height:100%; object-fit:contain; }
 .pair-app .pair-outfit-grid button>div>div { padding:6px; font-size:.8rem; font-weight:400; line-height:1.25; color:var(--muted); }
 .pair-app .pair-outfit-grid span { padding:5px 2px 0; font-size:.8rem; font-weight:400; line-height:1.25; text-align:center; overflow-wrap:anywhere; }
+.pair-intent-title { margin:19px 0 -9px; font-size:.93rem; font-weight:550; }
+.rack-file { border:1.3px solid var(--hair); border-radius:var(--radius); background:var(--surface); padding:9px 11px; min-height:44px; display:flex; align-items:center; font-size:16px; }
+.rack-saved-card .rack-photo { width:77px; height:77px; }
 .pair-app .pair-outfit-grid small { padding:2px 2px 0; font-size:.75rem; font-weight:400; line-height:1.25; text-align:center; color:var(--muted); }
 .pair-app .pair-reverse-pieces { grid-template-columns:repeat(3,minmax(0,1fr)); margin-block:12px; }
+/* образ без фото речей — самі слова: у трьох вузьких стовпцях телефона вони рвуться посередині */
+@media(max-width:640px){.pair-app .pair-reverse-pieces:not(:has(button>div)) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 12px; }}
 .pair-app .pair-outfit-grid small.pair-work { font-weight:600; color:var(--ink); }
 .pair-app .pair-outfit-grid button:is([data-іде],.pair-off)>div>img { opacity:.4; }
 .pair-app .pair-outfit-grid .pair-off small { text-decoration:underline; text-underline-offset:3px; }
@@ -1941,6 +1965,8 @@ html[data-pair-looks=product] .pair-app #картки .картка:has(>.кол
 .pair-result-record { display:flex; align-items:center; flex-wrap:wrap; gap:14px; padding:16px; background:var(--wash); }
 .pair-result-record .hand-seal { width:64px; height:64px; }
 html[data-pair-looks=product] .pair-app #картки .полотно { display:none; }
+/* що сталось із заміною, тут каже рядок над карткою (`#обр-не-ця`): переліку речей, під яким стоїть цей, не видно */
+html[data-pair-looks=product] .pair-app #картки .не-ця-рядок { display:none; }
 /* про кадр примірки каже місце під ним (`.pair-under-frame`); у картці це вдруге не стоїть */
 html[data-pair-looks=product] .pair-app #картки :is(.ряд:has([id^="прмк-"]),[id^="прм-"],[id^="річ-"],.ряд[data-поле="річ"]) { display:none; }
 .pair-under-frame { display:grid; justify-items:start; gap:8px; margin-top:8px; }

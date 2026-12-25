@@ -9,7 +9,8 @@ from ядро.тести.величини_спільне import _одяг, _по
 
 
 def _кардиган(ід):
-    return _одяг(ід, "верхній_шар", kind="cardigan", construction="knit", sleeve_length="wrist", warmth="warm")
+    return _одяг(ід, "верхній_шар",
+                 рядки="kind cardigan | material sweater knit; where outside | sleeve wrist | warms well")
 
 
 def _стан(речі, смуга):
@@ -19,7 +20,7 @@ def _стан(речі, смуга):
 
 class СудТеплаЗПроміжком(unittest.TestCase):
     def setUp(self):
-        self.німа = _одяг("н", "верхній_шар", kind="coat")
+        self.німа = _одяг("н", "верхній_шар", рядки="kind coat")
         self.тепло = [_кардиган("а"), _кардиган("б"), _кардиган("в"), _кардиган("г")]
 
     def test_мороз_мінус_п_ятнадцять_відоме_тепло_шарів_судять_попри_німу_річ(self):

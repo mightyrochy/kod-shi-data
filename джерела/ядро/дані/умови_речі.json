@@ -1,0 +1,113 @@
+{
+ "не_просять": [
+  "photos show", "vertical lines", "presence", "holds shape", "relief", "real military uniform or insignia",
+  "closure.top point", "colours.amount", "colours.plain name", "details.seen", "pattern.lines", "pattern.density",
+  "pattern.spot", "jewellery.lines", "jewellery.band"
+ ],
+ "зони": {
+  "neckline": [
+   {"neckline.lowest": ["bust", "under bust", "waist"]},
+   {"skin shown": ["bust"]}
+  ],
+  "shoulders": [
+   {"sleeve": ["strapless", "straps", "sleeveless"]},
+   {"neckline.shape": ["halter", "one shoulder", "off shoulder", "strapless"]},
+   {"skin shown": ["shoulder"]}
+  ],
+  "arms": [
+   {"sleeve": ["strapless", "straps", "sleeveless", "cap"]},
+   {"skin shown": ["arms"]}
+  ],
+  "legs": [
+   {"place": ["dress", "jumpsuit", "bottom"], "hem": ["waist", "hip bones", "widest hips", "mid-thigh", "above knee", "knee"]},
+   {"skin shown": ["thigh", "legs"]}
+  ],
+  "belly": [
+   {"place": ["top"], "hem": ["neck", "collarbones", "upper chest", "bust", "under bust"]},
+   {"skin shown": ["belly"]}
+  ],
+  "back": [
+   {"back": ["open to shoulder blades", "open to waist", "below waist"]},
+   {"skin shown": ["back"]}
+  ]
+ },
+ "зона_темою": {
+  "neckline": "глибину вирізу", "shoulders": "чи закриті плечі", "arms": "довжину рукава",
+  "legs": "довжину речі", "belly": "чи закритий живіт", "back": "чи закрита спина"
+ },
+ "далі": {
+  "hem": {"place": ["dress", "jumpsuit", "bottom"], "від": "above knee", "до": "neck"},
+  "neckline.lowest": {"від": "bust"},
+  "shoe.heel height": {"від": "5–8"}
+ },
+ "пункт": {
+  "colours": {
+   "прохання": {"amount": ["main"]},
+   "відмова": {
+    "amount": ["main", "noticeable"],
+    "where": ["base", "second base", "top part", "bottom part", "collar", "sleeves", "frame"]
+   }
+  },
+  "material": {"прохання": {"where": ["outside"]}, "відмова": {"where": ["outside", "trim"]}}
+ },
+ "рисунок_не_рахується": ["melange"],
+ "без_підборів": {"place": ["shoes"], "shoe.heel": ["wedge", "block", "tapered", "stiletto"]},
+ "пласка_до_см": 1,
+ "підбор_см": {"up to 3 cm": [0, 3], "3–5": [3, 5], "5–8": [5, 8], "over 8": [8, null]},
+ "теми": {
+  "kind": "що це за річ",
+  "colours": "колір речі",
+  "metal": "колір металу",
+  "hem": "довжину речі",
+  "sleeve": "довжину рукава",
+  "neckline": "глибину й форму вирізу",
+  "back": "чи закрита спина",
+  "see-through": "прозорість тканини",
+  "skin shown": "чи відкриває річ тіло",
+  "rise": "посадку на талії",
+  "waistline": "лінію талії",
+  "fit": "прилягання речі",
+  "toward hem": "крій донизу",
+  "sleeve volume": "крій рукава",
+  "stretch": "чи тягнеться тканина",
+  "collar": "який комір",
+  "closure": "застібку",
+  "details": "оздоблення речі",
+  "material": "матеріал речі",
+  "origin": "чи натуральний матеріал",
+  "composition": "склад тканини",
+  "thickness": "товщину тканини",
+  "surface": "фактуру речі",
+  "relief": "фактуру речі",
+  "shine": "блиск речі",
+  "pattern": "візерунок речі",
+  "logo": "чи видно знак бренду",
+  "dressiness": "для якої нагоди річ",
+  "purpose": "призначення речі",
+  "warms": "чи тепла річ",
+  "season": "сезон речі",
+  "rain and snow": "чи захищає від дощу",
+  "wind": "чи захищає від вітру",
+  "stride": "чи вільно в ній ходити",
+  "stays put": "чи добре річ тримається",
+  "style": "стиль речі",
+  "shoe.heel": "форму підбора",
+  "shoe.heel height": "висоту підбора",
+  "shoe.toe shape": "форму носка",
+  "shoe.top ends at": "висоту взуття",
+  "shoe.sole": "яка підошва",
+  "shoe.shaft": "ширину халяви",
+  "shoe": "крій взуття",
+  "bag.size": "розмір сумки",
+  "bag": "яка сумка",
+  "jewellery": "яка прикраса"
+ },
+ "картка": {
+  "місце_в_назві": {"shoes": ["shoe.top ends at", "shoe.heel", "shoe.heel height", "shoe.sole", "shoe.sole thickness", "shoe.shaft"]},
+  "без_назви": ["place", "kind", "colours.family", "colours.lightness", "colours.purity", "material.what", "pattern.what", "details.what", "composition", "style", "origin"],
+  "порядок": ["hem", "neckline.lowest", "sleeve", "colours.lightness", "dressiness", "warms", "thickness", "shoe.heel height", "shoe.top ends at", "bag.size", "jewellery.scale", "jewellery.hangs to"],
+  "назви": {"colours.where": "колір де", "colours.undertone": "відтінок", "hem": "довжина", "neckline.shape": "виріз", "neckline.lowest": "глибина вирізу", "skin shown": "відкрито", "rise": "пояс", "fit.top": "верх", "fit.waist": "талія", "fit.belly": "живіт", "fit.hips": "стегна", "sleeve volume": "крій рукава", "collar.type": "комір", "closure.front": "поли", "closure.with": "застібка", "own belt.is": "свій пояс", "own belt.type": "свій пояс", "details.where": "оздоба де", "material.where": "матеріал де", "shine.amount": "блиск", "shine.sparkles": "іскриться", "shine.where": "блиск де", "pattern.size": "рисунок", "pattern.contrast": "контраст рисунка", "pattern.where": "рисунок", "dressiness": "ошатність", "season": "пора року", "shoe.top ends at": "висота взуття", "shoe.heel": "підбор", "shoe.heel height": "висота підбора", "shoe.toe shape": "носок", "shoe.toes": "пальці", "shoe.heel back": "п'ята", "shoe.instep": "підйом", "shoe.sole": "підошва", "shoe.sole thickness": "товщина підошви", "shoe.shaft": "халява", "shoe.straps": "ремінці", "bag.size": "розмір", "bag.carried": "носити", "bag.shape": "форма", "jewellery.scale": "розмір", "jewellery.hangs to": "довжина", "jewellery.stone": "камінь", "collar.height": "висота коміра", "own belt.width": "ширина пояса", "pattern.direction": "напрям рисунка", "accessory.brim": "криси", "accessory.worn on": "де носять", "accessory.width": "ширина", "accessory.size": "розмір", "accessory.worn at": "де носять", "accessory.length": "довжина", "accessory.for": "для чого", "accessory.frame": "оправа"},
+  "уся_річ": {"fitted": "в обтяжку", "straight": "прямого крою", "loose": "вільного крою", "voluminous": "об'ємного крою"},
+  "цілком": [{"ключ": "place", "усі": ["earrings", "necklace", "bracelet", "ring", "brooch"], "слово": "прикраси"}, {"ключ": "place", "усі": ["dress", "jumpsuit", "top", "bottom", "outer layer"], "слово": "одяг"}, {"ключ": "kind", "усі": ["dress", "sundress", "shirt dress", "blazer dress", "sweater dress", "sheath dress", "slip dress"], "слово": "сукня"}, {"ключ": "kind", "усі": ["jacket", "puffer", "parka", "biker jacket", "bomber", "denim jacket", "windbreaker", "shirt jacket"], "слово": "куртка"}, {"ключ": "material.what", "усі": ["leather", "patent leather", "suede"], "слово": "шкіра"}, {"ключ": "shoe.heel", "усі": ["wedge", "block", "tapered", "stiletto"], "слово": "підбори"}, {"ключ": "shoe.heel", "усі": ["none"], "слово": "без підборів"}, {"ключ": "pattern", "усі": ["none"], "слово": "без рисунка"}, {"ключ": "pattern", "усі": ["any"], "слово": "рисунок"}, {"ключ": "see-through", "усі": ["sheer"], "слово": "прозоре"}, {"ключ": "see-through", "усі": ["slightly", "sheer"], "слово": "прозоре"}, {"ключ": "see-through", "усі": ["no"], "слово": "непрозоре"}, {"ключ": "metal", "усі": ["gold", "silver", "rose gold", "copper or bronze", "dark"], "слово": "метал"}, {"ключ": "metal", "усі": ["none"], "слово": "без металу"}, {"ключ": "removable", "усі": ["none"], "слово": "нічого не знімається"}, {"ключ": "shine.sparkles", "усі": ["yes"], "слово": "іскристе"}, {"ключ": "shine.sparkles", "усі": ["no"], "слово": "без іскор"}, {"ключ": "stretch", "усі": ["no"], "слово": "нееластичне"}, {"ключ": "stretch", "усі": ["slightly", "well"], "слово": "еластичне"}, {"ключ": "collar.type", "усі": ["none"], "слово": "без коміра"}, {"ключ": "own belt.is", "усі": ["none"], "слово": "без свого пояса"}, {"ключ": "logo", "усі": ["none"], "слово": "без знака бренду"}, {"ключ": "logo", "усі": ["small", "large"], "слово": "знак бренду"}, {"ключ": "shoe.straps", "усі": ["none"], "слово": "без ремінців"}, {"ключ": "jewellery.stone", "усі": ["none"], "слово": "без каменів"}, {"ключ": "skin shown", "усі": ["none"], "слово": "закрите"}]
+ }
+}

@@ -7,6 +7,7 @@ from міст_оцінка import оцінка
 from річ_з_фото import промпт_фото
 from ядро import ситуація
 from ядро.оцінка_фото import слова_знахідки
+from ядро.тести.записи_проб import збережений
 
 
 ДАТА = "2026-12-12"
@@ -18,12 +19,12 @@ class ВидимістьПодолуФото(TestCase):
         дані = {"photo": "ф1", "slot": "dress", "kind": "dress_generic", "in_outfit": True,
                 "description": "A black mid-calf dress."}
         вихід = json.loads(оцінка({
-            "крок": "речі", "фото": [{"ід": "ф1"}], "з_описами": True,
+            "крок": "речі", "фото": [{"ід": "ф1"}],
             "відповідь_моделі": json.dumps({"items": [{**дані, **о} for о in ознаки]}),
         }))
         self.assertIsNone(вихід["причина"], вихід)
         річ, = вихід["речі"]
-        річ["мітки_речі"] = {"місце": "сукня", "код": {"kind": "dress", "length": "mid_calf"}}
+        річ["запис"] = збережений("place dress | hem widest calf")
         return річ
 
     def _суд(self, річ):

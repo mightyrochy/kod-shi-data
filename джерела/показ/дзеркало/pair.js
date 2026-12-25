@@ -108,7 +108,7 @@ window.createMirrorPair = function(R) {
     const intent=[['приховати','Тихо'],['лестити','Звично'],['експресія','Помітно']].map(([key,name])=>'<button type="button" data-ux="pair-goal" data-value="'+key+'" aria-pressed="'+(полеВипадкуП('сц-мета')===key)+'">'+name+'</button>').join('');
     const status=зрізЗбиранняП().статус?.код,failed=['збій','збій_каталогу'].includes(status);
     const retry=failed?relation('Моя нагода','×','<strong>Образ не зібрано</strong>'+action('pair-build','Повторити'),'pair-failure'):'';
-    return retry+'<div class="pair-understanding">'+content+'</div><div class="pair-intent" role="group" aria-label="Бажана увага">'+intent+'</div><details class="pair-conditions"><summary>Уточнити умови</summary><div>'+more+'</div>'+action('pair-future','Прогноз погоди · у планах','weather')+'</details>'+
+    return retry+'<div class="pair-understanding">'+content+'</div><p class="pair-intent-title" id="pair-intent-title">Скільки уваги</p><div class="pair-intent" role="group" aria-labelledby="pair-intent-title">'+intent+'</div><details class="pair-conditions"><summary>Уточнити умови</summary><div>'+more+'</div>'+action('pair-future','Прогноз погоди · у планах','weather')+'</details>'+
       '<div class="pair-links">'+action('pair-palette','Барви образу')+action('pair-save-case','Зберегти нагоду')+'</div>'+
       '<div class="pair-actions">'+action('pair-build','Так, збирай','',true)+action('compose','Зібрати вручну')+'</div>';
   }
@@ -127,9 +127,12 @@ window.createMirrorPair = function(R) {
     const bar=node('пал-стрічка'),strip=bar?.querySelector('.стрічка'),caption=bar?.querySelector('.стрічка-підпис')?.textContent||'';
     const chosen=!!strip?.querySelector('i[style]');
     const note=chosen||strip?.classList.contains('очікує-тону')?'<small>'+e(caption)+'</small>':'<span>Ще не обрано</span>';
+    /* її білий і метал ядро каже раз для всіх палітр; метал — словом, без вигаданого кольору */
+    const {кольори=[]}=ПАЛІТРА?.її_білий_і_метал||{},чому=кольори.length&&ПАЛ_ТЕКСТИ[КЛЮЧ_БІЛОГО_Й_МЕТАЛУ_П];
+    const own=[...family(),...кольори.map(к=>[к.hex&&tone(к.hex),к.роль==='метал'?'Метал — '+к.назва:'Білий'])];
     /* одна дія про її барви на стан: є — «Виправити» під ними, бракує — «Додати барви» */
     const є=кольориЄП();
-    place(host,relation(label('Твої барви',swatches(family())+(є?action('my-colors','Виправити'):'')),'·',label('Барви образу',(chosen?strip.outerHTML:'')+note),'pair-palette')+'<div class="pair-actions">'+(є?'':action('my-colors','Додати барви'))+(chosen?action('pair-build','Зібрати з цими','',true):'')+action('pair-summary','Моя нагода')+'</div>');
+    place(host,relation(label(ПАЛІТРА?.її_кольори?'Обличчя, білий і метал':'Твої барви',swatches(own)+(чому?'<p>'+e(чому)+'</p>':'')+(є?action('my-colors','Виправити'):'')),'·',label('Барви образу',(chosen?strip.outerHTML:'')+note),'pair-palette')+'<div class="pair-actions">'+(є?'':action('my-colors','Додати барви'))+(chosen?action('pair-build','Зібрати з цими','',true):'')+action('pair-summary','Моя нагода')+'</div>');
   }
   let reveal=null, pendingBuild=null, buildStarted=0, freshPack=null, freshProfile='';
   const buildingCards=new WeakSet(),decodedImages=new WeakMap();
@@ -141,28 +144,46 @@ window.createMirrorPair = function(R) {
   // Чи чекає образ свіжої пачки на самочинну примірку. «Нема фото» спробою не є: доки фото нема, про це каже стан
   // примірки, а коли фото з'явилось (змінився слот) — образ приміряється сам.
   const awaitsFitting=(card,index)=>{
-    const {іде,код}=показПриміркиП(index);
+    const {іде,код}=показПриміркиП(index),state=показПриміркиП_стан(card),attempt=fittingAttempts.get(card);
+    // Почала примірку сама — самочинної для цього складу вже не треба.
+    const tried=attempt?.речі===card.речі||state.речі===card.речі;
     return automaticFittingCard(card)&&!кадрПоказуП(card)&&!іде&&код!=='нема_фото'&&
-      (fittingAttempts.get(card)?.речі!==card.речі||показПриміркиП_стан(card).код==='нема_фото'&&fittingAttempts.get(card).фото!==ЗМІНА_ФОТО_П);
+      (!tried||state.код==='нема_фото'&&attempt?.фото!==ЗМІНА_ФОТО_П);
   };
+  // Образ, який вона змінила, приміряється сам — хоч би звідки його відкрито. Міняє кілька речей підряд — примірка одна,
+  // після останньої: чекаємо, доки йде заміна, відкрита річ і ще трохи після них.
+  const FITTING_PAUSE=5000;
+  let pauseTimer=0,sheetClosed=0;
+  node('mirror-sheet').addEventListener('close',()=>{sheetClosed=Date.now();R.refresh();});
+  const fitsItself=card=>!testing&&(freshLooks()||СКЛАД_ЗМІНЕНО_П.has(card));
+  function stillChanging(card,index){
+    const changed=СКЛАД_ЗМІНЕНО_П.get(card);
+    if(показЗаміниП(index).іде)return true;
+    if(!changed)return false;
+    if(node('mirror-sheet').open)return true;
+    const left=Math.max(changed,sheetClosed)+FITTING_PAUSE-Date.now();
+    if(left<=0)return false;
+    clearTimeout(pauseTimer);pauseTimer=setTimeout(()=>R.refresh(),left);
+    return true;
+  }
   function waitView(){
     const s=зрізЗбиранняП(),failed=s.готово&&!s.успіх;
     const target=node('mirror-making');if(!target)return;
     place(target,failed?'<div class="pair-making-art">'+M.error()+'</div>':'<div class="pair-making-art" data-reveal-art aria-label="Збираю образ"></div>');
   }
-  // Свіжий збір приміряє лише відкриту картку, кожен її склад — один раз; збережені записи й сліпий перегляд — без автозапуску.
+  // Сама приміряється лише відкрита картка, кожен її склад — один раз: зі свіжого збору або змінена. Збережений запис, якого
+  // вона не міняла, і сліпий перегляд — без автозапуску.
   function advance(mode,extra){
     const s=зрізЗбиранняП();
     if(mode==='очікування'&&s.є&&!s.готово){
       pendingBuild=Number(s.почато)||Date.now();buildStarted=pendingBuild;freshPack=null;
     }
-    if(mode==='образи'&&!extra&&freshLooks()){
-      const pack=typeof П!=='undefined'?П:null;
-      const index=Number(Екран.стан.образ?.поз||0);
-      const card=pack?.картки?.[index];
+    const pack=mode==='образи'&&!extra&&typeof П!=='undefined'?П:null;
+    const index=Number(Екран.стан.образ?.поз||0),card=pack?.картки?.[index];
+    if(mode==='образи'&&!extra&&(freshLooks()||card&&fitsItself(card))){
       if(automaticFittingCard(card)){
-        freshPack=pack;freshProfile=АКТИВНИЙ;pendingBuild=null;
-        if(awaitsFitting(card,index)){
+        if(freshLooks()){freshPack=pack;freshProfile=АКТИВНИЙ;pendingBuild=null;}
+        if(awaitsFitting(card,index)&&!stillChanging(card,index)){
           buildingCards.add(card);fittingAttempts.set(card,{речі:card.речі,фото:ЗМІНА_ФОТО_П});void приміряти(index,{автоматично:true});
         }
       }
@@ -222,7 +243,7 @@ window.createMirrorPair = function(R) {
       action(next.ux,next.напис,String(index))+'</div>';
   }
   /* Назва стоїть поруч із кадром завжди — підписом плитки чи заголовком діалогу, — тож `alt` порожній, а знімок, що не
-     відкрився, каже лише «Фото недоступне». */
+     відкрився, каже лише «Фото недоступне». Її річ, названа словами, і порада без товару (колготки, парасоля) фото й не мали — «Без фото». */
   /* У вигаданої речі (руки 3–4) фото не буває: замість кадру — деталі з її запису, без рамки. */
   const безФото=p=>p.вигадана===true&&!p.власна&&!кадриРечі(p).length;
   const деталіРечі=(p,tag,cls)=>p.деталі_жінці?'<'+tag+(cls?' class="'+cls+'"':'')+'>'+e(p.деталі_жінці)+'</'+tag+'>':'';
@@ -233,7 +254,7 @@ window.createMirrorPair = function(R) {
     root.querySelectorAll('[data-pair-piece-photo]').forEach(img=>{
       const p=pieces[Number(img.dataset.pairPiecePhoto)];if(!p)return;
       // Поки кадр вантажиться, місце порожнє; напис стає на ньому лише коли ряд кадрів вичерпано.
-      підставитиКадр(img,p,()=>{const none=document.createElement('div');none.textContent='Фото недоступне';img.replaceWith(none);});
+      підставитиКадр(img,p,()=>{const none=document.createElement('div');none.textContent=(p.власна||p.доповнення)&&!p.фото_ід&&!кадриРечі(p).length?'Без фото':'Фото недоступне';img.replaceWith(none);});
     });
   }
   /* Назва речі в рядку діалогу вже є в його заголовку: з розмітки картки лишаються ціна, крамниця й пояснення; посилання
@@ -261,21 +282,21 @@ window.createMirrorPair = function(R) {
     // Плитка, якої вона торкнулась, сама каже, що робота йде, а потім — чим скінчилась.
     const work=p=>testing?null:станРечіЗаміниП(i,p.id);
     const price=p=>!її(p)&&typeof p.ціна==='number'?money(p.ціна):'';
-    const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'"'+(work(p)?.іде?' data-іде':'')+' aria-label="'+e((p.назва||'Річ')+(її(p)?', твоя':price(p)&&', '+price(p))+(work(p)?', '+work(p).слова:''))+'">'+(безФото(p)?'':'<div>'+pieceImage(j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span>'+(її(p)?'<small>твоя</small>':price(p)?'<small>'+e(price(p))+'</small>':'')+(work(p)?'<small class="pair-work" role="status">'+e(work(p).слова)+'</small>':'')+(безФото(p)?деталіРечі(p,'span','підказка'):'')+'</button>');
+    const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'"'+(work(p)?.іде?' data-іде':'')+' aria-label="'+e((p.назва||'Річ')+(її(p)?', твоя річ':price(p)&&', '+price(p))+(work(p)?', '+work(p).слова:''))+'">'+(безФото(p)?'':'<div>'+pieceImage(j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span>'+(її(p)?'<small>твоя річ</small>':price(p)?'<small>'+e(price(p))+'</small>':'')+(work(p)?'<small class="pair-work" role="status">'+e(work(p).слова)+'</small>':'')+(безФото(p)?деталіРечі(p,'span','підказка'):'')+'</button>');
     // Знята річ лишає своє місце: дотик її повертає.
     const off=testing?[]:знятоЗОбразуП(c);
     off.forEach(({річ:p,місце},j)=>tiles.splice(місце,0,'<button type="button" class="pair-off" data-ux="pair-undo" data-value="'+i+'" aria-label="Повернути · '+e(p.назва||'Річ')+'">'+(безФото(p)?'':'<div>'+pieceImage(pieces.length+j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span><small class="pair-work">знято · повернути</small></button>'));
     const fitState=показПриміркиП(i);
-    const fitting=fitState.іде||(freshLooks()&&!fitted&&awaitsFitting(c,i));
+    const fitting=fitState.іде||(fitsItself(c)&&!fitted&&awaitsFitting(c,i)&&!stillChanging(c,i));
     if(fitting)buildingCards.add(c);
     const picture=fittingPicture(c,i,fitted,fitting,fitState,target._card===c);
     const colors=pieces.map(x=>tone(x.hex)).filter(Boolean),worn=!!window.Rack?.nativeWorn(key);
     const entry=БІБЛІОТЕКА_П.плитки.find(x=>x.ід===key),group=entry&&БІБЛІОТЕКА_П.групи.find(g=>g.плитки?.some(x=>x.ід===key));
     const відмоваПродукту=!testing&&П.картки.find(card=>String(card?.рука)==='1'&&card.збій)?.збій;
+    // Напис відмови каже «цей образ» — над іншим образом стоїть лише те, що можна повторити.
     const відмова=відмоваПродукту&&відмоваРукиДляЕкранаП(відмоваПродукту);
-    const попередження=відмова?'<section class="pair-actions"><p class="не-вийшло" role="status">'+
-      e(показатиШаблонЗбоюП(null,відмова.шаблон))+'</p>'+
-      (відмова.можнаПовторити?action('pair-retry-hand',ДІЯ_ПОВТОРИТИ_РУКУ_П,'',true):'')+'</section>':'';
+    const попередження=відмова?.можнаПовторити?'<section class="pair-actions"><p class="не-вийшло" role="status">'+
+      'Один з образів не склався.</p>'+action('pair-retry-hand',ДІЯ_ПОВТОРИТИ_РУКУ_П,'',true)+'</section>':'';
     let spread='<section class="pair-result-hero">'+picture+'</section>';
     if(reverseKey===key){
       const keyArt=[M.get(),key,colors,worn].join('/');
@@ -285,8 +306,9 @@ window.createMirrorPair = function(R) {
     }
     const stampButton=action('pair-reverse',reverseKey===key?'До образу':worn?'Вдягала':'Вдягала цей образ?',String(i));
     let recent='';
+    const уЗаміні=[];
     const cacheKey=АКТИВНИЙ+'/'+key+'/',saved=seenGarments;
-    pieces.forEach(p=>saved.set(cacheKey+p.id,{...p,фото:кадрРечі(p),фото_усі:[]}));
+    pieces.forEach(p=>saved.set(cacheKey+p.id,{...p}));
     /* Заміна сукні на штани додає й верх, назад — знімає: з кожного боку стільки речей, скільки змінилось. Картка,
        збережена раніше, тримає одну нову річ (`нова`). */
     const swap=(c.етапи?.заміни||[]).filter(x=>x.нові?.length||x.нова).at(-1);
@@ -300,18 +322,18 @@ window.createMirrorPair = function(R) {
       if(next.length&&old.length)recent=relation(label(old.length>1?'Були':'Була',old.map(itemPreview).join('')),'→',
         label('Тепер',next.map(itemPreview).join('')),'pair-replacement');
     }
-    function itemPreview(p){return image(кадрРечі(p),p.назва||'Річ','pair-swap-photo')+'<strong>'+e(p.назва||'Річ')+'</strong>'+(typeof p.ціна==='number'?'<small>'+e(money(p.ціна))+'</small>':'');}
+    function itemPreview(p){return (кадрРечі(p)?pieceImage(pieces.length+off.length+уЗаміні.push(p)-1,'pair-swap-photo'):'')+'<strong>'+e(p.назва||'Річ')+'</strong>'+(typeof p.ціна==='number'?'<small>'+e(money(p.ціна))+'</small>':'');}
     const itemRows=pieces.map((p,j)=>{
       const shop=/^https?:\/\//i.test(p.урл||'')?'<a class="studio-link" href="'+e(p.урл)+'" target="_blank" rel="noopener noreferrer">До крамниці</a>':'';
       const replace=!testing&&замінюванаРічП(p);
       const native=node('к-'+i)?.querySelectorAll('.список>.річ .н')[j]?.innerHTML;
-      return (безФото(p)?деталіРечі(p,'p'):pieceImage(j,'pair-swap-photo'))+(withoutName(native)||((typeof p.ціна==='number'?'<small>'+e(money(p.ціна))+'</small>':'')+shop))+(!testing?'<div class="pair-inline">'+(replace?action('pair-native-replace','Не ця · замінити',i+'|'+j):'')+(знімнаРічП(c,p)?action('pair-take-off','Зняти',i+'|'+j):'')+action('pair-own-piece','Маю свою',i+'|'+j)+'</div>':'');
+      return (безФото(p)?деталіРечі(p,'p'):pieceImage(j,'pair-swap-photo'))+(withoutName(native)||((typeof p.ціна==='number'?'<small>'+e(money(p.ціна))+'</small>':'')+shop))+(!testing?'<div class="pair-inline">'+(replace?action('pair-native-replace','Не ця · замінити',i+'|'+j):'')+(знімнаРічП(c,p)?action('pair-take-off','Зняти',i+'|'+j):'')+(її(p)?'':action('pair-own-piece','Маю свою',i+'|'+j))+'</div>':'');
     });
     const oldArt=reveal?.host;
     const carryArt=oldArt?.isConnected&&(target._card===c||node('mirror-making')?.contains(oldArt));
     const sameCard=target._card===c;
     target._itemDetails=itemRows;target._pieces=pieces;target._card=c;
-    const signature=[key,testing,M.get(),worn,reverseKey,recent,itemRows,picture,tiles.join(''),попередження,JSON.stringify(pieces.map(p=>кадриРечі(p))),bodyPhoto(),entry?.дата,group?.нагода].join('·');
+    const signature=[key,testing,M.get(),worn,reverseKey,recent,itemRows,picture,tiles.join(''),попередження,JSON.stringify([...pieces,...уЗаміні].map(p=>кадриРечі(p))),bodyPhoto(),entry?.дата,group?.нагода].join('·');
     if(target._renderKey===signature)return;target._renderKey=signature;
     // Та сама картка перемальовується під її рукою: плитка, на яку вона дивиться, лишається на місці.
     const scroll=node('mirror-work'),tilesNow=()=>target.querySelectorAll('.pair-reverse-pieces>button'),seen=sameCard&&[...tilesNow()].findIndex(x=>{
@@ -323,7 +345,7 @@ window.createMirrorPair = function(R) {
     const nextArt=target.querySelector('[data-reveal-art]');
     if(carryArt&&nextArt&&oldArt!==nextArt)nextArt.replaceWith(oldArt);
     if(before!=null&&tileTop()!=null)scroll.scrollTop+=tileTop()-before;
-    bindPiecePhotos(target,[...pieces,...off.map(x=>x.річ)]);
+    bindPiecePhotos(target,[...pieces,...off.map(x=>x.річ),...уЗаміні]);
     const question=target.querySelector('[data-pair-same-piece]');
     if(question)question.replaceChildren(...питанняТієїСамоїРечі(i,''));
   }

@@ -58,9 +58,9 @@
     return Math.min(end,letter.scrollTop+last.getBoundingClientRect().top-letter.getBoundingClientRect().top-8);
   }
   function showLatest(){
-    requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{   // кадр може прийти, коли сторінки вже нема
       const letter=node('mirror-letter');
-      if(letter.clientHeight)letter.scrollTop=latestTop(letter);
+      if(letter?.clientHeight)letter.scrollTop=latestTop(letter);
     });
   }
   function setDrawer(open,focus=false){
@@ -99,6 +99,8 @@
     const was=extraKey();
     if(was==='replacement')window.Rack?.leaveReplacement();
     if(Екран.стан.аркуш)закритиАркуш();close();
+    /* «Скажи, що не так» — про картку, з якої вона пішла; на новому екрані воно ні про що */
+    if(зрізРозмовиП().напис==='поправити')написРозмовиП('');
     if(extra){
       const changed=was!==extra.key;
       Екран.змінити({додатковий:extra.key});offerContext(...(extra.context||[]));document.documentElement.dataset.extra=extra.key;
@@ -231,6 +233,8 @@
     pair.advance(mode,extra);
     const screen=екранЖінки();
     if(lastScreen!==screen||screen==='mirror')setDrawer(false);
+    // Стрічка на головній нижча за шухляду: без цього остання відповідь лишалась під полем.
+    if(lastScreen!==screen&&screen==='mirror')showLatest();
     lastScreen=screen;
     /* питання нагоди й статус збирання — на умовах нагоди */
     feedback.hidden=!inCase||screen!=='understood';
@@ -241,7 +245,7 @@
        вже перейшла, шухляда не вискакує. */
     if(askedFrom&&last!==lastTurn&&last?.хто==='ші'){
       const change=last.інструмент?.tool==='change_look'&&last.інструмент.підсумок?last.інструмент:null;
-      const row=change&&screen==='образи'?document.querySelector('#к-'+(change.look-1)+' .не-ця-рядок'):null;
+      const row=change&&screen==='образи'?node('обр-не-ця-текст'):null;
       if(mobile.matches&&row?.textContent.trim())requestAnimationFrame(()=>row.scrollIntoView?.({block:'center'}));
       else if(mobile.matches&&askedFrom===screen)setDrawer(true);
       askedFrom='';
@@ -376,6 +380,7 @@
   }
   const handlers={talk:()=>goTalk(),speak:()=>editWords(true),write:()=>editWords(),face:goFace,cases:()=>route('сценарії'),assess:()=>route('оцінка'),library:()=>pair.dailyShelf(),profile:()=>route('профіль'),access,'edit-note':editNote,'save-note':saveNote,hand:k=>{M.set(k);close();},'close-sheet':close,occasion:chooseOccasion,
     'context-question':()=>typeof contextWords==='function'?contextWords():contextWords&&startWords(contextWords),'my-colors':personalColors, collapse:()=>{setDrawer(false);node('pair-handle').focus({preventScroll:true});},
+    'collect-again':()=>{setDrawer(false);node('зб-пуск').click();},
     'ask-review':()=>{setDrawer(false);node('оц-питання').focus();},
     themes:showThemes,'body-photo':()=>pair.handlers['pair-photo'](),'take-photo':()=>startWords('Збери образ під мою річ.',true)};
   const pair=window.createMirrorPair({chooseOccasion,startWords,guard,go,node,ik,escape,button,money,tone,dialog,close,route,showExtra,closeExtras,

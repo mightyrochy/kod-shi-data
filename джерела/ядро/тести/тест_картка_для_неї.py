@@ -7,7 +7,9 @@ from unittest.mock import patch
 from ядро import картка, пул, розбір, руки, суд, запит
 from ядро import ситуація
 from ядро.поняття import Факт, Збій
+from ядро.річ_таблиці import Волокно, Крамниця
 from ядро.тести import ситуації
+from ядро.тести.записи_проб import барва, збережений
 from ядро.тести.тест_н2 import _запис, _збір
 
 _ФІКСТУРИ = Path(__file__).with_name("фікстури")
@@ -17,9 +19,37 @@ def _вхід(назва):
     return json.loads((_ФІКСТУРИ / назва).read_text(encoding="utf-8"))
 
 
+# Запис таблиці кожної речі фікстури `метал_прохання_ж2`: сукня, ремінь, човники, сережки й срібні сережки з пулу.
+_РЯДКИ = {
+    "ж53-966f9172413225a20210@morandi.ua": (
+        "place dress | kind dress | hem widest calf | sleeve sleeveless | neckline shape boat | waistline at waist | "
+        "fit top fitted | fit waist fitted | fit hips fitted | material wool suiting; where outside | "
+        "shine amount matte | thickness medium | dressiness neat | warms moderately\n"
+        + "d draping at collar, at once: драпірований комір\n"
+        "c base, main, grey, grey, dark, muted, ?: сірий",
+        Крамниця(склад=(Волокно("shell", "wool", 43), Волокно("shell", "polyamide", 53),
+                        Волокно("shell", "elastane", 4)))),
+    "ж53-fcca880d0b7aafec4711@welfare.ua": (
+        "place belt | kind buckle belt | metal silver | material leather; where outside | shine amount matte | "
+        "accessory width narrow | dressiness neat\n" + барва("black"), Крамниця()),
+    "ж-10389@giardini-shoes.com": (
+        "place shoes | kind moccasins | material patent leather; where outside | shine amount shiny | "
+        "shoe toe shape pointed\n" + барва("white"), Крамниця(підбор_см=10)),
+    "ж-13265@nyni.shop": (
+        "place earrings | kind drops | metal gold | shine amount shiny | dressiness everyday\n"
+        + барва("strong_yellow"), Крамниця()),
+    "ж-11669@theoriginals.com.ua": (
+        "place earrings | kind studs | metal silver | shine amount shiny | dressiness smart\n"
+        + барва("light_bluish_gray"), Крамниця()),
+}
+
+
 def _рядок(запис):
     return _запис(запис["id"], запис["слот"], тип=запис["тип"], назва=запис["назва"],
-                  фото=запис["фото"], мітки_речі=запис["запис"])
+                  фото=запис["фото"], запис=збережений(*_РЯДКИ[запис["id"]]))
+
+
+_СУКНЯ = "темно-сіра сукня"
 
 
 class КарткаДляНеї(TestCase):
@@ -56,12 +86,13 @@ class КарткаДляНеї(TestCase):
         (н, факт), = [(н, ф) for н, ф in межа.факти.items() if ф["state"] == "her_request"]
         self.assertEqual(факт["quote"], "прикраси хочу срібні")
         (річ_,) = факт["items"]
-        self.assertEqual(межа.факти[річ_]["label"], "сережки-гвоздики")
+        self.assertEqual(межа.факти[річ_]["label"], "сережки-пусети")
         self.assertIn(н, межа.мусить_у_тексті)
         self.assertIn(н, межа.обовʼязкові())
         # у known її прохання кодами не йде
         self.assertNotIn("бажання", {ф.get("field") for ф in межа.факти.values()})
         self.assertNotIn("metal_tone", json.dumps(межа.факти))
+        self.assertNotIn('"метал":', json.dumps(межа.факти, ensure_ascii=False))
 
     def test_прохання_без_речей_складу_лишається_фактом_без_речей(self):
         _, межа = self._межа(склад=self.речі[:3])
@@ -88,15 +119,19 @@ class КарткаДляНеї(TestCase):
             for поле in ("structure", "drape", "shop_measurements", "size_chart", "garment_length"):
                 self.assertNotIn(поле, ф, (ф["label"], поле))
         # висота підбора лишається
-        self.assertEqual([ф["heel"] for ф in речі if "heel" in ф], [10.0])
+        self.assertEqual([ф["heel"] for ф in речі if "heel" in ф], ["10 см"])
         правила = " ".join(запит.договір_картки(межа, "uk")["rules"])
         self.assertNotIn("structure", правила)
         self.assertNotIn("drape", правила)
         self.assertNotIn("Знання", правила)
 
     def test_тканина_й_тепло_лише_коли_в_дні_є_погода(self):
-        ознаки = ("fabric_type", "fiber", "material", "warmth", "sole", "insulation")
-        _, межа = self._межа()
+        ознаки = ("fiber", "material", "surface", "warmth", "sole", "insulation")
+        вовняна = {**self.речі[0], "запис": збережений(
+            "place dress | kind dress | hem knee | warms moderately\nmaterial wool suiting; where outside",
+            Крамниця(склад=(Волокно("shell", "wool", 43), Волокно("shell", "polyamide", 53))))}
+        склад = [вовняна, *self.речі[1:3], self.срібні]
+        _, межа = self._межа(склад=склад)
         for ф in self._речі_запиту(межа):
             self.assertEqual([о for о in ознаки if о in ф], [], ф["label"])
         правила = " ".join(запит.договір_картки(межа, "uk")["rules"])
@@ -107,7 +142,7 @@ class КарткаДляНеї(TestCase):
                                       for п, з in self.день.в_json()["сказала"].items()
                                       if п in ("подія",) and isinstance(з, dict)},
                                      "смуга_погоди": Факт("cold", "форма")}, None)
-        _, межа = self._межа(день)
+        _, межа = self._межа(день, склад)
         є = {о for ф in self._речі_запиту(межа) for о in ознаки if о in ф}
         self.assertTrue({"fiber", "material", "warmth"} <= є, є)
         for ф in self._речі_запиту(межа):
@@ -140,7 +175,7 @@ class КарткаДляНеї(TestCase):
         """Рецензія Codex #6390: доповнення стоїть на картці під «a1», а запис його товару — у пулі під адресою пулу;
         прохання «срібні» звіряється із записом за ід товару."""
         from types import SimpleNamespace
-        from ядро import запит, річ
+        from ядро import запит
 
         добір = пул.зібрати(self.день, 1, 37, [*self.речі[:3], self.срібні])
         срібні, = (з for з in добір.записи.values() if з.слот == "сережки")
@@ -148,10 +183,13 @@ class КарткаДляНеї(TestCase):
             {"н": "#1", "ід": добір.записи["#1"].ід, "слот": "сукня"} if "#1" in добір.записи else
             {"н": "a2", "ід": "нема", "слот": "сукня"},
             {"н": "a1", "ід": срібні.ід, "слот": "сережки", "вид_доповнення": "сережки"}])
-        self.assertEqual(запит._прохання_жінки(склад, self.день, добір.записи), {"прикраси хочу срібні": ["a1"]})
+        def закрито():
+            return [(у, р) for у, _, р, _ in запит._прохання_жінки(склад, self.день, добір.записи)]
+
+        self.assertEqual(закрито(), [("прикраси хочу срібні", ["a1"])])
         # названа річ без каталогу запису не має: збігу нема
         склад.речі[1] = {"н": "a1", "ід": "a1", "слот": "сережки", "вид_доповнення": "сережки", "без_каталогу": True}
-        self.assertEqual(запит._прохання_жінки(склад, self.день, добір.записи), {"прикраси хочу срібні": []})
+        self.assertEqual(закрито(), [("прикраси хочу срібні", [])])
 
 
     # ── #6412: основний текст каже, під який день образ і чому ці речі для неї; вигляд речі (крій, довжина, візерунок,
@@ -179,9 +217,10 @@ class КарткаДляНеї(TestCase):
             self.assertEqual(ф["state"], "known")
             self.assertTrue(ф["items"] and all(межа.факти[р]["state"] == "item" for р in ф["items"]), ф)
         self.assertEqual(межа.вигляд, set(вигляд))
-        сукня = self._факт_речі(межа, "темна сукня")
+        сукня = self._факт_речі(межа, _СУКНЯ)
         self.assertEqual({ф["field"]: ф["value"] for ф in вигляд.values() if сукня in ф["items"]},
-                         {"cut": "приталений", "length": "міді", "pattern": "однотонний"})
+                         {"cut": "верх облягає, талія облягає, стегна облягає; лінія талії на талії",
+                          "length": "найширше місце литки", "details": "драпірований комір"})
 
     def test_запит_каже_що_вигляд_не_зміст_тексту_без_готових_речень(self):
         _, межа = self._межа()
@@ -193,25 +232,25 @@ class КарткаДляНеї(TestCase):
 
     def test_речення_тексту_лише_про_річ_і_її_вигляд_не_показується(self):
         _, межа = self._межа()
-        сукня = self._факт_речі(межа, "темна сукня")
-        крій, довжина, візерунок = (self._факт_речі(межа, "темна сукня", п) for п in ("cut", "length", "pattern"))
+        сукня = self._факт_речі(межа, _СУКНЯ)
+        крій, довжина, деталі = (self._факт_речі(межа, _СУКНЯ, п) for п in ("cut", "length", "details"))
         день = next(н for н, ф in межа.факти.items() if ф.get("field") == "подія")
         порада = "Носи сукню з мокасинами, щоб був видно проміжок."
         суд = межа.судити({"text": [
             {"about": [сукня, крій, довжина], "says": "Сіра сукня приталена й сягає міді."},
-            {"about": [сукня, візерунок], "says": "Сіра сукня однотонна."},
+            {"about": [сукня, деталі], "says": "Сіра сукня з драпірованим коміром."},
             {"about": [день, крій], "says": "Ти йдеш на похорон, тож приталена сукня доречна."}],
             "advice": [{"about": [сукня, довжина], "says": порада}], "unknown": []})
         self.assertEqual([р["says"] for р in суд["text"]], ["Ти йдеш на похорон, тож приталена сукня доречна."])
         self.assertEqual([(в["чому"], в["про"]) for в in суд["відкинуто"] if в["чому"] == "look_retelling"],
-                         [("look_retelling", sorted([крій, довжина])), ("look_retelling", [візерунок])])
+                         [("look_retelling", sorted([крій, довжина])), ("look_retelling", [деталі])])
         # порада лишається: вигляд — її опора
         self.assertEqual([р["says"] for р in суд["advice"]], [порада])
 
     def test_переказ_її_дня_не_показується_коли_день_є_причиною_речі(self):
         """Прогін пачки 23.12-4: кожна картка руки 1–2 починалась «Цей образ я склала під твій день…» — її ж словами."""
         _, межа = self._межа()
-        сукня = self._факт_речі(межа, "темна сукня")
+        сукня = self._факт_речі(межа, _СУКНЯ)
         день, = [н for н, ф in межа.факти.items() if ф.get("field") == "подія"]
         переказ = {"about": [день], "says": "Цей образ я склала на похорон."}
         причина = {"about": [день, сукня], "says": "Для прощання я взяла темну сукню."}
@@ -226,8 +265,8 @@ class КарткаДляНеї(TestCase):
 
     def test_відхилений_переказ_вигляду_просить_повтору_і_на_картці_не_лишається(self):
         показ, межа = self._межа()
-        сукня = self._факт_речі(межа, "темна сукня")
-        крій, довжина = (self._факт_речі(межа, "темна сукня", п) for п in ("cut", "length"))
+        сукня = self._факт_речі(межа, _СУКНЯ)
+        крій, довжина = (self._факт_речі(межа, _СУКНЯ, п) for п in ("cut", "length"))
         день = next(н for н, ф in межа.факти.items() if ф.get("field") == "подія")
         відп = {"text": [{"about": [сукня, крій, довжина], "says": "Сіра сукня приталена й сягає міді."},
                          {"about": [день], "says": "Це образ на похорон дідуся."}],
@@ -246,8 +285,8 @@ class КарткаДляНеї(TestCase):
 
     def _відповідь_з_переказом(self, межа, *ще):
         """Відповідь, де одне речення лише переказує вигляд сукні, день сказано, а порада є; `ще` — інші речення text."""
-        сукня = self._факт_речі(межа, "темна сукня")
-        крій, довжина = (self._факт_речі(межа, "темна сукня", п) for п in ("cut", "length"))
+        сукня = self._факт_речі(межа, _СУКНЯ)
+        крій, довжина = (self._факт_речі(межа, _СУКНЯ, п) for п in ("cut", "length"))
         день = next(н for н, ф in межа.факти.items() if ф.get("field") == "подія")
         return {"text": [{"about": [сукня, крій, довжина], "says": "Сіра сукня приталена й сягає міді."},
                          {"about": [день], "says": "Це образ на похорон дідуся."}, *ще],
@@ -257,7 +296,7 @@ class КарткаДляНеї(TestCase):
 
     def _решта(self, межа):
         """Речення про сукню для її дня і про кожен факт, що мусить дійти."""
-        сукня = self._факт_речі(межа, "темна сукня")
+        сукня = self._факт_речі(межа, _СУКНЯ)
         день = next(н for н, ф in межа.факти.items() if ф.get("field") == "подія")
         мусять = межа.бракує({"text": [], "advice": [], "unknown": []})
         return [{"about": [сукня, день], "says": "Для похорону я взяла темну сукню."},

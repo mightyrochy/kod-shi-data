@@ -1,4 +1,4 @@
-"""Правила корпусу на її питання (`слова_правил/розмова.py`): приходять словами названої теми — і лише тоді."""
+"""Правила корпусу на її питання (`слова_правил/розмова.py`): стоять у кожному запиті розмови (#7295), факти — за питанням."""
 import sys
 import unittest
 from pathlib import Path
@@ -8,25 +8,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from ядро import готові_палітри, під_день, ситуація as ситуація_м, слова_правил, її_барви  # noqa: E402
 from ядро.відтінки import ВІДТІНКИ  # noqa: E402
 from ядро.слова_правил import картка, розмова  # noqa: E402
+from ядро.тести.записи_проб import збережений
 from ядро.тести import тест_готові_палітри as готові  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
 from ядро.тести.тест_одне_вікно import ПРОФІЛЬ_ГЛИБОКИЙ, Модель, _виклик, _профіль_ж3, _хід  # noqa: E402
 
 ДЕНЬ = під_день.день(ситуація("ж3"))
-ТОН = {"T8-A.1"}
-# Положення задачі #6864 за темою, з якою жінка їх чує.
+# Положення задачі #6864 й #7295, які жінка чує у відповіді на своє питання.
 ПОЛОЖЕННЯ = {
-    "size_fit": {"K-OUT-42", "K-SHO-13", "K-SHO-14", "K-SIZ-01", "K-END-02", "T6-3.6b", "T6-3.6f", "T6-3.6e", "T6-8"},
-    "buying": {"R-USE-05", "R-USE-06", "R-USE-09", "T6-3.6d", "T6-3.6e"},
-    "wardrobe": {"R-USE-01", "R-USE-02", "R-USE-08", "T6-3.6a", "K-PAL-17", "K-PAL-17.face"},
-    "her_colours": {"K-PAL-14", "R-CHEV-08.face", "R-CHEV-02", "R-CHEV-18", "T6-8"},
-    "fashion": {"K-REG-04"}}
-# «Ні» з кращим варіантом і «скажи, що взяти» — на будь-яке питання про річ.
-БЕЗ_ТЕМИ = {"T6-4.6", "T6-5"}
+    "K-OUT-42", "K-SHO-13", "K-SHO-14", "K-SIZ-01", "K-END-02", "T6-3.6b", "T6-3.6f", "T6-3.6e", "T6-8", "R-USE-05", "R-USE-06",
+    "R-USE-09", "T6-3.6d", "R-USE-01", "R-USE-02", "R-USE-08", "T6-3.6a", "K-PAL-17", "K-PAL-17.face", "K-PAL-14",
+    "R-CHEV-08.face", "R-CHEV-02", "R-CHEV-18", "K-REG-04", "T8-A.1", "T6-4.6", "T6-5", "R-ONB-06"}
+# Їх пишуть частини про верхній шар, матеріали й прикраси, а чує жінка теж у розмові.
+СУСІДНІ = {"K-OUT-43", "K-OUT-18.buying", "K-EYE-02"}
 
-
-def _коди(*теми):
-    return [с["id"] for с in слова_правил.для_тем(теми, ДЕНЬ)]
+# Читають `her_wardrobe`, `her_palette_in_wardrobe` і `furthest_colours` — факти `tool_result`.
+З_ФАКТІВ = {"T6-3.6a", "K-PAL-17", "K-PAL-17.face", "K-PAL-14"}
 
 
 def _найдальші(профіль):
@@ -34,26 +31,21 @@ def _найдальші(профіль):
     return портрет, готові_палітри.найдальші(портрет.риси, портрет.самозвіт)
 
 
-class СловаТем(unittest.TestCase):
-    def test_кожна_тема_несе_свої_положення_і_тон(self):
-        self.assertEqual(set(розмова.ТЕМИ), set(ПОЛОЖЕННЯ))
-        for тема, коди in ПОЛОЖЕННЯ.items():
-            with self.subTest(тема):
-                self.assertEqual(set(_коди(тема)), коди | ТОН)
-
-    def test_без_теми_слів_нема_ні_тут_ні_в_інших_запитах(self):
-        self.assertEqual(_коди(), [])
-        свої = {с.код for с in розмова.СЛОВА}
+class СловаРозмови(unittest.TestCase):
+    def test_усі_положення_є_і_лише_в_розмові(self):
+        """Було: слово йшло лише за темою, яку модель мала назвати, а вона не назвала жодної (0 з 26 запитів прогонів)."""
+        розмовні, з_фактів = ([с["id"] for с in слова_правил.для(вид, ДЕНЬ, ())]
+                              for вид in (слова_правил.РОЗМОВА, слова_правил.РОЗМОВА_З_ФАКТАМИ))
+        self.assertEqual(set(з_фактів), З_ФАКТІВ)
+        розмовні += з_фактів
+        self.assertEqual({с.код for с in розмова.СЛОВА}, ПОЛОЖЕННЯ)
+        self.assertEqual(set(розмовні), ПОЛОЖЕННЯ | СУСІДНІ | {с.код for с in картка.СЛОВА})
+        self.assertEqual(len(розмовні), len(set(розмовні)))
         for вид in ("складання", "ремонт", "вибір", "опис", "відбір"):
-            self.assertFalse(свої & {с["id"] for с in слова_правил.для(вид, ДЕНЬ, ())}, вид)
-
-    def test_спільне_двох_тем_раз(self):
-        коди = _коди("buying", "size_fit")
-        self.assertEqual(len(коди), len(set(коди)))
-
+            self.assertFalse(ПОЛОЖЕННЯ & {с["id"] for с in слова_правил.для(вид, ДЕНЬ, ())}, вид)
 
     def test_устілка_без_розміру_і_в_чому_міряти(self):
-        слово = next(с["rule"] for с in слова_правил.для_тем(("size_fit",), ДЕНЬ) if с["id"] == "K-SHO-13")
+        слово = next(с.текст for с in розмова.СЛОВА if с.код == "K-SHO-13")
         self.assertIn("socks or tights", слово)
         self.assertIn("names no size for it", слово)
 
@@ -101,16 +93,18 @@ class ЧогоУникати(unittest.TestCase):
 
 
 ШАФА = [{"name": "Моя сорочка", "slot": "top", "hue": "синій",
-         "code": {"kind": "shirt", "print": "none", "surface": "unknown", "material": "cotton"}},
+         "запис": {"record": збережений("place top | kind shirt | surface ?\npattern none")}},
         {"name": "Спідниця", "slot": "bottom", "hue": None}]
 ПАЛЬТО = {"record": {"kind": ["coat"]}, "words": [1, 2]}
 
 
-ЧЕСНІ = {с.код for с in картка.СЛОВА}
+УСІ = ПОЛОЖЕННЯ | СУСІДНІ | {с.код for с in картка.СЛОВА}
 
 
-def _чесні(задача):
-    return {с.код for с in картка.СЛОВА if с.текст in задача["rules"]}
+def _слова(задача):
+    """Коди слів корпусу, що стоять у запиті."""
+    код = {с.текст: с.код for с in слова_правил.СЛОВА}
+    return {код[п] for п in задача.get("stylist_words", ())}
 
 
 def _питання(арг, текст="Вовняне пальто мені брати?", **екран):
@@ -122,56 +116,51 @@ def _питання(арг, текст="Вовняне пальто мені б�
     return модель.тіла[1]["task"], модель.результат, модель
 
 
-class ВідповідьЗаТемою(unittest.TestCase):
-    """#6864: на її питання модель дістає слова корпусу з фактами до них; не питала — запит той самий, що був."""
+class Відповідь(unittest.TestCase):
+    """#6864, #7295: на її питання модель має слова корпусу в кожній відповіді, а факти до них — коли питання їх просить."""
 
-    def _слова(self, задача):
-        свої = {с.текст: с.код for с in розмова.СЛОВА}
-        return {свої[п] for п in задача["rules"] if п in свої}
+    def test_слова_в_першій_відповіді_й_після_кожного_інструмента(self):
+        """Відповідь без інструмента й після пошуку — теж відповідь на її питання; довідка про застосунок — ні. Слова про
+        шафу й барви з `tool_result` стоять лише там, де він є."""
+        for інструмент, арг, є in (("judge_item", {"item": ПАЛЬТО}, УСІ), ("judge_item", {"topics": ["her_colours"]}, УСІ),
+                                   ("find_item", {"record": {"kind": ["coat"]}}, УСІ), ("app_help", {}, set())):
+            with self.subTest(інструмент, арг=арг):
+                модель = Модель(_виклик(інструмент, арг))
+                _, збій, _ = _хід({"репліки": [{"хто": "вона", "текст": "Вовняне пальто мені брати?"}], "дата": "2026-12-22",
+                                   "профіль": ПРОФІЛЬ_ГЛИБОКИЙ}, модель, {})
+                assert збій is None, збій
+                self.assertEqual([_слова(т["task"]) for т in модель.тіла], [УСІ - З_ФАКТІВ, є])
 
     def test_сама_тема_без_речі(self):
         задача, результат, модель = _питання({"topics": ["her_colours"]})
-        self.assertEqual(self._слова(задача), ПОЛОЖЕННЯ["her_colours"] | ТОН | БЕЗ_ТЕМИ)
         self.assertEqual((результат["done"], результат["topics"]), (True, ["her_colours"]))
         self.assertEqual(результат["furthest_colours"]["furthest"], {"depth": "light", "clarity": "clear"})
         self.assertNotIn("items", результат)
-        self.assertEqual(self._слова(модель.тіла[0]["task"]), set(), "перший запит слів не несе")
+        self.assertTrue(any("tool_result has no items" in п for п in задача["rules"]))
         self.assertEqual(len(модель.запити), 2)
 
-    def test_мода_без_речі(self):
-        """K-REG-04: на «що зараз носять?» друга відповідь має чинний датований рядок корпусу (M-09) — із сезоном і джерелом."""
+    def test_мода_датованим_рядком_корпусу(self):
+        """K-REG-04: на «що зараз носять?» відповідь має чинний датований рядок корпусу (M-09) — із сезоном і джерелом."""
         рядок = next(р for р in (Path(__file__).resolve().parents[2] / "тема-13_стилі-реєстри.md").read_text("utf-8").split("\n")
                      if р.startswith("| M-09 |"))
         for частина in ("штучне хутро", "білий денім", "підгорнуті рукави", "FW26/27", "Vogue UA", "| 2027 |"):
             self.assertIn(частина, рядок)
-        for питання in ("Що зараз модно?", "Що носять цієї зими?", "Скіні ще в моді?"):
-            with self.subTest(питання):
-                задача, результат, _ = _питання({"topics": ["fashion"]}, питання)
-                self.assertEqual(self._слова(задача), {"K-REG-04"} | ТОН | БЕЗ_ТЕМИ)
-                self.assertEqual(результат, {"tool": "judge_item", "done": True, "topics": ["fashion"]})
-                правила = " ".join(задача["rules"])
-                for слово in ("Vogue UA", "autumn-winter 2026/27", "faux fur", "white denim", "rolled-up sleeves"):
-                    self.assertIn(слово, правила)
-                self.assertNotIn("no fresh word on fashion", правила)
-        задача, *_ = _питання({"item": ПАЛЬТО, "topics": ["buying"]})
-        self.assertNotIn("Vogue UA", " ".join(задача["rules"]), "про моду вона не питала")
+        мода = next(с.текст for с in розмова.СЛОВА if с.код == "K-REG-04")
+        for слово in ("Vogue UA", "autumn-winter 2026/27", "faux fur", "white denim", "rolled-up sleeves"):
+            self.assertIn(слово, мода)
 
-    def test_річ_і_тема_разом(self):
-        задача, результат, _ = _питання({"item": ПАЛЬТО, "topics": ["buying"]}, гардероб=ШАФА)
-        self.assertEqual(self._слова(задача), ПОЛОЖЕННЯ["buying"] | ТОН | БЕЗ_ТЕМИ)
+    def test_суд_речі_несе_її_шафу_без_теми(self):
+        """R-USE-06: «чи брати» каже, що з її речей із нею носитиме, — шафа йде із судом речі, темою її не просять."""
+        задача, результат, _ = _питання({"item": ПАЛЬТО}, гардероб=ШАФА)
         self.assertEqual(len(результат["items"]), 1)
         self.assertEqual([р["name"] for р in результат["her_wardrobe"]], ["Моя сорочка", "Спідниця"])
-
-    def test_без_теми_лише_спільні_слова(self):
-        задача, результат, _ = _питання({"item": ПАЛЬТО}, гардероб=ШАФА)
-        self.assertEqual(self._слова(задача), БЕЗ_ТЕМИ)
-        self.assertFalse(any("tool_result.topics" in п for п in задача["rules"]))
-        self.assertFalse({"topics", "her_wardrobe", "furthest_colours"} & set(результат))
+        self.assertFalse({"topics", "furthest_colours", "her_palette_in_wardrobe"} & set(результат))
+        self.assertFalse(any("tool_result has no items" in п for п in задача["rules"]))
 
     def test_шафа_несе_лише_відоме(self):
         _, результат, _ = _питання({"topics": ["wardrobe"]}, гардероб=ШАФА)
         сорочка, спідниця = ({к: в for к, в in р.items() if к != "f"} for р in результат["her_wardrobe"])
-        self.assertEqual(сорочка, {"name": "Моя сорочка", "place": "top", "kind": "shirt", "print": "none", "colour": "синій"})
+        self.assertEqual(сорочка, {"name": "Моя сорочка", "place": "top", "kind": "сорочка", "print": "none", "colour": "синій"})
         self.assertEqual(спідниця, {"name": "Спідниця", "place": "bottom"})
         _, результат, _ = _питання({"topics": ["wardrobe"]}, гардероб=[{**ШАФА[0], "fit": "no", "wear": ["pilling"]}])
         річ, = результат["her_wardrobe"]
@@ -189,7 +178,7 @@ class ВідповідьЗаТемою(unittest.TestCase):
 
     def test_розмір_не_забороняє_згадки_про_примірку(self):
         """K-SHO-15: загальне правило суду речі не сперечається зі словом про розмір пари."""
-        задача, *_ = _питання({"item": ПАЛЬТО, "topics": ["size_fit"]})
+        задача, *_ = _питання({"item": ПАЛЬТО})
         self.assertTrue(any("needs a try-on unless she asks about size or fit" in п for п in задача["rules"]))
 
     def test_шафа_проти_її_палітри(self):
@@ -198,35 +187,7 @@ class ВідповідьЗаТемою(unittest.TestCase):
         self.assertEqual(факт["not_known"], ["palette_white"], "підтону фото не каже")
         self.assertEqual(факт["colour_not_known"], ["Спідниця"])
         self.assertEqual(_питання({"topics": ["wardrobe"]})[1]["her_palette_in_wardrobe"], {"not_known": ["her_clothes"]})
-        self.assertNotIn("her_palette_in_wardrobe", _питання({"topics": ["buying"]}, гардероб=ШАФА)[1])
-
-    def test_відповідь_про_річ_чи_тему_чесна_тими_самими_словами_що_й_картка(self):
-        """#6914: причина — ознакою речі, без обіцянок. Другий запит `judge_item`; перший не міняється."""
-        self.assertEqual(ЧЕСНІ, {"T6-4", "K-SIG-01", "R-PP-01"})
-        for назва, арг in (("річ", {"item": ПАЛЬТО}), ("тема", {"topics": ["her_colours"]}),
-                           ("річ і тема", {"item": ПАЛЬТО, "topics": ["buying"]})):
-            with self.subTest(назва):
-                задача, _, модель = _питання(арг)
-                self.assertEqual(_чесні(задача), ЧЕСНІ)
-                self.assertEqual(_чесні(модель.тіла[0]["task"]), set())
-                правила = задача["rules"]
-                межа = [н for н, п in enumerate(правила) if "tool_result.topics" in п]
-                self.assertTrue(all(правила.index(с.текст) < н for с in картка.СЛОВА for н in межа),
-                                "це не слова теми: «use only those that fit» їх не стосується")
-
-    def test_без_речі_й_теми_чесних_слів_нема(self):
-        задача, результат, _ = _питання({})
-        self.assertNotIn("items", результат)
-        self.assertEqual(_чесні(задача), set())
-
-    def test_пошук_і_довідка_їх_не_несуть(self):
-        for інструмент, арг in (("find_item", {"record": {"kind": ["coat"]}}), ("app_help", {})):
-            with self.subTest(інструмент):
-                модель = Модель(_виклик(інструмент, арг))
-                _, збій, _ = _хід({"репліки": [{"хто": "вона", "текст": "Знайди пальто"}], "дата": "2026-12-22",
-                                   "профіль": ПРОФІЛЬ_ГЛИБОКИЙ}, модель, {})
-                assert збій is None, збій
-                self.assertEqual(_чесні(модель.тіла[-1]["task"]), set())
+        self.assertNotIn("her_palette_in_wardrobe", _питання({"item": ПАЛЬТО}, гардероб=ШАФА)[1])
 
     def test_чужої_теми_договір_не_приймає(self):
         from conversation_tools import ІНСТРУМЕНТИ

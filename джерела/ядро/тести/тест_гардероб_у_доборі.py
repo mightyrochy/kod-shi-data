@@ -1,29 +1,27 @@
 """Її гардероб у доборі (#6820): котрі речі йдуть, як вони стоять поруч із каталожними, картка й заміна з ними.
 
-Записи речей складені тією самою дорогою, що їх робить гардероб (`річ_з_фото`, «картка»); каталог — складений.
+Записи речей і каталог — складені.
 Скільки каталожних речей у запиті на справжньому каталозі, міряє `проби/гардероб_у_доборі_6820.py`."""
 import json
 import unittest
 from types import SimpleNamespace
 
 import bridge
-from міст_річ import річ_з_фото as міст
 from ядро import запит, пул, річ_гардероба
 from ядро.поняття import НЕВІДОМО, Картка, Ситуація, Факт
 from ядро.тести import обвязка
-from ядро.тести.картки import відповідь
 from ядро.тести.тест_н2 import _запис
 from ядро.тести.тест_н3 import _складач
+from ядро.тести.тест_правила_верхній_одяг import _день as правила_день
+from ядро.тести.тест_правила_погода import _нова
 
 МОДЕЛЬ = {"вікно": 1_000_000, "джерело_вікна": "model_docs", "вихід": 4_000, "мова_картки": "uk"}
 
 
-def _річ(ід, вид, місце, фото=True, **код):
+def _річ(ід, вид, місце):
     """Рядок гардероба, як його віддає показ (`rack.js`, `wardrobe`)."""
-    записано = json.loads(міст(json.dumps({
-        "опис_фото": "картка", "опис_речі": f"A plain {вид}.",
-        "відповідь_моделі": json.dumps({"items": [відповідь(місце, вид, **код)]})}, ensure_ascii=False)))["мітки_речі"]
-    return {"id": ід, "name": f"Моя річ {ід}", "slot": місце, "photo": фото, "record": записано}
+    записано = _нова(вид, "c base, main, black, black: black")
+    return {"id": ід, "name": f"Моя річ {ід}", "slot": місце, "photo": True, "record": записано}
 
 
 def _каталог(суконь=22):
@@ -53,14 +51,27 @@ def _рядки(з):
 class Добір(unittest.TestCase):
     def test_іде_лише_річ_із_повним_записом(self):
         повна, неповна = _річ("own-1", "dress", "dress"), _річ("own-2", "dress", "dress")
-        неповна["record"] = {к: в for к, в in неповна["record"].items() if к != "complete"}
-        зіпсована = {**_річ("own-3", "dress", "dress"), "record": {"complete": True, "code": 7}}
+        неповна["record"] = {"slot": "dress", "description": "A plain dress.", "complete": True}   # давній, без виду
+        зіпсована = {**_річ("own-3", "dress", "dress"), "record": {"рядки": 7}}
         п, відпали = _пул([повна, неповна, зіпсована, {"id": "own-4", "name": "Без запису", "slot": "dress"},
                            {"id": "gone@shop", "catalog": True}])
         self.assertEqual(_її(п), {"own-1"})
         self.assertEqual({ід: відпали[ід] for ід in ("own-2", "own-4", "gone@shop")},
                          {"own-2": "record_incomplete", "own-4": "record_incomplete", "gone@shop": "not_in_catalogue"})
         self.assertIn("own-3", відпали)
+
+    def test_давня_річ_якої_не_вийшло_переписати(self):
+        """Чекає на перепис — сама не йде. Не вийшло — іде за видом і теплом: босоніжки й літня сукня в мороз не стають."""
+        def давня(ід, місце, вид, тепло):
+            return {"id": ід, "name": ід, "slot": місце, "photo": True, "record_failed": True,
+                    "record": {"slot": місце, "complete": True, "code": {"kind": вид, "warmth": тепло}}}
+        речі = [давня("own-1", "shoes", "sandals", "light"), давня("own-2", "dress", "dress", "light"),
+                давня("own-3", "dress", "dress", "warm"), давня("own-4", "shoes", "boots", "warm")]
+        п, відпали = _пул(речі, день=правила_день("ж7_мороз_без_відкритого").ситуація)
+        self.assertEqual((_її(п), відпали), ({"own-3", "own-4"}, {}))
+        речі[2]["record"]["complete"] = False   # давнє читання обірвалось, а вид відомий: чекати нового не треба
+        речі[3].pop("record_failed")
+        self.assertEqual({"own-3"}, _її(_пул(речі, день=правила_день("ж7_мороз_без_відкритого").ситуація)[0]))
 
     def test_річ_що_не_сидить_не_йде(self):
         """R-USE-03: її слово «не сидить» прибирає річ, а сліди носіння — ні."""
@@ -141,7 +152,7 @@ class Запит(unittest.TestCase):
         усі = складання(п)
         self.assertEqual(set(усі.номери) - set(п.гардероб), set(каталожні.номери))
         self.assertEqual(len(set(усі.номери) & set(п.гардероб)), 12)
-        межа = (каталожні.розмір["messages_utf16_units"] + усі.розмір["messages_utf16_units"]) // 2
+        межа = (каталожні.розмір["messages_utf16_units"] + 3 * усі.розмір["messages_utf16_units"]) // 4
         тісно = складання(п, межа_повідомлень=межа)
         self.assertEqual(set(тісно.номери) - set(п.гардероб), set(каталожні.номери))
         self.assertTrue(0 < len(set(тісно.номери) & set(п.гардероб)) < 12)

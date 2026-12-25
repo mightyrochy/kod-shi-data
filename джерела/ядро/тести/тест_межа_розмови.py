@@ -10,7 +10,6 @@ import unittest
 
 from межа_текстів import Межа
 
-from ядро import ситуація
 from ядро.поняття import Збій
 from ядро.тести.тест_одне_вікно import РЕПЛІКИ, Модель, _виклик, _профіль_ж3, _хід
 

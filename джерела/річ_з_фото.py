@@ -37,6 +37,7 @@ import колір_тон as _КТ
 from ядро import слово_кольору as _СЛК
 from ядро import зайняте as _ЗАЙНЯТЕ
 from ядро.зайняте import закріплені
+from ядро.річ import запис_за_її_словом
 from ядро.вжиток_кольору import сім_я_слова
 import base64 as _b64
 import re as _re
@@ -79,18 +80,6 @@ import фід_атрибути as _ФА
 # Матеріал — лише коли фактуру ВИДНО (жнива v2: «матеріал лише коли фактуру видно»);
 # еластан/стрейч/гіпюр/ажур — не те, що видно з фото, а склад чи техніка.
 МАТЕРІАЛИ = tuple(sorted(set(V.ВОЛОКНА.values()) - {"еластан", "стрейч", "гіпюр", "ажур"}))
-# Код тканини (`внутрішня_мова.ТАБЛИЦЯ["fabric"]`) → (ключ текстури шкали §6.4 або None, блиск 0–3): ті самі
-# значення, що `verify.СЛОВО_ТКАНИНИ` дає слову крамниці; відсутній код — невідоме, а не вигадане.
-ТЕКСТУРА_БЛИСК_ТКАНИНИ = {
-    "satin": ("satin", 2), "atlas": ("satin", 2), "silk": ("silk-shine", 1),
-    "tweed": ("tweed-boucle", 0), "boucle": ("tweed-boucle", 0), "denim": ("denim", 0),
-    "leather": ("leather", 1), "faux_leather": ("leather", 1), "suede": ("leather", 0),
-    "nubuck": ("leather", 0), "patent_leather": ("patent", 2),
-    "velvet": (None, 1), "velour": (None, 1),
-    # вовна, бавовна й віскоза — власні коди шкали (`суд_річ.ТКАНИНА_ФОРМАЛЬНІСТЬ`, широкі смуги);
-    # вовна й бавовна матові, віскоза буває і матовим крепом, і з люстром — її блиску код тканини не дає (None)
-    "wool": ("wool", 0), "cotton": ("cotton", 0), "viscose": ("viscose", None),
-}
 ЧИЯ_ТИПОВО = "невідомо"   # одне визначення «чия» невідомо: читають розбір, запис каталогу і закріплення
 ЧИЯ = ("моя", "хочу купити", ЧИЯ_ТИПОВО)
 # Поля, які ставить і міняє ЛИШЕ КОД: модель їх не бачить у схемі й не має права
@@ -554,12 +543,15 @@ def фото_речей():
                 _ЗП.Поле("photos", "her photos: id, width, height; each image is attached after the label "
                                    "«" + _ЗП.ПІДПИС_КАДРУ_EN % "<id>" + ":»", треба=True),
                 # «Оціни мій образ»: вона може показати поруч річ, яку думає вдягти НАТОМІСТЬ (`ядро.образ_з_фото.в_образі`)
-                _ЗП.Поле("outfit", "true: the photos show one outfit she has put together herself",
+                _ЗП.Поле("outfit", "true: the photos show an outfit she has put together herself; now and then another photo shows a different outfit",
                          вихід=("items[].in_outfit", "items[].hem_visible", "items[].visible_line", "items[].print_visible"),
                          вихід_без=("items[].owner",),
                          як="\"in_outfit\" is true for items worn together in the outfit; false for an item shown as "
-                            "an alternative to one of them; \"unknown\" when the photo does not show which of them she "
-                            "wears. For a worn garment, hem_visible is yes only if its actual lower edge is visible "
+                            "an alternative to one of them; \"outfit_2\" for items worn together in a different outfit "
+                            "on another photo (\"outfit_3\" for a third one): the outfit is the one on the first photo that shows her "
+                            "dressed, and a photo where most of what she wears is different shows a different outfit; an item worn "
+                            "in two outfits is listed once in each, with a photo of that outfit; \"unknown\" when the photo "
+                            "does not show which of them she wears. For a worn garment, hem_visible is yes only if its actual lower edge is visible "
                             "as worn on the stated photo, no if visibly covered or tucked away, unknown if cropped, unclear or not worn. "
                             "The garment being visible does not establish that its hem is visible. For each worn voluminous top "
                             "and bottom, including an outer layer or a set that carries the volume, give one visible_line code "
@@ -606,7 +598,7 @@ def фото_речей():
                 "name": "<short English name, as a shop would call the item>",
                 "slot": "<code from codes.slot>",
                 "kind": "<code from codes.item_type: exact kind read from the item's shape, or null>",
-                "in_outfit": "<true | false | unknown>",
+                "in_outfit": "<true | false | outfit_2 | unknown>",
                 "hem_visible": "<yes | no | unknown>",
                 "visible_line": "<" + " | ".join((*коди_лінії(), "unknown", "null")) + ">",
                 "print_visible": "<yes | no | null>",
@@ -695,32 +687,31 @@ def промпт_речей(фото):
 
 
 def _чистий_запис(о):
-    """Обʼєкт речі з сирої відповіді → запис для `ядро.образ_з_фото.скласти_речі`: вичищені рядки моделі, `in_outfit`
-    булевим, щабель ошатності — числом шкали."""
-    from ядро.образ_з_фото import в_образі
+    """Обʼєкт речі з сирої відповіді → запис для `ядро.образ_з_фото.скласти_речі`: вичищені рядки моделі й
+    `in_outfit` від `ядро.образ_з_фото.номер_вбрання`."""
+    from ядро.образ_з_фото import номер_вбрання
     if not isinstance(о, dict):
         return о
     з = dict(о, photo=str(о.get("photo") or "").strip(), kind=str(о.get("kind") or "").strip(),
-             name=" ".join(str(о.get("name") or "").split())[:80] or None,
-             formality=_БР.число_щабля(о.get("formality")))
+             name=" ".join(str(о.get("name") or "").split())[:80] or None)
     if "in_outfit" in о:
-        з["in_outfit"] = в_образі(str(о["in_outfit"]).strip().lower())
+        з["in_outfit"] = номер_вбрання(str(о["in_outfit"]).strip().lower())
     if "description" in о:
         з["description"] = (о["description"] or "").strip() or None
     return з
 
 
-def речі_образу_з_відповіді(відповідь, фото, *, з_описами=False):
-    """Відповідь задачі `РЕЧІ` → {речі, незнайомі, без_речей, причина, нотатки}."""
+def речі_образу_з_відповіді(відповідь, фото):
+    """Відповідь задачі `РЕЧІ` → {речі, незнайомі, без_речей, інші_вбрання, причина, нотатки}."""
     import схема_відповіді as _СВ
     from ядро.образ_з_фото import ід_фото, скласти_речі
     # форма — схема протоколу `РЕЧІ_ОЦІНКИ`: кілька JSON-об'єктів — останній цілий за схемою, відкинуте кодами в
     # `нотатки` (СКЛАДАННЯ-1200); не тієї форми — причина `schema_mismatch` словами для одного повтору
     об, причина, нотатки = _СВ.СХЕМИ_ВІДПОВІДІ["РЕЧІ_ОЦІНКИ"].прочитати(відповідь)
     if not isinstance(об, dict) or not isinstance(об.get("items"), list):
-        return dict(речі=[], незнайомі=[], без_речей=ід_фото(фото),
+        return dict(речі=[], незнайомі=[], без_речей=ід_фото(фото), інші_вбрання=[],
                     причина=причина or "відповідь без списку «items»", нотатки=нотатки)
-    return скласти_речі([_чистий_запис(о) for о in об["items"]], фото, з_описами=з_описами, нотатки=нотатки)
+    return скласти_речі([_чистий_запис(о) for о in об["items"]], фото, нотатки=нотатки)
 
 
 _ПОЛЯ_ФОТО = (("slot", "слот"), ("color", "колір"), ("fabric", "матеріал"), ("cut", "крій"),
@@ -1895,8 +1886,8 @@ def запис_каталогу(річ):
              назва=(річ.get("назва") or None),
              власна=True, чия=(річ.get("чия") or ЧИЯ_ТИПОВО), фото_ід=річ.get("фото"),
              закріплена=bool(річ.get("закріплена")))
-    if isinstance(річ.get("мітки_речі"), dict):
-        з["мітки_речі"] = річ["мітки_речі"]
+    if (запис := запис_за_її_словом(річ)) is not None:
+        з["запис"] = запис
     if lab or _КР.межі_кольору(вим) is not None:
         з.update(lab=tuple(lab) if lab else None,
                  hex=(_КР.hex_кольору(вим) or cs.hex_з_lab(tuple(lab))) if lab else None,
@@ -1917,8 +1908,6 @@ def запис_каталогу(річ):
         з.update(колір=річ["колір"], джерело_кольору="слово стилістки")
     if річ.get("походження"): з["походження"] = річ["походження"]   # її слово про крамницю речі (15938)
     if річ.get("колір"): з["колір_стилістки"] = річ["колір"]   # свідок поруч із виміром (рядок схеми)
-    if річ.get("крій"): з["крій"] = річ["крій"]
-    if річ.get("довжина"): з["довжина_рівень"] = КЛАС_СЛОВА.get(річ["довжина"], річ["довжина"])
     сл_д = річ.get("слот")
     if річ.get("довжина_см") and сл_д in _ФА.ДОВЖИНА_ТОЧКА_СЛОТА:
         # той самий запис, що каталог дає з картки (`фід_атрибути.довжина_виробу`): точка — за слотом, розкид —
@@ -1927,22 +1916,9 @@ def запис_каталогу(річ):
         з.update(довжина_виробу_см=float(річ["довжина_см"]), довжина_виробу_точка=_т,
                  довжина_виробу_розкид_см=(None if _зсув is None else round(_ФА.ДОВЖИНА_ДОПУСК_СМ + _зсув, 1)),
                  довжина_виробу_за_чим="картка крамниці на фото")
-    if річ.get("матеріал"):
-        з.update(матеріал=річ["матеріал"], волокно=річ["матеріал"])
-        # ТЕКСТУРА Й БЛИСК — З КОДУ ТКАНИНИ (п.12): `матеріал` — уже слово моделі зі
-        # списку, тож код слова не читає: слово → код тканини (таблиця внутрішньої мови) → пряма таблиця
-        # `ТЕКСТУРА_БЛИСК_ТКАНИНИ`. Тканина, якої шкала не знає (льон), лишає поля порожніми; блиск None — так само.
-        _кт = _ВМ.код("fabric", річ["матеріал"])
-        if _кт: з["тканина_код"] = _кт
-        _тб = ТЕКСТУРА_БЛИСК_ТКАНИНИ.get(_кт)
-        if _тб:
-            if _тб[0]: з["текстура"] = _тб[0]
-            if _тб[1] is not None: з["блиск"] = _тб[1]
     # ТИП — З ВИДУ (`kind` відповіді `РЕЧІ`): його читає шар формальності (`формальність.інтервал_типу`);
     # без виду типу нема, і шар мовчить, а не вгадує його з назви.
     if річ.get("вид") in _ВМ.ТАБЛИЦЯ["item_type"]: з["тип"] = _ВМ.ключ("item_type", річ["вид"])
-    if річ.get("принт"): з["візерунок"] = ("solid" if річ["принт"] == "однотонний" else річ["принт"])
-    if річ.get("ошатність") is not None: з["формальність_фото"] = річ["ошатність"]
     # Місце проходить у суд разом зі своїм походженням, а не лише булевим боком.
     for поле in ("місце_речі", "місце_стилістки", "near"):
         if поле in річ:
@@ -2079,25 +2055,23 @@ def картки_з_паспорта(паспорт, судити=None):
     return вих
 
 
+# Кардиган і жилет читач фото кладе й на верх (`внутрішня_мова.СЛОТ_ТИПУ`).
+_НА_ФОТО_ЩЕ_Й_ВЕРХ = {"cardigan", "vest"}
+
+
 def _слоти_її_речі(річ):
-    """Читає слоти її речі з кодів slot або item_type незалежно від наявності назви.
+    """Слоти, на яких може стояти на фото річ, названа нею: за записом словами таблиці (`record`), а в речах старого
+    шару мови — за `slot` чи `item_type`."""
+    запис = річ.get("record")
+    if isinstance(запис, dict):
+        from ядро import вимоги
 
-    `item_type` її речі з розмови — вид її запису (`названі_речі[].запис.kind`: `dress`, `shoes`, `top`, `scarf`,
-    `cardigan`), а не код переліку фото: словник фото (`СЛОТ_ТИПУ`) знає лише його коди. ДО слот читався лише за ним, і
-    «оцю свою синю сукню» (`dress`) не давала слота: «mine» моделі читалось «невідомо», сукня з кадру не
-    закріплювалась і йшла в збирання поруч з названою без фото (прохід через міст 18.12). Тепер місце виду читає той
-    самий `запис.місця_виду`, що ставить місце названій речі (`знання._названі_на_місцях`); слот за словником фото
-    лишається поруч: модель фото ставить речі слот за ним (`slot_by_kind`), тож кардиган — і «верх», і «верхній шар»."""
-    from ядро.запис import місця_виду
-
+        слоти = set(вимоги.місця(запис)).union(*(_СЛОТИ.ПОЗА_ОБРАЗОМ.get(м, ()) for м in вимоги.місця_таблиці(запис)))
+        return sorted(слоти | ({"верх"} if _НА_ФОТО_ЩЕ_Й_ВЕРХ & set(запис.get("kind", ())) else set()))
     коди = lambda к: річ.get(к) if isinstance(річ.get(к), list) else [річ.get(к)]
     слоти = [с for с in (_ВМ.ключ("slot", к) for к in коди("slot")) if с]
     if not слоти:
-        слоти_фото = set(_ВМ.ТАБЛИЦЯ["slot"].values())
-        for вид in коди("item_type"):
-            вид = str(вид or "")
-            слоти += [_ВМ.ключ("slot", _ВМ.СЛОТ_ТИПУ.get(вид)),
-                      *(м for м in місця_виду(вид) if м in слоти_фото)]
+        слоти = [_ВМ.ключ("slot", _ВМ.СЛОТ_ТИПУ.get(str(вид or ""))) for вид in коди("item_type")]
     return [с for с in dict.fromkeys(слоти) if с]
 
 

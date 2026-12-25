@@ -18,7 +18,7 @@ def перевірити():
     дані = json.loads(промпт)
     assert дані["her_comment"] == "1=Білі 2=чоботи 3=не 4=мої 5=через 6=колір."
     форма = дані["task"]["answer_schema"]
-    відгук = договір_розмови.вимоги_коментаря()
+    відгук = договір_розмови.текстом(договір_розмови.вимоги_коментаря())
     assert форма["$defs"]["item_record"] == відгук["$defs"]["item_record"]
     assert форма["properties"]["requirements"]["properties"] == відгук["properties"]
     assert not {"vetoes", "wants"} & форма["properties"].keys()
@@ -40,7 +40,7 @@ def перевірити():
     р = виклик(перша_відповідь=перша, відповідь_моделі=відповідь)
     assert [п["id"] for п in р["внутрішня"]["about_items"]] == [речі[1]["id"]]
     assert "about_items.id=3" in виклик(помилка_формату="about_items.id=3")["промпт"]
-    вимоги = {"refusals": [{"kind": "feature", "value": "heels", "words": [99]}],
+    вимоги = {"refusals": [{"kind": "item", "record": {"shoe.heel": ["stiletto"]}, "words": [99]}],
               "wishes": [{"record": {"kind": ["sneakers"]}, "words": [4, 5]}]}
     р = виклик(слова="Без підборів. Хочу білі кросівки.",
               відповідь_моделі=json.dumps({"requirements": вимоги}))

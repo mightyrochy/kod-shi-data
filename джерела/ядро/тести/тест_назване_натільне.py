@@ -10,9 +10,10 @@ def _назване(вид, **ознаки):
 
 
 class НазванеНатільне(unittest.TestCase):
-    РЕЧІ = (_одяг("сукня", "сукня", kind="dress", dressiness="everyday", metal_tone="none"),
-            _одяг("сережки", "сережки", kind="studs", dressiness="everyday", metal_tone="white"),
-            _одяг("сумка", "сумка", kind="bag", dressiness="everyday", metal_tone="yellow"))
+    РЕЧІ = (_одяг("сукня", "сукня", рядки="kind dress\ndressiness everyday\nmetal none"),
+            _одяг("сережки", "сережки", рядки="kind studs\ndressiness everyday\nmetal silver"),
+            _одяг("сумка", "сумка",
+                   рядки="kind bag\ndressiness everyday\nmetal gold\nd buckle at closure, at once: пряжка"))
 
     @staticmethod
     def _суд(*речі):
@@ -32,7 +33,7 @@ class НазванеНатільне(unittest.TestCase):
 
     def test_решта_названого_лишається_невідомою(self):
         """Годинник має і метал, і ошатність, а шапка з крамниці без запису — річ, про яку справді не знаємо."""
-        for річ_ in (_назване("watch"), _одяг("шапка", "головний_убір", kind="beanie")):
+        for річ_ in (_назване("watch"), _одяг("шапка", "головний_убір")):
             with self.subTest(річ=річ_.ід):
                 стани, причини = self._суд(*self.РЕЧІ, річ_)
                 self.assertEqual(стани["K-KOH-02"], {"стан": "немає_входу", "поле": "ошатність"})

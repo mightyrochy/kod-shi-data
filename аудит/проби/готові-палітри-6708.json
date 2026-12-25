@@ -8,10 +8,8 @@
      "база": "light_yellowish_brown",
      "гама": "приглушені",
      "сім_я_акценту": "blue",
-     "темне": "grayish_yellowish_brown",
-     "акцент": "pale_blue",
-     "білий": "yellowish_white",
-     "метал": "gold"
+     "темне": "light_olive",
+     "акцент": "pale_blue"
     },
     "кольори": [
      {
@@ -22,26 +20,15 @@
      },
      {
       "роль": "темне",
-      "ключ": "grayish_yellowish_brown",
-      "назва": "сіруватий жовтувато-коричневий (сіро-бежевий, тауп)",
-      "hex": "#7e6c59"
+      "ключ": "light_olive",
+      "назва": "світлий оливковий",
+      "hex": "#8a7e00"
      },
      {
       "роль": "акцент",
       "ключ": "pale_blue",
       "назва": "блідий синій / блакитний",
       "hex": "#8ea3b2"
-     },
-     {
-      "роль": "білий",
-      "ключ": "yellowish_white",
-      "назва": "жовтувато-білий (молочно-білий, айворі)",
-      "hex": "#eee8d8"
-     },
-     {
-      "роль": "метал",
-      "ключ": "gold",
-      "назва": "золото"
      }
     ],
     "чому": [
@@ -64,22 +51,10 @@
       "джерело": "model_code"
      },
      {
-      "код": "palette_accent_muted_low_contrast",
+      "код": "palette_saturation_from_clarity",
       "роль": "акцент",
-      "риса": "контраст",
+      "риса": "ясність",
       "джерело": "model_code"
-     },
-     {
-      "код": "palette_white_from_undertone",
-      "роль": "білий",
-      "риса": "підтон",
-      "джерело": "self_report"
-     },
-     {
-      "код": "palette_metal_her_word",
-      "роль": "метал",
-      "риса": "її_слово",
-      "джерело": "self_report"
      }
     ],
     "заміни": {
@@ -89,12 +64,8 @@
       "yellowish_gray",
       "pinkish_gray",
       "pale_yellow",
-      "light_gray",
-      "light_purplish_gray",
       "yellowish_white",
-      "light_greenish_gray",
       "pale_pink",
-      "light_bluish_gray",
       "pinkish_white",
       "white",
       "purplish_white",
@@ -102,74 +73,60 @@
       "bluish_white"
      ],
      "акцент": [
-      "pale_purplish_blue",
       "very_pale_blue",
-      "very_pale_purplish_blue",
       "pale_violet",
       "very_pale_violet",
       "very_pale_purple",
       "grayish_blue",
-      "grayish_purplish_blue",
       "grayish_violet"
      ],
      "темне": [
-      "moderate_yellowish_brown",
-      "grayish_brown",
-      "brownish_gray",
-      "moderate_brown",
-      "olive_gray",
-      "grayish_olive",
-      "dark_reddish_gray",
-      "dark_gray",
-      "moderate_olive_brown",
-      "dark_purplish_gray",
-      "dark_greenish_gray",
-      "grayish_olive_green",
       "light_olive_brown",
-      "strong_yellowish_brown",
       "moderate_olive",
-      "strong_brown",
-      "dark_bluish_gray",
-      "dark_grayish_yellowish_brown",
-      "deep_yellowish_brown",
-      "light_olive",
-      "dark_yellowish_brown",
+      "strong_yellowish_brown",
+      "moderate_yellowish_brown",
+      "moderate_olive_brown",
+      "grayish_yellowish_brown",
       "moderate_olive_green",
+      "grayish_olive",
+      "grayish_olive_green",
+      "deep_yellowish_brown",
+      "olive_gray",
+      "moderate_brown",
+      "grayish_brown",
+      "strong_brown",
+      "brownish_gray",
+      "dark_greenish_gray",
+      "dark_gray",
+      "dark_yellowish_brown",
+      "dark_grayish_yellowish_brown",
+      "dark_reddish_gray",
+      "dark_grayish_green",
+      "dark_bluish_gray",
+      "dark_purplish_gray",
       "grayish_blue",
-      "dark_grayish_brown",
+      "dark_grayish_blue",
+      "grayish_violet",
+      "dark_olive",
+      "dark_olive_green",
       "dark_grayish_olive",
       "dark_olive_brown",
-      "dark_grayish_green",
-      "deep_brown",
       "dark_grayish_olive_green",
-      "dark_olive",
-      "dark_grayish_blue",
+      "deep_brown",
+      "dark_grayish_brown",
       "dark_brown",
-      "grayish_purplish_blue",
-      "grayish_violet",
+      "olive_black",
       "black",
       "brownish_black",
-      "dark_olive_green",
-      "olive_black",
-      "reddish_black",
-      "purplish_black",
-      "greenish_black",
-      "bluish_black",
       "blackish_green",
+      "greenish_black",
+      "reddish_black",
+      "bluish_black",
+      "purplish_black",
       "blackish_blue",
       "dark_blue",
       "dark_purplish_blue",
       "deep_blue"
-     ],
-     "білий": [
-      "white",
-      "pinkish_white",
-      "greenish_white",
-      "purplish_white",
-      "bluish_white"
-     ],
-     "метал": [
-      "silver"
      ]
     },
     "повідомлення": {
@@ -215,7 +172,7 @@
        "key": "s_8f8852327ef91e52bdf11064"
       },
       {
-       "code": "palette_accent_muted_low_contrast",
+       "code": "palette_saturation_from_clarity",
        "values": {
         "role": "accent"
        },
@@ -224,157 +181,11 @@
        "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_e35c1e83b3f126e532895063"
-      },
-      {
-       "code": "palette_white_from_undertone",
-       "values": {
-        "role": "white"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "unknown",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_7413550bf4d90e91bdb429f1"
-      },
-      {
-       "code": "palette_metal_her_word",
-       "values": {
-        "role": "metal"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "her",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_a40c17426ee5ad43f5a88db6"
+       "key": "s_7229f3c21400e2c1c0e05698"
       }
      ]
-    }
-   },
-   {
-    "ід": "tonal-light_yellowish_brown",
-    "вибір": {
-     "схема": "тональна",
-     "база": "light_yellowish_brown",
-     "темне": "grayish_yellowish_brown",
-     "білий": "yellowish_white",
-     "метал": "gold"
     },
-    "кольори": [
-     {
-      "роль": "основа",
-      "ключ": "light_yellowish_brown",
-      "назва": "світлий жовтувато-коричневий (кемел, пісочний)",
-      "hex": "#c29d70"
-     },
-     {
-      "роль": "темне",
-      "ключ": "grayish_yellowish_brown",
-      "назва": "сіруватий жовтувато-коричневий (сіро-бежевий, тауп)",
-      "hex": "#7e6c59"
-     },
-     {
-      "роль": "білий",
-      "ключ": "yellowish_white",
-      "назва": "жовтувато-білий (молочно-білий, айворі)",
-      "hex": "#eee8d8"
-     },
-     {
-      "роль": "метал",
-      "ключ": "gold",
-      "назва": "золото"
-     }
-    ],
-    "чому": [
-     {
-      "код": "palette_base_echoes_hair",
-      "роль": "основа",
-      "риса": "волосся",
-      "джерело": "model_code"
-     },
-     {
-      "код": "palette_dark_from_face",
-      "роль": "темне",
-      "риса": "очі",
-      "джерело": "model_code"
-     },
-     {
-      "код": "palette_contrast_low",
-      "роль": "схема",
-      "риса": "контраст",
-      "джерело": "model_code"
-     },
-     {
-      "код": "palette_white_from_undertone",
-      "роль": "білий",
-      "риса": "підтон",
-      "джерело": "self_report"
-     },
-     {
-      "код": "palette_metal_her_word",
-      "роль": "метал",
-      "риса": "її_слово",
-      "джерело": "self_report"
-     }
-    ],
-    "заміни": {
-     "основа": [
-      "light_grayish_yellowish_brown",
-      "dark_grayish_yellow",
-      "grayish_yellow",
-      "brownish_pink",
-      "moderate_yellowish_pink",
-      "grayish_greenish_yellow",
-      "grayish_yellowish_pink",
-      "pale_orange_yellow",
-      "dark_yellowish_pink",
-      "light_yellowish_pink",
-      "pale_yellow",
-      "pale_yellowish_pink",
-      "pale_greenish_yellow"
-     ],
-     "темне": [
-      "moderate_yellowish_brown",
-      "grayish_brown",
-      "moderate_brown",
-      "grayish_olive",
-      "grayish_reddish_brown",
-      "moderate_olive_brown",
-      "grayish_olive_green",
-      "light_olive_brown",
-      "strong_yellowish_brown",
-      "moderate_olive",
-      "strong_brown",
-      "moderate_reddish_brown",
-      "dark_grayish_yellowish_brown",
-      "deep_yellowish_brown",
-      "light_olive",
-      "dark_yellowish_brown",
-      "moderate_olive_green",
-      "dark_grayish_brown",
-      "dark_grayish_olive",
-      "dark_olive_brown",
-      "deep_brown",
-      "dark_grayish_olive_green",
-      "dark_olive",
-      "dark_brown",
-      "dark_olive_green",
-      "deep_olive_green"
-     ],
-     "білий": [
-      "white",
-      "pinkish_white",
-      "greenish_white",
-      "purplish_white",
-      "bluish_white"
-     ],
-     "метал": [
-      "silver"
-     ]
-    },
-    "повідомлення": {
+    "відмінне": {
      "kind": "ready_palette_why",
      "statements": [
       {
@@ -389,6 +200,134 @@
        "rank": null,
        "item_ids": [],
        "key": "s_222cbaf57b992622a14de907"
+      },
+      {
+       "code": "palette_accent_echoes_eyes",
+       "values": {
+        "role": "accent",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_205c4e4d06e19e710918ac4b"
+      },
+      {
+       "code": "palette_dark_from_face",
+       "values": {
+        "role": "dark",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_8f8852327ef91e52bdf11064"
+      },
+      {
+       "code": "palette_saturation_from_clarity",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_7229f3c21400e2c1c0e05698"
+      }
+     ]
+    }
+   },
+   {
+    "ід": "tonal-pale_orange_yellow",
+    "вибір": {
+     "схема": "тональна",
+     "база": "pale_orange_yellow",
+     "темне": "dark_grayish_yellow"
+    },
+    "кольори": [
+     {
+      "роль": "основа",
+      "ключ": "pale_orange_yellow",
+      "назва": "блідий оранжево-жовтий",
+      "hex": "#f7d2a3"
+     },
+     {
+      "роль": "темне",
+      "ключ": "dark_grayish_yellow",
+      "назва": "темно-сіруватий жовтий",
+      "hex": "#a59260"
+     }
+    ],
+    "чому": [
+     {
+      "код": "palette_base_her_family",
+      "роль": "основа",
+      "риса": "ясність",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_dark_from_face",
+      "роль": "темне",
+      "риса": "очі",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_contrast_low",
+      "роль": "схема",
+      "риса": "контраст",
+      "джерело": "model_code"
+     }
+    ],
+    "заміни": {
+     "основа": [
+      "pale_yellow",
+      "pale_greenish_yellow"
+     ],
+     "темне": [
+      "light_grayish_olive",
+      "light_yellowish_brown",
+      "light_grayish_yellowish_brown",
+      "grayish_yellow",
+      "grayish_greenish_yellow",
+      "light_olive",
+      "light_olive_brown",
+      "moderate_yellowish_brown",
+      "grayish_yellowish_brown",
+      "strong_yellowish_brown",
+      "moderate_olive",
+      "moderate_olive_brown",
+      "grayish_olive",
+      "moderate_olive_green",
+      "grayish_olive_green",
+      "deep_yellowish_brown",
+      "dark_grayish_yellowish_brown",
+      "dark_yellowish_brown",
+      "dark_grayish_olive",
+      "dark_olive_brown",
+      "dark_olive",
+      "dark_grayish_olive_green",
+      "dark_olive_green"
+     ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_her_family",
+       "values": {
+        "role": "base"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_86b66059d31a54637be12e03"
       },
       {
        "code": "palette_dark_from_face",
@@ -414,220 +353,23 @@
        "rank": null,
        "item_ids": [],
        "key": "s_e13d870d95b8780d074bba0f"
-      },
-      {
-       "code": "palette_white_from_undertone",
-       "values": {
-        "role": "white"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "unknown",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_7413550bf4d90e91bdb429f1"
-      },
-      {
-       "code": "palette_metal_her_word",
-       "values": {
-        "role": "metal"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "her",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_a40c17426ee5ad43f5a88db6"
       }
      ]
-    }
-   },
-   {
-    "ід": "analogous-pale_blue-grayish_purple",
-    "вибір": {
-     "схема": "аналогова",
-     "база": "pale_blue",
-     "гама": "приглушені",
-     "темне": "grayish_blue",
-     "акцент": "grayish_purple",
-     "білий": "yellowish_white",
-     "метал": "gold"
     },
-    "кольори": [
-     {
-      "роль": "основа",
-      "ключ": "pale_blue",
-      "назва": "блідий синій / блакитний",
-      "hex": "#8ea3b2"
-     },
-     {
-      "роль": "темне",
-      "ключ": "grayish_blue",
-      "назва": "сіруватий синій / блакитний",
-      "hex": "#526879"
-     },
-     {
-      "роль": "акцент",
-      "ключ": "grayish_purple",
-      "назва": "сіруватий пурпурний",
-      "hex": "#79677a"
-     },
-     {
-      "роль": "білий",
-      "ключ": "yellowish_white",
-      "назва": "жовтувато-білий (молочно-білий, айворі)",
-      "hex": "#eee8d8"
-     },
-     {
-      "роль": "метал",
-      "ключ": "gold",
-      "назва": "золото"
-     }
-    ],
-    "чому": [
-     {
-      "код": "palette_base_echoes_eyes",
-      "роль": "основа",
-      "риса": "очі",
-      "джерело": "model_hex"
-     },
-     {
-      "код": "palette_accent_scheme_partner",
-      "роль": "акцент",
-      "риса": "очі",
-      "джерело": "model_hex"
-     },
-     {
-      "код": "palette_dark_from_face",
-      "роль": "темне",
-      "риса": "очі",
-      "джерело": "model_code"
-     },
-     {
-      "код": "palette_accent_muted_low_contrast",
-      "роль": "акцент",
-      "риса": "контраст",
-      "джерело": "model_code"
-     },
-     {
-      "код": "palette_white_from_undertone",
-      "роль": "білий",
-      "риса": "підтон",
-      "джерело": "self_report"
-     },
-     {
-      "код": "palette_metal_her_word",
-      "роль": "метал",
-      "риса": "її_слово",
-      "джерело": "self_report"
-     }
-    ],
-    "заміни": {
-     "основа": [
-      "light_blue",
-      "pale_purplish_blue",
-      "light_purplish_blue",
-      "very_light_purplish_blue",
-      "very_pale_purplish_blue",
-      "very_light_blue"
-     ],
-     "акцент": [
-      "grayish_reddish_purple",
-      "grayish_violet",
-      "dark_grayish_purple",
-      "very_pale_violet",
-      "very_pale_purple"
-     ],
-     "темне": [
-      "dark_bluish_gray",
-      "dark_gray",
-      "dark_greenish_gray",
-      "grayish_purplish_blue",
-      "dark_grayish_blue",
-      "dark_purplish_gray",
-      "dark_grayish_green",
-      "olive_gray",
-      "brownish_gray",
-      "grayish_violet",
-      "dark_reddish_gray",
-      "deep_blue",
-      "dark_blue",
-      "grayish_olive_green",
-      "grayish_yellowish_brown",
-      "grayish_brown",
-      "dark_grayish_purple",
-      "grayish_olive",
-      "blackish_blue",
-      "grayish_reddish_purple",
-      "dark_grayish_olive_green",
-      "black",
-      "dark_grayish_yellowish_brown",
-      "bluish_black",
-      "blackish_green",
-      "greenish_black",
-      "dark_grayish_olive",
-      "dark_grayish_brown",
-      "purplish_black",
-      "dark_purplish_blue",
-      "moderate_yellowish_brown",
-      "olive_black",
-      "moderate_brown",
-      "brownish_black",
-      "reddish_black",
-      "dark_olive_brown",
-      "dark_yellowish_brown",
-      "moderate_olive_green",
-      "dark_olive_green",
-      "deep_yellowish_brown",
-      "dark_olive",
-      "moderate_olive_brown",
-      "strong_brown",
-      "moderate_olive",
-      "dark_brown",
-      "deep_brown",
-      "strong_yellowish_brown",
-      "light_olive_brown",
-      "light_olive"
-     ],
-     "білий": [
-      "white",
-      "pinkish_white",
-      "greenish_white",
-      "purplish_white",
-      "bluish_white"
-     ],
-     "метал": [
-      "silver"
-     ]
-    },
-    "повідомлення": {
+    "відмінне": {
      "kind": "ready_palette_why",
      "statements": [
       {
-       "code": "palette_base_echoes_eyes",
+       "code": "palette_base_her_family",
        "values": {
-        "role": "base",
-        "feature": "eyes"
+        "role": "base"
        },
        "recipient": "woman",
        "source": "unknown",
        "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_b3b65dd78e426e55e06d7107"
-      },
-      {
-       "code": "palette_accent_scheme_partner",
-       "values": {
-        "role": "accent",
-        "feature": "eyes"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "unknown",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_eaa0911831ab0df29bab1298"
+       "key": "s_86b66059d31a54637be12e03"
       },
       {
        "code": "palette_dark_from_face",
@@ -643,7 +385,156 @@
        "key": "s_8f8852327ef91e52bdf11064"
       },
       {
-       "code": "palette_accent_muted_low_contrast",
+       "code": "palette_contrast_low",
+       "values": {
+        "role": "scheme"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_e13d870d95b8780d074bba0f"
+      }
+     ]
+    }
+   },
+   {
+    "ід": "analogous-grayish_yellow_green-pale_greenish_yellow",
+    "вибір": {
+     "схема": "аналогова",
+     "база": "grayish_yellow_green",
+     "гама": "приглушені",
+     "темне": "grayish_yellowish_brown",
+     "акцент": "pale_greenish_yellow"
+    },
+    "кольори": [
+     {
+      "роль": "основа",
+      "ключ": "grayish_yellow_green",
+      "назва": "сіруватий жовто-зелений",
+      "hex": "#92997c"
+     },
+     {
+      "роль": "темне",
+      "ключ": "grayish_yellowish_brown",
+      "назва": "сіруватий жовтувато-коричневий (сіро-бежевий, тауп)",
+      "hex": "#7e6c59"
+     },
+     {
+      "роль": "акцент",
+      "ключ": "pale_greenish_yellow",
+      "назва": "блідий зеленкувато-жовтий",
+      "hex": "#e8e3a3"
+     }
+    ],
+    "чому": [
+     {
+      "код": "palette_base_her_family",
+      "роль": "основа",
+      "риса": "ясність",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_accent_scheme_partner",
+      "роль": "акцент",
+      "риса": "ясність",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_saturation_from_clarity",
+      "роль": "акцент",
+      "риса": "ясність",
+      "джерело": "model_code"
+     }
+    ],
+    "заміни": {
+     "основа": [
+      "brownish_pink",
+      "moderate_yellowish_pink"
+     ],
+     "акцент": [
+      "very_light_yellowish_green",
+      "light_yellowish_green",
+      "very_light_green",
+      "moderate_green",
+      "dark_yellowish_green"
+     ],
+     "темне": [
+      "moderate_yellowish_brown",
+      "strong_yellowish_brown",
+      "grayish_brown",
+      "brownish_gray",
+      "moderate_brown",
+      "olive_gray",
+      "grayish_olive",
+      "dark_reddish_gray",
+      "dark_gray",
+      "moderate_olive_brown",
+      "dark_purplish_gray",
+      "dark_greenish_gray",
+      "grayish_olive_green",
+      "moderate_olive",
+      "strong_brown",
+      "dark_bluish_gray",
+      "dark_grayish_yellowish_brown",
+      "deep_yellowish_brown",
+      "dark_yellowish_brown",
+      "moderate_olive_green",
+      "dark_grayish_brown",
+      "dark_grayish_olive",
+      "dark_olive_brown",
+      "dark_grayish_green",
+      "deep_brown",
+      "dark_grayish_olive_green",
+      "dark_olive",
+      "dark_grayish_blue",
+      "dark_brown",
+      "black",
+      "brownish_black",
+      "dark_olive_green",
+      "olive_black",
+      "reddish_black",
+      "purplish_black",
+      "greenish_black",
+      "bluish_black",
+      "blackish_green",
+      "blackish_blue",
+      "dark_blue",
+      "dark_purplish_blue",
+      "deep_blue"
+     ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_her_family",
+       "values": {
+        "role": "base"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_86b66059d31a54637be12e03"
+      },
+      {
+       "code": "palette_accent_scheme_partner",
+       "values": {
+        "role": "accent",
+        "scheme": "analogous"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_badcb80216b307d2f4143c27"
+      },
+      {
+       "code": "palette_saturation_from_clarity",
        "values": {
         "role": "accent"
        },
@@ -652,75 +543,80 @@
        "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_e35c1e83b3f126e532895063"
-      },
+       "key": "s_7229f3c21400e2c1c0e05698"
+      }
+     ]
+    },
+    "відмінне": {
+     "kind": "ready_palette_why",
+     "statements": [
       {
-       "code": "palette_white_from_undertone",
+       "code": "palette_base_her_family",
        "values": {
-        "role": "white"
+        "role": "base"
        },
        "recipient": "woman",
        "source": "unknown",
        "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_7413550bf4d90e91bdb429f1"
+       "key": "s_86b66059d31a54637be12e03"
       },
       {
-       "code": "palette_metal_her_word",
+       "code": "palette_accent_scheme_partner",
        "values": {
-        "role": "metal"
+        "role": "accent",
+        "scheme": "analogous"
        },
        "recipient": "woman",
        "source": "unknown",
-       "choice": "her",
+       "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_a40c17426ee5ad43f5a88db6"
+       "key": "s_badcb80216b307d2f4143c27"
+      },
+      {
+       "code": "palette_saturation_from_clarity",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_7229f3c21400e2c1c0e05698"
       }
      ]
     }
    },
    {
-    "ід": "triad-pale_blue-light_grayish_red",
+    "ід": "triad-dark_grayish_blue-light_grayish_red",
     "вибір": {
      "схема": "тріада",
-     "база": "pale_blue",
+     "база": "dark_grayish_blue",
      "гама": "приглушені",
-     "темне": "grayish_blue",
-     "акцент": "light_grayish_red",
-     "білий": "yellowish_white",
-     "метал": "gold"
+     "світле": "pale_blue",
+     "акцент": "light_grayish_red"
     },
     "кольори": [
      {
       "роль": "основа",
+      "ключ": "dark_grayish_blue",
+      "назва": "темно-сіруватий синій / блакитний",
+      "hex": "#31404b"
+     },
+     {
+      "роль": "світле",
       "ключ": "pale_blue",
       "назва": "блідий синій / блакитний",
       "hex": "#8ea3b2"
-     },
-     {
-      "роль": "темне",
-      "ключ": "grayish_blue",
-      "назва": "сіруватий синій / блакитний",
-      "hex": "#526879"
      },
      {
       "роль": "акцент",
       "ключ": "light_grayish_red",
       "назва": "світлий сірувато-червоний",
       "hex": "#b08a88"
-     },
-     {
-      "роль": "білий",
-      "ключ": "yellowish_white",
-      "назва": "жовтувато-білий (молочно-білий, айворі)",
-      "hex": "#eee8d8"
-     },
-     {
-      "роль": "метал",
-      "ключ": "gold",
-      "назва": "золото"
      }
     ],
     "чому": [
@@ -737,126 +633,87 @@
       "джерело": "model_hex"
      },
      {
-      "код": "palette_dark_from_face",
-      "роль": "темне",
-      "риса": "очі",
+      "код": "palette_light_from_face",
+      "роль": "світле",
+      "риса": "волосся",
       "джерело": "model_code"
      },
      {
-      "код": "palette_accent_muted_low_contrast",
+      "код": "palette_saturation_from_clarity",
       "роль": "акцент",
-      "риса": "контраст",
+      "риса": "ясність",
       "джерело": "model_code"
-     },
-     {
-      "код": "palette_white_from_undertone",
-      "роль": "білий",
-      "риса": "підтон",
-      "джерело": "self_report"
-     },
-     {
-      "код": "palette_metal_her_word",
-      "роль": "метал",
-      "риса": "її_слово",
-      "джерело": "self_report"
      }
     ],
     "заміни": {
      "основа": [
-      "light_blue",
-      "very_pale_blue",
-      "very_light_purplish_blue",
-      "very_pale_purplish_blue",
-      "very_light_blue",
-      "grayish_yellow_green",
-      "light_grayish_olive",
-      "pale_yellow_green",
-      "grayish_greenish_yellow",
-      "moderate_yellow_green",
-      "pale_yellow",
-      "pale_greenish_yellow",
-      "light_yellow_green"
+      "grayish_blue",
+      "grayish_olive_green",
+      "grayish_olive",
+      "moderate_olive_green",
+      "moderate_olive",
+      "light_olive",
+      "dark_blue",
+      "deep_blue",
+      "dark_grayish_olive_green",
+      "dark_grayish_olive",
+      "dark_olive_green",
+      "dark_olive"
      ],
      "акцент": [
       "light_grayish_purplish_red",
       "grayish_purplish_pink",
+      "grayish_red",
+      "grayish_purplish_red",
+      "dark_grayish_yellow",
       "grayish_pink",
       "grayish_yellowish_pink",
       "brownish_pink",
-      "grayish_red",
-      "grayish_purplish_red",
       "pale_purplish_pink",
       "pale_yellowish_pink",
-      "dark_grayish_yellow",
       "grayish_yellow",
       "grayish_greenish_yellow",
-      "dark_grayish_red",
       "pale_greenish_yellow"
      ],
-     "темне": [
-      "dark_bluish_gray",
-      "dark_gray",
-      "dark_greenish_gray",
-      "grayish_purplish_blue",
-      "dark_grayish_blue",
-      "dark_purplish_gray",
-      "dark_grayish_green",
-      "olive_gray",
-      "brownish_gray",
-      "grayish_violet",
-      "dark_reddish_gray",
-      "deep_blue",
-      "dark_blue",
-      "grayish_olive_green",
+     "світле": [
+      "bluish_gray",
+      "greenish_gray",
+      "light_olive_gray",
+      "grayish_blue",
+      "light_grayish_olive",
       "grayish_yellowish_brown",
-      "grayish_brown",
-      "dark_grayish_purple",
-      "grayish_olive",
-      "blackish_blue",
+      "dark_grayish_yellow",
+      "light_yellowish_brown",
       "grayish_reddish_purple",
-      "dark_grayish_olive_green",
-      "black",
-      "dark_grayish_yellowish_brown",
-      "bluish_black",
-      "grayish_reddish_brown",
-      "blackish_green",
-      "greenish_black",
-      "dark_grayish_olive",
-      "dark_grayish_brown",
-      "dark_grayish_red",
-      "purplish_black",
-      "dark_purplish_blue",
       "moderate_yellowish_brown",
-      "olive_black",
-      "moderate_brown",
       "grayish_purplish_red",
-      "brownish_black",
-      "reddish_black",
       "grayish_red",
-      "dark_olive_brown",
-      "dark_yellowish_brown",
-      "moderate_olive_green",
-      "dark_olive_green",
-      "deep_yellowish_brown",
-      "dark_olive",
-      "moderate_olive_brown",
-      "strong_brown",
-      "moderate_olive",
-      "dark_brown",
-      "deep_brown",
-      "strong_yellowish_brown",
       "light_olive_brown",
-      "light_olive"
-     ],
-     "білий": [
-      "white",
-      "pinkish_white",
+      "light_olive",
+      "strong_yellowish_brown",
+      "light_bluish_gray",
+      "light_gray",
+      "light_greenish_gray",
+      "very_pale_blue",
+      "light_purplish_gray",
+      "pinkish_gray",
+      "very_pale_violet",
+      "bluish_white",
+      "yellowish_gray",
       "greenish_white",
+      "very_pale_purple",
+      "white",
       "purplish_white",
-      "bluish_white"
-     ],
-     "метал": [
-      "silver"
+      "pinkish_white",
+      "yellowish_white",
+      "pale_pink",
+      "pale_yellowish_pink",
+      "pale_purplish_pink",
+      "grayish_yellow",
+      "grayish_greenish_yellow",
+      "pale_orange_yellow",
+      "pale_yellow",
+      "pale_greenish_yellow"
      ]
     },
     "повідомлення": {
@@ -879,30 +736,31 @@
        "code": "palette_accent_scheme_partner",
        "values": {
         "role": "accent",
-        "feature": "eyes"
+        "feature": "eyes",
+        "scheme": "triad"
        },
        "recipient": "woman",
        "source": "unknown",
        "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_eaa0911831ab0df29bab1298"
+       "key": "s_71c1ada396de0fa5425610a4"
       },
       {
-       "code": "palette_dark_from_face",
+       "code": "palette_light_from_face",
        "values": {
-        "role": "dark",
-        "feature": "eyes"
+        "role": "light",
+        "feature": "hair"
        },
        "recipient": "woman",
        "source": "unknown",
        "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_8f8852327ef91e52bdf11064"
+       "key": "s_b91a7dbd8522d56195785152"
       },
       {
-       "code": "palette_accent_muted_low_contrast",
+       "code": "palette_saturation_from_clarity",
        "values": {
         "role": "accent"
        },
@@ -911,37 +769,130 @@
        "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_e35c1e83b3f126e532895063"
-      },
+       "key": "s_7229f3c21400e2c1c0e05698"
+      }
+     ]
+    },
+    "відмінне": {
+     "kind": "ready_palette_why",
+     "statements": [
       {
-       "code": "palette_white_from_undertone",
+       "code": "palette_base_echoes_eyes",
        "values": {
-        "role": "white"
+        "role": "base",
+        "feature": "eyes"
        },
        "recipient": "woman",
        "source": "unknown",
        "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_7413550bf4d90e91bdb429f1"
+       "key": "s_b3b65dd78e426e55e06d7107"
       },
       {
-       "code": "palette_metal_her_word",
+       "code": "palette_accent_scheme_partner",
        "values": {
-        "role": "metal"
+        "role": "accent",
+        "feature": "eyes",
+        "scheme": "triad"
        },
        "recipient": "woman",
        "source": "unknown",
-       "choice": "her",
+       "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_a40c17426ee5ad43f5a88db6"
+       "key": "s_71c1ada396de0fa5425610a4"
+      },
+      {
+       "code": "palette_light_from_face",
+       "values": {
+        "role": "light",
+        "feature": "hair"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b91a7dbd8522d56195785152"
+      },
+      {
+       "code": "palette_saturation_from_clarity",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_7229f3c21400e2c1c0e05698"
       }
      ]
     }
    }
   ],
+  "готові_спільне": null,
   "готові_брак": null,
+  "її_білий_і_метал": {
+   "кольори": [
+    {
+     "роль": "білий",
+     "ключ": "yellowish_white",
+     "назва": "жовтувато-білий (молочно-білий, айворі)",
+     "hex": "#eee8d8"
+    },
+    {
+     "роль": "метал",
+     "ключ": "gold",
+     "назва": "золото",
+     "hex": null
+    }
+   ],
+   "чому": [
+    {
+     "код": "palette_white_from_undertone",
+     "роль": "білий",
+     "риса": "підтон",
+     "джерело": "self_report"
+    },
+    {
+     "код": "palette_metal_her_word",
+     "роль": "метал",
+     "риса": "її_слово",
+     "джерело": "self_report"
+    }
+   ],
+   "повідомлення": {
+    "kind": "ready_palette_why",
+    "statements": [
+     {
+      "code": "palette_white_from_undertone",
+      "values": {
+       "role": "white"
+      },
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_7413550bf4d90e91bdb429f1"
+     },
+     {
+      "code": "palette_metal_her_word",
+      "values": {
+       "role": "metal"
+      },
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "her",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_a40c17426ee5ad43f5a88db6"
+     }
+    ]
+   }
+  },
   "взята": null
  },
  "карі очі, темне волосся, її білий — оптичний, метал — срібло": {
@@ -953,11 +904,9 @@
      "база": "dark_gray",
      "гама": "середні",
      "сім_я_акценту": "orange",
-     "темне": "black",
-     "світле": "medium_gray",
-     "акцент": "dark_reddish_brown",
-     "білий": "white",
-     "метал": "silver"
+     "темне": "dark_blue",
+     "світле": "greenish_gray",
+     "акцент": "dark_reddish_brown"
     },
     "кольори": [
      {
@@ -968,32 +917,21 @@
      },
      {
       "роль": "темне",
-      "ключ": "black",
-      "назва": "чорний",
-      "hex": "#212121"
+      "ключ": "dark_blue",
+      "назва": "темний синій / блакитний",
+      "hex": "#042c4b"
      },
      {
       "роль": "світле",
-      "ключ": "medium_gray",
-      "назва": "середньо-сірий",
-      "hex": "#878686"
+      "ключ": "greenish_gray",
+      "назва": "зеленкувато-сірий",
+      "hex": "#7f8984"
      },
      {
       "роль": "акцент",
       "ключ": "dark_reddish_brown",
       "назва": "темний червонувато-коричневий (темний каштан)",
       "hex": "#3d1619"
-     },
-     {
-      "роль": "білий",
-      "ключ": "white",
-      "назва": "білий",
-      "hex": "#eaeae9"
-     },
-     {
-      "роль": "метал",
-      "ключ": "silver",
-      "назва": "срібло"
      }
     ],
     "чому": [
@@ -1026,39 +964,14 @@
       "роль": "акцент",
       "риса": "ясність",
       "джерело": "model_code"
-     },
-     {
-      "код": "palette_white_her_word",
-      "роль": "білий",
-      "риса": "її_слово",
-      "джерело": "self_report"
-     },
-     {
-      "код": "palette_metal_her_word",
-      "роль": "метал",
-      "риса": "її_слово",
-      "джерело": "self_report"
      }
     ],
     "заміни": {
      "основа": [
       "dark_bluish_gray",
       "dark_greenish_gray",
-      "brownish_gray",
-      "olive_gray",
       "dark_purplish_gray",
-      "dark_reddish_gray",
-      "dark_grayish_green",
-      "dark_grayish_blue",
-      "grayish_brown",
-      "grayish_olive",
-      "grayish_olive_green",
-      "moderate_brown",
-      "moderate_olive_green",
-      "moderate_olive_brown",
-      "moderate_olive",
-      "deep_yellowish_brown",
-      "strong_brown"
+      "dark_reddish_gray"
      ],
      "акцент": [
       "very_dark_red",
@@ -1067,98 +980,45 @@
       "dark_purplish_red",
       "very_dark_reddish_purple",
       "dark_reddish_purple",
-      "moderate_reddish_brown",
-      "dark_reddish_orange",
       "moderate_red",
       "moderate_purplish_red",
       "moderate_reddish_purple",
-      "light_reddish_brown",
-      "moderate_reddish_orange",
       "dark_pink",
-      "dark_yellowish_pink",
       "dark_purplish_pink",
       "light_reddish_purple",
-      "moderate_orange",
       "moderate_purplish_pink",
-      "moderate_pink",
-      "moderate_yellowish_pink",
-      "light_orange"
+      "moderate_pink"
      ],
      "темне": [
-      "bluish_black",
-      "greenish_black",
-      "olive_black",
-      "purplish_black",
-      "brownish_black",
-      "blackish_blue",
-      "reddish_black",
-      "blackish_green",
-      "dark_grayish_olive_green",
-      "dark_grayish_olive",
-      "dark_grayish_brown",
-      "dark_olive_brown",
-      "dark_blue",
-      "dark_olive",
-      "dark_purplish_blue",
-      "dark_yellowish_brown",
-      "dark_olive_green",
-      "dark_brown",
-      "very_dark_reddish_purple",
-      "very_dark_purplish_red",
-      "very_dark_red",
       "deep_blue",
-      "deep_brown"
+      "blackish_blue",
+      "dark_purplish_blue",
+      "bluish_black",
+      "black",
+      "greenish_black",
+      "blackish_green"
      ],
      "світле": [
       "bluish_gray",
+      "medium_gray",
       "purplish_gray",
-      "light_brownish_gray",
-      "greenish_gray",
       "reddish_gray",
-      "light_olive_gray",
-      "light_grayish_brown",
-      "light_grayish_olive",
-      "light_grayish_yellowish_brown",
+      "light_greenish_gray",
+      "light_bluish_gray",
       "light_gray",
       "light_purplish_gray",
-      "light_bluish_gray",
       "pinkish_gray",
-      "light_reddish_brown",
-      "light_greenish_gray",
-      "light_brown",
-      "yellowish_gray",
-      "light_yellowish_brown",
-      "dark_yellowish_pink",
-      "dark_pink",
       "light_reddish_purple",
-      "dark_purplish_pink",
-      "moderate_yellowish_pink",
-      "moderate_pink",
-      "moderate_reddish_orange",
-      "moderate_orange",
-      "moderate_purplish_pink",
-      "light_olive_brown",
-      "light_olive",
-      "pale_pink",
-      "purplish_white",
       "bluish_white",
-      "pinkish_white",
+      "greenish_white",
       "white",
-      "greenish_white",
-      "yellowish_white",
-      "pale_orange_yellow",
-      "pale_yellow",
-      "light_orange"
-     ],
-     "білий": [
       "purplish_white",
       "pinkish_white",
-      "bluish_white",
-      "greenish_white",
-      "yellowish_white"
-     ],
-     "метал": [
-      "gold"
+      "pale_pink",
+      "dark_pink",
+      "moderate_pink",
+      "dark_purplish_pink",
+      "moderate_purplish_pink"
      ]
     },
     "повідомлення": {
@@ -1227,160 +1087,10 @@
        "rank": null,
        "item_ids": [],
        "key": "s_7229f3c21400e2c1c0e05698"
-      },
-      {
-       "code": "palette_white_her_word",
-       "values": {
-        "role": "white"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "her",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_14c3277f56bdddc6cb94805d"
-      },
-      {
-       "code": "palette_metal_her_word",
-       "values": {
-        "role": "metal"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "her",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_a40c17426ee5ad43f5a88db6"
       }
      ]
-    }
-   },
-   {
-    "ід": "tonal-dark_gray",
-    "вибір": {
-     "схема": "тональна",
-     "база": "dark_gray",
-     "темне": "black",
-     "світле": "medium_gray",
-     "білий": "white",
-     "метал": "silver"
     },
-    "кольори": [
-     {
-      "роль": "основа",
-      "ключ": "dark_gray",
-      "назва": "темно-сірий (графітовий)",
-      "hex": "#545454"
-     },
-     {
-      "роль": "темне",
-      "ключ": "black",
-      "назва": "чорний",
-      "hex": "#212121"
-     },
-     {
-      "роль": "світле",
-      "ключ": "medium_gray",
-      "назва": "середньо-сірий",
-      "hex": "#878686"
-     },
-     {
-      "роль": "білий",
-      "ключ": "white",
-      "назва": "білий",
-      "hex": "#eaeae9"
-     },
-     {
-      "роль": "метал",
-      "ключ": "silver",
-      "назва": "срібло"
-     }
-    ],
-    "чому": [
-     {
-      "код": "palette_base_hair_lightness_undertone",
-      "роль": "основа",
-      "риса": "волосся",
-      "джерело": "model_code"
-     },
-     {
-      "код": "palette_dark_from_face",
-      "роль": "темне",
-      "риса": "очі",
-      "джерело": "model_code"
-     },
-     {
-      "код": "palette_light_from_face",
-      "роль": "світле",
-      "риса": "шкіра",
-      "джерело": "model_code"
-     },
-     {
-      "код": "palette_white_her_word",
-      "роль": "білий",
-      "риса": "її_слово",
-      "джерело": "self_report"
-     },
-     {
-      "код": "palette_metal_her_word",
-      "роль": "метал",
-      "риса": "її_слово",
-      "джерело": "self_report"
-     }
-    ],
-    "заміни": {
-     "основа": [
-      "dark_bluish_gray",
-      "dark_greenish_gray",
-      "brownish_gray",
-      "olive_gray",
-      "dark_purplish_gray",
-      "dark_reddish_gray",
-      "dark_grayish_green"
-     ],
-     "темне": [
-      "bluish_black",
-      "greenish_black",
-      "olive_black",
-      "purplish_black",
-      "brownish_black",
-      "blackish_blue",
-      "reddish_black",
-      "blackish_green"
-     ],
-     "світле": [
-      "bluish_gray",
-      "purplish_gray",
-      "light_brownish_gray",
-      "greenish_gray",
-      "reddish_gray",
-      "light_olive_gray",
-      "light_gray",
-      "light_purplish_gray",
-      "light_bluish_gray",
-      "pinkish_gray",
-      "light_greenish_gray",
-      "yellowish_gray",
-      "pale_pink",
-      "purplish_white",
-      "bluish_white",
-      "pinkish_white",
-      "white",
-      "greenish_white",
-      "yellowish_white"
-     ],
-     "білий": [
-      "purplish_white",
-      "pinkish_white",
-      "bluish_white",
-      "greenish_white",
-      "yellowish_white"
-     ],
-     "метал": [
-      "gold"
-     ]
-    },
-    "повідомлення": {
+    "відмінне": {
      "kind": "ready_palette_why",
      "statements": [
       {
@@ -1395,6 +1105,19 @@
        "rank": null,
        "item_ids": [],
        "key": "s_f319b40fd4fc3c93fea6e191"
+      },
+      {
+       "code": "palette_accent_echoes_eyes",
+       "values": {
+        "role": "accent",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_205c4e4d06e19e710918ac4b"
       },
       {
        "code": "palette_dark_from_face",
@@ -1423,86 +1146,142 @@
        "key": "s_b8ab652f7a364551624653aa"
       },
       {
-       "code": "palette_white_her_word",
+       "code": "palette_saturation_from_clarity",
        "values": {
-        "role": "white"
+        "role": "accent"
        },
        "recipient": "woman",
        "source": "unknown",
-       "choice": "her",
+       "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_14c3277f56bdddc6cb94805d"
-      },
-      {
-       "code": "palette_metal_her_word",
-       "values": {
-        "role": "metal"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "her",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_a40c17426ee5ad43f5a88db6"
+       "key": "s_7229f3c21400e2c1c0e05698"
       }
      ]
     }
    },
    {
-    "ід": "analogous-deep_brown-moderate_purplish_red",
+    "ід": "tonal-pale_green",
     "вибір": {
-     "схема": "аналогова",
-     "база": "deep_brown",
-     "гама": "середні",
-     "світле": "light_brown",
-     "акцент": "moderate_purplish_red",
-     "білий": "white",
-     "метал": "silver"
+     "схема": "тональна",
+     "база": "pale_green",
+     "темне": "grayish_green"
     },
     "кольори": [
      {
       "роль": "основа",
-      "ключ": "deep_brown",
-      "назва": "глибокий коричневий",
-      "hex": "#552505"
+      "ключ": "pale_green",
+      "назва": "блідий зелений",
+      "hex": "#8da69c"
      },
      {
-      "роль": "світле",
-      "ключ": "light_brown",
-      "назва": "світлий коричневий",
-      "hex": "#a97d5e"
-     },
-     {
-      "роль": "акцент",
-      "ключ": "moderate_purplish_red",
-      "назва": "помірний пурпурно-червоний (ягідний)",
-      "hex": "#aa4e6e"
-     },
-     {
-      "роль": "білий",
-      "ключ": "white",
-      "назва": "білий",
-      "hex": "#eaeae9"
-     },
-     {
-      "роль": "метал",
-      "ключ": "silver",
-      "назва": "срібло"
+      "роль": "темне",
+      "ключ": "grayish_green",
+      "назва": "сіруватий зелений",
+      "hex": "#5c716a"
      }
     ],
     "чому": [
      {
-      "код": "palette_base_echoes_eyes",
+      "код": "palette_base_her_family",
       "роль": "основа",
-      "риса": "очі",
-      "джерело": "model_hex"
+      "риса": "ясність",
+      "джерело": "model_code"
+     }
+    ],
+    "заміни": {
+     "основа": [
+      "light_green",
+      "light_yellowish_green",
+      "brilliant_green"
+     ],
+     "темне": [
+      "moderate_green",
+      "dark_yellowish_green",
+      "strong_green",
+      "dark_green",
+      "deep_green",
+      "very_dark_yellowish_green",
+      "very_deep_yellowish_green",
+      "very_dark_green"
+     ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_her_family",
+       "values": {
+        "role": "base"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_86b66059d31a54637be12e03"
+      }
+     ]
+    },
+    "відмінне": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_her_family",
+       "values": {
+        "role": "base"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_86b66059d31a54637be12e03"
+      }
+     ]
+    }
+   },
+   {
+    "ід": "analogous-dark_blue-moderate_violet",
+    "вибір": {
+     "схема": "аналогова",
+     "база": "dark_blue",
+     "гама": "середні",
+     "світле": "light_blue",
+     "акцент": "moderate_violet"
+    },
+    "кольори": [
+     {
+      "роль": "основа",
+      "ключ": "dark_blue",
+      "назва": "темний синій / блакитний",
+      "hex": "#042c4b"
+     },
+     {
+      "роль": "світле",
+      "ключ": "light_blue",
+      "назва": "світлий синій / блакитний",
+      "hex": "#72a5d2"
+     },
+     {
+      "роль": "акцент",
+      "ключ": "moderate_violet",
+      "назва": "помірний фіолетовий",
+      "hex": "#5c4a81"
+     }
+    ],
+    "чому": [
+     {
+      "код": "palette_base_her_family",
+      "роль": "основа",
+      "риса": "ясність",
+      "джерело": "model_code"
      },
      {
       "код": "palette_accent_scheme_partner",
       "роль": "акцент",
-      "риса": "очі",
-      "джерело": "model_hex"
+      "риса": "ясність",
+      "джерело": "model_code"
      },
      {
       "код": "palette_light_from_face",
@@ -1515,147 +1294,565 @@
       "роль": "акцент",
       "риса": "ясність",
       "джерело": "model_code"
-     },
-     {
-      "код": "palette_white_her_word",
-      "роль": "білий",
-      "риса": "її_слово",
-      "джерело": "self_report"
-     },
-     {
-      "код": "palette_metal_her_word",
-      "роль": "метал",
-      "риса": "її_слово",
-      "джерело": "self_report"
      }
     ],
     "заміни": {
      "основа": [
-      "blackish_purple",
-      "dark_purple",
-      "very_dark_purple",
-      "grayish_violet",
-      "dark_violet",
-      "very_deep_purple",
-      "deep_purple",
-      "deep_purplish_blue",
-      "deep_violet"
+      "deep_blue"
      ],
      "акцент": [
-      "moderate_red",
-      "dark_purplish_pink",
-      "dark_pink",
-      "dark_yellowish_pink",
-      "moderate_purplish_pink",
-      "moderate_pink",
-      "moderate_yellowish_pink",
-      "dark_orange_yellow",
-      "moderate_orange_yellow",
-      "dark_yellow",
-      "moderate_yellow",
-      "dark_greenish_yellow",
-      "moderate_greenish_yellow"
+      "moderate_purple",
+      "moderate_reddish_purple",
+      "light_violet",
+      "light_reddish_purple",
+      "light_purple"
      ],
      "світле": [
-      "light_reddish_brown",
-      "light_grayish_brown",
-      "light_yellowish_brown",
-      "moderate_yellowish_brown",
-      "moderate_orange",
-      "light_grayish_yellowish_brown",
-      "dark_orange_yellow",
-      "moderate_reddish_orange",
-      "dark_yellowish_pink",
-      "grayish_yellowish_brown",
-      "light_brownish_gray",
-      "reddish_gray",
-      "moderate_yellowish_pink",
-      "dark_yellow",
-      "dark_pink",
-      "light_olive_brown",
-      "strong_yellowish_brown",
-      "light_olive_gray",
-      "light_grayish_olive",
-      "moderate_orange_yellow",
-      "medium_gray",
-      "purplish_gray",
-      "moderate_pink",
-      "dark_reddish_orange",
-      "moderate_brown",
-      "light_orange",
-      "moderate_yellow",
-      "moderate_red",
-      "grayish_brown",
-      "strong_brown",
-      "light_olive",
-      "dark_greenish_yellow",
-      "pinkish_gray",
-      "yellowish_gray",
-      "moderate_olive_brown",
-      "dark_purplish_pink",
-      "moderate_reddish_brown",
-      "bluish_gray",
-      "greenish_gray",
-      "brownish_gray",
-      "light_gray",
-      "dark_reddish_gray",
-      "light_purplish_gray",
-      "pale_orange_yellow",
-      "grayish_olive",
-      "moderate_greenish_yellow",
-      "olive_gray",
-      "moderate_olive",
-      "moderate_purplish_pink",
-      "dark_gray",
-      "light_reddish_purple",
-      "dark_purplish_gray",
+      "light_purplish_blue",
       "light_bluish_gray",
-      "pale_pink",
+      "bluish_gray",
+      "light_violet",
+      "light_gray",
+      "medium_gray",
       "light_greenish_gray",
-      "pale_yellow",
-      "grayish_olive_green",
-      "moderate_reddish_purple",
-      "dark_greenish_gray",
-      "dark_bluish_gray",
-      "yellowish_white",
-      "pinkish_white",
-      "moderate_olive_green",
+      "greenish_gray",
+      "light_purplish_gray",
+      "moderate_blue",
+      "purplish_gray",
+      "bluish_white",
+      "pinkish_gray",
+      "reddish_gray",
+      "light_purple",
+      "white",
+      "greenish_white",
       "purplish_white",
+      "pinkish_white",
+      "pale_pink",
+      "light_reddish_purple",
+      "dark_bluish_gray",
+      "dark_gray",
+      "dark_greenish_gray",
+      "dark_purplish_gray",
+      "dark_reddish_gray"
+     ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_her_family",
+       "values": {
+        "role": "base"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_86b66059d31a54637be12e03"
+      },
+      {
+       "code": "palette_accent_scheme_partner",
+       "values": {
+        "role": "accent",
+        "scheme": "analogous"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_badcb80216b307d2f4143c27"
+      },
+      {
+       "code": "palette_light_from_face",
+       "values": {
+        "role": "light",
+        "feature": "skin"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b8ab652f7a364551624653aa"
+      },
+      {
+       "code": "palette_saturation_from_clarity",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_7229f3c21400e2c1c0e05698"
+      }
+     ]
+    },
+    "відмінне": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_her_family",
+       "values": {
+        "role": "base"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_86b66059d31a54637be12e03"
+      },
+      {
+       "code": "palette_accent_scheme_partner",
+       "values": {
+        "role": "accent",
+        "scheme": "analogous"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_badcb80216b307d2f4143c27"
+      },
+      {
+       "code": "palette_light_from_face",
+       "values": {
+        "role": "light",
+        "feature": "skin"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b8ab652f7a364551624653aa"
+      },
+      {
+       "code": "palette_saturation_from_clarity",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_7229f3c21400e2c1c0e05698"
+      }
+     ]
+    }
+   },
+   {
+    "ід": "muted_complementary-dark_purplish_red-grayish_green",
+    "вибір": {
+     "схема": "приглушена_комплементарна",
+     "база": "dark_purplish_red",
+     "гама": "приглушені",
+     "темне": "blackish_red",
+     "світле": "light_grayish_purplish_red",
+     "акцент": "grayish_green"
+    },
+    "кольори": [
+     {
+      "роль": "основа",
+      "ключ": "dark_purplish_red",
+      "назва": "темний пурпурно-червоний (винний)",
+      "hex": "#692b46"
+     },
+     {
+      "роль": "темне",
+      "ключ": "blackish_red",
+      "назва": "чорнуватий червоний",
+      "hex": "#2c191e"
+     },
+     {
+      "роль": "світле",
+      "ключ": "light_grayish_purplish_red",
+      "назва": "світлий сіруватий пурпурно-червоний",
+      "hex": "#b08992"
+     },
+     {
+      "роль": "акцент",
+      "ключ": "grayish_green",
+      "назва": "сіруватий зелений",
+      "hex": "#5c716a"
+     }
+    ],
+    "чому": [
+     {
+      "код": "palette_base_her_family",
+      "роль": "основа",
+      "риса": "ясність",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_accent_scheme_partner",
+      "роль": "акцент",
+      "риса": "ясність",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_dark_from_face",
+      "роль": "темне",
+      "риса": "очі",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_light_from_face",
+      "роль": "світле",
+      "риса": "шкіра",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_accent_muted_opposite",
+      "роль": "акцент",
+      "риса": "основа",
+      "джерело": "code"
+     }
+    ],
+    "заміни": {
+     "основа": [
+      "deep_purplish_red",
+      "dark_red",
+      "dark_grayish_red",
+      "deep_red",
+      "grayish_purplish_red",
+      "moderate_purplish_red",
+      "strong_purplish_red",
+      "grayish_red",
+      "moderate_red"
+     ],
+     "акцент": [
+      "pale_green"
+     ],
+     "темне": [
+      "reddish_black",
+      "purplish_black",
+      "black",
+      "bluish_black",
+      "dark_purplish_blue",
+      "greenish_black",
+      "blackish_blue",
+      "blackish_green"
+     ],
+     "світле": [
+      "light_grayish_red",
+      "pale_reddish_purple",
+      "grayish_purplish_pink",
+      "reddish_gray",
+      "grayish_pink",
+      "purplish_gray",
+      "grayish_purplish_red",
+      "grayish_reddish_purple",
+      "grayish_red",
+      "pinkish_gray",
+      "light_purplish_gray",
+      "light_gray",
+      "pale_pink",
+      "light_bluish_gray",
+      "purplish_white",
+      "pinkish_white",
+      "white",
+      "light_greenish_gray",
+      "bluish_white",
+      "pale_green",
+      "greenish_white"
+     ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_her_family",
+       "values": {
+        "role": "base"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_86b66059d31a54637be12e03"
+      },
+      {
+       "code": "palette_accent_scheme_partner",
+       "values": {
+        "role": "accent",
+        "scheme": "muted_complementary"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_8b917c79d1e8df126f87ee4f"
+      },
+      {
+       "code": "palette_dark_from_face",
+       "values": {
+        "role": "dark",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_8f8852327ef91e52bdf11064"
+      },
+      {
+       "code": "palette_light_from_face",
+       "values": {
+        "role": "light",
+        "feature": "skin"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b8ab652f7a364551624653aa"
+      },
+      {
+       "code": "palette_accent_muted_opposite",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_9dbef668e22bdc4adde0efff"
+      }
+     ]
+    },
+    "відмінне": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_her_family",
+       "values": {
+        "role": "base"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_86b66059d31a54637be12e03"
+      },
+      {
+       "code": "palette_accent_scheme_partner",
+       "values": {
+        "role": "accent",
+        "scheme": "muted_complementary"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_8b917c79d1e8df126f87ee4f"
+      },
+      {
+       "code": "palette_dark_from_face",
+       "values": {
+        "role": "dark",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_8f8852327ef91e52bdf11064"
+      },
+      {
+       "code": "palette_light_from_face",
+       "values": {
+        "role": "light",
+        "feature": "skin"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b8ab652f7a364551624653aa"
+      },
+      {
+       "code": "palette_accent_muted_opposite",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_9dbef668e22bdc4adde0efff"
+      }
+     ]
+    }
+   },
+   {
+    "ід": "triad-dark_purplish_pink-dark_grayish_yellow",
+    "вибір": {
+     "схема": "тріада",
+     "база": "dark_purplish_pink",
+     "гама": "приглушені",
+     "темне": "dark_grayish_reddish_brown",
+     "світле": "light_purplish_gray",
+     "акцент": "dark_grayish_yellow"
+    },
+    "кольори": [
+     {
+      "роль": "основа",
+      "ключ": "dark_purplish_pink",
+      "назва": "темний пурпурно-рожевий",
+      "hex": "#c57f95"
+     },
+     {
+      "роль": "темне",
+      "ключ": "dark_grayish_reddish_brown",
+      "назва": "темно-сіруватий червонувато-коричневий",
+      "hex": "#412b29"
+     },
+     {
+      "роль": "світле",
+      "ключ": "light_purplish_gray",
+      "назва": "світлий бузково-сірий",
+      "hex": "#beb9bd"
+     },
+     {
+      "роль": "акцент",
+      "ключ": "dark_grayish_yellow",
+      "назва": "темно-сіруватий жовтий",
+      "hex": "#a59260"
+     }
+    ],
+    "чому": [
+     {
+      "код": "palette_base_her_family",
+      "роль": "основа",
+      "риса": "ясність",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_accent_scheme_partner",
+      "роль": "акцент",
+      "риса": "ясність",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_dark_from_face",
+      "роль": "темне",
+      "риса": "очі",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_accent_muted_opposite",
+      "роль": "акцент",
+      "риса": "основа",
+      "джерело": "code"
+     }
+    ],
+    "заміни": {
+     "основа": [
+      "dark_pink",
+      "light_grayish_purplish_red",
+      "deep_purplish_pink",
+      "deep_pink",
+      "light_grayish_red",
+      "grayish_purplish_red",
+      "moderate_purplish_red",
+      "grayish_red",
+      "strong_purplish_red",
+      "moderate_red",
+      "grayish_blue",
+      "moderate_blue",
+      "strong_blue"
+     ],
+     "акцент": [
+      "grayish_yellow",
+      "grayish_greenish_yellow"
+     ],
+     "темне": [
+      "dark_grayish_red",
+      "blackish_red",
+      "reddish_black",
+      "dark_grayish_purple",
+      "purplish_black",
+      "dark_reddish_gray",
+      "black",
+      "dark_purplish_gray",
+      "bluish_black",
+      "dark_gray",
+      "greenish_black",
+      "dark_purplish_blue",
+      "blackish_blue",
+      "dark_bluish_gray",
+      "dark_grayish_blue",
+      "blackish_green",
+      "dark_greenish_gray",
+      "grayish_red",
+      "grayish_purplish_red",
+      "grayish_reddish_purple",
+      "dark_grayish_green",
+      "dark_blue",
+      "deep_blue"
+     ],
+     "світле": [
+      "pinkish_gray",
+      "light_gray",
+      "light_bluish_gray",
+      "purplish_white",
+      "light_greenish_gray",
+      "pale_pink",
+      "pinkish_white",
       "white",
       "bluish_white",
       "greenish_white"
-     ],
-     "білий": [
-      "purplish_white",
-      "pinkish_white",
-      "bluish_white",
-      "greenish_white",
-      "yellowish_white"
-     ],
-     "метал": [
-      "gold"
      ]
     },
     "повідомлення": {
      "kind": "ready_palette_why",
      "statements": [
       {
-       "code": "palette_base_echoes_eyes",
+       "code": "palette_base_her_family",
        "values": {
-        "role": "base",
-        "feature": "eyes"
+        "role": "base"
        },
        "recipient": "woman",
        "source": "unknown",
        "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_b3b65dd78e426e55e06d7107"
+       "key": "s_86b66059d31a54637be12e03"
       },
       {
        "code": "palette_accent_scheme_partner",
        "values": {
         "role": "accent",
+        "scheme": "triad"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_124f75a667476ac62e4a0fb1"
+      },
+      {
+       "code": "palette_dark_from_face",
+       "values": {
+        "role": "dark",
         "feature": "eyes"
        },
        "recipient": "woman",
@@ -1663,23 +1860,10 @@
        "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_eaa0911831ab0df29bab1298"
+       "key": "s_8f8852327ef91e52bdf11064"
       },
       {
-       "code": "palette_light_from_face",
-       "values": {
-        "role": "light",
-        "feature": "skin"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "unknown",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_b8ab652f7a364551624653aa"
-      },
-      {
-       "code": "palette_saturation_from_clarity",
+       "code": "palette_accent_muted_opposite",
        "values": {
         "role": "accent"
        },
@@ -1688,225 +1872,42 @@
        "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_7229f3c21400e2c1c0e05698"
-      },
-      {
-       "code": "palette_white_her_word",
-       "values": {
-        "role": "white"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "her",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_14c3277f56bdddc6cb94805d"
-      },
-      {
-       "code": "palette_metal_her_word",
-       "values": {
-        "role": "metal"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "her",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_a40c17426ee5ad43f5a88db6"
+       "key": "s_9dbef668e22bdc4adde0efff"
       }
      ]
-    }
-   },
-   {
-    "ід": "muted_complementary-deep_brown-very_dark_bluish_green",
-    "вибір": {
-     "схема": "приглушена_комплементарна",
-     "база": "deep_brown",
-     "гама": "середні",
-     "світле": "light_brown",
-     "акцент": "very_dark_bluish_green",
-     "білий": "white",
-     "метал": "silver"
     },
-    "кольори": [
-     {
-      "роль": "основа",
-      "ключ": "deep_brown",
-      "назва": "глибокий коричневий",
-      "hex": "#552505"
-     },
-     {
-      "роль": "світле",
-      "ключ": "light_brown",
-      "назва": "світлий коричневий",
-      "hex": "#a97d5e"
-     },
-     {
-      "роль": "акцент",
-      "ключ": "very_dark_bluish_green",
-      "назва": "дуже темний синювато-зелений",
-      "hex": "#002b2b"
-     },
-     {
-      "роль": "білий",
-      "ключ": "white",
-      "назва": "білий",
-      "hex": "#eaeae9"
-     },
-     {
-      "роль": "метал",
-      "ключ": "silver",
-      "назва": "срібло"
-     }
-    ],
-    "чому": [
-     {
-      "код": "palette_base_echoes_eyes",
-      "роль": "основа",
-      "риса": "очі",
-      "джерело": "model_hex"
-     },
-     {
-      "код": "palette_accent_scheme_partner",
-      "роль": "акцент",
-      "риса": "очі",
-      "джерело": "model_hex"
-     },
-     {
-      "код": "palette_light_from_face",
-      "роль": "світле",
-      "риса": "шкіра",
-      "джерело": "model_code"
-     },
-     {
-      "код": "palette_saturation_from_clarity",
-      "роль": "акцент",
-      "риса": "ясність",
-      "джерело": "model_code"
-     },
-     {
-      "код": "palette_white_her_word",
-      "роль": "білий",
-      "риса": "її_слово",
-      "джерело": "self_report"
-     },
-     {
-      "код": "palette_metal_her_word",
-      "роль": "метал",
-      "риса": "її_слово",
-      "джерело": "self_report"
-     }
-    ],
-    "заміни": {
-     "основа": [
-      "dark_brown",
-      "moderate_brown",
-      "strong_brown",
-      "dark_grayish_brown",
-      "grayish_brown"
-     ],
-     "акцент": [
-      "dark_bluish_green",
-      "very_dark_greenish_blue",
-      "dark_greenish_blue",
-      "moderate_bluish_green",
-      "moderate_greenish_blue",
-      "light_bluish_green",
-      "light_greenish_blue",
-      "very_light_greenish_blue"
-     ],
-     "світле": [
-      "light_reddish_brown",
-      "light_grayish_brown",
-      "light_yellowish_brown",
-      "moderate_yellowish_brown",
-      "moderate_orange",
-      "light_grayish_yellowish_brown",
-      "moderate_reddish_orange",
-      "dark_yellowish_pink",
-      "grayish_yellowish_brown",
-      "light_brownish_gray",
-      "reddish_gray",
-      "moderate_yellowish_pink",
-      "light_olive_brown",
-      "strong_yellowish_brown",
-      "light_olive_gray",
-      "light_grayish_olive",
-      "medium_gray",
-      "purplish_gray",
-      "dark_reddish_orange",
-      "moderate_brown",
-      "light_orange",
-      "grayish_brown",
-      "strong_brown",
-      "light_olive",
-      "pinkish_gray",
-      "yellowish_gray",
-      "moderate_olive_brown",
-      "moderate_reddish_brown",
-      "bluish_gray",
-      "greenish_gray",
-      "brownish_gray",
-      "light_gray",
-      "dark_reddish_gray",
-      "light_purplish_gray",
-      "pale_orange_yellow",
-      "grayish_olive",
-      "olive_gray",
-      "moderate_olive",
-      "dark_gray",
-      "dark_purplish_gray",
-      "light_bluish_gray",
-      "pale_pink",
-      "light_greenish_gray",
-      "pale_yellow",
-      "grayish_olive_green",
-      "dark_greenish_gray",
-      "dark_bluish_gray",
-      "yellowish_white",
-      "pinkish_white",
-      "moderate_olive_green",
-      "purplish_white",
-      "white",
-      "bluish_white",
-      "light_greenish_blue",
-      "greenish_white",
-      "light_bluish_green",
-      "moderate_greenish_blue",
-      "moderate_bluish_green",
-      "very_light_greenish_blue"
-     ],
-     "білий": [
-      "purplish_white",
-      "pinkish_white",
-      "bluish_white",
-      "greenish_white",
-      "yellowish_white"
-     ],
-     "метал": [
-      "gold"
-     ]
-    },
-    "повідомлення": {
+    "відмінне": {
      "kind": "ready_palette_why",
      "statements": [
       {
-       "code": "palette_base_echoes_eyes",
+       "code": "palette_base_her_family",
        "values": {
-        "role": "base",
-        "feature": "eyes"
+        "role": "base"
        },
        "recipient": "woman",
        "source": "unknown",
        "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_b3b65dd78e426e55e06d7107"
+       "key": "s_86b66059d31a54637be12e03"
       },
       {
        "code": "palette_accent_scheme_partner",
        "values": {
         "role": "accent",
+        "scheme": "triad"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_124f75a667476ac62e4a0fb1"
+      },
+      {
+       "code": "palette_dark_from_face",
+       "values": {
+        "role": "dark",
         "feature": "eyes"
        },
        "recipient": "woman",
@@ -1914,23 +1915,10 @@
        "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_eaa0911831ab0df29bab1298"
+       "key": "s_8f8852327ef91e52bdf11064"
       },
       {
-       "code": "palette_light_from_face",
-       "values": {
-        "role": "light",
-        "feature": "skin"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "unknown",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_b8ab652f7a364551624653aa"
-      },
-      {
-       "code": "palette_saturation_from_clarity",
+       "code": "palette_accent_muted_opposite",
        "values": {
         "role": "accent"
        },
@@ -1939,313 +1927,73 @@
        "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_7229f3c21400e2c1c0e05698"
-      },
-      {
-       "code": "palette_white_her_word",
-       "values": {
-        "role": "white"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "her",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_14c3277f56bdddc6cb94805d"
-      },
-      {
-       "code": "palette_metal_her_word",
-       "values": {
-        "role": "metal"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "her",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_a40c17426ee5ad43f5a88db6"
-      }
-     ]
-    }
-   },
-   {
-    "ід": "triad-deep_brown-very_dark_yellowish_green",
-    "вибір": {
-     "схема": "тріада",
-     "база": "deep_brown",
-     "гама": "середні",
-     "світле": "light_brown",
-     "акцент": "very_dark_yellowish_green",
-     "білий": "white",
-     "метал": "silver"
-    },
-    "кольори": [
-     {
-      "роль": "основа",
-      "ключ": "deep_brown",
-      "назва": "глибокий коричневий",
-      "hex": "#552505"
-     },
-     {
-      "роль": "світле",
-      "ключ": "light_brown",
-      "назва": "світлий коричневий",
-      "hex": "#a97d5e"
-     },
-     {
-      "роль": "акцент",
-      "ключ": "very_dark_yellowish_green",
-      "назва": "дуже темний жовтувато-зелений",
-      "hex": "#002f11"
-     },
-     {
-      "роль": "білий",
-      "ключ": "white",
-      "назва": "білий",
-      "hex": "#eaeae9"
-     },
-     {
-      "роль": "метал",
-      "ключ": "silver",
-      "назва": "срібло"
-     }
-    ],
-    "чому": [
-     {
-      "код": "palette_base_echoes_eyes",
-      "роль": "основа",
-      "риса": "очі",
-      "джерело": "model_hex"
-     },
-     {
-      "код": "palette_accent_scheme_partner",
-      "роль": "акцент",
-      "риса": "очі",
-      "джерело": "model_hex"
-     },
-     {
-      "код": "palette_light_from_face",
-      "роль": "світле",
-      "риса": "шкіра",
-      "джерело": "model_code"
-     },
-     {
-      "код": "palette_saturation_from_clarity",
-      "роль": "акцент",
-      "риса": "ясність",
-      "джерело": "model_code"
-     },
-     {
-      "код": "palette_white_her_word",
-      "роль": "білий",
-      "риса": "її_слово",
-      "джерело": "self_report"
-     },
-     {
-      "код": "palette_metal_her_word",
-      "роль": "метал",
-      "риса": "її_слово",
-      "джерело": "self_report"
-     }
-    ],
-    "заміни": {
-     "основа": [
-      "dark_brown",
-      "moderate_brown",
-      "strong_brown",
-      "dark_grayish_brown",
-      "grayish_brown",
-      "dark_grayish_purple",
-      "blackish_purple",
-      "grayish_violet",
-      "dark_purplish_blue",
-      "grayish_purplish_blue"
-     ],
-     "акцент": [
-      "very_dark_green",
-      "dark_green",
-      "dark_yellowish_green",
-      "moderate_green",
-      "moderate_yellowish_green",
-      "moderate_purplish_blue",
-      "moderate_blue",
-      "moderate_yellow_green",
-      "light_green",
-      "light_purplish_blue",
-      "light_blue",
-      "light_yellowish_green",
-      "very_light_purplish_blue",
-      "light_yellow_green",
-      "very_light_blue"
-     ],
-     "світле": [
-      "light_reddish_brown",
-      "light_grayish_brown",
-      "light_yellowish_brown",
-      "moderate_yellowish_brown",
-      "moderate_orange",
-      "light_grayish_yellowish_brown",
-      "moderate_reddish_orange",
-      "dark_yellowish_pink",
-      "grayish_yellowish_brown",
-      "light_brownish_gray",
-      "reddish_gray",
-      "moderate_yellowish_pink",
-      "light_olive_brown",
-      "strong_yellowish_brown",
-      "light_olive_gray",
-      "light_grayish_olive",
-      "medium_gray",
-      "purplish_gray",
-      "dark_reddish_orange",
-      "moderate_brown",
-      "light_orange",
-      "grayish_brown",
-      "strong_brown",
-      "light_olive",
-      "pinkish_gray",
-      "yellowish_gray",
-      "moderate_olive_brown",
-      "moderate_reddish_brown",
-      "bluish_gray",
-      "greenish_gray",
-      "brownish_gray",
-      "light_gray",
-      "dark_reddish_gray",
-      "light_purplish_gray",
-      "pale_orange_yellow",
-      "moderate_yellow_green",
-      "grayish_olive",
-      "olive_gray",
-      "moderate_olive",
-      "dark_gray",
-      "dark_purplish_gray",
-      "light_bluish_gray",
-      "pale_pink",
-      "light_greenish_gray",
-      "pale_yellow",
-      "grayish_olive_green",
-      "dark_greenish_gray",
-      "dark_bluish_gray",
-      "moderate_yellowish_green",
-      "yellowish_white",
-      "pinkish_white",
-      "light_purple",
-      "moderate_olive_green",
-      "purplish_white",
-      "light_violet",
-      "light_purplish_blue",
-      "white",
-      "light_yellow_green",
-      "bluish_white",
-      "light_green",
-      "light_yellowish_green",
-      "moderate_green",
-      "greenish_white",
-      "very_light_purple",
-      "light_blue",
-      "very_light_purplish_blue",
-      "dark_yellowish_green",
-      "very_light_violet",
-      "moderate_blue",
-      "moderate_violet",
-      "moderate_purplish_blue",
-      "very_light_blue"
-     ],
-     "білий": [
-      "purplish_white",
-      "pinkish_white",
-      "bluish_white",
-      "greenish_white",
-      "yellowish_white"
-     ],
-     "метал": [
-      "gold"
-     ]
-    },
-    "повідомлення": {
-     "kind": "ready_palette_why",
-     "statements": [
-      {
-       "code": "palette_base_echoes_eyes",
-       "values": {
-        "role": "base",
-        "feature": "eyes"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "unknown",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_b3b65dd78e426e55e06d7107"
-      },
-      {
-       "code": "palette_accent_scheme_partner",
-       "values": {
-        "role": "accent",
-        "feature": "eyes"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "unknown",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_eaa0911831ab0df29bab1298"
-      },
-      {
-       "code": "palette_light_from_face",
-       "values": {
-        "role": "light",
-        "feature": "skin"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "unknown",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_b8ab652f7a364551624653aa"
-      },
-      {
-       "code": "palette_saturation_from_clarity",
-       "values": {
-        "role": "accent"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "unknown",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_7229f3c21400e2c1c0e05698"
-      },
-      {
-       "code": "palette_white_her_word",
-       "values": {
-        "role": "white"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "her",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_14c3277f56bdddc6cb94805d"
-      },
-      {
-       "code": "palette_metal_her_word",
-       "values": {
-        "role": "metal"
-       },
-       "recipient": "woman",
-       "source": "unknown",
-       "choice": "her",
-       "rank": null,
-       "item_ids": [],
-       "key": "s_a40c17426ee5ad43f5a88db6"
+       "key": "s_9dbef668e22bdc4adde0efff"
       }
      ]
     }
    }
   ],
+  "готові_спільне": null,
   "готові_брак": null,
+  "її_білий_і_метал": {
+   "кольори": [
+    {
+     "роль": "білий",
+     "ключ": "white",
+     "назва": "білий",
+     "hex": "#eaeae9"
+    },
+    {
+     "роль": "метал",
+     "ключ": "silver",
+     "назва": "срібло",
+     "hex": null
+    }
+   ],
+   "чому": [
+    {
+     "код": "palette_white_her_word",
+     "роль": "білий",
+     "риса": "її_слово",
+     "джерело": "self_report"
+    },
+    {
+     "код": "palette_metal_her_word",
+     "роль": "метал",
+     "риса": "її_слово",
+     "джерело": "self_report"
+    }
+   ],
+   "повідомлення": {
+    "kind": "ready_palette_why",
+    "statements": [
+     {
+      "code": "palette_white_her_word",
+      "values": {
+       "role": "white"
+      },
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "her",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_14c3277f56bdddc6cb94805d"
+     },
+     {
+      "code": "palette_metal_her_word",
+      "values": {
+       "role": "metal"
+      },
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "her",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_a40c17426ee5ad43f5a88db6"
+     }
+    ]
+   }
+  },
   "взята": {
    "ід": "neutrals_plus_accent-dark_gray-very_dark_red",
    "вибір": {
@@ -2253,11 +2001,9 @@
     "база": "dark_gray",
     "гама": "середні",
     "сім_я_акценту": "red",
-    "темне": "black",
-    "світле": "medium_gray",
-    "акцент": "very_dark_red",
-    "білий": "white",
-    "метал": "silver"
+    "темне": "dark_blue",
+    "світле": "greenish_gray",
+    "акцент": "very_dark_red"
    },
    "кольори": [
     {
@@ -2268,32 +2014,21 @@
     },
     {
      "роль": "темне",
-     "ключ": "black",
-     "назва": "чорний",
-     "hex": "#212121"
+     "ключ": "dark_blue",
+     "назва": "темний синій / блакитний",
+     "hex": "#042c4b"
     },
     {
      "роль": "світле",
-     "ключ": "medium_gray",
-     "назва": "середньо-сірий",
-     "hex": "#878686"
+     "ключ": "greenish_gray",
+     "назва": "зеленкувато-сірий",
+     "hex": "#7f8984"
     },
     {
      "роль": "акцент",
      "ключ": "very_dark_red",
      "назва": "дуже темний червоний",
      "hex": "#3f0d21"
-    },
-    {
-     "роль": "білий",
-     "ключ": "white",
-     "назва": "білий",
-     "hex": "#eaeae9"
-    },
-    {
-     "роль": "метал",
-     "ключ": "silver",
-     "назва": "срібло"
     }
    ],
    "чому": [
@@ -2320,103 +2055,46 @@
      "роль": "акцент",
      "риса": "ясність",
      "джерело": "model_code"
-    },
-    {
-     "код": "palette_white_her_word",
-     "роль": "білий",
-     "риса": "її_слово",
-     "джерело": "self_report"
-    },
-    {
-     "код": "palette_metal_her_word",
-     "роль": "метал",
-     "риса": "її_слово",
-     "джерело": "self_report"
     }
    ],
    "заміни": {
     "основа": [
      "dark_bluish_gray",
      "dark_greenish_gray",
-     "brownish_gray",
-     "olive_gray",
      "dark_purplish_gray",
-     "dark_reddish_gray",
-     "dark_grayish_green",
-     "dark_grayish_blue",
-     "grayish_brown",
-     "grayish_olive",
-     "grayish_olive_green",
-     "moderate_brown",
-     "moderate_olive_green",
-     "moderate_olive_brown",
-     "moderate_olive",
-     "deep_yellowish_brown",
-     "strong_brown"
+     "dark_reddish_gray"
     ],
     "темне": [
-     "bluish_black",
-     "greenish_black",
-     "olive_black",
-     "purplish_black",
-     "brownish_black",
-     "blackish_blue",
-     "reddish_black",
-     "blackish_green",
-     "dark_grayish_olive_green",
-     "dark_grayish_olive",
-     "dark_grayish_brown",
-     "dark_olive_brown",
-     "dark_blue",
-     "dark_olive",
-     "dark_purplish_blue",
-     "dark_yellowish_brown",
-     "dark_olive_green",
-     "dark_brown",
-     "dark_reddish_brown",
-     "very_dark_reddish_purple",
-     "very_dark_purplish_red",
      "deep_blue",
-     "deep_brown"
+     "blackish_blue",
+     "dark_purplish_blue",
+     "bluish_black",
+     "black",
+     "purplish_black",
+     "greenish_black",
+     "blackish_green"
     ],
     "світле": [
      "bluish_gray",
+     "medium_gray",
      "purplish_gray",
-     "light_brownish_gray",
-     "greenish_gray",
      "reddish_gray",
-     "light_olive_gray",
-     "light_grayish_brown",
-     "light_grayish_olive",
-     "light_grayish_yellowish_brown",
+     "light_greenish_gray",
+     "light_bluish_gray",
      "light_gray",
      "light_purplish_gray",
-     "light_bluish_gray",
      "pinkish_gray",
-     "light_reddish_brown",
-     "light_greenish_gray",
-     "light_brown",
-     "yellowish_gray",
-     "light_yellowish_brown",
-     "dark_yellowish_pink",
-     "dark_pink",
      "light_reddish_purple",
-     "dark_purplish_pink",
-     "moderate_yellowish_pink",
-     "moderate_pink",
-     "moderate_reddish_orange",
-     "moderate_purplish_pink",
-     "light_olive_brown",
-     "light_olive",
-     "pale_pink",
-     "purplish_white",
      "bluish_white",
-     "pinkish_white",
-     "white",
      "greenish_white",
-     "yellowish_white",
-     "pale_orange_yellow",
-     "pale_yellow"
+     "white",
+     "purplish_white",
+     "pinkish_white",
+     "pale_pink",
+     "dark_pink",
+     "moderate_pink",
+     "dark_purplish_pink",
+     "moderate_purplish_pink"
     ],
     "акцент": [
      "very_dark_purplish_red",
@@ -2425,30 +2103,14 @@
      "dark_purplish_red",
      "dark_reddish_purple",
      "dark_red",
-     "moderate_reddish_brown",
      "moderate_purplish_red",
      "moderate_reddish_purple",
-     "dark_reddish_orange",
      "moderate_red",
-     "light_reddish_brown",
-     "moderate_reddish_orange",
      "dark_purplish_pink",
      "dark_pink",
      "light_reddish_purple",
-     "dark_yellowish_pink",
      "moderate_purplish_pink",
-     "moderate_pink",
-     "moderate_yellowish_pink"
-    ],
-    "білий": [
-     "purplish_white",
-     "pinkish_white",
-     "bluish_white",
-     "greenish_white",
-     "yellowish_white"
-    ],
-    "метал": [
-     "gold"
+     "moderate_pink"
     ]
    },
    "повідомлення": {
@@ -2504,30 +2166,62 @@
       "rank": null,
       "item_ids": [],
       "key": "s_7229f3c21400e2c1c0e05698"
-     },
+     }
+    ]
+   },
+   "відмінне": {
+    "kind": "ready_palette_why",
+    "statements": [
      {
-      "code": "palette_white_her_word",
+      "code": "palette_base_hair_lightness_undertone",
       "values": {
-       "role": "white"
+       "role": "base",
+       "feature": "hair"
       },
       "recipient": "woman",
       "source": "unknown",
-      "choice": "her",
+      "choice": "unknown",
       "rank": null,
       "item_ids": [],
-      "key": "s_14c3277f56bdddc6cb94805d"
+      "key": "s_f319b40fd4fc3c93fea6e191"
      },
      {
-      "code": "palette_metal_her_word",
+      "code": "palette_dark_from_face",
       "values": {
-       "role": "metal"
+       "role": "dark",
+       "feature": "eyes"
       },
       "recipient": "woman",
       "source": "unknown",
-      "choice": "her",
+      "choice": "unknown",
       "rank": null,
       "item_ids": [],
-      "key": "s_a40c17426ee5ad43f5a88db6"
+      "key": "s_8f8852327ef91e52bdf11064"
+     },
+     {
+      "code": "palette_light_from_face",
+      "values": {
+       "role": "light",
+       "feature": "skin"
+      },
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_b8ab652f7a364551624653aa"
+     },
+     {
+      "code": "palette_saturation_from_clarity",
+      "values": {
+       "role": "accent"
+      },
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_7229f3c21400e2c1c0e05698"
      }
     ]
    }
@@ -2542,7 +2236,7 @@
      "база": "black",
      "гама": "насичені",
      "сім_я_акценту": "green",
-     "світле": "light_gray",
+     "світле": "pale_orange_yellow",
      "акцент": "strong_green"
     },
     "кольори": [
@@ -2554,9 +2248,9 @@
      },
      {
       "роль": "світле",
-      "ключ": "light_gray",
-      "назва": "світло-сірий",
-      "hex": "#bbbaba"
+      "ключ": "pale_orange_yellow",
+      "назва": "блідий оранжево-жовтий",
+      "hex": "#f7d2a3"
      },
      {
       "роль": "акцент",
@@ -2606,14 +2300,12 @@
       "brownish_black",
       "blackish_blue",
       "reddish_black",
-      "blackish_green",
       "dark_grayish_olive_green",
       "dark_grayish_olive",
       "dark_grayish_brown",
       "dark_grayish_blue",
       "dark_grayish_yellowish_brown",
       "dark_olive_brown",
-      "dark_grayish_green",
       "dark_blue",
       "dark_olive",
       "dark_gray",
@@ -2652,7 +2344,9 @@
       "light_grayish_olive",
       "light_olive_brown",
       "light_brown",
-      "light_olive"
+      "light_olive",
+      "light_grayish_yellowish_brown",
+      "light_yellowish_brown"
      ],
      "акцент": [
       "deep_yellowish_green",
@@ -2661,64 +2355,58 @@
       "very_deep_yellowish_green",
       "deep_olive_green",
       "brilliant_green",
-      "vivid_yellowish_green",
       "brilliant_yellowish_green"
      ],
      "світле": [
-      "light_bluish_gray",
-      "light_purplish_gray",
-      "pinkish_gray",
-      "light_greenish_gray",
-      "yellowish_gray",
-      "purplish_white",
-      "bluish_white",
-      "white",
-      "pinkish_white",
-      "pale_pink",
-      "greenish_white",
-      "yellowish_white",
-      "light_grayish_yellowish_brown",
-      "medium_gray",
-      "bluish_gray",
-      "purplish_gray",
-      "light_brownish_gray",
-      "greenish_gray",
-      "reddish_gray",
-      "light_olive_gray",
-      "pale_orange_yellow",
       "pale_yellow",
+      "yellowish_white",
+      "yellowish_gray",
       "light_yellowish_brown",
+      "pinkish_white",
+      "light_grayish_yellowish_brown",
+      "pale_pink",
+      "pinkish_gray",
+      "white",
+      "light_gray",
+      "purplish_white",
+      "greenish_white",
+      "light_purplish_gray",
+      "bluish_white",
+      "light_greenish_gray",
+      "light_bluish_gray",
+      "light_brown",
       "light_grayish_brown",
       "light_grayish_olive",
-      "light_brown",
-      "brilliant_green",
-      "brilliant_yellowish_green",
-      "grayish_yellowish_brown",
-      "strong_yellowish_green",
-      "vivid_yellowish_green",
-      "moderate_yellowish_brown",
-      "light_olive",
+      "light_olive_gray",
+      "light_brownish_gray",
+      "reddish_gray",
+      "medium_gray",
       "light_olive_brown",
+      "light_olive",
+      "purplish_gray",
+      "greenish_gray",
+      "bluish_gray",
+      "grayish_yellowish_brown",
+      "moderate_yellowish_brown",
       "strong_yellowish_brown",
-      "dark_gray",
-      "dark_bluish_gray",
-      "dark_greenish_gray",
-      "olive_gray",
-      "brownish_gray",
-      "dark_purplish_gray",
-      "dark_reddish_gray",
-      "grayish_brown",
-      "grayish_olive",
-      "grayish_olive_green",
-      "moderate_brown",
-      "moderate_olive_green",
       "moderate_olive_brown",
+      "moderate_brown",
       "moderate_olive",
+      "grayish_olive",
+      "grayish_brown",
       "strong_brown",
-      "deep_yellowish_green",
+      "brownish_gray",
+      "olive_gray",
+      "grayish_olive_green",
+      "dark_reddish_gray",
+      "moderate_olive_green",
+      "dark_gray",
+      "dark_greenish_gray",
+      "dark_purplish_gray",
+      "dark_bluish_gray",
+      "deep_yellowish_brown",
       "dark_grayish_green",
-      "dark_grayish_blue",
-      "deep_yellowish_brown"
+      "dark_grayish_blue"
      ]
     },
     "повідомлення": {
@@ -2788,100 +2476,8 @@
        "key": "s_ec50e4365546a40d18b476bf"
       }
      ]
-    }
-   },
-   {
-    "ід": "tonal-black",
-    "вибір": {
-     "схема": "тональна",
-     "база": "black",
-     "світле": "light_gray"
     },
-    "кольори": [
-     {
-      "роль": "основа",
-      "ключ": "black",
-      "назва": "чорний",
-      "hex": "#212121"
-     },
-     {
-      "роль": "світле",
-      "ключ": "light_gray",
-      "назва": "світло-сірий",
-      "hex": "#bbbaba"
-     }
-    ],
-    "чому": [
-     {
-      "код": "palette_base_echoes_hair",
-      "роль": "основа",
-      "риса": "волосся",
-      "джерело": "model_code"
-     },
-     {
-      "код": "palette_light_from_face",
-      "роль": "світле",
-      "риса": "шкіра",
-      "джерело": "model_code"
-     }
-    ],
-    "заміни": {
-     "основа": [
-      "bluish_black",
-      "greenish_black",
-      "olive_black",
-      "purplish_black",
-      "brownish_black",
-      "blackish_blue",
-      "reddish_black",
-      "blackish_green",
-      "dark_grayish_green",
-      "dark_gray",
-      "dark_bluish_gray",
-      "dark_greenish_gray",
-      "brownish_gray",
-      "olive_gray",
-      "dark_purplish_gray",
-      "dark_reddish_gray",
-      "medium_gray",
-      "bluish_gray",
-      "purplish_gray",
-      "light_brownish_gray",
-      "greenish_gray",
-      "reddish_gray",
-      "light_olive_gray"
-     ],
-     "світле": [
-      "light_bluish_gray",
-      "light_purplish_gray",
-      "pinkish_gray",
-      "light_greenish_gray",
-      "yellowish_gray",
-      "purplish_white",
-      "bluish_white",
-      "white",
-      "pinkish_white",
-      "pale_pink",
-      "greenish_white",
-      "yellowish_white",
-      "medium_gray",
-      "bluish_gray",
-      "purplish_gray",
-      "light_brownish_gray",
-      "greenish_gray",
-      "reddish_gray",
-      "light_olive_gray",
-      "dark_gray",
-      "dark_bluish_gray",
-      "dark_greenish_gray",
-      "olive_gray",
-      "brownish_gray",
-      "dark_purplish_gray",
-      "dark_reddish_gray",
-      "dark_grayish_green"
-     ]
-    },
-    "повідомлення": {
+    "відмінне": {
      "kind": "ready_palette_why",
      "statements": [
       {
@@ -2898,29 +2494,51 @@
        "key": "s_222cbaf57b992622a14de907"
       },
       {
-       "code": "palette_light_from_face",
+       "code": "palette_accent_echoes_eyes",
        "values": {
-        "role": "light",
-        "feature": "skin"
+        "role": "accent",
+        "feature": "eyes"
        },
        "recipient": "woman",
        "source": "unknown",
        "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_b8ab652f7a364551624653aa"
+       "key": "s_205c4e4d06e19e710918ac4b"
+      },
+      {
+       "code": "palette_saturation_from_clarity",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_7229f3c21400e2c1c0e05698"
+      },
+      {
+       "code": "palette_contrast_high",
+       "values": {
+        "role": "scheme"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_ec50e4365546a40d18b476bf"
       }
      ]
     }
    },
    {
-    "ід": "analogous-deep_green-strong_greenish_blue",
+    "ід": "tonal-deep_green",
     "вибір": {
-     "схема": "аналогова",
+     "схема": "тональна",
      "база": "deep_green",
-     "гама": "насичені",
-     "світле": "yellowish_gray",
-     "акцент": "strong_greenish_blue"
+     "світле": "very_light_green"
     },
     "кольори": [
      {
@@ -2931,15 +2549,9 @@
      },
      {
       "роль": "світле",
-      "ключ": "yellowish_gray",
-      "назва": "жовтувато-сірий (світлий беж-грейдж)",
-      "hex": "#c1baa8"
-     },
-     {
-      "роль": "акцент",
-      "ключ": "strong_greenish_blue",
-      "назва": "насичений зеленкувато-синій (морська хвиля)",
-      "hex": "#007b9e"
+      "ключ": "very_light_green",
+      "назва": "дуже світлий зелений",
+      "hex": "#9de8c4"
      }
     ],
     "чому": [
@@ -2950,108 +2562,33 @@
       "джерело": "model_hex"
      },
      {
-      "код": "palette_accent_scheme_partner",
-      "роль": "акцент",
-      "риса": "очі",
-      "джерело": "model_hex"
-     },
-     {
       "код": "palette_light_from_face",
       "роль": "світле",
       "риса": "шкіра",
-      "джерело": "model_code"
-     },
-     {
-      "код": "palette_saturation_from_clarity",
-      "роль": "акцент",
-      "риса": "ясність",
       "джерело": "model_code"
      }
     ],
     "заміни": {
      "основа": [
-      "dark_green",
       "very_deep_yellowish_green",
+      "very_dark_green",
       "very_dark_yellowish_green",
-      "dark_grayish_blue",
-      "dark_blue",
-      "deep_blue",
-      "dark_purplish_blue",
-      "light_purplish_blue",
-      "light_violet",
-      "brilliant_purplish_blue"
-     ],
-     "акцент": [
-      "vivid_greenish_blue",
-      "strong_bluish_green",
-      "brilliant_greenish_blue",
-      "vivid_bluish_green",
-      "brilliant_bluish_green",
-      "deep_yellow_green",
-      "strong_yellow_green",
-      "brilliant_yellow_green"
+      "dark_yellowish_green",
+      "deep_yellowish_green",
+      "deep_olive_green",
+      "strong_green",
+      "moderate_green",
+      "moderate_yellowish_green",
+      "strong_yellowish_green",
+      "light_green"
      ],
      "світле": [
-      "light_gray",
-      "pinkish_gray",
-      "light_greenish_gray",
-      "light_grayish_yellowish_brown",
-      "yellowish_white",
-      "light_purplish_gray",
-      "light_bluish_gray",
-      "pale_yellow",
-      "pinkish_white",
-      "white",
-      "pale_orange_yellow",
-      "greenish_white",
-      "light_yellowish_brown",
-      "purplish_white",
-      "bluish_white",
-      "pale_pink",
-      "light_olive_gray",
-      "light_grayish_olive",
-      "light_brownish_gray",
-      "medium_gray",
-      "light_grayish_brown",
-      "greenish_gray",
-      "reddish_gray",
-      "bluish_gray",
-      "purplish_gray",
-      "light_brown",
-      "brilliant_yellow_green",
-      "brilliant_yellowish_green",
-      "strong_yellow_green",
-      "brilliant_green",
-      "grayish_yellowish_brown",
-      "brilliant_bluish_green",
-      "light_olive",
-      "strong_yellowish_green",
-      "light_olive_brown",
-      "moderate_yellowish_brown",
-      "vivid_yellowish_green",
-      "brilliant_greenish_blue",
-      "strong_yellowish_brown",
-      "strong_green",
-      "vivid_bluish_green",
-      "strong_bluish_green",
-      "olive_gray",
-      "grayish_olive",
-      "vivid_greenish_blue",
-      "deep_yellow_green",
-      "brownish_gray",
-      "grayish_olive_green",
-      "dark_gray",
-      "dark_greenish_gray",
-      "grayish_brown",
-      "dark_reddish_gray",
-      "dark_bluish_gray",
-      "dark_purplish_gray",
-      "moderate_olive",
-      "moderate_brown",
-      "moderate_olive_green",
-      "moderate_olive_brown",
-      "strong_brown",
-      "deep_yellowish_green"
+      "very_light_yellowish_green",
+      "light_yellowish_green",
+      "light_green",
+      "moderate_yellowish_green",
+      "moderate_green",
+      "dark_yellowish_green"
      ]
     },
     "повідомлення": {
@@ -3071,7 +2608,209 @@
        "key": "s_b3b65dd78e426e55e06d7107"
       },
       {
-       "code": "palette_accent_scheme_partner",
+       "code": "palette_light_from_face",
+       "values": {
+        "role": "light",
+        "feature": "skin"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b8ab652f7a364551624653aa"
+      }
+     ]
+    },
+    "відмінне": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_echoes_eyes",
+       "values": {
+        "role": "base",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b3b65dd78e426e55e06d7107"
+      }
+     ]
+    }
+   },
+   {
+    "ід": "analogous-deep_yellow_green-light_green",
+    "вибір": {
+     "схема": "аналогова",
+     "база": "deep_yellow_green",
+     "гама": "середні",
+     "темне": "dark_olive_green",
+     "світле": "light_yellow_green",
+     "акцент": "light_green"
+    },
+    "кольори": [
+     {
+      "роль": "основа",
+      "ключ": "deep_yellow_green",
+      "назва": "глибокий жовто-зелений",
+      "hex": "#4d6a00"
+     },
+     {
+      "роль": "темне",
+      "ключ": "dark_olive_green",
+      "назва": "темний оливково-зелений",
+      "hex": "#23310e"
+     },
+     {
+      "роль": "світле",
+      "ключ": "light_yellow_green",
+      "назва": "світлий жовто-зелений",
+      "hex": "#d0e093"
+     },
+     {
+      "роль": "акцент",
+      "ключ": "light_green",
+      "назва": "світлий зелений",
+      "hex": "#6bae90"
+     }
+    ],
+    "чому": [
+     {
+      "код": "palette_base_her_family",
+      "роль": "основа",
+      "риса": "ясність",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_accent_echoes_eyes",
+      "роль": "акцент",
+      "риса": "очі",
+      "джерело": "model_hex"
+     },
+     {
+      "код": "palette_dark_from_face",
+      "роль": "темне",
+      "риса": "волосся",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_light_from_face",
+      "роль": "світле",
+      "риса": "шкіра",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_accent_calmer_than_base",
+      "роль": "акцент",
+      "риса": "основа",
+      "джерело": "code"
+     }
+    ],
+    "заміни": {
+     "основа": [
+      "strong_olive_green",
+      "moderate_olive_green",
+      "grayish_olive_green"
+     ],
+     "акцент": [
+      "moderate_yellowish_green",
+      "very_light_green",
+      "moderate_greenish_yellow",
+      "dark_greenish_yellow",
+      "moderate_yellow",
+      "dark_yellow",
+      "moderate_orange_yellow",
+      "dark_orange_yellow",
+      "light_orange_yellow"
+     ],
+     "темне": [
+      "dark_grayish_olive_green",
+      "very_dark_yellowish_green",
+      "dark_olive",
+      "dark_grayish_olive",
+      "blackish_green",
+      "olive_black",
+      "very_dark_green",
+      "dark_grayish_green",
+      "greenish_black",
+      "dark_olive_brown",
+      "black",
+      "dark_grayish_yellowish_brown",
+      "dark_yellowish_brown",
+      "bluish_black",
+      "brownish_black",
+      "dark_grayish_brown",
+      "blackish_blue",
+      "dark_grayish_blue",
+      "purplish_black",
+      "reddish_black",
+      "dark_brown",
+      "deep_brown",
+      "dark_blue",
+      "dark_purplish_blue",
+      "deep_blue"
+     ],
+     "світле": [
+      "light_greenish_yellow",
+      "very_light_yellowish_green",
+      "pale_yellow",
+      "moderate_greenish_yellow",
+      "light_yellow",
+      "moderate_yellow",
+      "very_light_green",
+      "yellowish_white",
+      "yellowish_gray",
+      "pale_orange_yellow",
+      "greenish_white",
+      "dark_greenish_yellow",
+      "light_greenish_gray",
+      "light_orange_yellow",
+      "white",
+      "light_gray",
+      "dark_yellow",
+      "light_yellowish_brown",
+      "light_grayish_yellowish_brown",
+      "bluish_white",
+      "moderate_orange_yellow",
+      "pinkish_white",
+      "light_bluish_gray",
+      "light_grayish_olive",
+      "pinkish_gray",
+      "purplish_white",
+      "light_olive_gray",
+      "light_purplish_gray",
+      "pale_pink",
+      "dark_orange_yellow",
+      "greenish_gray",
+      "medium_gray",
+      "light_brownish_gray",
+      "light_grayish_brown",
+      "light_brown",
+      "bluish_gray",
+      "reddish_gray",
+      "purplish_gray"
+     ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_her_family",
+       "values": {
+        "role": "base"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_86b66059d31a54637be12e03"
+      },
+      {
+       "code": "palette_accent_echoes_eyes",
        "values": {
         "role": "accent",
         "feature": "eyes"
@@ -3081,7 +2820,20 @@
        "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_eaa0911831ab0df29bab1298"
+       "key": "s_205c4e4d06e19e710918ac4b"
+      },
+      {
+       "code": "palette_dark_from_face",
+       "values": {
+        "role": "dark",
+        "feature": "hair"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_666dcc7a44fc4adb7942d0c5"
       },
       {
        "code": "palette_light_from_face",
@@ -3097,7 +2849,7 @@
        "key": "s_b8ab652f7a364551624653aa"
       },
       {
-       "code": "palette_saturation_from_clarity",
+       "code": "palette_accent_calmer_than_base",
        "values": {
         "role": "accent"
        },
@@ -3106,14 +2858,596 @@
        "choice": "unknown",
        "rank": null,
        "item_ids": [],
-       "key": "s_7229f3c21400e2c1c0e05698"
+       "key": "s_9ac390161bb23eb088b69446"
+      }
+     ]
+    },
+    "відмінне": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_her_family",
+       "values": {
+        "role": "base"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_86b66059d31a54637be12e03"
+      },
+      {
+       "code": "palette_accent_echoes_eyes",
+       "values": {
+        "role": "accent",
+        "feature": "eyes"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_205c4e4d06e19e710918ac4b"
+      },
+      {
+       "code": "palette_dark_from_face",
+       "values": {
+        "role": "dark",
+        "feature": "hair"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_666dcc7a44fc4adb7942d0c5"
+      },
+      {
+       "code": "palette_accent_calmer_than_base",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_9ac390161bb23eb088b69446"
+      }
+     ]
+    }
+   },
+   {
+    "ід": "muted_complementary-very_deep_purple-grayish_greenish_yellow",
+    "вибір": {
+     "схема": "приглушена_комплементарна",
+     "база": "very_deep_purple",
+     "гама": "приглушені",
+     "світле": "light_greenish_gray",
+     "акцент": "grayish_greenish_yellow"
+    },
+    "кольори": [
+     {
+      "роль": "основа",
+      "ключ": "very_deep_purple",
+      "назва": "дуже глибокий пурпурний",
+      "hex": "#3f004a"
+     },
+     {
+      "роль": "світле",
+      "ключ": "light_greenish_gray",
+      "назва": "світлий зеленкувато-сірий",
+      "hex": "#b2bdb8"
+     },
+     {
+      "роль": "акцент",
+      "ключ": "grayish_greenish_yellow",
+      "назва": "сіруватий зеленкувато-жовтий",
+      "hex": "#b9b57b"
+     }
+    ],
+    "чому": [
+     {
+      "код": "palette_base_her_family",
+      "роль": "основа",
+      "риса": "ясність",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_accent_scheme_partner",
+      "роль": "акцент",
+      "риса": "ясність",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_light_from_face",
+      "роль": "світле",
+      "риса": "шкіра",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_accent_muted_opposite",
+      "роль": "акцент",
+      "риса": "основа",
+      "джерело": "code"
+     }
+    ],
+    "заміни": {
+     "основа": [
+      "very_deep_reddish_purple",
+      "deep_violet",
+      "deep_purple",
+      "deep_purplish_blue",
+      "dark_purplish_blue",
+      "strong_violet",
+      "moderate_violet",
+      "moderate_purplish_blue",
+      "strong_purple",
+      "strong_purplish_blue",
+      "moderate_purple",
+      "brilliant_violet",
+      "light_violet",
+      "brilliant_purplish_blue"
+     ],
+     "акцент": [
+      "dark_grayish_yellow",
+      "pale_greenish_yellow"
+     ],
+     "світле": [
+      "light_bluish_gray",
+      "light_gray",
+      "light_purplish_gray",
+      "greenish_white",
+      "bluish_white",
+      "pinkish_gray",
+      "white",
+      "yellowish_white",
+      "purplish_white",
+      "pinkish_white",
+      "greenish_gray",
+      "bluish_gray",
+      "medium_gray",
+      "light_olive_gray",
+      "pale_pink",
+      "pale_yellow",
+      "light_brownish_gray",
+      "light_grayish_olive",
+      "pale_greenish_yellow",
+      "purplish_gray",
+      "reddish_gray",
+      "pale_orange_yellow",
+      "light_grayish_brown",
+      "light_brown",
+      "grayish_yellowish_brown",
+      "light_olive",
+      "moderate_yellowish_brown",
+      "light_olive_brown",
+      "strong_yellowish_brown",
+      "dark_greenish_gray",
+      "olive_gray",
+      "dark_gray",
+      "dark_bluish_gray",
+      "grayish_olive_green",
+      "grayish_olive",
+      "brownish_gray",
+      "dark_purplish_gray",
+      "dark_reddish_gray",
+      "moderate_olive_green",
+      "grayish_brown",
+      "moderate_olive",
+      "moderate_olive_brown",
+      "moderate_brown",
+      "strong_brown",
+      "dark_grayish_green",
+      "dark_grayish_blue",
+      "deep_yellowish_brown",
+      "dark_grayish_yellowish_brown"
+     ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_her_family",
+       "values": {
+        "role": "base"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_86b66059d31a54637be12e03"
+      },
+      {
+       "code": "palette_accent_scheme_partner",
+       "values": {
+        "role": "accent",
+        "scheme": "muted_complementary"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_8b917c79d1e8df126f87ee4f"
+      },
+      {
+       "code": "palette_light_from_face",
+       "values": {
+        "role": "light",
+        "feature": "skin"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b8ab652f7a364551624653aa"
+      },
+      {
+       "code": "palette_accent_muted_opposite",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_9dbef668e22bdc4adde0efff"
+      }
+     ]
+    },
+    "відмінне": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_her_family",
+       "values": {
+        "role": "base"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_86b66059d31a54637be12e03"
+      },
+      {
+       "code": "palette_accent_scheme_partner",
+       "values": {
+        "role": "accent",
+        "scheme": "muted_complementary"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_8b917c79d1e8df126f87ee4f"
+      },
+      {
+       "code": "palette_accent_muted_opposite",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_9dbef668e22bdc4adde0efff"
+      }
+     ]
+    }
+   },
+   {
+    "ід": "triad-dark_purplish_red-grayish_reddish_orange",
+    "вибір": {
+     "схема": "тріада",
+     "база": "dark_purplish_red",
+     "гама": "приглушені",
+     "темне": "blackish_green",
+     "світле": "yellowish_gray",
+     "акцент": "grayish_reddish_orange"
+    },
+    "кольори": [
+     {
+      "роль": "основа",
+      "ключ": "dark_purplish_red",
+      "назва": "темний пурпурно-червоний (винний)",
+      "hex": "#692b46"
+     },
+     {
+      "роль": "темне",
+      "ключ": "blackish_green",
+      "назва": "чорнуватий зелений",
+      "hex": "#16211d"
+     },
+     {
+      "роль": "світле",
+      "ключ": "yellowish_gray",
+      "назва": "жовтувато-сірий (світлий беж-грейдж)",
+      "hex": "#c1baa8"
+     },
+     {
+      "роль": "акцент",
+      "ключ": "grayish_reddish_orange",
+      "назва": "сіруватий червоно-помаранчевий",
+      "hex": "#b77660"
+     }
+    ],
+    "чому": [
+     {
+      "код": "palette_base_her_family",
+      "роль": "основа",
+      "риса": "ясність",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_accent_scheme_partner",
+      "роль": "акцент",
+      "риса": "ясність",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_dark_from_face",
+      "роль": "темне",
+      "риса": "волосся",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_light_from_face",
+      "роль": "світле",
+      "риса": "шкіра",
+      "джерело": "model_code"
+     },
+     {
+      "код": "palette_accent_muted_opposite",
+      "роль": "акцент",
+      "риса": "основа",
+      "джерело": "code"
+     }
+    ],
+    "заміни": {
+     "основа": [
+      "deep_purplish_red",
+      "deep_reddish_purple",
+      "deep_purple",
+      "moderate_reddish_purple",
+      "moderate_violet",
+      "strong_reddish_purple",
+      "moderate_purple",
+      "strong_violet",
+      "strong_purple",
+      "moderate_purplish_blue",
+      "strong_purplish_blue",
+      "light_reddish_purple",
+      "deep_purplish_pink",
+      "grayish_olive",
+      "moderate_blue",
+      "light_violet",
+      "brilliant_violet",
+      "grayish_olive_green",
+      "strong_blue",
+      "brilliant_purplish_blue",
+      "light_grayish_olive",
+      "vivid_blue",
+      "moderate_olive_green",
+      "dark_yellowish_green",
+      "moderate_green",
+      "strong_olive_green",
+      "deep_yellow_green",
+      "moderate_yellowish_green",
+      "dark_greenish_yellow",
+      "moderate_yellow_green",
+      "deep_greenish_yellow",
+      "strong_green",
+      "strong_bluish_green",
+      "strong_yellow_green",
+      "deep_yellowish_green",
+      "strong_yellowish_green",
+      "vivid_bluish_green"
+     ],
+     "акцент": [
+      "dark_grayish_yellow",
+      "pale_greenish_yellow"
+     ],
+     "темне": [
+      "greenish_black",
+      "olive_black",
+      "bluish_black",
+      "black",
+      "blackish_blue",
+      "purplish_black",
+      "brownish_black",
+      "reddish_black",
+      "dark_purplish_blue"
+     ],
+     "світле": [
+      "light_gray",
+      "pinkish_gray",
+      "light_greenish_gray",
+      "light_grayish_yellowish_brown",
+      "yellowish_white",
+      "light_purplish_gray",
+      "light_bluish_gray",
+      "grayish_greenish_yellow",
+      "pale_yellow",
+      "pinkish_white",
+      "white",
+      "pale_orange_yellow",
+      "greenish_white",
+      "light_yellowish_brown",
+      "purplish_white",
+      "bluish_white",
+      "pale_pink",
+      "dark_grayish_yellow",
+      "pale_greenish_yellow",
+      "light_olive_gray",
+      "light_grayish_olive",
+      "light_brownish_gray",
+      "medium_gray",
+      "greenish_gray",
+      "reddish_gray",
+      "bluish_gray",
+      "purplish_gray",
+      "grayish_yellowish_brown",
+      "light_olive",
+      "light_olive_brown",
+      "strong_yellowish_brown"
+     ]
+    },
+    "повідомлення": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_her_family",
+       "values": {
+        "role": "base"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_86b66059d31a54637be12e03"
+      },
+      {
+       "code": "palette_accent_scheme_partner",
+       "values": {
+        "role": "accent",
+        "scheme": "triad"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_124f75a667476ac62e4a0fb1"
+      },
+      {
+       "code": "palette_dark_from_face",
+       "values": {
+        "role": "dark",
+        "feature": "hair"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_666dcc7a44fc4adb7942d0c5"
+      },
+      {
+       "code": "palette_light_from_face",
+       "values": {
+        "role": "light",
+        "feature": "skin"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_b8ab652f7a364551624653aa"
+      },
+      {
+       "code": "palette_accent_muted_opposite",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_9dbef668e22bdc4adde0efff"
+      }
+     ]
+    },
+    "відмінне": {
+     "kind": "ready_palette_why",
+     "statements": [
+      {
+       "code": "palette_base_her_family",
+       "values": {
+        "role": "base"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_86b66059d31a54637be12e03"
+      },
+      {
+       "code": "palette_accent_scheme_partner",
+       "values": {
+        "role": "accent",
+        "scheme": "triad"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_124f75a667476ac62e4a0fb1"
+      },
+      {
+       "code": "palette_dark_from_face",
+       "values": {
+        "role": "dark",
+        "feature": "hair"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_666dcc7a44fc4adb7942d0c5"
+      },
+      {
+       "code": "palette_accent_muted_opposite",
+       "values": {
+        "role": "accent"
+       },
+       "recipient": "woman",
+       "source": "unknown",
+       "choice": "unknown",
+       "rank": null,
+       "item_ids": [],
+       "key": "s_9dbef668e22bdc4adde0efff"
       }
      ]
     }
    }
   ],
+  "готові_спільне": {
+   "кольори": [],
+   "повідомлення": {
+    "kind": "ready_palette_why",
+    "statements": [
+     {
+      "code": "palette_light_from_face",
+      "values": {
+       "role": "light",
+       "feature": "skin"
+      },
+      "recipient": "woman",
+      "source": "unknown",
+      "choice": "unknown",
+      "rank": null,
+      "item_ids": [],
+      "key": "s_b8ab652f7a364551624653aa"
+     }
+    ]
+   }
+  },
   "готові_брак": {
-   "код": "palette_ready_partial",
+   "код": "palette_undertone_unknown",
    "риси": [
     {
      "риса": "підтон",
@@ -3128,16 +3462,6 @@
     "kind": "ready_palettes_missing",
     "statements": [
      {
-      "code": "palette_ready_partial",
-      "values": {},
-      "recipient": "woman",
-      "source": "unknown",
-      "choice": "unknown",
-      "rank": null,
-      "item_ids": [],
-      "key": "s_7c2a16e09e8cf81c75c0ca61"
-     },
-     {
       "code": "palette_undertone_unknown",
       "values": {},
       "recipient": "woman",
@@ -3150,10 +3474,16 @@
     ]
    }
   },
+  "її_білий_і_метал": {
+   "кольори": [],
+   "чому": [],
+   "повідомлення": null
+  },
   "взята": null
  },
  "без рис": {
   "готові": [],
+  "готові_спільне": null,
   "готові_брак": {
    "код": "palette_traits_missing",
    "риси": [
@@ -3229,6 +3559,11 @@
      }
     ]
    }
+  },
+  "її_білий_і_метал": {
+   "кольори": [],
+   "чому": [],
+   "повідомлення": null
   },
   "взята": null
  }

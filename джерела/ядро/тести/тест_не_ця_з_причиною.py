@@ -6,11 +6,24 @@ from unittest import TestCase
 
 from .. import зміна_образу, протокол, суд
 from ..поняття import Картка, Образ, Ситуація
+from ..річ import читати
 from . import обвязка
+from .записи_проб import рядок_запису, збережений
 from .тест_заміна_на_інший_вид import _образ, _рядок
 
+_ЧОРНИЙ, _РУДИЙ, _БІЛИЙ = (f"c base, main, {к}: ." for к in (
+    "black, black, very dark, ?, neutral", "brown, brown, medium, muted, warm",
+    "white, white, very light, ?, neutral"))
+_ЛОФЕРИ, _ЧЕРЕВИКИ = "kind loafers | shoe top ends at foot", "kind flat ankle boots | shoe top ends at ankle"
+# Записи нової таблиці для дев'яти пар фікстури, по порядку: колір, вид, скільки гріє, рівень.
+_ЗАПИСИ = [збережений(f"{колір}\nplace shoes | {вид} | warms {тепло} | dressiness {рівень}") for колір, вид, тепло, рівень in (
+    *[(_ЧОРНИЙ, _ЛОФЕРИ, "not at all", "neat"), (_ЧОРНИЙ, _ЛОФЕРИ, "not at all", "smart")] * 2,
+    (_ЧОРНИЙ, _ЧЕРЕВИКИ, "moderately", "neat"), (_ЧОРНИЙ, _ЧЕРЕВИКИ, "moderately", "everyday"),
+    (_РУДИЙ, _ЛОФЕРИ, "moderately", "neat"), (_БІЛИЙ, _ЧЕРЕВИКИ, "moderately", "everyday"),
+    (_БІЛИЙ, "kind sneakers | shoe top ends at ankle", "?", "everyday"))]
+
 with open(os.path.join(os.path.dirname(__file__), "фікстури", "не_ця_6921.json"), encoding="utf-8") as _ф:
-    ВЗУТТЯ = json.load(_ф)["речі"]
+    ВЗУТТЯ = [{**р, "запис": з} for р, з in zip(json.load(_ф)["речі"], _ЗАПИСИ, strict=True)]
 (ЧОРНІ, ЧОРНІ_2, ЧОРНІ_3, ЧОРНІ_4, ЧЕРЕВИКИ, ЧЕРЕВИКИ_2, КОРИЧНЕВІ, БІЛІ, БЕЗ_ТЕПЛА) = (р["id"] for р in ВЗУТТЯ)
 КАТАЛОГ = [_рядок("dress-1", "сукня", "dress"), *ВЗУТТЯ[:-1]]
 МОДЕЛЬ = {"вікно": 100_000, "джерело_вікна": "model_docs", "вихід": 4_000, "мова_картки": "uk"}
@@ -38,6 +51,29 @@ class НеЦяЗПричиною(TestCase):
     def test_не_той_фасон_спершу_черевики(self):
         ряд, _ = _варіанти({ЧОРНІ: ["cut"]})
         self.assertEqual(set(ряд), {ЧЕРЕВИКИ, ЧЕРЕВИКИ_2, БІЛІ})
+
+    def test_не_на_ту_нагоду_спершу_іншого_рівня(self):
+        ряд, _ = _варіанти({ЧОРНІ: ["occasion"]})
+        self.assertFalse({ЧОРНІ_3, ЧЕРЕВИКИ, КОРИЧНЕВІ} & set(ряд), "охайні, як і ті, від яких вона відмовилась")
+
+    def test_колір_і_фасон_одягу_із_запису(self):
+        штани = lambda ід, колір, крій: читати(рядок_запису(ід, (   # noqa: E731
+            f"c base, main, {колір}: за назвою\nplace bottom | kind trousers{крій}")))
+        широкі, чорні = " | fit hips loose | toward hem flares", "black, black, very dark, , neutral"
+        стара = штани("а", чорні, широкі)
+        for назва, нова, колір, фасон in (
+                ("такі самі", штани("б", чорні, широкі), True, True),
+                ("чорні, що сіріють",
+                 штани("б", "grey, black / grey, very dark / dark, , neutral", широкі), True, True),
+                ("сірі вузькі",
+                 штани("б", "grey, grey, medium, , neutral", " | fit hips fitted | toward hem tapers"),
+                 False, False),
+                ("про крій не сказано", штани("б", чорні, ""), True, False)):
+            with self.subTest(назва):
+                self.assertEqual(зміна_образу._той_самий_колір(стара, нова), колір)
+                self.assertEqual(зміна_образу._той_самий_фасон(стара, нова), фасон)
+        мовчить = штани("в", чорні, "")
+        self.assertFalse(зміна_образу._той_самий_фасон(мовчить, мовчить))
 
     def test_задорого_спершу_дешевші(self):
         ряд, _ = _варіанти({ЧОРНІ: ["price"]})

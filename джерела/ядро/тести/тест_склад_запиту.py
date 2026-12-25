@@ -1,9 +1,12 @@
 """Речі й колонки складання, коли вікно тісніше за жереб."""
 import json
 import unittest
+from dataclasses import replace
 
 from ядро import записи_речей, запит, пул
 from ядро.поняття import Ситуація, Запит
+from ядро.річ_таблиці import Крамниця
+from ядро.тести.записи_проб import збережений, зі_записами
 
 
 def _пальта(кількість):
@@ -12,15 +15,8 @@ def _пальта(кількість):
     for номер in range(кількість):
         ід = f"coat-{номер:02d}"
         каталог.append({"id": ід, "слот": "верхній_шар", "фото_ід": ід, "ціна": 500})
-        мітки[ід] = {"місце": "верхній_шар", "код": {"kind": "coat"}, "опис": "Black coat."}
+        мітки[ід] = збережений("place outer layer | kind coat")
     return каталог, мітки
-
-
-def _захист_від_води(мітка):
-    """Додає записану заяву крамниці про захист від води."""
-    мітка["код"]["water_resistance"] = "water_repellent"
-    мітка["крамниця"] = ["water_resistance"]
-    мітка["свідчення"] = {"water_resistance": {"цитата": "water repellent"}}
 
 
 class СкладЗапиту(unittest.TestCase):
@@ -29,10 +25,12 @@ class СкладЗапиту(unittest.TestCase):
         день = Ситуація(1)
         каталог, мітки = _пальта(21)
         довге, резерв = "coat-10", "coat-12"  # сід 37: останнє з жеребу й перше поза ним
-        мітки[довге]["опис"] = "Black coat. " + "A row of buttons runs down the front. " * 60
-        мітки[довге]["код"]["dressiness"] = "neat"
-        _захист_від_води(мітки[резерв])
-        добір = пул.зібрати(день, 1, 37, записи_речей.вкласти(каталог, мітки))
+        добір = зі_записами(пул.зібрати(день, 1, 37, записи_речей.вкласти(каталог, мітки)), lambda р: (
+            "place outer layer | kind coat\n" + ("ще: ряд ґудзиків донизу\n" * 90 if р.ід == довге else "")))
+        записи = {н: р if р.ід != резерв else
+                  replace(р, запис=replace(р.запис, крамниця=Крамниця(водостійкість="water_repellent")))
+                  for н, р in добір.записи.items()}
+        добір = replace(добір, записи=записи)
         адреси = {р.ід: н for н, р in добір.записи.items()}
 
         def складання(**поля):
@@ -45,7 +43,6 @@ class СкладЗапиту(unittest.TestCase):
         self.assertEqual(len(жереб.номери), 20)
         self.assertIn(адреси[довге], жереб.номери)
         self.assertNotIn(адреси[резерв], жереб.номери)
-        self.assertIn("dressiness", тіло_жеребу["pool"]["cols"])
         межа = жереб.розмір["messages_utf16_units"] - 1_100
 
         тісний, тіло = складання(модель={"межа_повідомлень": межа})
@@ -54,6 +51,5 @@ class СкладЗапиту(unittest.TestCase):
         self.assertEqual(тісний.знято, 1)
         таблиця = тіло["pool"]
         self.assertCountEqual([ряд[таблиця["cols"].index("n")] for ряд in таблиця["rows"]], тісний.номери)
-        for колонка in ("dressiness", "shop"):
-            self.assertNotIn(колонка, таблиця["cols"])
-            self.assertNotIn(колонка, тіло["pool_keys"])
+        self.assertNotIn("shop", таблиця["cols"])  # крамниця каже лише про річ резерву
+        self.assertNotIn("shop", тіло["pool_keys"])

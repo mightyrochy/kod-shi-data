@@ -30,13 +30,6 @@ import внутрішня_мова as ВМ  # noqa: E402
 # вид відмови → (ключ межі пулу, перелік `РІЧ_У_СЛОВАХ`); відмова від речі (тип, тканина, візерунок) — частковий
 # запис речі (вид `item`, поля нижче), а не таблиці `РІЧ_У_СЛОВАХ` (корінь Річ-запис-речі, вада 1)
 ВІДМОВИ = {"color_name": ("колір", "color_name"), "zone": ("зона", "zone"), "feature": ("ознака", "feature")}
-# Частковий запис речі (відмова від речі, бажання, названа річ): поле `мітки_речі.json` → його частина (null — поле
-# цілим); коди кожного бере договір розмови з `ядро/запис.py` (`договір_розмови.коди_поля_запису`)
-ПОЛЯ_ЗАПИСУ = {"kind": None, "nickname": None, "material": None, "fiber": "fiber", "fabric_type": None, "surface": None,
-               "shine": None, "sheerness": None, "print": "motif", "length": None, "sleeve_length": None, "fit": None,
-               "shoe_height": None, "heel_shape": None, "toe_shape": None, "metal_tone": None,
-               "register": "style"}
-
 
 def перелік(вузол):
     if "enum" in вузол:
@@ -53,7 +46,7 @@ def main():
                   for д, (п, в, к) in ФАКТИ.items()},
         "етап": {"place": перелік(С["place"]), "part_of_day": перелік(С["part_of_day"])},
         "відмови": {д: {"межа": м, "значення": перелік(Р[к])} for д, (м, к) in ВІДМОВИ.items()},
-        "річ": {"color_name": перелік(Р["color_name"]), "hers": ["yes", "no"], "поля_запису": ПОЛЯ_ЗАПИСУ},
+        "річ": {"color_name": перелік(Р["color_name"]), "hers": ["yes", "no"]},
     }
     with open(ФАЙЛ, "w", encoding="utf-8") as ф:
         json.dump(вих, ф, ensure_ascii=False, indent=1)

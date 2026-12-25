@@ -1,17 +1,14 @@
-"""Частина знань «колір» (`ядро/правила_речі/колір.py`, наряд Суд-наново-А-колір): K-PAL-11 на записаних речах
-каталогу (`фікстури/колір_метал_прикрас.json` — рядки каталогу з їхнім записом, як їх читає пул) і записаних сценах
-сталого набору (`аудит/проби/добір-наново-0612/скрипти/сцени.py`), без моделі, мосту й ноутбука."""
+"""Частина знань «колір» (`ядро/правила_речі/колір.py`, наряд Суд-наново-А-колір): K-PAL-11 на рядках
+нового запису, прикрасах проб і записаних сценах сталого набору (`аудит/проби/добір-наново-0612/скрипти/сцени.py`), без моделі, мосту й ноутбука."""
 import json
 import sys
 import unittest
-from dataclasses import replace
 from pathlib import Path
 
-from ядро import під_день, ситуація as С
-from ядро.поняття import НЕ_ПЕВНИЙ, Факт
+from ядро import вимоги, під_день, ситуація as С
 from ядро.правила_речі import колір
 from ядро.правила_речі.основа import МОВЧИТЬ, НЕ, ТАК
-from ядро.річ import читати
+from ядро.тести.записи_проб import день_прохання, місце_слота, речі_проб, річ_запису
 from ядро.тести.ситуації import повна_відповідь, прогнати
 
 КОРІНЬ = Path(__file__).resolve().parents[3]
@@ -19,17 +16,24 @@ sys.path.insert(0, str(КОРІНЬ / "аудит" / "проби" / "добір-
 from сцени import СЦЕНИ  # noqa: E402
 
 ДАТА = "2026-12-06"
-РЯДКИ = json.loads((Path(__file__).parent / "фікстури" / "колір_метал_прикрас.json").read_text(encoding="utf-8"))
-РЕЧІ = {р.ід: р for р in map(читати, РЯДКИ)}
-# Речі фікстури — за тоном металу й видом запису, а не за ід: тест судить правило на записі, яким його дає каталог.
+# Місце → вид, якщо тест його не каже.
+_ВИДИ = {"сережки": "studs", "браслет": "chain bracelet", "брошка": "brooch", "сумка": "clutch"}
 
 
-def річ(слот, тон, вид=None):
-    for р in РЕЧІ.values():
-        ф = р.код.get("metal_tone")
-        if р.слот == слот and (ф.значення if ф else None) == тон and (вид is None or р.код["kind"].значення == вид):
-            return р
-    raise LookupError((слот, тон, вид))
+def річ(слот, метал, вид=None):
+    """Прикраса чи сумка з відповіддю «метал»."""
+    return річ_запису(f"place {місце_слота(слот)} | kind {вид or _ВИДИ[слот]}" + (f" | metal {метал}" if метал else ""), слот=слот)
+
+
+# Записи тих самих уривків сцен словами таблиці речі (сцени в `аудит/проби` записані старими кодами).
+_СЛОВАМИ = {
+    "ж1_робота_дощ_замша": {"named_items": [
+        {"record": {"kind": ["tall boots"], "material.what": ["suede"]}, "quote": "замшеві чоботи"}]},
+    "ж1_робота_блуза_фото": {"wishes": [{"record": {"place": ["set"]}, "quote": "костюмом-двійкою"}]},
+    "ж7_мороз_без_відкритого": {"wishes": [{"record": {"kind": ["tall boots"]}, "quote": "зимовими чоботами"},
+                                           {"record": {"kind": ["coat"]}, "quote": "пальтом"}]},
+    "ж2_похорон_срібло": {"wishes": [{"record": {"metal": ["silver"]}, "quote": "прикраси хочу срібні"}]},
+}
 
 
 def ситуація(назва, **заміни):
@@ -39,7 +43,8 @@ def ситуація(назва, **заміни):
     _жінка, слова, відповідь, *форма = СЦЕНИ[назва]
     плитка = заміни.pop("плитка", {})
     слова = ", ".join((слова, *заміни.pop("дописати", ())))
-    тіло = json.dumps(повна_відповідь({"reply": "Записала.", "need": "case", **відповідь, **заміни}),
+    тіло = json.dumps(повна_відповідь({"reply": "Записала.", "need": "case", **відповідь, **_СЛОВАМИ.get(назва, {}),
+                                       **заміни}),
                       ensure_ascii=False)
     с, збій, _ = прогнати([{"хто": "вона", "текст": слова}], [{"текст": тіло}], дата=ДАТА)
     if збій is not None:
@@ -54,107 +59,112 @@ def вирок(р, с):
 
 
 class МеталПрикрасиЇїСловами(unittest.TestCase):
-    """«прикраси хочу срібні» (ж2_похорон_срібло): бажання `metal_tone` white без виду."""
+    """«прикраси хочу срібні» (ж2_похорон_срібло): бажання «метал срібний» без виду."""
 
     @classmethod
     def setUpClass(cls):
         cls.с = ситуація("ж2_похорон_срібло")
 
     def test_прикраса_іншого_певного_тону_не_під_день_і_пул_її_знімає(self):
-        for тон in ("yellow", "rose"):
+        for тон in ("gold", "rose gold", "copper or bronze"):
             р = річ("сережки", тон)
             with self.subTest(тон=тон):
                 self.assertEqual(вирок(р, self.с), (НЕ, "metal_not_her_request"))
                 в = під_день.судити(р, під_день.день(self.с))
                 self.assertEqual((в.вирок, в.правило, в.щаблів), (НЕ, "K-PAL-11", 0))
-        self.assertEqual(вирок(річ("браслет", "yellow"), self.с), (НЕ, "metal_not_her_request"))
+        self.assertEqual(вирок(річ("браслет", "gold"), self.с), (НЕ, "metal_not_her_request"))
 
     def test_її_тон_так(self):
-        self.assertEqual(вирок(річ("сережки", "white"), self.с), (ТАК, None))
+        self.assertEqual(вирок(річ("сережки", "silver"), self.с), (ТАК, None))
 
     def test_прохання_про_тон_підкреслює_прикраси_а_не_фурнітуру(self):
-        from ядро import записи_речей
-        запис = записи_речей.записи()["ж-07908@attico.ua"]
-        сумка = читати({"id": "ж-07908@attico.ua", "магазин": "attico.ua", "мітки_речі": запис})
-        сережка = РЕЧІ["ж-13363@nyni.shop"]
+        сумка = річ_запису("place bag | kind clutch | metal silver", "ж-07908@attico.ua", крамниця="attico.ua")
+        сережка = річ("сережки", "silver")
         д = під_день.день(self.с)
-        self.assertEqual(під_день.бажана(сережка, д)["code"], "her_wish")
-        self.assertIsNone(під_день.бажана(сумка, д))
+        self.assertEqual(вимоги.бажана(сережка, д)["code"], "her_wish")
+        self.assertIsNone(вимоги.бажана(сумка, д))
 
         с = ситуація("ж2_похорон_срібло", дописати=["і срібну сумку"],
-                     wishes=[{"record": {"kind": ["bag"], "metal_tone": ["white"]}, "quote": "срібну сумку"}])
-        self.assertEqual(під_день.бажана(сумка, під_день.день(с))["code"], "her_wish")
+                     wishes=[{"record": {"place": ["bag"], "metal": ["silver"]}, "quote": "срібну сумку"}])
+        self.assertEqual(вимоги.бажана(сумка, під_день.день(с))["code"], "her_wish")
         с = ситуація("ж2_похорон_срібло", дописати=["і моя сумка attico.ua"], named_items=[
-            {"record": {"metal_tone": ["white"]}, "quote": "моя сумка", "shop": "attico.ua"}])
-        self.assertEqual(під_день.бажана(сумка, під_день.день(с))["from"], ("named_items", "metal_tone"))
+            {"record": {"metal": ["silver"]}, "quote": "моя сумка", "shop": "attico.ua"}])
+        self.assertEqual(вимоги.бажана(сумка, під_день.день(с))["from"], ("named_items", "metal"))
 
-    def test_без_металу_правило_не_каже(self):
-        self.assertIsNone(вирок(річ("сережки", "none"), self.с))
+    def test_темний_метал_прохання_не_перечить(self):
+        """Темний — не золото й не срібло: сам правила не вмикає, поруч із золотим його не рятує."""
+        self.assertIsNone(вирок(річ("сережки", "dark"), self.с))
+        self.assertEqual(вирок(річ("сережки", "dark / silver"), self.с), (ТАК, None))
+        self.assertEqual(вирок(річ("сережки", "dark / gold"), self.с), (НЕ, "metal_not_her_request"))
 
-    def test_запис_що_допускає_інший_метал_не_а_без_тону_мовчить(self):
-        """Відмова — межа: знімає означення коду запису, що допускає порушення (рішення менеджера 07.12)."""
-        self.assertEqual(вирок(річ("сережки", "mixed"), self.с), (НЕ, "metal_not_her_request"))
-        біла = річ("сережки", "white")
-        for межі in (("white", "yellow"), ("none", "yellow"), ("yellow", "rose")):
-            з_межами = replace(біла, код={**біла.код, "metal_tone": Факт(НЕ_ПЕВНИЙ, "фото", межі=межі)})
-            with self.subTest(межі=межі):
-                self.assertEqual(вирок(з_межами, self.с), (НЕ, "metal_not_her_request"))
-        з_межами = replace(біла, код={**біла.код, "metal_tone": Факт(НЕ_ПЕВНИЙ, "фото", межі=("white", "none"))})
-        self.assertEqual(вирок(з_межами, self.с), (ТАК, None))
-        self.assertEqual(вирок(річ("брошка", None), self.с), (МОВЧИТЬ, "metal_tone_unknown"))
+    def test_два_метали_не_а_без_відповіді_мовчить(self):
+        """Обидва слова правдиві: срібло поруч із золотом — не те, чого вона просила (рішення менеджера 07.12)."""
+        for метал in ("gold / silver", "silver / rose gold"):
+            with self.subTest(метал=метал):
+                self.assertEqual(вирок(річ("сережки", метал), self.с), (НЕ, "metal_not_her_request"))
+        for метал in (None, "?"):
+            self.assertEqual(вирок(річ("брошка", метал), self.с), (МОВЧИТЬ, "metal_tone_unknown"))
+
+    def test_прикрасу_саме_цього_металу_вона_просила(self):
+        день = під_день.день(self.с)
+        золота = річ("сережки", "gold")
+        self.assertEqual(колір._метал(золота, день_прохання(день, метал=["gold"])), (ТАК, None))
+        self.assertEqual(колір._метал(золота, день_прохання(день, метал=["silver"])), (НЕ, "metal_not_her_request"))
 
     def test_фурнітура_інших_місць_її_проханням_про_прикраси_не_судиться(self):
-        self.assertIsNone(вирок(річ("сумка", "yellow"), self.с))
+        self.assertIsNone(вирок(річ("сумка", "gold"), self.с))
 
     def test_названу_нею_прикрасу_пропускає(self):
-        с = ситуація("ж2_похорон_срібло", дописати=["і мої золоті кільця"], named_items=[{"record": {"kind": ["hoops"], "metal_tone": ["yellow"]},
+        с = ситуація("ж2_похорон_срібло", дописати=["і мої золоті кільця"], named_items=[{"record": {"kind": ["hoops"], "metal": ["gold"]},
                                                          "quote": "мої золоті кільця"}])
-        self.assertEqual(вирок(річ("сережки", "yellow", "hoops"), с), (ТАК, None))
-        self.assertEqual(вирок(річ("браслет", "yellow"), с), (НЕ, "metal_not_her_request"))
+        self.assertEqual(вирок(річ("сережки", "gold", "hoops"), с), (ТАК, None))
+        self.assertEqual(вирок(річ("браслет", "gold"), с), (НЕ, "metal_not_her_request"))
 
 
 class МеталПрикрасиБезЇїСлова(unittest.TestCase):
     def test_без_її_тону_правило_мовчить_про_день_на_всіх_сценах(self):
         """Гілка профілю («warm → gold») — hint: протилежний метал палітри пул не знімає (власник 21.09) — «так» чи
         нічого, ніколи «не» чи «мовчить»."""
+        прикраси = [р for р in речі_проб().values() if р.слот in колір.МІСЦЯ_ПРИКРАС]
+        self.assertGreaterEqual(len(прикраси), 20)
         for назва in СЦЕНИ:
             if назва == "ж2_похорон_срібло":
                 continue
             с = ситуація(назва)
-            for р in РЕЧІ.values():
+            for р in прикраси:
                 with self.subTest(сцена=назва, річ=р.ід):
                     self.assertIn(вирок(р, с), (None, (ТАК, None)))
 
     def test_бажання_іншого_виду_прикрас_не_стосується(self):
         """Хибний запис бажання (дошка 17699: вид — колготи й шкарпетки, тонів — усі) прикрас не судить."""
-        с = ситуація("ж2_похорон_срібло", wishes=[{"record": {"kind": ["tights", "socks"], "metal_tone": ["white"]},
+        с = ситуація("ж2_похорон_срібло", wishes=[{"record": {"kind": ["tights", "socks"], "metal": ["silver"]},
                                                    "quote": "прикраси хочу срібні"}])
-        self.assertIsNone(вирок(річ("сережки", "yellow"), с))
+        self.assertIsNone(вирок(річ("сережки", "gold"), с))
 
 
 class МеталПрикрасиЗВидом(unittest.TestCase):
     def test_бажання_з_видом_прикраси_каже_метал_її_прикрас(self):
         """Одне визначення зі знаннями (`знання.метал_її_прикрас`): тон бажання, де серед видів є прикраса, — метал її
         прикрас з цим образом; річ, яку вона попросила саме цим тоном, правило пропускає."""
-        с = ситуація("ж7_звичайний_день_кеди", дописати=["сережки хочу золоті кільця"], wishes=[{"record": {"kind": ["hoops"], "metal_tone": ["yellow"]},
+        с = ситуація("ж7_звичайний_день_кеди", дописати=["сережки хочу золоті кільця"], wishes=[{"record": {"kind": ["hoops"], "metal": ["gold"]},
                                                          "quote": "золоті кільця"}])
-        self.assertEqual(вирок(річ("сережки", "yellow", "hoops"), с), (ТАК, None))
-        self.assertEqual(вирок(річ("сережки", "rose", "hoops"), с), (НЕ, "metal_not_her_request"))
-        self.assertEqual(вирок(річ("сережки", "white", "studs"), с), (НЕ, "metal_not_her_request"))
-        self.assertEqual(вирок(річ("браслет", "yellow"), с), (ТАК, None))
+        self.assertEqual(вирок(річ("сережки", "gold", "hoops"), с), (ТАК, None))
+        self.assertEqual(вирок(річ("сережки", "rose gold", "hoops"), с), (НЕ, "metal_not_her_request"))
+        self.assertEqual(вирок(річ("сережки", "silver", "studs"), с), (НЕ, "metal_not_her_request"))
+        self.assertEqual(вирок(річ("браслет", "gold"), с), (ТАК, None))
 
 
 class МеталПлиткиПрикрас(unittest.TestCase):
     def test_плитка_золото_жовте_так_рожеве_й_біле_не(self):
         """Рожеве золото — свій метал знань (`знання.метал_речі`: rose → rose_gold), видимий тон — не жовтий."""
         с = ситуація("ж7_звичайний_день_кеди", плитка={"прикраси": "gold"})
-        self.assertEqual(вирок(річ("сережки", "yellow"), с), (ТАК, None))
-        self.assertEqual(вирок(річ("сережки", "rose"), с), (НЕ, "metal_not_her_request"))
-        self.assertEqual(вирок(річ("сережки", "white"), с), (НЕ, "metal_not_her_request"))
+        self.assertEqual(вирок(річ("сережки", "gold"), с), (ТАК, None))
+        self.assertEqual(вирок(річ("сережки", "rose gold"), с), (НЕ, "metal_not_her_request"))
+        self.assertEqual(вирок(річ("сережки", "silver"), с), (НЕ, "metal_not_her_request"))
 
     def test_плитка_без_металу_тону_не_каже(self):
         с = ситуація("ж7_звичайний_день_кеди", плитка={"прикраси": "pearls"})
-        self.assertIsNone(вирок(річ("сережки", "yellow"), с))
+        self.assertIsNone(вирок(річ("сережки", "gold"), с))
 
 
 if __name__ == "__main__":

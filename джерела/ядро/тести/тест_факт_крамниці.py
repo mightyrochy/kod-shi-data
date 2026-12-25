@@ -6,6 +6,8 @@ from unittest import TestCase
 import фід_каталог
 from ядро import придатність, річ
 from ядро.записи_речей import вкласти
+from ядро.річ_таблиці import Крамниця
+from ядро.тести.записи_проб import вкладений
 
 ФІД = """<yml_catalog><shop><categories><category id="1">сукня</category><category id="2">взуття</category>
 <category id="3">верхній одяг</category></categories><offers>
@@ -19,13 +21,8 @@ from ядро.записи_речей import вкласти
 <param name="слот">верхній_шар</param><param name="силует">прямий</param><param name="бортність">двобортне</param>
 <param name="опис">Двобортне пальто на синтепоні, комір-стійка, пояс, рукав реглан, ґудзики. Сезон зима.</param></offer>
 </offers></shop></yml_catalog>"""
-ВИДИ = {"чоботи": ("взуття", "boots"), "пальто": ("верхній_шар", "coat"), "мовчить": ("верхній_шар", "coat")}
-
-
-def _записи(**коди):
-    """Записи трьох речей фіду; `коди` — що каже фото, крім виду."""
-    return {ід: {"опис": "Річ", "місце": місце, "джерело_місця": "код", "крамниця": [],
-                 "код": {"kind": вид, **коди.get(ід, {})}} for ід, (місце, вид) in ВИДИ.items()}
+ВИДИ = {"чоботи": "place shoes | kind tall boots", "пальто": "place outer layer | kind coat | collar lapels",
+        "мовчить": "place outer layer | kind coat"}
 
 
 class ФактКрамниці(TestCase):
@@ -37,38 +34,31 @@ class ФактКрамниці(TestCase):
                 файл.write(ФІД)
             cls.рядки = фід_каталог.прогін(шлях, [], ліміт_фото=0, кеш=join(тека, "кеш.json"))["каталог"]
 
-    def _речі(self, **коди):
-        return {р["id"]: р for р in вкласти(self.рядки, _записи(**коди))}
+    def _річ(self, ід, рядки=None):
+        """Річ рядка фіду, що дістав запис так, як його кладе збирач."""
+        рядок = next(р for р in self.рядки if р["id"] == ід)
+        return річ.читати(вкладений(рядок, рядки or ВИДИ[ід]))
 
-    def test_невидиме_й_невідоме_дає_крамниця_з_назвою_параметра(self):
-        рядок = self._речі()["чоботи"]
-        код = річ.читати(рядок).код
-        self.assertEqual(код["insulation"].значення, {"filling": "fleece", "degree": "warm"})
-        self.assertEqual((код["shop_season"].значення, код["sole_material"].значення), (("winter",), "rubber"))
-        for поле in ("insulation", "shop_season", "sole_material"):
-            self.assertEqual(код[поле].джерело, "крамниця", поле)
-        self.assertEqual(рядок["мітки_речі"]["підстави_крамниці"]["insulation"], ["parameters[матеріал підкладки]"])
-        self.assertEqual(річ.читати(рядок).поля["підошва"].значення, ("rubber",))
+    def test_невидиме_й_невідоме_дає_крамниця(self):
+        чоботи = self._річ("чоботи")
+        крамниця = чоботи.запис.крамниця
+        self.assertEqual((крамниця.наповнювач, крамниця.сезон, крамниця.підошва), ("fleece", ("winter",), ("rubber",)))
+        self.assertIs(придатність.утеплена(чоботи), True)
 
     def test_сказане_без_утеплювача_доходить_до_правила_тепла(self):
-        self.assertEqual(придатність.ступені_утеплення(річ.читати(self._речі()["пальто"])), ("none",))
+        self.assertIs(придатність.утеплена(self._річ("пальто", "place outer layer | kind coat | warms ?")), False)
 
-    def test_крамниця_й_фото_суперечать_видно_обидва_джерела(self):
-        мітки = self._речі(пальто={"collar": "lapels"})["пальто"]["мітки_речі"]
-        self.assertEqual((мітки["код"]["collar"], мітки["крамниця_каже"]["collar"]), ("lapels", "band"))
-        self.assertNotIn("collar", мітки["крамниця"])
-        самі = self._речі(пальто={"collar": "band"})["пальто"]["мітки_речі"]
-        self.assertNotIn("collar", самі.get("крамниця_каже", {}))
-
-    def test_вагання_фото_розв_язує_крамниця(self):
-        мітки = self._речі(пальто={"front_closure": {"не_певний": ["single_breasted", "double_breasted"]}})
-        мітки = мітки["пальто"]["мітки_речі"]
-        self.assertEqual(мітки["код"]["front_closure"], "double_breasted")
-        self.assertIn("front_closure", мітки["крамниця"])
+    def test_видиме_каже_запис_а_не_параметр(self):
+        """Комір і бортність крамниця назвала параметрами: їх читає модель поруч із фото."""
+        запис = self._річ("пальто").запис
+        self.assertEqual(запис["collar.type"].слова, ("lapels",))
+        self.assertFalse(запис["closure.front"].знаємо)
 
     def test_слова_опису_назви_й_здогад_збирача_не_факт(self):
-        рядок = self._речі()["мовчить"]
-        self.assertEqual(рядок["мітки_речі"]["код"], {"kind": "coat"})
+        рядок = next(р for р in self.рядки if р["id"] == "мовчить")
+        річ_ = self._річ("мовчить")
+        self.assertEqual(річ_.запис.крамниця, Крамниця())
+        self.assertEqual((річ_.запис.рядки, річ_.запис.доповнення), (ВИДИ["мовчить"], ""))  # нічого з опису не дописано
         self.assertEqual({к for к in рядок if к in ("бортність", "комір", "наповнювач", "пояс", "рукав", "застібка")}, set())
 
     def test_слово_збирача_з_опису_не_факт(self):
@@ -76,8 +66,8 @@ class ФактКрамниці(TestCase):
         self.assertEqual(факти({"утеплювач": "синтепон", "утеплювач_джерело": "опис"}, "верхній_шар"), {})
         self.assertEqual(set(факти({"утеплювач": "синтепон"}, "верхній_шар")), {"insulation"})
         for видиме in ({"силует": "прямий"}, {"бортність": "двобортне"}, {"комір": "стійка"}):
-            self.assertEqual(факти(видиме, "верхній_шар"), {}, видиме)
-            self.assertTrue(факти({"~" + к: з for к, з in видиме.items()}, "верхній_шар"), видиме)
+            for параметри in (видиме, {"~" + к: з for к, з in видиме.items()}):
+                self.assertEqual(факти(параметри, "верхній_шар"), {}, параметри)
 
     def test_наповнювач_названо_всередині_складу(self):
         """K-OUT-27: «екопух» і «біопух» у складі крамниці — синтетика, хоч запис назвав їх пухом."""
@@ -101,13 +91,6 @@ class ФактКрамниці(TestCase):
         for не_тепло in ("текстиль", "натуральна шкіра", "без підкладки"):
             self.assertNotIn("insulation", факти({"~підкладка": не_тепло}, "взуття"), не_тепло)
 
-    def test_певний_ступінь_параметра_переважає_запис_а_непевний_ні(self):
-        from ядро.записи_речей import _утеплення
-        запис = {"filling": "wool", "degree": "warm"}
-        self.assertEqual(_утеплення(запис, {"filling": "fleece", "degree": "light"}), {"filling": "fleece", "degree": "light"})
-        непевно = {"filling": "wool", "degree": {"не_певний": ["light", "warm"]}}
-        self.assertEqual(_утеплення(запис, непевно), запис)
-
     def test_факти_окремою_колонкою_далі_не_йдуть(self):
-        for рядок in self._речі().values():
+        for рядок in вкласти(self.рядки, {}):
             self.assertNotIn("факти_крамниці", рядок)

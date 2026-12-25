@@ -807,6 +807,8 @@ assert set(ПОТРЕБИ) == set(ТАБЛИЦЯ["need"])
                               "стилістка обрала під цей вихід і чому, і що обрати інше можна самій",
     "palette_rarer_scheme": "пояснення біля плитки схеми; рідкість і вибір називай лише за заявами та їхніми полями",
     "ready_palette_why": "одне речення на картці готової палітри: чому ці кольори — її. Кольорів не називай: їх видно поруч",
+    "her_colours_why": "одне коротке речення (до 20 слів) над переліком її кольорів: за чим їх відібрано. Кольорів не "
+                       "називай: їх видно поруч",
     "ready_palettes_missing": "рядок біля готових палітр: чого про її кольори не знаємо й тому чого в палітрах нема, "
                               "або чому палітр нема зовсім",
     "card_scheme": "рядок на картці образу про обіцянку схеми палітри",
@@ -815,9 +817,9 @@ assert set(ПОТРЕБИ) == set(ТАБЛИЦЯ["need"])
     "card_swap_pair": "рядок на картці образу перед змінною парою взуття",
     "card_material": "рядок на картці образу про матеріал речі в погоду цього дня",
     "lipstick_shade_note": "рядок біля відтінка помади на екрані «Макіяж сьогодні»: чому цей "
-                           "відтінок для неї менш ходовий. Стоїть і в переліку «ще N відтінків — не "
-                           "радимо, але можна», і під кольором губ, який вона назвала сама. Вибору "
-                           "не блокує ніколи — рамку «вибір лишається твій» дописує сам екран",
+                           "відтінок для неї менш ходовий. Стоїть у переліку «ще N відтінків — не "
+                           "радимо, але можна», і під кольором губ, який вона назвала сама; там, коли "
+                           "відтінок радять, це примітка: він гучніший чи тихіший за її одяг. Вибору не блокує ніколи — рамку «вибір лишається твій» дописує сам екран",
     "her_item_verdict": "вердикт про її власну річ: чи підійде вона під цей вихід",
     "her_item_softening": "рядок під її річчю на картці: річ стоїть у кожному образі, і чим решта "
                           "образу її пом'якшує",
@@ -914,15 +916,31 @@ def _опис_keep_by():
                            "values.value is its actual value, or null while pending; choice is its author. "
                            "State only this part, do not invent a future choice after it has been made.",
     # Готові палітри (#6708): підстави кожного кольору й чого бракує; рахує `ядро/готові_палітри.py`.
+    "her_colours_from": "her colours: every colour family in the light, dark, soft or bright version that shares her own "
+                        "colouring. values.depth — how light or deep her features are (light, medium, deep; both: she "
+                        "carries both ends at once); values.clarity — how pure the colours of her features are: soft are "
+                        "muted, clear are bright (purity of colour, not sharpness of features); values.undertone — warm "
+                        "or cool, known only from what she said suits her: values.undertone_from (metal, white, "
+                        "neutrals), name just that. No undertone in values: say only that telling which metal or white "
+                        "suits her makes the list more precise",
     "palette_base_echoes_hair": "the base colour of this ready palette repeats her hair colour",
     "palette_base_grey_hair": "the base is a grey neutral because her hair is grey: it is softer on her than black or brown",
     "palette_base_hair_lightness_undertone": "the base is as light or dark as her hair but without its warm tone, "
                                              "because her skin undertone is cool",
     "palette_base_hair_lightness": "the base is as light or dark as her hair",
     "palette_base_echoes_eyes": "the base repeats her eye colour",
+    "palette_base_her_family": "the base is a shade that suits her own colouring",
     "palette_base_her_word": "she named the base colour herself",
     "palette_accent_echoes_eyes": "the accent repeats her eye colour",
-    "palette_accent_scheme_partner": "the accent is the partner colour that this palette's scheme gives to the base",
+    "palette_accent_scheme_partner": "the accent is the partner colour that this palette's scheme gives to the base. "
+                                     "values.scheme says which partner: analogous — a neighbouring family, "
+                                     "complementary — the opposite one, triad — one of the two at an equal distance",
+    "palette_accent_next_family": "the accent does not repeat her eyes: on this base their colour would not stand out, or "
+                                  "her eyes are grey and a grey neutral repeats them. It is the nearest colour family "
+                                  "that does stand out, measured from the feature in values.feature, within the "
+                                  "colours that suit her",
+    "palette_accent_away_from_face": "the accent is not among the colours that suit her face best: she wears it farther "
+                                     "from the face",
     "palette_accent_her_word": "she named the accent colour herself",
     "palette_accent_muted_low_contrast": "the accent is muted because the light-dark contrast of her features is low",
     "palette_accent_muted_opposite": "the accent is muted because the base is already a strong colour of a far "
@@ -956,6 +974,9 @@ def _опис_keep_by():
     "palette_eyes_without_hue": "her eyes have no single hue, so no accent repeats them",
     "palette_hair_unknown": "her hair colour is unknown, so there is no base from it",
     "palette_hair_changed": "her hair colour has changed and the new one is unknown, so there is no base from it",
+    "palette_colour_list_unknown": "how pure the colours of her features are (muted or bright) is unknown, so there is no "
+                                   "list of her own colours; either she picks it herself in her colours or a portrait in "
+                                   "daylight by a window fills this",
     "palette_undertone_unknown": "whether her skin undertone is warm or cool is unknown, so no white and no metal are "
                                  "named; saying which white or metal suits her fills this",
     # Причини мети (3841): означення тільки на межі моделі, факти лишаються кодами.
@@ -1153,19 +1174,17 @@ def _опис_keep_by():
     "her_own_choice_kept_as_is": "what she named herself stayed in the selection as it is",
     # ── КАРТКА ОБРАЗУ: ЦІНА НОСІННЯ ЗА ЦЕЙ ВИХІД ─────────────────
     "heel_cost_on_surface": "relate the heel of this pair to her named surface, any supplied movement, walk_min and "
-                            "duration_hours of the event: a thin heel_shape (stiletto, kitten) can catch between cobblestones "
-                            "or sink into grass, a wide one (block, wedge, flared) stands steadier. heel_cm is the "
-                            "shop's figure; "
-                            "heel_cm_estimate or heel_cm_range with heel_source photo is approximate. If heel_size is "
+                            "duration_hours of the event: heel_shape thin can catch between cobblestones "
+                            "or sink into grass, wide stands steadier. The height is heel_cm, heel_cm_range, or only "
+                            "heel_cm_max or heel_cm_min: the shop's figure, or with heel_source photo approximate. If heel_size is "
                             "given, the shop measured that shoe size only. Leave comfort and the choice to her",
     "heel_cost_long_walk": "the heel of this pair is a noticeable cost for the feet on a long walk",
     "heel_cost_long_day": "relate the heel of this pair to the activity named in movement and duration_hours of the "
-                          "event, if given: a thin heel_shape (stiletto, kitten) gives little support, a wide one "
-                          "(block, wedge, flared) more. Use heel_cm as the "
-                          "shop's figure and any height with heel_source photo only as an estimate. If heel_size "
+                          "event, if given: heel_shape thin gives little support, wide more. Use a height with "
+                          "heel_source shop as the shop's figure and any height with heel_source photo only as an estimate. If heel_size "
                           "is given, the shop measured that shoe size only. Leave comfort and the choice to her",
-    "heel_cost_on_walk": "relate the heel of this pair to her walk, using walk_min and duration_hours if given: a thin "
-                         "heel_shape (stiletto, kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the "
+    "heel_cost_on_walk": "relate the heel of this pair to her walk, using walk_min and duration_hours if given: "
+                         "heel_shape thin gives little support, wide more. Use a height with heel_source shop as the "
                          "shop's figure and any height with heel_source photo only as an estimate. If heel_size "
                          "is given, the shop measured that shoe size only. Leave comfort and the choice to her",
     "short_step_on_walk": "the length and cut of this item shorten a normal step on a day she walks or moves (values: "
@@ -1408,8 +1427,6 @@ def _опис_keep_by():
                                           "her clothes are chosen from",
     "lipstick_softer_than_her_palette": "the shade is more muted than the colours of her palette, the same palette her "
                                         "clothes are chosen from",
-    "lipstick_tone_outside_her_palette": "her palette, the same one her clothes are chosen from, takes this colour family "
-                                         "in the other version, warmer or cooler than this shade",
     "lipstick_too_loud_for_olive_skin": "muted shades suit her olive skin, and this one is too loud",
     "lipstick_too_much_white_pigment": "on her skin this is already a statement, not a nude: too much white "
                                        "pigment",
@@ -2221,8 +2238,8 @@ def _опис_keep_by():
                                    "surely a neutral by its record: an item whose colour may be a colour, an item "
                                    "whose record is silent, an addition from outside the catalogue, and — for the "
                                    "jewellery places — jewellery she named herself keep it unsaid. Unsaid "
-                                   "too when the accent colour named by the plan is certainly visible on another "
-                                   "item of the outfit. Repair: for an item named, items for the same place whose "
+                                   "too when the accent colour named by the plan (any colour, if it names none) is "
+                                   "certainly visible on another item of the outfit. Repair: for an item named, items for the same place whose "
                                    "colour cannot be a neutral, each "
                                    "already tried in this outfit; taking one is your choice. An empty place has no "
                                    "repair: adding an item is the stylist's choice, the code does not ask for it",
@@ -2268,8 +2285,12 @@ def _опис_keep_by():
                                      "loud (values: families — colour family codes; attention — noticeable or quiet, what she "
                                      "wants today). With noticeable it supports the outfit, with quiet it is a remark",
     "large_items_share_tone": "the visible large items of different hues share one tone: nearly equally light and equally "
-                              "saturated by their recorded colours (values: families — colour family codes). A support: it "
+                              "clear by their recorded colours (values: families — colour family codes). A support: it "
                               "holds different hues together. Its absence is no fault",
+    "outfit_lone_bright_accent": "the listed small item is the only brightly coloured thing in view, nothing else shows its "
+                                 "colour, and its record does not make it the lead, so it may read as random (values: "
+                                 "family — its colour family code). Repeat the colour once more, make the item the clear "
+                                 "focus, or keep it if meant",
     "large_items_light_dark_step": "two visible large items are a clear step of lightness apart: side by side the light one "
                                    "looks lighter and the dark one darker than each does alone (values: attention — "
                                    "noticeable or quiet, what she wants today). A fact to weigh, nothing to repair",
@@ -2315,7 +2336,8 @@ def _опис_keep_by():
                                             "an item named, items for the same place that surely remove it, each "
                                             "already tried in this outfit; taking one is your choice",
     "outfit_shine_surfaces": "count is the number of confirmed visible surfaces with pronounced, mirror or "
-                             "sparkling shine. This describes visual focus only. No limit or repair applies.",
+                             "sparkling shine; metal jewellery counts as one. One or two is plenty; more reads as too "
+                             "much unless she wants to shine. No repair applies.",
     "outfit_lustre_backgrounds_several": "count is the number of visible surfaces with confirmed soft lustre. "
                                          "A single soft background is a style habit, not a checked limit. No "
                                          "repair applies.",
@@ -2324,10 +2346,10 @@ def _опис_keep_by():
                            "reads calm and even (K-MAT-04). Information only. No repair applies.",
     "outfit_no_third_piece": "fewer than three pieces of this outfit are surely in view — a top and a bottom count "
                              "one each, a dress two, and a third piece is an outer layer, belt, scarf or jewellery; "
-                             "besides the large items the outfit has only shoes; an item under the outer layer is "
+                             "besides the large items the outfit has only shoes and an ordinary bag; an item under the outer layer is "
                              "in view when you say it shows or the layer is worn open — and the records of the "
                              "garments in view (large items and the outer layer) say they carry no details, trim or "
-                             "print, and the day is not hot (values: "
+                             "print or stay in the background, and the day is not hot (values: "
                              "visible_pieces — how many). No swap mends it: adding a third piece in view — an outer "
                              "layer, belt, scarf or jewellery — is your choice",
     "outfit_dress_alone": "the only large item of this outfit is a dress or a jumpsuit with no outer layer, its record "
@@ -2466,8 +2488,9 @@ def _опис_keep_by():
     "add_layer_or_strong_accessory": "add a layer (jacket, cardigan, vest) or a strong accessory (belt, scarf, bold "
                                      "jewellery)",
     "outfit_no_focus": "the visible outfit has no focal point",
-    "outfit_multiple_foci": "distinct prominent motifs on separate visible items compete for attention "
-                            "(values: at_least — the minimum number of focal points)",
+    "outfit_multiple_foci": "by their records each of the listed visible items leads an outfit, so together they compete for "
+                            "attention (values: at_least — how many lead). One focus is the usual aim: quieten all but one, "
+                            "or keep them if that is what this outfit means to do",
     "keep_one_focus_quiet_rest": "keep one focus and quieten the rest with a quieter item in the same slot: lower "
                                  "chroma, a smaller print scale; not by removing every focus — the outfit keeps one",
     "keep_declared_focus_quiet_others": "keep the declared focus as it is and quieten only the other focuses with "
@@ -2607,13 +2630,17 @@ def _опис_keep_by():
                              "explicit focus, with everything else fitting well: declare it. Repair: for an item "
                              "named, items for the same place, each already tried in this outfit: swapped in, it "
                              "closes the gap, or narrows it when no single swap can; taking one is your choice",
-    "outfit_dressiness_off_occasion": "the outfit's dressiness level, read from its items' ranges, lies wholly "
-                                      "below or above the occasion's steps; the items named lie wholly on that "
-                                      "side (values: direction — below or above; level — the outfit's steps from "
-                                      "and to; occasion — the occasion's steps from and to). Repair: for an item "
-                                      "named, items for the same place, each already tried in this outfit: "
-                                      "swapped in, it brings the level onto the occasion, or nearer to it when no "
-                                      "single swap can; taking one is your choice",
+    "outfit_dressiness_off_occasion": "the outfit misses the occasion's dressiness. Below: none of its core items "
+                                      "(dress, jumpsuit, set, top, bottom, blazer) reaches the occasion's steps, or "
+                                      "an item sits two or more steps under them; one step under beside core items "
+                                      "that reach is fine. Above: the outfit's level lies wholly over the occasion's "
+                                      "steps. The items named are the ones that cause it (values: direction — "
+                                      "below, above or mixed; level — from and to: of the core items when below, of "
+                                      "the outfit when above; occasion — the occasion's steps from and to; stages — "
+                                      "a day of several parts). Repair: for an item named, items for the same "
+                                      "place, each already tried in this outfit: swapped in, it brings the outfit "
+                                      "onto the occasion, or nearer to it when no single swap can; taking one is "
+                                      "your choice",
     # ── ТЕПЛО СКЛАДЕНОГО ОБРАЗУ (`ядро/величини/тепло.py`; рішення менеджера 07.12 (5)) — одна величина цілого образу
     # проти того, як зазвичай вдягаються надворі в таку погоду; заміняє лічбу шарів старого рушія нижче ──
     "outfit_lighter_than_weather": "the whole outfit, outer layer included, is lighter than people usually wear "
@@ -2717,9 +2744,11 @@ def _опис_keep_by():
                                          "weather_band — the temperature, layers — layers the map asks for"
                                          ")",
     # K-WEA-01 — у мокрий день крамниця прямо заперечує захист кожного наявного верхнього шару.
-    "no_rain_layer_on_rainy_day": "the day has wet precipitation, and the shop explicitly says that each outer layer "
-                                  "in the outfit lacks protection from precipitation (values: precipitation — the "
+    "no_rain_layer_on_rainy_day": "the day has wet precipitation, and no outer layer in the outfit keeps water out: "
+                                  "each of them gets wet by its record (values: precipitation — the "
                                   "precipitation code, outer_moisture — no)",
+    "outer_layer_soaks_in_rain": "this outer layer lets the wet through today and dries unharmed: an umbrella or a raincoat "
+                                 "goes with it (values: precipitation — the precipitation code)",
     "possible_rain_no_rain_layer": "rain is only possible, and no outer layer of the look keeps it off (values: "
                                    "precipitation — the precipitation code)",
     "smooth_protected_leather_or_rubber_or_treat": "replace it with smooth protected leather or rubber, or "
@@ -2795,8 +2824,6 @@ def _опис_keep_by():
     "print_different_scale": "Visible prints differ in scale. Values follow item order.",
     "print_family_separated": "Related prints differ in scale and also in texture, value or chroma.",
     "print_family_close": "Related prints share one scale class. A soft caution.",
-    "print_family_alike": "Related prints differ in scale, but share the same fabric surface and the same shades in the same "
-                          "shares. A soft caution.",
     "print_same_size": "Prints share one scale class. Consider varying the scale.",
     "print_several_leads": "You assigned the lead to several prints. Consider which should lead.",
     "print_power_clash": "two visible prints have no shared colour (not even a shared colour family) and no scale "
@@ -2944,10 +2971,10 @@ def _опис_keep_by():
     "shorter_outer_or_fitted_version": "a shorter outer layer, or this one fitted at the waist",
     "outer_length_share_of_height": "the outer layer's length as a share of her height (values: length_cm — "
                                     "the length, share_pct — the share as a percentage)",
-    "outer_edges_nearly_coincide": "the visible hem under the outer layer ends at the same body level as the outer layer, "
-                                   "which looks accidental; a clear difference either way reads as meant. The longer "
-                                   "edge can be hemmed, which on an outer layer moves the pockets, lapels and fastening; a "
-                                   "shorter one only another item fixes (values: level — that level; "
+    "outer_edges_nearly_coincide": "the visible hem under the outer layer ends level with it, or (gap: close) about a palm "
+                                   "off by the record: check. That looks accidental; a clear difference reads as meant. The "
+                                   "longer edge can be hemmed, which on an outer layer moves the pockets, lapels and "
+                                   "fastening; a shorter one only another item fixes (values: level — that level; "
                                    "outer_can_be_shortened — no: do not advise hemming this outer layer)",
     "shorten_outer_or_other_outer": "shorten the outer layer to a clean difference (this moves the pockets, "
                                     "the lapels and the fastening), or another item in the outer-layer slot",
@@ -2966,7 +2993,7 @@ def _опис_keep_by():
                                            "follows the figure — or shorten the outer layer and leave the "
                                            "bottom as it is",
     "quilting_geometry_visible_axis": "quilting geometry is a visible axis of volume",
-    "detachable_hood_configuration_axis": "a detachable hood is a configuration choice",
+    "detachable_hood_configuration_axis": "worn with or without the detachable part (values: part)",
     "remove_hood_when_no_volume_needed": "remove the hood when shoulder volume is not wanted",
     "shoulder_levers_vs_her_widest": "the outer layer's levers at the shoulders against the place where she "
                                      "is widest (values: levers — add, remove or cancel volume; widest — "
@@ -3144,8 +3171,9 @@ def _опис_keep_by():
                                         "eyes (item_side vs eyes)",
     "item_colour_toward_eye_class": "support: the item's lightness and saturation class (ISCC-NBS word) goes the "
                                     "way her eye class leads (light eyes: lighter, less saturated; deep eyes: "
-                                    "darker, more saturated); values eyes (light/deep), lightness and saturation "
-                                    "(toward/middle/away), eyes_source. A direction by class, never a verdict",
+                                    "darker, more saturated); values eyes (light/deep), lightness, saturation and "
+                                    "warmth (toward/middle/away; light eyes: cooler, deep eyes: warmer), eyes_source. "
+                                    "A direction by class, never a verdict",
     "item_colour_away_from_eye_class": "the item's lightness or saturation class goes against the way her eye "
                                        "class leads (light eyes: lighter, less saturated; deep eyes: darker, more "
                                        "saturated); values as in item_colour_toward_eye_class. A direction by "
@@ -3154,8 +3182,8 @@ def _опис_keep_by():
                                   "(lightness, chroma, family side; the numbers are a hint)",
     "item_colour_outside_her_palette_near_face": "the item's colour lies outside the windows of her practitioner "
                                                  "palette and the item sits at the neckline (values: slot, outside "
-                                                 "- lightness, chroma, tone), every possible shade of the recorded "
-                                                 "colour being outside the windows. The windows are a hint without "
+                                                 "- lightness, chroma, tone) even at the typical shade of its "
+                                                 "recorded main colour. The windows are a hint without "
                                                  "draping (K-PAL-01), not a verdict that it does not suit her",
     "item_colour_outside_her_palette_far_from_face": "support: the item's colour lies outside the windows of her "
                                                      "practitioner palette and the item sits far from the face "
@@ -3851,8 +3879,6 @@ _ОПИСИ_КЛІТИНОК = {
                               "the edge of a necklace does not coincide with the edge of the neckline (K-JEW-01)"),
     "price_per_combinations": ("ціна речі виправдана кількістю поєднань із нею",
                                "the price is divided by the combinations the item enters (K-PRC-01)"),
-    "repairable_shoes": ("взуття можна ремонтувати й довше носити",
-                         "repairability lengthens the price denominator of the shoes (K-PRC-02)"),
     "glasses_in_chroma": ("колір оправи врівноважений іншими кольорами образу",
                           "glasses frames count in the chroma budget as a permanent colour near the face "
                           "(K-FCE-04)"),
@@ -3880,7 +3906,7 @@ _ОПИСИ_КЛІТИНОК = {
     "P2": "colours_in_her_pairings", "P3": "print_dominant_hers", "P4": "off_palette_has_carrier",
     "P5": "grey_hair_eyes_lead", "P7": "face_colour_eye_side",
     "P8": "scheme_chosen", "P9": "soft_palette_drama_by_lightness", "A5": "necklace_off_neckline",
-    "A7": "price_per_combinations", "A8": "repairable_shoes",
+    "A7": "price_per_combinations",
     "A10": "glasses_in_chroma", "A11": "jewelry_kind_asked", "A12": "accent_surfaces_differ",
     "A13": "weather_withstood", "A14": "metal_is_surface"}
 _спільні = set(ПУНКТИ_ЧЕКЛІСТА) & set(ЗАЯВИ)
@@ -4006,7 +4032,6 @@ if _спільні:
                                "so their edges may coincide",
     "necklace_edge_on_neckline": "the lowest point of the necklace coincides with the neckline edge",
     "outfit_gap_between_hem_and_shoes": "a visible interval separates the lower hem from the footwear edge, without implying bare skin",
-    "outfit_hem_reaches_shoes": "the lower hem meets or covers the footwear edge",
     "outfit_footwear_lighter_than_bottom": "the footwear may look too delicate for the weight and texture of the lower garment",
     "outfit_footwear_heavier_than_bottom": "the footwear may outweigh the light fabric of the lower garment",
     "outfit_leg_line_high_vamp": "a closed, high-cut shoe stands out against the visible leg and cuts the longer line "
@@ -4016,7 +4041,8 @@ if _спільні:
     "outfit_leg_line_low_vamp": "the low-cut shoe carries the visible line of the leg towards the toes",
     "outfit_boot_shaft_at_widest_calf": "the visible top edge of the boot shaft sits at the widest part of the calf",
     "palette_base_missing_on_big_items": "the base colour chosen for the outfit is certainly on none of its visible major "
-                                         "items",
+                                         "items. Unless she picked it herself, it is a starting point, not a test: keep "
+                                         "the outfit if it works for her day",
     "lightest_item_on_goal_zone": "the visible item covering the zone she wants to draw attention away from is certainly "
                                   "lighter, by a step of lightness, than every other visible major item, so it pulls "
                                   "the eye there",
@@ -4071,7 +4097,7 @@ if _спільні:
                                       "(values: zones — what the item shows)",
     # K-OCC-01 — похорон і жалоба (`правила_речі/нагода.py`): велика площина — межа дня, решта — м'яка вісь.
     "large_bright_or_light_area_in_mourning": "for a funeral or mourning the clothes are dark and quiet, and a large part "
-                                              "of this item is bright or light (values: area — bright or light)",
+                                              "of this item is bright or light",
     "not_quiet_in_mourning": "for a funeral or mourning the look is dark and quiet, and this item is not dark, or a "
                              "light, bright or boldly patterned part of it stands out",
     "shine_near_face_in_mourning": "for a funeral or mourning nothing shines near the face, and this item does",
@@ -4086,6 +4112,8 @@ if _спільні:
                                  "and she said the day has dancing, much walking or sport (values: movement)",
     "may_slip_on_active_day": "only the fit holds this strapless item up, and she said the day has dancing, much walking "
                               "or sport (values: movement)",
+    "narrow_step_on_stairs_or_knees": "the skirt line is narrow and has no opening, so it shortens her step, and she said "
+                                      "the day has stairs or kneeling",
     "freedom_of_movement_unknown": "the item record does not say whether this long skirt or dress leaves room for a full "
                                    "step, or what holds this strapless item up",
     # K-MAT-06, R-PRN-07, K-COL-08, K-FIT-04 — м'які осі добору за її метою: суд складу цих речень не пише (`правила_речі.М_ЯКІ`).

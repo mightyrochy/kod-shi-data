@@ -4,6 +4,7 @@ import json
 import unittest
 
 from ядро import інструменти_розмови, ситуація, читач
+from ядро.тести.записи_проб import збережений
 from ядро.тести.тест_одне_вікно import Модель, _виклик, _профіль_ж3, _хід
 from ядро.тести.тест_річ_гардероба import СИНЯ, _у_розмову
 
@@ -13,7 +14,7 @@ from ядро.тести.тест_річ_гардероба import СИНЯ, _у
 def _товар(номер, ціна, колір, кадр=None):
     return {"id": f"{номер}@fixture.invalid", "назва": НАЗВА, "слот": "верх", "url": f"https://fixture.invalid/{номер}", "ціна": ціна,
             "фото": [f"https://fixture.invalid/{кадр or номер}.jpg"], "колір_назва": колір,
-            "мітки_речі": {"місце": "верх", "код": {"kind": "shirt"}}}
+            "запис": збережений("place top | kind shirt")}
 
 
 БІЛА, ЧОРНА = _товар("sku-1", 1800, "білий"), _товар("sku-2", 2400, "чорний")
@@ -74,6 +75,22 @@ class БезЗакріплення(unittest.TestCase):
         self.assertIs(р["закріплена"], True, "потім попросила образ під неї")
 
 
+class РічНаФото(unittest.TestCase):
+    """Річ із примірочної: описана тим самим читанням, що гардероб, але ще не її."""
+
+    def test_готовий_запис_судять_як_покупку(self):
+        речі = _у_розмову(СИНЯ, name=НАЗВА, хоче_купити=True)
+        self.assertEqual((речі[0]["чия"], речі[0]["закріплена"], "з_гардероба" in речі[0]), ("хочу купити", False, False))
+        модель = _суд([], {"photos": ["ф1"]}, репліка={"фото": ["ф1"]}, речі=речі)
+        self.assertEqual([з.вид for з in модель.запити], ["розмова", "розмова"], "фото вдруге не читають")
+        self.assertEqual(len(модель.результат["items"]), 1)
+
+    def test_поруч_із_її_річчю(self):
+        своя = _у_розмову(СИНЯ, лише_питає=True)
+        покупка_, = [р for р in _у_розмову(СИНЯ, досі=своя, хоче_купити=True) if р.get("покупка_з_фото")]
+        self.assertEqual(покупка_["чия"], "хочу купити")
+
+
 class РічВОбраз(unittest.TestCase):
     def _готова(self, каталог):
         import conversation_tools
@@ -86,6 +103,8 @@ class РічВОбраз(unittest.TestCase):
         інша = {**_товар("sku-1", 1800, "сірий", "new"), "url": "https://fixture.invalid/other"}
         with self.assertRaisesRegex(читач.Хибне, "another variant"):
             self._готова([інша])
+        with self.assertRaisesRegex(читач.Хибне, "has not read this thing yet"):
+            self._готова([])
 
 
 if __name__ == "__main__":

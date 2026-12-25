@@ -7,160 +7,841 @@
   "item_record": {
    "type": "object",
    "properties": {
+    "place": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "dress",
+       "jumpsuit",
+       "top",
+       "bottom",
+       "outer layer",
+       "shoes",
+       "bag",
+       "headwear",
+       "scarf",
+       "belt",
+       "earrings",
+       "necklace",
+       "bracelet",
+       "ring",
+       "brooch",
+       "hair",
+       "gloves",
+       "hosiery",
+       "glasses",
+       "watch",
+       "swimwear",
+       "underwear and sleepwear",
+       "set"
+      ]
+     },
+     "minItems": 1
+    },
     "kind": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "t_shirt",
-       "top",
-       "blouse",
-       "shirt",
-       "pullover",
-       "bodysuit",
-       "trousers",
-       "shorts",
-       "skirt",
        "dress",
+       "sundress",
+       "shirt dress",
+       "blazer dress",
+       "sweater dress",
+       "sheath dress",
+       "slip dress",
        "jumpsuit",
-       "set",
+       "dungarees",
+       "t-shirt",
+       "polo",
+       "long-sleeve tee",
+       "fine roll-neck",
+       "tank top",
+       "cami or bandeau",
+       "corset",
+       "bodysuit",
+       "shirt",
+       "blouse",
+       "tunic",
+       "sweater",
+       "sweatshirt",
+       "hoodie",
+       "jeans",
+       "trousers",
+       "joggers",
+       "leggings",
+       "culottes",
+       "shorts",
+       "bike shorts",
+       "skirt",
+       "skort",
+       "coat",
+       "trench",
+       "raincoat",
+       "puffer",
+       "parka",
+       "fur coat",
+       "shearling coat",
+       "biker jacket",
+       "bomber",
+       "denim jacket",
+       "windbreaker",
        "jacket",
+       "shirt jacket",
+       "blazer",
        "cardigan",
        "vest",
-       "coat",
-       "outer_jacket",
-       "cape",
        "kimono",
-       "shoes",
+       "cape",
+       "pumps",
+       "ballet flats",
        "loafers",
        "moccasins",
-       "lace_ups",
+       "oxfords",
+       "monks",
        "sneakers",
        "plimsolls",
-       "sandals",
+       "espadrilles",
+       "heeled sandals",
+       "flat sandals",
        "mules",
        "clogs",
-       "flip_flops",
-       "ankle_boots",
-       "boots",
+       "slides",
+       "heeled ankle boots",
+       "flat ankle boots",
+       "chelsea boots",
+       "western boots",
+       "tall boots",
+       "over-the-knee boots",
+       "sheepskin boots",
+       "rubber boots",
        "bag",
+       "tote",
+       "baguette",
+       "hobo",
+       "bucket bag",
+       "satchel",
        "clutch",
+       "belt bag",
        "backpack",
-       "belt_bag",
-       "beanie",
+       "knit hat",
        "beret",
-       "hat",
-       "bucket_hat",
-       "cap",
-       "headband",
-       "turban",
+       "brimmed hat",
+       "bucket hat",
        "balaclava",
-       "scarf",
-       "kerchief",
-       "triangle_scarf",
+       "cap",
+       "ear warmer",
+       "long scarf",
+       "stole",
+       "square scarf",
+       "bandana",
        "snood",
-       "tie",
-       "detachable_collar",
-       "belt",
-       "chain_belt",
-       "corset_belt",
-       "tie_belt",
+       "detachable collar",
+       "necktie",
+       "buckle belt",
+       "tie belt",
+       "corset belt",
+       "chain belt",
        "studs",
-       "hoops",
        "drops",
-       "cuff_earring",
+       "hoops",
+       "ear cuffs",
        "chain",
        "pendant",
        "beads",
-       "collar",
+       "choker",
+       "chain bracelet",
        "bangle",
-       "cord",
+       "cord bracelet",
+       "beaded bracelet",
        "ring",
        "brooch",
-       "hair_clip",
-       "hairband",
-       "hair_tie",
+       "headband",
+       "hair clip",
        "hairpin",
-       "hair_comb",
+       "scrunchie",
+       "hair ribbon",
        "gloves",
+       "mittens",
+       "fingerless gloves",
        "tights",
+       "stockings",
        "socks",
+       "knee socks",
        "glasses",
        "watch",
-       "swimsuit",
-       "underwear",
-       "pocket_square",
-       "bottom",
-       "outerwear",
-       "headwear",
-       "earrings",
-       "necklace",
-       "bracelet",
-       "hair",
-       "jewelry"
+       "one-piece swimsuit",
+       "two-piece swimsuit",
+       "swim top",
+       "swim bottoms",
+       "beach cover-up",
+       "bra",
+       "briefs",
+       "lingerie set",
+       "thermal underwear",
+       "pyjamas",
+       "nightdress",
+       "robe",
+       "trouser suit",
+       "skirt suit",
+       "shorts suit",
+       "tracksuit",
+       "matching set"
       ]
      },
-     "minItems": 1,
-     "description": "Item kinds. Her general word for several kinds is the code of their place, which stands for all of them: bottom — trousers, shorts, skirt; outerwear — jacket, cardigan, vest, coat, outer_jacket, cape, kimono; headwear — beanie, beret, hat, bucket_hat, cap, headband, turban, balaclava; earrings — studs, hoops, drops, cuff_earring; necklace — chain, pendant, beads, collar; bracelet — chain, beads, bangle, cord; hair — hair_clip, hairband, hair_tie, hairpin, hair_comb; jewelry — earrings, necklace, bracelet, ring, brooch, hair."
+     "minItems": 1
     },
-    "nickname": {
+    "worn as": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "suit",
-       "jeans",
-       "leggings",
-       "longsleeve",
-       "polo",
-       "hoodie",
-       "sweatshirt",
+       "on the body",
+       "over a thin top",
+       "over a sweater",
+       "as outerwear"
+      ]
+     },
+     "minItems": 1
+    },
+    "colours.where": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "base",
+       "second base",
+       "pattern",
+       "trim",
+       "top part",
+       "bottom part",
+       "collar",
+       "sleeves",
+       "sole",
+       "reverse",
+       "frame",
+       "lens"
+      ]
+     },
+     "minItems": 1
+    },
+    "colours.family": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "red",
+       "pink",
+       "orange",
+       "yellow",
+       "olive",
+       "green",
+       "turquoise",
+       "blue",
+       "purple",
+       "brown",
+       "beige",
+       "grey",
+       "black",
+       "white",
+       "silver",
+       "gold"
+      ]
+     },
+     "minItems": 1
+    },
+    "colours.lightness": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "very light",
+       "light",
+       "medium",
+       "dark",
+       "very dark"
+      ]
+     },
+     "minItems": 1
+    },
+    "colours.purity": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "greyish",
+       "muted",
+       "clear",
+       "vivid"
+      ]
+     },
+     "minItems": 1
+    },
+    "colours.undertone": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "warm",
+       "neutral",
+       "cool"
+      ]
+     },
+     "minItems": 1
+    },
+    "metal": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "gold",
+       "silver",
+       "rose gold",
+       "copper or bronze",
+       "dark",
+       "none"
+      ]
+     },
+     "minItems": 1
+    },
+    "hem": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/body_scale"
+     },
+     "minItems": 1
+    },
+    "sleeve": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "strapless",
+       "straps",
+       "sleeveless",
+       "cap",
+       "above elbow",
+       "elbow",
+       "below elbow",
+       "wrist",
+       "hand"
+      ]
+     },
+     "minItems": 1
+    },
+    "neckline.shape": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "round",
+       "V",
+       "square",
+       "boat",
+       "sweetheart",
+       "cowl",
+       "halter",
+       "one shoulder",
+       "off shoulder",
+       "strapless",
+       "high neck",
+       "wrap"
+      ]
+     },
+     "minItems": 1
+    },
+    "neckline.lowest": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/body_scale"
+     },
+     "minItems": 1
+    },
+    "back": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "closed",
+       "open to shoulder blades",
+       "open to waist",
+       "below waist"
+      ]
+     },
+     "minItems": 1
+    },
+    "see-through": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "no",
+       "slightly",
+       "sheer"
+      ]
+     },
+     "minItems": 1
+    },
+    "skin shown": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "belly",
+       "sides",
+       "bust",
+       "shoulder",
+       "back",
+       "thigh",
+       "arms",
+       "legs",
+       "none"
+      ]
+     },
+     "minItems": 1
+    },
+    "rise": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "high",
+       "mid",
+       "low"
+      ]
+     },
+     "minItems": 1
+    },
+    "waistline": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "under bust",
+       "at waist",
+       "below waist",
+       "none"
+      ]
+     },
+     "minItems": 1
+    },
+    "fit.top": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "fitted",
+       "straight",
+       "loose",
+       "voluminous"
+      ]
+     },
+     "minItems": 1
+    },
+    "fit.waist": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "fitted",
+       "straight",
+       "loose",
+       "voluminous"
+      ]
+     },
+     "minItems": 1
+    },
+    "fit.belly": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "fitted",
+       "straight",
+       "loose",
+       "voluminous"
+      ]
+     },
+     "minItems": 1
+    },
+    "fit.hips": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "fitted",
+       "straight",
+       "loose",
+       "voluminous"
+      ]
+     },
+     "minItems": 1
+    },
+    "toward hem": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "tapers",
+       "even",
+       "flares",
+       "flares only at hem"
+      ]
+     },
+     "minItems": 1
+    },
+    "sleeve volume": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "none",
+       "narrow",
+       "straight",
+       "wide",
+       "flared to wrist",
+       "puffed at top",
+       "puffed throughout"
+      ]
+     },
+     "minItems": 1
+    },
+    "shoulder": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "natural",
+       "dropped",
+       "raglan",
+       "cut in one",
+       "padded",
+       "none"
+      ]
+     },
+     "minItems": 1
+    },
+    "stretch": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "no",
+       "slightly",
+       "well"
+      ]
+     },
+     "minItems": 1
+    },
+    "collar.type": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "none",
+       "shirt",
+       "rounded fold-over",
+       "stand",
        "turtleneck",
-       "sheath",
-       "trench",
-       "puffer",
-       "fur_coat",
-       "sheepskin_coat",
-       "over_knee_boots",
-       "chelsea",
-       "uggs",
-       "heeled_ankle_boots",
-       "heeled_sandals",
-       "pumps",
-       "wrap_scarf",
-       "baseball_cap",
-       "flat_cap"
+       "lapels",
+       "peak lapels",
+       "shawl",
+       "hood",
+       "fur",
+       "cowl",
+       "bow or ruffle"
       ]
      },
      "minItems": 1
     },
-    "material": {
+    "collar.height": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "textile",
-       "leather",
-       "faux_leather",
-       "fur",
-       "faux_fur",
-       "shearling",
-       "rubber",
-       "plastic",
-       "metal",
-       "glass",
-       "stone",
-       "pearls",
-       "organic",
-       "straw",
-       "suede",
-       "nubuck",
-       "patent_leather"
+       "low",
+       "mid-neck",
+       "to chin"
       ]
      },
      "minItems": 1
     },
-    "fiber": {
+    "closure.front": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "does not open",
+       "single-breasted",
+       "double-breasted",
+       "wrap",
+       "does not meet"
+      ]
+     },
+     "minItems": 1
+    },
+    "closure.with": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "buttons",
+       "zip",
+       "snaps",
+       "hooks",
+       "tie",
+       "belt"
+      ]
+     },
+     "minItems": 1
+    },
+    "own belt.is": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "none",
+       "removable",
+       "sewn on"
+      ]
+     },
+     "minItems": 1
+    },
+    "own belt.type": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "tie",
+       "buckle"
+      ]
+     },
+     "minItems": 1
+    },
+    "own belt.width": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "narrow",
+       "medium",
+       "wide"
+      ]
+     },
+     "minItems": 1
+    },
+    "fits under": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "chunky sweater",
+       "thin top",
+       "only a tank or cami"
+      ]
+     },
+     "minItems": 1
+    },
+    "removable": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "hood",
+       "fur trim",
+       "lining",
+       "sleeves",
+       "none"
+      ]
+     },
+     "minItems": 1
+    },
+    "adds width": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "shoulders",
+       "bust",
+       "waist",
+       "hips",
+       "nowhere"
+      ]
+     },
+     "minItems": 1
+    },
+    "details.what": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "pleats",
+       "gathers",
+       "draping",
+       "ruffle",
+       "tier",
+       "peplum",
+       "yoke or capelet",
+       "slit",
+       "cutout",
+       "asymmetry",
+       "tucks or darts",
+       "pressed crease",
+       "shaping seam",
+       "panel seam",
+       "contrast seam",
+       "topstitching",
+       "piping or edging",
+       "insert",
+       "turn-up",
+       "elastic",
+       "lace",
+       "embroidery",
+       "applique",
+       "flower",
+       "bow",
+       "tie or cord",
+       "lacing",
+       "fringe",
+       "tassels",
+       "feathers",
+       "fur",
+       "sequins",
+       "rhinestones or stones",
+       "enamel",
+       "beads or pearls",
+       "studs or spikes",
+       "chain",
+       "buckle",
+       "visible buttons",
+       "visible zip",
+       "metal plate",
+       "lettering or emblem",
+       "patch",
+       "epaulettes",
+       "tab or half-belt",
+       "loop",
+       "flap",
+       "pocket",
+       "patch pocket",
+       "cargo pocket",
+       "perforation",
+       "eyelets",
+       "quilting",
+       "shaped edge",
+       "wide cuff",
+       "strap",
+       "ring or clasp",
+       "charm or medallion",
+       "sculpted sole",
+       "ripped",
+       "distressed"
+      ]
+     },
+     "minItems": 1
+    },
+    "details.where": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "collar",
+       "shoulders",
+       "bust",
+       "back",
+       "sleeve",
+       "cuff",
+       "waist",
+       "hips",
+       "side",
+       "bottom edge",
+       "front",
+       "closure",
+       "pocket",
+       "ends",
+       "toe",
+       "instep",
+       "heel back",
+       "shaft",
+       "heel",
+       "sole",
+       "handle or strap",
+       "flap",
+       "corners",
+       "crown",
+       "hat band",
+       "brim",
+       "pendant",
+       "chain",
+       "frame",
+       "temple arm",
+       "all over"
+      ]
+     },
+     "minItems": 1
+    },
+    "material.what": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "woven cotton or viscose",
+       "linen",
+       "denim",
+       "corduroy",
+       "fine jersey",
+       "sweater knit",
+       "sweatshirt fabric",
+       "fleece",
+       "wool suiting",
+       "wool coating",
+       "tweed",
+       "boucle",
+       "flannel",
+       "smooth suiting",
+       "satin or silk",
+       "chiffon",
+       "mesh",
+       "lace",
+       "crepe",
+       "velvet",
+       "jacquard",
+       "sequins",
+       "lurex",
+       "leather",
+       "patent leather",
+       "suede",
+       "shearling",
+       "fur",
+       "technical sports",
+       "raincoat fabric",
+       "rubber",
+       "straw or wicker",
+       "metal",
+       "pearls",
+       "stone",
+       "glass",
+       "plastic",
+       "wood",
+       "padding"
+      ]
+     },
+     "minItems": 1
+    },
+    "material.where": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "outside",
+       "inside",
+       "trim"
+      ]
+     },
+     "minItems": 1
+    },
+    "composition": {
      "type": "array",
      "items": {
       "type": "string",
@@ -182,7 +863,7 @@
        "polyamide",
        "acrylic",
        "elastane",
-       "metallic_yarn",
+       "metallic yarn",
        "ramie",
        "hemp",
        "polyethylene",
@@ -191,51 +872,26 @@
      },
      "minItems": 1
     },
-    "fabric_type": {
+    "origin": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "plain",
-       "denim",
-       "satin",
-       "chiffon",
-       "crepe",
-       "organza",
-       "tulle",
-       "tweed",
-       "boucle",
-       "corduroy",
-       "velvet",
-       "velour",
-       "fleece",
-       "french_terry",
-       "jersey_fine",
-       "coating_wool",
-       "raincoat_fabric",
-       "jacquard",
-       "suiting",
-       "shirting",
-       "flannel",
-       "canvas",
-       "softshell",
-       "membrane",
-       "oxford",
-       "twill",
-       "taffeta",
-       "batiste",
-       "tapestry",
-       "muslin",
-       "bengaline",
-       "chambray",
-       "linen",
-       "voile",
-       "rib_knit",
-       "fine_knit",
-       "chunky_knit",
-       "cable_knit",
-       "waffle_knit",
-       "quilted_shell"
+       "natural",
+       "imitation",
+       "blend"
+      ]
+     },
+     "minItems": 1
+    },
+    "thickness": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "thin",
+       "medium",
+       "thick"
       ]
      },
      "minItems": 1
@@ -247,196 +903,268 @@
       "enum": [
        "smooth",
        "ribbed",
-       "short_pile",
+       "knit pattern",
+       "openwork",
+       "short pile",
        "fluffy",
        "looped",
-       "textured",
-       "quilted",
-       "grained",
+       "finely quilted",
+       "puffer quilted",
        "embossed",
-       "distressed"
+       "grained"
       ]
      },
      "minItems": 1
     },
-    "shine": {
+    "shine.amount": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
        "matte",
-       "silky",
-       "glossy",
-       "mirror",
-       "sparkly"
+       "faint",
+       "shiny",
+       "mirror"
       ]
      },
      "minItems": 1
     },
-    "sheerness": {
+    "shine.sparkles": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "opaque",
-       "semi_sheer",
-       "sheer"
+       "yes",
+       "no"
       ]
      },
      "minItems": 1
     },
-    "print": {
+    "shine.where": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "stripes",
+       "all over",
+       "top part",
+       "bottom part",
+       "small areas"
+      ]
+     },
+     "minItems": 1
+    },
+    "pattern": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "none",
+       "any"
+      ]
+     },
+     "minItems": 1
+    },
+    "pattern.what": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "stripe",
        "check",
-       "polka_dot",
+       "dots",
        "floral",
-       "botanical",
-       "animal_skin",
-       "animals",
+       "foliage",
+       "animal skin",
+       "animals and figures",
        "geometric",
+       "paisley",
        "abstract",
-       "ornament",
-       "camouflage",
-       "military_issue",
-       "monogram",
+       "picture",
        "lettering",
-       "hearts",
-       "stars",
-       "bow",
-       "figurative",
-       "ukrainian_ethno",
-       "any"
-      ]
-     },
-     "minItems": 1,
-     "description": "any — only in refusals: she refuses this feature altogether, whatever it is; give this one code instead of listing the values."
-    },
-    "length": {
-     "type": "array",
-     "items": {
-      "type": "string",
-      "enum": [
-       "underbust",
-       "waist",
-       "high_hip",
-       "hip",
-       "mid_thigh",
-       "above_knee",
-       "knee",
-       "below_knee",
-       "mid_calf",
-       "low_calf",
-       "ankle",
-       "foot",
-       "floor"
+       "folk ornament",
+       "camouflage",
+       "tonal",
+       "melange"
       ]
      },
      "minItems": 1
     },
-    "sleeve_length": {
+    "pattern.size": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "strapless",
-       "straps",
-       "sleeveless",
-       "shoulder",
-       "above_elbow",
-       "elbow",
-       "below_elbow",
-       "wrist",
-       "hand"
+       "barely visible",
+       "small",
+       "medium",
+       "large"
       ]
      },
      "minItems": 1
     },
-    "fit": {
+    "pattern.contrast": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "tight",
-       "regular",
-       "relaxed",
-       "oversized"
+       "quiet",
+       "medium",
+       "sharp"
       ]
      },
      "minItems": 1
     },
-    "shoe_height": {
+    "pattern.direction": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "mid_thigh",
-       "above_knee",
-       "knee",
-       "below_knee",
-       "mid_calf",
-       "low_calf",
-       "ankle",
-       "foot"
+       "lengthwise",
+       "crosswise",
+       "diagonal"
       ]
      },
      "minItems": 1
     },
-    "heel_shape": {
+    "pattern.where": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "all over",
+       "one spot",
+       "edge"
+      ]
+     },
+     "minItems": 1
+    },
+    "logo": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
        "none",
-       "stiletto",
-       "kitten",
-       "block",
-       "cone",
-       "flared",
-       "wedge",
-       "sculpted",
-       "any"
-      ]
-     },
-     "minItems": 1,
-     "description": "any — only in refusals: she refuses this feature altogether, whatever it is; give this one code instead of listing the values."
-    },
-    "toe_shape": {
-     "type": "array",
-     "items": {
-      "type": "string",
-      "enum": [
-       "round",
-       "almond",
-       "pointed",
-       "square",
-       "open"
+       "small",
+       "large"
       ]
      },
      "minItems": 1
     },
-    "metal_tone": {
+    "dressiness": {
      "type": "array",
      "items": {
       "type": "string",
       "enum": [
-       "none",
-       "yellow",
-       "white",
-       "rose",
-       "copper",
-       "black",
-       "mixed",
-       "any"
+       "home",
+       "everyday",
+       "neat",
+       "smart",
+       "formal",
+       "evening",
+       "ceremonial",
+       "adapts"
       ]
      },
-     "minItems": 1,
-     "description": "any — only in refusals: she refuses this feature altogether, whatever it is; give this one code instead of listing the values."
+     "minItems": 1
     },
-    "register": {
+    "character": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "restrained",
+       "ordinary",
+       "festive",
+       "evening or club"
+      ]
+     },
+     "minItems": 1
+    },
+    "purpose": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "ordinary",
+       "workout",
+       "beach and water",
+       "sleep"
+      ]
+     },
+     "minItems": 1
+    },
+    "warms": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "not at all",
+       "slightly",
+       "moderately",
+       "well",
+       "strongly"
+      ]
+     },
+     "minItems": 1
+    },
+    "season": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "summer",
+       "any",
+       "winter"
+      ]
+     },
+     "minItems": 1
+    },
+    "rain and snow": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "protects",
+       "withstands",
+       "gets ruined"
+      ]
+     },
+     "minItems": 1
+    },
+    "wind": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "protects",
+       "lets through"
+      ]
+     },
+     "minItems": 1
+    },
+    "stride": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "free",
+       "restricted"
+      ]
+     },
+     "minItems": 1
+    },
+    "stays put": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "securely",
+       "may slip"
+      ]
+     },
+     "minItems": 1
+    },
+    "style": {
      "type": "array",
      "items": {
       "type": "string",
@@ -446,14 +1174,351 @@
        "preppy",
        "streetwear",
        "workwear",
-       "athleisure",
+       "sporty",
        "romantic",
        "boho",
-       "rock_grunge",
-       "quiet_luxury",
-       "gorpcore",
+       "rock",
+       "quiet luxury",
+       "outdoor",
        "dramatic",
-       "ukrainian_ethno"
+       "ukrainian ethno",
+       "vintage",
+       "western",
+       "nautical"
+      ]
+     },
+     "minItems": 1
+    },
+    "shoe.top ends at": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/body_scale"
+     },
+     "minItems": 1
+    },
+    "shoe.heel": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "none",
+       "even platform",
+       "wedge",
+       "block",
+       "tapered",
+       "stiletto"
+      ]
+     },
+     "minItems": 1
+    },
+    "shoe.heel height": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "up to 3 cm",
+       "3–5",
+       "5–8",
+       "over 8"
+      ]
+     },
+     "minItems": 1
+    },
+    "shoe.toe shape": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "pointed",
+       "almond",
+       "round",
+       "square"
+      ]
+     },
+     "minItems": 1
+    },
+    "shoe.toes": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "closed",
+       "open"
+      ]
+     },
+     "minItems": 1
+    },
+    "shoe.heel back": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "closed",
+       "strap",
+       "open"
+      ]
+     },
+     "minItems": 1
+    },
+    "shoe.instep": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "open",
+       "strap",
+       "closed"
+      ]
+     },
+     "minItems": 1
+    },
+    "shoe.straps": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "none",
+       "between toes",
+       "across toes",
+       "over instep",
+       "crossed",
+       "around ankle"
+      ]
+     },
+     "minItems": 1
+    },
+    "shoe.sole": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "smooth",
+       "light tread",
+       "deep tread"
+      ]
+     },
+     "minItems": 1
+    },
+    "shoe.sole thickness": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "thin",
+       "medium",
+       "thick"
+      ]
+     },
+     "minItems": 1
+    },
+    "shoe.shaft": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "fitted",
+       "loose"
+      ]
+     },
+     "minItems": 1
+    },
+    "bag.size": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "tiny",
+       "small",
+       "medium",
+       "large"
+      ]
+     },
+     "minItems": 1
+    },
+    "bag.carried": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "in hand",
+       "on shoulder",
+       "under arm",
+       "crossbody",
+       "at waist",
+       "on back"
+      ]
+     },
+     "minItems": 1
+    },
+    "bag.shape": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "elongated",
+       "square",
+       "tall",
+       "round",
+       "crescent",
+       "slouchy"
+      ]
+     },
+     "minItems": 1
+    },
+    "jewellery.scale": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "barely visible",
+       "small",
+       "medium",
+       "large"
+      ]
+     },
+     "minItems": 1
+    },
+    "jewellery.hangs to": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "earlobe",
+       "jaw",
+       "neck",
+       "collarbones",
+       "upper chest",
+       "bust",
+       "under bust",
+       "waist",
+       "hip bones",
+       "widest hips",
+       "mid-thigh",
+       "above knee",
+       "knee",
+       "below knee",
+       "widest calf",
+       "below calf",
+       "ankle",
+       "foot",
+       "floor"
+      ]
+     },
+     "minItems": 1
+    },
+    "jewellery.stone": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "none",
+       "clear",
+       "opaque"
+      ]
+     },
+     "minItems": 1
+    },
+    "accessory.brim": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "none",
+       "narrow",
+       "medium",
+       "wide"
+      ]
+     },
+     "minItems": 1
+    },
+    "accessory.worn on": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "under bust",
+       "waist",
+       "hip bones",
+       "widest hips"
+      ]
+     },
+     "minItems": 1
+    },
+    "accessory.width": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "narrow",
+       "medium",
+       "wide"
+      ]
+     },
+     "minItems": 1
+    },
+    "accessory.size": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "ribbon",
+       "small",
+       "medium",
+       "large"
+      ]
+     },
+     "minItems": 1
+    },
+    "accessory.worn at": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "neck",
+       "shoulders",
+       "head",
+       "bag"
+      ]
+     },
+     "minItems": 1
+    },
+    "accessory.length": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "hand",
+       "wrist",
+       "below elbow",
+       "elbow",
+       "longer"
+      ]
+     },
+     "minItems": 1
+    },
+    "accessory.for": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "sun",
+       "vision"
+      ]
+     },
+     "minItems": 1
+    },
+    "accessory.frame": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "rectangular",
+       "square",
+       "round",
+       "oval",
+       "cat-eye",
+       "aviator",
+       "shield"
       ]
      },
      "minItems": 1
@@ -461,6 +1526,28 @@
    },
    "required": [],
    "additionalProperties": false
+  },
+  "body_scale": {
+   "type": "string",
+   "enum": [
+    "neck",
+    "collarbones",
+    "upper chest",
+    "bust",
+    "under bust",
+    "waist",
+    "hip bones",
+    "widest hips",
+    "mid-thigh",
+    "above knee",
+    "knee",
+    "below knee",
+    "widest calf",
+    "below calf",
+    "ankle",
+    "foot",
+    "floor"
+   ]
   },
   "her_words": {
    "type": "array",
@@ -1977,95 +3064,17 @@
           "type": "object",
           "properties": {
            "kind": {
-            "const": "color_name"
-           },
-           "value": {
-            "type": "string",
-            "enum": [
-             "black",
-             "white",
-             "grey",
-             "graphite",
-             "beige",
-             "cream",
-             "milky",
-             "sand",
-             "taupe",
-             "camel",
-             "latte",
-             "cocoa",
-             "brown",
-             "chocolate",
-             "red",
-             "burgundy",
-             "cherry",
-             "raspberry",
-             "brick",
-             "terracotta",
-             "ginger",
-             "coral",
-             "orange",
-             "peach",
-             "yellow",
-             "lemon",
-             "mustard",
-             "golden",
-             "khaki",
-             "olive",
-             "green",
-             "pine_green",
-             "mint",
-             "turquoise",
-             "petrol",
-             "light_blue",
-             "denim_blue",
-             "blue",
-             "navy",
-             "lilac",
-             "purple",
-             "plum",
-             "magenta",
-             "fuchsia",
-             "pink",
-             "rose",
-             "powder_pink",
-             "silvery",
-             "pearly",
-             "creamy",
-             "mocha",
-             "cappuccino",
-             "powder",
-             "soft_pink",
-             "emerald",
-             "electric_blue"
-            ]
-           },
-           "words": {
-            "$ref": "#/$defs/her_words"
-           }
-          },
-          "required": [
-           "kind",
-           "value",
-           "words"
-          ],
-          "additionalProperties": false
-         },
-         {
-          "type": "object",
-          "properties": {
-           "kind": {
             "const": "zone"
            },
            "value": {
             "type": "string",
             "enum": [
              "neckline",
-             "back",
-             "arms",
              "shoulders",
+             "arms",
              "legs",
-             "belly"
+             "belly",
+             "back"
             ]
            },
            "words": {
@@ -2083,38 +3092,28 @@
           "type": "object",
           "properties": {
            "kind": {
-            "const": "feature"
-           },
-           "value": {
-            "const": "heels"
+            "const": "no_heels"
            },
            "words": {
             "$ref": "#/$defs/her_words"
+           }
+          },
+          "required": [
+           "kind",
+           "words"
+          ],
+          "additionalProperties": false
+         },
+         {
+          "type": "object",
+          "properties": {
+           "kind": {
+            "const": "heel_height"
            },
            "max_cm": {
             "type": "number",
             "exclusiveMinimum": 0,
             "maximum": 30
-           }
-          },
-          "required": [
-           "kind",
-           "value",
-           "words"
-          ],
-          "additionalProperties": false
-         },
-         {
-          "type": "object",
-          "properties": {
-           "kind": {
-            "const": "feature"
-           },
-           "value": {
-            "type": "string",
-            "enum": [
-             "large_print"
-            ]
            },
            "words": {
             "$ref": "#/$defs/her_words"
@@ -2122,7 +3121,7 @@
           },
           "required": [
            "kind",
-           "value",
+           "max_cm",
            "words"
           ],
           "additionalProperties": false
@@ -5101,67 +6100,6 @@
              "minItems": 1,
              "description": "Numbers of her words this comes from"
             },
-            "colour": {
-             "type": "string",
-             "enum": [
-              "black",
-              "white",
-              "grey",
-              "graphite",
-              "beige",
-              "cream",
-              "milky",
-              "sand",
-              "taupe",
-              "camel",
-              "latte",
-              "cocoa",
-              "brown",
-              "chocolate",
-              "red",
-              "burgundy",
-              "cherry",
-              "raspberry",
-              "brick",
-              "terracotta",
-              "ginger",
-              "coral",
-              "orange",
-              "peach",
-              "yellow",
-              "lemon",
-              "mustard",
-              "golden",
-              "khaki",
-              "olive",
-              "green",
-              "pine_green",
-              "mint",
-              "turquoise",
-              "petrol",
-              "light_blue",
-              "denim_blue",
-              "blue",
-              "navy",
-              "lilac",
-              "purple",
-              "plum",
-              "magenta",
-              "fuchsia",
-              "pink",
-              "rose",
-              "powder_pink",
-              "silvery",
-              "pearly",
-              "creamy",
-              "mocha",
-              "cappuccino",
-              "powder",
-              "soft_pink",
-              "emerald",
-              "electric_blue"
-             ]
-            },
             "hers": {
              "type": "string",
              "enum": [
@@ -5183,7 +6121,7 @@
             "words"
            ],
            "additionalProperties": false,
-           "description": "the item she names in words and has no photo of, written like a named item: record is what she said it is, colour and hers as she said, words are the numbers of her words about it"
+           "description": "the item she names in words and has no photo of, written like a named item: record is what she said it is, hers as she said, words are the numbers of her words about it"
           },
           "screen_items": {
            "type": "array",
@@ -5231,14 +6169,11 @@
            "items": {
             "type": "string",
             "enum": [
-             "size_fit",
-             "buying",
              "wardrobe",
-             "her_colours",
-             "fashion"
+             "her_colours"
             ]
            },
-           "description": "only when she asks about it, not for how an item suits her: size_fit (sizes, fit, alteration, what pinches or slips); buying (whether to buy, worth its price, how long it lasts, shopping); wardrobe (her own clothes: where to start, what lies unworn, what is missing); her_colours (colours to avoid, colour by her face, lipstick, too bright or noticeable); fashion (what is in or out of fashion now, not her age)"
+           "description": "facts for a question that is not about one item: wardrobe (her own clothes as a whole: what is missing, where to start, what lies unworn); her_colours (which colours suit her or to avoid)"
           }
          }
         }
@@ -5258,334 +6193,182 @@
          "properties": {
           "record": {
            "type": "object",
+           "description": "the item she looks for: вид or місце when she names one, and every quality she names that has a key"
+          },
+          "colour_names": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "string",
+            "enum": [
+             "red",
+             "burgundy",
+             "marsala",
+             "cherry",
+             "pink",
+             "powder pink",
+             "raspberry",
+             "fuchsia",
+             "coral",
+             "peach",
+             "orange",
+             "terracotta",
+             "rust",
+             "copper",
+             "yellow",
+             "lemon",
+             "mustard",
+             "olive",
+             "khaki",
+             "green",
+             "dark green",
+             "emerald",
+             "lime",
+             "mint",
+             "sage",
+             "turquoise",
+             "blue",
+             "navy",
+             "light blue",
+             "cobalt",
+             "purple",
+             "aubergine",
+             "plum",
+             "lilac",
+             "lavender",
+             "brown",
+             "chocolate",
+             "cognac",
+             "caramel",
+             "camel",
+             "beige",
+             "sand",
+             "nude",
+             "cream",
+             "off-white",
+             "grey",
+             "charcoal",
+             "black",
+             "white",
+             "silver",
+             "gold",
+             "bronze"
+            ]
+           },
+           "description": "the colour she looks for: every name in the list of a shade that is exactly what her word names, not only its translation; record then has no colours.family and no colours.lightness"
+          },
+          "edge_colour_names": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "string",
+            "enum": [
+             "red",
+             "burgundy",
+             "marsala",
+             "cherry",
+             "pink",
+             "powder pink",
+             "raspberry",
+             "fuchsia",
+             "coral",
+             "peach",
+             "orange",
+             "terracotta",
+             "rust",
+             "copper",
+             "yellow",
+             "lemon",
+             "mustard",
+             "olive",
+             "khaki",
+             "green",
+             "dark green",
+             "emerald",
+             "lime",
+             "mint",
+             "sage",
+             "turquoise",
+             "blue",
+             "navy",
+             "light blue",
+             "cobalt",
+             "purple",
+             "aubergine",
+             "plum",
+             "lilac",
+             "lavender",
+             "brown",
+             "chocolate",
+             "cognac",
+             "caramel",
+             "camel",
+             "beige",
+             "sand",
+             "nude",
+             "cream",
+             "off-white",
+             "grey",
+             "charcoal",
+             "black",
+             "white",
+             "silver",
+             "gold",
+             "bronze"
+            ]
+           },
+           "description": "names of the neighbouring shades that some people would still call by her word: such items come after the exact ones"
+          },
+          "edge": {
+           "type": "object",
+           "description": "for keys of record, their neighbouring answers that some people would still call by her word: such items come after the exact ones"
+          },
+          "beyond_record": {
+           "type": "object",
            "additionalProperties": false,
            "required": [
-            "kind"
+            "what"
            ],
            "properties": {
-            "kind": {
-             "type": "array"
+            "what": {
+             "type": "string",
+             "minLength": 1,
+             "description": "the item she means, in plain English, with what no answer of any key says and what it looks like"
             },
-            "nickname": {
-             "type": "array"
-            },
-            "material": {
-             "type": "array"
-            },
-            "fiber": {
-             "type": "array"
-            },
-            "fabric_type": {
-             "type": "array"
-            },
-            "surface": {
-             "type": "array"
-            },
-            "shine": {
-             "type": "array"
-            },
-            "sheerness": {
-             "type": "array"
-            },
-            "print": {
+            "lists": {
              "type": "array",
+             "minItems": 1,
              "items": {
               "type": "string",
               "enum": [
-               "none",
-               "stripes",
-               "check",
-               "polka_dot",
-               "floral",
-               "botanical",
-               "animal_skin",
-               "animals",
-               "geometric",
-               "abstract",
-               "ornament",
-               "camouflage",
-               "military_issue",
-               "monogram",
-               "lettering",
-               "hearts",
-               "stars",
-               "bow",
-               "figurative",
-               "ukrainian_ethno",
-               "any"
+               "colours",
+               "details",
+               "material",
+               "pattern"
               ]
              },
-             "minItems": 1,
-             "description": "none — a plain item; any — with a print, whatever it is."
-            },
-            "length": {
-             "type": "array"
-            },
-            "sleeve_length": {
-             "type": "array"
-            },
-            "fit": {
-             "type": "array"
-            },
-            "shoe_height": {
-             "type": "array"
-            },
-            "heel_shape": {
-             "type": "array"
-            },
-            "toe_shape": {
-             "type": "array"
-            },
-            "metal_tone": {
-             "type": "array"
-            },
-            "register": {
-             "type": "array"
-            },
-            "silhouette": {
-             "type": "array",
-             "items": {
-              "type": "string",
-              "enum": [
-               "straight",
-               "fitted",
-               "a_line",
-               "flared",
-               "full",
-               "cocoon",
-               "tapered",
-               "mermaid",
-               "wide"
-              ]
-             },
-             "minItems": 1,
-             "description": "Shape of the garment."
-            },
-            "details": {
-             "type": "array",
-             "items": {
-              "type": "string",
-              "enum": [
-               "none",
-               "pleats",
-               "gathers",
-               "draping",
-               "ruffles",
-               "tiers",
-               "slit",
-               "cutout",
-               "asymmetry",
-               "yoke",
-               "epaulettes",
-               "creases",
-               "peplum",
-               "corset",
-               "tucks",
-               "turn_ups",
-               "elastic",
-               "drawstring",
-               "tab",
-               "shoulder_pads",
-               "flap",
-               "bias",
-               "pockets",
-               "flare",
-               "cuffs",
-               "straps",
-               "seam",
-               "darts",
-               "tie",
-               "taper",
-               "collar",
-               "zip",
-               "raglan",
-               "ribbing",
-               "fringe",
-               "vent",
-               "button_placket",
-               "perforations",
-               "panels",
-               "belt_loops",
-               "openwork",
-               "pull_tab",
-               "baffles",
-               "waistband",
-               "cable",
-               "godet",
-               "binding",
-               "gussets",
-               "embroidery",
-               "lace",
-               "applique",
-               "sequins",
-               "beads",
-               "rhinestones",
-               "pearls",
-               "studs",
-               "tassels",
-               "feathers",
-               "fur_trim",
-               "bow",
-               "flower",
-               "ribbon",
-               "piping",
-               "topstitching",
-               "logo",
-               "military_insignia",
-               "chain",
-               "buttons",
-               "buckle",
-               "rivets",
-               "lettering",
-               "eyelets",
-               "braiding",
-               "stitching",
-               "fastening",
-               "hardware"
-              ]
-             },
-             "minItems": 1,
-             "description": "Construction detail or added embellishment. Use its exact code even when it also reflects light."
-            },
-            "warmth": {
-             "type": "array",
-             "items": {
-              "type": "string",
-              "enum": [
-               "light",
-               "medium",
-               "warm"
-              ]
-             },
-             "minItems": 1,
-             "description": "How warm the item is: warm for a winter or insulated one."
-            },
-            "collar": {
-             "type": "array",
-             "items": {
-              "type": "string",
-              "enum": [
-               "none",
-               "band",
-               "turtleneck",
-               "shirt_collar",
-               "peter_pan",
-               "lapels",
-               "shawl",
-               "open_collar",
-               "pussy_bow",
-               "cowl",
-               "sailor"
-              ]
-             },
-             "minItems": 1,
-             "description": "Kind of collar."
-            },
-            "hood": {
-             "type": "array",
-             "items": {
-              "type": "string",
-              "enum": [
-               "none",
-               "yes",
-               "detachable"
-              ]
-             },
-             "minItems": 1,
-             "description": "Whether it has a hood."
+             "description": "the lists of the record where a describer would write of it; left out for the shape, cut or look of the whole item"
             }
            },
-           "description": "the item she looks for, with every quality she names that has a code. Several codes in one field are alternatives: when her word fits several kinds, give them all"
+           "description": "only when she names a thing no answer of any key says: a reader then goes through the describers' own words and picks the items that are it, among those that fit record; so record still has every key that is true of it"
           },
-          "colour": {
-           "type": "string",
-           "enum": [
-            "black",
-            "washed black",
-            "charcoal",
-            "mid grey",
-            "light grey",
-            "blue-grey",
-            "white",
-            "off-white",
-            "cream",
-            "light beige",
-            "beige",
-            "dark beige",
-            "greige",
-            "taupe",
-            "dark taupe",
-            "camel",
-            "caramel",
-            "mocha",
-            "brown",
-            "reddish brown",
-            "chocolate",
-            "espresso",
-            "rust",
-            "burnt orange",
-            "orange",
-            "peach",
-            "coral",
-            "yellow",
-            "pale yellow",
-            "lemon",
-            "neon yellow",
-            "mustard",
-            "gold",
-            "rose gold",
-            "silver",
-            "bright red",
-            "orange-red",
-            "deep red",
-            "burgundy",
-            "raspberry",
-            "fuchsia",
-            "hot pink",
-            "pink",
-            "pale pink",
-            "powder pink",
-            "dusty rose",
-            "mauve",
-            "lilac",
-            "purple",
-            "plum",
-            "ice blue",
-            "light blue",
-            "periwinkle",
-            "blue",
-            "cobalt",
-            "dusty blue",
-            "light denim",
-            "mid denim",
-            "dark denim",
-            "navy",
-            "teal",
-            "turquoise",
-            "aqua",
-            "mint",
-            "sage",
-            "olive",
-            "khaki",
-            "dark olive",
-            "lime",
-            "green",
-            "bright green",
-            "emerald",
-            "dark green",
-            "red",
-            "violet"
-           ],
-           "description": "Main colour. brown, red, orange, yellow, olive, green, blue, violet and pink mean any shade of it; every other name is that colour alone."
-          },
-          "type_without_code": {
-           "type": "boolean",
-           "description": "true when she names a narrower type (a bomber) that no nickname code says"
+          "without": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "object"
+           },
+           "description": "what the item must not be or have, one entry for each thing she rules out; never list in record all that is left instead"
           },
           "max_price": {
            "type": "integer",
            "minimum": 1,
            "description": "Highest price in hryvnias, only when she names a limit; for cheaper than a shown item, below that item's price"
+          },
+          "like": {
+           "type": "string",
+           "minLength": 1,
+           "description": "id of the item she sees or has, when she wants one like it or the same but different in something (cheaper, longer, in red): the app takes its look from its record; record then says only what it is and what must differ"
           }
          }
         }
@@ -5662,6 +6445,11 @@
            "minLength": 1,
            "description": "from looks_on_screen: the item she wants changed (front look unless she names another); with add — any item of the look"
           },
+          "new_item": {
+           "type": "string",
+           "minLength": 1,
+           "description": "when she points at the very item to put in: its id from found_items, or the id of her photo of it from photos of her messages. Nothing else about the item is needed"
+          },
           "wish": {
            "type": "string",
            "minLength": 1,
@@ -5676,7 +6464,7 @@
             "remove",
             "undo"
            ],
-           "description": "remove means take the item out with no new item; undo — put the look back as it was before its last change, when she wants that and its items have undo true; add — her_thing joins the look and nothing is taken out, when she names nothing it should stand instead of; omit or use replace for a swap"
+           "description": "remove means take the item out with no new item; undo — put the look back as it was before its last change, when she wants that and its items have undo true; add — the new item joins the look and nothing is taken out, when she asks to add or names nothing it should stand instead of (slot says its kind); omit or use replace for a swap"
           },
           "slot": {
            "type": "string",
@@ -5691,8 +6479,6 @@
             "scarf",
             "headwear",
             "belt",
-            "tights",
-            "socks",
             "jewelry",
             "earrings",
             "collar_necklace",
@@ -5700,14 +6486,94 @@
             "brooch",
             "bracelet",
             "ring",
-            "glasses",
-            "gloves",
-            "watch",
-            "swimwear",
-            "underwear",
-            "accessory"
+            "gloves"
            ],
-           "description": "kind of the new item only when she asks to swap to a different kind"
+           "description": "kind of the new item, only when she asks to swap to a different kind or to add one"
+          },
+          "record": {
+           "type": "object",
+           "description": "what she asks the new item to be: only the qualities she names that have a key, read against the old item when she compares (warmer than moderately is well and strongly)"
+          },
+          "without": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "object"
+           },
+           "description": "what the item must not be or have, one entry for each thing she rules out; never list in record all that is left instead"
+          },
+          "max_price": {
+           "type": "integer",
+           "minimum": 1,
+           "description": "Highest price in hryvnias, only when she names a limit; for cheaper than a shown item, below that item's price"
+          },
+          "also": {
+           "type": "array",
+           "minItems": 1,
+           "maxItems": 5,
+           "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+             "item"
+            ],
+            "properties": {
+             "item": {
+              "type": "string",
+              "minLength": 1
+             },
+             "action": {
+              "type": "string",
+              "enum": [
+               "replace",
+               "add",
+               "remove"
+              ]
+             },
+             "slot": {
+              "type": "string",
+              "enum": [
+               "top",
+               "bottom",
+               "dress",
+               "set",
+               "outerwear",
+               "shoes",
+               "bag",
+               "scarf",
+               "headwear",
+               "belt",
+               "jewelry",
+               "earrings",
+               "collar_necklace",
+               "necklace",
+               "brooch",
+               "bracelet",
+               "ring",
+               "gloves"
+              ],
+              "description": "kind of the new item, only when she asks to swap to a different kind or to add one"
+             },
+             "record": {
+              "type": "object",
+              "description": "what she asks the new item to be: only the qualities she names that have a key, read against the old item when she compares (warmer than moderately is well and strongly)"
+             },
+             "without": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+               "type": "object"
+              },
+              "description": "what the item must not be or have, one entry for each thing she rules out; never list in record all that is left instead"
+             },
+             "max_price": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Highest price in hryvnias, only when she names a limit; for cheaper than a shown item, below that item's price"
+             }
+            }
+           },
+           "description": "the other items of the same look to change with the same request, each as above"
           },
           "her_thing": {
            "type": "string",
@@ -5754,6 +6620,22 @@
             ]
            },
            "description": "every sign of wear the thing has now, with those already in her_things; [] when none is left"
+          },
+          "colour": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 45,
+           "description": "the true colour of the thing itself, in her word: Ukrainian, masculine («темно-синій»)"
+          },
+          "record": {
+           "type": "object",
+           "description": "what else she says the thing really is, only the keys she corrects; colour is not here"
+          },
+          "name": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 110,
+           "description": "the name in her_things put right, only when it says what she corrects («Чорні штани» → «Темно-сині штани»)"
           }
          }
         }
@@ -5820,6 +6702,10 @@
        "description": "одне речення на картці готової палітри: чому ці кольори — її. Кольорів не називай: їх видно поруч"
       },
       {
+       "const": "her_colours_why",
+       "description": "одне коротке речення (до 20 слів) над переліком її кольорів: за чим їх відібрано. Кольорів не називай: їх видно поруч"
+      },
+      {
        "const": "ready_palettes_missing",
        "description": "рядок біля готових палітр: чого про її кольори не знаємо й тому чого в палітрах нема, або чому палітр нема зовсім"
       },
@@ -5845,7 +6731,7 @@
       },
       {
        "const": "lipstick_shade_note",
-       "description": "рядок біля відтінка помади на екрані «Макіяж сьогодні»: чому цей відтінок для неї менш ходовий. Стоїть і в переліку «ще N відтінків — не радимо, але можна», і під кольором губ, який вона назвала сама. Вибору не блокує ніколи — рамку «вибір лишається твій» дописує сам екран"
+       "description": "рядок біля відтінка помади на екрані «Макіяж сьогодні»: чому цей відтінок для неї менш ходовий. Стоїть у переліку «ще N відтінків — не радимо, але можна», і під кольором губ, який вона назвала сама; там, коли відтінок радять, це примітка: він гучніший чи тихіший за її одяг. Вибору не блокує ніколи — рамку «вибір лишається твій» дописує сам екран"
       },
       {
        "const": "her_item_verdict",
@@ -5935,6 +6821,10 @@
           "description": "the current state of this palette part: part is scheme, base or saturation; values.value is its actual value, or null while pending; choice is its author. State only this part, do not invent a future choice after it has been made."
          },
          {
+          "const": "her_colours_from",
+          "description": "her colours: every colour family in the light, dark, soft or bright version that shares her own colouring. values.depth — how light or deep her features are (light, medium, deep; both: she carries both ends at once); values.clarity — how pure the colours of her features are: soft are muted, clear are bright (purity of colour, not sharpness of features); values.undertone — warm or cool, known only from what she said suits her: values.undertone_from (metal, white, neutrals), name just that. No undertone in values: say only that telling which metal or white suits her makes the list more precise"
+         },
+         {
           "const": "palette_base_echoes_hair",
           "description": "the base colour of this ready palette repeats her hair colour"
          },
@@ -5955,6 +6845,10 @@
           "description": "the base repeats her eye colour"
          },
          {
+          "const": "palette_base_her_family",
+          "description": "the base is a shade that suits her own colouring"
+         },
+         {
           "const": "palette_base_her_word",
           "description": "she named the base colour herself"
          },
@@ -5964,7 +6858,15 @@
          },
          {
           "const": "palette_accent_scheme_partner",
-          "description": "the accent is the partner colour that this palette's scheme gives to the base"
+          "description": "the accent is the partner colour that this palette's scheme gives to the base. values.scheme says which partner: analogous — a neighbouring family, complementary — the opposite one, triad — one of the two at an equal distance"
+         },
+         {
+          "const": "palette_accent_next_family",
+          "description": "the accent does not repeat her eyes: on this base their colour would not stand out, or her eyes are grey and a grey neutral repeats them. It is the nearest colour family that does stand out, measured from the feature in values.feature, within the colours that suit her"
+         },
+         {
+          "const": "palette_accent_away_from_face",
+          "description": "the accent is not among the colours that suit her face best: she wears it farther from the face"
          },
          {
           "const": "palette_accent_her_word",
@@ -6069,6 +6971,10 @@
          {
           "const": "palette_hair_changed",
           "description": "her hair colour has changed and the new one is unknown, so there is no base from it"
+         },
+         {
+          "const": "palette_colour_list_unknown",
+          "description": "how pure the colours of her features are (muted or bright) is unknown, so there is no list of her own colours; either she picks it herself in her colours or a portrait in daylight by a window fills this"
          },
          {
           "const": "palette_undertone_unknown",
@@ -6472,7 +7378,7 @@
          },
          {
           "const": "heel_cost_on_surface",
-          "description": "relate the heel of this pair to her named surface, any supplied movement, walk_min and duration_hours of the event: a thin heel_shape (stiletto, kitten) can catch between cobblestones or sink into grass, a wide one (block, wedge, flared) stands steadier. heel_cm is the shop's figure; heel_cm_estimate or heel_cm_range with heel_source photo is approximate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
+          "description": "relate the heel of this pair to her named surface, any supplied movement, walk_min and duration_hours of the event: heel_shape thin can catch between cobblestones or sink into grass, wide stands steadier. The height is heel_cm, heel_cm_range, or only heel_cm_max or heel_cm_min: the shop's figure, or with heel_source photo approximate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
          },
          {
           "const": "heel_cost_long_walk",
@@ -6480,11 +7386,11 @@
          },
          {
           "const": "heel_cost_long_day",
-          "description": "relate the heel of this pair to the activity named in movement and duration_hours of the event, if given: a thin heel_shape (stiletto, kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
+          "description": "relate the heel of this pair to the activity named in movement and duration_hours of the event, if given: heel_shape thin gives little support, wide more. Use a height with heel_source shop as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
          },
          {
           "const": "heel_cost_on_walk",
-          "description": "relate the heel of this pair to her walk, using walk_min and duration_hours if given: a thin heel_shape (stiletto, kitten) gives little support, a wide one (block, wedge, flared) more. Use heel_cm as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
+          "description": "relate the heel of this pair to her walk, using walk_min and duration_hours if given: heel_shape thin gives little support, wide more. Use a height with heel_source shop as the shop's figure and any height with heel_source photo only as an estimate. If heel_size is given, the shop measured that shoe size only. Leave comfort and the choice to her"
          },
          {
           "const": "short_step_on_walk",
@@ -6885,10 +7791,6 @@
          {
           "const": "lipstick_softer_than_her_palette",
           "description": "the shade is more muted than the colours of her palette, the same palette her clothes are chosen from"
-         },
-         {
-          "const": "lipstick_tone_outside_her_palette",
-          "description": "her palette, the same one her clothes are chosen from, takes this colour family in the other version, warmer or cooler than this shade"
          },
          {
           "const": "lipstick_too_loud_for_olive_skin",
@@ -8080,7 +8982,7 @@
          },
          {
           "const": "outfit_scheme_accent_absent",
-          "description": "the colour scheme chosen for the day gives the accent to some places of the outfit, and the outfit carries no colour accent there: either no item of the outfit stands in those places, or every item in them is a neutral for certain (values: scheme — scheme code; pool — \"held\" only when this judgement saw the pool of the hand and it held an item for those places whose colour cannot be a neutral, so keeping none is a choice against the scheme, not a shortage of stock; absent when the judgement had no pool and says nothing about it). An accent is a colour that cannot be a neutral; there is no chroma threshold. Said only when each item there is surely a neutral by its record: an item whose colour may be a colour, an item whose record is silent, an addition from outside the catalogue, and — for the jewellery places — jewellery she named herself keep it unsaid. Unsaid too when the accent colour named by the plan is certainly visible on another item of the outfit. Repair: for an item named, items for the same place whose colour cannot be a neutral, each already tried in this outfit; taking one is your choice. An empty place has no repair: adding an item is the stylist's choice, the code does not ask for it"
+          "description": "the colour scheme chosen for the day gives the accent to some places of the outfit, and the outfit carries no colour accent there: either no item of the outfit stands in those places, or every item in them is a neutral for certain (values: scheme — scheme code; pool — \"held\" only when this judgement saw the pool of the hand and it held an item for those places whose colour cannot be a neutral, so keeping none is a choice against the scheme, not a shortage of stock; absent when the judgement had no pool and says nothing about it). An accent is a colour that cannot be a neutral; there is no chroma threshold. Said only when each item there is surely a neutral by its record: an item whose colour may be a colour, an item whose record is silent, an addition from outside the catalogue, and — for the jewellery places — jewellery she named herself keep it unsaid. Unsaid too when the accent colour named by the plan (any colour, if it names none) is certainly visible on another item of the outfit. Repair: for an item named, items for the same place whose colour cannot be a neutral, each already tried in this outfit; taking one is your choice. An empty place has no repair: adding an item is the stylist's choice, the code does not ask for it"
          },
          {
           "const": "outfit_scheme_accent_absent_no_pool_item",
@@ -8108,7 +9010,11 @@
          },
          {
           "const": "large_items_share_tone",
-          "description": "the visible large items of different hues share one tone: nearly equally light and equally saturated by their recorded colours (values: families — colour family codes). A support: it holds different hues together. Its absence is no fault"
+          "description": "the visible large items of different hues share one tone: nearly equally light and equally clear by their recorded colours (values: families — colour family codes). A support: it holds different hues together. Its absence is no fault"
+         },
+         {
+          "const": "outfit_lone_bright_accent",
+          "description": "the listed small item is the only brightly coloured thing in view, nothing else shows its colour, and its record does not make it the lead, so it may read as random (values: family — its colour family code). Repeat the colour once more, make the item the clear focus, or keep it if meant"
          },
          {
           "const": "large_items_light_dark_step",
@@ -8144,7 +9050,7 @@
          },
          {
           "const": "outfit_shine_surfaces",
-          "description": "count is the number of confirmed visible surfaces with pronounced, mirror or sparkling shine. This describes visual focus only. No limit or repair applies."
+          "description": "count is the number of confirmed visible surfaces with pronounced, mirror or sparkling shine; metal jewellery counts as one. One or two is plenty; more reads as too much unless she wants to shine. No repair applies."
          },
          {
           "const": "outfit_lustre_backgrounds_several",
@@ -8156,7 +9062,7 @@
          },
          {
           "const": "outfit_no_third_piece",
-          "description": "fewer than three pieces of this outfit are surely in view — a top and a bottom count one each, a dress two, and a third piece is an outer layer, belt, scarf or jewellery; besides the large items the outfit has only shoes; an item under the outer layer is in view when you say it shows or the layer is worn open — and the records of the garments in view (large items and the outer layer) say they carry no details, trim or print, and the day is not hot (values: visible_pieces — how many). No swap mends it: adding a third piece in view — an outer layer, belt, scarf or jewellery — is your choice"
+          "description": "fewer than three pieces of this outfit are surely in view — a top and a bottom count one each, a dress two, and a third piece is an outer layer, belt, scarf or jewellery; besides the large items the outfit has only shoes and an ordinary bag; an item under the outer layer is in view when you say it shows or the layer is worn open — and the records of the garments in view (large items and the outer layer) say they carry no details, trim or print or stay in the background, and the day is not hot (values: visible_pieces — how many). No swap mends it: adding a third piece in view — an outer layer, belt, scarf or jewellery — is your choice"
          },
          {
           "const": "outfit_dress_alone",
@@ -8364,7 +9270,7 @@
          },
          {
           "const": "outfit_multiple_foci",
-          "description": "distinct prominent motifs on separate visible items compete for attention (values: at_least — the minimum number of focal points)"
+          "description": "by their records each of the listed visible items leads an outfit, so together they compete for attention (values: at_least — how many lead). One focus is the usual aim: quieten all but one, or keep them if that is what this outfit means to do"
          },
          {
           "const": "keep_one_focus_quiet_rest",
@@ -8564,7 +9470,7 @@
          },
          {
           "const": "outfit_dressiness_off_occasion",
-          "description": "the outfit's dressiness level, read from its items' ranges, lies wholly below or above the occasion's steps; the items named lie wholly on that side (values: direction — below or above; level — the outfit's steps from and to; occasion — the occasion's steps from and to). Repair: for an item named, items for the same place, each already tried in this outfit: swapped in, it brings the level onto the occasion, or nearer to it when no single swap can; taking one is your choice"
+          "description": "the outfit misses the occasion's dressiness. Below: none of its core items (dress, jumpsuit, set, top, bottom, blazer) reaches the occasion's steps, or an item sits two or more steps under them; one step under beside core items that reach is fine. Above: the outfit's level lies wholly over the occasion's steps. The items named are the ones that cause it (values: direction — below, above or mixed; level — from and to: of the core items when below, of the outfit when above; occasion — the occasion's steps from and to; stages — a day of several parts). Repair: for an item named, items for the same place, each already tried in this outfit: swapped in, it brings the outfit onto the occasion, or nearer to it when no single swap can; taking one is your choice"
          },
          {
           "const": "outfit_lighter_than_weather",
@@ -8724,7 +9630,11 @@
          },
          {
           "const": "no_rain_layer_on_rainy_day",
-          "description": "the day has wet precipitation, and the shop explicitly says that each outer layer in the outfit lacks protection from precipitation (values: precipitation — the precipitation code, outer_moisture — no)"
+          "description": "the day has wet precipitation, and no outer layer in the outfit keeps water out: each of them gets wet by its record (values: precipitation — the precipitation code, outer_moisture — no)"
+         },
+         {
+          "const": "outer_layer_soaks_in_rain",
+          "description": "this outer layer lets the wet through today and dries unharmed: an umbrella or a raincoat goes with it (values: precipitation — the precipitation code)"
          },
          {
           "const": "possible_rain_no_rain_layer",
@@ -8849,10 +9759,6 @@
          {
           "const": "print_family_close",
           "description": "Related prints share one scale class. A soft caution."
-         },
-         {
-          "const": "print_family_alike",
-          "description": "Related prints differ in scale, but share the same fabric surface and the same shades in the same shares. A soft caution."
          },
          {
           "const": "print_same_size",
@@ -9152,7 +10058,7 @@
          },
          {
           "const": "outer_edges_nearly_coincide",
-          "description": "the visible hem under the outer layer ends at the same body level as the outer layer, which looks accidental; a clear difference either way reads as meant. The longer edge can be hemmed, which on an outer layer moves the pockets, lapels and fastening; a shorter one only another item fixes (values: level — that level; outer_can_be_shortened — no: do not advise hemming this outer layer)"
+          "description": "the visible hem under the outer layer ends level with it, or (gap: close) about a palm off by the record: check. That looks accidental; a clear difference reads as meant. The longer edge can be hemmed, which on an outer layer moves the pockets, lapels and fastening; a shorter one only another item fixes (values: level — that level; outer_can_be_shortened — no: do not advise hemming this outer layer)"
          },
          {
           "const": "shorten_outer_or_other_outer",
@@ -9192,7 +10098,7 @@
          },
          {
           "const": "detachable_hood_configuration_axis",
-          "description": "a detachable hood is a configuration choice"
+          "description": "worn with or without the detachable part (values: part)"
          },
          {
           "const": "remove_hood_when_no_volume_needed",
@@ -9516,7 +10422,7 @@
          },
          {
           "const": "item_colour_toward_eye_class",
-          "description": "support: the item's lightness and saturation class (ISCC-NBS word) goes the way her eye class leads (light eyes: lighter, less saturated; deep eyes: darker, more saturated); values eyes (light/deep), lightness and saturation (toward/middle/away), eyes_source. A direction by class, never a verdict"
+          "description": "support: the item's lightness and saturation class (ISCC-NBS word) goes the way her eye class leads (light eyes: lighter, less saturated; deep eyes: darker, more saturated); values eyes (light/deep), lightness, saturation and warmth (toward/middle/away; light eyes: cooler, deep eyes: warmer), eyes_source. A direction by class, never a verdict"
          },
          {
           "const": "item_colour_away_from_eye_class",
@@ -9528,7 +10434,7 @@
          },
          {
           "const": "item_colour_outside_her_palette_near_face",
-          "description": "the item's colour lies outside the windows of her practitioner palette and the item sits at the neckline (values: slot, outside - lightness, chroma, tone), every possible shade of the recorded colour being outside the windows. The windows are a hint without draping (K-PAL-01), not a verdict that it does not suit her"
+          "description": "the item's colour lies outside the windows of her practitioner palette and the item sits at the neckline (values: slot, outside - lightness, chroma, tone) even at the typical shade of its recorded main colour. The windows are a hint without draping (K-PAL-01), not a verdict that it does not suit her"
          },
          {
           "const": "item_colour_outside_her_palette_far_from_face",
@@ -10543,10 +11449,6 @@
           "description": "the price is divided by the combinations the item enters (K-PRC-01)"
          },
          {
-          "const": "repairable_shoes",
-          "description": "repairability lengthens the price denominator of the shoes (K-PRC-02)"
-         },
-         {
           "const": "glasses_in_chroma",
           "description": "glasses frames count in the chroma budget as a permanent colour near the face (K-FCE-04)"
          },
@@ -10771,10 +11673,6 @@
           "description": "a visible interval separates the lower hem from the footwear edge, without implying bare skin"
          },
          {
-          "const": "outfit_hem_reaches_shoes",
-          "description": "the lower hem meets or covers the footwear edge"
-         },
-         {
           "const": "outfit_footwear_lighter_than_bottom",
           "description": "the footwear may look too delicate for the weight and texture of the lower garment"
          },
@@ -10800,7 +11698,7 @@
          },
          {
           "const": "palette_base_missing_on_big_items",
-          "description": "the base colour chosen for the outfit is certainly on none of its visible major items"
+          "description": "the base colour chosen for the outfit is certainly on none of its visible major items. Unless she picked it herself, it is a starting point, not a test: keep the outfit if it works for her day"
          },
          {
           "const": "lightest_item_on_goal_zone",
@@ -10884,7 +11782,7 @@
          },
          {
           "const": "large_bright_or_light_area_in_mourning",
-          "description": "for a funeral or mourning the clothes are dark and quiet, and a large part of this item is bright or light (values: area — bright or light)"
+          "description": "for a funeral or mourning the clothes are dark and quiet, and a large part of this item is bright or light"
          },
          {
           "const": "not_quiet_in_mourning",
@@ -10909,6 +11807,10 @@
          {
           "const": "may_slip_on_active_day",
           "description": "only the fit holds this strapless item up, and she said the day has dancing, much walking or sport (values: movement)"
+         },
+         {
+          "const": "narrow_step_on_stairs_or_knees",
+          "description": "the skirt line is narrow and has no opening, so it shortens her step, and she said the day has stairs or kneeling"
          },
          {
           "const": "freedom_of_movement_unknown",

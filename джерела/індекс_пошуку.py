@@ -91,14 +91,10 @@ def extract_runtime(package, directory):
 
 
 def _вид_запису(native):
-    """Українське слово виду речі з її запису (`мітки_речі.код.kind`), а не з назви крамниці: вид має одного автора."""
-    from ядро.запис import назва_виду
-    мітки=native.get("мітки_речі") or {}
-    вид=(мітки.get("код") or {}).get("kind")
-    if isinstance(вид,dict):
-        вид=вид.get("value")
-    місце=мітки.get("місце")
-    return назва_виду(вид,місце if isinstance(місце,str) else None) if isinstance(вид,str) else None
+    """Українське слово виду речі з її запису, а не з назви крамниці: вид має одного автора."""
+    from читання_запису import зі_збереженого
+    from ядро.назва_речі import слово_виду_запису
+    return слово_виду_запису(зі_збереженого(native["запис"])) if native.get("запис") else None
 
 
 def слово_виду(native, місце):

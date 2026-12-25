@@ -12,16 +12,21 @@ import фід_розбір
 from ядро import під_день, пул, річ, слова_правил
 from ядро.величини import барви_образу, кольори
 from ядро.величини.схема import Схема
+from ядро.барви_складу import барви_запису
 from ядро.поняття import НЕ_ПЕВНИЙ, Етап, Факт, Ситуація
 from ядро.правила_речі import ошатність, призначення
-from ядро.правила_речі.основа import НЕ, ТАК, код
+from ядро.правила_речі.основа import НЕ, ТАК
 from ядро.тести import ситуації
+from ядро.тести.записи_проб import речі_проб
 from ядро.тести.тест_величина_барви_образу import _день as _день_барв
 from ядро.тести.тест_правила_реєстри import _день as _день_ошатний
+from ядро.тести.тест_правила_погода import _нова
 from ядро.тести.тест_слова_взуття import _день as _день_мети
 
 with gzip.open(Path(__file__).with_name("фікстури") / "речі_доказів_реєстру.json.gz", "rt", encoding="utf-8") as _файл:
     РЯДКИ = {р["id"]: р for р in json.load(_файл)}
+НАСИЧЕНИЙ_ВЕРХ = json.loads((Path(__file__).with_name("фікстури") / "барви_складених_7293.json").read_text("utf-8"))[
+    "речі"]["ж-01917"]
 
 
 def _речі(*іди):
@@ -43,8 +48,10 @@ class ТриОсіКольору(unittest.TestCase):
         self.assertEqual(self._пара("ж-16376@wearme.ua", "ж-05889@fromus.ua"), {"outfit_value_flat"})
 
     def test_насиченість_окремо(self):
-        яскраві = _речі("ж-03012@solmar.com.ua", "ж53-6adc262ece2a728b0f65@wearme.ua",
-                        "ж53-2070d12d59bb3c7d4615@favoriteshoes.com.ua")
+        # Чиста пастель не гучна, тож третій тон — насичений: помаранчевий верх, а не блідо-рожевий.
+        яскраві = [річ.читати(copy.deepcopy(НАСИЧЕНИЙ_ВЕРХ)),
+                   *_речі("ж53-6adc262ece2a728b0f65@wearme.ua",
+                          "ж53-2070d12d59bb3c7d4615@favoriteshoes.com.ua")]
         заяви = {з[0] for з in барви_образу.виміряти(яскраві, _день_барв(), 0, None).заяви}
         self.assertIn(барви_образу.ГУЧНІ, заяви)
         приглушені = _речі("ж-02146@honchstudio.com", "ж-06029@dolcedonna.com.ua",
@@ -58,25 +65,25 @@ class НагодаЇїСловом(unittest.TestCase):
 
     def _вирок(self, ід, **сказала):
         день = під_день.день(Ситуація(1, сказала))
-        return dict(призначення.ПРАВИЛА)["K-PUR-01"](*_речі(ід), день)
+        return dict(призначення.ПРАВИЛА)["K-PUR-01"](речі_проб()[ід], день)
 
     def test_спортивний_комбінезон_в_офіс_і_в_зал(self):
         офіс = (Етап(уривок="в офісі", частина_дня="day", місце="office", подія="work"),)
-        self.assertEqual(self._вирок("ж-12361@musthave.ua", етапи=офіс)[:2], (НЕ, "narrow_purpose_off_the_occasion"))
-        self.assertEqual(self._вирок("ж-12361@musthave.ua", подія=Факт("sport", "форма")), (ТАК, None))
+        self.assertEqual(self._вирок("ж53-0dedca7fe0653d4196f9@pitaya.ua", етапи=офіс)[:2], (НЕ, "narrow_purpose_off_the_occasion"))
+        self.assertEqual(self._вирок("ж53-0dedca7fe0653d4196f9@pitaya.ua", подія=Факт("sport", "форма")), (ТАК, None))
 
     def test_без_її_слова_нагоди_з_речі_не_вгадують(self):
-        self.assertIsNone(self._вирок("ж-12361@musthave.ua"))
-        self.assertIsNone(self._вирок("ж-01156@morandi.ua", подія=Факт("sport", "форма")))  # офісна річ не вузька
+        self.assertIsNone(self._вирок("ж53-0dedca7fe0653d4196f9@pitaya.ua"))
+        self.assertIsNone(self._вирок("ж-12132@theoriginals.com.ua", подія=Факт("sport", "форма")))  # жакет не вузька річ
 
 
 class ГострийНосок(unittest.TestCase):
     """т6 §3.2a: гострий носок здається продовженням ноги — натяк, коли вона хоче довшої лінії."""
 
-    ГОСТРІ, КРУГЛІ = "ж-08697@cultboutique.com.ua", "ж-08804@giardini-shoes.com"
+    ГОСТРІ, КРУГЛІ = "ж-10705@jecomestudio.com", "ж-09933@emmeliedelage.com"
 
     def _слова(self, вид, ід, **сказала):
-        return {с["id"]: с["rule"] for с in слова_правил.для(вид, _день_мети(**сказала), _речі(ід))}
+        return {с["id"]: с["rule"] for с in слова_правил.для(вид, _день_мети(**сказала), [речі_проб()[ід]])}
 
     def test_складання_й_картка(self):
         self.assertIn("pointed toe", self._слова("складання", self.ГОСТРІ, мета_важливо=("taller",))["K-SIL-04"])
@@ -101,18 +108,20 @@ class СтильОкремоВідОшатності(unittest.TestCase):
         return день
 
     def _перша(self, ситуація):
-        п = пул.зібрати(ситуація, 1, 6730, [copy.deepcopy(РЯДКИ[ід]) for ід in (self.БОХО, self.КЛАСИКА)])
+        каталог = [dict(copy.deepcopy(РЯДКИ[ід]), запис=_нова("dress", f"style {стиль} clearly"))
+                   for ід, стиль in ((self.БОХО, "boho"), (self.КЛАСИКА, "classic"))]
+        п = пул.зібрати(ситуація, 1, 6730, каталог)
         кандидати = {к["н"]: к for к in п.речі}
         self.assertEqual(len(кандидати), 2)
         return п.записи[пул.черга_слота(кандидати, list(кандидати), п.сід)[0]].ід
 
     def test_її_слово_про_стиль_міняє_чергу(self):
         for стиль, перша in (("boho", self.БОХО), ("classic", self.КЛАСИКА)):
-            бажання = {"record": {"register": [стиль]}, "quote": "хочу бохо чи класику"}
+            бажання = {"record": {"style": [стиль]}, "quote": "хочу бохо чи класику"}
             self.assertEqual(self._перша(self._день(бажання)), перша, стиль)
 
     def test_ошатність_стилю_не_читає(self):
-        день = під_день.день(self._день({"record": {"register": ["boho"]}, "quote": "хочу бохо чи класику"}))
+        день = під_день.день(self._день({"record": {"style": ["boho"]}, "quote": "хочу бохо чи класику"}))
         вироки = [dict(ошатність.ПРАВИЛА)["K-KOH-07"](р, день) for р in _речі(self.БОХО, self.КЛАСИКА)]
         self.assertEqual(вироки[0], вироки[1])
 
@@ -123,26 +132,29 @@ class КолірЗНазвиСлабший(unittest.TestCase):
     ІД = "ж-00002@cultboutique.com.ua"
 
     def test_колір_дає_фото_а_слово_лишається_поруч(self):
-        колір = _речі(self.ІД)[0].поля["колір"]
-        self.assertEqual((колір.джерело, колір.значення["color"]), ("фото", "yellowish_white"))
+        річ_, = _речі(self.ІД)
+        колір = річ_.поля["колір"]
+        self.assertEqual((колір.джерело, барви_запису(річ_)[0].коди), ("фото", ("yellowish_white",)))
         self.assertEqual(колір.значення["слово_крамниці"], "блакитний")
 
     def test_саме_слово_без_фото_певного_кольору_не_дає(self):
         рядок = copy.deepcopy(РЯДКИ[self.ІД])
-        del рядок["мітки_речі"]["код"]["colour"]
+        for поле in ("колір_вимір", "lab", "колір_тип"):
+            del рядок[поле]
         self.assertIn(річ.читати(рядок).поля["колір"].значення, (НЕ_ПЕВНИЙ, "невідомо"))
 
 
 class КрійРазомІзТканиною(unittest.TestCase):
-    """K-MAT-01: два однобортні жакети з лацканами. Костюмний сягає ошатної нагоди, джинсовий — ні."""
+    """K-MAT-01: два жакети. Твідовий із бахромою сягає ошатної нагоди, простий класичний без підкладки — ні."""
 
-    def test_джинсовий_жакет_не_стає_ошатним_від_крою(self):
-        джинс, костюм = _речі("ж-11283@theoriginals.com.ua", "ж-02757@sunwin-store.com")
-        for поле in ("kind", "collar", "front_closure"):
-            self.assertEqual(код(джинс, поле), код(костюм, поле), поле)
-        день, правило = _день_ошатний("formal"), dict(ошатність.ПРАВИЛА)["K-KOH-07"]
-        self.assertEqual(правило(джинс, день)[:2], (НЕ, "below_event_level"))
-        self.assertEqual(правило(костюм, день), (ТАК, None))
+    def test_жакет_не_стає_ошатним_від_крою(self):
+        простий, твід = (речі_проб()[ід] for ід in ("ж53-b25ce2aa6d45281c8d27@bella-bicchi.com",
+                                                    "ж-12132@theoriginals.com.ua"))
+        for річ_ in (простий, твід):
+            self.assertTrue(річ_.запис["kind"].є("blazer"))
+        день, правило = _день_ошатний("smart"), dict(ошатність.ПРАВИЛА)["K-KOH-07"]
+        self.assertEqual(правило(простий, день)[:2], (НЕ, "below_event_level"))
+        self.assertEqual(правило(твід, день), (ТАК, None))
 
 
 class ОдинДизайнОдинГолос(unittest.TestCase):

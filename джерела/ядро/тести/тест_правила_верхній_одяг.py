@@ -5,15 +5,25 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
-from ядро import картка, придатність, під_день, пул, ситуація, суд
+from читання_запису import прочитати
+
+from ядро import придатність, під_день, пул, ситуація, суд
 from ядро.поняття import Річ, Ситуація, Факт
 from ядро.правила_речі import верхній_одяг as в
-from ядро.правила_речі.основа import НЕ, ТАК
+from ядро.правила_речі.основа import МОВЧИТЬ, НЕ, ТАК
+from ядро.питання_речі import РЕДАКЦІЯ
 from ядро.річ import читати
+from ядро.річ_таблиці import Волокно, Крамниця
+from ядро.тести.записи_проб import день_прохання, речі_проб, річ_запису, рядок_запису
 from ядро.тести.ситуації import повна_відповідь, прогнати
 from ядро.тести.тест_н2 import _запис
 
 ДАТА = "2026-11-30"
+def _шар(рядки="", **поля):
+    """Верхній шар із відповідей запису; нові рядки — деталі."""
+    return річ_запису("place outer layer | " + рядки, "шар", **поля)
+
+
 ФІКСТУРА = json.loads((Path(__file__).parent / "фікстури" / "правила_верхній_одяг.json").read_text(encoding="utf-8"))
 СЦЕНИ = ФІКСТУРА["сцени"]
 
@@ -36,7 +46,7 @@ def _день(назва, правки=None, ще=None, дописала=""):
 def _рядок(назва):
     ід = ФІКСТУРА["назви"][назва]
     return _запис(ід, "верхній_шар", тип=ФІКСТУРА["типи"][ід], фото=["https://example.com/a"],
-                 мітки_речі=ФІКСТУРА["речі"][ід])
+                 запис=ФІКСТУРА["записи"][ід])
 
 
 РЕЧІ = {назва: читати(_рядок(назва)) for назва in ФІКСТУРА["назви"]}
@@ -74,9 +84,9 @@ class Тренч(unittest.TestCase):
 
     def test_плащ_доступний_і_закриває_потребу_в_теплі_лише_за_теплим_записом(self):
         тренч, утеплений = (_рядок(назва) for назва in ("тренч", "тренч утеплений"))
-        запис = тренч["мітки_речі"]
-        вовняний = dict(тренч, id="вовняний-тренч", мітки_речі={**запис, "код": {
-            **запис["код"], "warmth": "warm", "fiber": [{"part": "shell", "fiber": "wool", "share": 100}]}})
+        вовняний = dict(тренч, id="вовняний-тренч", запис=прочитати(
+            тренч["запис"]["рядки"].replace("warms moderately", "warms well"), РЕДАКЦІЯ,
+            Крамниця(склад=(Волокно("shell", "wool", 100),))).в_json())
         for смуга, опади in (("cold", "rain"), ("frost", "none")):
             with self.subTest(смуга=смуга):
                 день = Ситуація(1, {"смуга_погоди": Факт(смуга, "форма"), "опади": Факт(опади, "форма")})
@@ -90,84 +100,92 @@ class Тренч(unittest.TestCase):
                     self.assertNotIn("K-OUT-20", добір.осі_речей[теплий["id"]])
 
 
-class ТренчЗаБудовою(unittest.TestCase):
-    """K-OUT-20: оболонку видно з будови запису, коли тканину названо не плащовою. Записи каталогу 2026-12-21."""
-    ТРЕНЧ = {"kind": "coat", "fabric_type": "plain", "surface": "smooth", "warmth": "medium",
-             "fiber": [{"part": "shell", "fiber": "cotton", "share": 100}],
-             "details": [{"what": "epaulettes", "where": "shoulders"}],
-             "extras": [{"what": "belt", "detachable": "yes"}]}
+class ЛишеЗахист(unittest.TestCase):
+    """K-OUT-20: плащова оболонка без вовни й утеплення; вид «тренч» каже це й тоді, коли тканини не видно."""
+    БАВОВНА = {"склад": (Волокно("shell", "cotton", 100),)}
 
-    def _захист(self, **код):
-        записи = {к: з for к, з in {**self.ТРЕНЧ, **код}.items() if з is not None}
-        річ = _запис("т", "верхній_шар", мітки_речі={"місце": "верхній_шар", "код": записи})
-        return придатність.лише_захист(читати(річ))
+    @staticmethod
+    def _рядки(вид="trench", матеріал="raincoat fabric; where outside", гріє="moderately"):
+        return (f"place outer layer | kind {вид} | material {матеріал} | warms {гріє} | sleeve wrist | hem below knee | "
+                "closure front double-breasted")
 
-    def test_тренч_без_плащової_тканини_лише_захищає(self):
+    def _захист(self, *рядки, крамниця=БАВОВНА, **зміни):
+        return придатність.лише_захист(річ_запису(self._рядки(*рядки, **зміни), дані_крамниці=Крамниця(**крамниця)))
+
+    def test_плащова_оболонка_лише_захищає(self):
         self.assertTrue(self._захист())
-        self.assertTrue(self._захист(fiber=None))   # «склад без вовни або не оголошений»
-        self.assertTrue(self._захист(details=None))  # бавовна з поясом
-        self.assertTrue(self._захист(details=None, extras=None, insulation="none"))
-        self.assertTrue(self._захист(insulation="none", warmth="medium–warm"))
+        self.assertTrue(self._захист(крамниця={}))   # «склад без вовни або не оголошений»
+        self.assertTrue(self._захист(матеріал="?"))
+        self.assertTrue(self._захист(вид="raincoat"))
+        self.assertTrue(self._захист(вид="coat"))
+        self.assertTrue(self._захист(гріє="moderately / well", крамниця={**self.БАВОВНА, "наповнювач": "none"}))
 
     def test_вовна_утеплення_й_пальтова_тканина_гріють(self):
-        for код in ({"fiber": [{"part": "shell", "fiber": "wool", "share": 70}]}, {"fabric_type": "coating_wool"},
-                    {"insulation": {"degree": "warm"}}, {"insulation": {"degree": "light"}}, {"warmth": "warm"},
-                    {"surface": "short_pile"}, {"kind": "outer_jacket"},
-                    {"fabric_type": "raincoat_fabric", "insulation": {"degree": "light"}},
-                    {"fabric_type": "raincoat_fabric", "warmth": "medium–warm"}):
-            with self.subTest(код=код):
-                self.assertFalse(self._захист(**код))
+        for крамниця, зміни in (({"склад": (Волокно("shell", "wool", 70),)}, {}),
+                                ({"наповнювач": "down"}, {}), ({"наповнювач": "synthetic"}, {}),
+                                (self.БАВОВНА, {"матеріал": "wool coating; where outside"}),
+                                (self.БАВОВНА, {"матеріал": "raincoat fabric; where outside | material padding; where inside"}),
+                                (self.БАВОВНА, {"гріє": "well"}), (self.БАВОВНА, {"вид": "jacket"})):
+            with self.subTest(крамниця=крамниця, зміни=зміни):
+                self.assertFalse(self._захист(крамниця=крамниця, **зміни))
+
+    def test_пальто_з_іншої_чи_невідомої_тканини_не_плащ(self):
+        for матеріал in ("smooth suiting; where outside", "?"):
+            self.assertFalse(self._захист(вид="coat", матеріал=матеріал))
 
     def test_у_холод_доступний_без_закриття_потреби_а_в_мороз_його_знімає_тепло(self):
-        тренч = _запис("тренч", "верхній_шар", мітки_речі={"місце": "верхній_шар", "код": self.ТРЕНЧ})
-        пальто = _запис("пальто", "верхній_шар", мітки_речі={"місце": "верхній_шар", "код": {
-            **self.ТРЕНЧ, "warmth": "warm", "fabric_type": "coating_wool", "details": "none"}})
-        for смуга, видно in (("cold", {"тренч", "пальто"}), ("frost", {"пальто"})):
+        тренч = рядок_запису("тренч", self._рядки(матеріал="woven cotton or viscose; where outside"))
+        пальто = рядок_запису("coat", self._рядки("coat", "wool coating; where outside", "well"))
+        for смуга, видно in (("cold", {"тренч", "coat"}), ("frost", {"coat"})):
             with self.subTest(смуга=смуга):
                 добір = пул.зібрати(Ситуація(1, {"смуга_погоди": Факт(смуга, "форма")}), 1, 31, [тренч, пальто])
                 self.assertEqual({р["ід"] for р in добір.речі}, видно)
-                self.assertEqual(добір.виконання.групи["outerwear"], (frozenset({"пальто"}),))
-
-    def test_без_ознак_будови_не_знає(self):
-        поліестер = [{"part": "shell", "fiber": "polyester", "share": 100}]
-        self.assertFalse(self._захист(fiber=поліестер, details=None))   # пояс на поліестері має й пальто
-        self.assertFalse(self._захист(fiber=None, details=None))
-        self.assertFalse(self._захист(surface=None))
+                self.assertEqual(добір.виконання.групи["outerwear"], (frozenset({"coat"}),))
 
 
 class ОтвориОверсайзу(unittest.TestCase):
     """K-OUT-38: холод іде крізь відкриті рукави й комір, а не крізь сам крій."""
 
-    def _каже(self, **код):
-        річ = читати(_запис("о", "верхній_шар", мітки_речі={"місце": "верхній_шар", "код": {
-            "kind": "coat", "fit": "oversized", **код}}))
-        return ПРАВИЛА["K-OUT-38"](річ, _день("ж8_зима"))
+    def _каже(self, рядки, вид="coat"):
+        return ПРАВИЛА["K-OUT-38"](_шар(f"kind {вид} | fit top voluminous | {рядки}"), _день("ж8_зима"))
 
     def test_відкритий_рукав_чи_комір(self):
-        for де, код in (("sleeves", dict(sleeve_shape="wide", details="none", collar="turtleneck", hood="none")),
-                        ("neck", dict(sleeve_shape="straight", collar="lapels", hood="none")),
-                        ("sleeves_and_neck", dict(sleeve_shape="wide", details="none", collar="lapels", hood="none"))):
-            with self.subTest(де=де):
-                self.assertEqual(self._каже(**код), (ТАК, "oversize_lets_wind_in", {"open": де}))
+        for де, рядки in (("sleeves", "sleeve volume wide | collar type turtleneck"),
+                          ("sleeves", "sleeve volume flared to wrist | collar type stand"),
+                          ("neck", "sleeve volume straight | collar type lapels"),
+                          ("neck", "sleeve volume straight | collar type none"),
+                          ("sleeves_and_neck", "sleeve volume wide | collar type shawl"),
+                          ("sleeves_and_neck",
+                           "sleeve volume wide | collar type none\nd pocket at side, up close: кишені у швах")):
+            with self.subTest(де=де, рядки=рядки):
+                self.assertEqual(self._каже(рядки), (ТАК, "oversize_lets_wind_in", {"open": де}))
+
+    def test_просторе_теж_вільне_а_пряме_ні(self):
+        for обсяг, каже in (("loose", True), ("loose / voluminous", True), ("straight / loose", False), ("straight", False),
+                            ("fitted", False), ("?", False)):
+            with self.subTest(обсяг=обсяг):
+                шар = _шар(f"kind coat | fit top {обсяг} | collar type lapels")
+                self.assertEqual(ПРАВИЛА["K-OUT-38"](шар, _день("ж8_зима")) is not None, каже)
 
     def test_кофта_під_пальтом_вітру_не_ловить(self):
-        self.assertIsNone(self._каже(kind="cardigan", sleeve_shape="wide", details="none", collar="lapels", hood="none"))
+        self.assertIsNone(self._каже("sleeve volume wide | collar type none", вид="cardigan"))
 
     def test_стягнуті_манжети_й_закрита_шия_мовчать(self):
-        гумка = [{"what": "elastic", "where": "cuffs"}]
-        self.assertIsNone(self._каже(sleeve_shape="wide", details=гумка, collar="turtleneck", hood="none"))
-        self.assertIsNone(self._каже(sleeve_shape="wide", details=гумка, collar="lapels", hood="yes"))
+        for деталь in ("elastic", "tab or half-belt", "wide cuff"):
+            with self.subTest(деталь=деталь):
+                манжет = f"\nd {деталь} at cuff, at once: манжети"
+                self.assertIsNone(self._каже("sleeve volume wide | collar type turtleneck" + манжет))
+                self.assertIsNone(self._каже("sleeve volume wide | collar type lapels / hood" + манжет))
 
     def test_запис_без_рукава_й_коміра_не_знає(self):
-        self.assertIsNone(self._каже())
-        self.assertIsNone(self._каже(sleeve_shape="wide", collar="turtleneck", hood="none"))
+        self.assertIsNone(self._каже("sleeve volume ? | collar type ?"))
+        self.assertIsNone(ПРАВИЛА["K-OUT-38"](Річ(ід="о", слот="верхній_шар"), _день("ж8_зима")))
 
 
 class Оверсайз(unittest.TestCase):
     """K-OUT-38: оверсайз — не теплове рішення там, де верхній шар мусить гріти."""
-    # «Пальто-піджак вовна в кольорі беж» каталогу 22.12
-    ПАЛЬТО = читати(_запис("ж-04827@feelyou.com.ua", "верхній_шар", мітки_речі=json.loads(
-        (Path(__file__).parent / "фікстури" / "верхній_шар_6917.json").read_text(encoding="utf-8"))["речі"]["оверсайз"]["мітки_речі"]))
+    # «Пальто на затин з кашеміру»: просторе, рукав розширений донизу й зібраний у широкий манжет, лацкани
+    ПАЛЬТО = речі_проб()["ж-05039@morandi.ua"]
 
     def test_оверсайз_на_пальтових_смугах_з_умовою(self):
         for сцена, правки in (("ж8_зима", None), ("ж3_мороз_зміна_з_чату", None),
@@ -175,10 +193,11 @@ class Оверсайз(unittest.TestCase):
             with self.subTest(сцена=сцена):
                 self.assertEqual(ПРАВИЛА["K-OUT-38"](self.ПАЛЬТО, _день(сцена, правки)),
                                  (ТАК, "oversize_lets_wind_in", {"open": "neck"}))
-                self.assertIsNone(_вісь("K-OUT-38", "оверсайз", _день(сцена, правки)), "жакет — шар під зимовим")
+                self.assertIsNone(ПРАВИЛА["K-OUT-38"](речі_проб()["ж-02045@vmma.com.ua"], _день(сцена, правки)),
+                                  "жакет — шар під зимовим")
 
     def test_не_оверсайз_чи_тепла_смуга_не_судяться(self):
-        self.assertIsNone(_вісь("K-OUT-38", "синтетичний жакет", _день("ж3_мороз_зміна_з_чату")))
+        self.assertIsNone(ПРАВИЛА["K-OUT-38"](речі_проб()["ж-05111@sarahberlin.com"], _день("ж3_мороз_зміна_з_чату")))
         for сцена, правки in (("ж1_робота_дощ_замша", None), ("ж7_звичайний_день_кеди", {"смуга_погоди": "mild"})):
             with self.subTest(сцена=сцена):
                 self.assertIsNone(ПРАВИЛА["K-OUT-38"](self.ПАЛЬТО, _день(сцена, правки)))
@@ -198,11 +217,10 @@ class Сіль(unittest.TestCase):
 
     def test_вовняна_тканина_без_записаного_складу(self):
         д = _день("ж8_зима", {"смуга_погоди": "frost"})
-        for тканина, склад, очікувано in (("coating_wool", None, True), ("tweed", None, True), ("plain", None, False),
-                                          ("coating_wool", "polyester", False)):
-            код = {"kind": "coat", "fabric_type": тканина,
-                   **({"fiber": [{"part": "shell", "fiber": склад, "share": 100}]} if склад else {})}
-            річ = читати(_запис("в", "верхній_шар", мітки_речі={"місце": "верхній_шар", "код": код}))
+        for тканина, склад, очікувано in (("wool coating", None, True), ("tweed", None, True),
+                                          ("smooth suiting", None, False), ("wool coating", "polyester", False)):
+            річ = річ_запису(f"place outer layer | kind coat | material {тканина}; where outside", дані_крамниці=Крамниця(
+                склад=(Волокно("shell", склад, 100),) if склад else ()))
             with self.subTest(тканина=тканина, склад=склад):
                 self.assertEqual(ПРАВИЛА["K-OUT-44"](річ, д) is not None, очікувано)
 
@@ -230,13 +248,12 @@ class Ворс(unittest.TestCase):
                 self.assertNotIn("K-WEA-01-M", осі)
 
     def test_замшу_на_солоній_дорозі_чистять_фахівці(self):
-        for назва in ("suede", "nubuck"):
-            запис = {"місце": "верхній_шар", "код": {"kind": "coat", "material": назва}}
-            пальто = читати(_запис("пальто", "верхній_шар", мітки_речі=запис))
+        for справжнє in ("natural", "?"):
+            пальто = _шар(f"kind coat | origin замша {справжнє} | material suede; where outside | rain and snow withstands")
             for опади, сіль, догляд in ((None, True, True), ("none", True, True), ("snow", True, True),
                                         ("rain", False, False), ("sleet", False, False),
                                         ("rain", True, True), ("sleet", True, True)):
-                with self.subTest(матеріал=назва, опади=опади, сіль=сіль):
+                with self.subTest(origin=справжнє, опади=опади, сіль=сіль):
                     сказала = {"реагенти": Факт(сіль, "форма"), **({"опади": Факт(опади, "форма")} if опади else {})}
                     осі = під_день.судити(пальто, під_день.день(Ситуація(1, сказала))).свідчення
                     очікувано = (ТАК, "suede_under_salt_no_home_cleaning",
@@ -244,29 +261,21 @@ class Ворс(unittest.TestCase):
                     self.assertEqual(осі.get("K-OUT-45"), очікувано if догляд else None)
                     # «почисти» без заборони води й оцту замші шкодить: загальної поради про сіль поруч нема
                     self.assertNotIn("K-OUT-44", осі)
-        self.assertIsNone(_вісь("K-OUT-45", "шкіряна куртка", під_день.День(опади="rain", сіль=True)))
+        солоно = під_день.День(опади="rain", сіль=True)
+        self.assertIsNone(_вісь("K-OUT-45", "шкіряна куртка", солоно))
+        for рядки in ("origin suede imitation | material suede; where outside", "material suede; where trim"):
+            self.assertIsNone(ПРАВИЛА["K-OUT-45"](_шар(f"kind coat | {рядки}"), солоно), рядки)
 
     def test_злива_виняток_лише_для_прохання_про_замшу_чи_ворс(self):
-        запис = {"місце": "верхній_шар", "код": {"kind": "coat", "material": "suede"}}
-        пальто = _запис("пальто", "верхній_шар", мітки_речі=запис)
+        пальто = рядок_запису("coat", "place outer layer | kind coat | material suede; where outside")
         for бажання, лишається in (({}, False), ({"kind": ("coat",)}, False),
-                                  ({"material": ("suede",)}, True), ({"surface": ("short_pile",)}, True)):
+                                  ({"material.what": ("suede",)}, True),
+                                  ({"material.what": ("suede", "velvet", "corduroy")}, True)):
             with self.subTest(бажання=бажання):
-                поля = {"опади": Факт("downpour", "форма")}
-                if бажання:
-                    поля["бажання"] = Факт((бажання,), "форма")
+                поля = {"опади": Факт("downpour", "форма"), **({"бажання": Факт((бажання,), "форма")} if бажання else {})}
                 добір = пул.зібрати(Ситуація(1, поля), 1, 31, [пальто])
-                self.assertEqual(bool(добір.речі), лишається)
-                if лишається:
-                    self.assertEqual(добір.осі_речей["пальто"].get("K-WEA-01-M"),
-                                     (ТАК, "pile_on_wet_road", {"precipitation": "downpour"}))
-                else:
-                    self.assertEqual([р["причина"] for р in добір.відкинуто], ["pile_on_wet_road"])
-
-
-def _шар(чия=None, **код):
-    запис = {п: Факт(в, "крамниця") for п, в in код.items() if в != "невідомо"}
-    return Річ(ід="шар", слот="верхній_шар", чия=чия, код=запис)
+                self.assertEqual(([р["ід"] for р in добір.речі], [р["причина"] for р in добір.відкинуто]),
+                                 (["coat"], []) if лишається else ([], ["pile_on_wet_road"]))
 
 
 def _зона(*зони, джерело="форма", **сказала):
@@ -280,69 +289,91 @@ def _зона(*зони, джерело="форма", **сказала):
 class ЗаЇїЗоною(unittest.TestCase):
     """K-OUT-12, K-OUT-39, K-OUT-40, K-OUT-46: м'які «не» лише за зоною, яку назвала вона."""
 
-    ГЛУХЕ = dict(collar="turtleneck", front_closure="double_breasted")
-    КИШЕНІ = dict(pockets=[{"kind": "patch", "where": "hip"}])
-    ПЛЕЧИКИ = dict(details=[{"what": "shoulder_pads", "where": "shoulders"}])
+    ГЛУХЕ = "collar type turtleneck | closure front double-breasted"
+    КИШЕНІ = "kind coat\nd patch pocket at hips, at once: накладні кишені"
+    ПЛЕЧИКИ = "shoulder padded"
 
-    def _вирок(self, код, д, **запис):
-        вирок = ПРАВИЛА[код](_шар(**запис), д)
+    def _вирок(self, код, д, рядки):
+        вирок = ПРАВИЛА[код](_шар(рядки), д)
         return None if вирок is None else вирок[0]
 
     def test_без_її_зони_правила_нема(self):
         for д in (_зона(), _зона("belly"), _зона("bust", "shoulders", "hips", джерело="вивела")):
             for код, запис in (("K-OUT-12", self.ГЛУХЕ), ("K-OUT-39", self.ПЛЕЧИКИ), ("K-OUT-46", self.КИШЕНІ)):
-                self.assertIsNone(self._вирок(код, д, **запис), код)
+                self.assertIsNone(self._вирок(код, д, запис), код)
 
     def test_груди(self):
         д = _зона("bust")
         for комір, застібка, вирок in (
-                ("turtleneck", "double_breasted", НЕ), ("band", "closed", НЕ), ("lapels", "single_breasted", ТАК),
-                ("shawl", "single_breasted", ТАК), ("lapels", "double_breasted", None),
-                ("turtleneck", "single_breasted", None), ("band", "open", None), ("невідомо", "closed", None)):
+                ("turtleneck", "double-breasted", НЕ), ("stand", "does not open", НЕ), ("lapels", "single-breasted", ТАК),
+                ("shawl", "single-breasted", ТАК), ("lapels", "double-breasted", None), ("turtleneck", "single-breasted", None),
+                ("stand", "does not meet", None), ("?", "does not open", None), ("stand", "?", None)):
             with self.subTest(комір=комір, застібка=застібка):
-                self.assertEqual(self._вирок("K-OUT-12", д, collar=комір, front_closure=застібка), вирок)
+                self.assertEqual(self._вирок("K-OUT-12", д, f"collar type {комір} | closure front {застібка}"), вирок)
+
+    def test_груди_за_висотою_застібки(self):
+        """K-OUT-12: вище найповнішої точки — полиця, нижче — вертикаль; комір свідчить, коли точки нема чи вона на грудях."""
+        холод, прохолода = _зона("bust", смуга_погоди="cold"), _зона("bust", смуга_погоди="cool")
+        for точка, решта, у_холод, у_прохолоду in (
+                ("neck", "closure front single-breasted | collar type stand", НЕ, None),
+                ("collarbones / upper chest", "closure front single-breasted | collar type lapels", НЕ, None),
+                ("upper chest / bust", "closure front double-breasted | collar type lapels", НЕ, НЕ),
+                ("bust / under bust", "closure front double-breasted | collar type lapels", ТАК, ТАК),
+                ("under bust", "closure front double-breasted | collar type stand", ТАК, ТАК),
+                ("waist", "closure front single-breasted", ТАК, ТАК),
+                ("bust", "closure front single-breasted | collar type lapels", ТАК, ТАК),
+                ("bust", "closure front double-breasted | collar type lapels", None, None)):
+            with self.subTest(точка=точка, решта=решта):
+                рядки = f"closure top point {точка} | {решта}"
+                self.assertEqual([self._вирок("K-OUT-12", д, рядки) for д in (холод, прохолода)], [у_холод, у_прохолоду])
 
     def test_плечі_і_знімне(self):
         """Знімний капюшон чи комір можна зняти, тож пальто зі знімною опушкою лишається."""
         д = _зона("shoulders")
-        опушка = [{"what": "fur_trim", "where": "hood"}]
+        опушка = "\nd fur at collar, at once: опушка"
         for запис, вирок in (
-                (self.ПЛЕЧИКИ, НЕ), (dict(details=опушка, hood="yes"), НЕ),
-                (dict(details=опушка, hood="detachable"), None),
-                (dict(details=[{"what": "fur_trim", "where": "neckline"}]), НЕ),
-                (dict(details=[{"what": "fur_trim", "where": "cuffs"}]), None),
-                (dict(details=[{"what": "fur_trim", "where": {"не_певний": ["cuffs", "neckline"]}}]), None),
-                (dict(extras=[{"what": "fur_collar", "detachable": "no"}]), НЕ),
-                (dict(extras=[{"what": "fur_collar", "detachable": "yes"}]), None),
-                (dict(details="none"), None), (dict(armhole="raglan"), None), ({}, None)):
+                (self.ПЛЕЧИКИ, НЕ), ("shoulder natural / padded", None), ("shoulder natural", None),
+                ("collar type hood | removable none" + опушка, НЕ),
+                ("collar type hood | removable fur trim" + опушка, None),
+                ("collar type hood | removable hood" + опушка, None),
+                ("collar type hood | removable ?" + опушка, None),
+                ("collar type fur | removable none", НЕ), ("collar type fur | removable fur trim", None),
+                ("collar type none | removable none\nd fur at cuff, at once: хутро на манжетах", None),
+                ("collar type lapels | removable ? | adds width shoulders | sleeve volume wide", НЕ),
+                ("collar type lapels | removable ? | adds width shoulders / bust | sleeve volume wide", НЕ),
+                ("collar type lapels | removable ? | adds width shoulders / nowhere | sleeve volume wide", None),
+                ("collar type lapels | adds width shoulders\nd epaulettes at shoulders, at once: погони", НЕ),
+                # Т9-5: хитку відповідь про ширину більше ніщо не підтверджує
+                ("collar type lapels | removable ? | adds width shoulders | sleeve volume straight", МОВЧИТЬ),
+                ("collar type hood | removable hood | adds width shoulders", None),
+                ("collar type hood | removable hood | adds width shoulders / bust | sleeve volume wide", НЕ),
+                ("collar type lapels | adds width shoulders / nowhere", None), ("collar type lapels | adds width hips", None),
+                ("shoulder raglan", None), ("", None)):
             with self.subTest(запис=запис):
-                self.assertEqual(self._вирок("K-OUT-39", д, **запис), вирок)
+                self.assertEqual(self._вирок("K-OUT-39", д, запис), вирок)
 
     def test_стегна(self):
         д = _зона("hips")
-        for види, де, вирок in ((("patch",), "hip", НЕ), (("flap", "welt"), "hip", НЕ), (("in_seam",), "hip", ТАК),
-                                (("welt",), "hip", ТАК), (("patch",), "front", None), (("flap",), "bust", None),
-                                (("невідомо",), "hip", None), (({"не_певний": ["patch", "flap"]},), "hip", НЕ),
-                                (({"не_певний": ["patch", "welt"]},), "hip", None),
-                                (("patch",), {"не_певний": ["hip", "front"]}, None)):
+        for види, де, вирок in ((("patch pocket",), "hips", НЕ), (("flap", "pocket"), "hips", НЕ),
+                                (("cargo pocket",), "front", НЕ), (("pocket",), "hips", ТАК),
+                                (("patch pocket",), "front", None), (("flap",), "bust", None), ((), "", None)):
             with self.subTest(види=види, де=де):
-                кишені = [{"kind": вид, "where": де} for вид in види]
-                self.assertEqual(self._вирок("K-OUT-46", д, pockets=кишені), вирок)
-        self.assertIsNone(self._вирок("K-OUT-46", д, pockets="none"))
+                self.assertEqual(self._вирок("K-OUT-46", д, "kind coat" + "".join(
+                    f"\nd {вид} at {де}, at once: {вид}" for вид in види)), вирок)
 
     def test_річ_яку_назвала_вона_правило_пропускає(self):
-        for джерело, вирок in (("named_items", ТАК), ("wishes", НЕ)):
+        for запис_бажання, вирок in (({}, ТАК), ({"kind": ("coat",)}, НЕ)):
             for код, зона, запис in (("K-OUT-12", "bust", self.ГЛУХЕ), ("K-OUT-39", "shoulders", self.ПЛЕЧИКИ),
                                      ("K-OUT-46", "hips", self.КИШЕНІ)):
-                д = під_день.День(бажання=((джерело, {"kind": ("coat",)}, None),), частини=_зона(зона).частини)
-                self.assertEqual(self._вирок(код, д, kind="coat", **запис), вирок)
+                with self.subTest(код=код, бажання=запис_бажання):
+                    self.assertEqual(self._вирок(код, день_прохання(_зона(зона), **запис_бажання), запис), вирок)
 
     def test_черга_пулу_міняється_лише_за_її_зоною(self):
         """Два пальта: із накладними кишенями на стегнах і з прорізними. Без її слова ярус у них один."""
         def пальто(ід, вид):
-            return _запис(ід, "верхній_шар", фото=["https://example.com/a"], мітки_речі={"місце": "верхній_шар", "код": {
-                "kind": "coat", "warmth": "warm", "pockets": [{"kind": вид, "where": "hip"}]}})
-        каталог = [пальто("накладні", "patch"), пальто("прорізні", "welt")]
+            return рядок_запису(ід, "place outer layer | kind coat | warms well | closure front single-breasted\n"
+                                    f"d {вид} at hips, at once: кишені")
+        каталог = [пальто("накладні", "patch pocket"), пальто("прорізні", "pocket")]
         for зони, інший in (((), False), (("hips",), True)):
             день = Ситуація(1, {"смуга_погоди": Факт("cold", "форма"),
                                 **({"мета_зони": Факт(зони, "форма")} if зони else {})})
@@ -358,71 +389,72 @@ class ЗаЇїЗоною(unittest.TestCase):
 class Примірка(unittest.TestCase):
     """K-OUT-30, K-OUT-07, K-OUT-41: що перевірити на примірці."""
 
-    ТІСНЕ = dict(kind="coat", fit="tight", stretch="no_stretch")
+    ТІСНЕ = "fit top fitted | stretch no"
 
     def test_зимове_прилегле_поверх_светра(self):
         мороз, м_який = _зона(смуга_погоди="frost"), _зона(смуга_погоди="mild")
-        правило = ПРАВИЛА["K-OUT-30"]
-        self.assertEqual(правило(_шар(**self.ТІСНЕ), мороз), (ТАК, "close_winter_layer_needs_room"))
+        правило, порада = ПРАВИЛА["K-OUT-30"], (ТАК, "close_winter_layer_needs_room")
+        тісне = f"kind coat | {self.ТІСНЕ}"
         # корпус виймає лише оголошений оверсайз; таблиця припусків — для нееластичного
-        for зміни in ({"fit": "relaxed"}, {"fit": "невідомо"}, {"stretch": "невідомо"}, {"kind": "outer_jacket"}):
-            self.assertIsNotNone(правило(_шар(**{**self.ТІСНЕ, **зміни}), мороз), зміни)
-        for зміни in ({"fit": "oversized"}, {"stretch": "stretch"}, {"kind": "jacket"}):
-            self.assertIsNone(правило(_шар(**{**self.ТІСНЕ, **зміни}), мороз), зміни)
-        self.assertIsNone(правило(_шар(**self.ТІСНЕ), м_який))
-        self.assertIsNone(правило(_шар(чия="її", **self.ТІСНЕ), мороз), "своє пальто вона вже міряла")
+        for рядки, каже in ((тісне, True), ("kind coat | fit top loose | stretch no", True),
+                            ("kind coat | fit top ? | stretch ?", True), (f"kind puffer | {self.ТІСНЕ}", True),
+                            ("kind coat | fit top voluminous | stretch no", False),
+                            ("kind coat | fit top fitted | stretch slightly", False),
+                            (f"kind blazer | {self.ТІСНЕ}", False)):
+            with self.subTest(рядки=рядки):
+                self.assertEqual(правило(_шар(рядки), мороз), порада if каже else None)
+        self.assertIsNone(правило(_шар(тісне), м_який))
+        self.assertIsNone(правило(_шар(тісне, чия="її"), мороз), "своє пальто вона вже міряла")
 
-    ПЛЕЧЕ = dict(armhole="set_in", shoulder_position="at_shoulder")
-    # спущене чи непевне плече, реглан, невідомий рукав — шва на краю плеча не чекаємо
-    БЕЗ_ПЛЕЧА = ({"armhole": "set_in", "shoulder_position": "dropped"}, {"armhole": "raglan"},
-                  {"armhole": "raglan", "shoulder_position": "at_shoulder"},
-                  {"shoulder_position": "at_shoulder"},
-                  {"armhole": "set_in", "shoulder_position": {"не_певний": ["at_shoulder", "dropped"]}})
+    # спущене чи непевне плече, реглан, без рукава, невідоме — шва на краю плеча не чекаємо
+    БЕЗ_ПЛЕЧА = ("shoulder dropped", "shoulder raglan", "shoulder cut in one", "shoulder natural / dropped", "shoulder ?",
+                 "sleeve sleeveless | shoulder natural")
 
     def test_рухливий_день_і_плече_лише_перед_купівлею(self):
         рух = _зона(рух=("walk_a_lot",))
         сидить = _зона(рух=("sit",))
-        жакет = _шар(**{**self.ТІСНЕ, "kind": "jacket", "armhole": "set_in"})
+        жакет = _шар(f"kind blazer | shoulder natural | {self.ТІСНЕ}")
         for д, руки, плече in ((replace(рух, окрема_річ=True), True, True),
                                (replace(сидить, окрема_річ=True), False, True), (рух, True, False)):
             self.assertEqual(ПРАВИЛА["K-OUT-07"](жакет, д), (ТАК, "close_cut_limits_arms") if руки else None)
             self.assertEqual(ПРАВИЛА["K-OUT-41"](жакет, д), (ТАК, "set_in_shoulder_hard_to_alter") if плече else None)
-        реглан = _шар(kind="coat", armhole="raglan")
+        for рядки in ("fit top loose | stretch no", "fit top straight | stretch slightly",
+                      "fit top ? | stretch no"):
+            self.assertIsNone(ПРАВИЛА["K-OUT-07"](_шар(f"kind blazer | {рядки}"), рух), рядки)
         окрема = replace(рух, окрема_річ=True)
-        self.assertIsNone(ПРАВИЛА["K-OUT-41"](реглан, окрема))
-        # Спущене плече має іншу геометрію: шва на краю плеча там і не має бути; де плече — запис мовчить, порада стоїть.
-        for плече, каже in ((None, True), ("at_shoulder", True), ("dropped", False), ("other", False),
-                            ({"не_певний": ["at_shoulder", "dropped"]}, False)):
-            пальто = _шар(kind="coat", armhole="set_in", **({"shoulder_position": плече} if плече else {}))
-            self.assertEqual(ПРАВИЛА["K-OUT-41"](пальто, окрема) is not None, каже, плече)
+        for плече in ("natural", "padded", "natural / padded"):
+            self.assertIsNotNone(ПРАВИЛА["K-OUT-41"](_шар(f"kind coat | shoulder {плече}"), окрема), плече)
+        for рядки in self.БЕЗ_ПЛЕЧА:
+            self.assertIsNone(ПРАВИЛА["K-OUT-41"](_шар(f"kind coat | {рядки}"), окрема), рядки)
 
     def test_безрукавці_не_радять_підняти_руки(self):
         """#7108: 57 жилетів і накидок діставали «підніми й зведи руки», хоч рукава в них нема. Рукав є чи запис пальта
         про нього мовчить — порада про руки стоїть."""
         рух, руки, груди = _зона(рух=("walk_a_lot",)), "close_cut_limits_arms", "close_cut_limits_chest_shoulders"
-        for вид, рукав, причина in (("vest", "sleeveless", груди), ("vest", "straps", груди), ("cape", "sleeveless", груди),
-                                    ("cape", "shoulder", груди), ("vest", "невідомо", груди), ("jacket", "sleeveless", груди),
-                                    ("jacket", "wrist", руки), ("coat", "невідомо", руки), ("vest", "wrist", руки)):
+        for вид, рукав, причина in (("vest", "sleeveless", груди), ("vest", "straps", груди),
+                                    ("cape", "sleeveless", груди), ("cape", "cap", груди),
+                                    ("vest", "?", груди), ("blazer", "sleeveless", груди),
+                                    ("blazer", "wrist", руки), ("coat", "?", руки), ("vest", "wrist", руки)):
             with self.subTest(вид=вид, рукав=рукав):
-                шар = _шар(**{**self.ТІСНЕ, "kind": вид, "sleeve_length": рукав})
+                шар = _шар(f"kind {вид} | sleeve {рукав} | {self.ТІСНЕ}")
                 self.assertEqual(ПРАВИЛА["K-OUT-07"](шар, рух), (ТАК, причина))
                 речення = в.речення_примірки(шар, {причина})
                 self.assertEqual("руки" in речення, причина == руки)
                 self.assertEqual("в грудях і плечах" in речення, причина == груди)
-        self.assertEqual(в.речення_примірки(_шар(kind="vest"), {груди}),
+        self.assertEqual(в.речення_примірки(_шар("kind vest"), {груди}),
                          "Якщо примірятимеш, застебнися, глибоко вдихни, зведи плечі й перевір, чи не тисне в грудях і "
                          "плечах.")
 
     def test_примірка_одним_реченням(self):
         """#6721: плече, шари й рух — одне речення без назви речі (воно стоїть при ній); нема чого перевіряти — None."""
-        пальто = _шар(kind="coat", **self.ПЛЕЧЕ)
-        без_плеча = _шар(kind="coat", **self.БЕЗ_ПЛЕЧА[0])
+        пальто = _шар("kind coat | shoulder natural")
+        без_плеча = _шар("kind coat | shoulder dropped")
         шари, рух = "close_winter_layer_needs_room", "close_cut_limits_arms"
         глянь = "глянь, чи шов рукава лежить на краю плеча, бо його переробити найважче"
         знизу = "вдягни знизу те, що справді носитимеш,"
         очікувані = (
             (пальто, (), f"Якщо примірятимеш, {глянь}."),
-            (_шар(kind="outer_jacket", armhole="set_in"), (), f"Якщо примірятимеш, {глянь}."),
+            (_шар("kind jacket | shoulder padded"), (), f"Якщо примірятимеш, {глянь}."),
             (пальто, (шари,), f"Якщо примірятимеш, спершу {глянь}, а тоді {знизу} застебнися й перевір, чи вільно "
                               "рухатися."),
             (пальто, (рух,), f"Якщо примірятимеш, спершу {глянь}, а тоді застебнися, підніми й зведи руки й перевір, "
@@ -442,18 +474,17 @@ class Примірка(unittest.TestCase):
                 self.assertEqual(в.речення_примірки(річ, set(коди)), речення)
         for інший in self.БЕЗ_ПЛЕЧА:
             with self.subTest(плече=інший):
-                self.assertIsNone(в.речення_примірки(_шар(**{"kind": "coat", **інший}), set()))
-        self.assertIsNone(в.речення_примірки(_шар(kind="vest", **self.ПЛЕЧЕ), set()), "лише пальто чи жакет")
+                self.assertIsNone(в.речення_примірки(_шар(f"kind coat | {інший}"), set()))
+        self.assertIsNone(в.речення_примірки(_шар("kind vest | shoulder natural"), set()), "лише пальто чи жакет")
 
 
 class Пул(unittest.TestCase):
     def test_поради_про_захист_і_догляд_залишають_речі_у_доборі(self):
         день = Ситуація(1, {"смуга_погоди": Факт("cold", "форма"), "опади": Факт("rain", "форма"),
                             "реагенти": Факт(True, "форма")})
-        запис = {"місце": "верхній_шар", "код": {"kind": "coat", "material": "suede", "fit": "oversized",
-                                                   "collar": "lapels", "hood": "none",
-                                                   "warmth": "warm", "sleeve_length": "wrist"}}
-        замша = _запис("замша", "верхній_шар", мітки_речі=запис)
+        замша = рядок_запису("замша", "place outer layer | kind coat | warms well | sleeve wrist | "
+                                      "fit top voluminous | collar type lapels | closure front single-breasted | "
+                                      "material suede; where outside | rain and snow withstands")
         тренч = _рядок("тренч")
         добір = пул.зібрати(день, 1, 31, [тренч, замша])
         self.assertEqual({р["ід"] for р in добір.речі}, {тренч["id"], "замша"})

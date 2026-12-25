@@ -1,23 +1,27 @@
 """Видима фактура образу в кольорах і виразності."""
 import unittest
 
-from ядро import величини, поверхні, річ
+from ядро import величини, поверхні, річ, фактура
 from ядро.величини.кольори import кольори
 from ядро.величини.схема import Схема
-from ядро.тести.величини_спільне import _день, _день_схеми, _одяг, фактура_запису
+from ядро.тести.величини_спільне import _день, _день_схеми, _р
+from ядро.тести.записи_проб import місце_слота, рядок_барви, рядок_комплекту, річ_запису
 from ядро.тести.тест_величина_блиск import _заяви_блиску
-from ядро.тести.тест_величина_кольори import _вікно
-from ядро.тести.тест_н2 import _запис
 
 
 _ПЛАСКІСТЬ = "outfit_value_flat"
 _ОДНАКОВІСТЬ = "outfit_tonal_texture_uniform"
+_КОРИЧНЕВИЙ = "dark_brown"
 
 
 def _гладка(ід, слот):
-    """Задає певний рівень світлоти для перевірки пласкості."""
-    return річ.читати(_запис(ід, слот, мітки_речі={"місце": слот, "код": {"surface": "smooth"}},
-                             **_вікно(40, 42)))
+    """Гладка темно-коричнева: один певний рівень світлоти (не чорне цілком) для перевірки пласкості."""
+    return річ.читати(рядок_барви(ід, слот, _КОРИЧНЕВИЙ, "surface smooth"))
+
+
+def _поверхнева(ід, слот, поверхня="ribbed", рельєф="visible"):
+    """Річ, про яку запис каже лише поверхню й рельєф."""
+    return _р(ід, f"place {місце_слота(слот)} | surface {поверхня} | relief {рельєф}")
 
 
 def _висновки(речі, вдягнено=None, вище=False):
@@ -37,13 +41,12 @@ class Фактура(unittest.TestCase):
     def test_дві_поверхні_однієї_покупки(self):
         """K-MAT-04. І зауваження, і контраст потребують видимих поверхонь; заміни на друге тло нема."""
         код = "outfit_lustre_backgrounds_several"
-        for а, б, обидві in ((("сукня", "dress"), ("верхній_шар", "jacket"), False),
-                             (("верх", "shirt"), ("низ", "skirt"), True)):
+        for а, б, обидві in (("dress | kind dress", "outer layer | kind jacket", False),
+                             ("top | kind shirt", "bottom | kind skirt", True)):
             with self.subTest(склад=(а, б)):
-                частини = [dict(slot=а[0], kind=а[1], **фактура_запису("ribbed"), shine="silky"),
-                           dict(slot=б[0], kind=б[1], surface="smooth", shine="silky")]
-                речі = [_одяг("к", "комплект", parts=частини)]
-                матовий = _одяг("м", "комплект", parts=[dict(ч, shine="matte") for ч in частини])
+                частини = (f"place {а} | surface ribbed | relief visible", f"place {б} | surface smooth")
+                речі = [річ.читати(рядок_комплекту("к", *(f"{ч} | shine amount faint" for ч in частини)))]
+                матовий = річ.читати(рядок_комплекту("м", *(f"{ч} | shine amount matte" for ч in частини)))
                 заяви, тло = _заяви_блиску(речі)
                 self.assertEqual(тло, "так" if обидві else "невідомо")
                 self.assertEqual(заяви.get(код), ({"count": 2}, ("к",)) if обидві else None)
@@ -59,7 +62,7 @@ class Фактура(unittest.TestCase):
             self.assertEqual(к[_ОДНАКОВІСТЬ][0], стан)
 
     def test_схований_рельєф_не_рятує_пласкість(self):
-        речі = (_гладка("н", "низ"), _гладка("ш", "верхній_шар"), _одяг("в", "верх", **фактура_запису("ribbed")))
+        речі = (_гладка("н", "низ"), _гладка("ш", "верхній_шар"), _поверхнева("в", "верх"))
         як = {"н": {"visible_under_coat": "yes"}, "в": {"visible_under_coat": "no"}}
         к = _висновки(речі, як)
         self.assertEqual(к[_ПЛАСКІСТЬ], ("так", ("н", "ш")))
@@ -70,19 +73,17 @@ class Фактура(unittest.TestCase):
         self.assertEqual(колона[_ОДНАКОВІСТЬ][0], "ні")
 
     def test_частини_комплекту_мають_спільну_адресу(self):
-        непевна = {"не_певний": ["smooth", "ribbed"]}
-        for низ, стан in (("smooth", "так"), ("ribbed", "ні"), (непевна, "невідомо")):
-            комплект = _одяг("к", "комплект", surface="short_pile", parts=[
-                {"slot": "верх", "kind": "shirt", "surface": "smooth"},
-                {"slot": "низ", "kind": "trousers", **(фактура_запису(низ) if isinstance(низ, str) else {"surface": низ})},
-            ])
+        for низ, стан in (("surface smooth | relief flat", "так"), ("surface ribbed | relief visible", "ні"),
+                          ("surface smooth, ribbed", "невідомо")):
+            комплект = річ.читати(рядок_комплекту(
+                "к", "place top | kind shirt | surface smooth", f"place bottom | kind trousers | {низ}"))
             к = _висновки([комплект])
             self.assertEqual(к[_ОДНАКОВІСТЬ], (стан, ("к",) if стан == "так" else ()))
-            self.assertEqual(_контраст([комплект]), низ == "ribbed")
+            self.assertEqual(_контраст([комплект]), стан == "ні")
 
     def test_відома_фактура_шару_й_невідома_видимість_під_ним(self):
         низ = _гладка("н", "низ")
-        шар = _одяг("ш", "верхній_шар", **фактура_запису("ribbed"))
+        шар = _поверхнева("ш", "верхній_шар")
         for видно in ("yes", "no", None):
             with self.subTest(видно=видно):
                 як = {} if видно is None else {"н": {"visible_under_coat": видно}}
@@ -90,28 +91,25 @@ class Фактура(unittest.TestCase):
                 self.assertEqual(к[_ОДНАКОВІСТЬ], ("ні", ()))
                 self.assertEqual(к[_ПЛАСКІСТЬ], ("ні", ()))
 
-        for фактура, щабель in (("ribbed", "distinct"), ({"не_певний": ["smooth", "ribbed"]}, "distinct"),
-                                ("ribbed", {"не_певний": ["subtle", "distinct"]})):
-            with self.subTest(фактура=фактура):
-                низ = _одяг("н", "низ", surface=фактура, surface_prominence=щабель)
-                к = _висновки((низ, шар))
+        for поверхня, рельєф in (("ribbed", "visible"), ("?", "visible"), ("ribbed", "faint / visible")):
+            with self.subTest(поверхня=поверхня, рельєф=рельєф):
+                к = _висновки((_поверхнева("н", "низ", поверхня, рельєф), шар))
                 self.assertEqual(к[_ОДНАКОВІСТЬ], ("невідомо", ()))
 
     def test_фактуру_судять_за_рельєфом_а_не_за_назвою_лиця(self):
         """R-TEX-01, K-COL-01, K-COL-03: рельєф, помітний лише зблизька, одного рівня світлоти не рятує; виразний — рятує."""
         верх = _гладка("в", "верх")
-        for лице, щабель, стан in (("ribbed", "subtle", "так"), ("textured", "none", "так"), ("ribbed", "distinct", "ні"),
-                                   ("fluffy", "dominant", "ні"), ("ribbed", "невідомо", "невідомо"),
-                                   ("smooth", "distinct", "невідомо")):
-            with self.subTest(лице=лице, щабель=щабель):
-                низ = річ.читати(_запис("н", "низ", мітки_речі={"місце": "низ", "код": {
-                    "surface": лице, "surface_prominence": щабель}}, **_вікно(40, 42)))
+        for лице, рельєф, стан in (("ribbed", "faint", "так"), ("knit pattern", "flat", "так"),
+                                   ("ribbed", "visible", "ні"), ("fluffy", "strong", "ні"), ("ribbed", "?", "невідомо"),
+                                   ("smooth", "visible", "невідомо")):
+            with self.subTest(лице=лице, рельєф=рельєф):
+                низ = річ.читати(рядок_барви("н", "низ", _КОРИЧНЕВИЙ, f"surface {лице} | relief {рельєф}"))
                 к = _висновки((верх, низ))
                 self.assertEqual((к[_ПЛАСКІСТЬ][0], к[_ОДНАКОВІСТЬ][0]), (стан, стан))
         # два виразні рельєфи: одного лиця — одна фактура, різного — різні
-        рубчик = _одяг("в", "верх", **фактура_запису("ribbed"))
+        рубчик = _поверхнева("в", "верх")
         for лице, стан in (("ribbed", "так"), ("fluffy", "ні")):
-            self.assertEqual(_висновки((рубчик, _одяг("н", "низ", **фактура_запису(лице))))[_ОДНАКОВІСТЬ][0], стан)
+            self.assertEqual(_висновки((рубчик, _поверхнева("н", "низ", лице)))[_ОДНАКОВІСТЬ][0], стан)
 
     def test_поверх_пальта_видно_без_слова(self):
         """Сумку, рукавички, шапку й взуття пальто не закриває (дошка 17975); шарф і верх — лише за словом стилістки."""
@@ -128,9 +126,51 @@ class Фактура(unittest.TestCase):
 
     def test_заміна_під_шаром_видна_там_де_стара(self):
         речі = (_гладка("в", "верх"), _гладка("ш", "верхній_шар"))
-        заміни = {"1": _одяг("нова", "верх", **фактура_запису("ribbed"))}
+        заміни = {"1": _поверхнева("нова", "верх")}
         for розстебнуто in ("no", "yes"):
             with self.subTest(розстебнуто=розстебнуто):
                 як = {"в": {"visible_under_coat": "yes"}, "ш": {"unbuttoned": розстебнуто}}
                 варіанти = величини.варіанти(речі, _день_схеми("тональна"), заміни, сід=3, вдягнено=як)
                 self.assertEqual(варіанти[_ОДНАКОВІСТЬ], (("в", ("1",)),))
+
+
+def _записана(*рядки, місце="сукня"):
+    return річ_запису("\n".join((f"place {місце_слота(місце)} | kind {місце_слота(місце)}", *рядки)))
+
+
+class ФактураЗаНовимЗаписом(unittest.TestCase):
+    """Слова `поверхня`, `рельєф`, `блиск`, `матеріал` → класи, якими суд образу порівнює речі."""
+
+    def test_рельєф_і_фактура(self):
+        for поверхня, рельєф, чекаємо in (("smooth", "flat", "smooth"), ("ribbed", "visible", "ribbed"),
+                                          ("ribbed", "faint", "smooth"), ("ribbed", "faint, visible", None),
+                                          ("smooth, ribbed", "visible", "ribbed"),
+                                          ("fluffy, ribbed", "strong", "fluffy+ribbed"),
+                                          ("other: луска", "visible", None)):
+            with self.subTest(поверхня=поверхня, рельєф=рельєф):
+                р = _записана(f"surface {поверхня}", f"relief {рельєф}")
+                self.assertEqual(поверхні._фактура(р), чекаємо)
+
+    def test_щаблі_блиску(self):
+        for скільки, іскриться, чекаємо in (("matte", "no", {0}), ("faint", "no", {1}), ("shiny", "no", {2}),
+                                            ("mirror", "no", {3}), ("faint", "yes", {3}),
+                                            ("matte / faint", "no", {0, 1}), ("?", "no", set())):
+            with self.subTest(скільки=скільки, іскриться=іскриться):
+                self.assertEqual(фактура.блиск_речі(_записана(f"shine amount {скільки}; sparkles {іскриться}")), чекаємо)
+
+    def test_атлас_блищить_за_матеріалом_матовий_лишається_матовим(self):
+        атлас = "material satin or silk, outside"
+        self.assertEqual(фактура.блиск_речі(_записана("shine amount faint; sparkles no", атлас)), {2})
+        self.assertEqual(фактура.блиск_речі(_записана("shine amount matte; sparkles no", атлас)), {0})
+
+    def test_блиск_у_дрібних_місцях_не_робить_одяг_блискучим_а_прикрасу_робить(self):
+        рядок = "shine amount shiny; sparkles yes; where small areas"
+        self.assertEqual(фактура.блиск_речі(_записана(рядок, місце="верх")), {0})
+        self.assertEqual(фактура.блиск_речі(_записана(рядок, місце="сережки")), {3})
+
+    def test_пухнастий_ворс_додає_обєму(self):
+        self.assertTrue(фактура.пухнастий_обєм(_записана("surface fluffy", "relief strong")))
+        self.assertTrue(фактура.пухнастий_обєм(_записана("surface looped", "relief visible")))
+        self.assertIs(фактура.пухнастий_обєм(_записана("surface smooth", "relief flat")), False)
+        # Начесана вовна: пухнаста, але не кошлата й не хутро — не знаємо.
+        self.assertIsNone(фактура.пухнастий_обєм(_записана("surface fluffy", "relief visible")))

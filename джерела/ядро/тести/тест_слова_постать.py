@@ -8,18 +8,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from ядро import запит, під_день, слова_правил  # noqa: E402
 from ядро.мірки import профіль_суду  # noqa: E402
-from ядро.поняття import Річ, Факт  # noqa: E402
+from ядро.поняття import Факт  # noqa: E402
 from ядро.слова_правил import постать  # noqa: E402
+from ядро.тести.записи_проб import річ_запису  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
 
 ЗОНА, ВИЩЕ = {"мета_зони": ("belly",)}, {"мета_важливо": ("taller",)}
 СВОЇ = {с.код for с in постать.СЛОВА}
 
 
-def _річ(слот, ід="р", довжина_см=None, **код):
+def _річ(рядки, ід="р", довжина_см=None):
+    """Річ за записом; `довжина_см` — мірка крамниці."""
     мірка = {"value": довжина_см, "unit": "cm", "reference": "лінія_плеча", "uncertainty_cm": 9.4}
-    return Річ(ід=ід, слот=слот, код={п: Факт(в, "фото") for п, в in код.items()},
-               поля={"довжина_виробу": Факт(мірка, "крамниця")} if довжина_см else {})
+    return річ_запису(рядки, ід, поля={"довжина_виробу": Факт(мірка, "крамниця")} if довжина_см else {})
 
 
 def _день(зріст=None, **сказала):
@@ -32,58 +33,105 @@ def _коди(день, *речі, вид="складання"):
     return СВОЇ & {п["id"] for п in слова_правил.для(вид, день, речі)}
 
 
-ШИРОКИЙ_ВЕРХ = _річ("верх", "в", kind="shirt", fit="oversized", silhouette="straight")
-ШИРОКИЙ_НИЗ = _річ("низ", "н", kind="trousers", fit="relaxed", silhouette="wide", rise="high", length="floor")
+ШИРОКИЙ_ВЕРХ = _річ("place top | kind shirt | fit top voluminous; waist loose; hips straight", "в")
+ШИРОКИЙ_НИЗ = _річ("place bottom | kind trousers | rise high / mid | hem floor | fit waist straight; hips loose", "н")
 
 
 class СловаПостаті(unittest.TestCase):
     def test_одна_форма_лише_коли_обидві_половини_об_ємні(self):
         self.assertEqual(_коди(_день(), ШИРОКИЙ_ВЕРХ, ШИРОКИЙ_НИЗ), {"K-SIL-01"})
-        self.assertEqual(_коди(_день(), ШИРОКИЙ_ВЕРХ, _річ("низ", kind="skirt", fit="regular", silhouette="straight")), set())
-        self.assertEqual(_коди(_день(), ШИРОКИЙ_ВЕРХ, _річ("низ", kind="skirt")), set(), "крою запис не каже")
+        self.assertEqual(_коди(_день(), ШИРОКИЙ_ВЕРХ, _річ("place bottom | kind skirt | fit waist fitted; hips straight | toward hem even")), set())
+        self.assertEqual(_коди(_день(), ШИРОКИЙ_ВЕРХ, _річ("place bottom | kind skirt")), set(), "крою запис не каже")
 
     def test_комплект_несе_обидві_половини(self):
-        частини = [{"kind": "shirt", "slot": "верх", "fit": "oversized", "silhouette": "straight"},
-                   {"kind": "trousers", "slot": "низ", "fit": "relaxed", "silhouette": "wide"}]
-        self.assertIn("K-SIL-01", _коди(_день(), _річ("комплект", parts=частини)))
+        крій = ("place set | kind matching set\n+\nplace top | kind shirt | fit top voluminous; waist loose\n+\n"
+                "place bottom | kind trousers | fit hips loose | toward hem flares")
+        self.assertIn("K-SIL-01", _коди(_день(), _річ(крій)))
+
+    def test_комплект_відповідає_своїми_речами(self):
+        костюм = _річ("place set | kind trouser suit\n+\nplace outer layer | kind blazer | fit top voluminous\n+\n"
+                      "place bottom | kind skirt | hem ankle | pattern what stripe; where all over")
+        self.assertIn("K-SIL-10", _коди(_день(), костюм))
+        self.assertIn("K-FIT-06", _коди(_день(), костюм, вид="ремонт"))
+        self.assertIn("R-HELM-07", _коди(_день(**ЗОНА), костюм, вид="опис"))
 
     def test_край_спідниці(self):
         """K-SIL-10: міні, міді й максі — кожна має своє застереження; довжина до коліна його не має."""
-        for довжина, є in (("mid_thigh", True), ("above_knee", False), ("knee", False), ("mid_calf", True), ("floor", True)):
+        for довжина, є in (("mid-thigh", True), ("above knee", False), ("knee", False), ("knee / below knee", False),
+                             ("below knee / widest calf", True), ("widest calf", True), ("floor", True), ("?", False)):
             with self.subTest(довжина=довжина):
-                self.assertEqual(_коди(_день(), _річ("низ", довжина, kind="skirt", length=довжина)),
+                self.assertEqual(_коди(_день(), _річ(f"place bottom | kind skirt | hem {довжина}", довжина)),
                                  {"K-SIL-10"} if є else set())
-        self.assertEqual(_коди(_день(), _річ("низ", "ш", kind="trousers", length="mid_calf")), set())
+        self.assertEqual(_коди(_день(), _річ("place bottom | kind trousers | hem widest calf", "ш")), set())
+
+    def test_характер_крою_лише_тих_спідниць_що_є(self):
+        """K-SIL-10: олівець, А, плісе й скіс — кожна зі своїм характером, і слово каже лише про ті, що в пулі."""
+        def слово(*речі):
+            return " ".join(п["rule"] for п in слова_правил.для("складання", _день(), речі) if п["id"] == "K-SIL-10").lower()
+
+        олівець = _річ("place bottom | kind skirt | hem knee | fit hips fitted | toward hem tapers", "о")
+        плісе = _річ("place bottom | kind skirt | hem below knee | toward hem flares\nd pleats at whole item, main: складки", "п")
+        а_силует = _річ("place bottom | kind skirt | hem knee | toward hem flares", "а")
+        скіс = _річ("place bottom | kind skirt | hem ankle | toward hem flares | holds shape drapes", "с")
+        for речі, є, нема in (((олівець,), ("pencil",), ("a-line", "pleats", "flows", "midi")),
+                              ((плісе,), ("pleats add volume", "midi"), ("a-line", "pencil")),
+                              ((а_силует,), ("a-line",), ("pencil", "pleats")), ((скіс,), ("flows", "maxi"), ("a-line",)),
+                              ((олівець, плісе), ("pencil", "pleats"), ("flows",))):
+            with self.subTest([р.ід for р in речі]):
+                текст = слово(*речі)
+                self.assertTrue(all(ч in текст for ч in є) and not any(ч in текст for ч in нема), текст)
+        усі = слово(олівець, плісе, а_силует, скіс, _річ("place dress | kind dress | hem mid-thigh", "м"))
+        self.assertLessEqual(len(усі), 260)
+        self.assertEqual(слово(_річ("place bottom | kind trousers | toward hem flares", "ш")), "")
+
+    def test_зріст_поза_зростом_моделей(self):
+        """K-LEN-01: мірки нема в більшості речей, тож напрям краю кажемо словом; жінці зросту моделі — нічого."""
+        спідниця = _річ("place bottom | kind trousers | hem ankle", "ш")
+        for зріст, слово in ((154, "lower"), (168, None), (175, None), (185, "higher"), (None, None)):
+            with self.subTest(зріст=зріст):
+                є = [п["rule"] for п in слова_правил.для("складання", _день(зріст), (спідниця,)) if п["id"] == "K-LEN-01"]
+                self.assertEqual([слово in т for т in є], [True] if слово else [])
 
     def test_сукня_й_третя_річ(self):
         """K-SIL-09: про третю річ до сукні стилістка чує, поки складає; у холод верхній шар і є третьою річчю."""
-        self.assertEqual(_коди(_день(смуга_погоди="mild"), _річ("сукня", kind="dress")), {"K-SIL-09"})
-        self.assertEqual(_коди(_день(смуга_погоди="frost"), _річ("сукня", kind="dress")), set())
-        self.assertEqual(_коди(_день(), _річ("сукня", kind="dress"), вид="ремонт"), set())
+        self.assertEqual(_коди(_день(смуга_погоди="mild"), _річ("place dress | kind dress")), {"K-SIL-09"})
+        self.assertEqual(_коди(_день(смуга_погоди="frost"), _річ("place dress | kind dress")), set())
+        self.assertEqual(_коди(_день(), _річ("place dress | kind dress"), вид="ремонт"), set())
         self.assertEqual(_коди(_день(), ШИРОКИЙ_ВЕРХ), set())
 
     def test_пояс_має_передумову(self):
         """K-ACC-02: передумова стосується кожного пояса, а не лише мети «вища»; каже її суд складеного образу."""
-        self.assertEqual(_коди(_день(), _річ("пояс"), вид="ремонт"), {"K-ACC-02"})
-        self.assertEqual(_коди(_день(), _річ("верх"), вид="ремонт"), set())
+        self.assertEqual(_коди(_день(), _річ("place belt"), вид="ремонт"), {"K-ACC-02"})
+        self.assertEqual(_коди(_день(), _річ("place top"), вид="ремонт"), set())
 
     def test_складений_образ(self):
         """Як заправити верх, виконає лише ремонт; вибір образу не міняє."""
         self.assertLessEqual({"K-FIT-06", "т6 §3.1a"}, _коди(_день(), ШИРОКИЙ_ВЕРХ, ШИРОКИЙ_НИЗ, вид="ремонт"))
         self.assertEqual(_коди(_день(), ШИРОКИЙ_ВЕРХ, ШИРОКИЙ_НИЗ, вид="вибір"), {"K-FIT-06", "K-SIL-01"})
-        self.assertEqual(_коди(_день(), _річ("верх", fit="tight"), ШИРОКИЙ_НИЗ, вид="вибір"), set())
+        self.assertEqual(_коди(_день(), _річ("place top | fit top fitted; waist fitted; hips straight"), ШИРОКИЙ_НИЗ, вид="вибір"), set())
 
     def test_її_зона(self):
-        облягає, смуги = _річ("верх", "о", fit="tight"), _річ("верх", "с", print=[{"motif": "stripes"}])
+        облягає, смуги = _річ("place top | pattern none", "о"), _річ("place top | pattern what stripe; where all over", "с")
         self.assertEqual(_коди(_день(**ЗОНА), облягає, смуги), {"K-COL-08"})
         self.assertEqual(_коди(_день(), облягає, смуги), set())
         # Як про зону писати, чує лише та, хто пише причину.
         self.assertEqual(_коди(_день(**ЗОНА), облягає, смуги, вид="опис"), {"K-BOD-02", "R-HELM-07"})
         self.assertEqual(_коди(_день(**ЗОНА), облягає, вид="опис"), {"K-BOD-02"})
 
+    def test_зона_яку_вона_показує(self):
+        """K-COL-08: за `express` її словами світле й блискуче йдуть туди, а слова, як сховати, мовчать."""
+        с = ситуація("ж3")
+        слова = {"мета": Факт("express", "її_слова", "хочу"), "мета_зони": Факт(("legs",), "її_слова", "підкреслити ноги")}
+        день = під_день.день(replace(с, сказала={**с.сказала, **слова}))
+        смуги = _річ("place bottom | pattern what stripe; where all over", "с")
+        слово, = (с["rule"] for с in слова_правил.для("складання", день, (смуги,)) if с["id"] == "K-COL-08")
+        self.assertIn("wants to show", слово)
+        self.assertNotIn("darker", слово)
+        self.assertNotIn("K-BOD-02", _коди(день, смуги, вид="опис"))
+
     def test_довша_лінія(self):
-        речі = (_річ("низ", "а", kind="trousers", rise="high", length="mid_calf"), _річ("взуття", "б"),
-                _річ("пояс", "в", worn_at="waist"))
+        речі = (_річ("place bottom | kind trousers | hem widest calf", "а"), _річ("place shoes", "б"),
+                _річ("place belt", "в"))
         self.assertEqual(_коди(_день(**ВИЩЕ), *речі), {"K-SIL-04"})
         self.assertEqual(_коди(_день(), *речі), set())
         слово, = (с["rule"] for с in слова_правил.для("складання", _день(**ВИЩЕ), речі) if с["id"] == "K-SIL-04")
@@ -96,7 +144,13 @@ class СловаПостаті(unittest.TestCase):
         """Без її мети частина додає щонайбільше близько 800 знаків, хоч би які речі були в пулі."""
         загальні = [с for с in постать.СЛОВА if "складання" in с.запити and с.код not in
                     {"K-COL-08", "K-SIL-04"}]
-        self.assertLessEqual(sum(len(с.текст) + 30 for с in загальні), 800)
+        речі = (*(_річ(f"place bottom | kind skirt | hem {край}", край) for край in ("mid-thigh", "below knee", "ankle")),
+                _річ("place bottom | kind skirt | fit hips fitted | toward hem even", "о"),
+                _річ("place bottom | kind skirt | toward hem flares", "а"),
+                _річ("place bottom | kind skirt | holds shape drapes", "с"),
+                _річ("place bottom | kind skirt\nd pleats at whole item, main: складки", "п"))
+        день = _день(154)
+        self.assertLessEqual(sum(len(с.мовити(день, речі)) + 30 for с in загальні), 800)
 
 
 class ПозначкиПостаті(unittest.TestCase):
@@ -104,24 +158,27 @@ class ПозначкиПостаті(unittest.TestCase):
         return запит._рядок(1, річ, {"за": None}, день)["notes"]
 
     def test_край_на_її_зріст(self):
-        def сукня(довжина, см):
-            return _річ("сукня", f"{довжина}{см}", см, kind="dress", length=довжина)
+        def сукня(край, см):
+            return _річ(f"place dress | hem {край}", f"{край}{см}", см)
 
-        for зріст, довжина, см, слова in (
-                (152, "mid_calf", 122, "on her the hem falls below the calf"),
-                (180, "floor", 95, "hem higher on her than on the model"),
-                (166, "hip", 75, "on her the hem falls hip to knee"),
-                (180, "mid_calf", 122, None), (None, "mid_calf", 122, None), (152, "mid_calf", None, None)):
-            with self.subTest(зріст=зріст, довжина=довжина, см=см):
-                self.assertEqual(self._позначки(_день(зріст), сукня(довжина, см)), [слова] if слова else [])
+        for зріст, край, см, слова in (
+                (152, "widest calf", 122, "on her the hem falls below the calf"),
+                (152, "below knee / widest calf", 122, "on her the hem falls below the calf"),
+                (180, "floor", 95, None),
+                (166, "widest hips", 75, "on her the hem falls hip to knee"),
+                (180, "widest calf", 122, None), (None, "widest calf", 122, None), (152, "widest calf", None, None)):
+            with self.subTest(зріст=зріст, край=край, см=см):
+                self.assertEqual(self._позначки(_день(зріст), сукня(край, см)), [слова] if слова else [])
 
     def test_крок_і_тримання_без_її_слова_про_рух(self):
-        вузька = _річ("сукня", "в", kind="dress", length="ankle", stride_room="restricted")
-        бюстьє = _річ("верх", "б", hold_security="may_slip", sleeve_length="sleeveless")
+        вузька = _річ("place dress | kind dress | hem ankle | stride restricted", "в")
+        бюстьє = _річ("place top | sleeve strapless | stays put may slip", "б")
         self.assertEqual(self._позначки(_день(), вузька), ["narrow hem shortens her step"])
         self.assertEqual(self._позначки(_день(), бюстьє), ["may slip when she moves"])
         self.assertEqual(self._позначки(_день(рух="sit"), вузька), [], "вона лише сидітиме")
-        self.assertEqual(self._позначки(_день(), _річ("сукня", "н", kind="dress", length="ankle")), [], "запис мовчить")
+        for поле in ({"поверхня": "stairs"}, {"рух": "kneel"}, {"рух": "sit", "поверхня": "stairs"}):
+            self.assertEqual(self._позначки(_день(**поле), вузька), ["narrow hem: hard for her stairs or knees"], поле)
+        self.assertEqual(self._позначки(_день(), _річ("place dress | kind dress | hem ankle | stride ?", "н")), [], "запис мовчить")
 
 
 if __name__ == "__main__":

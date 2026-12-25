@@ -5,16 +5,16 @@ from unittest import TestCase
 from ядро import величини, запит, картка, пул, розбір, суд
 from ядро.поняття import Ситуація
 from ядро.тести.тест_н2 import _відповідь, _запис
+from ядро.тести.записи_проб import збережений, місце_слота
 
 
 class НосінняСилуету(TestCase):
     def setUp(self):
         self.день = Ситуація(1)
-        self.рядки = [_запис(ід, слот, мітки_речі={"місце": слот, "код": dict(
-            kind=вид, fit=посадка, silhouette=контур)})
-            for ід, слот, вид, посадка, контур in (
-                ("a", "верх", "shirt", "oversized", "straight"),
-                ("b", "низ", "skirt", "relaxed", "full"))]
+        self.рядки = [_запис(ід, слот, запис=збережений(f"place {місце_слота(слот)} | {рядки}"))
+                      for ід, слот, рядки in (
+                          ("a", "верх", "kind shirt | fit top voluminous; waist loose"),
+                          ("b", "низ", "kind skirt | fit hips loose | toward hem flares"))]
         self.пул = пул.зібрати(self.день, 1, 37, self.рядки)
         self.верх, self.низ = [next(р["н"] for р in self.пул.речі if р["ід"] == ід) for ід in ("a", "b")]
 

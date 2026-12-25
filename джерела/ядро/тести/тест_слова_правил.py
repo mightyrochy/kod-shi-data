@@ -12,12 +12,8 @@ from ядро import запит, під_день, розбір, слова_пр�
 from ядро.слова_правил import умови  # noqa: E402
 from ядро.поняття import Річ  # noqa: E402
 from ядро.слова_правил import Позначка, Слово  # noqa: E402
+from ядро.тести.записи_проб import річ_запису  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
-
-
-class _Річ:
-    def __init__(self, слот, **код):
-        self.слот, self.код = слот, код
 
 
 class СловаПравил(unittest.TestCase):
@@ -35,18 +31,18 @@ class СловаПравил(unittest.TestCase):
         self.assertFalse(умови.сказала("мета")(self.мороз, ()), "мети вона не називала")
 
     def test_умови_речей(self):
-        речі = (_Річ("взуття", heel_shape="stiletto"), _Річ("сумка", hardware_tones=("gold", "silver")))
-        self.assertTrue(умови.є("взуття", "heel_shape", "stiletto")(None, речі))
-        self.assertTrue(умови.є("сумка", "hardware_tones", "silver")(None, речі))
-        self.assertFalse(умови.є("взуття", "heel_shape", "stiletto", скільки=2)(None, речі))
-        self.assertFalse(умови.є("взуття", "tread", "deep")(None, речі), "мовчання запису умови не виконує")
+        речі = (річ_запису("place shoes | shoe heel stiletto"), річ_запису("place bag | metal gold, silver"))
+        self.assertTrue(умови.є("взуття", "shoe.heel", "stiletto")(None, речі))
+        self.assertTrue(умови.є("сумка", "metal", "silver")(None, речі))
+        self.assertFalse(умови.є("взуття", "shoe.heel", "stiletto", скільки=2)(None, речі))
+        self.assertFalse(умови.є("взуття", "shoe.sole", "deep tread")(None, речі), "мовчання запису умови не виконує")
         with self.assertRaises(ValueError):
             умови.є("чоботи")
 
     def test_слово_лише_коли_доречне(self):
         слова = (Слово("X-01", "Say it in frost.", умови.погода("deep_frost")),
                  Слово("X-02", "Say it about bags.", умови.є("сумка"), (слова_правил.РЕМОНТ,)))
-        сумка, пальто = _Річ("сумка"), _Річ("верхній_шар")
+        сумка, пальто = Річ("с", "сумка"), Річ("ш", "верхній_шар")
         with patch.object(слова_правил, "СЛОВА", слова):
             self.assertEqual(слова_правил.для("складання", self.мороз, (сумка,)),
                              [{"id": "X-01", "rule": "Say it in frost."}])
@@ -82,7 +78,7 @@ class СловаПравил(unittest.TestCase):
             with self.subTest(с.код):
                 if not callable(с.текст):
                     self._англійське_й_коротке(с.код, с.текст)
-                self.assertTrue(set(с.запити) <= {"складання", "ремонт", "вибір", "опис", "відбір", "розмова"})
+                self.assertTrue(set(с.запити) <= {"складання", "ремонт", "вибір", "опис", "відбір", "розмова", "розмова-результат"})
                 self.assertIsInstance(с.коли(self.мороз, ()), bool)
         for п in слова_правил.ПОЗНАЧКИ:
             with self.subTest(п.код):

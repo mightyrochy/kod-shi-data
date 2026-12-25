@@ -3,11 +3,13 @@ import json
 import unittest
 
 import conversation_tools
+from запис_покупки import прийняти
 
 from ядро import знання, ситуація
 from ядро.поняття import НЕВІДОМО
+from ядро.тести.записи_проб import звичайна
 from ядро.тести.ситуації import ДАТА
-from ядро.тести.тест_одне_вікно import Модель, _виклик, _профіль_ж3, _хід
+from ядро.тести.тест_одне_вікно import Модель, _виклик, _профіль_ж3, _хід, запис
 from ядро.тести.тест_річ_гардероба import _запис
 
 ШТАНИ = {"id": "own-1", "name": "Баклажанові штани", "slot": "bottom", "photo": True,
@@ -43,9 +45,31 @@ class ЇїРечіВРозмові(unittest.TestCase):
         річ, = знання.закріплені_речі(ситуація.з_json(день.в_json()))
         self.assertEqual((річ.ід, річ.фото_ід, річ.назва, річ.слот, річ.чия),
                          ("own-1", "own-1", "Баклажанові штани", "низ", "моя"))
-        self.assertEqual(річ.код["kind"].значення, "trousers")
+        self.assertEqual(річ.запис["kind"].слова, ("trousers",))
         рядки = {р["поле"]: р["значення"] for р in ситуація.картка_сценарію(день, [])["рядки"]}
         self.assertEqual(рядки["названі_речі.0"]["з_гардероба"], "Баклажанові штани")
+
+    def test_вид_речі_модель_чує_із_запису_а_не_місце_з_форми(self):
+        """Екран знає про річ із новим записом лише місце; давній річ віддає вид сама."""
+        сукня = {"id": "own-3", "name": "Моя зелена", "slot": "dress", "photo": True,
+                 "record": прийняти(запис(1))["1"].запис}
+        модель = Модель(_названа(item="h1", record={"kind": ["dress"]}))
+        _хід(_вхід("Мою зелену хочу вдягти"), модель, {"гардероб": _шафа(сукня, СОРОЧКА)})
+        self.assertEqual([р["kind"] for р in модель.тіла[0]["her_things"]], ["сукня", "сорочка"])
+
+    def test_назва_її_речі_в_реченні_стоїть_у_його_відмінку(self):
+        """«Одягни Біла сорочка»: назву, яку дав застосунок, модель кличе відмінком, слово ставить код; шести форм на
+        кожну річ перелік не несе — вікно місцевої моделі їх не вміщає. Назва від неї лишається, як вона її пише."""
+        відповідь = json.loads(_виклик("judge_item", {}))
+        відповідь.update(need="none", app_action={"intent": "not_requested"},
+                         reply="Вдягни {f2:accusative}, а до неї — {f1:к}.")
+        модель = Модель(json.dumps(відповідь, ensure_ascii=False))
+        мої = {**ШТАНИ, "name": "Мої щасливі"}
+        _, збій, частини = _хід(_вхід("Що мені вдягти"), модель, {"гардероб": _шафа(мої, {**СОРОЧКА, "name": "Темно-синя сорочка"})})
+        self.assertIsNone(збій)
+        self.assertEqual(частини["reply"], "Вдягни темно-синю сорочку, а до неї — Мої щасливі.")
+        self.assertEqual([(р.get("cases"), "forms" in р) for р in модель.тіла[0]["her_things"]],
+                         [(None, False), (True, False)])
 
     def test_річ_каталогу_яку_вона_має_теж_її(self):
         from ядро.тести.тест_н2 import _запис as каталожна
@@ -64,7 +88,8 @@ class ЇїРечіВРозмові(unittest.TestCase):
         self.assertIsNone(збій)
         self.assertEqual([з.вид for з in модель.запити], ["розмова", "розмова"], "фото не читають")
         річ, = модель.результат["items"]
-        self.assertEqual((річ["name"], річ["hers"], річ["record"]["kind"]), ("Жовта сорочка", True, "shirt"))
+        self.assertEqual((річ["name"], річ["hers"]), ("Жовта сорочка", True))
+        self.assertIn("kind shirt", річ["record"])
         self.assertFalse(частини["результат"].get("названі"), "своя річ не показується товаром")
 
     def test_сказане_про_посадку_й_знос_іде_дією_а_не_відмовою_дня(self):
@@ -78,6 +103,20 @@ class ЇїРечіВРозмові(unittest.TestCase):
         self.assertEqual(частини["tool"], {"name": "mark_her_thing", "args": дія})
         self.assertEqual((день.сказала["відмови"].значення, день.сказала["названі_речі"]), (НЕВІДОМО, НЕВІДОМО))
         self.assertEqual(модель.тіла[0]["her_things"][0]["wear"], ["pilling"])
+
+    def test_її_виправлення_йде_дією_а_колір_річ_каже_із_запису(self):
+        """«Мої баклажанові штани насправді бордові»: модель бачить, яким колір має застосунок, і виправляє його."""
+        дія = {"id": "h1", "colour": "бордовий", "record": {"material.what": ["wool suiting"]}, "name": "Бордові штани"}
+        модель = Модель(_виклик("mark_her_thing", дія))
+        _, збій, частини = _хід(_вхід("Ці штани насправді бордові, вовняні"), модель, {"гардероб": _шафа(ШТАНИ, СОРОЧКА)})
+        self.assertIsNone(збій)
+        self.assertEqual(частини["tool"], {"name": "mark_her_thing", "args": дія})
+        self.assertEqual([р["colour"] for р in модель.тіла[0]["her_things"]], ["темно-синій", "жовта"])
+        виправлені = {**ШТАНИ, "said": {"colour": "бордовий"}}
+        модель = Модель(_виклик("judge_item", {"her_things": ["h1"], "for_day": False}))
+        _хід(_вхід("Чи личать мені ці штани"), модель, {"гардероб": _шафа(виправлені, СОРОЧКА)})
+        self.assertEqual(модель.тіла[0]["her_things"][0]["colour"], "бордовий")
+        self.assertIn("burgundy", модель.результат["items"][0]["record"])
 
     def test_наступного_ранку_річ_вибраного_образу_судять_за_записом(self):
         from ядро.тести.тест_н2 import _запис as каталожна
@@ -96,7 +135,7 @@ class ЇїРечіВРозмові(unittest.TestCase):
 
     def test_літнє_взуття_в_мороз_має_відмову_в_переліку_до_обіцянки(self):
         """#7033, приймання: «приміряю», а відмова — потім. День — той, на який зібрано образ перед нею."""
-        сандалі = {"id": "own-3", "name": "Мої сандалі", "slot": "shoes", "photo": True, "record": _запис(("shoes", "sandals"))}
+        сандалі = {"id": "own-3", "name": "Мої сандалі", "slot": "shoes", "photo": True, "record": звичайна("sandals")}
         мороз = ситуація.скласти(1, {"смуга_погоди": ситуація.Факт("frost", "форма")}, ДАТА).в_json()
         тепло = ситуація.скласти(1, {"смуга_погоди": ситуація.Факт("warm", "форма")}, ДАТА).в_json()
         на_екрані = [{"ід": "0·ч1", "річ": "ч1", "образ": 1, "слот": "взуття", "назва": "Чорні чоботи", "перед_нею": True}]
@@ -122,6 +161,7 @@ class ЇїРечіВРозмові(unittest.TestCase):
                  {"поле_пошуку": поле})
             with self.subTest(поле=поле):
                 self.assertEqual(any("shop search page" in п for п in модель.тіла[1]["task"]["rules"]), поле)
+                self.assertEqual("Request find_item" in модель.тіла[0]["conversation"][-1].get("typed_into", ""), поле)
 
 
 class АргументБезПереліку(unittest.TestCase):
@@ -145,8 +185,22 @@ class АргументБезПереліку(unittest.TestCase):
         self.assertNotIn("screen_items", є)
         self.assertIn("ids from her_things", рядок)
 
-    def test_обов_язковий_аргумент_лишається(self):
-        self.assertIn("item", self._аргументи({}, "change_look")[0])
+    def test_інструмента_без_жодного_ід_модель_не_бачить(self):
+        """Нема її речей — нема чого позначати: інструмент, чий обов'язковий ід узяти нізвідки, не стоїть ні в переліку, ні
+        в схемі. Є бодай одна річ чи перелік не прочитався — інструмент на місці, а решта переліку та сама."""
+        def бачить(екран):
+            д = conversation_tools.для_ядра(екран)
+            рядки = [р[2:].split(":")[0] for р in д["перелік"]]
+            self.assertEqual(рядки, д["схема"]["properties"]["name"]["enum"])
+            self.assertEqual(рядки, [г["properties"]["name"]["const"] for г in д["схема"]["oneOf"]])
+            return set(рядки)
+
+        порожньо = бачить({})
+        self.assertEqual(set(conversation_tools.ІНСТРУМЕНТИ) - порожньо,
+                         {"open_screen", "rack_action", "open_scenario", "delete_scenario", "switch_profile", "change_look",
+                          "mark_her_thing"})
+        self.assertEqual(бачить({"гардероб": [{"ід": "w1", "name": "чоботи"}]}) - порожньо, {"mark_her_thing"})
+        self.assertEqual(бачить({"збережені": "saved_cases_unreadable"}) - порожньо, {"open_scenario", "delete_scenario"})
 
 
 if __name__ == "__main__":

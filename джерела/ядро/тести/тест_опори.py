@@ -1,16 +1,21 @@
 """РП-32. Які саме речі пов'язані кольором."""
 from unittest import TestCase
 
-from ядро.відтінки import факт
+from ядро import річ
 from ядро.величини.схема import Схема
 from ядро.кольори_схеми import кольори_схеми
 from ядро.опори import опори
-from ядро.поняття import НЕ_ПЕВНИЙ, Річ
+from ядро.тести.записи_проб import барва, місце_слота, рядок_барви, рядок_запису, річ_запису
 
 
 def _річ(слот, код="light_pink"):
-    колір = факт({"значення": [{"код": код, "частка": 1}], "джерело": "фото"}, "")
-    return Річ(слот, слот, поля={"колір": колір})
+    """Річ точного блоку: слова запису й вимір фото на ньому."""
+    return річ.читати(рядок_барви(слот, слот, код))
+
+
+def _словами(слот, *барви):
+    """Річ із барвами лише словами запису, без виміру."""
+    return річ.читати(рядок_запису(слот, f"place {місце_слота(слот)}\n{''.join(барви)}"))
 
 
 def _опори(*речі, носіння=None, схема=None):
@@ -45,8 +50,8 @@ class ПовторАкценту(TestCase):
         self.assertFalse(self.акцент(сумка, сукня, шар))
         self.assertTrue(self.акцент(сумка, сукня, шар, носіння={"сумка": {"visible_under_coat": "yes"},
                                                                "сукня": {"visible_under_coat": "yes"}}))
-        колір = факт({"значення": НЕ_ПЕВНИЙ, "межі": ["vivid_red", "vivid_orange"], "джерело": "фото"}, "")
-        self.assertFalse(self.акцент(сумка, Річ("взуття", "взуття", поля={"колір": колір})))
+        непевна = _словами("взуття", "c base, main, pink / red, pink / red, ?, ?, ?: туфлі\n")
+        self.assertFalse(self.акцент(сумка, непевна))
 
     def test_ті_самі_речі_не_називає_двічі(self):
         опори_ = _опори(_річ("сумка", "vivid_red"), _річ("взуття", "vivid_red"), схема=self.СХЕМА)
@@ -67,22 +72,48 @@ class СпільнийВідтінок(TestCase):
 
     def test_певний_код_а_не_родина_чи_можливість(self):
         сумка = _річ("сумка")
-        колір = факт({"значення": НЕ_ПЕВНИЙ, "межі": ["light_pink", "deep_pink"], "джерело": "фото"}, "")
-        сережки = Річ("сережки", "сережки", поля={"колір": колір})
+        сережки = _словами("сережки", "c base, main, pink, pink, light / medium, clear / muted, warm: сережки\n")
         self.assertFalse(_опори(сумка, сумка, _річ("взуття", "deep_pink"), сережки))
         self.assertFalse(_опори(_річ("сумка", "dark_gray"), _річ("взуття", "dark_gray")))
 
     def test_R_COL_02_різні_блоки_близькі_а_не_одні(self):
         from ядро.оцінка_фото import СЛОВА as слова_фото
 
-        опора, = _опори(_річ("сумка", "moderate_yellow"), _річ("взуття", "grayish_yellow"))
+        опора, = _опори(_річ("сумка", "moderate_yellow"), _річ("взуття", "strong_yellow"))
         self.assertEqual(опора[3]["факти"]["match"], "close")
         поле, слова = слова_фото["accessories_share_shade"]
         self.assertNotIn("одного", слова[опора[3]["факти"][поле]])
 
     def test_повтор_у_рисунку(self):
-        for частка in (0, 0.1):
-            колір = факт({"значення": [{"код": "dark_gray", "частка": 1 - частка},
-                                       {"код": "light_pink", "частка": частка}], "джерело": "фото"}, "")
-            сумка = Річ("сумка", "сумка", поля={"колір": колір})
-            self.assertEqual(bool(_опори(сумка, _річ("взуття"))), частка > 0)
+        взуття = _словами("взуття", барва("light_pink"))
+        for рисунок in ((), (барва("light_pink", "pattern", "small"),)):
+            сумка = _словами("сумка", барва("dark_gray"), *рисунок)
+            self.assertEqual(bool(_опори(сумка, взуття)), bool(рисунок))
+
+
+class СпільнийВідтінокЗаНовимЗаписом(TestCase):
+    """Слово покриває кілька блоків, тож «той самий відтінок» з нього не випливає."""
+
+    def _аксесуар(self, слот, колір="red, red, medium, clear, warm"):
+        місце = місце_слота(слот)
+        return річ_запису(f"place {місце}\nc base, main, {колір}: {колір.split(',')[0]}", слот)
+
+    def test_однакові_слова_опора_без_точного_збігу(self):
+        опора, = _опори(self._аксесуар("сумка"), self._аксесуар("пояс"))
+        self.assertEqual(опора[:3], ("РП-32", "accessories_share_shade", (1, 2)))
+        self.assertEqual(опора[3]["факти"], {"shade": "strong_red", "match": "close"})
+
+    def test_тепло_сусіднє_не_розводить(self):
+        речі = (self._аксесуар("сумка"), self._аксесуар("пояс", колір="red, red, medium, clear, ?"))
+        опора, = _опори(*речі)
+        self.assertEqual(опора[3]["факти"], {"shade": "strong_red", "match": "close"})
+
+    def test_різні_слова_нейтралі_й_неповні_мовчать(self):
+        for перший, другий in (
+                ("red, red, medium, clear, warm", "red, red, dark, clear, warm"),
+                ("red, red, medium, clear, warm", "red, red, medium, clear, cool"),
+                ("red, red, medium, clear, warm", "raspberry, red, medium, clear, warm"),
+                ("red, red, ?, clear, warm", "red, red, ?, clear, warm"),
+                ("black, black, very dark, ?, neutral", "black, black, very dark, ?, neutral")):
+            with self.subTest(перший=перший, другий=другий):
+                self.assertFalse(_опори(self._аксесуар("сумка", колір=перший), self._аксесуар("пояс", колір=другий)))

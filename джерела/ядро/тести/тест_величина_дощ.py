@@ -3,12 +3,15 @@ import json
 from dataclasses import replace
 from unittest import TestCase
 
-from ядро import запит, картка, пул, розбір, руки, ситуація, суд
+from ядро import запит, картка, придатність, пул, розбір, руки, ситуація, суд
 from ядро.поняття import Збій, Факт
+from ядро.річ import читати
+from ядро.тести.записи_проб import збережений, рядок_запису
 from ядро.тести.тест_н2 import _відповідь, _запис, _збір, _облік
 
 
 _ДОЩ = "no_rain_layer_on_rainy_day"
+_НАМОКНЕ = "outer_layer_soaks_in_rain"
 _ТЕПЛО = "outfit_lighter_than_weather"
 _ПРАВИЛО = "K-WEA-01"
 
@@ -18,21 +21,22 @@ def _день(опади="rain", **поля):
     return ситуація.скласти(1, факти, None)
 
 
-def _товар(ід, слот, **код):
-    return _запис(ід, слот, мітки_речі={"місце": слот, "код": код,
-                                       "крамниця": ["water_resistance"] if "water_resistance" in код else []})
+def _товар(ід, слот, **_):
+    """Рядок каталогу; іменовані аргументи тестів-сусідів нічого не важать."""
+    return _запис(ід, слот)
 
 
-def _шар(ід, захист="not_protected", *, kind="coat", warmth="light", **код):
-    return _товар(ід, "верхній_шар", kind=kind, warmth=warmth, sleeve_length="wrist",
-                  construction="knit" if kind == "cardigan" else "woven", water_resistance=захист, **код)
+def _шар(ід, вода="gets ruined", *, вид="coat", гріє="slightly", матеріал=None):
+    матеріал = матеріал or ("fine jersey" if вид == "cardigan" else "woven cotton or viscose")
+    return рядок_запису(ід, f"place outer layer | kind {вид} | warms {гріє} | sleeve wrist | material {матеріал}; where "
+                             f"outside | closure front single-breasted | rain and snow {вода}")
 
 
 class ДощУСуді(TestCase):
     def setUp(self):
-        self.основа = (_товар("сукня", "сукня", kind="dress", construction="woven", length="knee",
-                             sleeve_length="sleeveless", warmth="medium"),
-                      _товар("туфлі", "взуття", kind="shoes"))
+        сукня = збережений("place dress | kind dress | hem knee | sleeve sleeveless | warms moderately")
+        туфлі = збережений("place shoes | kind pumps | shoe top ends at foot")
+        self.основа = ({**_товар("сукня", "сукня"), "запис": сукня}, {**_товар("туфлі", "взуття"), "запис": туфлі})
 
     def _пул(self, день, *верхні):
         return пул.зібрати(день, 1, 37, [*self.основа, *верхні])
@@ -57,7 +61,7 @@ class ДощУСуді(TestCase):
         for опади in ("rain", "sleet", "downpour"):
             with self.subTest(опади=опади):
                 день = _день(опади)
-                добір = self._пул(день, _шар("плащ", water_protection="water_repellent"), _шар("куртка"))
+                добір = self._пул(день, _шар("плащ"), _шар("куртка", "gets ruined"))
                 образ = self._образ(добір, "плащ", "куртка")
                 номери = _облік(добір)
                 вирок = self._суд(образ, день, добір)
@@ -76,11 +80,10 @@ class ДощУСуді(TestCase):
                 показ = картка.зібрати(образ, вирок, None, добір, (), ситуація=день)
                 речення, = (з for з in показ.заяви_картки if з["код"] == _ДОЩ)
                 self.assertEqual((речення["речі"], речення["значення"]), (("плащ", "куртка"), факти))
-                self.assertIn("крамниця", речення["для_неї"])
-                self.assertIn("не захищає від опадів", речення["для_неї"])
+                self.assertIn("від опадів не захищає", речення["для_неї"])
 
     def test_дощозахист_не_приховує_браку_входу_для_тепла(self):
-        плащ = _шар("захищений", "waterproof", warmth="warm")
+        плащ = _шар("захищений", "protects", гріє="well")
         день = _день()
         добір = self._пул(день, плащ)
         вирок = self._суд(self._образ(добір, "захищений"), день, добір)
@@ -109,7 +112,7 @@ class ДощУСуді(TestCase):
 
     def test_теплове_зауваження_лишається_без_запису_про_дощозахист(self):
         день = _день(смуга_погоди="cold")
-        добір = self._пул(день, _шар("легкий", "unknown", kind="cardigan", warmth="medium"))
+        добір = self._пул(день, _шар("легкий", "?", вид="cardigan", гріє="moderately"))
         вирок = self._суд(self._образ(добір, "легкий"), день, добір)
         self.assertEqual({з.код for з in вирок.заяви if з.правило == _ПРАВИЛО}, {_ТЕПЛО})
         self.assertEqual(вирок.чекліст[_ПРАВИЛО], {"стан": "суджено", "результат": 1})
@@ -124,12 +127,9 @@ class ДощУСуді(TestCase):
 
     def test_суд_мовчить_без_певного_заперечення_всіх_верхніх_шарів(self):
         день = _день()
-        добір = self._пул(день, _шар("плащ"), _шар("захищений", "water_repellent"),
-                         _шар("невідомий", "unknown"),
-                         _шар("непевний", {"uncertain": ["not_protected", "waterproof"]}),
-                         _товар("оцінений", "верхній_шар", kind="coat", water_protection="not_protected"))
-        for шари in ((), ("оцінений",), ("плащ", "невідомий"), ("плащ", "непевний"),
-                     ("плащ", "оцінений"), ("плащ", "захищений")):
+        добір = self._пул(день, _шар("плащ"), _шар("захищений", "protects"), _шар("невідомий", "?"),
+                         _шар("непевний", "protects / withstands"))
+        for шари in ((), ("непевний",), ("плащ", "невідомий"), ("плащ", "непевний"), ("плащ", "захищений")):
             with self.subTest(шари=шари):
                 вирок = self._суд(self._образ(добір, *шари), день, добір)
                 self.assertNotIn(_ДОЩ, {з.код for з in вирок.заяви})
@@ -138,12 +138,50 @@ class ДощУСуді(TestCase):
         self.assertNotEqual(суд.вхід_складу(образ), суд.вхід_складу(self._образ(добір, "плащ")))
         self.assertNotIn(_ДОЩ, {з.код for з in self._суд(образ, день, добір).заяви})
 
+    def test_витримає_не_означає_не_захищає(self):
+        """K-WEA-01: плащ, тренч, пуховик із технічної тканини й шкіра дощ тримають; жакет, кофта й те, що псується, — ні;
+        вовняне чи бавовняне пальто намокне й висохне — ні те ні те. Добір за «витримає» захисту не лічить."""
+        for вид, матеріал, вода, тримає in (
+                ("raincoat", "?", "withstands", True), ("trench", "woven cotton or viscose", "withstands", True),
+                ("puffer", "technical sports", "withstands", True), ("biker jacket", "leather", "withstands", True),
+                ("coat", "raincoat fabric", "withstands", True), ("coat", "wool coating", "protects", True),
+                ("coat", "wool coating", "withstands", None), ("denim jacket", "denim", "withstands", None),
+                ("coat", "raincoat fabric", "withstands / gets ruined", None), ("coat", "wool coating", "?", None),
+                ("coat", "wool coating", "gets ruined", False), ("blazer", "smooth suiting", "withstands", False),
+                ("cardigan", "sweater knit", "withstands / gets ruined", False), ("blazer", "leather", "withstands", None)):
+            with self.subTest(вид=вид, матеріал=матеріал, вода=вода):
+                річ = читати(_шар("ш", вода, вид=вид, матеріал=матеріал))
+                self.assertIs(придатність.захист_від_опадів(річ), тримає)
+                self.assertEqual(придатність.захист_від_води(річ) is True, вода == "protects")
+
+    def test_пальто_яке_намокне_й_висохне(self):
+        """K-WEA-01: вовна, денім, замша з «withstands» — порада взяти парасолю, а не вада й не «не знаю»."""
+        for вид, матеріал, вода, намокне in (("coat", "wool coating", "withstands", True), ("denim jacket", "denim", "withstands", True),
+                                             ("jacket", "suede", "withstands", True), ("coat", "raincoat fabric", "withstands", False),
+                                             ("coat", "raincoat fabric", "withstands / gets ruined", False), ("coat", "wool coating", "?", False)):
+            with self.subTest(вид=вид, матеріал=матеріал, вода=вода):
+                self.assertIs(придатність.намокне(читати(_шар("ш", вода, вид=вид, матеріал=матеріал))), намокне)
+        день = _день(смуга_погоди="cool")
+        добір = self._пул(день, _шар("вовна", "withstands", матеріал="wool coating", гріє="moderately"),
+                          _шар("плащ", "protects", матеріал="raincoat fabric", гріє="moderately"))
+        образ = self._образ(добір, "вовна")
+        вирок = self._суд(образ, день, добір)
+        заява, = (з for з in вирок.заяви if з.правило == _ПРАВИЛО)
+        self.assertEqual((заява.код, заява.речі), (_НАМОКНЕ, (_облік(добір)["вовна"],)))
+        self.assertEqual(вирок.чекліст[_ПРАВИЛО]["стан"], "суджено")
+        self.assertIsNone(заява.значення["ремонт"], "порада, а не вада: образу не міняємо")
+        речення, = (з for з in картка.зібрати(образ, вирок, None, добір, (), ситуація=день).заяви_картки if з["код"] == _НАМОКНЕ)
+        self.assertIn("парасолю", json.dumps(речення, ensure_ascii=False))
+        for інший, шар in ((день, "плащ"), (_день("snow", смуга_погоди="cool"), "вовна"), (_день("none", смуга_погоди="cool"), "вовна")):
+            with self.subTest(шар=шар, опади=інший.сказала["опади"].значення):
+                self.assertNotIn(_НАМОКНЕ, {з.код for з in self._суд(образ if шар == "вовна" else self._образ(добір, шар), інший, добір).заяви})
+
     def test_дощ_судиться_окремо_від_ворсу_солі_й_можливих_опадів(self):
         день = _день("possible_rain")
         добір = self._пул(день, _шар("плащ"))
         self.assertNotIn(_ДОЩ, {з.код for з in self._суд(self._образ(добір, "плащ"), день, добір).заяви})
 
-        замша = _шар("замша", material="suede", surface="short_pile")
+        замша = _шар("замша", "gets ruined", матеріал="suede")
         for опади, зауваження in (("rain", {_ДОЩ}), ("snow", set())):
             with self.subTest(опади=опади):
                 день = _день(опади, реагенти=True)
@@ -157,11 +195,10 @@ class ДощУСуді(TestCase):
     def test_ремонт_за_дощем_і_теплом_потребує_засвідченого_захисту(self):
         день = _день(смуга_погоди="cold")
         # Тепла кожного кардигана вистачає для допуску в холод, а всьому образу тепла все ще бракує.
-        добір = self._пул(день, _шар("легкий", kind="cardigan", warmth="medium"),
-                         _шар("легкий-захищений", "waterproof", kind="cardigan", warmth="medium"),
-                         _шар("теплий-невідомий", "unknown", warmth="warm"),
-                         _шар("теплий-незахищений", warmth="warm"),
-                         _шар("теплий-захищений", "waterproof", warmth="warm"))
+        добір = self._пул(день, _шар("легкий", вид="cardigan", гріє="moderately"),
+                         _шар("легкий-захищений", "protects", вид="cardigan", гріє="moderately"),
+                         _шар("теплий-невідомий", "?", гріє="well"), _шар("теплий-незахищений", гріє="well"),
+                         _шар("теплий-захищений", "protects", гріє="well"))
         номери = _облік(добір)
         образ = self._образ(добір, "легкий")
         вирок = self._суд(образ, день, добір)
@@ -187,9 +224,8 @@ class ДощУСуді(TestCase):
 
     def test_примірка_заміни_відрізняє_захист_від_браку_відомостей(self):
         день = _день()
-        добір = self._пул(день, _шар("старий-незахищений"), _шар("старий-захищений", "waterproof"),
-                         _шар("невідомий", "unknown"), _шар("новий-незахищений"),
-                         _шар("новий-захищений", "water_repellent"))
+        добір = self._пул(день, _шар("старий-незахищений"), _шар("старий-захищений", "protects"), _шар("невідомий", "?"),
+                         _шар("новий-незахищений"), _шар("новий-захищений", "protects"))
         номери = _облік(добір)
         кандидати = {номери[ід]: добір.записи[номери[ід]]
                      for ід in ("невідомий", "новий-незахищений", "новий-захищений")}
@@ -202,7 +238,7 @@ class ДощУСуді(TestCase):
 
     def test_до_картки_доходить_заміна_яка_дійсно_усунула_зауваження(self):
         день = _день()
-        шари = (_шар("старий"), _шар("невідомий", "unknown"), _шар("захищений", "waterproof"))
+        шари = (_шар("старий"), _шар("невідомий", "?"), _шар("захищений", "protects"))
         добір = self._пул(день, *шари)
         номери = _облік(добір)
         старий = [номери[ід] for ід in ("сукня", "туфлі", "старий")]
@@ -227,7 +263,7 @@ class ДощУСуді(TestCase):
 
     def _до_ремонту(self):
         день = _день()
-        шари = (_шар("старий"), _шар("захищений", "waterproof"))
+        шари = (_шар("старий"), _шар("захищений", "protects"))
         добір = self._пул(день, *шари)
         номери = _облік(добір)
         склади = {о: [номери[ід] for ід in ("сукня", "туфлі", шар)] for о, шар in (("o1", "захищений"), ("o2", "старий"))}

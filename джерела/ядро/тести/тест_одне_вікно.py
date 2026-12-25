@@ -5,26 +5,39 @@
 віддає результат тій самій моделі другим запитом; у бульбашці — лише її друга відповідь. Модель тут — заглушка з
 записаною формою відповіді: тест міряє код ходу, а не слова моделі.
 """
-import gzip
 import json
 import os
+import re
 import unittest
 from pathlib import Path
 
 from ядро import ситуація
 from ядро.поняття import Збій
-from ядро.тести.картки import відповідь
+from ядро.тести.записи_проб import барва, збережений
 
 ДЖЕРЕЛА = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-СУКНЯ = "ж-00514@dolcedonna"   # зелена сукня міді Гуера — запис каталогу давнім кодом
-# та сама сукня так, як її читає новий шлях фото: опис словами і картка з цього опису
-ОПИС_СУКНІ = {"id": "1", "name": "Зелена сукня", "photos": ["ф1"],
-              "description": "A matte green crepe dress: shirt collar, v-neck, waist seam, A-line mid-calf skirt, "
-                             "flared three-quarter sleeves."}
-КАРТКА_СУКНІ = відповідь("dress", "dress", "green", purpose=["office"], dressiness=["neat", "smart"],
-                         fabric_type="crepe", shine="matte", length="mid_calf", sleeve_length="below_elbow",
-                         sleeve_shape="flared", neckline_shape="v", collar="shirt_collar", fit="regular",
-                         silhouette="a_line", waistline="natural", details=[{"what": "waist_seam", "where": "waist"}])
+# Зелена сукня міді Гуера (`ж-00514@dolcedonna`) так, як її записує модель за таблицею питань (`запис_покупки`).
+ЗАПИС_СУКНІ = """name Зелена сукня
+photos show this item
+d panel seam at waist, up close: шов по талії
+c base, main, green, green, medium, clear, neutral: насичений зелений
+place dress | kind dress | hem widest calf | sleeve below elbow | sleeve volume flared to wrist
+neckline shape V; lowest collarbones | collar type shirt | back closed | see-through no | skin shown none
+waistline at waist
+fit top straight; waist straight; belly loose; hips loose | toward hem flares
+shoulder natural | holds shape between | stretch no | adds width nowhere | vertical lines none | removable none
+material crepe; where outside | thickness thin | relief flat | shine amount matte | pattern none | metal none
+presence strength noticeable; eye goes to whole item | dressiness neat / smart | character ordinary | warms slightly | season any
+style classic clearly | composition none"""
+
+
+def запис(номер, рядки=ЗАПИС_СУКНІ, **заміни):
+    """Блок відповіді моделі про одну річ; `заміни` — рядки, які починаються цим словом (None — рядка нема)."""
+    for слово, рядок in заміни.items():
+        рядки = "\n".join(filter(None, (рядок if р.split(" ")[0] == слово else р for р in рядки.split("\n"))))
+    return f"= {номер}\n{рядки}"
+
+
 ФАКТИ = ("occasion", "role", "month", "weekday", "weather_band", "precipitation", "formality", "dress_code",
          "movement", "surface", "duration_h", "walk_min", "goal", "goal_extra", "goal_zones", "palette", "intent")
 РЕПЛІКИ = [{"хто": "вона", "текст": "Що скажеш про цю сукню? Чи буде вона мені личити?", "фото": ["ф1"]}]
@@ -37,14 +50,6 @@ from ядро.тести.картки import відповідь
     "мірки": {"зріст": 155, "обхвати": {"плечі": 100, "груди": 106, "талія": 92, "стегна": 108, "високе_стегно": 98}}}
 
 
-def _запис_сукні():
-    with gzip.open(os.path.join(ДЖЕРЕЛА, "каталог_записи_речей_v2.jsonl.gz"), "rt", encoding="utf-8") as ф:
-        for рядок in ф:
-            if СУКНЯ in рядок:
-                return {к: в for к, в in json.loads(рядок)[1]["код"].items() if в != "невідомо"}
-    raise AssertionError("нема запису " + СУКНЯ)
-
-
 def _виклик(інструмент, args, need="item", слова=(1,)):
     return json.dumps({"reply": "Дивлюсь.", "need": need, "question": "Чи пасує мені сукня?",
                        "facts": {к: None for к in ФАКТИ},
@@ -53,8 +58,7 @@ def _виклик(інструмент, args, need="item", слова=(1,)):
 
 
 class Модель:
-    """Заглушка моделей ходу: перша відповідь розмови — виклик, зір — опис сукні, далі картка з опису,
-    друга розмови — текст їй."""
+    """Заглушка моделей ходу: перша відповідь розмови — виклик, зір — запис сукні, друга розмови — текст їй."""
 
     def __init__(self, виклик, друга="Сукня тобі пасує: зелений гріє твою теплу шкіру."):
         self.виклик, self.друга = виклик, друга
@@ -63,9 +67,7 @@ class Модель:
     def __call__(self, з):
         self.запити.append(з)
         if з.вид == "фото_речі":
-            return {"текст": json.dumps({"items": [ОПИС_СУКНІ]}, ensure_ascii=False)}
-        if з.вид == "картка_речі":
-            return {"текст": json.dumps({"items": [КАРТКА_СУКНІ]})}
+            return {"текст": запис(1)}
         тіло = json.loads(з.модель["messages"][0]["content"])
         self.тіла.append(тіло)
         if "tool_result" in тіло:
@@ -108,7 +110,7 @@ class ОднеВікно(unittest.TestCase):
 
     def test_суд_речі_з_фото_у_тому_самому_ході_відповідає_та_сама_модель(self):
         модель, с, збій, ч = self._суд(_профіль_ж3())
-        self.assertEqual([з.вид for з in модель.запити], ["розмова", "фото_речі", "картка_речі", "розмова"])
+        self.assertEqual([з.вид for з in модель.запити], ["розмова", "фото_речі", "розмова"])
         self.assertIsNone(збій)
         self.assertIsNotNone(модель.результат, "друга відповідь розмови отримує результат суду")
         self.assertTrue(модель.результат.get("done"), модель.результат)
@@ -132,7 +134,7 @@ class ОднеВікно(unittest.TestCase):
         репліки = [*РЕПЛІКИ, {"хто": "стилістка", "текст": "Гарна сукня!"}, {"хто": "вона", "текст": "Ну то що?"}]
         _, збій, ч = _хід({"репліки": репліки, "ситуація": с.в_json(), "дата": "2026-12-14",
                            "профіль": _профіль_ж3()}, модель)
-        self.assertFalse({"фото_речі", "картка_речі"} & {з.вид for з in модель.запити}, "запис фото вже в Ситуації")
+        self.assertNotIn("фото_речі", {з.вид for з in модель.запити}, "запис фото вже в Ситуації")
         self.assertTrue(модель.результат and модель.результат.get("done"), модель.результат)
         self.assertIsNone(збій)
 
@@ -197,13 +199,12 @@ class СудРечіЗФото(unittest.TestCase):
         _хід({"репліки": РЕПЛІКИ, "ситуація": с.в_json(), "дата": "2026-12-14", "профіль": _профіль_ж3()}, модель)
         return модель.результат["items"][0]
 
-    def test_річ_із_фото_несе_запис_кодами_а_не_опис(self):
+    def test_річ_із_фото_несе_запис_словами_моделі(self):
         річ = self._суд(ситуація.порожня("2026-12-14"))
-        self.assertNotIn("description", річ, "модель судить із запису, а не з англійської прози опису")
-        запис = річ.get("record") or {}
-        self.assertEqual({п: запис.get(п) for п in ("kind", "silhouette", "fit", "waistline")},
-                         {"kind": "dress", "silhouette": "a_line", "fit": "regular", "waistline": "natural"})
-        self.assertTrue(запис.get("colour") and запис.get("neckline") and запис.get("length"), запис)
+        self.assertNotIn("description", річ)
+        self.assertEqual(річ["name"], "Зелена сукня")
+        self.assertIn("waistline at waist", річ["record"])
+        self.assertNotIn("name Зелена", річ["record"])
 
     def test_без_дня_зони_уваги_судять_край_сукні(self):
         """Вона хоче відвести погляд від ніг, сукня закінчується на литці: K-FIT-03 каже це й без дня."""
@@ -283,13 +284,13 @@ class ВхідСуду(unittest.TestCase):
 
     def test_річ_із_питання_судиться_без_запису_в_день(self):
         # Слова 2–3: «бежевий тренч». Запис і колір дає модель разом із номерами слів.
-        модель, с, збій, ч = self._хід({"item": {"record": {"kind": ["coat"]}, "colour": "beige",
+        модель, с, збій, ч = self._хід({"item": {"record": {"kind": ["coat"], "colours.family": ["beige"]},
                                                   "hers": "no", "words": [2, 3]}})
         self.assertIsNone(збій)
         р = модель.результат
         self.assertIs(р.get("done"), True, р)
         self.assertEqual([(і["description"], і["source"]) for і in р["items"]], [("бежевий тренч", "her_words")])
-        self.assertEqual(р["items"][0]["record"]["kind"], "coat")
+        self.assertEqual(р["items"][0]["record"]["kind"], ["coat"])
         self.assertEqual(с.сказала["названі_речі"], "невідомо", "питання про річ не стає фактом її дня")
         self.assertEqual(ч["reply"], "Сукня тобі пасує: зелений гріє твою теплу шкіру.")
         правила = модель.тіла[0]["task"]["rules"]
@@ -306,7 +307,7 @@ class ВхідСуду(unittest.TestCase):
 
         запис = {"id": "bag-1", "назва": "Артикул 123", "слот": "сумка",
                  "url": "https://example.test/bag", "фото": ["https://example.test/bag.jpg"],
-                 "мітки_речі": {"місце": "сумка", "код": {"kind": "bag"}}}
+                 "запис": збережений("place bag | kind bag")}
         екран = {"на_екрані": [{"ід": "0·" + запис["id"], "річ": запис["id"], "образ": 1, "слот": "bag",
                                 "назва": запис["назва"], "перед_нею": True, "url": запис["url"],
                                 "image": запис["фото"][0]}]}
@@ -317,9 +318,9 @@ class ВхідСуду(unittest.TestCase):
         р = модель.результат
         self.assertIs(р.get("done"), True, р)
         # назва речі каталогу в факті для моделі — з її запису, а не рядок крамниці (#6620)
-        from ядро import назва_з_запису
+        from ядро import назва_речі
 
-        форми = назва_з_запису.назва(річ.читати(запис))
+        форми = назва_речі.назвати(річ.читати(запис))
         self.assertEqual([і["name"] for і in р["items"]], [форми["н"]])
         self.assertNotEqual(форми["н"], запис["назва"])
         self.assertEqual(с.сказала["названі_речі"], "невідомо")
@@ -331,8 +332,7 @@ class ВхідСуду(unittest.TestCase):
         основа = "https://www.sunwin-store.com/shop/svetr-zhinochyi-z-horlovynoiu-"
         запис = {"id": ід, "назва": "Светр", "слот": "верх", "колір_назва": "темно-сірий",
                  "url": основа + "933bgd/?attribute_pa_color=seryiy", "фото": ["https://example.test/grey.jpg"],
-                 "мітки_речі": {"місце": "верх", "код": {"kind": "sweater",
-                     "colour": [{"shade": "dark_gray", "share": 1}]}}}
+                 "запис": збережений(f"place top | kind sweater\n{барва('dark_gray')}")}
         біла = {"url": основа + "933gy/", "image": "https://example.test/white.jpg", "hue": "білий"}
 
         def суд(*картки):
@@ -428,7 +428,7 @@ class ВхідСуду(unittest.TestCase):
 
     def test_у_змішаному_виклику_назву_крамниці_має_лише_знайдена_річ(self):
         # знайдене, річ образу й річ її словами в одному виклику: кожна називається за своїм походженням
-        from ядро import назва_з_запису, річ
+        from ядро import назва_речі, річ
 
         каталог = _каталог_стенда()
         знайдена, образу = [р for р in каталог if р.get("назва") and р.get("слот") == "сумка"][:2]
@@ -436,12 +436,12 @@ class ВхідСуду(unittest.TestCase):
                               "перед_нею": True}
         екран = {"на_екрані": [на_образі(образу)],
                  "знайдене": [{"ід": "1", "річ": знайдена["id"], "назва": знайдена["назва"], "ціна": 100}]}
-        арг = {"item": {"record": {"kind": ["coat"]}, "colour": "beige", "words": [2, 3]},
+        арг = {"item": {"record": {"kind": ["coat"], "colours.family": ["beige"]}, "words": [2, 3]},
                "screen_items": ["0·" + образу["id"]], "found_items": ["1"]}
         модель, с, збій, ч = self._хід(арг, екран=екран, каталог=каталог)
         self.assertIsNone(збій)
         self.assertEqual([і["name"] for і in модель.результат["items"]],
-                         ["бежевий тренч", назва_з_запису.назва(річ.читати(образу))["н"], знайдена["назва"]])
+                         ["бежевий тренч", назва_речі.назвати(річ.читати(образу))["н"], знайдена["назва"]])
         # та сама річ на образі й у переліку пошуку — один суд, під назвою з переліку
         екран["на_екрані"] = [на_образі(знайдена)]
         модель, *_ = self._хід({"screen_items": ["0·" + знайдена["id"]], "found_items": ["1"]},
@@ -470,13 +470,17 @@ class РезультатУВікні(unittest.TestCase):
 
     МЕЖА = 476_000   # межа транспорту сторінки (`показ/ядро.js`, `межа_повідомлень`)
 
-    def _пошук(self, копій, опис=None, межа=МЕЖА, відмови=None):
+    def _пошук(self, копій, опис=None, межа=МЕЖА, відмови=None, докладно=""):
         from ядро.поняття import Ситуація, Факт
 
-        модель = Модель(_виклик("find_item", опис or {"record": {"kind": ["bag"]}}, слова=(1, 2)))
+        модель = Модель(_виклик("find_item", опис or {"record": {"place": ["bag"]}}, слова=(1, 2)))
         день = Ситуація(1, {"відмови": Факт(відмови, "її_слова", "не хочу")}).в_json() if відмови else None
+        каталог = _каталог_стенда(копій)
+        for рядок in каталог if докладно else ():
+            if запис := рядок.get("запис"):
+                рядок["запис"] = {**запис, "рядки": запис["рядки"].rstrip() + докладно}
         вхід = {"репліки": [{"хто": "вона", "текст": "Знайди сумку"}], "ситуація": день, "дата": "2026-12-18",
-                "профіль": _профіль_ж3(), "каталог": _каталог_стенда(копій),
+                "профіль": _профіль_ж3(), "каталог": каталог,
                 "модель": {"вихід": 4000, "межа_повідомлень": межа}}
         с, збій, ч = _хід(вхід, модель)
         return модель, збій, ч
@@ -503,10 +507,10 @@ class РезультатУВікні(unittest.TestCase):
                          "сім однакових копій кожної речі стоять у каталозі, а картки — різні речі")
 
     def test_заборонене_її_відмовою_не_стоїть_перед_дозволеним(self):
-        модель, _, ч = self._пошук(1, відмови={"колір": ("black",)})
+        модель, _, ч = self._пошук(1, відмови={"речі": [{"colours.family": ["black"]}]})
         _, _, вільний = self._пошук(1)
         чорні = {р["id"] for р in _каталог_стенда() if р["слот"] == "сумка"
-                 and р["мітки_речі"]["код"]["colour"][0]["shade"] == "black"}
+                 and re.search(r"^c (second )?base, \w+, black, black,", р["запис"]["рядки"], re.M)}
         порядок = lambda картка: [*(в["id"] for в in картка["варіанти"]), *картка["решта"]]   # noqa: E731
         ряд = [ід in чорні for ід in порядок(ч["результат"])]
         self.assertTrue(any(ряд) and not all(ряд), "серед сумок стенда є і чорні, і ні")
@@ -514,7 +518,7 @@ class РезультатУВікні(unittest.TestCase):
         self.assertEqual(set(порядок(ч["результат"])), set(порядок(вільний["результат"])))
 
     def test_мала_видача_іде_картками_цілою(self):
-        опис = {"record": {"kind": ["bag"]}, "colour": "red"}
+        опис = {"record": {"place": ["bag"], "colours.family": ["red"]}}
         модель, збій, ч = self._пошук(1, опис)
         self.assertIsNone(збій)
         self.assertTrue(0 < модель.результат["search"]["count"] <= 15, модель.результат["search"])
@@ -522,9 +526,13 @@ class РезультатУВікні(unittest.TestCase):
         self._картки_це_речі_моделі(модель, ч)
 
     def test_що_не_вмістилось_у_запит_того_нема_й_на_картках(self):
-        цілий, *_ = self._пошук(1)
-        розмір = len(json.dumps(цілий.тіла[-1], ensure_ascii=False, separators=(",", ":")))
-        модель, збій, ч = self._пошук(1, межа=розмір - 18_000)
+        # Другий запит ходу менший за перший, тож вікно йому тісне лише з довгими записами речей.
+        докладно = "\nc hardware, small, silver, silver, light, clear, cool: " + "срібляста пряжка, " * 400
+        цілий, *_ = self._пошук(1, докладно=докладно)
+        довжина = lambda о: len(json.dumps(о, ensure_ascii=False, separators=(",", ":")))   # noqa: E731
+        # Вікно, у якому бракує місця на чверть знайдених речей; перший запит ходу в ньому ще вміщається.
+        запит = довжина(цілий.запити[-1].модель["messages"])
+        модель, збій, ч = self._пошук(1, межа=запит - довжина(цілий.результат["items"]) // 4, докладно=докладно)
         self.assertIsNone(збій)
         self.assertTrue(0 < len(модель.результат["items"]) < len(цілий.результат["items"]))
         self.assertEqual(ч["журнал_інструмента"]["вмістилось_речей"], len(модель.результат["items"]))
