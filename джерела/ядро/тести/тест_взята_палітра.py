@@ -76,7 +76,7 @@ class ВзятаПалітраВДоборі(unittest.TestCase):
             вибір, п = взяла(профіль(поля, СЛОВА), "нейтрали+акцент")
             з_палітри = {ч: вибір[к] for к, ч in (("база", "base"), ("акцент", "accent"), ("темне", "dark"),
                                                   ("світле", "light")) if к in вибір}
-            інша = next(к for к in ("medium_gray", "dark_brown") if к not in з_палітри.values())
+            інша = next(к for к in ("dark_brown", "medium_gray") if к not in з_палітри.values())
             каталог = self.клони(ВЕРХ, інша, 200)
             for код in з_палітри.values():
                 каталог += self.клони(ВЕРХ, код, 3)

@@ -96,7 +96,10 @@ class КолірГуб(TestCase):
                 ("#c22138", "bright true red", "red, medium, vivid, warm", True),
                 ("#7b1e2b", "deep wine burgundy", "burgundy, dark, muted, warm", True),
                 ("#b44873", "rich true red", "red, medium, vivid, cool", False),
-                ("#c0202f", "warm coral red", "red, medium, vivid, warm", False)):
+                ("#c0202f", "warm coral red", "red, medium, vivid, warm", False),
+                ("#a3491f", "burnt terracotta orange", "orange, medium, vivid, warm", True),
+                ("#a3491f", "bright tangerine orange", "orange, medium, vivid, warm", False),
+                ("#956570", "dusty rose pink", "pink, medium, muted, cool", True)):
             день = під_день.день(Ситуація(1, {"макіяж": Факт({"рівень": "noticeable", "губи": губи}, "форма")}))
             звичне = "burgundy" if "burgundy" in назва else "red"
             верх = річ_запису(f"place top\nc base, main, {звичне}, {слова.replace('burgundy', 'red')}: {назва}", "верх")
