@@ -271,6 +271,8 @@ def _оголошення():
             "then take whole the one that gives this day its own mood, not the safest one: give its id in palette, say in "
             "scheme_reasons and base_reasons why it fits, and leave scheme, base, saturation and accent null. When none "
             "fits, leave palette null and build your own from the lists below.",
+            "In other_palettes list the ids of the other ready palettes that also suit this day, the best first. When she asks "
+            "for outfits again for the same day, she gets the next one. Leave out a palette that goes against her day or words.",
             "Choose only fields she left to you. In a palette of your own use one scheme from schemes, one base from bases, a saturation band, "
             "and a family from accent_families for neutrals_plus_accent. Give an accent place if you can decide it. "
             "Omit a field or use null when you leave it undecided. Keep every choice in fixed.",
@@ -298,9 +300,10 @@ def _оголошення():
             "it is a coloured base and she left both choices open.",
         ),
         вихід="PALETTE_CHOICE",
-        скелет={"palette": "<id>", "scheme": "<code>", "scheme_reasons": ["<code>"], "base": "<id>", "base_reasons": ["<code>"],
+        скелет={"palette": "<id>", "other_palettes": ["<id>"], "scheme": "<code>", "scheme_reasons": ["<code>"], "base": "<id>", "base_reasons": ["<code>"],
                 "accent": "<family>", "saturation": "muted|medium|vivid", "accent_place": "<code>"},
         поля_виходу={"palette": "id from \"ready_palettes\" when you take one whole, otherwise null",
+                     "other_palettes": "ids from \"ready_palettes\", without the one in palette; empty when no other suits the day",
                      "scheme": "scheme code from \"schemes\"", "scheme_reasons": "reason code",
                      "base": "id from \"bases\"", "base_reasons": "reason code",
                      "accent": "family from \"accent_families\"; only with neutrals_plus_accent",
@@ -496,7 +499,28 @@ def _взяти_готову(об, пер, відхилено):
 
 
 def прийняти(вхід, відповідь=None, без_моделі=None, промпт_кроку_1=None):
-    """Крок 2: відповідь моделі (або її брак) → вибір, який можна нести в пул, із вироком судді.
+    """Крок 2: рішення на цей збір (`_рішення`) і `далі` — решта готових палітр, які стилістка назвала для цього дня, за
+    її порядком: кожна — таке саме рішення. Їх беруть наступні збори (`палітра_дня.ще_не_показана`)."""
+    р, решта = _рішення(вхід, відповідь, без_моделі, промпт_кроку_1)
+    if решта:
+        р["далі"] = [{к: інше[к] for к in ("вибір", "повідомлення")}
+                     for ід in решта for інше in (_рішення(вхід, json.dumps({"palette": ід}))[0],)]
+    return р
+
+
+def _решта_готових(об, взята, пер, відхилено):
+    """Іди готових палітр, які стилістка назвала поруч зі взятою, без повторів і без тих, яких їй не давали."""
+    є, іди = {п["ід"] for п in пер["готові"]}, []
+    for ід in об.get("other_palettes") or ():
+        if ід not in є:
+            відхилено.append("palette_outside_list:%s · taken=none" % ід)
+        elif ід not in іди and ід != (взята or {}).get("ід"):
+            іди.append(ід)
+    return іди
+
+
+def _рішення(вхід, відповідь=None, без_моделі=None, промпт_кроку_1=None):
+    """(вибір, який можна нести в пул, із вироком судді; іди решти названих готових палітр).
 
     Кожна частина судиться окремо: що обрала вона — її; що стилістка назвала з переліку — її; решта — «не обрано»
     (`code_rank`: ні вона, ні стилістка). `вибір.схема` / `вибір.вибір_кольору` — те, що показ кладе в `запити`."""
@@ -513,7 +537,7 @@ def прийняти(вхід, відповідь=None, без_моделі=None
             сім_я = акцент[0] if len(акцент) == 1 else None
         return {"вибір": _вибір(її, її["схема"], None, сім_я, її["гама"], вона, {}, її["місце_акценту"]),
                 "лишила": [], "знахідки": [],
-                "відхилено": [], "без_моделі": None, "повідомлення": None}
+                "відхилено": [], "без_моделі": None, "повідомлення": None}, ()
     пер = перелік(вхід)
     пер["випадок"] = _значення_ядра(пер["випадок"])
     пер["день"] = _значення_ядра(пер["день"])
@@ -524,10 +548,11 @@ def прийняти(вхід, відповідь=None, без_моделі=None
         схема_відп = СВ.СХЕМИ_ВІДПОВІДІ["ВИБІР_ПАЛІТРИ"]
         об, чому_не, _ = схема_відп.прочитати(str(відповідь or ""))
         if not isinstance(об, dict) and промпт_кроку_1:
-            return {"промпт_повтору": схема_відп.промпт_повтору(промпт_кроку_1, чому_не), "причина": чому_не}
+            return {"промпт_повтору": схема_відп.промпт_повтору(промпт_кроку_1, чому_не), "причина": чому_не}, ()
         if not isinstance(об, dict):
             без_моделі, чому_код = "unreadable(%s)" % (чому_не or ПР.ПРИЧИНА_НЕМАЄ_JSON), "unreadable"
     готова, об = _взяти_готову(об if isinstance(об, dict) else {}, пер, відхилено)
+    решта = _решта_готових(об, готова, пер, відхилено)
     обрала, причини = {}, {}
 
     # СХЕМА
@@ -606,11 +631,13 @@ def прийняти(вхід, відповідь=None, без_моделі=None
             відхилено.append("accent_place_outside_list:%s · taken=none" % з_відповіді)
     вибір = _вибір(її, схема, основа, сім_я, гама, обрала, причини, місце)
     if готова:
-        вибір["палітра"] = {р: готова["вибір"][р] for р in РОЛІ_ПАЛІТРИ if р in готова["вибір"]}
+        вибір.update(ід_палітри=готова["ід"], палітра={р: готова["вибір"][р] for р in РОЛІ_ПАЛІТРИ if р in готова["вибір"]})
+    elif ХТО_СТИЛІСТКА in обрала.values():   # склала свою: за цим ідом наступний збір знає, що її вже показано
+        вибір["ід_палітри"] = "-".join(["own", *(ч for ч in (_НА_ДРОТІ.get(схема), (основа or {}).get("id"), сім_я) if ч)])
     return {"вибір": вибір, "лишила": лишила, "знахідки": [], "відхилено": відхилено, "без_моделі": без_моделі,
             "повідомлення": повідомлення(схема, основа, гама, обрала, причини, лишила, чому_код,
                                          місце if not її["місце_акценту"] else None,
-                                         (пер.get("випадок") or {}).get("jewelry"), готова)}
+                                         (пер.get("випадок") or {}).get("jewelry"), готова)}, решта
 
 
 def _вибір(її, схема, основа, сім_я, гама, обрала, причини, місце):
