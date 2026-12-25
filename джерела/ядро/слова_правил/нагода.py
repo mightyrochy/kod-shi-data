@@ -442,8 +442,8 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
     # зі свого гірший за гарний із двома покупками. Каталог на її місці лишається: без нього стилістка писала «теплий
     # светр» словом. Коли вона не хоче купувати, своє сильніше, а докуповують лише те, чого бракує.
     Слово("T6-1.4B",
-          "Items priced \"hers\" are in her wardrobe. Build the looks on them: for each kind take one of hers whenever it is "
-          "warm enough and matches the look in colour and style; else a shop item that also suits her other pieces. Keep "
+          "Build at least half of the outfits mostly from items priced \"hers\", her own: start from her pieces that go "
+          "together, and add a shop item only for a kind where none of hers is warm enough or goes with the look. Keep "
           "nothing that makes a look patchy.",
           усі(_її_речі, не(_не_купує)), (СКЛАДАННЯ,)),
     Слово("T6-1.4C",
