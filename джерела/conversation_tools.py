@@ -171,7 +171,7 @@ _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
         "для_моделі": "reads the item from her photos, from her words or from her screen and judges it for her body, "
                       "colouring and, when asked, her day",
         "коли": "she asks about a particular item: how it suits her, its colour or cut, whether or which to buy, "
-                "what to wear it with; or asks a general question on one of topics, with no item",
+                "or asks a general question on one of topics, with no item",
         # Річ береться з самого виклику: фото, її слова про річ — записані моделлю, або ід речей образів на екрані. День
         # тут не джерело: річ, про яку вона лише питає, днем не записується.
         "вхід": {"type": "object", "additionalProperties": False, "properties": {
@@ -207,14 +207,24 @@ _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
     "find_item": {
         "робить": "знайти в каталозі речі, найближчі до її опису, в межах її ціни й показати найкращі для неї",
         "для_моделі": "finds and assesses the shop items closest to her request",
-        "коли": "she asks to find an item in the catalogue",
-        "вхід": {"type": "object", "additionalProperties": False, "required": ["record"],
+        "коли": "she asks to find an item in the catalogue, or what to buy, take or wear with a thing she has or sees",
+        "вхід": {"type": "object", "additionalProperties": False,
                  "properties": {**ПАРАМЕТРИ_ПОШУКУ,
+                                "goes_with": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
+                                              "description": "ids of the thing or things she wants something for, when she asks "
+                                                             "what to buy or take to go with them; the app then compares every "
+                                                             "item with them; record is only what she asks for, left out "
+                                                             "when she names no kind"},
+                                "goes_with_photos": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
+                                                     "description": "the same, ids of her photos of that thing"},
+                                "goes_with_item": {**_РІЧ_З_ЇЇ_СЛІВ,
+                                                   "description": "the same, a thing she only names in words and that is in no list, "
+                                                                  "written like a named item"},
                                 "like": {"type": "string", "minLength": 1,
                                          "description": "id of the item she sees or has, when she wants one like it or the same but "
                                                         "different in something (cheaper, longer, in red): the app takes its look from "
                                                         "its record; record then says only what it is and what must differ"}}},
-        "переліки": {"like": ("looks_on_screen", "last_looks", "found_items", "her_things")},
+        "переліки": {"goes_with": ("looks_on_screen", "last_looks", "found_items", "her_things"), "like": ("looks_on_screen", "last_looks", "found_items", "her_things")},
         "вихід": {"type": "object", "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи пошук відбувся"},
             "варіанти": {"type": "array", "description": "найкращі для неї зі знайденого, картками: ід, номер, назва, урл, ціна, "
