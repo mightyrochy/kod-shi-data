@@ -6,7 +6,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from ядро import запит, під_день, слова_правил  # noqa: E402
+from ядро import запит, під_день, силует, слова_правил  # noqa: E402
+from ядро.величини.кольори import у_тон  # noqa: E402
+from ядро.величини.силует import у_тон_низові  # noqa: E402
 from ядро.мірки import профіль_суду  # noqa: E402
 from ядро.поняття import Факт  # noqa: E402
 from ядро.слова_правил import постать  # noqa: E402
@@ -184,6 +186,49 @@ class ПозначкиПостаті(unittest.TestCase):
         for поле in ({"поверхня": "stairs"}, {"рух": "kneel"}, {"рух": "sit", "поверхня": "stairs"}):
             self.assertEqual(self._позначки(_день(**поле), вузька), ["narrow hem: hard for her stairs or knees"], поле)
         self.assertEqual(self._позначки(_день(), _річ("place dress | kind dress | hem ankle | stride ?", "н")), [], "запис мовчить")
+
+
+class ЛініяВТон(unittest.TestCase):
+    """K-SIL-07, K-SHO-04: за довшої лінії рядок низу каже, які речі запиту йдуть у його тон; тон двох речей рахує код."""
+    КОРИЧНЕВИЙ, БЕЖЕВИЙ = ("c base, main, brown, brown, dark, muted, warm: brown\n", "c base, main, beige, beige, light, greyish, warm: beige\n")
+    РЕЧІ = {
+        "штани": _річ(КОРИЧНЕВИЙ + "place bottom | kind trousers | hem foot", "1"),
+        "капрі": _річ(КОРИЧНЕВИЙ + "place bottom | kind trousers | hem below knee", "2"),
+        "костюм": _річ(КОРИЧНЕВИЙ + "place set | kind trouser suit\n+\nplace outer layer | kind blazer\n+\n"
+                       "place bottom | kind trousers | hem floor", "3"),
+        "коричневі": _річ(КОРИЧНЕВИЙ + "place shoes | kind loafers", "4"),
+        "бежеві": _річ(БЕЖЕВИЙ + "place shoes | kind loafers", "5"),
+        "светр": _річ(КОРИЧНЕВИЙ + "place top | kind sweater", "6"),
+        "блуза": _річ(БЕЖЕВИЙ + "place top | kind blouse", "7"),
+    }
+
+    def test_низ_називає_взуття_й_верх_свого_тону(self):
+        пари = у_тон_низові(self.РЕЧІ, _день(**ВИЩЕ))
+        self.assertEqual(пари["штани"], {"верх": ("светр",), "взуття": ("коричневі",)})
+        self.assertEqual(пари["капрі"], {"верх": ("светр",)}, "між подолом і взуттям видно ногу: тон там дають колготки")
+        self.assertNotIn("верх", пари.get("костюм", {}), "верх костюма — його піджак")
+        self.assertEqual(у_тон_низові(self.РЕЧІ, _день()), {}, "довшої лінії вона не просила")
+
+    def test_у_тон_судить_основну_барву(self):
+        """Біла підошва, ґудзик і рант лінії не ділять, помітна смуга — ділить; дві білі речі — одна лінія."""
+        чорний, білий = "c base, main, black, black, very dark, ?, neutral: чорний\n", "c base, main, white, white, very light, ?, {}: білий\n"
+        штани = _річ(чорний + "place bottom | kind trousers | hem foot", "ч")
+        for рядок, так in (("", True), ("c sole, noticeable, white, white, very light, ?, neutral: підошва\n", True),
+                           ("c base, small, white, white, very light, ?, neutral: знак\n", True),
+                           ("c pattern, noticeable, white, white, very light, ?, neutral: смуга\n", False)):
+            with self.subTest(рядок):
+                self.assertIs(у_тон(штани, _річ(чорний + рядок + "place shoes | kind sneakers", рядок or "п")), так)
+        білі = [_річ(білий.format(тепло) + "place top | kind shirt", тепло) for тепло in ("warm / neutral", "neutral")]
+        self.assertTrue(у_тон(*білі))
+        self.assertFalse(у_тон(штани, білі[0]))
+
+    def test_позначка_називає_лише_речі_цього_запиту(self):
+        пари = {"верх": ("светр",), "взуття": ("коричневі",)}
+        self.assertEqual(силует.позначка_лінії(пари, {"светр", "коричневі"}),
+                         "for the longer line she wants: tops in its tone светр; shoes in its tone коричневі")
+        self.assertEqual(силует.позначка_лінії(пари, {"коричневі"}),
+                         "for the longer line she wants: shoes in its tone коричневі")
+        self.assertIsNone(силует.позначка_лінії(пари, {"штани"}))
 
 
 if __name__ == "__main__":
