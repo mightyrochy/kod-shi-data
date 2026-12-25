@@ -225,6 +225,7 @@
    "yellowish_gray",
    "light_olive_brown",
    "moderate_olive_brown",
+   "dark_olive_brown",
    "pale_greenish_yellow",
    "grayish_greenish_yellow",
    "light_olive",
@@ -237,6 +238,7 @@
    "pale_yellow_green",
    "grayish_yellow_green",
    "moderate_olive_green",
+   "dark_olive_green",
    "grayish_olive_green",
    "dark_grayish_olive_green",
    "very_light_yellowish_green",
@@ -424,6 +426,27 @@
     ]
    },
    {
+    "код": "blue",
+    "назва": "сині",
+    "кольори": [
+     {
+      "ключ": "pale_blue",
+      "назва": "сіро-блакитний",
+      "hex": "#8ea3b2"
+     },
+     {
+      "ключ": "grayish_blue",
+      "назва": "сіро-синій",
+      "hex": "#526879"
+     },
+     {
+      "ключ": "very_pale_blue",
+      "назва": "блідо-блакитний",
+      "hex": "#bfd6e5"
+     }
+    ]
+   },
+   {
     "код": "violet",
     "назва": "фіолетові",
     "кольори": [
@@ -433,14 +456,14 @@
       "hex": "#9590ac"
      },
      {
-      "ключ": "grayish_reddish_purple",
-      "назва": "приглушений сливовий",
-      "hex": "#846379"
+      "ключ": "grayish_purple",
+      "назва": "запилена слива",
+      "hex": "#79677a"
      },
      {
-      "ключ": "very_pale_violet",
-      "назва": "блідо-лавандовий",
-      "hex": "#cecae7"
+      "ключ": "very_light_violet",
+      "назва": "світло-лавандовий",
+      "hex": "#c8bef5"
      }
     ]
    }
@@ -483,13 +506,9 @@
    "dark_pink",
    "pale_pink",
    "grayish_pink",
-   "pinkish_white",
-   "pinkish_gray",
    "dark_red",
    "light_grayish_red",
    "grayish_red",
-   "reddish_gray",
-   "dark_reddish_gray",
    "light_yellowish_pink",
    "moderate_yellowish_pink",
    "dark_yellowish_pink",
@@ -525,6 +544,7 @@
    "yellowish_gray",
    "light_olive_brown",
    "moderate_olive_brown",
+   "dark_olive_brown",
    "pale_greenish_yellow",
    "grayish_greenish_yellow",
    "light_olive",
@@ -537,6 +557,7 @@
    "pale_yellow_green",
    "grayish_yellow_green",
    "moderate_olive_green",
+   "dark_olive_green",
    "grayish_olive_green",
    "dark_grayish_olive_green",
    "very_light_yellowish_green",
@@ -547,26 +568,16 @@
    "light_green",
    "moderate_green",
    "dark_grayish_green",
-   "greenish_white",
-   "light_greenish_gray",
-   "greenish_gray",
-   "dark_greenish_gray",
    "very_light_bluish_green",
    "light_bluish_green",
    "moderate_bluish_green",
    "very_light_greenish_blue",
    "light_greenish_blue",
    "moderate_greenish_blue",
-   "deep_blue",
    "very_light_blue",
    "very_pale_blue",
    "pale_blue",
    "grayish_blue",
-   "dark_grayish_blue",
-   "bluish_white",
-   "light_bluish_gray",
-   "bluish_gray",
-   "dark_bluish_gray",
    "very_light_violet",
    "light_violet",
    "moderate_violet",
@@ -580,10 +591,6 @@
    "pale_purple",
    "grayish_purple",
    "dark_grayish_purple",
-   "purplish_white",
-   "light_purplish_gray",
-   "purplish_gray",
-   "dark_purplish_gray",
    "light_reddish_purple",
    "moderate_reddish_purple",
    "pale_reddish_purple",
@@ -592,11 +599,7 @@
    "pale_purplish_pink",
    "grayish_purplish_pink",
    "light_grayish_purplish_red",
-   "grayish_purplish_red",
-   "white",
-   "light_gray",
-   "medium_gray",
-   "dark_gray"
+   "grayish_purplish_red"
   ],
   "чому": {
    "kind": "her_colours_why",
@@ -633,6 +636,22 @@
       "ключ": "light_purplish_pink",
       "назва": "сакура",
       "hex": "#ffbcd7"
+     }
+    ]
+   },
+   {
+    "код": "red",
+    "назва": "червоні",
+    "кольори": [
+     {
+      "ключ": "grayish_purplish_red",
+      "назва": "приглушений ягідний",
+      "hex": "#935d6d"
+     },
+     {
+      "ключ": "dark_red",
+      "назва": "бордо",
+      "hex": "#732a33"
      }
     ]
    },
@@ -770,6 +789,7 @@
    "yellowish_gray",
    "light_olive_brown",
    "moderate_olive_brown",
+   "dark_olive_brown",
    "pale_greenish_yellow",
    "grayish_greenish_yellow",
    "light_olive",
@@ -780,6 +800,7 @@
    "light_olive_gray",
    "olive_gray",
    "moderate_olive_green",
+   "dark_olive_green",
    "grayish_olive_green",
    "dark_grayish_olive_green",
    "very_light_yellowish_green",
@@ -908,6 +929,17 @@
     ]
    },
    {
+    "код": "yellow",
+    "назва": "жовті",
+    "кольори": [
+     {
+      "ключ": "dark_orange_yellow",
+      "назва": "охра",
+      "hex": "#c18839"
+     }
+    ]
+   },
+   {
     "код": "green",
     "назва": "зелені",
     "кольори": [
@@ -934,7 +966,7 @@
     "кольори": [
      {
       "ключ": "dark_bluish_green",
-      "назва": "глибокий тиловий",
+      "назва": "глибокий смарагдово-синій",
       "hex": "#004a48"
      },
      {
@@ -944,7 +976,7 @@
      },
      {
       "ключ": "moderate_bluish_green",
-      "назва": "тиловий",
+      "назва": "смарагдово-синій",
       "hex": "#297872"
      }
     ]
@@ -1062,6 +1094,7 @@
    "light_brownish_gray",
    "brownish_gray",
    "brownish_black",
+   "dark_orange_yellow",
    "pale_orange_yellow",
    "strong_yellowish_brown",
    "deep_yellowish_brown",
@@ -1071,12 +1104,15 @@
    "light_grayish_yellowish_brown",
    "grayish_yellowish_brown",
    "dark_grayish_yellowish_brown",
+   "dark_yellow",
    "pale_yellow",
+   "dark_grayish_yellow",
    "yellowish_white",
    "yellowish_gray",
    "light_olive_brown",
    "moderate_olive_brown",
    "dark_olive_brown",
+   "dark_greenish_yellow",
    "light_olive",
    "moderate_olive",
    "dark_olive",
@@ -1201,7 +1237,7 @@
     "кольори": [
      {
       "ключ": "deep_reddish_brown",
-      "назва": "бордово-коричневий",
+      "назва": "темний гранат",
       "hex": "#540012"
      },
      {
@@ -1228,6 +1264,17 @@
     ]
    },
    {
+    "код": "yellow",
+    "назва": "жовті",
+    "кольори": [
+     {
+      "ключ": "dark_orange_yellow",
+      "назва": "охра",
+      "hex": "#c18839"
+     }
+    ]
+   },
+   {
     "код": "green",
     "назва": "зелені",
     "кольори": [
@@ -1235,6 +1282,11 @@
       "ключ": "deep_olive_green",
       "назва": "хвойний",
       "hex": "#0d3d00"
+     },
+     {
+      "ключ": "strong_olive_green",
+      "назва": "зелений мох",
+      "hex": "#3a5500"
      }
     ]
    },
@@ -1244,7 +1296,7 @@
     "кольори": [
      {
       "ключ": "dark_bluish_green",
-      "назва": "глибокий тиловий",
+      "назва": "глибокий смарагдово-синій",
       "hex": "#004a48"
      },
      {
@@ -1254,8 +1306,19 @@
      },
      {
       "ключ": "moderate_bluish_green",
-      "назва": "тиловий",
+      "назва": "смарагдово-синій",
       "hex": "#297872"
+     }
+    ]
+   },
+   {
+    "код": "blue",
+    "назва": "сині",
+    "кольори": [
+     {
+      "ключ": "grayish_blue",
+      "назва": "сіро-синій",
+      "hex": "#526879"
      }
     ]
    },
@@ -1269,14 +1332,14 @@
       "hex": "#52365a"
      },
      {
-      "ключ": "moderate_reddish_purple",
-      "назва": "сливовий",
-      "hex": "#935a83"
-     },
-     {
       "ключ": "very_dark_purple",
       "назва": "темний баклажан",
       "hex": "#2e1335"
+     },
+     {
+      "ключ": "moderate_purple",
+      "назва": "приглушений аметист",
+      "hex": "#855f90"
      }
     ]
    }
@@ -1320,8 +1383,6 @@
   ],
   "усі": [
    "pale_pink",
-   "pinkish_white",
-   "pinkish_gray",
    "deep_red",
    "very_deep_red",
    "moderate_red",
@@ -1330,9 +1391,6 @@
    "grayish_red",
    "dark_grayish_red",
    "blackish_red",
-   "reddish_gray",
-   "dark_reddish_gray",
-   "reddish_black",
    "dark_reddish_orange",
    "deep_reddish_brown",
    "moderate_reddish_brown",
@@ -1351,6 +1409,7 @@
    "light_brownish_gray",
    "brownish_gray",
    "brownish_black",
+   "dark_orange_yellow",
    "pale_orange_yellow",
    "strong_yellowish_brown",
    "deep_yellowish_brown",
@@ -1360,7 +1419,9 @@
    "light_grayish_yellowish_brown",
    "grayish_yellowish_brown",
    "dark_grayish_yellowish_brown",
+   "dark_yellow",
    "pale_yellow",
+   "dark_grayish_yellow",
    "yellowish_white",
    "yellowish_gray",
    "light_olive_brown",
@@ -1386,11 +1447,6 @@
    "dark_green",
    "dark_grayish_green",
    "blackish_green",
-   "greenish_white",
-   "light_greenish_gray",
-   "greenish_gray",
-   "dark_greenish_gray",
-   "greenish_black",
    "strong_bluish_green",
    "deep_bluish_green",
    "moderate_bluish_green",
@@ -1401,17 +1457,7 @@
    "moderate_greenish_blue",
    "dark_greenish_blue",
    "very_dark_greenish_blue",
-   "deep_blue",
-   "dark_blue",
    "grayish_blue",
-   "dark_grayish_blue",
-   "blackish_blue",
-   "bluish_white",
-   "light_bluish_gray",
-   "bluish_gray",
-   "dark_bluish_gray",
-   "bluish_black",
-   "dark_purplish_blue",
    "strong_violet",
    "deep_violet",
    "moderate_violet",
@@ -1426,11 +1472,6 @@
    "grayish_purple",
    "dark_grayish_purple",
    "blackish_purple",
-   "purplish_white",
-   "light_purplish_gray",
-   "purplish_gray",
-   "dark_purplish_gray",
-   "purplish_black",
    "strong_reddish_purple",
    "deep_reddish_purple",
    "very_deep_reddish_purple",
@@ -1440,12 +1481,7 @@
    "grayish_reddish_purple",
    "strong_purplish_red",
    "moderate_purplish_red",
-   "grayish_purplish_red",
-   "white",
-   "light_gray",
-   "medium_gray",
-   "dark_gray",
-   "black"
+   "grayish_purplish_red"
   ],
   "чому": {
    "kind": "her_colours_why",
@@ -1487,6 +1523,33 @@
       "ключ": "strong_purplish_red",
       "назва": "малиновий",
       "hex": "#ba3e70"
+     }
+    ]
+   },
+   {
+    "код": "orange",
+    "назва": "помаранчеві й руді",
+    "кольори": [
+     {
+      "ключ": "dark_reddish_brown",
+      "назва": "темний каштан",
+      "hex": "#3d1619"
+     }
+    ]
+   },
+   {
+    "код": "yellow",
+    "назва": "жовті",
+    "кольори": [
+     {
+      "ключ": "dark_grayish_yellow",
+      "назва": "приглушений оливково-жовтий",
+      "hex": "#a59260"
+     },
+     {
+      "ключ": "dark_greenish_yellow",
+      "назва": "гірчично-зелений",
+      "hex": "#9c973a"
      }
     ]
    },
@@ -1594,6 +1657,9 @@
    "deep_reddish_brown",
    "dark_reddish_brown",
    "dark_grayish_reddish_brown",
+   "dark_yellow",
+   "dark_grayish_yellow",
+   "dark_greenish_yellow",
    "very_deep_yellowish_green",
    "dark_yellowish_green",
    "very_dark_yellowish_green",
@@ -1722,7 +1788,7 @@
      },
      {
       "ключ": "deep_reddish_brown",
-      "назва": "бордово-коричневий",
+      "назва": "темний гранат",
       "hex": "#540012"
      },
      {
@@ -1763,9 +1829,9 @@
       "hex": "#c18839"
      },
      {
-      "ключ": "moderate_greenish_yellow",
-      "назва": "приглушений лайм",
-      "hex": "#bcb659"
+      "ключ": "dark_greenish_yellow",
+      "назва": "гірчично-зелений",
+      "hex": "#9c973a"
      },
      {
       "ключ": "light_orange_yellow",
@@ -2133,7 +2199,7 @@
     "кольори": [
      {
       "ключ": "deep_reddish_brown",
-      "назва": "бордово-коричневий",
+      "назва": "темний гранат",
       "hex": "#540012"
      }
     ]
@@ -2222,19 +2288,19 @@
     "назва": "фіолетові",
     "кольори": [
      {
-      "ключ": "strong_reddish_purple",
-      "назва": "орхідея",
-      "hex": "#a54c8e"
-     },
-     {
-      "ключ": "strong_violet",
-      "назва": "фіолетовий",
-      "hex": "#614296"
+      "ключ": "strong_purple",
+      "назва": "аметистовий",
+      "hex": "#9155a1"
      },
      {
       "ключ": "brilliant_violet",
       "назва": "ірисовий",
       "hex": "#9884d6"
+     },
+     {
+      "ключ": "deep_reddish_purple",
+      "назва": "стигла слива",
+      "hex": "#741d65"
      }
     ]
    }
@@ -2281,17 +2347,12 @@
    "strong_pink",
    "deep_pink",
    "pale_pink",
-   "pinkish_white",
-   "pinkish_gray",
    "vivid_red",
    "strong_red",
    "deep_red",
    "very_deep_red",
    "moderate_red",
    "dark_red",
-   "reddish_gray",
-   "dark_reddish_gray",
-   "reddish_black",
    "vivid_yellowish_pink",
    "strong_yellowish_pink",
    "deep_yellowish_pink",
@@ -2383,11 +2444,6 @@
    "moderate_green",
    "dark_grayish_green",
    "blackish_green",
-   "greenish_white",
-   "light_greenish_gray",
-   "greenish_gray",
-   "dark_greenish_gray",
-   "greenish_black",
    "vivid_bluish_green",
    "brilliant_bluish_green",
    "strong_bluish_green",
@@ -2397,17 +2453,7 @@
    "brilliant_greenish_blue",
    "strong_greenish_blue",
    "deep_greenish_blue",
-   "deep_blue",
    "very_light_blue",
-   "dark_blue",
-   "dark_grayish_blue",
-   "blackish_blue",
-   "bluish_white",
-   "light_bluish_gray",
-   "bluish_gray",
-   "dark_bluish_gray",
-   "bluish_black",
-   "dark_purplish_blue",
    "brilliant_violet",
    "strong_violet",
    "deep_violet",
@@ -2421,11 +2467,6 @@
    "very_light_purple",
    "light_purple",
    "moderate_purple",
-   "purplish_white",
-   "light_purplish_gray",
-   "purplish_gray",
-   "dark_purplish_gray",
-   "purplish_black",
    "strong_reddish_purple",
    "deep_reddish_purple",
    "very_deep_reddish_purple",
@@ -2434,10 +2475,6 @@
    "dark_purplish_pink",
    "strong_purplish_red",
    "moderate_purplish_red",
-   "white",
-   "light_gray",
-   "medium_gray",
-   "dark_gray",
    "black"
   ],
   "чому": {
@@ -2473,7 +2510,7 @@
      },
      {
       "ключ": "brilliant_purplish_pink",
-      "назва": "рожева фуксія",
+      "назва": "світла фуксія",
       "hex": "#ffa3d3"
      }
     ]
@@ -2504,9 +2541,9 @@
     "назва": "жовті",
     "кольори": [
      {
-      "ключ": "moderate_greenish_yellow",
-      "назва": "приглушений лайм",
-      "hex": "#bcb659"
+      "ключ": "dark_greenish_yellow",
+      "назва": "гірчично-зелений",
+      "hex": "#9c973a"
      },
      {
       "ключ": "light_greenish_yellow",
@@ -2809,6 +2846,11 @@
       "ключ": "dark_grayish_yellow",
       "назва": "приглушений оливково-жовтий",
       "hex": "#a59260"
+     },
+     {
+      "ключ": "grayish_yellow",
+      "назва": "пісочно-жовтий",
+      "hex": "#c2b283"
      }
     ]
    },
@@ -2839,7 +2881,7 @@
     "кольори": [
      {
       "ключ": "moderate_bluish_green",
-      "назва": "тиловий",
+      "назва": "смарагдово-синій",
       "hex": "#297872"
      },
      {
@@ -2849,7 +2891,7 @@
      },
      {
       "ключ": "dark_bluish_green",
-      "назва": "глибокий тиловий",
+      "назва": "глибокий смарагдово-синій",
       "hex": "#004a48"
      }
     ]
@@ -3220,6 +3262,11 @@
       "ключ": "dark_yellow",
       "назва": "приглушена гірчиця",
       "hex": "#ad913f"
+     },
+     {
+      "ключ": "grayish_yellow",
+      "назва": "пісочно-жовтий",
+      "hex": "#c2b283"
      }
     ]
    },
@@ -3245,7 +3292,7 @@
     "кольори": [
      {
       "ключ": "moderate_bluish_green",
-      "назва": "тиловий",
+      "назва": "смарагдово-синій",
       "hex": "#297872"
      },
      {
@@ -3255,8 +3302,29 @@
      },
      {
       "ключ": "dark_bluish_green",
-      "назва": "глибокий тиловий",
+      "назва": "глибокий смарагдово-синій",
       "hex": "#004a48"
+     }
+    ]
+   },
+   {
+    "код": "blue",
+    "назва": "сині",
+    "кольори": [
+     {
+      "ключ": "grayish_blue",
+      "назва": "сіро-синій",
+      "hex": "#526879"
+     },
+     {
+      "ключ": "pale_blue",
+      "назва": "сіро-блакитний",
+      "hex": "#8ea3b2"
+     },
+     {
+      "ключ": "very_pale_blue",
+      "назва": "блідо-блакитний",
+      "hex": "#bfd6e5"
      }
     ]
    },
@@ -3270,9 +3338,9 @@
       "hex": "#855f90"
      },
      {
-      "ключ": "light_reddish_purple",
-      "назва": "рожево-ліловий",
-      "hex": "#ba82a7"
+      "ключ": "light_violet",
+      "назва": "приглушений ірис",
+      "hex": "#978cc0"
      },
      {
       "ключ": "grayish_violet",
@@ -3327,8 +3395,6 @@
    "dark_pink",
    "pale_pink",
    "grayish_pink",
-   "pinkish_white",
-   "pinkish_gray",
    "deep_red",
    "very_deep_red",
    "moderate_red",
@@ -3336,9 +3402,6 @@
    "light_grayish_red",
    "grayish_red",
    "dark_grayish_red",
-   "reddish_gray",
-   "dark_reddish_gray",
-   "reddish_black",
    "strong_yellowish_pink",
    "light_yellowish_pink",
    "moderate_yellowish_pink",
@@ -3421,11 +3484,6 @@
    "dark_green",
    "dark_grayish_green",
    "blackish_green",
-   "greenish_white",
-   "light_greenish_gray",
-   "greenish_gray",
-   "dark_greenish_gray",
-   "greenish_black",
    "brilliant_bluish_green",
    "strong_bluish_green",
    "deep_bluish_green",
@@ -3440,20 +3498,10 @@
    "light_greenish_blue",
    "moderate_greenish_blue",
    "dark_greenish_blue",
-   "deep_blue",
    "very_light_blue",
-   "dark_blue",
    "very_pale_blue",
    "pale_blue",
    "grayish_blue",
-   "dark_grayish_blue",
-   "blackish_blue",
-   "bluish_white",
-   "light_bluish_gray",
-   "bluish_gray",
-   "dark_bluish_gray",
-   "bluish_black",
-   "dark_purplish_blue",
    "brilliant_violet",
    "strong_violet",
    "deep_violet",
@@ -3474,11 +3522,6 @@
    "pale_purple",
    "grayish_purple",
    "dark_grayish_purple",
-   "purplish_white",
-   "light_purplish_gray",
-   "purplish_gray",
-   "dark_purplish_gray",
-   "purplish_black",
    "strong_reddish_purple",
    "deep_reddish_purple",
    "light_reddish_purple",
@@ -3492,12 +3535,7 @@
    "strong_purplish_red",
    "moderate_purplish_red",
    "light_grayish_purplish_red",
-   "grayish_purplish_red",
-   "white",
-   "light_gray",
-   "medium_gray",
-   "dark_gray",
-   "black"
+   "grayish_purplish_red"
   ],
   "чому": {
    "kind": "her_colours_why",
@@ -3557,6 +3595,11 @@
     "код": "yellow",
     "назва": "жовті",
     "кольори": [
+     {
+      "ключ": "dark_greenish_yellow",
+      "назва": "гірчично-зелений",
+      "hex": "#9c973a"
+     },
      {
       "ключ": "moderate_greenish_yellow",
       "назва": "приглушений лайм",
