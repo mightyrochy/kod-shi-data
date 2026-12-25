@@ -1629,6 +1629,14 @@ async function клодомCLI(тіло, тип){
   let фотоНеДійшло = 0;
   const пов = тіло.messages || [];
   if (пов.length > 1) клодІсторій++;
+  /* Фото крамниць — по чотири разом, як у мості («підготувати»): по одному стенд додавав до картки секунди, яких
+     жінка не чекає. */
+  const адреси = пов.flatMap(м => Array.isArray(м.content) ? м.content : [])
+    .filter(б => б.type === 'image' && (б.source || {}).type !== 'base64').map(б => (б.source || {}).url || '');
+  const кадри = new Map(), черга = [...new Set(адреси)];
+  await Promise.all(Array.from({length: 4}, async () => {
+    while (черга.length){ const а = черга.shift(); кадри.set(а, await кадрБазою(а, true)); }
+  }));
   const блоки = [];
   for (const м of пов){
     if (пов.length > 1) блоки.push({type: 'text',
@@ -1645,7 +1653,7 @@ async function клодомCLI(тіло, тип){
           media_type: дж.media_type || 'image/jpeg', data: дж.data}});
         continue;
       }
-      const url = await кадрБазою(дж.url || '', true);
+      const url = кадри.get(дж.url || '');
       if (url) блоки.push(клодКадром(url));
       else { фотоНеДійшло++; блоки.push({type: 'text', text: '(image not delivered)'}); }  // ФОТО-513, як у воркері
     }
