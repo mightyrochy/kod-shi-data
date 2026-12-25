@@ -1036,15 +1036,20 @@ class Н4(unittest.TestCase):
         `change_look`, дня не міняють (`situation_so_far` записів 00020, 00023, 00026 той самий), тож день до ходу 3 —
         хід ядра на записаній відповіді ходу 1."""
         # Проба, що дала відповіді, — `аудит/проби/sonnet-підписка-а-якщо-1012/`.
+        import conversation_tools
+
         обмін = json.loads((Path(__file__).with_name("фікстури") / "розмова_а_якщо_день-1012.json")
                            .read_text(encoding="utf-8"))
 
         def хід(репліки, сит, відповідь):
-            г = ч1.хід({"репліки": репліки, "ситуація": сит, "дата": обмін["дата"], "модель": None})
+            # правила про образи на екрані модель дістає, коли вони там є, — перша репліка дня їх не несе
+            екран = [{"ід": "0·ч1", "річ": "ч1", "образ": 1, "слот": "взуття", "назва": "Чорні чоботи"}] if сит else []
+            г = ч1.хід({"репліки": репліки, "ситуація": сит, "дата": обмін["дата"], "модель": None,
+                        "інструменти": conversation_tools.для_ядра({"на_екрані": екран})})
             тіло = next(г).модель["messages"][0]["content"]
             тіло = json.loads(тіло if isinstance(тіло, str) else тіло[0]["text"])
-            self.assertTrue(any("When she asks what if her day were different" in п and "«Зібрати ще раз»" in п
-                                for п in тіло["task"]["rules"]))
+            self.assertEqual(any("When she asks what if her day were different" in п and "«Зібрати ще раз»" in п
+                                 for п in тіло["task"]["rules"]), bool(екран))
             try:
                 г.send({"текст": відповідь})
             except StopIteration as кінець:
