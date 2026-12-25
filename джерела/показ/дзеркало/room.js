@@ -239,11 +239,12 @@
     /* питання нагоди й статус збирання — на умовах нагоди */
     feedback.hidden=!inCase||screen!=='understood';
     if(mode==='бібліотека'&&!extra){nativeSeals();node('mirror-saved-manual').hidden=pair.blindShelf();if(!pair.blindShelf())window.Rack?.library();}
-    const last=ЧАТ_П.at(-1);
+    // Знайдене пошуком стає в стрічці ще до поради про нього: для місця в стрічці це вже відповідь.
+    const found=СТАН_РОЗМОВИ_П.знайдене,last=found||ЧАТ_П.at(-1);
     /* Запитала з поля згорнутої шухляди — відповідь відкриває її сама: інакше «Думаю…» зникає, і на екрані нічого нема.
        Що сталось із заміною, каже рядок під переліком речей картки, тож підводимо до нього; на іншому екрані, куди вона
        вже перейшла, шухляда не вискакує. */
-    if(askedFrom&&last!==lastTurn&&last?.хто==='ші'){
+    if(askedFrom&&last!==lastTurn&&(found||last?.хто==='ші')){
       const change=last.інструмент?.tool==='change_look'&&last.інструмент.підсумок?last.інструмент:null;
       const row=change&&screen==='образи'?node('обр-не-ця-текст'):null;
       if(mobile.matches&&row?.textContent.trim())requestAnimationFrame(()=>row.scrollIntoView?.({block:'center'}));
