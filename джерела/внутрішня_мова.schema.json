@@ -6255,19 +6255,102 @@
              "bronze"
             ]
            },
-           "description": "the colour she looks for: every name in the list of a shade that people would call by her word, not only its translation; record then has no colours.family and no colours.lightness"
+           "description": "the colour she looks for: every name in the list of a shade that is exactly what her word names, not only its translation; record then has no colours.family and no colours.lightness"
           },
-          "beyond_record": {
+          "edge_colour_names": {
            "type": "array",
            "minItems": 1,
            "items": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-             "type": "string"
+            "type": "string",
+            "enum": [
+             "red",
+             "burgundy",
+             "marsala",
+             "cherry",
+             "pink",
+             "powder pink",
+             "raspberry",
+             "fuchsia",
+             "coral",
+             "peach",
+             "orange",
+             "terracotta",
+             "rust",
+             "copper",
+             "yellow",
+             "lemon",
+             "mustard",
+             "olive",
+             "khaki",
+             "green",
+             "dark green",
+             "emerald",
+             "lime",
+             "mint",
+             "sage",
+             "turquoise",
+             "blue",
+             "navy",
+             "light blue",
+             "cobalt",
+             "purple",
+             "aubergine",
+             "plum",
+             "lilac",
+             "lavender",
+             "brown",
+             "chocolate",
+             "cognac",
+             "caramel",
+             "camel",
+             "beige",
+             "sand",
+             "nude",
+             "cream",
+             "off-white",
+             "grey",
+             "charcoal",
+             "black",
+             "white",
+             "silver",
+             "gold",
+             "bronze"
+            ]
+           },
+           "description": "names of the neighbouring shades that some people would still call by her word: such items come after the exact ones"
+          },
+          "edge": {
+           "type": "object",
+           "description": "for keys of record, their neighbouring answers that some people would still call by her word: such items come after the exact ones"
+          },
+          "beyond_record": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "what"
+           ],
+           "properties": {
+            "what": {
+             "type": "string",
+             "minLength": 1,
+             "description": "the item she means, in plain English, with what no answer of any key says and what it looks like"
+            },
+            "lists": {
+             "type": "array",
+             "minItems": 1,
+             "items": {
+              "type": "string",
+              "enum": [
+               "colours",
+               "details",
+               "material",
+               "pattern"
+              ]
+             },
+             "description": "the lists of the record where a describer would write of it; left out for the shape, cut or look of the whole item"
             }
            },
-           "description": "what she names that no answer of any key says, one entry for each such thing: every way a describer of the item would write it in English, singular and plural. Every word of a phrase must stand in the text, so give the shortest: one word that is said of nothing else, or two — a word of size or shape with each name of what it is said of (wide leg, wide legs, wide trousers), as it can be said of any part"
+           "description": "only when she names a thing no answer of any key says: a reader then goes through the describers' own words and picks the items that are it, among those that fit record; so record still has every key that is true of it"
           },
           "without": {
            "type": "array",

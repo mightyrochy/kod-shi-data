@@ -1,11 +1,13 @@
 """Пошук у каталозі за кольором (`пошук_покупки.py`): модель шукає тими самими словами, якими колір записано."""
+import json
 import unittest
 
-from ядро import пошук_покупки as П, умови_речі
+from ядро import інструменти_розмови, пошук_покупки as П, ситуація, умови_речі
 from ядро.покупка import _частками
 from ядро.договір_розмови import ЗАПИС_ПОСИЛАННЯ, _частковий
 from ядро.питання_речі import РЕДАКЦІЯ, слова as слова_питання
 from ядро.річ import читати
+from ядро.тести.записи_проб import до_кінця
 
 
 def колір(родина, світлота="medium"):
@@ -91,6 +93,36 @@ class ПошукЗвичноюНазвою(unittest.TestCase):
                 річ("сіра", "c base, main, other: taupe grey, grey, dark, greyish, warm: taupe grey")]
         self.assertEqual(self.знайти(["brown", "chocolate"], *речі), (["таупова"], ["сіра"]))
 
+    def певні(self, опис, *речі):
+        """Ті, що мають назване цілком, і ті, що стоять після них."""
+        точні, _, _ = П.знайти(речі, {"record": {"kind": ["blouse"]}, **опис})
+        return [з.рядок["id"] for з in точні if з.певна], [з.рядок["id"] for з in точні if not з.певна]
+
+    def test_сусідній_відтінок_після_названого(self):
+        речі = [річ("кремова", self.КРЕМОВА), річ("бежева", "c base, main, beige, beige, light, muted, warm: beige"),
+                річ("таупова", "c base, main, other: taupe, beige, medium, greyish, neutral: taupe")]
+        self.assertEqual(self.певні({"colour_names": ["beige"], "edge_colour_names": ["cream", "camel"]}, *речі),
+                         (["бежева"], ["кремова", "таупова"]))
+
+    def test_річ_у_двох_кольорах_після_цілої_названого(self):
+        зебра = "c pattern, main, black, black, very dark: black stripes"
+        кант = "c trim, noticeable, black, black, very dark: black piping"
+        речі = [річ("зебра", self.КРЕМОВА, зебра), річ("кант", self.КРЕМОВА, кант), річ("гладка", self.КРЕМОВА)]
+        self.assertEqual(self.певні({"colour_names": ["cream"]}, *речі), (["кант", "гладка"], ["зебра"]))
+        # Обидва кольори назвала сама — річ така вся.
+        self.assertEqual(self.певні({"colour_names": ["cream", "black"]}, *речі)[0], ["зебра", "кант", "гладка"])
+
+    def test_сусідня_довжина_й_ледь_видний_рисунок_після_названого(self):
+        def сукня(ід, довжина, контраст, де):
+            return _рядок(ід, "сукня", f"place dress | kind dress\nhem {довжина}\n"
+                                       f"pattern floral; name flowers; contrast {контраст}; where {де}")
+        речі = [сукня("міді", "below calf", "sharp", "all over"), сукня("мереживо", "floor", "quiet", "all over"),
+                сукня("вишита", "floor", "sharp", "one spot"), сукня("квіткова", "floor", "sharp", "all over")]
+        точні, _, _ = П.знайти(речі, {"record": {"kind": ["dress"], "hem": ["ankle", "foot", "floor"], "pattern.what": ["floral"]},
+                                      "edge": {"hem": ["below calf"]}})
+        self.assertEqual({з.рядок["id"]: з.певна for з in точні},
+                         {"міді": False, "мереживо": False, "вишита": False, "квіткова": True})
+
     def test_назва_поза_переліком_не_проходить(self):
         for назви in (["бежевий"], [], "beige"):
             with self.assertRaises(ValueError, msg=назви):
@@ -98,32 +130,74 @@ class ПошукЗвичноюНазвою(unittest.TestCase):
 
 
 class ПошукПозаСловником(unittest.TestCase):
-    """Чого перелік не має, але запис каже вільними словами («palazzo»), пошук знаходить."""
+    """Чого перелік не має («палаццо»), те в описах речей читає модель: код звужує каталог рештою названого, а слів не
+    читає. Модель тут — заглушка: тест міряє, що їй дано і що стає з її відповіді."""
+
+    ШТАНИ = {"палаццо": "black", "дзвін": "black", "вузькі": "black", "червоні": "red", "мовчазні": "black"}
+    СЛОВА = {"палаццо": "long fluid palazzo", "дзвін": "wide bell legs", "вузькі": "slim ankle legs", "червоні": "red palazzo"}
+
+    def знайти(self, *відповіді, поза=None, **запис):
+        каталог = [{**_рядок(ід, "низ", "\n".join(("place bottom | kind trousers", колір(барва),
+                                                    "d pleats at waist, at once: deep pleats",
+                                                    *((f"more: {self.СЛОВА[ід]}",) if ід in self.СЛОВА else ())))),
+                    "назва": ід, "фото": [f"https://shop.example/{ід}.jpg"], "ціна": 900}
+                   for ід, барва in self.ШТАНИ.items()]
+        запити, черга = [], list(відповіді)
+
+        def модель(з):
+            запити.append(json.loads(з.модель["messages"][0]["content"]))
+            відповідь = черга.pop(0)
+            return відповідь if isinstance(відповідь, dict) else {"текст": відповідь(dict(map(reversed, запити[-1]["items"])))}
+
+        дані, картка, _ = до_кінця(інструменти_розмови._пошук(
+            {"record": {"kind": ["trousers"], **запис}, "beyond_record": поза or {"what": "palazzo trousers"}},
+            ситуація.порожня("2026-12-25"),
+            {"дата": "2026-12-25", "каталог": каталог, "профіль": {"мірки": {"зріст": 168}}}), модель)
+        return запити, [в["id"] for в in картка["варіанти"]], {
+            р["name"]: (р.get("differs", []), р.get("not_stated", [])) for р in дані.get("closest", ())}
 
     @staticmethod
-    def штани(ід, *рядки):
-        return _рядок(ід, "низ", "\n".join(("place bottom | kind trousers", *рядки)))
+    def вибір(так=(), близькі=()):
+        return lambda номер: json.dumps({"yes": [номер[с] for с in так], "near": [номер[с] for с in близькі]})
 
-    def знайти(self, *поза):
-        речі = [self.штани("палаццо", "more: long fluid wide-leg palazzo"),
-                self.штани("пояс", "d elastic at waist, at once: wide waistband; one leg pocket"),
-                self.штани("вузькі", "more: slim ankle trousers"),
-                self.штани("складка", "d crease at front, at once: sharp crease down each Wide leg")]
-        точні, ближчі, _ = П.знайти(речі, {"record": {"kind": ["trousers"]}, "beyond_record": list(поза)})
-        return [з.рядок["id"] for з in точні], {з.рядок["id"]: з.не_сказано for з in ближчі}
+    def test_такі_речі_називає_модель_за_описами(self):
+        with self.subTest("усе назване — картками, решта — найближчими, і видно чому"):
+            (запит,), картки, найближчі = self.знайти(self.вибір(["long fluid palazzo", "red palazzo"], ["wide bell legs"]),
+                                                      **{"colours.family": ["black"]})
+            self.assertEqual(запит["she_means"], "palazzo trousers")
+            self.assertCountEqual([с for _, с in запит["items"]], self.СЛОВА.values(), "річ без вільних слів не питають")
+            self.assertEqual(запит["items"][-1][1], "red palazzo", "що має решту названого — першим")
+            self.assertEqual(картки, ["палаццо"])
+            поза = ["beyond_record"]
+            self.assertEqual(найближчі, {"червоні": (["colours"], []), "дзвін": ([], поза), "мовчазні": ([], поза),
+                                         "вузькі": (поза, [])})
+            self.assertEqual(list(найближчі)[-1], "вузькі")
 
-    def test_слова_вислову_стоять_разом(self):
-        мовчить = ("beyond_record",)
-        self.assertEqual(self.знайти(["wide leg", "wide legs"]),
-                         (["палаццо", "складка"], {"пояс": мовчить, "вузькі": мовчить}))
+    def test_названий_список_запису_теж_читають(self):
+        (запит,), *_ = self.знайти(self.вибір(), поза={"what": "deep pleats", "lists": ["details"]})
+        self.assertIn("long fluid palazzo; deep pleats", [с for _, с in запит["items"]])
+        self.assertIn("deep pleats", [с for _, с in запит["items"]])
 
-    def test_кожне_назване_має_бути_сказано(self):
-        self.assertEqual(self.знайти(["wide leg"], ["palazzo", "palazzos"])[0], ["палаццо"])
+    def test_без_відповіді_пошук_лишається(self):
+        for відповіді in (({"збій": {"вид": "час"}},) * 2, (lambda _: "No.",) * 2):
+            запити, картки, найближчі = self.знайти(*відповіді)
+            self.assertEqual((len(запити), картки), (2, []))
+            self.assertEqual({н[1][0] for н in найближчі.values()}, {"beyond_record"})
+        запити, картки, _ = self.знайти({"збій": {"вид": "час"}}, self.вибір(["long fluid palazzo"]))
+        self.assertEqual((len(запити), картки), (2, ["палаццо"]))
 
-    def test_без_слів_не_шукає(self):
-        for поза in ([], ["…"]):
+    def test_не_за_формою_не_шукає(self):
+        for поза in ({}, {"what": ""}, {"what": "palazzo", "lists": ["hem"]}, ["palazzo"]):
             with self.assertRaises(ValueError, msg=поза):
-                self.знайти(поза)
+                П.знайти([], {"record": {"kind": ["trousers"]}, "beyond_record": поза})
+
+
+class ПошукЗаМісцем(unittest.TestCase):
+    def test_ремінець_до_сумки_після_сумки(self):
+        речі = [_рядок("ремінець", "сумка", "place bag | kind other | kind note bag strap"),
+                _рядок("сумка", "сумка", "place bag | kind tote")]
+        точні, _, _ = П.знайти(речі, {"record": {"place": ["bag"]}})
+        self.assertEqual({з.рядок["id"]: з.певна for з in точні}, {"ремінець": False, "сумка": True})
 
 
 def взуття(ід, вид, підбор, тепло):
