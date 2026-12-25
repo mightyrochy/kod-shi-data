@@ -6187,9 +6187,6 @@
         "args": {
          "type": "object",
          "additionalProperties": false,
-         "required": [
-          "record"
-         ],
          "properties": {
           "record": {
            "type": "object",
@@ -6364,6 +6361,46 @@
            "type": "integer",
            "minimum": 1,
            "description": "Highest price in hryvnias, only when she names a limit; for cheaper than a shown item, below that item's price"
+          },
+          "goes_with": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "string",
+            "minLength": 1
+           },
+           "description": "ids of what she has or sees and wants something to go with; the app compares every item with it; record is only what she asks for, left out when she names no kind"
+          },
+          "goes_with_photos": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "string",
+            "minLength": 1
+           },
+           "description": "the same, ids of her photos of it"
+          },
+          "goes_with_item": {
+           "type": "object",
+           "properties": {
+            "record": {
+             "type": "object"
+            },
+            "words": {
+             "type": "array",
+             "items": {
+              "type": "integer",
+              "minimum": 1
+             },
+             "minItems": 1,
+             "description": "Numbers of her words this comes from"
+            }
+           },
+           "required": [
+            "words"
+           ],
+           "additionalProperties": false,
+           "description": "the same, a thing in no list, only in her words"
           },
           "like": {
            "type": "string",
