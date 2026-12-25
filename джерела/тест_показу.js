@@ -2472,6 +2472,11 @@ async function звіритиЗаписСвоєїРечіП(){
          після.closet.slice(0, 3).every(готова) && JSON.stringify(після.closet[3]) === JSON.stringify(записана)
          && зФото().join() === "Нова сорочка,Стара сорочка,Описана" && запити.length === 3 && !після.closet[4].запис
          && JSON.stringify(після.closet[2].мітки_речі) === JSON.stringify(старий), [запити, після.closet]);
+    const рядокЯдра = і => а.w.MirrorOwnRecord.row(після.closet[і]).record;
+    тест("Рядок речі для ядра несе й старий запис: збережений день із нею читає й архів",
+         JSON.stringify(рядокЯдра(2)) === JSON.stringify({...старий, ...після.closet[2].запис})
+         && JSON.stringify(рядокЯдра(0)) === JSON.stringify({slot: після.closet[0].slot, code: {}, complete: true, ...після.closet[0].запис}),
+         [рядокЯдра(0), рядокЯдра(2)]);
     тест("Один запит — правила першим блоком у кеші, її слова й кадр; усе сказане про річ модель дістає",
          запити.every(з => з.правила.text.length > 20000 && з.правила.cache_control.ttl === "1h" && з.правила.text === запити[0].правила.text)
          && запити[1].текст.includes("Her words: Верх, лимонний"), запити.map(з => ({...з, правила: з.правила.text.length})));
@@ -2900,7 +2905,7 @@ async function звіритиГардеробУДоборі(){
       };`);
     await w.eval("зібратиОбразиЯдромП()");
     await чекатиНа(() => d.querySelectorAll("#к-0 .річ").length === 4, "картка з її речами не намалювалась");
-    const чекали = [{id: "own-1", name: "Моя сорочка", slot: "top", hue: "синя", record: запис, photo: true},
+    const чекали = [{id: "own-1", name: "Моя сорочка", slot: "top", hue: "синя", record: {slot: "top", code: {}, complete: true, ...запис}, photo: true},
                     {id: "own-2", name: "Моя спідниця", slot: "bottom", photo: false}, {id: "coat@fixture.invalid", catalog: true}];
     const входи = () => w.eval("JSON.stringify(window.__входи)");
     тест("«Зібрати» везе ядру її речі без зображень; річ каталогу — лише ту саму, що нині під цим ідом",
@@ -3458,11 +3463,19 @@ async function звіритиДавнюПлиткуОбразу(){
       const з = async (...час) => { усіОбрази = async () => час.map((ч, i) => ({...один, ключ: 'к' + i, час: ч}));
         return (await прочитатиБібліотекуП()).плитки.map(пл => пл.дата); };
       const вечір = new Date(день); вечір.setHours(18, 40);
-      try{ return {дві: await з(день.toISOString(), вечір.toISOString()), одна: await з(день.toISOString())}; }
+      /* зібрано 22 грудня, відкрито через три дні: дата й місце — від збору */
+      const відкрито = async записи => { усіОбрази = async () => записи;
+        return (await прочитатиБібліотекуП()).плитки.map(пл => [пл.ід, пл.дата]); };
+      const мить = new Date(new Date().getFullYear(), 11, 22, 7, 39).getTime(), пізніше = new Date(мить + 3 * 864e5).toISOString();
+      try{ return {дві: await з(день.toISOString(), вечір.toISOString()), одна: await з(день.toISOString()),
+        відкрита: await відкрито([{...один, ключ: 'давній', прогін: 'пр-' + мить.toString(36) + 'abcd', час: пізніше},
+                                  {...один, ключ: 'новий', П: {...один.П, зібрано: мить + 864e5}, час: new Date(мить + 864e5).toISOString()}])}; }
       finally{ усіОбрази = було; }
     })()`);
     тест("Дві збірки одного дня й нагоди розрізняє час; одній час не потрібен",
       дати.дві[0].endsWith(", 18:40") && дати.дві[1].endsWith(", 09:05") && !дати.одна[0].includes(":"), дати);
+    тест("Відкритий пізніше образ лишається зі своїм днем збору й на своєму місці",
+      JSON.stringify(дати.відкрита) === JSON.stringify([["новий#0", "23 грудня"], ["давній#0", "22 грудня"]]), дати.відкрита);
     const плитка = б.d.getElementById("біб-образ-1");
     const заміна = await а.w.eval(`
       перекладачкаКарткиЯдраП=()=>false;
