@@ -119,7 +119,10 @@ def _об_ємна_пара(д, речі):
     Слово("K-SIL-10",
           _спідниці, _є(("низ", "сукня"), _мапа_спідниць), (СКЛАДАННЯ, РЕМОНТ), з_речей=True),
     Слово("K-LEN-01",
-          lambda д: f"Hems sit {'lower' if проти_моделі(д.профіль) < 0 else 'higher'} on her than on models.",
+          lambda д: ("Hems are recorded as on the model; on her they fall lower, as a row notes by her height: a model's midi can be her maxi. "
+                     if проти_моделі(д.профіль) < 0 else
+                     "Hems are recorded as on the model; on her they fall higher, as a row notes by her height: a model's maxi can be her midi. ")
+          + "Choose lengths by where they fall on her.",
           усі(lambda д, _речі: bool(проти_моделі(д.профіль)), _є(МІСЦЯ_КРАЮ, lambda запис: запис["hem"].знаємо)),
           (СКЛАДАННЯ,)),
     Слово("K-SIL-09",
@@ -165,6 +168,8 @@ def _об_ємна_пара(д, речі):
 _ВІДТИНКИ = (("waist", "widest hips", "on her the hem falls waist to hip"),
              ("widest hips", "knee", "on her the hem falls hip to knee"),
              ("knee", "widest calf", "on her the hem falls knee to calf"),
+             ("foot", "floor", "on her the hem reaches the floor"),
+             ("ankle", "floor", "on her the hem reaches the ankle"),
              ("widest calf", "floor", "on her the hem falls below the calf"))
 _НИЖЧЕ, _ВИЩЕ = "hem lower on her than on the model", "hem higher on her than on the model"
 
@@ -173,7 +178,12 @@ def _край_на_ній(д, річ):
     """Слова про край на ній, коли сантиметри крамниці й її зріст певно ведуть його не туди, куди каже запис; інакше None."""
     на_ній = край_на_ній(річ, д.профіль) if річ.слот in МІСЦЯ_КРАЮ else None
     записаний = запис(річ)["hem"].слова if на_ній else ()
-    if not записаний or set(записаний) & set(на_ній):
+    if not записаний:
+        return None
+    # Певно зсунувся край, у якого зсунулись обидва кінці: «між литкою і нижче» на моделі — «нижче чи щиколотка» на ній.
+    тут, там = sorted(_МІСЦЕ[к] for к in на_ній), sorted(_МІСЦЕ[к] for к in записаний)
+    нижче, вище = тут[0] > там[0] and (тут[-1] > там[-1] or там[-1] == _МІСЦЕ["floor"]), тут[0] < там[0] and тут[-1] < там[-1]
+    if not (нижче or вище):
         return None
     for від, до, слова in _ВІДТИНКИ:
         відтинок = range(_МІСЦЕ[від], _МІСЦЕ[до] + 1)
@@ -182,7 +192,7 @@ def _край_на_ній(д, річ):
             if not all(_МІСЦЕ[від] < _МІСЦЕ[к] and (_МІСЦЕ[к] < _МІСЦЕ[до] or к == "floor") for к in записаний):
                 return слова
             break
-    return _НИЖЧЕ if _МІСЦЕ[на_ній[0]] > max(_МІСЦЕ[к] for к in записаний) else _ВИЩЕ
+    return _НИЖЧЕ if нижче else _ВИЩЕ
 
 
 def _каже(слова):

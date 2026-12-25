@@ -531,7 +531,8 @@ class КрайНаЇїЗріст(unittest.TestCase):
         return replace(р, поля={**р.поля, "довжина_виробу": Факт(мірка, "крамниця")})
 
     def test_край_міняється_з_її_зростом(self):
-        for зріст, см, вирок in ((152, 122, ТАК), (180, 122, НЕ), (180, 92, ТАК), (152, None, НЕ), (None, 122, НЕ)):
+        for зріст, см, вирок in ((152, 122, ТАК), (180, 122, НЕ), (180, 92, ТАК), (152, None, ТАК), (175, None, НЕ),
+                                 (None, 122, НЕ)):
             with self.subTest(зріст=зріст, см=см):
                 день = _дня(зріст and {"зріст": зріст}, мета_зони=("legs",))
                 self.assertEqual(_вісь(self._сукня(см), день)[0], вирок)
@@ -541,10 +542,26 @@ class КрайНаЇїЗріст(unittest.TestCase):
         from ядро.мірки import профіль_суду
 
         профіль = профіль_суду({"зріст": 152})
-        self.assertIsNone(край_на_ній(self._сукня(), профіль), "мірки крамниці нема")
         self.assertIsNone(край_на_ній(self._сукня(122), None), "зросту нема")
         self.assertEqual(край_на_ній(self._сукня(122), профіль)[0], "below calf")
         self.assertIn("widest calf", край_на_ній(self._сукня(105), профіль))
+
+    def test_край_за_фото_коли_крамниця_мірки_не_дала(self):
+        """Та сама річ коротшою чи довшою не стає: на нижчій за модель жінці край фото сягає нижче, на вищій — вище."""
+        from ядро.мірка_подолу import край_на_ній
+        from ядро.мірки import профіль_суду
+
+        def край(зріст, місце, слот="сукня", вид="dress"):
+            return край_на_ній(_за("a", слот, вид=вид, край=місце), профіль_суду({"зріст": зріст}))
+
+        self.assertEqual(край(154, "widest calf"), ("below calf",))
+        self.assertEqual(край(154, "above knee"), ("knee",))
+        self.assertEqual(край(160, "knee", "низ", "skirt"), ("knee", "below knee"))
+        self.assertEqual(край(185, "widest calf"), ("below knee",))
+        self.assertEqual(край(154, "below knee", "верхній_шар", "coat"), ("widest calf", "below calf"))
+        self.assertIsNone(край(172, "widest calf"), "вона зросту моделей")
+        self.assertIsNone(край(154, "ankle", "низ", "trousers"), "штани підшивають")
+        self.assertIsNone(край(154, "?"), "краю на фото не видно")
 
 
 if __name__ == "__main__":
