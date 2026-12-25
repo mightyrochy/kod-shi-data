@@ -974,8 +974,9 @@ def _опис_keep_by():
     "palette_eyes_without_hue": "her eyes have no single hue, so no accent repeats them",
     "palette_hair_unknown": "her hair colour is unknown, so there is no base from it",
     "palette_hair_changed": "her hair colour has changed and the new one is unknown, so there is no base from it",
-    "palette_colour_list_unknown": "how pure the colours of her features are could not be read from the portrait, so "
-                                   "there is no list of her own colours; a portrait in daylight by a window fills this",
+    "palette_colour_list_unknown": "how pure the colours of her features are (muted or bright) is unknown, so there is no "
+                                   "list of her own colours; either she picks it herself in her colours or a portrait in "
+                                   "daylight by a window fills this",
     "palette_undertone_unknown": "whether her skin undertone is warm or cool is unknown, so no white and no metal are "
                                  "named; saying which white or metal suits her fills this",
     # Причини мети (3841): означення тільки на межі моделі, факти лишаються кодами.
