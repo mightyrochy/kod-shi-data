@@ -9,7 +9,7 @@ from collections import Counter
 from math import log
 from typing import NamedTuple
 
-from . import питання_речі, річ, умови_речі
+from . import питання_речі, пул, умови_речі
 from .вимоги import місця
 from .договір_розмови import ЗАПИС_ПОСИЛАННЯ
 from .поняття import НЕВІДОМО
@@ -246,7 +246,7 @@ def знайти(каталог, опис):
             continue
         if де and р.get("слот") not in (None, НЕВІДОМО, *де):
             continue
-        запис = річ.читати(р).запис
+        запис = пул.прочитана(р).запис
         збіг = Збіг.НЕ_ЗНАЄМО if запис is None else _звірити_вид(запис, про_це, край) if про_це else Збіг.ТАК
         if запис is None or збіг < Збіг.МЕЖА:
             без_коду["kind"] += запис is None
