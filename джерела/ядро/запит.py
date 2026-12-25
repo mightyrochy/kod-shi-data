@@ -2275,6 +2275,8 @@ def запит_розмови(ситуація, репліки, *, модель=
         тіло["her_wardrobe_items"] = речі_гардероба
         правила.append("her_wardrobe_items are her own things she attached from her wardrobe, by the photo id in her "
                        "message. Their records are ready. An item with has_photo false has only its record.")
+    if результат is None and "looks_on_screen" in переліки:
+        правила.extend(задача["on_screen_rules"])
     if результат is None and "her_things" in переліки:
         правила.append(
             "her_things are the things she has added to the app: you know each of them, so never ask her for its photo. When "
