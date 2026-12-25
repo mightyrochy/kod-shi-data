@@ -1341,6 +1341,12 @@ async function звіритиДіїРечей(){
     тест("Імпорт переніс лише речі вибраного профілю й повторно не пропонується",
       перенесено?.done&&(await стан()).closet.map(p=>p.name).sort().join()==="Блуза,Сукня,Шапка"&&!дія("rack-import"));
     await R.openScreen("anchor");
+    /* збір, розпочатий із розмови на цьому екрані, міняє режим сам: екран має стати «Збираю образи», а не порожнім */
+    w.eval("режим('очікування')"); await new Promise(р=>setTimeout(р,0));
+    const почався=[w.document.querySelector("#mirror-heading h1")?.textContent,w.document.getElementById("mirror-native").hidden,R.currentExtra()];
+    тест("Збір із «Під мою річ» показує хід роботи, а не порожню сторінку",JSON.stringify(почався)==='["Збираю образи",false,""]',почався);
+    w.eval("режим('сценарій')"); await new Promise(р=>setTimeout(р,0));
+    await R.openScreen("anchor");
     await сказати("Збери під сукню",л=>л.find(д=>д.name.includes("Зібрати під")&&д.name.includes("Сукня")));
     await сказати("Додай у другий з гардероба",л=>л.find(д=>д.name.startsWith("Додати")&&д.name.includes("Варіант 2")&&д.name.includes("з гардероба")));
     await сказати("Додай блузу",дляБлузи("Додати"));
