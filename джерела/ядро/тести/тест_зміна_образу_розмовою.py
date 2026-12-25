@@ -2,6 +2,8 @@
 яку вона показала, і «додай», що нічого не знімає. Модель сюди не дивиться: її відповідь тут — номер кандидата."""
 import json
 import unittest
+from dataclasses import replace
+from types import SimpleNamespace
 from unittest import mock
 
 import conversation_tools
@@ -10,6 +12,7 @@ from ядро import (зміна_образу, картка, пошук_поку
                   інструменти_розмови)
 from ядро.поняття import Ситуація
 from ядро.річ import читати
+from ядро.річ_таблиці import Волокно, Крамниця
 from ядро.тести.записи_проб import ЗВИЧАЙНІ, барва, збережений, звичайна
 from ядро.тести.тест_вимоги_дня import _рядок
 from ядро.тести.тест_н2 import _відповідь
@@ -18,15 +21,16 @@ from ядро.тести.тест_склад_вимог import _номери
 МОДЕЛЬ = {"вікно": 100_000, "джерело_вікна": "model_docs", "вихід": 4_000, "мова_картки": "uk"}
 
 
-def _річ(ід, слот, вид, колір=None, ціна=1000):
+def _річ(ід, слот, вид, колір=None, ціна=1000, далі=""):
     return {**_рядок(ід, слот, вид), "ціна": ціна,
-            "запис": збережений(ЗВИЧАЙНІ[вид] + ("\n" + барва(колір) if колір else ""))}
+            "запис": збережений(ЗВИЧАЙНІ[вид] + ("\n" + барва(колір) if колір else "") + далі)}
 
 
 КАТАЛОГ = [_річ("dress-1", "сукня", "dress"), _річ("trousers-1", "низ", "trousers", "black", 2000), _річ("jeans-1", "низ", "jeans", "moderate_blue"),
            _річ("trousers-2", "низ", "trousers", "vivid_red"), _річ("blouse-1", "верх", "blouse", "white"),
            _річ("blouse-2", "верх", "blouse", "black", 500), _річ("shoes-1", "взуття", "shoes"),
-           _річ("boots-1", "взуття", "boots"), _річ("coat-1", "верхній_шар", "coat"), _річ("bag-1", "сумка", "bag")]
+           _річ("boots-1", "взуття", "boots"), _річ("coat-1", "верхній_шар", "coat", далі="\nmaterial wool coating; where outside"),
+           _річ("bag-1", "сумка", "bag", далі="\nmaterial leather; where outside\norigin leather natural")]
 
 
 class ЗмінаОбразуРозмовою(unittest.TestCase):
@@ -77,6 +81,25 @@ class ЗмінаОбразуРозмовою(unittest.TestCase):
             with self.subTest(нове=нове):
                 стало, (вибір,) = self._змінити(образ, "trousers-1", нове=нове)
                 self.assertEqual((стало, len(вибір["candidates"]["rows"])), ({чекаємо, "blouse-1", "shoes-1"}, 1))
+
+    def test_виключеного_серед_кандидатів_нема(self):
+        """«Не червоні» — умова нової речі, а не перелік усіх інших кольорів."""
+        образ = self._образ("trousers-1", "blouse-1", "shoes-1")
+        стало, (вибір,) = self._змінити(образ, "trousers-1", нове={"without": [{"colours.family": ["red"]}]})
+        self.assertEqual((стало, len(вибір["candidates"]["rows"])), ({"jeans-1", "blouse-1", "shoes-1"}, 1))
+        опис = {"record": {"place": ["bottom"]}, "without": [{"colours.family": ["black"]}, {"kind": ["jeans"]}]}
+        точні, ближчі, лічба = пошук_покупки.знайти(КАТАЛОГ, опис)
+        self.assertEqual(([з.рядок["id"] for з in точні], ближчі, лічба["of_kind"]), (["trousers-2"], [], 3))
+
+    def test_частка_виключеного_волокна_теж_виключає(self):
+        блуза = читати(КАТАЛОГ[4]).запис
+        запис = lambda *ч: replace(блуза, крамниця=Крамниця(склад=tuple(Волокно("shell", в, к) for в, к in ч)))
+        без = {"without": [{"composition": ["acrylic"]}]}
+        речі = {"a": запис(("wool", 100)), "b": запис(("wool", 70), ("acrylic", 30)), "c": запис()}
+        with mock.patch.object(пошук_покупки.річ, "читати", side_effect=lambda р: SimpleNamespace(запис=речі[р["id"]])):
+            точні, ближчі, _ = пошук_покупки.знайти([{"id": ід, "слот": "верх"} for ід in речі], без)
+        self.assertEqual(([з.рядок["id"] for з in точні], [(з.рядок["id"], з.не_сказано) for з in ближчі]),
+                         (["a"], [("c", ("without",))]))
 
     def test_такої_в_каталозі_нема_кажемо_саме_це(self):
         образ = self._образ("trousers-1", "blouse-1", "shoes-1")
@@ -156,6 +179,14 @@ class ПроОбразУРозмові(unittest.TestCase):
         *_, запити = self._хід({"item": "0·bag-1"})
         for видно in ('"look_totals"', '3500', '"warms"', '"price"'):
             self.assertIn(видно, запити[0])
+
+    def test_модель_бачить_з_чого_річ_образу_перед_нею(self):
+        """Здогад «чоботи промокнуть», «це шкіра?» модель звіряє із записом; про образ, якого зараз не видно, — ні."""
+        *_, запити = self._хід({"item": "0·bag-1"})
+        речі = {р["id"]: р for р in json.loads(запити[0])["looks_on_screen"]}
+        self.assertEqual(речі["0·bag-1"]["made_of"], ["leather natural"])
+        self.assertNotIn("made_of", речі["1·coat-1"])
+        self.assertIn("made_of (seen in the photos)", запити[0])
 
     def test_знайдену_річ_показ_дістає_адресою_каталогу(self):
         _, збій, частини, запити = self._хід({"item": "0·trousers-1", "new_item": "1"})

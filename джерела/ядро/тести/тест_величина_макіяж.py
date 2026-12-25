@@ -11,6 +11,7 @@ from ядро.відтінки import ВІДТІНКИ
 from ядро import величини, запит, картка, пул, розбір, суд, під_день
 from ядро.величини import макіяж
 from ядро.поняття import Ситуація, Факт
+from ядро.тести.записи_проб import річ_запису
 from ядро.тести.тест_н2 import _запис, _збір
 from ядро.тести.тест_слова_барви import _записана
 
@@ -85,6 +86,21 @@ class КолірГуб(TestCase):
         self.assertGreater(de00(hx("#d3859e"), типова_точка(барва)), C["крок_ΔE00"])
         заяви, _ = макіяж.причини((верх, _записана("низ", "black")), день)
         self.assertEqual([іди for _, _, іди, _ in заяви], [[верх.ід]])
+
+    def test_без_виміру_та_сама_назва_і_сусідній_блок(self):
+        """Вишнева сукня до вишневих губ, хоч запис зве її блоком поруч; інша назва чи далекий блок — ні."""
+        for губи, назва, слова, збіг in (
+                ("#870b31", "deep cherry red", "red, very dark, vivid, cool", True),
+                ("#870b31", "deep plum red", "red, very dark, vivid, cool", False),
+                ("#870b31", "bright cherry red", "red, medium, vivid, cool", False),
+                ("#c22138", "bright true red", "red, medium, vivid, warm", True),
+                ("#7b1e2b", "deep wine burgundy", "burgundy, dark, muted, warm", True)):
+            день = під_день.день(Ситуація(1, {"макіяж": Факт({"рівень": "noticeable", "губи": губи}, "форма")}))
+            звичне = "burgundy" if "burgundy" in назва else "red"
+            верх = річ_запису(f"place top\nc base, main, {звичне}, {слова.replace('burgundy', 'red')}: {назва}", "верх")
+            with self.subTest(назва=назва, коди=барви_запису(верх)[0].коди):
+                заяви, _ = макіяж.причини((верх, _записана("низ", "black")), день)
+                self.assertEqual([іди for _, _, іди, _ in заяви], [[верх.ід]] if збіг else [])
 
     def test_непевний_колір_не_дає_збігу(self):
         from ядро.поняття import НЕ_ПЕВНИЙ
