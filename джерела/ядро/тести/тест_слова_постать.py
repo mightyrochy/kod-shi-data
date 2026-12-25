@@ -169,7 +169,7 @@ class ПозначкиПостаті(unittest.TestCase):
                 (180, "widest calf", 122, None), (None, "widest calf", 122, None),
                 # Мірки крамниця не дала: край рахує фото й зріст моделей.
                 (152, "widest calf", None, "on her the hem falls below the calf"), (172, "widest calf", None, None),
-                (160, "widest calf", None, None), (154, "below knee", None, "on her the hem falls at the calf or just below"),
+                (160, "widest calf", None, None), (154, "below knee", None, "on her the hem hits calf or just below"),
                 (160, "ankle", None, "on her the hem reaches the floor"),
                 (154, "widest calf / below calf", None, "on her the hem falls below the calf"), (165, "widest calf", None, None),
                 (154, "below calf", None, "on her the hem reaches the ankle"), (185, "widest calf", None, "on her the hem falls knee to calf")):
