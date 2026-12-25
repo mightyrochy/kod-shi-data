@@ -4,7 +4,7 @@ import unittest
 from ядро import пошук_покупки as П, умови_речі
 from ядро.покупка import _частками
 from ядро.договір_розмови import ЗАПИС_ПОСИЛАННЯ, _частковий
-from ядро.питання_речі import РЕДАКЦІЯ
+from ядро.питання_речі import РЕДАКЦІЯ, слова as слова_питання
 from ядро.річ import читати
 
 
@@ -32,9 +32,9 @@ class ПошукКольором(unittest.TestCase):
         return [з.рядок["id"] for з in точні], [з.рядок["id"] for з in sorted(ближчі, key=lambda з: з.близькість)]
 
     def test_модель_має_лише_слова_запису(self):
-        """Окремого переліку кольорів пошук не має: колір — ключ того самого запису, а кожне його слово читається з
-        запису речі."""
+        """Окремого переліку кольорів пошук не має: колір — слова того самого запису, і кожне читається з запису речі."""
         self.assertNotIn("colour", П.ПАРАМЕТРИ)
+        self.assertEqual(П.ПАРАМЕТРИ["colour_names"]["items"]["enum"], [*слова_питання("colours.plain name")])
         слова = умови_речі.СЛОВНИК["colours.family"]
         self.assertEqual(len(слова), len(set(слова)))
         for слово in слова:
@@ -60,6 +60,65 @@ class ПошукКольором(unittest.TestCase):
     def test_рядок_найближчої_речі_каже_колір_словами(self):
         for кольори, назви in (((колір("white", "very light"), СИНЯ), ["white", "blue"]), ((ДЖИНСОВА,), ["blue"])):
             self.assertEqual(П.рядок_речі(читати(річ("т", *кольори)).запис)["colours.family"], назви)
+
+
+class ПошукЗвичноюНазвою(unittest.TestCase):
+    """«Бежеве» — і кемел, який запис кладе в родину коричневих, і кремове з родини білих; чисто-біле й шоколадне — ні."""
+
+    КЕМЕЛ = "c base, main, camel, brown, medium, muted, warm: camel"
+    КРЕМОВА = "c base, main, cream, white, very light, muted, warm: ivory"
+    ШОКОЛАДНА = "c base, main, chocolate, brown, dark, muted, warm: chocolate"
+    ЧОРНА_З_КЕМЕЛОМ = "c base, main, black, black, very dark: black\nc trim, small, camel, brown, medium: tan edge"
+
+    def знайти(self, назви, *речі, **запис):
+        точні, ближчі, _ = П.знайти(речі, {"record": {"kind": ["blouse"], **запис}, "colour_names": назви})
+        return [з.рядок["id"] for з in точні], [з.рядок["id"] for з in sorted(ближчі, key=lambda з: з.близькість)]
+
+    def test_назва_дістає_свої_відтінки_з_різних_родин(self):
+        речі = [річ("біла", колір("white", "very light")), річ("кемел", self.КЕМЕЛ), річ("кремова", self.КРЕМОВА),
+                річ("шоколадна", self.ШОКОЛАДНА), річ("кант", self.ЧОРНА_З_КЕМЕЛОМ)]
+        точні, _ = self.знайти(["beige", "camel", "cream"], *речі)
+        self.assertEqual(точні, ["кемел", "кремова"])
+        # Родина, сказана поруч, назви не звужує.
+        self.assertEqual(self.знайти(["beige", "camel", "cream"], *речі, **{"colours.family": ["beige"]})[0], точні)
+
+    def test_іншої_назви_але_тієї_самої_родини_ближча(self):
+        речі = [річ("синя", СИНЯ), річ("шоколадна", self.ШОКОЛАДНА), річ("кемел", self.КЕМЕЛ)]
+        self.assertEqual(self.знайти(["camel"], *речі), (["кемел"], ["шоколадна", "синя"]))
+
+    def test_назва_поза_переліком_не_проходить(self):
+        for назви in (["бежевий"], [], "beige"):
+            with self.assertRaises(ValueError, msg=назви):
+                self.знайти(назви, річ("кемел", self.КЕМЕЛ))
+
+
+class ПошукПозаСловником(unittest.TestCase):
+    """Чого перелік не має, але запис каже вільними словами («palazzo»), пошук знаходить."""
+
+    @staticmethod
+    def штани(ід, *рядки):
+        return _рядок(ід, "низ", "\n".join(("place bottom | kind trousers", *рядки)))
+
+    def знайти(self, *поза):
+        речі = [self.штани("палаццо", "more: long fluid wide-leg palazzo"),
+                self.штани("пояс", "d elastic at waist, at once: wide waistband; one leg pocket"),
+                self.штани("вузькі", "more: slim ankle trousers"),
+                self.штани("складка", "d crease at front, at once: sharp crease down each Wide leg")]
+        точні, ближчі, _ = П.знайти(речі, {"record": {"kind": ["trousers"]}, "beyond_record": list(поза)})
+        return [з.рядок["id"] for з in точні], {з.рядок["id"]: з.не_сказано for з in ближчі}
+
+    def test_слова_вислову_стоять_разом(self):
+        мовчить = ("beyond_record",)
+        self.assertEqual(self.знайти(["wide leg", "wide legs"]),
+                         (["палаццо", "складка"], {"пояс": мовчить, "вузькі": мовчить}))
+
+    def test_кожне_назване_має_бути_сказано(self):
+        self.assertEqual(self.знайти(["wide leg"], ["palazzo", "palazzos"])[0], ["палаццо"])
+
+    def test_без_слів_не_шукає(self):
+        for поза in ([], ["…"]):
+            with self.assertRaises(ValueError, msg=поза):
+                self.знайти(поза)
 
 
 def взуття(ід, вид, підбор, тепло):
