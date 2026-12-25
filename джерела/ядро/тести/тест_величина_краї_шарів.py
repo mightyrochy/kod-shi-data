@@ -38,6 +38,11 @@ _КРАЇ = {_ПАЛЬТО: "mid-thigh / knee", _СУКНЯ: "widest calf / floo
     ("kind jacket | material raincoat fabric; where outside", Крамниця(наповнювач="synthetic"), "no"),
     ("kind jacket | surface looped | material fleece; where outside", Крамниця(), "no"),
     ("kind coat | surface looped | material boucle; where outside", Крамниця(), "no"),
+    # короткий ворс пальтової вовни — рівна тканина; той самий ворс овчини чи над утепленням — ні
+    ("kind coat | surface short pile | material wool coating; where outside", Крамниця(), "yes"),
+    ("kind coat | surface short pile / fluffy | material wool coating; where outside", Крамниця(), "no"),
+    ("kind coat | surface short pile | material shearling; where outside", Крамниця(), "no"),
+    ("kind coat | surface short pile | material wool coating; where outside", Крамниця(наповнювач="synthetic"), "no"),
 )
 
 
@@ -208,6 +213,9 @@ class КраїШарів(TestCase):
         # K-OUT-01: у мороз довжину вирішує тепло, і про краї правило мовчить
         for смуга in ("frost", "deep_frost"):
             self.assertEqual(стан(литка, литка, смуга=смуга, unbuttoned="yes"), ({"стан": "нема_чого"}, []))
+            self.assertEqual(стан("?", коліно, смуга=смуга), ({"стан": "нема_чого"}, []))
+            # куртка до стегон довжиною не гріє: про її край кажемо, як завжди
+            self.assertEqual(стан("widest hips", "mid-thigh", смуга=смуга), (суджено, майже))
 
     def test_на_холоді_міняють_подол_а_не_пальто(self):
         """K-OUT-01: довжину верхнього шару в холод вибирає тепло, тож заміну шукаємо для спідниці чи сукні."""
