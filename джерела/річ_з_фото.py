@@ -547,9 +547,10 @@ def фото_речей():
                          вихід=("items[].in_outfit", "items[].hem_visible", "items[].visible_line", "items[].print_visible"),
                          вихід_без=("items[].owner",),
                          як="\"in_outfit\" is true for items worn together in the outfit; false for an item shown as "
-                            "an alternative to one of them; \"other_outfit\" for items worn together in a different outfit "
-                            "on another photo: the outfit is the one on the first photo that shows her dressed, and a photo "
-                            "where most of what she wears is different shows a different outfit; \"unknown\" when the photo "
+                            "an alternative to one of them; \"outfit_2\" for items worn together in a different outfit "
+                            "on another photo (\"outfit_3\" for a third one): the outfit is the one on the first photo that shows her "
+                            "dressed, and a photo where most of what she wears is different shows a different outfit; an item worn "
+                            "in two outfits is listed once in each, with a photo of that outfit; \"unknown\" when the photo "
                             "does not show which of them she wears. For a worn garment, hem_visible is yes only if its actual lower edge is visible "
                             "as worn on the stated photo, no if visibly covered or tucked away, unknown if cropped, unclear or not worn. "
                             "The garment being visible does not establish that its hem is visible. For each worn voluminous top "
@@ -597,7 +598,7 @@ def фото_речей():
                 "name": "<short English name, as a shop would call the item>",
                 "slot": "<code from codes.slot>",
                 "kind": "<code from codes.item_type: exact kind read from the item's shape, or null>",
-                "in_outfit": "<true | false | other_outfit | unknown>",
+                "in_outfit": "<true | false | outfit_2 | unknown>",
                 "hem_visible": "<yes | no | unknown>",
                 "visible_line": "<" + " | ".join((*коди_лінії(), "unknown", "null")) + ">",
                 "print_visible": "<yes | no | null>",
@@ -687,15 +688,14 @@ def промпт_речей(фото):
 
 def _чистий_запис(о):
     """Обʼєкт речі з сирої відповіді → запис для `ядро.образ_з_фото.скласти_речі`: вичищені рядки моделі й
-    `in_outfit` булевим, `ІНШЕ_ВБРАННЯ` чи None."""
-    from ядро.образ_з_фото import ІНШЕ_ВБРАННЯ, в_образі
+    `in_outfit` від `ядро.образ_з_фото.номер_вбрання`."""
+    from ядро.образ_з_фото import номер_вбрання
     if not isinstance(о, dict):
         return о
     з = dict(о, photo=str(о.get("photo") or "").strip(), kind=str(о.get("kind") or "").strip(),
              name=" ".join(str(о.get("name") or "").split())[:80] or None)
     if "in_outfit" in о:
-        вдягнена = str(о["in_outfit"]).strip().lower()
-        з["in_outfit"] = ІНШЕ_ВБРАННЯ if вдягнена == ІНШЕ_ВБРАННЯ else в_образі(вдягнена)
+        з["in_outfit"] = номер_вбрання(str(о["in_outfit"]).strip().lower())
     if "description" in о:
         з["description"] = (о["description"] or "").strip() or None
     return з

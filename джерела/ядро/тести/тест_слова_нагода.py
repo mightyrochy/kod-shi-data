@@ -102,6 +102,27 @@ class СловаНагоди(unittest.TestCase):
         сміливий = _день(намір=(Факт("fashion_forward", "форма"),))
         self.assertIn("K-INT-04", _коди(сміливий, верх, рубчик, вид="ремонт"))
 
+    def test_блиск_ворс_і_незвична_зав_язка_теж_джерело_інтересу(self):
+        """K-COMP-06, K-MAT-04: фактурою є й блиск та ворс. Пальтова вовна, пояс-мотузка й шнур капюшона — буденні."""
+        низ = _річ("bottom | kind trousers | relief flat | shine amount matte")
+        пальтове = "outer layer | kind coat | relief faint | shine amount matte | surface {} | material {}; where outside"
+        верх = "top | kind blouse | relief flat | shine amount {} | surface {} | material {}; where outside"
+        деталь = "top | kind blouse | relief flat | collar type {}\nd {} at {}, main: деталь"
+        for рядок, є in (
+                (верх.format("shiny", "smooth", "fine jersey"), False), (верх.format("mirror", "smooth", "other"), False),
+                (верх.format("matte / shiny", "smooth", "fine jersey"), True),
+                (верх.format("shiny; where small areas", "smooth", "fine jersey"), True),
+                (верх.format("matte", "short pile", "suede"), False), (верх.format("matte", "fluffy", "sweater knit"), False),
+                (верх.format("matte", "short pile / ribbed", "velvet"), False),
+                (верх.format("matte", "smooth / short pile", "fine jersey"), True),
+                (пальтове.format("short pile", "wool coating"), True), (пальтове.format("short pile", "flannel"), True),
+                (пальтове.format("fluffy", "wool coating"), False), (пальтове.format("short pile", "suede"), False),
+                (деталь.format("none", "shaping seam", "front"), False), (деталь.format("none", "turn-up", "bottom edge"), False),
+                (деталь.format("none", "tie or cord", "back"), False), (деталь.format("none", "tie or cord", "collar"), False),
+                (деталь.format("none", "tie or cord", "waist"), True), (деталь.format("hood", "tie or cord", "front"), True)):
+            with self.subTest(рядок):
+                self.assertEqual("K-INT-04" in _коди(_день(), _річ(рядок), низ, вид="ремонт"), є)
+
     def test_фактура_першою_в_тихій_схемі(self):
         """K-COMP-06: в одноколірному чи стриманому дні гладке поруч із рельєфним; самого лише гладкого мало."""
         гладке = _річ("top | kind blouse | relief flat")
