@@ -439,7 +439,9 @@ class ДоповненняПісляРемонту(TestCase):
                                  {"щільні колготи": "not_in_catalogue", "шкарпетки": "catalogue"})
                 дані["chosen"] = "o1"
             else:
-                названі = {ф["source"]: н for н, ф in тіло["facts"].items() if ф.get("addition")}
+                доповнення = {ф["label"]: н for н, ф in тіло["facts"].items() if ф.get("addition")}
+                self.assertFalse([ф for ф in тіло["facts"].values() if "source" in ф], "чи є річ у каталозі, каже її рядок")
+                названі = {"catalogue": доповнення["шкарпетки"], "not_in_catalogue": доповнення["щільні колготи"]}
                 товар = тіло["facts"][названі["catalogue"]]
                 self.assertEqual({к: товар.get(к) for к in ("label", "item_type", "colour", "fabric", "shop_season")},
                                  {"label": "шкарпетки", "item_type": "шкарпетки",

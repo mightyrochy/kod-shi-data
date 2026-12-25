@@ -172,8 +172,8 @@ class ШарПідШаром(TestCase):
                 заяви = [ф for код, ф, _, _ in тепло.причини(речі, день, вдягнено={"с": {"hem_visible": "yes"}})[0]
                          if код == "outer_length_state_chosen_for_warmth"]
                 self.assertEqual(заяви, [{"weather_band": "frost", "hems_meet_at": "knee"}] if каже else [])
-                for факти in заяви:
-                    self.assertIn("заради тепла", картка.слова_знахідки("outer_length_state_chosen_for_warmth", факти))
+                for факти in заяви:   # це розмова суду зі стилісткою, а не пояснення їй (#5653)
+                    self.assertIsNone(картка.слова_знахідки("outer_length_state_chosen_for_warmth", факти))
 
 
 class НосокНаКартці(TestCase):

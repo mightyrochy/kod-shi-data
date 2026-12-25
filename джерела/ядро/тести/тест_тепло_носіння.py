@@ -78,7 +78,7 @@ class КрайНаЗоніУХолод(TestCase):
                 заяви = self._заяви(смуга, вдягнено=ВИДНО)
                 факти, слова = заяви["outer_length_state_chosen_for_warmth"]
                 self.assertEqual(факти, {"weather_band": смуга, "hem_on_goal_zones": ["legs"]})
-                self.assertIn("заради тепла", слова)
+                self.assertIn("коротший у такий холод прикриває менше", слова)
                 self.assertIn("литки", слова)
                 self.assertNotIn("outfit_visible_hem_at_widest_point", заяви)
 
