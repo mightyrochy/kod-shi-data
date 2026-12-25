@@ -9,6 +9,8 @@ from collections import Counter
 from math import log
 from typing import NamedTuple
 
+from читання_запису import вислови, слова_вислову
+
 from . import питання_речі, річ, умови_речі
 from .вимоги import місця
 from .договір_розмови import ЗАПИС_ПОСИЛАННЯ
@@ -24,12 +26,24 @@ _СХОЖА = ("kind", *_ВИГЛЯД, "shoe.top ends at", "shoe.heel height", "
           "jewellery.scale", "jewellery.hangs to")
 _ПРО_ЦЕ = ("kind", "place")
 ПОЗА_СЛОВНИКОМ = "beyond_record"
+# Колір вона каже звичною назвою, і запис має таку саму («camel», «cream»): родина й світлота зводять кемел до
+# коричневого, а кремове до білого, і «бежеве» губило кожну четверту бежеву річ.
+НАЗВИ_КОЛЬОРУ, _НАЗВА = "colour_names", "colours.plain name"
 БЕЗ = "without"
 ПАРАМЕТРИ = {
     "record": {**ЗАПИС_ПОСИЛАННЯ,
                "description": "the item she looks for: вид or місце when she names one, and every quality she names that has a key"},
-    ПОЗА_СЛОВНИКОМ: {"type": "boolean", "description": "true when she names a type or a quality that no key of the "
-                                                       "record says"},
+    НАЗВИ_КОЛЬОРУ: {"type": "array", "minItems": 1, "items": {"type": "string", "enum": [*питання_речі.слова(_НАЗВА)]},
+                    "description": "the colour she looks for: every name in the list of a shade that people would call by her "
+                                   "word, not only its translation; record then has no colours.family and no "
+                                   "colours.lightness"},
+    ПОЗА_СЛОВНИКОМ: {"type": "array", "minItems": 1,
+                     "items": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+                     "description": "what she names that no answer of any key says, one entry for each such thing: every "
+                                    "way a describer of the item would write it in English, singular and plural. Every "
+                                    "word of a phrase must stand in the text, so give the shortest: one word that is said "
+                                    "of nothing else, or two — a word of size or shape with each name of what it is "
+                                    "said of (wide leg, wide legs, wide trousers), as it can be said of any part"},
     # «Без акрилу» перелік решти волокон не каже: вовна з акрилом у ньому теж є.
     БЕЗ: {"type": "array", "minItems": 1, "items": ЗАПИС_ПОСИЛАННЯ,
           "description": "what the item must not be or have, one entry for each thing she rules out; never list in record all "
@@ -55,7 +69,7 @@ class Знахідка(NamedTuple):
     вид: str | None = None  # котрий із кількох названих видів
 
 
-_ПОПЕРЕДУ = ("max_price", ПОЗА_СЛОВНИКОМ)
+_ПОПЕРЕДУ = ("max_price",)
 
 
 def _перевірити_слова(запис):
@@ -74,19 +88,44 @@ def _без(опис):
     return без
 
 
+def _поза_словником(опис):
+    """Назване, чого словник не має, — кожне своїми висловами, вислів — множиною слів."""
+    поза = опис.get(ПОЗА_СЛОВНИКОМ, ())
+    if not isinstance(поза, (list, tuple)) or not all(
+            isinstance(одне, (list, tuple)) and одне and all(isinstance(в, str) for в in одне) for одне in поза):
+        raise ValueError(f"find_item: unsupported value for {ПОЗА_СЛОВНИКОМ}")
+    поза = tuple(tuple(filter(None, map(слова_вислову, одне))) for одне in поза)
+    if not all(поза):
+        raise ValueError(f"find_item: unsupported value for {ПОЗА_СЛОВНИКОМ}")
+    return поза
+
+
+def _сказано(запис, поза):
+    """Чи каже запис вільними словами все назване: слова вислову стоять разом, в одному вислові запису."""
+    є = вислови(запис)
+    return all(any(вислів <= сказане for вислів in одне for сказане in є) for одне in поза)
+
+
 def _прочитати_опис(опис):
-    """Аргументи `find_item` → (умови виду, решта умов — за питаннями, межа ціни чи None, чи є слово поза словником). Слово
+    """Аргументи `find_item` → (умови виду, решта умов — за питаннями, межа ціни чи None, назване поза словником). Слово
     поза переліком чи порожній опис — `ValueError`. Виду вона могла й не назвати («щось червоне з шовку»)."""
     запис = опис.get("record") if isinstance(опис, dict) else None
     без = _без(опис) if isinstance(опис, dict) else ()
-    if запис is None and isinstance(опис, dict) and (опис.get("max_price") or без):  # «дешевше», «без шовку» — теж опис
+    поза = _поза_словником(опис) if isinstance(опис, dict) else ()
+    назви = опис.get(НАЗВИ_КОЛЬОРУ) if isinstance(опис, dict) else None
+    # «дешевше», «без шовку» — теж опис
+    без_запису = isinstance(опис, dict) and (опис.get("max_price") or без or поза or назви)
+    if запис is None and без_запису:
         запис = {}
-    if not isinstance(запис, dict) or not запис and not опис.get("max_price") and not без:
+    if not isinstance(запис, dict) or not запис and not без_запису:
         raise ValueError("find_item: name at least one key of record")
     _перевірити_слова(запис)
-    ціна, поза = опис.get("max_price"), опис.get(ПОЗА_СЛОВНИКОМ, False)
-    if ціна is not None and (type(ціна) is not int or ціна < 1) or type(поза) is not bool \
-            or set(опис) - ПАРАМЕТРИ.keys():
+    if назви is not None:
+        if not isinstance(назви, (list, tuple)) or not назви or not set(назви) <= set(питання_речі.слова(_НАЗВА)):
+            raise ValueError(f"find_item: unsupported value for {НАЗВИ_КОЛЬОРУ}")
+        запис = {**{к: с for к, с in запис.items() if к not in ("colours.family", "colours.lightness")}, _НАЗВА: назви}
+    ціна = опис.get("max_price")
+    if ціна is not None and (type(ціна) is not int or ціна < 1) or set(опис) - ПАРАМЕТРИ.keys():
         raise ValueError("find_item: unsupported arguments")
     # Частини одного списку — про один його пункт, обсяг усієї речі — про всі її зони; інші ключі — кожен сам.
     решта, разом = {}, {*СПИСКИ, *(("fit",) if умови_речі.уся_річ(запис) else ())}
@@ -97,11 +136,32 @@ def _прочитати_опис(опис):
     return {к: запис[к] for к in _ПРО_ЦЕ if запис.get(к)}, решта, ціна, поза
 
 
-def _далекість_кольору(запис, умови):
-    """Наскільки інший колір: спершу родина, далі решта названого про нього."""
+def _родини(запис, назви):
+    """Родини тих кольорів речі, що звуться названою назвою."""
+    return {с for ч in запис.речі or (запис,) for к in ч.кольори if not set(назви).isdisjoint(к["plain name"].слова)
+            for с in к["family"].слова}
+
+
+def _звірити_колір(запис, умови):
+    """Колір, для якого в переліку назв слова нема («other: taupe»), судить родина, якщо вона названа тим самим словом:
+    «коричневе» — і таупове з коричневих."""
+    збіг = умови_речі.звірити(запис, умови)
+    родини = _родини(запис, (ІНШЕ,)).intersection(умови[_НАЗВА]) if збіг is not Збіг.ТАК else ()
+    if not родини:
+        return збіг
+    return max(збіг, умови_речі.звірити(запис, {**{к: с for к, с in умови.items() if к != _НАЗВА}, "colours.family": sorted(родини)}))
+
+
+def _далекість_кольору(запис, умови, родини):
+    """Наскільки інший колір: спершу родина, далі решта названого про нього. `родини` — якої родини назване звичною
+    назвою (`_родини` знайденого)."""
     інші = [к for к, названі in умови_речі.колір(умови).items()
             if умови_речі.звірити(запис, {к: названі}) is Збіг.НІ]
-    return ("colours.family" in інші, len(інші))
+    if _НАЗВА in інші and родини:
+        чужа = умови_речі.звірити(запис, {"colours.family": sorted(родини)}) is Збіг.НІ
+    else:
+        чужа = "colours.family" in інші
+    return (чужа, len(інші))
 
 
 _КОШТУЄ = {Збіг.ТАК: 0, Збіг.МЕЖА: .5, Збіг.НЕ_ЗНАЄМО: 1, Збіг.НІ: 2}
@@ -118,7 +178,7 @@ def знайти(каталог, опис):
     про_це, ознаки, межа, поза = _прочитати_опис(опис)
     без = _без(опис)
     де, комплект = місця(про_це), умови_речі.про_комплект(про_це)
-    речі, без_коду, мають, виключено = [], Counter(), Counter(), 0
+    речі, без_коду, мають, виключено, родини = [], Counter(), Counter(), 0, set()
     види = про_це["kind"] if len(про_це.get("kind", ())) > 1 else ()
     for р in каталог:
         if not isinstance(р, dict) or р.get("без_показу") or not р.get("id"):
@@ -136,7 +196,8 @@ def знайти(каталог, опис):
         if порушує >= Збіг.МЕЖА:
             виключено += 1
             continue
-        стан = {ключ: _КОШТУЄ[умови_речі.звірити(запис, умови)] for ключ, умови in ознаки.items()}
+        стан = {ключ: _КОШТУЄ[(_звірити_колір if _НАЗВА in умови else умови_речі.звірити)(запис, умови)]
+                for ключ, умови in ознаки.items()}
         if збіг is Збіг.МЕЖА:  # «черевики чи туфлі»
             стан["kind"] = _КОШТУЄ[збіг]
         if порушує is Збіг.НЕ_ЗНАЄМО:
@@ -145,16 +206,19 @@ def знайти(каталог, опис):
         if межа is not None:
             стан["max_price"] = 1 if ціна is None else 0 if ціна <= межа else 2
         if поза:
-            стан[ПОЗА_СЛОВНИКОМ] = 1
+            стан[ПОЗА_СЛОВНИКОМ] = 0 if _сказано(запис, поза) else 1
         мають.update(к for к, коштує in стан.items() if коштує < 1)
         без_коду.update(к for к, коштує in стан.items() if коштує == 1)
-        речі.append((р, ціна, стан, _далекість_кольору(запис, ознаки.get("colours", {})),
+        if стан.get("colours") == 0:
+            родини |= _родини(запис, ознаки["colours"].get(_НАЗВА, ()))
+        речі.append((р, ціна, стан, запис,
                      next((в for в in _слова(запис, "kind") if в in види), None)))
 
     точні, ближчі = [], []
-    for р, ціна, стан, далекість, вид in речі:
+    for р, ціна, стан, запис, вид in речі:
         далі = sum(с * log((len(речі) + 1) / (мають[к] + 1)) for к, с in стан.items() if к not in _ПОПЕРЕДУ)
-        близькість = (стан.get("max_price", 0), round(далі, 6), далекість, (ціна or 0) if стан.get("max_price") else 0)
+        близькість = (стан.get("max_price", 0), round(далі, 6), _далекість_кольору(запис, ознаки.get("colours", {}), родини),
+                      (ціна or 0) if стан.get("max_price") else 0)
         знахідка = Знахідка(р, близькість, tuple(к for к, с in стан.items() if с == 2),
                             tuple(к for к, с in стан.items() if с == 1), _КОШТУЄ[Збіг.МЕЖА] not in стан.values(), вид)
         (ближчі if знахідка.інше or знахідка.не_сказано else точні).append(знахідка)
@@ -198,7 +262,8 @@ def відповіді(запис, ключі):
 def схожа(запис, опис, ключі=_СХОЖА):
     """Опис пошуку «такої самої»: річ, яку вона бачить, а поверх — те, що вона хоче інакше («таку саму, але довшу»).
     Просить іншого кольору чи матеріалу — старий не тягнеться за новим жодною своєю частиною."""
-    інакше = {п for к in опис.get("record") or {} if (п := питання_речі.ВІДПОВІДІ.get(к, {}).get("питання")) in СПИСКИ}
+    названо = (*(опис.get("record") or {}), *((_НАЗВА,) if опис.get(НАЗВИ_КОЛЬОРУ) else ()))
+    інакше = {п for к in названо if (п := питання_речі.ВІДПОВІДІ.get(к, {}).get("питання")) in СПИСКИ}
     є = {ключ: слова for ключ, усі in відповіді(запис, ключі).items()
          if питання_речі.ВІДПОВІДІ[ключ]["питання"] not in інакше and (слова := [с for с in усі if с in умови_речі.СЛОВНИК.get(ключ, ())])}
     return {**опис, "record": {**є, **(опис.get("record") or {})}}
