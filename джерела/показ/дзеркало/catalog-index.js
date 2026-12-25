@@ -67,10 +67,11 @@ window.MirrorIndex = (() => {
     if (value==null || !Number.isFinite(Number(value))) return fallback;
     return Math.min(maximum,Math.max(0,Math.floor(Number(value))));
   }
+  // Полиця показує лише те, що бере стилістка (`inEngine`); решту `get` знаходить для збереженого.
   // Одна перестановка на відкриття. Наступні порції читають той самий список.
   function shelfRows(db, seed) {
     if (db.shelf?.seed===seed) return db.shelf.rows;
-    const rows=db.rows.slice();
+    const rows=db.rows.filter(row=>row[14]);
     let state=seed;
     for (let i=rows.length-1;i>0;i--) {
       // Mulberry32 із 32-бітним станом і перемішування Фішера—Єйтса.

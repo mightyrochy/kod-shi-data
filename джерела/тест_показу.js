@@ -3667,13 +3667,14 @@ async function звіритиСтатусПропозиції(){
     await w.eval("створитиПрофіль()");
     const R=w.MirrorRoom, ключ="дзеркало:речі:1:"+R.activeProfile();
     const адреса=ід=>new URL("https://test.invalid/"+ід).href;
-    const ряд=(ід,барва,доступна)=>[ід+"@test.invalid","Пальто "+ід,"coat","верхній шар","Крамниця",100,"",барва,адреса(ід),[],"","",доступна,"2026-12-01",true];
+    const ряд=(ід,барва,доступна,бере=true)=>[ід+"@test.invalid","Пальто "+ід,"coat","верхній шар","Крамниця",100,"",барва,адреса(ід),[],"","",доступна,"2026-12-01",бере];
     /* Індекс справжній (`MirrorIndex`), підмінено лише файл каталогу. */
-    const rows=[ряд("нема","сірий",false),ряд("є","синій",true),ряд("невідомо","чорний",null),ряд("моя","білий",false)];
+    const rows=[ряд("нема","сірий",false),ряд("є","синій",true),ряд("невідомо","чорний",null),ряд("моя","білий",false),ряд("без-запису","зелений",true,false)];
     const файл=JSON.stringify({meta:{count:rows.length},rows});
     w.fetch=async()=>new Response(файл);
     const моя={id:"моя@test.invalid",name:"Пальто моя",shop:"Крамниця",slot:"coat",hue:"білий",price:90,url:адреса("моя")};
-    await w.писатиКв(ключ,{version:1,closet:[моя],saved:[],outfit:{name:"",id:"",side:0,sets:[[],[]]},compare:{}});
+    const давня={id:"без-запису@test.invalid",name:"Пальто без-запису",shop:"Крамниця",slot:"coat",hue:"зелений",price:100,url:адреса("без-запису")};
+    await w.писатиКв(ключ,{version:1,closet:[моя,давня],saved:[],outfit:{name:"",id:"",side:0,sets:[[],[]]},compare:{}});
     await w.eval("(async()=>{ПРОФІЛЬ_СТВОРЕНО=true;await писатиАктивний();})()");
     d.querySelector("#mirror-intro[open] button")?.click();
     R.route("сценарій");
@@ -3687,6 +3688,9 @@ async function звіритиСтатусПропозиції(){
     await чекатиНа(каталог,"каталог у Можливостях");
     каталог().click();
     await чекатиНа(()=>плитка("моя"),"видача каталогу");
+    const число=d.querySelector("#rack-results .rack-count").textContent;
+    тест("полиця показує й лічить лише речі, які бере стилістка",
+      !плитка("без-запису")&&d.querySelectorAll('#rack-results [data-ux="rack-item"]').length===4&&число.startsWith("4 "),число);
     async function відкрити(ід){
       R.close();плитка(ід).click();
       await чекатиНа(()=>sheet.open&&d.getElementById("mirror-sheet-title").textContent==="Пальто "+ід,"картка «"+ід+"»");
@@ -3704,6 +3708,14 @@ async function звіритиСтатусПропозиції(){
     await чекатиНа(()=>!sheet.open,"додано до гардероба");
     const своя=(await w.читатиКв(ключ)).closet.find(р=>р.id==="нема@test.invalid");
     тест("«Маю цю річ» стану крамниці в гардероб не пише",своя?.url===адреса("нема")&&!("available" in своя)&&!("sourceDate" in своя),своя);
+    R.close();await R.openScreen("closet");
+    const її=[...d.querySelectorAll('#mirror-extras [data-ux="rack-item"]')].find(x=>x.textContent.includes("Пальто без-запису"));
+    її?.click();
+    await чекатиНа(()=>sheet.open&&d.getElementById("mirror-sheet-title").textContent==="Пальто без-запису","річ її гардероба, якої нема на полиці");
+    тест("річ, якої на полиці вже нема, у її гардеробі відкривається, як досі",
+      !!вміст.querySelector(".studio-link")&&!!дія("rack-remove-own",вміст),вміст.innerHTML);
+    R.close();await R.openScreen("features");каталог().click();
+    await чекатиНа(()=>плитка("є"),"каталог знову");
     /* Під тим самим ід крамниця вже продає інший колір: слово про нього речі з екрана не стосується. */
     const рядокІндексу=w.MirrorIndex.get;
     w.MirrorIndex.get=async ід=>({...(await рядокІндексу(ід)),hue:"червоний",available:false});
