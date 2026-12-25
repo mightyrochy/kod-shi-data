@@ -221,6 +221,16 @@ class ЖниваДоКаталогу(unittest.TestCase):
         self.assertEqual((картки[ПАРКА]["стан"], звіт["sezone.ua"]["зникле_чекає_дочитання"]), ("зникла", 1))
         self.assertEqual(list(речі), [з["ід"] for з in ЗАПИСАНЕ["каталог"]])
 
+    def test_мапа_horoshop_дає_і_товари_без_числа_в_адресі(self):
+        """giardini-shoes.com 12.2026: 874 товари з 1 359 мають адресу без коду — лише назва."""
+        for домен in ("giardini-shoes.com", "kasandra.ua"):
+            корінь = "https://" + домен
+            товари = [корінь + "/chovnyky-mc-lakovi-fuksiia/", корінь + "/cherevyky/1234/"]
+            with self.subTest(домен):
+                сайт = {корінь + "/content/export/%s/catalog-sitemap.xml" % домен: мапа(*товари)}
+                _, картки, дочитано = self.запуск(домен, сайт, [])
+                self.assertEqual((set(картки), дочитано), (set(товари), True))
+
     def test_json_крамниця_йде_з_урваної_сторінки_мовою_рецепта(self):
         """Обрив на другій сторінці: наступний запуск першої не питає; речі без JSON питає про їхню сторінку."""
         перша, друга, третя = ЗАПИСАНЕ["nyni"]
