@@ -692,10 +692,13 @@ _ВІДЛУННЯ = {
 }
 
 
-def _відлуння_її_барв(межа, картка, ситуація, записи, носії):
-    """Замість задуму палітри й його загальних причин — здійснене: річ-носій (акценту чи основи), чия барва справді
-    повторює її очі; волосся й метал — лише коли їх називала причина плану. Збігу нема — картка мовчить. Повертає ід
-    речей, про чиї очі картка вже каже."""
+def _відлуння_її_барв(межа, картка, ситуація, записи, основа, акцент):
+    """Замість задуму палітри й його загальних причин — здійснене: річ-носій (`акценту` чи `основи`), чия барва справді
+    повторює її риси; волосся й метал — лише коли їх називала причина плану. Риси видно поруч із річчю біля обличчя, тож
+    про штани чи сумку картка мовчить (R-COL-17). Очі повторює акцент, нейтральна основа — волосся (K-ECHO-01): бура
+    основа темноволосої кароокої про очі не каже. Повертає ід речей, про чиї очі картка вже каже."""
+    from місце_речі import ФАКТИ_СЛОТА
+
     план = ситуація.план_палітри or {}
     причини = {з["code"] for з in (план.get("повідомлення") or {}).get("statements", ())}
     особа = план.get("особа") or {}
@@ -710,9 +713,11 @@ def _відлуння_її_барв(межа, картка, ситуація, з
     про_очі = set()
     for р in картка.речі:
         ід, запис = р.get("ід"), (записи or {}).get(р["н"])
-        if ід not in носії or запис is None:
+        if ід not in основа | акцент or запис is None:
             continue
-        for код, риса in риси:
+        for код, риса in риси if ФАКТИ_СЛОТА["біля_обличчя"].get(р["слот"]) != 0 else ():
+            if код == _ВІДЛУННЯ_ОЧЕЙ and ід not in акцент and її.get("hair") and повторює(запис, її["hair"]):
+                continue
             if риса and повторює(запис, риса):
                 межа.знахідка(код, _ВІДЛУННЯ[код], (ід,))
                 if код == _ВІДЛУННЯ_ОЧЕЙ:
@@ -835,8 +840,8 @@ def межа_картки(картка, ситуація, *, записи=None, 
         речі_акценту = [р for р in картка.речі if р.get("ід") and (р["н"], р["ід"]) in акцент]
         if речі_акценту:
             межа.факт(НОСІЇ_АКЦЕНТУ, предмети=[номери[р["н"]] for р in речі_акценту])
-        носії = {*(вирок.get("носії_основи") or ()), *(р["ід"] for р in речі_акценту)}
-        про_очі = _відлуння_її_барв(межа, картка, ситуація, записи, носії)
+        про_очі = _відлуння_її_барв(межа, картка, ситуація, записи, set(вирок.get("носії_основи") or ()),
+                                    {р["ід"] for р in речі_акценту})
     її_вибір, чого_нема = None, []
     for з in картка.заяви_картки:
         # знахідка суду — лише її словами (`картка.СЛОВА_ЗНАХІДОК`); без них у картку не йде (Е2-текст-жінці, п.13)
@@ -2280,11 +2285,15 @@ def запит_розмови(ситуація, репліки, *, модель=
             "item its id; for her question about it request judge_item with her_things; to put it into a look she sees request change_look "
             "with her_thing, and nothing of it in named_items (her cardigan, blazer or vest goes instead of the one the look already "
             "has: replace with that item; else add); reply only says that you are trying it on in that look. If several "
-            "fit her words, ask which. When she says that one of them does not fit her, how worn it is or that "
+            "fit her words, ask which. The name of a thing with cases true is the sign with the case the sentence needs, in "
+            "English: {f<its number>:accusative} (nominative, genitive, dative, accusative, instrumental or locative); it "
+            "stands in small letters. When she says that one of them does not fit her, how worn it is or that "
             "it is of another colour, material or kind than the app has, request "
             "mark_her_thing, even if she only mentions it: it is about the thing and not about the day, so nothing of it in "
             "refusals, wishes, named_items or facts. After a correction reply says that from now on you take the thing as she "
-            "said. reply says that a thing that does not fit no longer goes into looks, and "
+            "said. A thing she no longer has (gave away, sold, threw out) stays in the app until she takes it out herself: "
+            "record it in story about other, never offer it, and say in reply that «Прибрати з гардероба» on its tile in the "
+            "wardrobe takes it out. reply says that a thing that does not fit no longer goes into looks, and "
             "when it stands in a look on her screen, offers to put another there. A thing with fit no does not go into looks: "
             "never offer it, and when she asks for it, say it is marked as not fitting her and ask whether it fits now.")
         if any("unfit_for_weather" in р for р in переліки["her_things"]):
