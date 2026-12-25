@@ -58,6 +58,15 @@ class Словник(unittest.TestCase):
                              "чорний, усюди, крім: взуття")
         self.assertEqual(слова_умов.умова({"place": ["shoes"], "colours.family": ["black"]}), "взуття, чорний")
 
+    def test_місце_не_стоїть_поруч_зі_словом_що_його_називає(self):
+        підбори = [код for код in слова("shoe.heel") if код not in ("none", "even platform")]
+        for умови, картка in (({"place": ["shoes"], "shoe.heel": підбори}, "підбори"),
+                              ({"place": ["bottom"], "kind": ["skirt"]}, "спідниця"),
+                              ({"place": ["shoes"], "shoe.heel": підбори, "colours.family": ["black"]},
+                               "взуття, підбори, чорний"),
+                              ({"place": ["bag"], "bag.size": ["tiny"]}, "сумка, розмір: крихітна")):
+            self.assertEqual(слова_умов.умова(умови), картка)
+
     def test_обсяг_усієї_речі_одним_словом(self):
         for код in слова("fit.top"):
             картка = слова_умов.умова({"kind": ["skirt"], **{зона: [код] for зона in ЗОНИ_ОБСЯГУ}})
