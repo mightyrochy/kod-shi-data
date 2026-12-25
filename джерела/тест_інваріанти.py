@@ -2824,11 +2824,12 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
         іди = [f"{ф}·{н}" for н, ф in enumerate(кадри, 1)]
         self.assertEqual([р["ід"] for р in речі], іди)
         self.assertEqual([р["слот"] for р in речі], ["низ"] * 5)  # місце каже запис
-        # речення про мірки модель розмови бере з правил результату інструмента — одне
-        порада_мірок = "Перед покупкою звір свої мірки з таблицею розмірів крамниці."
+        # про розмір каже одне правило: стилістка пише про нього своїми словами, а не дослівним реченням під будь-якою річчю
+        порада_мірок = "which of her measurements decide the size"
         with open(os.path.join(ТУТ, "ядро", "дані", "запити.json"), encoding="utf-8") as ф:
             правила = json.load(ф)["розмова"]["tool_result"]
         self.assertEqual(" ".join(правила).count(порада_мірок), 1)
+        self.assertNotIn("звір свої мірки", " ".join(правила))
         for мірки in self._ТІЛА:
             with (self.subTest(зріст=мірки["зріст"]),
                   patch.object(суд, "судити_річ", wraps=суд.судити_річ) as судити):
