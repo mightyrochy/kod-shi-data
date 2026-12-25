@@ -160,7 +160,7 @@ class ВкластиЗаписиТест(unittest.TestCase):
             збірка.write_text("", encoding="utf-8")
             індекс_пошуку.build(збірка, вихід)
             рядки = json.loads(gzip.decompress(вихід.read_bytes()))["rows"]
-        self.assertEqual(sorted((р[0], len(р[9])) for р in рядки), [("без-фото", 0), ("сукня", 1)])
+        self.assertEqual(sorted((р[0], len(р[9]), р[14]) for р in рядки), [("без-фото", 0, False), ("сукня", 1, True)])
 
     def test_пошук_каталогу_не_бере_вгаданої_родини_тканини(self):
         import індекс_пошуку
