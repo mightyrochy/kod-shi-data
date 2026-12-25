@@ -522,6 +522,7 @@
   document.addEventListener('change',async ev=>{
     const input=ev.target;if(!input.matches('#rack-own-form [name=image],#rack-shop-form [name=image]'))return;
     const box=input.form.querySelector('.rack-sampler'),file=input.files[0];box.hidden=true;
+    input.closest('label').querySelector('.rack-file').textContent=file?'Обрати інше фото':'Обрати фото';
     if(!file)return;
     if(!file.type.startsWith('image/')||file.size>18*1024*1024){
       formError(input,'Обери зображення до 18 МБ.');return;
