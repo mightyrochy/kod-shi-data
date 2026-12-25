@@ -2934,7 +2934,7 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
                 self.assertEqual(len(дані["items"]), len(очікувані))
                 self.assertTrue(all(р["findings"] or р["supports"] or р["missing"] for р in дані["items"]))
                 self.assertEqual(дані["search"]["result"], "catalogue_variants_found")
-                self.assertEqual(дані["search"]["count"], len(очікувані))
+                self.assertEqual((дані["search"]["count"], дані["search"]["beyond_cards"]), (len(очікувані), 0))
                 # решта спідниць — рядком на вибір моделі, і кожна каже, чого в ній не так
                 self.assertEqual(len(дані["closest"]), len(каталог) - len(очікувані))
                 self.assertTrue(all(р.get("differs") or р.get("not_stated") for р in дані["closest"]))

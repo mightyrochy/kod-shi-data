@@ -395,7 +395,7 @@ def пошук(вхід, каталог):
     результат["покупка"]["search"] = {
         "result": ("catalogue_variants_found" if точні else "catalogue_closest_found" if найближчі
                    else "catalogue_has_none"),
-        "asked": опис, "count": len(точні), "of_kind": лічба["of_kind"]}
+        "asked": опис, "count": len(точні), "beyond_cards": len(решта), "of_kind": лічба["of_kind"]}
     if найближчі:
         результат["покупка"]["closest"] = найближчі
     return результат
