@@ -543,7 +543,8 @@ class _Складання:
         змінене = (self.вона.особа["hair"]).get("re_measure")
         нейтралі = [к for к in self.блоки if кс.нейтраль_коду(к).роль == "так" and к != self.помада]
         проти = False
-        сірі = [к for к in _СІРІ if к in нейтралі]
+        # K-TIME-01: сивина м'якша за чорне, хоч яке темне решта волосся.
+        сірі = [к for к in _СІРІ if к in нейтралі and not (змінене == "grey" and к == "black")]
         друга = min(сірі, key=lambda к: abs(_L(к) - в.L), default=None)
         ближча = min(нейтралі, key=lambda к: de00(в.lab, _lab(к)), default=None) if в.lab and not self.вона.без_бурого else None
         if змінене != "grey" and not self.вона.без_бурого and (self.вона.підтон == "warm" or not self.вона.волосся_без_тепла):

@@ -340,6 +340,8 @@ class ЗаЇїЗоною(unittest.TestCase):
                 ("collar type fur | removable none", НЕ), ("collar type fur | removable fur trim", None),
                 ("collar type none | removable none\nd fur at cuff, at once: хутро на манжетах", None),
                 ("collar type lapels | removable ? | adds width shoulders | sleeve volume wide", НЕ),
+                ("collar type lapels | removable ? | adds width shoulders / bust | sleeve volume wide", НЕ),
+                ("collar type lapels | removable ? | adds width shoulders / nowhere | sleeve volume wide", None),
                 ("collar type lapels | adds width shoulders\nd epaulettes at shoulders, at once: погони", НЕ),
                 # Т9-5: хитку відповідь про ширину більше ніщо не підтверджує
                 ("collar type lapels | removable ? | adds width shoulders | sleeve volume straight", МОВЧИТЬ),

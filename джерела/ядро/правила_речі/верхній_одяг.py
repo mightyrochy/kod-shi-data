@@ -275,7 +275,9 @@ def _ширина_вгорі(річ):
         return None
     if хутро:
         return "хутро"
-    return _КРІЙ if з["adds width"].є("shoulders") else None
+    # Місць буває кілька: об'ємний пуховик ширший і в плечах, і в грудях. Поруч із «ніде» — запис не певен.
+    місця = з["adds width"].слова
+    return _КРІЙ if "shoulders" in місця and "nowhere" not in місця else None
 
 
 def _крій_видно(річ):
