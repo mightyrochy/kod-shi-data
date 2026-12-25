@@ -59,12 +59,13 @@ class НосінняВМороз(TestCase):
 
 
 class КрайНаЗоніУХолод(TestCase):
-    """K-OUT-01 над K-FIT-03 (#7075): край теплого пальта на стегнах — не вада, а довжина заради тепла, і картка це каже."""
+    """K-OUT-01 над K-FIT-03 (#7075, #7326): край теплого довгого пальта на литках — не вада, а довжина заради тепла, і картка
+    це каже. Куртка до стегон довжиною не гріє: про її край на стегнах каже K-FIT-03, як завжди."""
 
     @staticmethod
-    def _заяви(смуга, зони=("hips",), вдягнено=None, носіння=(), гріє="well"):
+    def _заяви(смуга, зони=("legs",), вдягнено=None, носіння=(), гріє="well", край="widest calf"):
         пальто = _одяг("п", "верхній_шар", рядки=(
-            f"kind coat | warms {гріє} | sleeve wrist | hem widest hips | closure front single-breasted"))
+            f"kind coat | warms {гріє} | sleeve wrist | hem {край} | closure front single-breasted"))
         штани = _одяг("ш", "низ", рядки="kind trousers | warms well | hem ankle")
         день = Ситуація(1, {"смуга_погоди": Факт(смуга, "форма"), "мета_зони": Факт(зони, "форма")})
         носіння = (*носіння, *({"item": н, **в} for н, в in (вдягнено or {}).items()))
@@ -76,15 +77,22 @@ class КрайНаЗоніУХолод(TestCase):
             with self.subTest(смуга):
                 заяви = self._заяви(смуга, вдягнено=ВИДНО)
                 факти, слова = заяви["outer_length_state_chosen_for_warmth"]
-                self.assertEqual(факти, {"weather_band": смуга, "hem_on_goal_zones": ["hips"]})
+                self.assertEqual(факти, {"weather_band": смуга, "hem_on_goal_zones": ["legs"]})
                 self.assertIn("заради тепла", слова)
-                self.assertIn("стегна", слова)
+                self.assertIn("литки", слова)
                 self.assertNotIn("outfit_visible_hem_at_widest_point", заяви)
+
+    def test_довжина_до_стегон_тепла_не_виправдовує(self):
+        for смуга in ("cold", "frost", "deep_frost"):
+            with self.subTest(смуга):
+                заяви = self._заяви(смуга, ("hips",), вдягнено=ВИДНО, край="widest hips")
+                self.assertNotIn("outer_length_state_chosen_for_warmth", заяви)
+                self.assertEqual(заяви["outfit_visible_hem_at_widest_point"][0], {"zones": ["hips"]})
 
     def test_розстібнутий_шар_каже_обидва(self):
         _, слова = self._заяви("frost", носіння=({"item": 1, "unbuttoned": "yes"},))["outer_length_state_chosen_for_warmth"]
         self.assertIn("розстібнутий", слова)
-        self.assertIn("стегна", слова)
+        self.assertIn("литки", слова)
 
     def test_без_холоду_тепла_чи_зони_як_було(self):
         for смуга, гріє in (("mild", "well"), ("cold", "slightly")):
