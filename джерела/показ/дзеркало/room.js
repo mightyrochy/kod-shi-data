@@ -214,7 +214,6 @@
       return;
     }
     const mode=режимЕкрана()||'сценарій';document.documentElement.dataset.room=mode;
-    const extra=extraKey();
     if(screenProfile!==undefined&&screenProfile!==activeProfile()){
       close();closeExtras();setDrawer(false);say('');
       node('mirror-sheet-content').replaceChildren();
@@ -225,6 +224,7 @@
     screenProfile=activeProfile();
     if(pageMode&&pageMode!==mode){closeExtras();setDrawer(false);say('');work.scrollTop=0;}
     pageMode=mode;
+    const extra=extraKey();   // після закриття вище: інакше новий режим малюється за вже закритим екраном — порожнім
     const feedback=node('pair-feedback'),inCase=mode==='сценарій',review=mode==='оцінка'&&!extra;
     updateSend(inCase);placeNoteEdits();node('чат-ввід').hidden=false;
     node('pair-review-chat').hidden=!review;

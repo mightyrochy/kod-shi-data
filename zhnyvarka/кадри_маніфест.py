@@ -14,7 +14,7 @@ sha256, dHash, aHash, байти, дата]} у `каталог_маніфест
     (мініатюри її фото в чужих галереях: «схожі товари»), її власні адреси лишаються, службовими стають мініатюри;
   · мініатюра (`мініатюра`) — плитка зі списку чи з блоку «схоже», часто чужої речі: геть із галереї. Річ із самих
     плиток лишається без фото, доки жнива не прочитають її сторінку;
-  · 404 — адреса застаріла (23 з 23 вибіркових лишаються 404 з хмари при живій сторінці, рядок 6359): геть із галереї;
+  · 404, 410 і «прибрано» (`перемір`) — кадру в крамниці вже нема: геть із галереї;
   · кадр, що не завантажився з іншої причини (403, тайм-аут, мережа), лишається як є: недоступний із хмари ≠ мертвий.
 Правила адреси (`фід_розбір._фото_придатне`, `чисті_фото`) тут не дублюються: вони працюють далі, на фіді.
 
@@ -55,6 +55,8 @@ import urllib.error, urllib.parse, urllib.request                               
 ТАЙМАУТ, СТЕЛЯ_БАЙТІВ = 25, 25_000_000
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/131.0.0.0 Safari/537.36")
+ЗАГОЛОВКИ = {"User-Agent": UA, "Accept": "image/avif,image/webp,image/*,*/*;q=0.8"}
+ПРИБРАНО = "прибрано"                  # статус кадру, якого крамниця вже не має, хоч відповіла не 404
 ПІДПИСИ = ((b"\xff\xd8\xff", "jpeg"), (b"\x89PNG\r\n\x1a\n", "png"), (b"GIF87a", "gif"), (b"GIF89a", "gif"),
            (b"II*\x00", "tiff"), (b"MM\x00*", "tiff"), (b"BM", "bmp"))
 
@@ -166,7 +168,7 @@ def зняти(адреса):
     дата = datetime.date.today().isoformat()
     ч = urllib.parse.urlsplit(адреса)
     url = ч._replace(path=urllib.parse.quote(ч.path, safe="/%~:@!$&'()*+,;=")).geturl()
-    запит = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "image/avif,image/webp,image/*,*/*;q=0.8"})
+    запит = urllib.request.Request(url, headers=ЗАГОЛОВКИ)
     try:
         with urllib.request.urlopen(запит, timeout=ТАЙМАУТ) as в:
             статус, тіло = в.status, в.read(СТЕЛЯ_БАЙТІВ + 1)
@@ -202,17 +204,42 @@ def хост(адреса):
     return urllib.parse.urlsplit(адреса).netloc.lower()
 
 
-def зникла(адреса):
-    """Чи крамниця відповідає на адресу кадру 404 — лише заголовки, самого кадру не завантажує."""
+def _заголовки(адреса):
+    """Відповідь на адресу кадру без самого кадру → (код, тип); обрив чи тайм-аут — код None."""
     ч = urllib.parse.urlsplit(адреса)
     url = ч._replace(path=urllib.parse.quote(ч.path, safe="/%~:@!$&'()*+,;=")).geturl()
     try:
-        urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}, method="HEAD"), timeout=ТАЙМАУТ).close()
+        with urllib.request.urlopen(urllib.request.Request(url, headers=ЗАГОЛОВКИ, method="HEAD"), timeout=ТАЙМАУТ) as в:
+            return в.status, в.headers.get("Content-Type") or ""
     except urllib.error.HTTPError as п:
-        return п.code == 404
-    except Exception:                                       # noqa: BLE001 — мережа чи тайм-аут: не доказ
-        return False
-    return False
+        return п.code, ""
+    except Exception:                                       # noqa: BLE001 — мережа чи тайм-аут: про кадр нічого не каже
+        return None, ""
+
+
+def _мовчить(код):
+    """Відповідь не про кадр: крамниця просить не частити (429), лежить (5xx) або зв'язок обірвався."""
+    return not isinstance(код, int) or код == 429 or код >= 500
+
+
+def стан_кадру(адреса):
+    """Чи на місці виміряний раніше кадр: «є», «мовчить» або «інше» — тоді його міряють наново."""
+    код, тип = _заголовки(адреса)
+    if _мовчить(код):
+        return "мовчить"
+    return "інше" if код != 200 or тип and not тип.startswith("image/") else "є"   # brenda.ua типу живого кадру не називає
+
+
+def перемір(адреса):
+    """(новий запис, чи кадру більше нема). Нема його не лише за 404: крамниці віддають на прибраний кадр 403 чи свою
+    сторінку (maryline, brenda, likeangel, 12.2026)."""
+    тепер = зняти(адреса)
+    return тепер, not _мовчить(тепер[0]) and not придатний(тепер)
+
+
+def мертвий(е):
+    """Запис маніфесту, за яким кадру в крамниці більше нема."""
+    return bool(е) and е[0] in (404, 410, ПРИБРАНО)
 
 
 def за_хостами(адреси, дія, секунд=float("inf")):
@@ -438,7 +465,7 @@ def рішення(записи, кадри):
         л["повторів адреси"] += len(з["кадри"]) - len(галерея)
         л["службових"] += sum(а in сл for а in галерея)
         л["записів зі службовим"] += any(а in сл for а in галерея)
-        мертві = [а for а in галерея if а not in сл and (кадри.get(а) or [0])[0] == 404]
+        мертві = [а for а in галерея if а not in сл and мертвий(кадри.get(а))]
         л["404"] += len(мертві)
         малі = [а for а in галерея if а not in сл and мініатюра(кадри.get(а))]
         л["мініатюр"] += len(малі)

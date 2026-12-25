@@ -1371,6 +1371,11 @@ async function звіритиДіїРечей(){
     let підБлузу=false, підСукню=false;
     await сказати("Під що можна зібрати?",л=>{ підБлузу=!!дляБлузи("Зібрати образ під")(л); підСукню=л.some(д=>д.name.includes("Зібрати")&&д.name.includes("Сукня")); });
     тест("Під мою річ: образ у стилістки просимо і під свою річ, і під куплену в крамниці",підСукню&&підБлузу,[підБлузу,підСукню]);
+    /* збір, розпочатий із розмови на цьому екрані, міняє режим сам: екран має стати «Збираю образи», а не порожнім */
+    w.eval("режим('очікування')"); await new Promise(р=>setTimeout(р,0));
+    const почався=[w.document.querySelector("#mirror-heading h1")?.textContent,w.document.getElementById("mirror-native").hidden,R.currentExtra()];
+    тест("Збір із «Під мою річ» показує хід роботи, а не порожню сторінку",JSON.stringify(почався)==='["Збираю образи",false,""]',почався);
+    w.eval("режим('сценарій')"); await new Promise(р=>setTimeout(р,0));
     for(const раз of ["перший","другий"]){
       await R.openScreen("compose");
       await сказати("Додай у "+раз+" з гардероба",л=>л.find(д=>д.name.startsWith("Додати")&&д.name.includes("Варіант "+(раз==="перший"?1:2))&&д.name.includes("з гардероба")));
