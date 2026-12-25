@@ -7,7 +7,6 @@
 блоку губ або сусіднього блоку того самого тону, коли запис зве річ барвою, якою звуть і ці губи (вишнева сукня до вишневих).
 Видимі великі частини; непевна видимість чи невідомий колір — «не знаю».
 """
-import re
 from functools import lru_cache
 
 from реєстр_константи import C
@@ -26,21 +25,20 @@ from .. import видимі_частини
 # Назви барв, якими звуть і губи, і речі, а словник слів її кольору (`слово_кольору.блоки_коду`) їх не має.
 _ЩЕ_НАЗВИ = {
     "wine": ("deep_red", "very_deep_red", "dark_red", "deep_purplish_red", "very_deep_purplish_red", "dark_purplish_red"),
-    "true red": ("vivid_red", "strong_red"),
+    "true_red": ("vivid_red", "strong_red"),
 }
 
 
 @lru_cache(maxsize=None)
 def _назви_губ(блок):
-    """Як запис зве барву, коли вона цього блоку: слова, вужчі за родину («cherry», а не «red»)."""
+    """Коди слів, якими запис зве барву цього блоку: вужчі за родину («cherry», а не «red»)."""
     from словник_кольору import СЛОВО
 
     from ..клітинка_кольору import РОДИНИ
     from ..слово_кольору import блоки_коду
 
-    назви = {код.replace("_", " "): блоки_коду(код) for код in СЛОВО if код not in РОДИНИ} | _ЩЕ_НАЗВИ
-    слова = "|".join(sorted(назва for назва, блоки in назви.items() if блок in блоки))
-    return re.compile(rf"\b(?:{слова})\b") if слова else None
+    назви = {код: блоки_коду(код) for код in СЛОВО if код not in РОДИНИ} | _ЩЕ_НАЗВИ
+    return frozenset(код for код, блоки in назви.items() if блок in блоки)
 
 
 @lru_cache(maxsize=None)
@@ -56,9 +54,10 @@ def _сусідні(блок):
 
 def _та_сама_назва(барва, блок):
     """Чи барва без виміру — сусідній блок губ, а запис зве її так, як звуть ці губи."""
-    назви = _назви_губ(блок)
-    return (барва.lab is None and барва.рядок is not None and назви is not None
-            and назви.search((барва.рядок.назва or "").lower()) is not None and not _сусідні(блок).isdisjoint(барва.коди))
+    from читання_запису import названі
+
+    return (барва.lab is None and барва.рядок is not None and not _сусідні(блок).isdisjoint(барва.коди)
+            and bool(названі(барва.рядок.назва or "", _назви_губ(блок))))
 
 
 def _збіг(частина, губи, блок):
