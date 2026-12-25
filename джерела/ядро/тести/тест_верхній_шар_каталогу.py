@@ -93,6 +93,21 @@ class ПравилаРечі(TestCase):
             with self.subTest(решта=решта):
                 self.assertEqual(self._у_складі("K-OUT-30", "пальто", *решта) is not None, каже)
 
+    def test_середній_светр_теж_шар_під_тісним_пальтом(self):
+        """K-OUT-30: під пальтом, що облягає, пряме чи грубого светра не вміщає, міряти треба й поверх середнього светра."""
+        светр = "place top | kind sweater | thickness medium | fit top straight"
+        for крій, під, каже in (
+                ("fit top fitted", светр, True), ("fit top straight", светр, True),
+                ("fit top loose | fits under thin top", светр, True), ("fit top loose | fits under chunky sweater", светр, False),
+                ("fit top loose", светр, False), ("fit top straight / loose", светр, False), ("fit top ?", светр, False),
+                ("fit top straight", светр.replace("sweater", "hoodie"), True),
+                ("fit top straight", светр.replace("medium", "thin / medium"), False),
+                ("fit top straight", светр.replace("sweater", "shirt"), False)):
+            with self.subTest(крій=крій, під=під):
+                речі = [_р("п", f"place outer layer | kind coat | {крій}"), _р("в", під)]
+                заяви = знання._заяви_дня({"п": 1, "в": 2}, речі, _день("frost"))
+                self.assertEqual("K-OUT-30" in {код for код, *_ in заяви}, каже)
+
     def test_зимове_міряють_поверх_шарів_і_за_звичайної_посадки(self):
         """K-OUT-30: корпус виймає лише оголошений оверсайз і те, що тягнеться."""
         for назва in ("пальто", "вузьке пальто", "пуховик"):

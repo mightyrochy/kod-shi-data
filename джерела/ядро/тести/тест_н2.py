@@ -1870,6 +1870,19 @@ class СудОднієїРечі(TestCase):
                          [("outerwear_not_warm", "репліка")])
         self.assertFalse(суд.потребує_ремонту(вирок))
 
+    def test_шар_під_теплим_пальтом_сам_не_замалий(self):
+        """Кардиган під пальтом, що день тримає, залегким не звемо: тепло несе образ. Без такого пальта — звемо."""
+        def легкі(*записи):
+            речі = {ід: replace(річ.читати(_запис(ід, "верхній_шар", запис=збережений(з))), чия="моя") for ід, з in записи}
+            заяви = суд.судити_фото(речі, ситуації.ситуація("с8"), {}).заяви
+            return [ід for з in заяви if з.код == "outerwear_not_warm" for ід in з.речі]
+
+        кардиган = ("knit", "place outer layer | kind cardigan | warms slightly")
+        пальто = "place outer layer | kind coat | closure front single-breasted | warms "
+        self.assertEqual(легкі(кардиган), ["knit"])
+        self.assertEqual(легкі(кардиган, ("coat", пальто + "strongly")), [])
+        self.assertEqual(легкі(кардиган, ("coat", пальто + "slightly")), ["knit", "coat"])
+
     def test_збої(self):
         """Інша версія дня — застарілий суд; виняток емітента — «суд не відбувся» з річчю в полі."""
         пальто = річ.читати(self.рядки[1])
@@ -1970,12 +1983,14 @@ class КласРемонту(TestCase):
                 запис, = запит._заяви(окремо, {}, опис=True)[0]
                 self.assertIsNone(запис["repair"])
                 self.assertEqual(запис["advice"], [порада])
-                # Порада, яку справджує лише примірка, складу не питає: ремонт її не дістає, є в картки слова чи нема.
-                на_примірку = порада in ("layer_test_over_real_layers", "raise_and_cross_arms_when_trying")
-                self.assertEqual(суд.відповідають_складом(з), not на_примірку)
+                # Порада, яку справджує лише примірка, і порада, як носити складене, складу не питають: ремонт і вибір їх
+                # не дістають, є в картки слова чи нема.
+                лише_картці = (порада in ("layer_test_over_real_layers", "raise_and_cross_arms_when_trying")
+                               or причина == "oversize_lets_wind_in")
+                self.assertEqual(суд.відповідають_складом(з), not лише_картці)
                 for слова in ("є слова", None):
                     with patch.object(запит, "слова_знахідки", return_value=слова):
-                        self.assertEqual(len(запит._заяви(окремо, {})[0]), 0 if на_примірку else 1)
+                        self.assertEqual(len(запит._заяви(окремо, {})[0]), 0 if лише_картці else 1)
 
     def test_опису_складеного_в_ремонті_нема(self):
         """Рішення #6704: числа про складений образ стилістка в ремонті й виборі не читає — вибір ішов туди, де рядків
