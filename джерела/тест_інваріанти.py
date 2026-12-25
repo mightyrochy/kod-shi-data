@@ -790,7 +790,7 @@ class Розмова_ДіяНаОбраз(unittest.TestCase):
             кінець = в if в["кінець"] else відповідь(в, текст)
             with self.subTest(дія=дія):
                 self.assertEqual(кінець["збій"] and кінець["збій"]["поле"][:len("app_action")], вада)
-                self.assertEqual(кінець["ситуація"]["версія"], 2)
+                self.assertEqual(кінець["ситуація"]["версія"], 1)  # у дні нічого не записано
                 self.assertEqual(кінець["відповідь"], {"reply": "Почула.", "need": "none"})
 
         дія = {"intent": "requested", "quote": "збережи сценарій", "tool": {"name": "save_scenario"}}
