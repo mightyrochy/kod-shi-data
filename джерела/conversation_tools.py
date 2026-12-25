@@ -211,15 +211,14 @@ _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
         "вхід": {"type": "object", "additionalProperties": False,
                  "properties": {**ПАРАМЕТРИ_ПОШУКУ,
                                 "goes_with": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
-                                              "description": "ids of the thing or things she wants something for, when she asks "
-                                                             "what to buy or take to go with them; the app then compares every "
-                                                             "item with them; record is only what she asks for, left out "
-                                                             "when she names no kind"},
+                                              "description": "ids of what she has or sees and wants something to go with; the "
+                                                             "app compares every item with it; record is only what she asks "
+                                                             "for, left out when she names no kind"},
                                 "goes_with_photos": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
-                                                     "description": "the same, ids of her photos of that thing"},
-                                "goes_with_item": {**_РІЧ_З_ЇЇ_СЛІВ,
-                                                   "description": "the same, a thing she only names in words and that is in no list, "
-                                                                  "written like a named item"},
+                                                     "description": "the same, ids of her photos of it"},
+                                "goes_with_item": {**_РІЧ_З_ЇЇ_СЛІВ, "properties": {
+                                    к: _РІЧ_З_ЇЇ_СЛІВ["properties"][к] for к in ("record", "words")},
+                                                   "description": "the same, a thing in no list, only in her words"},
                                 "like": {"type": "string", "minLength": 1,
                                          "description": "id of the item she sees or has, when she wants one like it or the same but "
                                                         "different in something (cheaper, longer, in red): the app takes its look from "

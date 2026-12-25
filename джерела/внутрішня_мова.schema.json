@@ -6369,7 +6369,7 @@
             "type": "string",
             "minLength": 1
            },
-           "description": "ids of the thing or things she wants something for, when she asks what to buy or take to go with them; the app then compares every item with them; record is only what she asks for, left out when she names no kind"
+           "description": "ids of what she has or sees and wants something to go with; the app compares every item with it; record is only what she asks for, left out when she names no kind"
           },
           "goes_with_photos": {
            "type": "array",
@@ -6378,47 +6378,13 @@
             "type": "string",
             "minLength": 1
            },
-           "description": "the same, ids of her photos of that thing"
+           "description": "the same, ids of her photos of it"
           },
           "goes_with_item": {
            "type": "object",
            "properties": {
             "record": {
              "type": "object"
-            },
-            "name_words": {
-             "type": "array",
-             "items": {
-              "type": "integer",
-              "minimum": 1
-             },
-             "minItems": 1,
-             "description": "Numbers of her words this comes from"
-            },
-            "call_words": {
-             "type": "array",
-             "items": {
-              "type": "integer",
-              "minimum": 1
-             },
-             "minItems": 1,
-             "description": "Numbers of her words this comes from"
-            },
-            "shop_words": {
-             "type": "array",
-             "items": {
-              "type": "integer",
-              "minimum": 1
-             },
-             "minItems": 1,
-             "description": "Numbers of her words this comes from"
-            },
-            "hers": {
-             "type": "string",
-             "enum": [
-              "yes",
-              "no"
-             ]
             },
             "words": {
              "type": "array",
@@ -6434,7 +6400,7 @@
             "words"
            ],
            "additionalProperties": false,
-           "description": "the same, a thing she only names in words and that is in no list, written like a named item"
+           "description": "the same, a thing in no list, only in her words"
           },
           "like": {
            "type": "string",
