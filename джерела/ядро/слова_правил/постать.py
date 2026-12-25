@@ -119,7 +119,8 @@ def _об_ємна_пара(д, речі):
     Слово("K-SIL-10",
           _спідниці, _є(("низ", "сукня"), _мапа_спідниць), (СКЛАДАННЯ, РЕМОНТ), з_речей=True),
     Слово("K-LEN-01",
-          lambda д: f"Hems sit {'lower' if проти_моделі(д.профіль) < 0 else 'higher'} on her than on models.",
+          lambda д: f"Hems are recorded as on the model; on her they sit {'lower' if проти_моделі(д.профіль) < 0 else 'higher'}: "
+                    "choose lengths by a row's note on where the hem falls on her.",
           усі(lambda д, _речі: bool(проти_моделі(д.профіль)), _є(МІСЦЯ_КРАЮ, lambda запис: запис["hem"].знаємо)),
           (СКЛАДАННЯ,)),
     Слово("K-SIL-09",
