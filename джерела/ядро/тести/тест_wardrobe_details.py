@@ -65,6 +65,14 @@ class WardrobeDetails(unittest.TestCase):
         item, = knowledge.закріплені_речі(Scenario(1, {"названі_речі": (statement,)}))
         self.assertEqual(knowledge.опис_закріпленої(item)["record"], statement.запис)
 
+    def test_her_item_is_not_named_in_the_case_of_her_sentence(self):
+        for kinds, colour, name in ((("flat ankle boots", "chelsea boots"), ("black",), "чорні черевики"),
+                                    (("flat ankle boots",), ("black",), "черевики")):
+            statement = Named("моїми чорними черевиками", як_назвала="моїми чорними черевиками", її_річ=True,
+                              запис={"kind": kinds, "colours.plain name": colour})
+            item, = knowledge.закріплені_речі(Scenario(1, {"названі_речі": (statement,)}))
+            self.assertEqual(item.назва, name)
+
     def test_bare_agreement_preserves_the_owners_words(self):
         original, item = combine(["pattern what floral"], {"pattern.what": ("floral",)})
         self.assertEqual(item.підпис_її["record"]["pattern.what"], ("floral",))

@@ -104,6 +104,14 @@ class ПошукЗвичноюНазвою(unittest.TestCase):
         self.assertEqual(self.певні({"colour_names": ["beige"], "edge_colour_names": ["cream", "camel"]}, *речі),
                          (["бежева"], ["кремова", "таупова"]))
 
+    def test_річ_яку_картка_назве_іншим_кольором_не_та(self):
+        вагання = [річ("шоколадна", "c base, main, chocolate / burgundy, brown, very dark, muted, warm: dark brown"),
+                   річ("бордова", "c base, main, burgundy / chocolate, red, very dark, muted, warm: burgundy")]
+        self.assertEqual(self.певні({"colour_names": ["burgundy"]}, *вагання), ([], ["бордова"]))
+        self.assertEqual(self.знайти(["burgundy"], *вагання), (["бордова"], ["шоколадна"]))
+        self.assertEqual(self.певні({"colour_names": ["burgundy"], "edge_colour_names": ["chocolate"]}, *вагання),
+                         ([], ["шоколадна", "бордова"]))
+
     def test_річ_у_двох_кольорах_після_цілої_названого(self):
         зебра = "c pattern, main, black, black, very dark: black stripes"
         кант = "c trim, noticeable, black, black, very dark: black piping"
