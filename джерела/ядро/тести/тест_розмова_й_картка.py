@@ -122,7 +122,8 @@ class ЛініяСкладу(unittest.TestCase):
         день = {"about": [н for н, ф in межа.факти.items() if ф.get("field") == "подія"][:1] + ["f1"], "says": "Сукня для роботи."}
         опис = розбір.текст_картки({"текст": json.dumps({"text": [день], "advice": []}, ensure_ascii=False)}, межа, склад, 2)
         self.assertEqual([р["says"] for р in опис.речення["text"]], [день["says"]])
-        з_лінією = розбір.текст_картки({"текст": json.dumps({"text": [день, лінія], "advice": []}, ensure_ascii=False)}, межа, склад, 1)
+        порада = {"about": [межа.адреси_речей["2"]], "says": "Пальто носи розстебнутим."}
+        з_лінією = розбір.текст_картки({"текст": json.dumps({"text": [день, лінія], "advice": [порада]}, ensure_ascii=False)}, межа, склад, 1)
         self.assertEqual([р["says"] for р in з_лінією.речення["text"]], [день["says"], лінія["says"]], "перша відповідь прийнята")
         self.assertFalse(з_лінією.просить_повтору)
 
