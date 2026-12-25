@@ -75,8 +75,8 @@ class КолірГуб(TestCase):
         self.assertFalse(макіяж.мовчить(КОД, _записана("верх", "deep_red")))
 
     def test_без_виміру_вистачає_слова_чий_блок_містить_губи(self):
-        """т6 §3.8: точки фото нема — нема й відстані: середина кількох блоків слова кольору речі не каже. Слова пудрової
-        рожевої означають і `dark_purplish_pink`, а їхня середина від цих губ далі за крок кольору."""
+        """т6 §3.8: без точки фото досить слова. Слова пудрової рожевої означають і `dark_purplish_pink`, а їхня середина від
+        цих губ далі за крок кольору, та ближче за півтора: сама точка слова хибить."""
         губи = Факт({"рівень": "noticeable", "губи": "#d3859e"}, "форма")
         день = під_день.день(Ситуація(1, {"макіяж": губи}))
         верх = _записана("верх", "dark_purplish_pink")
@@ -87,23 +87,28 @@ class КолірГуб(TestCase):
         заяви, _ = макіяж.причини((верх, _записана("низ", "black")), день)
         self.assertEqual([іди for _, _, іди, _ in заяви], [[верх.ід]])
 
-    def test_без_виміру_та_сама_назва_і_сусідній_блок(self):
-        """Вишнева сукня до вишневих губ, хоч запис зве її блоком поруч; інша назва чи далекий блок — ні."""
+    def test_без_виміру_збіг_за_назвою_й_близькою_точкою(self):
+        """Вишнева сукня до вишневих губ, хоч запис зве її блоком поруч; інша назва чи далека точка слова — ні. Слова
+        кольорів — такі, якими каталог зве ці речі."""
         for губи, назва, слова, збіг in (
-                ("#870b31", "deep cherry red", "red, very dark, vivid, cool", True),
-                ("#870b31", "deep plum red", "red, very dark, vivid, cool", False),
+                ("#870b31", "deep cherry red", "red, medium / dark, clear, cool / neutral", True),
+                ("#870b31", "deep plum red", "red, dark, clear, cool / neutral", False),
                 ("#870b31", "bright cherry red", "red, medium, vivid, cool", False),
                 ("#c22138", "bright true red", "red, medium, vivid, warm", True),
-                ("#7b1e2b", "deep wine burgundy", "burgundy, dark, muted, warm", True),
+                ("#7b1e2b", "deep wine burgundy", "red, dark, muted, warm", True),
                 ("#b44873", "rich true red", "red, medium, vivid, cool", False),
                 ("#c0202f", "warm coral red", "red, medium, vivid, warm", False),
-                ("#a3491f", "burnt terracotta orange", "orange, medium, vivid, warm", True),
-                ("#a3491f", "bright tangerine orange", "orange, medium, vivid, warm", False),
-                ("#956570", "dusty rose pink", "pink, medium, muted, cool", True)):
+                ("#cb6d43", "burnt terracotta orange", "orange, medium, clear, warm", True),
+                ("#cb6d43", "bright tangerine orange", "orange, medium, clear, warm", False),
+                ("#956570", "dusty rose pink", "pink, medium, muted, cool", False),
+                ("#6a4532", "cocoa brown", "brown, dark, muted, warm", True),
+                ("#6a4532", "warm camel brown", "brown, medium, muted, warm", False),
+                ("#aa164d", "bright scarlet red", "red, medium, vivid, neutral", False),
+                ("#cfa5b2", "dusty powder pink", "pink, light, muted, cool", True),
+                ("#cfa5b2", "pale powder pink", "pink, very light, muted, warm", False)):
             день = під_день.день(Ситуація(1, {"макіяж": Факт({"рівень": "noticeable", "губи": губи}, "форма")}))
-            звичне = "burgundy" if "burgundy" in назва else "red"
-            верх = річ_запису(f"place top\nc base, main, {звичне}, {слова.replace('burgundy', 'red')}: {назва}", "верх")
-            with self.subTest(назва=назва, коди=барви_запису(верх)[0].коди):
+            верх = річ_запису(f"place top\nc base, main, {слова.split(',')[0]}, {слова}: {назва}", "верх")
+            with self.subTest(губи=губи, назва=назва, коди=барви_запису(верх)[0].коди):
                 заяви, _ = макіяж.причини((верх, _записана("низ", "black")), день)
                 self.assertEqual([іди for _, _, іди, _ in заяви], [[верх.ід]] if збіг else [])
 

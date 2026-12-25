@@ -456,6 +456,12 @@ class СловаБарв(unittest.TestCase):
             with self.subTest(взяті=взяті, у_жалобі=у_жалобі), patch.object(барви, "взяті_кольори", lambda _д, в=взяті: в), \
                     patch.object(барви, "жалоба", lambda _д, _р, ж=у_жалобі: ж):
                 self.assertEqual(барви._барви_пори(день), є, "сіре порою не ведуть, а блідо-блакитна глибшою не є")
+        # Ролі схеми зайняли все слово, а назвати з палітри нема кого: пору однаково сказано, окремо.
+        from ядро.слова_правил import колір_образу
+
+        with patch.object(колір_образу, "НАЙДОВШЕ", 150), patch.object(барви, "_барви_пори", lambda _д: []):
+            self.assertNotIn("this season", _слово(день, "K-COMP-03", верх))
+            self.assertTrue(_слово(день, "K-COND-05", верх).endswith("deeper, warmer colours lead this season."))
         без_пори = _з_палітрою(ТЕМНА, None, схема)
         self.assertNotIn("K-COND-05", _коди(_день(риси=СВІТЛЕ), верх), "палітри не взято")
         self.assertNotIn("this season", _слово(без_пори, "K-COMP-03", верх))
