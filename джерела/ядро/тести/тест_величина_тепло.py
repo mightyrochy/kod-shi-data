@@ -3,6 +3,7 @@
 import unittest
 from dataclasses import replace
 from math import inf
+from unittest.mock import patch
 
 from ядро import величини
 from ядро.величини import тепло as величина
@@ -297,6 +298,15 @@ class ТеплоОбразу(unittest.TestCase):
                   "5": _р("с4", "place dress | kind dress")}
         варіанти = dict(величини.варіанти(речі, _погода("cold"), заміни, сід=3)["outfit_lighter_than_weather"])
         self.assertEqual(варіанти, {"с": ("1",), "т": ("4",)})
+        # Сукню без тепліших меж знято до примірки, і ремонт від цього той самий.
+        з_примірок, приміряти = [], величини._Спільне
+        with patch.object(величини, "_Спільне", side_effect=lambda склад, *решта: (
+                з_примірок.extend(р.ід for р in склад), приміряти(склад, *решта))[1]):
+            величини.варіанти(речі, _погода("cold"), заміни, сід=3)
+        self.assertNotIn("с3", з_примірок)
+        self.assertIn("с2", з_примірок)
+        with patch.object(величина, "марна_заміна", return_value=False):
+            self.assertEqual(варіанти, dict(величини.варіанти(речі, _погода("cold"), заміни, сід=3)["outfit_lighter_than_weather"]))
         важкі = [_кардиган(), _светр(), _штани(), _взуття("ч", "tall boots")]
         self.assertIn("outfit_warmer_than_weather", величини._причини(важкі, _погода("mild"))[0])
         легший = _кардиган("к2", "slightly")
