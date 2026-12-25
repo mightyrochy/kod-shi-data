@@ -72,6 +72,12 @@ class Словник(unittest.TestCase):
             картка = слова_умов.умова({"kind": ["skirt"], **{зона: [код] for зона in ЗОНИ_ОБСЯГУ}})
             self.assertRegex(картка, "^спідниця, (в обтяжку|[^:]+ крою)$", код)
 
+    def test_усі_види_її_слова_на_картці_одним_словом(self):
+        куртки = ["puffer", "parka", "biker jacket", "bomber", "denim jacket", "windbreaker", "jacket", "shirt jacket"]
+        self.assertEqual(слова_умов.умова({"kind": куртки, "material.what": ["leather", "patent leather", "suede"]}),
+                         "куртка, шкіра")
+        self.assertEqual(слова_умов.умова({"kind": ["puffer"]}), "пуховик")
+
     def test_нема_можна_попросити_там_де_порожнє_це_каже(self):
         self.assertIn("none", слова("metal"))
         self.assertEqual(слова("pattern"), ("none", "any"))
@@ -124,6 +130,12 @@ class Прохання(unittest.TestCase):
         self.assertIs(обтисле("place dress | kind dress\nfit top fitted; waist fitted; belly ?; hips fitted"), НЕ_ЗНАЄМО)
         self.assertIs(обтисле("place top | kind top"), НЕ_ЗНАЄМО)
         self.assertIs(обтисле("place bag | kind tote"), НІ)
+
+    def test_широкі_штани_широкі_в_стегнах_хоч_у_поясі_прилягають(self):
+        широкі = {зона: ["loose", "voluminous"] for зона in ЗОНИ_ОБСЯГУ}
+        self.assertIs(звірити(річ("place bottom | kind trousers\nfit waist fitted; belly straight; hips loose"), широкі), ТАК)
+        self.assertIs(звірити(річ("place bottom | kind trousers\nfit waist fitted; belly straight; hips straight"), широкі), НІ)
+        self.assertIs(звірити(річ("place dress | kind dress\nfit top loose; waist fitted; belly loose; hips loose"), широкі), НІ)
 
     def test_рисунок(self):
         гладка = річ("place dress | kind dress | pattern none")
