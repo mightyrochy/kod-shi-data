@@ -123,6 +123,8 @@ class СловаКольоруОбразу(unittest.TestCase):
         акцентні = {р.слот for р in умови.несуть_акцент(день, речі)}
         self.assertIn("верхній_шар", акцентні)
         self.assertIn("(here only outerwear", слово(речі))
+        self.assertIn("accent moderate_green on purpose", слово((_річ("інше", "moderate_green"),)),
+                      "річ без звичного місця слова не валить")
         без_акценту = [р for р in речі if р.слот not in акцентні]
         self.assertNotIn("moderate_green", слово(без_акценту))
         self.assertNotIn("accent", слово(без_акценту))
