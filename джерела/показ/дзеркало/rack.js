@@ -51,7 +51,7 @@
   const cash=p=>p?.без_каталогу===true?'Порада стилістки':typeof p?.price==='number'&&Number.isFinite(p.price)?R.money(p.price):'Ціну не вказано';
   const blank=()=>({version:1,closet:[],saved:[],outfit:{name:'',side:0,sets:[[],[]],id:''},compare:{left:null,right:null,decision:''}});
   const key=p=>'дзеркало:речі:1:'+p;
-  const cache=new Map(),handles=new Map(),products=new Map(),noRecord=new Set();   // noRecord — товари, яких ядро ще не описало
+  const cache=new Map(),handles=new Map(),products=new Map();
   let picker='',query='',offset=0,seq=0,shown=[],total=0,selectedRecord=null,chosenSide=null,actionSeq=0;
   const future=(key,name)=>b('pair-future',name+' · у планах','',key,'studio-text pair-planned');
   const absent=new WeakSet();
@@ -326,7 +326,7 @@
     try{
       const result=await I.shelf({offset:more?offset:0,limit:18,seed:shelfSeed});
       if(ticket!==seq||!div.isConnected)return false;
-      const fresh=result.results.map(p=>slim({...p,catalog:true}));result.results.forEach(p=>{if(p.inEngine===false)noRecord.add(p.id);});fresh.forEach(p=>products.set(p.id,p));shown=more?[...shown,...fresh]:fresh;total=result.total;offset=shown.length;
+      const fresh=result.results.map(p=>slim({...p,catalog:true}));fresh.forEach(p=>products.set(p.id,p));shown=more?[...shown,...fresh]:fresh;total=result.total;offset=shown.length;
       if(!shown.length){div.innerHTML='<p>Каталог порожній.</p>';return;}
       let grid=div.querySelector('.rack-grid');
       if(!more||!grid){div.innerHTML='<p class="rack-count">'+new Intl.NumberFormat('uk-UA').format(total)+' · ціни каталогу</p><div class="rack-grid"></div>';grid=div.querySelector('.rack-grid');}
@@ -374,7 +374,7 @@
     const inCloset=closetItem(d,p);
     const closetValue=inCloset?pieceValue(d,'closet',null,d.closet.indexOf(inCloset)):null;
     // Образ із цією річчю складає стилістка: своя річ іде до неї готовим записом, річ каталогу — ідом.
-    const toAsk=inCloset?.fit!=='no'&&p.без_каталогу!==true&&(catalogId(inCloset||p)&&!noRecord.has(p.id)||!!inCloset&&wardrobeId(inCloset)&&MirrorOwnRecord.known(inCloset));
+    const toAsk=inCloset?.fit!=='no'&&p.без_каталогу!==true&&(catalogId(inCloset||p)||!!inCloset&&wardrobeId(inCloset)&&MirrorOwnRecord.known(inCloset));
     const primary=picker==='left'||picker==='right'?['rack-use','Порівняти']:
       picker==='anchor'?(toAsk?['rack-ask-look','Зібрати образ під цю річ']:[]):['rack-add','Додати до образу'];
     const pending=picker==='set'?replace:null;

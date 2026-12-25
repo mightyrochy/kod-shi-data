@@ -168,7 +168,8 @@ def prepare(offer, native, blocked):
     material=best_material(offer,native)
     harvested=text(params.get("знято"))
     return [identifier,name,slot,слово_виду(native,original_slot),shop,price,swatch,hue,web_url(offer.get("url")),images,
-            tags_for(offer,native,original_slot,material), material, available, harvested, bool(native)]
+            tags_for(offer,native,original_slot,material), material, available, harvested,
+            bool(native) and not native.get("без_показу")]  # `inEngine`: чи бере її добір (`протокол._каталог`)
 
 
 def order_rows(rows):
