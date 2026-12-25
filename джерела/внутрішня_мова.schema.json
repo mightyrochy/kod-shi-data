@@ -6199,6 +6199,14 @@
            "type": "boolean",
            "description": "true when she names a type or a quality that no key of the record says"
           },
+          "without": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "object"
+           },
+           "description": "what the item must not be or have, one entry for each thing she rules out; never list in record all that is left instead"
+          },
           "max_price": {
            "type": "integer",
            "minimum": 1,
@@ -6333,6 +6341,14 @@
            "type": "object",
            "description": "what she asks the new item to be: only the qualities she names that have a key, read against the old item when she compares (warmer than moderately is well and strongly)"
           },
+          "without": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "object"
+           },
+           "description": "what the item must not be or have, one entry for each thing she rules out; never list in record all that is left instead"
+          },
           "max_price": {
            "type": "integer",
            "minimum": 1,
@@ -6388,6 +6404,14 @@
              "record": {
               "type": "object",
               "description": "what she asks the new item to be: only the qualities she names that have a key, read against the old item when she compares (warmer than moderately is well and strongly)"
+             },
+             "without": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+               "type": "object"
+              },
+              "description": "what the item must not be or have, one entry for each thing she rules out; never list in record all that is left instead"
              },
              "max_price": {
               "type": "integer",

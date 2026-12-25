@@ -53,6 +53,13 @@ class ВерсіїКорпусу(unittest.TestCase):
         self.assertLess(max(слива), колір_тон._ФУКСІЯ)
         self.assertLessEqual(колір_тон._ФУКСІЯ, min(фуксія))
 
+    def test_фіолетовій_версій_корпус_не_назвав(self):
+        """Слива й бузкова не теплі й не холодні; волошкова поруч із фіолетовою — холодна синя, фуксія — холодна червона."""
+        for блок in ("deep_reddish_purple", "dark_purple", "light_violet", "vivid_violet"):
+            self.assertEqual(колір_тон.сім_я_і_бік(ВІДТІНКИ[блок]["lab"]), ("violet", None), блок)
+        self.assertEqual((_бік("brilliant_purplish_blue"), _бік("dark_purplish_blue"), _бік("vivid_reddish_purple")),
+                         ("холодна",) * 3)
+
     def test_між_версіями_бік_невідомий_і_річ_не_чужа(self):
         for блок in ("strong_red", "strong_blue"):
             сім_я, _ = колір_тон.сім_я_і_бік(ВІДТІНКИ[блок]["lab"])

@@ -730,13 +730,13 @@ def _відлуння_її_барв(межа, картка, ситуація, з
 
 
 def межа_картки(картка, ситуація, *, записи=None, укладка=(), без_фото=None, профіль_силуету=None, латинка=False,
-                поля=None, обовʼязкові=None):
+                поля=None, обовʼязкові=None, після=0):
     """Нумерує факти готового складу, її ситуації, заяв і свідомих ходів стилістки. `латинка` — текст пише модель
     українською (`мова_картки: uk`): латинська літера в прозі поза знаком — причина повтору; англійський текст ноутбука
     міряє шар перекладу після перекладу. `поля`, `обовʼязкові` — форма відповіді іншого тексту на цій самій межі
     (оцінка її фото, `оцінка_фото`)."""
     межа = Межа(лише_невідоме={"held"}, з_порадами=True, без_адрес_пулу=True, опора_номерами=True, латинка=латинка,
-                поля=поля, обовʼязкові=обовʼязкові)
+                поля=поля, обовʼязкові=обовʼязкові, після=після)
     номери = {}
     її_записи = None
     день = list(_факти_дня(ситуація))
@@ -2320,6 +2320,15 @@ def запит_розмови(ситуація, репліки, *, модель=
             "swap it" + ("; action remove takes it off this look when only is remove_or_new_looks" if договір_розмови.ЇЇ_ЗНІМНА in її_опори
                          else " or take it out") + ". When she wants something else instead of it, that is new looks: need "
             "build, no tool, named_items without it, what she wants instead in wishes; say in reply that you put new looks together.")
+    if результат is None and any("made_of" in р or "shop_fibres" in р for р in переліки.get("looks_on_screen", ())):
+        # Здогад про річ («шуба з тварин?») міняв її наосліп: хутро штучне, чоботи дощ витримують (#5651)
+        правила.append(
+            "made_of (seen in the photos), shop_fibres (the shop's words) and rain and snow (the app's estimate) are what the "
+            "record of a shown item says. When her words about it rest on a guess or doubt (what it is made of, whether it "
+            "stands something), check that first. Her guess is wrong: do not change the item, reply says how it is. Her guess is right "
+            "and she does not want such a thing, or she plainly tells you to change it: request change_look for the item she "
+            "speaks of and for no other. These entries do "
+            "not answer it: request judge_item with screen_items; never say it is not known before that.")
     if результат is None and any("price" not in р for р in переліки.get("looks_on_screen", ())):
         правила.append(
             "An item of looks_on_screen without price has no shop: it is described for the look, or it is hers. Asked what it "
