@@ -127,7 +127,10 @@ async function інструментомП(виклик, запис, смугаП
       if (а.her_thing && !своя) return {tool: ім, done: false, result: 'збій', look: п + 1};
       /* вона вже в цьому образі: на місці старої речі стоїть сама */
       const стоїть = !!своя && картка.речі.some(р => String(р.фото_ід || р.id) === String(своя.id) || String(р.id) === String(своя.id));
-      const новеП = з => з.record || з.max_price ? {...(з.record ? {record: з.record} : {}), ...(з.max_price ? {max_price: з.max_price} : {})} : null;
+      const новеП = з => {
+        const нове = Object.fromEntries(['record', 'without', 'max_price'].filter(к => з[к]).map(к => [к, з[к]]));
+        return Object.keys(нове).length ? нове : null;
+      };
       const ще = (а.also || []).map(з => ({прибрати: String(з.item).split('·').slice(1).join('·'), зняти: з.action === 'remove',
                                            додати: з.action === 'add',
                                            слот_нової: з.slot || null, нове: новеП(з)}));

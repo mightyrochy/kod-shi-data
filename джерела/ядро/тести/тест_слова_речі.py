@@ -177,6 +177,13 @@ class Факти(unittest.TestCase):
                    "place bottom | kind trousers | hem ankle")
         self.assertEqual(факти_речі.силует(річ)["length"], "жакет: талія; штани: щиколотка")
 
+    def test_метал_прикраси_окремо_від_барви_каменя(self):
+        """Золоті сережки з прозорим каменем картка звала «з білого металу»."""
+        сережки = "c base, main, white, white, very light, ?, neutral: clear glass\nplace earrings | kind studs | metal gold"
+        сумка = "c base, main, black, black, very dark, ?, neutral: black\nplace bag | kind bag | metal gold"
+        факти = [факти_речі.для_картки(річ_запису(р), погода=False)[0] for р in (сережки, сумка)]
+        self.assertEqual(факти, [{"color": "білий", "metal": "золотий"}, {"color": "чорний"}])
+
     def test_кольори_без_дрібного_й_споду(self):
         річ = _річ("c base, main, blue, blue: blue\nc pattern, noticeable, white, white: white\n"
                    "c trim, small, red, red: red\nc sole, noticeable, black, black: black\nplace shoes | kind plimsolls")
