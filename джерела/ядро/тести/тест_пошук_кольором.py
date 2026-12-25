@@ -86,6 +86,11 @@ class ПошукЗвичноюНазвою(unittest.TestCase):
         речі = [річ("синя", СИНЯ), річ("шоколадна", self.ШОКОЛАДНА), річ("кемел", self.КЕМЕЛ)]
         self.assertEqual(self.знайти(["camel"], *речі), (["кемел"], ["шоколадна", "синя"]))
 
+    def test_відтінок_без_слова_в_переліку_судить_родина(self):
+        речі = [річ("таупова", "c base, main, other: taupe, brown, medium, greyish, neutral: taupe"),
+                річ("сіра", "c base, main, other: taupe grey, grey, dark, greyish, warm: taupe grey")]
+        self.assertEqual(self.знайти(["brown", "chocolate"], *речі), (["таупова"], ["сіра"]))
+
     def test_назва_поза_переліком_не_проходить(self):
         for назви in (["бежевий"], [], "beige"):
             with self.assertRaises(ValueError, msg=назви):
