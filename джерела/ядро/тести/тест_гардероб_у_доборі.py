@@ -146,6 +146,19 @@ class Запит(unittest.TestCase):
         self.assertEqual(з["her_wardrobe"], своє)
         self.assertEqual(len(з["task"]["rules"]), len(без["task"]["rules"]) + 1)
 
+    def test_новий_день_знає_образи_тижня(self):
+        """Складання й вибір дістають склади інших днів номерами пулу; без гардероба запит той самий, що був."""
+        її, тиждень = [_річ("own-1", "dress", "dress")], (("tuesday", ("own-1", "boots", "зникла")), (None, ("зникла",)), (None, ("boots",)))
+        п, _ = _пул(її, тиждень=тиждень)
+        номери = {р.ід: н for н, р in п.записи.items()}
+        тіло = json.loads(запит.запит("складання", п, _день(), {}, модель=МОДЕЛЬ).модель["messages"][0]["content"])
+        self.assertEqual(тіло["week"], [{"weekday": "tuesday", "items": [номери["own-1"], номери["boots"]]},
+                                        {"items": [номери["boots"]]}])
+        self.assertTrue(тіло["task"]["rules"][1].startswith("week lists"))
+        for порожній in (_пул(її)[0], _пул([], тиждень=((None, ("boots",)),))[0]):
+            запитане = запит.запит("складання", порожній, _день(), {}, модель=МОДЕЛЬ).модель["messages"][0]["content"]
+            self.assertNotIn("week lists", запитане)
+
     def test_слово_про_її_речі_лише_коли_вони_в_пулі(self):
         """T6-1.4B з R-USE-08: без її речей у пулі слова нема."""
         for речі, має in (([_річ("own-1", "dress", "dress")], True), ([], False)):

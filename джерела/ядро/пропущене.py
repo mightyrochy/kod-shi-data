@@ -29,8 +29,11 @@ _МІСЦЯ = tuple(dict.fromkeys(СЛОТИ[місце] for місце, _ in З
     "Rows priced hers are things she already owns, everything else she would have to buy. Among the outfits that serve her "
     "day, choose the one built most on hers. In the chosen outfit a piece of hers stays: replace it only when a finding, the "
     "weather or her own words speak against it, not because a shop item looks smarter. Where one of hers can take the place "
-    "of a shop item without harm to the outfit, put it there. When one of them could have a place in this outfit and is left out, name hers in left_out too: its exact n in item, and in why what the outfit does better for her and her day without it. "
-    "Three such things at most, the likeliest to be missed.")
+    "of a shop item without harm to the outfit, put it there. When one of them could have a place in this outfit and is "
+    "left out, name hers in left_out too: its exact n in item, and in why what the outfit does better for her and her day "
+    "without it. "
+    "Begin with every one of hers of the same kind as a shop item in this outfit, each with what makes it unfit for this day; "
+    "if nothing does, take hers instead of the shop item. After them, three others at most, the likeliest to be missed.")
 
 # Чому день не пустив її речі: вісь суду дня → слова факту; решта осей — загальними словами (`чому_знято`).
 _ВІДМОВА, _НАГОДА = "she asked not to wear things like this", "it does not suit where she goes that day"
