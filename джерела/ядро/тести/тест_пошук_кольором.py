@@ -91,6 +91,36 @@ class ПошукЗвичноюНазвою(unittest.TestCase):
                 річ("сіра", "c base, main, other: taupe grey, grey, dark, greyish, warm: taupe grey")]
         self.assertEqual(self.знайти(["brown", "chocolate"], *речі), (["таупова"], ["сіра"]))
 
+    def певні(self, опис, *речі):
+        """Ті, що мають назване цілком, і ті, що стоять після них."""
+        точні, _, _ = П.знайти(речі, {"record": {"kind": ["blouse"]}, **опис})
+        return [з.рядок["id"] for з in точні if з.певна], [з.рядок["id"] for з in точні if not з.певна]
+
+    def test_сусідній_відтінок_після_названого(self):
+        речі = [річ("кремова", self.КРЕМОВА), річ("бежева", "c base, main, beige, beige, light, muted, warm: beige"),
+                річ("таупова", "c base, main, other: taupe, beige, medium, greyish, neutral: taupe")]
+        self.assertEqual(self.певні({"colour_names": ["beige"], "edge_colour_names": ["cream", "camel"]}, *речі),
+                         (["бежева"], ["кремова", "таупова"]))
+
+    def test_річ_у_двох_кольорах_після_цілої_названого(self):
+        зебра = "c pattern, main, black, black, very dark: black stripes"
+        кант = "c trim, noticeable, black, black, very dark: black piping"
+        речі = [річ("зебра", self.КРЕМОВА, зебра), річ("кант", self.КРЕМОВА, кант), річ("гладка", self.КРЕМОВА)]
+        self.assertEqual(self.певні({"colour_names": ["cream"]}, *речі), (["кант", "гладка"], ["зебра"]))
+        # Обидва кольори назвала сама — річ така вся.
+        self.assertEqual(self.певні({"colour_names": ["cream", "black"]}, *речі)[0], ["зебра", "кант", "гладка"])
+
+    def test_сусідня_довжина_й_ледь_видний_рисунок_після_названого(self):
+        def сукня(ід, довжина, контраст, де):
+            return _рядок(ід, "сукня", f"place dress | kind dress\nhem {довжина}\n"
+                                       f"pattern floral; name flowers; contrast {контраст}; where {де}")
+        речі = [сукня("міді", "below calf", "sharp", "all over"), сукня("мереживо", "floor", "quiet", "all over"),
+                сукня("вишита", "floor", "sharp", "one spot"), сукня("квіткова", "floor", "sharp", "all over")]
+        точні, _, _ = П.знайти(речі, {"record": {"kind": ["dress"], "hem": ["ankle", "foot", "floor"], "pattern.what": ["floral"]},
+                                      "edge": {"hem": ["below calf"]}})
+        self.assertEqual({з.рядок["id"]: з.певна for з in точні},
+                         {"міді": False, "мереживо": False, "вишита": False, "квіткова": True})
+
     def test_назва_поза_переліком_не_проходить(self):
         for назви in (["бежевий"], [], "beige"):
             with self.assertRaises(ValueError, msg=назви):
@@ -116,6 +146,17 @@ class ПошукПозаСловником(unittest.TestCase):
         мовчить = ("beyond_record",)
         self.assertEqual(self.знайти(["wide leg", "wide legs"]),
                          (["палаццо", "складка"], {"пояс": мовчить, "вузькі": мовчить}))
+
+    def test_врозбивку_сказане_після_сказаного_поруч(self):
+        речі = [self.штани("прямі", "more: wide straight trousers"), self.штани("широкі", "more: long wide trousers")]
+        точні, _, _ = П.знайти(речі, {"record": {"kind": ["trousers"]}, "beyond_record": [["wide trousers"]]})
+        self.assertEqual({з.рядок["id"]: з.певна for з in точні}, {"прямі": False, "широкі": True})
+
+    def test_ремінець_до_сумки_після_сумки(self):
+        речі = [_рядок("ремінець", "сумка", "place bag | kind other | kind note bag strap"),
+                _рядок("сумка", "сумка", "place bag | kind tote")]
+        точні, _, _ = П.знайти(речі, {"record": {"place": ["bag"]}})
+        self.assertEqual({з.рядок["id"]: з.певна for з in точні}, {"ремінець": False, "сумка": True})
 
     def test_кожне_назване_має_бути_сказано(self):
         self.assertEqual(self.знайти(["wide leg"], ["palazzo", "palazzos"])[0], ["палаццо"])
