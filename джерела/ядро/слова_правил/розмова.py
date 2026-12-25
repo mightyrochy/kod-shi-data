@@ -10,8 +10,8 @@
 кажемо, що датованого слова нема. Парні положення корпусу зведено в одне слово: K-LNG-04 — у T6-4.6, K-SHO-15 — у K-SHO-13,
 R-TYP-04 і R-CHEV-12 — у T6-8, т6 §3.6c — у R-USE-06, т8 §A.1–§A.3c й §A.1d — у T8-A.1. Як казати причину й чого не обіцяти —
 `картка`, ті самі слова. Факти до слів — у `tool_result`: мірки крамниці з устілкою й `own_items` дає суд речі, `her_wardrobe` —
-список «Мої речі», `her_palette_in_wardrobe` — той самий список проти її палітри (`шафа_і_палітра`), далекі від неї барви —
-`готові_палітри.найдальші`.
+список «Мої речі», `her_palette_in_wardrobe` — той самий список проти її палітри (`шафа_і_палітра`), `suiting_palettes` —
+готові палітри екрана «Барви», далекі від неї барви — `готові_палітри.найдальші`.
 """
 from . import РОЗМОВА, РОЗМОВА_З_ФАКТАМИ, Слово
 
@@ -92,6 +92,11 @@ def _з_фактів(код, текст):
         "By the face only near_face is known to suit her. neutral_near_face: say only what it says, warmth and lightness "
         "against hers. near_face_not_known: say so. outside_near_face: put a near_face or roles_missing colour between. "
         "away_from_face: low down.")),
+    _з_фактів("K-PAL-01", (
+        "Which colours suit her: name three or four colours of suiting_palettes, from different ones, each with the feature of "
+        "hers it answers (why); base, light and accent go by the face, dark lower down. They are a start, not a limit: a colour "
+        "not there is not wrong. A palette she has chosen in her_profile comes first. No furthest colours unless she asks what "
+        "to avoid.")),
     _з_фактів("K-PAL-14", (
         "What to avoid: name furthest_colours as the furthest from her own, not forbidden; she can wear them away from the face. "
         "No colours given: name none. not_known: say that side is not known. no_clear_side: neither end is "
