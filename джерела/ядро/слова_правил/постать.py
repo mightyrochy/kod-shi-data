@@ -170,7 +170,8 @@ _ВІДТИНКИ = (("waist", "widest hips", "on her the hem falls waist to hip
              ("knee", "widest calf", "on her the hem falls knee to calf"),
              ("foot", "floor", "on her the hem reaches the floor"),
              ("ankle", "floor", "on her the hem reaches the ankle"),
-             ("widest calf", "floor", "on her the hem falls below the calf"))
+             ("below calf", "floor", "on her the hem falls below the calf"),
+             ("widest calf", "below calf", "on her the hem hits calf or just below"))
 _НИЖЧЕ, _ВИЩЕ = "hem lower on her than on the model", "hem higher on her than on the model"
 
 
