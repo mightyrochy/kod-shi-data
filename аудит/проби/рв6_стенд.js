@@ -4427,7 +4427,8 @@ function підсумокМоделі(){
       if (!ч.dataset.ключ?.startsWith(префікс) || !о) return true;
       колір.background = '';
       колір.background = о.hex;
-      const підпис = о.назва + (о.нейтраль ? ' · нейтраль' : '')
+      /* «твій» — рівно на кольорах її переліку (`її_кольори`, #7391): зайва чи загублена позначка — теж вада */
+      const підпис = о.назва + (о.нейтраль ? ' · нейтраль' : '') + (ПАЛІТРА.її_кольори?.усі.includes(о.ключ) ? ' · твій' : '')
         + (ч.classList.contains('стилістка') ? ' · стилістка' : '');
       return (о.сім_я ?? 'achromatic') !== ч.dataset.сімя || підпис !== ч.textContent.trim()
         || !колір.background || ч.querySelector('.зразки i')?.style.background !== колір.background;
