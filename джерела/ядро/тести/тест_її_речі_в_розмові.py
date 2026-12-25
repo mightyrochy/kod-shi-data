@@ -155,13 +155,31 @@ class ЇїРечіВРозмові(unittest.TestCase):
     def test_на_сторінці_пошуку_не_кличе_кнопки_чату(self):
         for поле in (True, False):
             модель = Модель(_виклик("find_item", {"record": {"kind": ["skirt"]}}))
-            from ядро.тести.тест_н2 import _запис as каталожна
+            from ядро.тести.тест_н2 import _запис as каталожна, _таблиця
 
-            _хід(_вхід("спідниця", каталог=[каталожна("k1", "низ", фото=["https://example.com/k1"], тип="спідниця")]), модель,
+            # знайденого більше, ніж карток: решту відкриває кнопка, і назва її на кожній сторінці своя
+            каталог = [каталожна(f"k{н}", "низ", фото=[f"https://example.com/k{н}"], тип="спідниця",
+                                 запис=_таблиця("place bottom | kind skirt")) for н in range(12)]
+            _хід(_вхід("спідниця", каталог=каталог), модель,
                  {"поле_пошуку": поле})
             with self.subTest(поле=поле):
                 self.assertEqual(any("shop search page" in п for п in модель.тіла[1]["task"]["rules"]), поле)
                 self.assertEqual("Request find_item" in модель.тіла[0]["conversation"][-1].get("typed_into", ""), поле)
+                self.assertEqual(модель.тіла[1]["tool_result"]["search"].get("button"),
+                                 "«Ще речі»" if поле else "«Відкрити знайдені речі»")
+                # дня хід пошуку не записує, тож читає лише пошук: ні договору дня, ні інших інструментів
+                перше = модель.тіла[0]
+                self.assertEqual(set(перше["task"]["answer_schema"]["properties"]) == {"reply", "app_action"}, поле)
+                self.assertEqual([р for р in перше["tools"] if not р.startswith("- find_item:")] == [], поле)
+                self.assertEqual("still_unknown" not in перше, поле)
+
+    def test_репліку_без_відповіді_хід_пошуку_читає_цілою(self):
+        """Непрочитане про день не губиться, коли далі вона шукає річ: такий хід записує день, як звичайний."""
+        вхід = _вхід("спідниця")
+        вхід["репліки"] = [{"хто": "вона", "текст": "завтра в театр", "без_відповіді": True}, *вхід["репліки"]]
+        модель = Модель(_виклик("find_item", {"record": {"kind": ["skirt"]}}))
+        _хід(вхід, модель, {"поле_пошуку": True})
+        self.assertIn("facts", модель.тіла[0]["task"]["answer_schema"]["properties"])
 
 
 class АргументБезПереліку(unittest.TestCase):

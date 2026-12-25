@@ -2195,7 +2195,9 @@ def кадри_чату(сторони):
 _ПОЛЕ_ПОШУКУ = (
     "the shop search field, not the chat: these words ask to find this item in the shops now. Request find_item even when "
     "they are only a name of a thing. They are not about her day: record nothing of them and ask nothing about her plans. When "
-    "they name no kind of item, request nothing and ask in one short sentence what kind of item to look for")
+    "they name no kind of item and no thing to go with, request nothing and ask in one short sentence what kind of item to look for")
+_ПОШУК_У_ПЕРЕЛІКУ = "- find_item:"
+_РЕЧІ_ПОШУКУ = ("looks_on_screen", "last_looks", "found_items", "her_things")
 
 
 def запит_розмови(ситуація, репліки, *, модель=None, спроба=1, повтор=None, зведення=None, від=0, інструменти=None,
@@ -2221,7 +2223,13 @@ def запит_розмови(ситуація, репліки, *, модель=
 
     інструменти = інструменти or {}
     задача = _ЗАДАЧІ["розмова"]
-    if результат is None:
+    # поле пошуку крамниць: дня цей хід не записує, тож правил про день, образи й палітру модель не читає
+    пошук = результат is None and інструменти.get(договір_розмови.ЛИШЕ_ПОШУК) is True
+    про_день = результат is None and not пошук
+    if пошук:
+        роль = задача["role"]
+        правила = [*(задача["rules"][номер] for номер in задача["search_keep"]), *задача["search_rules"]]
+    elif результат is None:
         роль = задача["role"]
         правила = [*задача["rules"], "Use the code for the stated Celsius band and give the numbers of her words that "
                    "state it: " + МЕЖІ_СМУГ_ДЛЯ_МОДЕЛІ]
@@ -2233,7 +2241,10 @@ def запит_розмови(ситуація, репліки, *, модель=
                    *задача["tool_result"]]
     слова = договір_розмови.слова_її(репліки)
     # назви речей, брендів і крамниць у запиті — з номером факту: модель пише на їхньому місці знак (`межа_розмови`)
-    _, (переліки, результат) = межа_розмови.факти(інструменти.get("переліки") or {}, результат)
+    наявні = інструменти.get("переліки") or {}
+    if пошук:   # речі, до яких чи на які схожу вона шукає
+        наявні = {ім: наявні[ім] for ім in _РЕЧІ_ПОШУКУ if ім in наявні}
+    _, (переліки, результат) = межа_розмови.факти(наявні, результат)
 
     def репліка(номер, р):
         if р.get("хто") != "вона":
@@ -2247,15 +2258,16 @@ def запит_розмови(ситуація, репліки, *, модель=
 
     # те, що стилістка знає з корпусу, — у кожній відповіді їй, крім довідки про застосунок: воно стале, тож стоїть на початку
     види_слів = (слова_правил.РОЗМОВА, *(() if результат is None else (слова_правил.РОЗМОВА_З_ФАКТАМИ,)))
-    слова_корпусу = {} if (результат or {}).get("tool") == "app_help" else {"stylist_words": [
+    слова_корпусу = {} if пошук or (результат or {}).get("tool") == "app_help" else {"stylist_words": [
         слово["rule"] for вид in види_слів for слово in слова_правил.для(вид, під_день.день(ситуація), ())]}
     тіло = {"task": {"role": роль, **слова_корпусу, "rules": правила,
                      **({} if результат is not None else {"answer_schema": _схема_розмови(інструменти)})},
-            **({} if результат is not None else {"formality_ladder": _драбина()}),
-            **({"tools": list(інструменти["перелік"])} if інструменти.get("перелік") and результат is None else {}),
+            **({"formality_ladder": _драбина()} if про_день else {}),
+            **({"tools": [р for р in інструменти["перелік"] if not пошук or р[:len(_ПОШУК_У_ПЕРЕЛІКУ)] == _ПОШУК_У_ПЕРЕЛІКУ]}
+               if інструменти.get("перелік") and результат is None else {}),
             **переліки,
             "situation_so_far": _записано(ситуація),
-            "still_unknown": теми_поради.для_моделі(ситуація),
+            **({} if пошук else {"still_unknown": теми_поради.для_моделі(ситуація)}),
             "conversation": [{**репліка(від + і, р), **_контекст_репліки(р)}
                              for і, р in enumerate(репліки[від:])]}
     if результат is None and інструменти.get("поле_пошуку"):
@@ -2276,7 +2288,7 @@ def запит_розмови(ситуація, репліки, *, модель=
         тіло["her_wardrobe_items"] = речі_гардероба
         правила.append("her_wardrobe_items are her own things she attached from her wardrobe, by the photo id in her "
                        "message. Their records are ready. An item with has_photo false has only its record.")
-    if результат is None and "her_things" in переліки:
+    if про_день and "her_things" in переліки:
         правила.append(
             "her_things are the things she has added to the app: you know each of them, so never ask her for its photo. When "
             "she names a thing of her own, look for it there by meaning, not by the same words («мої штани» — the trousers "
@@ -2300,26 +2312,26 @@ def запит_розмови(ситуація, репліки, *, модель=
                 "A thing with unfit_for_weather is never put into a look: that day she would freeze (cold) or be too hot "
                 "(heat) in it. When she asks to put it on, do not request change_look and never promise to try it on: say in "
                 "reply that you will not put it in and why, and name what of the look or of her_things does instead.")
-    if результат is None and "last_looks" in переліки:
+    if про_день and "last_looks" in переліки:
         правила.append(
             "last_looks are the looks made for her last, and the app has the record of each item: never say you cannot see "
             "them and never ask for their photos. When she asks about them or an item of them (will she get wet, is it warm "
             "enough, does it suit her), request judge_item with look_items; about rain or cold with no item named — the "
             "outerwear and the shoes. changed marks the look she last changed herself: when she names no look, «те, що ми "
             "вибрали» is that one — request its items only.")
-    if результат is None and "look_totals" in переліки:
+    if про_день and "look_totals" in переліки:
         правила.append(
             "look_totals is what the priced items of each look cost together, in hryvnias, and price is what an item costs. Her "
             "question about money (how much it is, how much without the coat, what costs most) you answer yourself with the "
             "sum: need none, no tool. Never send her to the card to look it up or to count.")
     її_опори = {р.get("only") for р in переліки.get("looks_on_screen", ())} & set(договір_розмови.ЇЇ_ОПОРА)
-    if результат is None and її_опори:
+    if про_день and її_опори:
         правила.append(
             "An item of looks_on_screen with new_looks in only is hers and the looks are made around it: change_look cannot "
             "swap it" + ("; action remove takes it off this look when only is remove_or_new_looks" if договір_розмови.ЇЇ_ЗНІМНА in її_опори
                          else " or take it out") + ". When she wants something else instead of it, that is new looks: need "
             "build, no tool, named_items without it, what she wants instead in wishes; say in reply that you put new looks together.")
-    if результат is None and any("made_of" in р or "shop_fibres" in р for р in переліки.get("looks_on_screen", ())):
+    if про_день and any("made_of" in р or "shop_fibres" in р for р in переліки.get("looks_on_screen", ())):
         # Здогад про річ («шуба з тварин?») міняв її наосліп: хутро штучне, чоботи дощ витримують (#5651)
         правила.append(
             "made_of (seen in the photos), shop_fibres (the shop's words) and rain and snow (the app's estimate) are what the "
@@ -2328,11 +2340,11 @@ def запит_розмови(ситуація, репліки, *, модель=
             "and she does not want such a thing, or she plainly tells you to change it: request change_look for the item she "
             "speaks of and for no other. These entries do "
             "not answer it: request judge_item with screen_items; never say it is not known before that.")
-    if результат is None and any("price" not in р for р in переліки.get("looks_on_screen", ())):
+    if про_день and any("price" not in р for р in переліки.get("looks_on_screen", ())):
         правила.append(
             "An item of looks_on_screen without price has no shop: it is described for the look, or it is hers. Asked what it "
             "costs or where to buy it, say so, never that its price is on the card, and offer to find a real one like it.")
-    if результат is None and переліки.keys() & {"looks_on_screen", "last_looks"}:
+    if про_день and переліки.keys() & {"looks_on_screen", "last_looks"}:
         # Погоди вона не назвала — образи складено на звичайну для дати (`Ситуація.смуга_погоди_дня`). Без неї модель на
         # «буде холодно» записувала «холодно» поверх морозу й казала, що образи складено без цієї погоди.
         погода = ситуація.смуга_погоди_дня
@@ -2351,9 +2363,12 @@ def запит_розмови(ситуація, репліки, *, модель=
             "in_looks of an item is the number of the look it belongs to, the same as look in the lists. Speak of the look with "
             "changed: true as the one she chose; when items of several looks are judged, say for each look apart, and never "
             "give one look the items of another.")
-    if (результат or {}).get("tool") == "find_item" and інструменти.get("поле_пошуку"):
-        правила.append("She is on the shop search page: the found items stand right under your answer, and those beyond the "
-                       "cards open there with the button «Ще речі»; the button «Відкрити знайдені речі» is not on this page.")
+    if (результат or {}).get("tool") == "find_item":
+        if інструменти.get("поле_пошуку"):
+            правила.append("She is on the shop search page: the found items stand right under your answer.")
+        if ((лічба := результат.get("search")) or {}).get("beyond_cards"):
+            кнопка = "«Ще речі»" if інструменти.get("поле_пошуку") else "«Відкрити знайдені речі»"
+            результат = {**результат, "search": {**лічба, "button": кнопка}}
     if товари_розмови(репліки[від:]):
         правила.append(
             "found_items in her message are the exact shop items she attached to it, in the order her words name them. "
