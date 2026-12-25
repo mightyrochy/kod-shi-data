@@ -7455,7 +7455,13 @@ class Ядро_ГотовийКаталог(unittest.TestCase):
         код = ("import os, sys, hashlib\n"
                "sys.path.insert(0, sys.argv[1]); os.chdir(sys.argv[1])\n"
                "import фід_каталог\nfrom ядро import готовий_каталог, протокол\n"
-               "print(hashlib.sha256(готовий_каталог.скласти(протокол._каталог({'каталог': фід_каталог.каталог_на_диску(sys.argv[2])}))).hexdigest())")
+               "рядки = протокол._каталог({'каталог': фід_каталог.каталог_на_диску(sys.argv[2])})\n"
+               # Запис, якому списки дописала друга відповідь моделі: їхній порядок ішов з обходу множини.
+               "рядки[0] = {**рядки[0], 'запис': {'редакція': 6, 'рядки': 'place top | kind shirt', 'доповнення': "
+               "'c base, main, white, white, very light, ?, neutral: white\\ndetails none\\n'"
+               "'material cotton; where outside\\npattern none'}}\n"
+               "assert len(готовий_каталог._річ.читати(рядки[0]).запис.списки) == 4\n"
+               "print(hashlib.sha256(готовий_каталог.скласти(рядки)).hexdigest())")
         тут = os.path.dirname(os.path.abspath(__file__))
         суми = []
         with tempfile.TemporaryDirectory() as тека:
