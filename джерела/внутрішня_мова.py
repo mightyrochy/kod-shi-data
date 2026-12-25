@@ -920,6 +920,8 @@ def _опис_keep_by():
                                              "because her skin undertone is cool",
     "palette_base_hair_lightness": "the base is as light or dark as her hair",
     "palette_base_echoes_eyes": "the base repeats her eye colour",
+    "palette_base_her_family": "the base is a colour family in the version that suits her colouring: as warm or cool, light or "
+                               "deep, soft or clear as she is",
     "palette_base_her_word": "she named the base colour herself",
     "palette_accent_echoes_eyes": "the accent repeats her eye colour",
     "palette_accent_scheme_partner": "the accent is the partner colour that this palette's scheme gives to the base. "

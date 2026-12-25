@@ -88,7 +88,8 @@ def _ролі(д, речі):
     взяті, акцентні = взяті_кольори(д), несуть_акцент(д, речі)
     основа = взяті["base"] if _є(взяті, "base", [р for р in речі if р.слот in ВЕЛИКІ_ПОВЕРХНІ]) else "the scheme's base"
     поруч = " or ".join(взяті[р] for р in ("dark", "light") if _є(взяті, р, речі)) or "a neutral"
-    текст = f"Lead with {основа} on large pieces, {поруч} beside it"
+    # K-PAL-03, K-PAL-04, K-PAL-06: поруч — крок світлоти чи інша родина, а не ще одна річ кольору основи.
+    текст = f"Lead with {основа} on large pieces, beside it another colour or a clear step lighter or darker: {поруч}"
     if акцентні:
         місця = _місця_акценту(речі, акцентні)
         акцент = f"accent {взяті['accent']}" if "accent" in взяті else "the accent"

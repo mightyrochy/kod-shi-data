@@ -94,7 +94,7 @@ class БіляОбличчя(unittest.TestCase):
                                        "колорит": {**МʼЯКА["колір"]["колорит"], "поля": поля}}}
         self.assertIn("Чорна", звірити([_річ("Чорна", "top", "black")], темноока, ДЕНЬ)["near_face"])
         факт = звірити([_річ("Світло-сіра", "top", "light_gray"), _річ("Графітова", "top", "dark_gray"),
-                        _річ("Бурувата", "top", "grayish_yellowish_brown")], МʼЯКА, ДЕНЬ)
+                        _річ("Бурувата", "top", "grayish_brown")], МʼЯКА, ДЕНЬ)
         self.assertEqual((факт["near_face"], факт["no_tint_near_face"]), (["Світло-сіра"], {"darker than her skin": ["Графітова"]}),
                          "світло-сіре — колір її палітри")
         self.assertEqual(факт["near_face_not_known"], ["Бурувата"])
