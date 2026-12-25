@@ -807,7 +807,8 @@ assert set(ПОТРЕБИ) == set(ТАБЛИЦЯ["need"])
                               "стилістка обрала під цей вихід і чому, і що обрати інше можна самій",
     "palette_rarer_scheme": "пояснення біля плитки схеми; рідкість і вибір називай лише за заявами та їхніми полями",
     "ready_palette_why": "одне речення на картці готової палітри: чому ці кольори — її. Кольорів не називай: їх видно поруч",
-    "her_colours_why": "одне речення над переліком її кольорів: за чим їх відібрано. Кольорів не називай: їх видно поруч",
+    "her_colours_why": "одне коротке речення (до 20 слів) над переліком її кольорів: за чим їх відібрано. Кольорів не "
+                       "називай: їх видно поруч",
     "ready_palettes_missing": "рядок біля готових палітр: чого про її кольори не знаємо й тому чого в палітрах нема, "
                               "або чому палітр нема зовсім",
     "card_scheme": "рядок на картці образу про обіцянку схеми палітри",
@@ -917,9 +918,10 @@ def _опис_keep_by():
     # Готові палітри (#6708): підстави кожного кольору й чого бракує; рахує `ядро/готові_палітри.py`.
     "her_colours_from": "her colours: every colour family in the version that shares her own colouring. values.depth — how "
                         "light or deep her features are (light, medium, deep; both: she carries both ends at once); "
-                        "values.clarity — how soft or clear they are; values.undertone — warm or cool, from the metal or "
-                        "white she said suits her. No undertone in values: both the warm and the cool version of a family "
-                        "are listed, and saying which metal or white suits her narrows the list",
+                        "values.clarity — how pure the colours of her features are: soft are muted, clear are bright "
+                        "(purity of colour, not sharpness of features); values.undertone — warm or cool, from the metal "
+                        "or white she said suits her. No undertone in values: say only that telling which metal or white "
+                        "suits her makes the list more precise",
     "palette_base_echoes_hair": "the base colour of this ready palette repeats her hair colour",
     "palette_base_grey_hair": "the base is a grey neutral because her hair is grey: it is softer on her than black or brown",
     "palette_base_hair_lightness_undertone": "the base is as light or dark as her hair but without its warm tone, "
