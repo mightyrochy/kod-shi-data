@@ -2,6 +2,7 @@
 import unittest
 
 from ядро import пошук_покупки as П, умови_речі
+from ядро.покупка import _частками
 from ядро.договір_розмови import ЗАПИС_ПОСИЛАННЯ, _частковий
 from ядро.питання_речі import РЕДАКЦІЯ
 from ядро.річ import читати
@@ -92,6 +93,20 @@ class ПошукЇїСловами(unittest.TestCase):
                 for ід, стегна in (("олівець", "fitted"), ("кльош", "loose"))]
         обтисла = {зона: ["fitted"] for зона in умови_речі.ЗОНИ_ОБСЯГУ}
         self.assertEqual(self.знайти(речі, kind=["skirt"], **обтисла), (["олівець"], {"кльош": (("fit",), ())}))
+
+    def test_непевний_вид_позаду_певних(self):
+        """«Туфлі»: пара, про яку запис каже «черевики чи лофери», — знайдена, але не перша."""
+        точні, _, _ = П.знайти([_рядок("п", "взуття", "place shoes | kind pumps"),
+                                _рядок("?", "взуття", "place shoes | kind flat ankle boots / loafers"),
+                                _рядок("л", "взуття", "place shoes | kind loafers")],
+                               {"record": {"kind": ["pumps", "loafers"]}})
+        self.assertEqual([(з.рядок["id"], з.певна, з.вид) for з in точні],
+                         [("п", True, "pumps"), ("?", False, "loafers"), ("л", True, "loafers")])
+
+    def test_початок_показує_види_тією_часткою_якою_їх_знайдено(self):
+        ряд = _частками("л1 л2 л3 л4 т1 т2 т3 т4".split(), lambda ід: ід[0], {"т": 30, "л": 10})
+        self.assertEqual(ряд, "т1 т2 л1 т3 т4 л2 л3 л4".split())
+        self.assertEqual(_частками("л2 л1".split(), lambda ід: None, {None: 2}), ["л2", "л1"])
 
     def test_поля_спільні_з_розмовою(self):
         self.assertEqual(П.ПАРАМЕТРИ["record"]["$ref"], ЗАПИС_ПОСИЛАННЯ["$ref"])
