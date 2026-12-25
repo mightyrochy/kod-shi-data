@@ -543,12 +543,14 @@ def фото_речей():
                 _ЗП.Поле("photos", "her photos: id, width, height; each image is attached after the label "
                                    "«" + _ЗП.ПІДПИС_КАДРУ_EN % "<id>" + ":»", треба=True),
                 # «Оціни мій образ»: вона може показати поруч річ, яку думає вдягти НАТОМІСТЬ (`ядро.образ_з_фото.в_образі`)
-                _ЗП.Поле("outfit", "true: the photos show one outfit she has put together herself",
+                _ЗП.Поле("outfit", "true: the photos show an outfit she has put together herself; now and then another photo shows a different outfit",
                          вихід=("items[].in_outfit", "items[].hem_visible", "items[].visible_line", "items[].print_visible"),
                          вихід_без=("items[].owner",),
                          як="\"in_outfit\" is true for items worn together in the outfit; false for an item shown as "
-                            "an alternative to one of them; \"unknown\" when the photo does not show which of them she "
-                            "wears. For a worn garment, hem_visible is yes only if its actual lower edge is visible "
+                            "an alternative to one of them; \"other_outfit\" for items worn together in a different outfit "
+                            "on another photo: the outfit is the one on the first photo that shows her dressed, and a photo "
+                            "where most of what she wears is different shows a different outfit; \"unknown\" when the photo "
+                            "does not show which of them she wears. For a worn garment, hem_visible is yes only if its actual lower edge is visible "
                             "as worn on the stated photo, no if visibly covered or tucked away, unknown if cropped, unclear or not worn. "
                             "The garment being visible does not establish that its hem is visible. For each worn voluminous top "
                             "and bottom, including an outer layer or a set that carries the volume, give one visible_line code "
@@ -595,7 +597,7 @@ def фото_речей():
                 "name": "<short English name, as a shop would call the item>",
                 "slot": "<code from codes.slot>",
                 "kind": "<code from codes.item_type: exact kind read from the item's shape, or null>",
-                "in_outfit": "<true | false | unknown>",
+                "in_outfit": "<true | false | other_outfit | unknown>",
                 "hem_visible": "<yes | no | unknown>",
                 "visible_line": "<" + " | ".join((*коди_лінії(), "unknown", "null")) + ">",
                 "print_visible": "<yes | no | null>",
@@ -685,28 +687,29 @@ def промпт_речей(фото):
 
 def _чистий_запис(о):
     """Обʼєкт речі з сирої відповіді → запис для `ядро.образ_з_фото.скласти_речі`: вичищені рядки моделі й
-    `in_outfit` булевим."""
-    from ядро.образ_з_фото import в_образі
+    `in_outfit` булевим, `ІНШЕ_ВБРАННЯ` чи None."""
+    from ядро.образ_з_фото import ІНШЕ_ВБРАННЯ, в_образі
     if not isinstance(о, dict):
         return о
     з = dict(о, photo=str(о.get("photo") or "").strip(), kind=str(о.get("kind") or "").strip(),
              name=" ".join(str(о.get("name") or "").split())[:80] or None)
     if "in_outfit" in о:
-        з["in_outfit"] = в_образі(str(о["in_outfit"]).strip().lower())
+        вдягнена = str(о["in_outfit"]).strip().lower()
+        з["in_outfit"] = ІНШЕ_ВБРАННЯ if вдягнена == ІНШЕ_ВБРАННЯ else в_образі(вдягнена)
     if "description" in о:
         з["description"] = (о["description"] or "").strip() or None
     return з
 
 
 def речі_образу_з_відповіді(відповідь, фото):
-    """Відповідь задачі `РЕЧІ` → {речі, незнайомі, без_речей, причина, нотатки}."""
+    """Відповідь задачі `РЕЧІ` → {речі, незнайомі, без_речей, інші_вбрання, причина, нотатки}."""
     import схема_відповіді as _СВ
     from ядро.образ_з_фото import ід_фото, скласти_речі
     # форма — схема протоколу `РЕЧІ_ОЦІНКИ`: кілька JSON-об'єктів — останній цілий за схемою, відкинуте кодами в
     # `нотатки` (СКЛАДАННЯ-1200); не тієї форми — причина `schema_mismatch` словами для одного повтору
     об, причина, нотатки = _СВ.СХЕМИ_ВІДПОВІДІ["РЕЧІ_ОЦІНКИ"].прочитати(відповідь)
     if not isinstance(об, dict) or not isinstance(об.get("items"), list):
-        return dict(речі=[], незнайомі=[], без_речей=ід_фото(фото),
+        return dict(речі=[], незнайомі=[], без_речей=ід_фото(фото), інші_вбрання=[],
                     причина=причина or "відповідь без списку «items»", нотатки=нотатки)
     return скласти_речі([_чистий_запис(о) for о in об["items"]], фото, нотатки=нотатки)
 
