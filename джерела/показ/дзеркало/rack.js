@@ -277,9 +277,9 @@
       result===shownSearch};
   }
   // Сітка знайденого пошуком: картки «Варіант N», за ними речі, які стилістка назвала понад них, і «Ще речі».
+  const card=p=>slim({id:p.id,name:p.назва,shop:крамниця(p.id),price:p.ціна,url:p.урл,image:p.фото});
   function foundGrid(result){
     shownSearch=result;
-    const card=p=>slim({id:p.id,name:p.назва,shop:крамниця(p.id),price:p.ціна,url:p.урл,image:p.фото});
     const variants=(result.варіанти||[]).map(card),ids=new Set(variants.map(p=>p.id));
     const named=(result.названі||[]).filter(p=>!ids.has(p.id)).map(card);
     shown=[...variants,...named];
@@ -287,8 +287,16 @@
     const grid=variants.map((p,i)=>'<div><strong>Варіант '+(i+1)+'</strong>'+tile(p)+'</div>').join('')+named.map(p=>tile(p)).join('');
     return '<div id="rack-found"><div class="rack-grid">'+grid+'</div>'+(foundRest.length?b('rack-more','Ще речі','плюс'):'')+'</div>';
   }
+  // Порада прийшла до вже показаної сітки: речі, які стилістка назвала понад неї, стають наприкінці.
+  function addNamed(result){
+    const div=$('rack-found'),named=(result.названі||[]).filter(p=>!shown.some(s=>s.id===p.id)).map(card);
+    if(!named.length)return;
+    shown=[...shown,...named];foundRest=foundRest.filter(id=>!named.some(p=>p.id===id));
+    div.querySelector('.rack-grid').insertAdjacentHTML('beforeend',named.map(p=>tile(p)).join(''));
+    if(!foundRest.length)div.querySelector('[data-ux="rack-more"]')?.remove();
+  }
   function showFound(result=lastSearch()){
-    if(!result?.done||!result.варіанти?.length||!ЧАТ_П.some(r=>r.інструмент===result))return false;
+    if(!result?.done||!result.варіанти?.length||result!==СТАН_РОЗМОВИ_П.знайдене&&!ЧАТ_П.some(r=>r.інструмент===result))return false;
     picker='';
     R.go({top:true,extra:{key:'found',title:'Знайдені в розмові речі',controls:b('catalog','Каталог','пошук'),
       content:foundGrid(result)}});
@@ -337,7 +345,8 @@
   const NO_TURN={без_моста:['Нема доступу до стилістки, тож пошукати нема кому. Відкрий Люстерко з посилання, яке дав власник.',true],
     зайнято:['Стилістка ще відповідає на попереднє.',true],
     вичерпано:['Повідомлення в цій розмові вичерпано. Почни нову розмову.',false]};
-  // Її слова з поля йдуть ходом розмови, і модель кличе пошук; на місці сітки — відповідь стилістки й знайдене.
+  // Її слова з поля йдуть ходом розмови, і модель кличе пошук; на місці сітки — знайдене, щойно воно відоме, а над ним
+  // відповідь стилістки, коли вона готова.
   async function search(words){
     query=words.trim();
     $('rack-query').value=words;
@@ -345,20 +354,25 @@
     const div=$('rack-results'),button=$('rack-search').querySelector('button[type=submit]');
     if(looking===div)return false;
     const ticket=++seq;looking=div;button.disabled=true;shown=[];div.innerHTML='<p data-іде>Шукаю…</p>';
-    let turn;
-    try{turn=await шукатиХодомРозмовиП(query);}
+    let turn,seen=null;
+    const early=result=>{
+      if(ticket!==seq||!div.isConnected)return;
+      seen=result;div.innerHTML='<p data-іде>Обираю, що тобі порадити…</p>'+foundGrid(result);
+    };
+    try{turn=await шукатиХодомРозмовиП(query,early);}
     finally{if(looking===div)looking=null;button.disabled=false;}
     if(!turn||ticket!==seq||!div.isConnected)return false;
     const retry=b('rack-retry','Спробувати ще','оберт');
-    div.textContent='';
+    const result=turn.інструмент,grid=seen&&div.querySelector('#rack-found');
+    if(grid)div.firstElementChild.remove();else div.textContent='';
     if(turn.чому){
       const [text,again]=NO_TURN[turn.чому];
       div.innerHTML='<p>'+e(text)+'</p>'+(again?retry:'');
       return false;
     }
-    if(String(turn.текст||'').trim())текстЖінціП(div.appendChild(document.createElement('p')),turn.текст,'chat_reply_failed');
-    const result=turn.інструмент;
-    if(result?.tool==='find_item'){
+    if(String(turn.текст||'').trim())текстЖінціП(div.insertBefore(document.createElement('p'),grid||null),turn.текст,'chat_reply_failed');
+    if(grid){if(result)addNamed(result);}
+    else if(result?.tool==='find_item'){
       if(result.done&&(result.варіанти?.length||result.названі?.length))div.insertAdjacentHTML('beforeend',foundGrid(result));
     }else if(result){const card=карткаІнструментаП(result);if(card)div.appendChild(card);}
     const failed=turn.не_вийшло||result?.tool==='find_item'&&!result.done;

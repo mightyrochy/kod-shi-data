@@ -96,7 +96,7 @@ class ЗмінаОбразуРозмовою(unittest.TestCase):
         запис = lambda *ч: replace(блуза, крамниця=Крамниця(склад=tuple(Волокно("shell", в, к) for в, к in ч)))
         без = {"without": [{"composition": ["acrylic"]}]}
         речі = {"a": запис(("wool", 100)), "b": запис(("wool", 70), ("acrylic", 30)), "c": запис()}
-        with mock.patch.object(пошук_покупки.річ, "читати", side_effect=lambda р: SimpleNamespace(запис=речі[р["id"]])):
+        with mock.patch.object(пошук_покупки.пул, "прочитана", side_effect=lambda р: SimpleNamespace(запис=речі[р["id"]])):
             точні, ближчі, _ = пошук_покупки.знайти([{"id": ід, "слот": "верх"} for ід in речі], без)
         self.assertEqual(([з.рядок["id"] for з in точні], [(з.рядок["id"], з.не_сказано) for з in ближчі]),
                          (["a"], [("c", ("without",))]))

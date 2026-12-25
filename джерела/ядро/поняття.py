@@ -520,6 +520,8 @@ class Запит(_Поняття):
     номери: tuple = ()
     знято: int = 0
     розмір: dict = field(default_factory=dict)
+    # знайдене пошуком, про яке модель саме пише: показ малює його, не чекаючи тексту; моделі це не їде
+    картка: dict | None = field(default=None, metadata={"пропустити_none": True})
 
     def __post_init__(self):
         _версія("Запит", self.версія_ситуації)
