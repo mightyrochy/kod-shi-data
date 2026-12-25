@@ -8,7 +8,6 @@ import json
 import sys
 from collections import Counter
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 ТУТ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ТУТ))
@@ -92,13 +91,9 @@ def повторити(тека, відповідь, каталог):
 
 
 def головна(куди=None):
-    from фід_каталог import база_прогону, каталог_на_диску
-    from ядро import протокол
+    from проби.суд_на_записі_6621 import рядки_каталогу
 
-    with TemporaryDirectory() as тека:
-        шлях = каталог_на_диску(str(ТУТ / "каталог_повний.xml"))
-        база = база_прогону(шлях, ліміт_фото=0, кеш=str(Path(тека) / "кеш.json"))
-        каталог = протокол._каталог({"каталог": база["каталог"]})
+    каталог = list(рядки_каталогу(str(ТУТ / "каталог_повний.xml")).values())
     результати = {}
     for сцена, відповідь in json.loads(ВИБІР.read_text(encoding="utf-8")).items():
         for назва, дані in повторити(ЗАПИС / (сцена + "__ПІСЛЯ"), відповідь, каталог).items():
