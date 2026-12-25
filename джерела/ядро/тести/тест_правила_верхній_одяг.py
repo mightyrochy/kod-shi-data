@@ -346,6 +346,7 @@ class ЗаЇїЗоною(unittest.TestCase):
                 # Т9-5: хитку відповідь про ширину більше ніщо не підтверджує
                 ("collar type lapels | removable ? | adds width shoulders | sleeve volume straight", МОВЧИТЬ),
                 ("collar type hood | removable hood | adds width shoulders", None),
+                ("collar type hood | removable hood | adds width shoulders / bust | sleeve volume wide", НЕ),
                 ("collar type lapels | adds width shoulders / nowhere", None), ("collar type lapels | adds width hips", None),
                 ("shoulder raglan", None), ("", None)):
             with self.subTest(запис=запис):

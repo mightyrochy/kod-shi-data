@@ -266,26 +266,31 @@ def _груди(річ, д):
 
 
 def _ширина_вгорі(річ):
-    """Що певно й незнімно додає ширини плечам, словом запису, чи None. Знімні капюшон, опушку й комір вона зніме."""
+    """Що певно й незнімно додає ширини плечам, словом запису, чи None. Знімні капюшон, опушку й комір вона зніме: тоді
+    ширину має показувати сам крій."""
     з = запис(річ)
     if з["shoulder"].є("padded"):
         return "підкладене плече"
     хутро = з["collar.type"].є("fur") or any(д["what"].є("fur") and д["where"].є(*_БІЛЯ_ШИЇ) for д in з.деталі)
-    if (хутро or з["collar.type"].є("hood")) and з["removable"].є("hood", "fur trim") is not False:
-        return None
-    if хутро:
+    знімне = (хутро or з["collar.type"].є("hood")) and з["removable"].є("hood", "fur trim") is not False
+    if хутро and not знімне:
         return "хутро"
     # Місць буває кілька: об'ємний пуховик ширший і в плечах, і в грудях. Поруч із «ніде» — запис не певен.
     місця = з["adds width"].слова
-    return _КРІЙ if "shoulders" in місця and "nowhere" not in місця else None
+    вгорі = "shoulders" in місця and "nowhere" not in місця
+    return _КРІЙ if вгорі and (not знімне or _широкий_крій(з)) else None
+
+
+def _широкий_крій(з):
+    """Чи ширину вгорі, яку назвав запис («додає ширини: плечі»), видно ще з плеча, рукава чи деталі."""
+    return bool("padded" in з["shoulder"].слова or set(_ПИШНИЙ_РУКАВ).intersection(з["sleeve volume"].слова)
+                or any(д["what"].є(*_РОЗШИРЮЄ_ПЛЕЧЕ) and д["where"].є("shoulders") for д in з.деталі))
 
 
 def _крій_видно(річ):
-    """Чи ширину вгорі, яку назвав запис («додає ширини: плечі»), видно ще з чогось: плече, рукав, капюшон чи деталь."""
+    """Чи ширину вгорі видно з крою, незнімного капюшона чи хутра."""
     з = запис(річ)
-    return bool("padded" in з["shoulder"].слова or set(_ПИШНИЙ_РУКАВ).intersection(з["sleeve volume"].слова)
-                or з["collar.type"].є("hood", "fur")
-                or any(д["what"].є(*_РОЗШИРЮЄ_ПЛЕЧЕ) and д["where"].є("shoulders") for д in з.деталі))
+    return _широкий_крій(з) or з["collar.type"].є("hood", "fur") is True
 
 
 def _плечі(річ, д):
