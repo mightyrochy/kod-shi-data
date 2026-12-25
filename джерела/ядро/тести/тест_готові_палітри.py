@@ -851,6 +851,14 @@ class ЧогоНеЗнаємо(unittest.TestCase):
         self.assertEqual([з["code"] for з in без_очей["повідомлення"]["statements"]],
                          ["palette_ready_partial", "palette_eyes_unknown", "palette_undertone_unknown"])
 
+    def test_без_ясності_палітри_є_а_про_перелік_її_кольорів_сказано(self):
+        for драп, решта in ({"метал": "срібло"}, []), ({}, ["palette_undertone_unknown"]):
+            with self.subTest(драп):
+                в = палітри(профіль(СВІТЛА, драп, clarity=None))
+                self.assertTrue(в["готові"])
+                self.assertEqual([з["code"] for з in в["готові_брак"]["повідомлення"]["statements"]],
+                                 ["palette_colour_list_unknown", *решта])
+
     def test_без_очей_нема_акценту_за_очима(self):
         в = палітри(профіль(СВІТЛА, eye_family=None, eye_depth=None))
         self.assertNotIn(кс.СХЕМА_АКЦЕНТ, {г["вибір"]["схема"] for г in в["готові"]})

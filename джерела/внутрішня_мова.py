@@ -916,11 +916,12 @@ def _опис_keep_by():
                            "values.value is its actual value, or null while pending; choice is its author. "
                            "State only this part, do not invent a future choice after it has been made.",
     # Готові палітри (#6708): підстави кожного кольору й чого бракує; рахує `ядро/готові_палітри.py`.
-    "her_colours_from": "her colours: every colour family in the version that shares her own colouring. values.depth — how "
-                        "light or deep her features are (light, medium, deep; both: she carries both ends at once); "
-                        "values.clarity — how pure the colours of her features are: soft are muted, clear are bright "
-                        "(purity of colour, not sharpness of features); values.undertone — warm or cool, from the metal "
-                        "or white she said suits her. No undertone in values: say only that telling which metal or white "
+    "her_colours_from": "her colours: every colour family in the light, dark, soft or bright version that shares her own "
+                        "colouring. values.depth — how light or deep her features are (light, medium, deep; both: she "
+                        "carries both ends at once); values.clarity — how pure the colours of her features are: soft are "
+                        "muted, clear are bright (purity of colour, not sharpness of features); values.undertone — warm "
+                        "or cool, known only from what she said suits her: values.undertone_from (metal, white, "
+                        "neutrals), name just that. No undertone in values: say only that telling which metal or white "
                         "suits her makes the list more precise",
     "palette_base_echoes_hair": "the base colour of this ready palette repeats her hair colour",
     "palette_base_grey_hair": "the base is a grey neutral because her hair is grey: it is softer on her than black or brown",
@@ -973,6 +974,8 @@ def _опис_keep_by():
     "palette_eyes_without_hue": "her eyes have no single hue, so no accent repeats them",
     "palette_hair_unknown": "her hair colour is unknown, so there is no base from it",
     "palette_hair_changed": "her hair colour has changed and the new one is unknown, so there is no base from it",
+    "palette_colour_list_unknown": "how pure the colours of her features are could not be read from the portrait, so "
+                                   "there is no list of her own colours; a portrait in daylight by a window fills this",
     "palette_undertone_unknown": "whether her skin undertone is warm or cool is unknown, so no white and no metal are "
                                  "named; saying which white or metal suits her fills this",
     # Причини мети (3841): означення тільки на межі моделі, факти лишаються кодами.

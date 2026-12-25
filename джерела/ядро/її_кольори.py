@@ -51,7 +51,7 @@ class ЇїКольори:
 
         self.вона = _Вона(риси or {}, самозвіт)
         self._її = вікна(риси, самозвіт)
-        self.вікна_відомі = bool(self._її and self._її.відомі and self.вона.вікна_відомі)
+        self.вікна_відомі = self.вона.перелік_відомий
 
     @property
     def боки(self):
@@ -135,6 +135,7 @@ class ЇїКольори:
     def чому(self):
         """Одна заява на весь перелік: за чим відібрано. Чого не знаємо чи що не виражене, того значення нема."""
         import внутрішня_мова as ВМ
+        from face_features import відповідь_каналу
         from palettes import ДОМІНАНТА_МІН
 
         осі = self._її.осі
@@ -145,7 +146,10 @@ class ЇїКольори:
 
         глибина = "both" if self.вона.контраст == {"високий"} else бік("value", "light", "deep")
         тепло = {"тепла": "warm", "холодна": "cool"}.get(self.боки[0]) if len(self.боки) == 1 else None
-        значення = {"depth": глибина, "clarity": бік("chroma", "soft", "clear"), "undertone": тепло}
+        сказане = [код for канал, код in (("метал", "metal"), ("білий", "white"), ("нейтралі", "neutrals"))
+                   if відповідь_каналу(канал, self.вона.самозвіт.get(канал))]
+        значення = {"depth": глибина, "clarity": бік("chroma", "soft", "clear"), "undertone": тепло,
+                    "undertone_from": сказане if тепло else None}
         return ВМ.повідомлення("her_colours_why", ВМ.заява("her_colours_from", **{к: з for к, з in значення.items() if з}))
 
 

@@ -29,6 +29,13 @@ class ПерелікЇїКольорів(unittest.TestCase):
     def setUpClass(cls):
         cls.усіх = {(ж, с): її(поля, драп) for ж, поля in ЖІНКИ.items() for с, драп in СЛОВА.items()}
 
+    def test_чому_називає_лише_те_про_що_вона_сказала(self):
+        for драп, сказане in (({"метал": "срібло"}, ["metal"]), ({"білий": "вершковий"}, ["white"]),
+                              ({"метал": "золото", "білий": "вершковий"}, ["metal", "white"]), (None, None)):
+            with self.subTest(драп):
+                заява, = її(СВІТЛА, драп)[1]["чому"]["statements"]
+                self.assertEqual(заява["values"].get("undertone_from"), сказане)
+
     def test_усе_з_переліку_її_і_видимо_різне(self):
         for хто, (вона, перелік) in self.усіх.items():
             with self.subTest(хто):

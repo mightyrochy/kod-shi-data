@@ -6669,7 +6669,7 @@
          },
          {
           "const": "her_colours_from",
-          "description": "her colours: every colour family in the version that shares her own colouring. values.depth — how light or deep her features are (light, medium, deep; both: she carries both ends at once); values.clarity — how pure the colours of her features are: soft are muted, clear are bright (purity of colour, not sharpness of features); values.undertone — warm or cool, from the metal or white she said suits her. No undertone in values: say only that telling which metal or white suits her makes the list more precise"
+          "description": "her colours: every colour family in the light, dark, soft or bright version that shares her own colouring. values.depth — how light or deep her features are (light, medium, deep; both: she carries both ends at once); values.clarity — how pure the colours of her features are: soft are muted, clear are bright (purity of colour, not sharpness of features); values.undertone — warm or cool, known only from what she said suits her: values.undertone_from (metal, white, neutrals), name just that. No undertone in values: say only that telling which metal or white suits her makes the list more precise"
          },
          {
           "const": "palette_base_echoes_hair",
@@ -6818,6 +6818,10 @@
          {
           "const": "palette_hair_changed",
           "description": "her hair colour has changed and the new one is unknown, so there is no base from it"
+         },
+         {
+          "const": "palette_colour_list_unknown",
+          "description": "how pure the colours of her features are could not be read from the portrait, so there is no list of her own colours; a portrait in daylight by a window fills this"
          },
          {
           "const": "palette_undertone_unknown",
