@@ -217,12 +217,13 @@ class СловаБарв(unittest.TestCase):
 
     def test_бік_барви_за_тоном_і_словом_запису(self):
         """K-PAL-01, K-PAL-16: «холодна» бірюза запису — слово про всю синю родину, а версія її тепла; де тон між версіями,
-        бік каже певне слово; ні тон, ні слово не кажуть або перечать одне одному — межа."""
+        бік каже певне слово, і її, і чужий; ні тон, ні слово не кажуть або перечать одне одному — межа. Бузкова — теж: версій
+        фіолетової корпус не називає."""
         тепла, холодна = (вікна(СВІТЛЕ, {"білий": б, "нейтралі": н, "метал": м}) for б, н, м in (
             ("молочний", "теплі", "золото"), ("чистий", "холодні", "срібло")))
         for барва, про_теплу, про_холодну in (
                 ("turquoise, turquoise, light, muted, cool", "так", "ні"),
-                ("yellow, yellow, light, muted, warm", "так", "межа"),
+                ("yellow, yellow, light, muted, warm", "так", "ні"),
                 ("cream, yellow, very light, muted, warm", "так", "межа"),   # блок зеленкуватий, а річ вершкова
                 ("yellow, yellow, light, muted, neutral", "межа", "межа"),
                 ("lilac, purple, light, muted, cool", "межа", "так")):
@@ -416,7 +417,7 @@ class СловаБарв(unittest.TestCase):
         """K-COND-05: справжня готова палітра без акценту; ролей нема, тож K-COMP-03 пори не каже."""
         жінка = {**СВІТЛА, "skin_depth": "mid_deep", "hair_depth": "mid_light", "hair_tone": "copper",
                  "eye_family": "green", "eye_depth": "deep", "clarity": "mid_chroma"}
-        for пора, веде in (("autumn", "dark_yellowish_brown"), ("summer", "light_yellowish_brown")):
+        for пора, веде in (("autumn", "grayish_green"), ("summer", "pale_green")):
             with self.subTest(пора=пора):
                 день = _з_палітрою(жінка, пора, "тональна", слова=None)
                 self.assertTrue(_слово(день, "K-COND-05").endswith(f"this season: {веде}."), _слово(день, "K-COND-05"))

@@ -164,8 +164,9 @@ class ШарПідШаром(TestCase):
         """K-OUT-01: у мороз про довжину кажуть лише там, де край сходиться чи майже сходиться з подолом під ним."""
         букле = replace(РЕЧІ["букле"], запис=прочитати(
             "place outer layer | kind coat | hem knee | closure front single-breasted", РЕДАКЦІЯ))
-        сукні = {рівень: _р("с", f"place dress | kind dress | hem {рівень}") for рівень in ("knee", "below knee", "floor")}
-        for рівень, каже in (("knee", True), ("below knee", True), ("floor", False)):
+        сукні = {рівень: _р("с", f"place dress | kind dress | hem {рівень}")
+                 for рівень in ("knee", "knee / below knee", "below knee", "floor")}
+        for рівень, каже in (("knee", True), ("knee / below knee", True), ("below knee", False), ("floor", False)):
             with self.subTest(рівень):
                 речі, день = [букле, сукні[рівень]], _погода("frost")
                 заяви = [ф for код, ф, _, _ in тепло.причини(речі, день, вдягнено={"с": {"hem_visible": "yes"}})[0]

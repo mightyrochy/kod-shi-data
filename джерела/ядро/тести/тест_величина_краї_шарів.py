@@ -177,8 +177,8 @@ class КраїШарів(TestCase):
                     self.assertEqual(len([з for з in вирок.заяви if з.правило in _ПРАВИЛА]), заяв)
 
     def test_рівень_на_тілі_судить_без_сантиметрів(self):
-        """Той самий рівень — зауваження; рівні через один — помітна різниця; між сусідніми — долоня корпусу, тож м'яке
-        «близько» без замін; два сусідні слова — край між ними; «не знаю» — лише коли запис довжини не каже."""
+        """Той самий рівень — зауваження; певні сусідні — різниця понад долоню корпусу; пів щабля — м'яке «близько» без
+        замін; два сусідні слова — край між ними, і через щабель від такого самого — «не знаю», як і без довжини."""
         def стан(пальто, подол, вид="dress", **як):
             місце = "сукня" if вид == "dress" else "низ"
             речі = [_р("п", f"place outer layer | kind coat | hem {пальто} | closure front single-breasted"),
@@ -197,13 +197,15 @@ class КраїШарів(TestCase):
         self.assertEqual(стан(стегна, литка), (суджено, []))
         self.assertEqual(стан("floor", литка), (суджено, []))
         майже = [(_БЛИЗЬКО, {"gap": "close", "outer_can_be_shortened": "no"}, ("п", "с"))]
-        for пальто, подол in ((коліно, "below knee"), ("below knee", коліно), ("ankle", "below calf"),
-                              ("mid-thigh", "mid-thigh / above knee"), ("knee / below knee", "below knee / widest calf")):
+        for пальто, подол, вихід in (
+                (коліно, "below knee", (суджено, [])), ("below knee", коліно, (суджено, [])),
+                ("ankle", "below calf", (суджено, [])), ("mid-thigh", "mid-thigh / above knee", (суджено, майже)),
+                ("knee / below knee", "below knee / widest calf", ({"стан": "немає_входу", "поле": "точніші мірки подолів"}, []))):
             with self.subTest(пальто=пальто, подол=подол):
-                self.assertEqual(стан(пальто, подол), (суджено, майже))
+                self.assertEqual(стан(пальто, подол), вихід)
         self.assertEqual(стан("mid-thigh / above knee", коліно), (суджено, []))    # півтора щабля — уже видно різницю
         # подол, нижчий за застебнуте пальто, визирає; вищий схований
-        self.assertEqual(стан(коліно, "below knee", смуга="cold"), (суджено, майже))
+        self.assertEqual(стан(коліно, "knee / below knee", смуга="cold"), (суджено, майже))
         self.assertEqual(стан("below knee", коліно, unbuttoned="no"), (суджено, []))
         self.assertEqual(стан("?", коліно), ({"стан": "немає_входу", "поле": "довжина виробу"}, []))
         невидимо = {"стан": "немає_входу", "поле": "видимість обох подолів"}
@@ -215,7 +217,7 @@ class КраїШарів(TestCase):
             self.assertEqual(стан(литка, литка, смуга=смуга, unbuttoned="yes"), ({"стан": "нема_чого"}, []))
             self.assertEqual(стан("?", коліно, смуга=смуга), ({"стан": "нема_чого"}, []))
             # куртка до стегон довжиною не гріє: про її край кажемо, як завжди
-            self.assertEqual(стан("widest hips", "mid-thigh", смуга=смуга), (суджено, майже))
+            self.assertEqual(стан("widest hips", "widest hips / mid-thigh", смуга=смуга), (суджено, майже))
 
     def test_на_холоді_міняють_подол_а_не_пальто(self):
         """K-OUT-01: довжину верхнього шару в холод вибирає тепло, тож заміну шукаємо для спідниці чи сукні."""
@@ -229,7 +231,7 @@ class КраїШарів(TestCase):
         """Заміна спідниці не прибирає причини, доки під тим самим пальтом є подол, про який вона теж стоїть."""
         пальто = _р("п", "place outer layer | kind coat | hem widest calf")
         спідниця = _р("с", "place bottom | kind skirt | hem widest calf")
-        туніка = _р("в", "place top | kind tunic | hem below calf")
+        туніка = _р("в", "place top | kind tunic | hem below calf / ankle / floor")
         видно = {"п": {"unbuttoned": "yes"}, "в": {"hem_visible": "yes"}}
         for речі, очікуємо in (([пальто, спідниця], [False, True]), ([пальто, спідниця, туніка], [False, False])):
             with self.subTest(речей=len(речі)):
