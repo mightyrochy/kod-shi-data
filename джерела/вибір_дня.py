@@ -26,7 +26,7 @@ import json
 from ядро.вимір_кольору import hx, lch
 
 from ядро import кольори_схеми as кс
-from ядро.відтінки import ВІДТІНКИ
+from ядро.відтінки import ВІДТІНКИ, звична_назва
 from ядро.її_кольори import ЇїКольори
 from ядро.її_барви import колорит, МЕТАЛИ_ПРИКРАС, сім_ї_lab, її_риси
 
@@ -659,7 +659,7 @@ def _вибір(її, схема, основа, сім_я, гама, обрал�
     if основа is not None:
         вк.pop("типова_основа", None)
         вк.pop("база_за_замовчуванням", None)
-        вк.update(база=основа["id"], база_hex=ВІДТІНКИ[основа["id"]]["hex"], база_назва=ВІДТІНКИ[основа["id"]]["uk"],
+        вк.update(база=основа["id"], база_hex=ВІДТІНКИ[основа["id"]]["hex"], база_назва=звична_назва(основа["id"]),
                   база_тип="нейтраль" if основа["neutral"] else "колір", база_стилістки=True)
     if обрала.get("saturation") == ХТО_СТИЛІСТКА and гама:
         вк["насиченість"] = гама
@@ -684,7 +684,7 @@ def повідомлення(схема, основа, гама, обрала, �
             заяви.append(ВМ.заява("stylist_did_not_choose", part="scheme", **чому))
     if "base" in лишила:
         if обрала.get("base") == ХТО_СТИЛІСТКА and основа is not None:
-            заяви += [ВМ.заява("stylist_chose_base", part="base", base=ВІДТІНКИ[основа["id"]]["uk"])] + \
+            заяви += [ВМ.заява("stylist_chose_base", part="base", base=звична_назва(основа["id"]))] + \
                      [ВМ.заява(к, part="base", choice="stylist", source="model") for к in причини.get("base") or []]
         else:
             заяви.append(ВМ.заява("stylist_did_not_choose", part="base", **чому))

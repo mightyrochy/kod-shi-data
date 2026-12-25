@@ -113,7 +113,7 @@ function записатиРежимФото(доказ, фото, режимСц
 }
 
 /* Словник ISCC–NBS і рішення #6204 (Річ-колір-межі, п. 14) задають очікування екрана #6213. */
-function блокиОсновПалітри({відтінки, модифікатори}){
+function блокиОсновПалітри({відтінки, модифікатори}, {назви}){
   const гами = {
     насичені: ['vivid', 'brilliant', 'strong', 'deep', 'very_deep'],
     середні: ['moderate', 'light', 'very_light', 'dark', 'very_dark'],
@@ -126,8 +126,8 @@ function блокиОсновПалітри({відтінки, модифіка�
   const бурі = /^(?:strong|deep|(?:light_|dark_)?grayish|light|moderate|dark)_(?:yellowish_)?brown$/;
   const оливкові = /^(?:(?:light|moderate|dark)_olive_brown|(?:(?:light_|dark_)?grayish|light|moderate|dark)_olive|(?:moderate|dark|grayish|dark_grayish)_olive_green)$/;
   const нейвіТаКрем = /^(?:(?:dark|dark_grayish|blackish|deep|dark_purplish)_blue|pale_(?:orange_)?yellow)$/;
-  return Object.entries(відтінки).map(([ключ, {uk: назва, hex, родина, lab: [, а, б]}]) => ({
-    ключ, назва, hex, сім_я: сімʼї[родина] ?? родина,
+  return Object.entries(відтінки).map(([ключ, {uk, hex, родина, lab: [, а, б]}]) => ({
+    ключ, назва: назви[ключ] ?? uk, hex, сім_я: сімʼї[родина] ?? родина,
     нейтраль: родина === 'achromatic' || Math.hypot(а, б) < 8 || бурі.test(ключ) || оливкові.test(ключ) || нейвіТаКрем.test(ключ),
     гама: родина === 'achromatic' ? null
       : гамаМодифікатора.get(найдовшіСпочатку.find(м => ключ.startsWith(м + '_'))) ?? гамиБезМодифікатора[ключ],
@@ -4380,7 +4380,8 @@ function підсумокМоделі(){
     null, 600000);
   // Відтворення #5239 передає версію історичного меню разом із записом обміну.
   const палітра5239 = ЗАПИСАНИЙ_ОБМІН && process.env.REPLAY_PALETTE_VERSION === '5239';
-  const блокиПалітри = палітра5239 ? null : блокиОсновПалітри(require('../../джерела/ядро/дані/відтінки.json'));
+  const блокиПалітри = палітра5239 ? null : блокиОсновПалітри(require('../../джерела/ядро/дані/відтінки.json'),
+    require('../../джерела/ядро/дані/звичні_назви.json'));
   const п5 = await стор.evaluate(({палітра5239, блокиПалітри}) => {
     const го = document.getElementById('пал-основа');
     const чипи = [...го.children].filter(е => е.classList && е.classList.contains('чип'));
@@ -4427,7 +4428,8 @@ function підсумокМоделі(){
       if (!ч.dataset.ключ?.startsWith(префікс) || !о) return true;
       колір.background = '';
       колір.background = о.hex;
-      const підпис = о.назва + (о.нейтраль ? ' · нейтраль' : '')
+      /* «твій» — рівно на кольорах її переліку (`її_кольори`, #7391): зайва чи загублена позначка — теж вада */
+      const підпис = о.назва + (о.нейтраль ? ' · нейтраль' : '') + (ПАЛІТРА.її_кольори?.усі.includes(о.ключ) ? ' · твій' : '')
         + (ч.classList.contains('стилістка') ? ' · стилістка' : '');
       return (о.сім_я ?? 'achromatic') !== ч.dataset.сімя || підпис !== ч.textContent.trim()
         || !колір.background || ч.querySelector('.зразки i')?.style.background !== колір.background;
