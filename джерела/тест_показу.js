@@ -8669,6 +8669,27 @@ async function звіритиРедакціюВидалення(){
            && рядки[3].querySelector("i").style.background === rgb(її.кольори[0].hex) && !рядки[4].querySelector("i").style.background
            && $("mirror-my-colors").textContent.includes(речення(її.повідомлення)), $("mirror-my-colors").innerHTML);
     }
+    {
+      /* Перелік її кольорів (слово власника 25.12) — перше на екрані; у «Увесь вибір» їх видно серед решти. */
+      тест("переліку кольорів ядро не дало — розділу нема", $("пал-її").hidden && !$("пал-її").textContent);
+      const к = ключ => ({ключ, назва: "звична " + колір[ключ].назва, hex: колір[ключ].hex});
+      const мої = {родини: [{код: "blue", назва: "сині", кольори: [к("moderate_blue"), к("light_blue")]},
+                            {код: "red", назва: "червоні", кольори: [к("moderate_red")]}],
+                   нейтралі: [к("dark_blue")], усі: ["moderate_blue", "light_blue", "moderate_red", "dark_blue"],
+                   чому: ПОВНИЙ.її_білий_і_метал.повідомлення};
+      await відповісти({w}, {...ПОВНИЙ, її_кольори: мої});
+      const ряди = [...$("пал-її").querySelectorAll(".пал-її-ряд")];
+      тест("її кольори — перше на екрані: родини з ядра, у кожній кольори звичними назвами, нейтралі окремо, раз — чому",
+           !$("пал-її").hidden && $("пал-її").compareDocumentPosition($("пал-готові")) === 4
+           && ряди.map(р => р.querySelector(".пал-її-родина").textContent + ":" + р.querySelectorAll("li").length).join() === "сині:2,червоні:1,нейтралі:1"
+           && ряди[0].querySelector("li").textContent === "звична " + колір.moderate_blue.назва
+           && ряди[0].querySelector("i").style.background === rgb(колір.moderate_blue.hex)
+           && $("пал-її").textContent.includes(речення(мої.чому)), $("пал-її").innerHTML);
+      const її_чипи = [...$("пал-основа").querySelectorAll(".чип")].filter(ч => / · твій/.test(ч.textContent)).map(ч => ч.dataset.ключ.split(":")[1]);
+      тест("«Увесь вибір» позначає її кольори й лишає решту", її_чипи.length > 0 && її_чипи.every(к => мої.усі.includes(к))
+           && $("пал-основа").querySelectorAll(".чип").length > її_чипи.length + 1, її_чипи);
+      await відповісти({w}, ПОВНИЙ);
+    }
 
     картки(d)[0].click();
     let с = стан(w);

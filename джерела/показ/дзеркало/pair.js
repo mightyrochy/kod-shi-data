@@ -132,7 +132,7 @@ window.createMirrorPair = function(R) {
     const own=[...family(),...кольори.map(к=>[к.hex&&tone(к.hex),к.роль==='метал'?'Метал — '+к.назва:'Білий'])];
     /* одна дія про її барви на стан: є — «Виправити» під ними, бракує — «Додати барви» */
     const є=кольориЄП();
-    place(host,relation(label('Твої барви',swatches(own)+(чому?'<p>'+e(чому)+'</p>':'')+(є?action('my-colors','Виправити'):'')),'·',label('Барви образу',(chosen?strip.outerHTML:'')+note),'pair-palette')+'<div class="pair-actions">'+(є?'':action('my-colors','Додати барви'))+(chosen?action('pair-build','Зібрати з цими','',true):'')+action('pair-summary','Моя нагода')+'</div>');
+    place(host,relation(label(ПАЛІТРА?.її_кольори?'Обличчя, білий і метал':'Твої барви',swatches(own)+(чому?'<p>'+e(чому)+'</p>':'')+(є?action('my-colors','Виправити'):'')),'·',label('Барви образу',(chosen?strip.outerHTML:'')+note),'pair-palette')+'<div class="pair-actions">'+(є?'':action('my-colors','Додати барви'))+(chosen?action('pair-build','Зібрати з цими','',true):'')+action('pair-summary','Моя нагода')+'</div>');
   }
   let reveal=null, pendingBuild=null, buildStarted=0, freshPack=null, freshProfile='';
   const buildingCards=new WeakSet(),decodedImages=new WeakMap();
