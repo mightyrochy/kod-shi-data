@@ -24,11 +24,16 @@ _СХОЖА = ("kind", *_ВИГЛЯД, "shoe.top ends at", "shoe.heel height", "
           "jewellery.scale", "jewellery.hangs to")
 _ПРО_ЦЕ = ("kind", "place")
 ПОЗА_СЛОВНИКОМ = "beyond_record"
+БЕЗ = "without"
 ПАРАМЕТРИ = {
     "record": {**ЗАПИС_ПОСИЛАННЯ,
                "description": "the item she looks for: вид or місце when she names one, and every quality she names that has a key"},
     ПОЗА_СЛОВНИКОМ: {"type": "boolean", "description": "true when she names a type or a quality that no key of the "
                                                        "record says"},
+    # «Без акрилу» перелік решти волокон не каже: вовна з акрилом у ньому теж є.
+    БЕЗ: {"type": "array", "minItems": 1, "items": ЗАПИС_ПОСИЛАННЯ,
+          "description": "what the item must not be or have, one entry for each thing she rules out; never list in record all "
+                         "that is left instead"},
     # Межа ціни — не відповідь запису, а число з її слів: відбирається за ціною картки.
     "max_price": {"type": "integer", "minimum": 1,
                   "description": "Highest price in hryvnias, only when she names a limit; for cheaper than a "
@@ -51,17 +56,32 @@ class Знахідка(NamedTuple):
 _ПОПЕРЕДУ = ("max_price", ПОЗА_СЛОВНИКОМ)
 
 
+def _перевірити_слова(запис):
+    for ключ, названі in запис.items():
+        if not названі or ключ != умови_речі.СКЛАД and not set(названі) <= set(умови_речі.СЛОВНИК.get(ключ, ())):
+            raise ValueError(f"find_item: unsupported value for record.{ключ}")
+
+
+def _без(опис):
+    """Чого в речі не має бути — умови тієї самої мови, що й відмова дня (`умови_речі.порушує`)."""
+    без = опис.get(БЕЗ) or ()
+    if not isinstance(без, (list, tuple)) or not all(isinstance(умови, dict) and умови for умови in без):
+        raise ValueError("find_item: unsupported value for without")
+    for умови in без:
+        _перевірити_слова(умови)
+    return без
+
+
 def _прочитати_опис(опис):
     """Аргументи `find_item` → (умови виду, решта умов — за питаннями, межа ціни чи None, чи є слово поза словником). Слово
     поза переліком чи порожній опис — `ValueError`. Виду вона могла й не назвати («щось червоне з шовку»)."""
     запис = опис.get("record") if isinstance(опис, dict) else None
-    if запис is None and isinstance(опис, dict) and опис.get("max_price"):  # «дешевше»: сама ціна — теж опис
+    без = _без(опис) if isinstance(опис, dict) else ()
+    if запис is None and isinstance(опис, dict) and (опис.get("max_price") or без):  # «дешевше», «без шовку» — теж опис
         запис = {}
-    if not isinstance(запис, dict) or not запис and not опис.get("max_price"):
+    if not isinstance(запис, dict) or not запис and not опис.get("max_price") and not без:
         raise ValueError("find_item: name at least one key of record")
-    for ключ, названі in запис.items():
-        if not названі or ключ != умови_речі.СКЛАД and not set(названі) <= set(умови_речі.СЛОВНИК.get(ключ, ())):
-            raise ValueError(f"find_item: unsupported value for record.{ключ}")
+    _перевірити_слова(запис)
     ціна, поза = опис.get("max_price"), опис.get(ПОЗА_СЛОВНИКОМ, False)
     if ціна is not None and (type(ціна) is not int or ціна < 1) or type(поза) is not bool \
             or set(опис) - ПАРАМЕТРИ.keys():
@@ -88,13 +108,15 @@ _КОШТУЄ = {Збіг.ТАК: 0, Збіг.МЕЖА: .5, Збіг.НЕ_ЗНА
 def знайти(каталог, опис):
     """Опис → (точні, ближчі, лічба): речі, що мають усе назване; решта речей того самого виду, для кожної з яких видно,
     чого в ній не так; `of_kind` — скільки речей виду, `без_коду` — скільки записів мовчить про ознаку (для журналу).
+    Речі з тим, що вона виключила (`БЕЗ`), нема ні там, ні там.
 
     Близькість: спершу ціна в межі, далі решта названого — що рідша ознака серед речей цього виду, то дорожче її
     втратити (чорних спідниць багато, з паєтками мало); мовчання запису коштує половину, сусідня сходинка — чверть;
     з речей іншого кольору ближча та, що тієї самої родини."""
     про_це, ознаки, межа, поза = _прочитати_опис(опис)
+    без = _без(опис)
     де, комплект = місця(про_це), умови_речі.про_комплект(про_це)
-    речі, без_коду, мають = [], Counter(), Counter()
+    речі, без_коду, мають, виключено = [], Counter(), Counter(), 0
     for р in каталог:
         if not isinstance(р, dict) or р.get("без_показу") or not р.get("id"):
             continue
@@ -106,7 +128,13 @@ def знайти(каталог, опис):
             continue
         if КОМПЛЕКТ in запис.місця and про_це and not комплект:  # просила спідницю, а не костюм із нею
             continue
+        порушує = max((умови_речі.порушує(запис, "речі", умови) for умови in без), default=Збіг.НІ)
+        if порушує >= Збіг.МЕЖА:
+            виключено += 1
+            continue
         стан = {ключ: _КОШТУЄ[умови_речі.звірити(запис, умови)] for ключ, умови in ознаки.items()}
+        if порушує is Збіг.НЕ_ЗНАЄМО:
+            стан[БЕЗ] = 1
         ціна = _ціна(р)
         if межа is not None:
             стан["max_price"] = 1 if ціна is None else 0 if ціна <= межа else 2
@@ -123,7 +151,7 @@ def знайти(каталог, опис):
         знахідка = Знахідка(р, близькість, tuple(к for к, с in стан.items() if с == 2),
                             tuple(к for к, с in стан.items() if с == 1))
         (ближчі if знахідка.інше or знахідка.не_сказано else точні).append(знахідка)
-    return точні, ближчі, {"of_kind": len(речі), "без_коду": dict(+без_коду)}
+    return точні, ближчі, {"of_kind": len(речі) + виключено, "без_коду": dict(+без_коду)}
 
 
 def мають_назване(каталог, опис):

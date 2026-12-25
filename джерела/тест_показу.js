@@ -12610,12 +12610,12 @@ async function звіритиРедакціюВидалення(){
       try {
         w.eval("режим('образи')");
         const дія = w.eval("інструментомП({name: 'change_look', args: {item: '0·ж-1@g.com', wish: 'сукню іншу, і пасок прибери', "
-          + "record: {'colours.family': ['black']}, max_price: 3000, also: [{item: '0·ж-2@g.com', action: 'remove'}]}}, {})");
+          + "record: {'colours.family': ['black']}, without: [{composition: ['silk']}], max_price: 3000, also: [{item: '0·ж-2@g.com', action: 'remove'}]}}, {})");
         await чекатиНа(() => w.eval("__черга.length") === 1, "зміна не дійшла до ядра");
         w.eval("__пустити()");
         const р = await дія, вхід = w.eval("__вхідЗаміни"), під = тексти(d).під;
         тест("кілька змін ідуть в ядро одним викликом, з описом просимої речі (#5651)",
-             JSON.stringify(вхід.нове) === '{"record":{"colours.family":["black"]},"max_price":3000}' && !вхід.саме && вхід.додати === false
+             JSON.stringify(вхід.нове) === '{"record":{"colours.family":["black"]},"without":[{"composition":["silk"]}],"max_price":3000}' && !вхід.саме && вхід.додати === false
              && JSON.stringify(вхід.ще) === '[{"прибрати":"ж-2@g.com","зняти":true,"додати":false,"слот_нової":null,"нове":null}]', вхід);
         тест("зміна, що не вийшла, названа поруч зі зробленою (#5651)",
              р.done && під.startsWith("Тепер в образі «Сукня-футляр», а не «Сукня».") && /Без цієї речі образ буде неповним, тому «[^»]+» лишається\./.test(під), [р, під]);
