@@ -134,10 +134,13 @@ class ПалітраУШтатномуЗапуску(TestCase):
                 self.addCleanup(протокол._СЕСІЇ.pop, хід["сесія"], None)
                 з, = хід["запити"]
                 промпт = json.loads(з["модель"]["messages"][0]["content"])
-                # п'ять схем K-COL-03 у порядку надійності корпусу кодами, основи — усі блоки словника відтінків (#6213)
+                # п'ять схем K-COL-03 у порядку надійності корпусу кодами; основи — її кольори, решта блоків — кодами
                 self.assertEqual(промпт["schemes"], ["neutrals_plus_accent", "tonal", "analogous", "muted_complementary",
                                                      "triad"])
-                self.assertEqual({о["id"] for о in промпт["bases"]}, set(ВІДТІНКИ))
+                її = {о["id"] for о in промпт["bases"]}
+                self.assertEqual(її, set(екран["її_кольори"]["усі"]))
+                self.assertEqual(її | set(промпт["other_bases"]), set(ВІДТІНКИ))
+                self.assertFalse(її & set(промпт["other_bases"]))
 
     def _перший_запит(self, каталог, *, намір="conventional", схема=None, портрет=None, записи="нові", вибір=None):
         профіль = {"колір": (портрет if портрет is not None else
