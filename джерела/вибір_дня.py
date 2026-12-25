@@ -227,12 +227,13 @@ def перелік(вхід):
     барвні = [б for б in усі if not б["neutral"] and б["id"] in її_коди] or [б for б in усі if not б["neutral"]]
     свої = [б for б in усі if б["id"] in її_коди or б in барвні] if її_коди else усі
     return {"її": її, "готові": _готові_під(її, вхід), "особа": портрет, "випадок": випадок, "день": день, "схеми": схеми(її),
+            "своє": вхід.get("своє") or [],
             "основи": свої, "інші_основи": [блок for блок in усі if блок not in свої], "сім_ї": list(кс.СІМ_Ї), "вхід_вікон": (риси, слова)}
 
 
 # ── КРОК 1: ПРОМПТ ──────────────────────────────────────────────────────────
-def _оголошення():
-    """Дає стилістці факти, корпусні підказки й форму її вибору."""
+def _оголошення(є_своє=False):
+    """Дає стилістці факти, корпусні підказки й форму її вибору. `є_своє` — у шафі є речі на цей день."""
     import збирач_промптів as ЗП
     import спільні_вимоги as ВИМ
     from паспорт_поля import ПОЛЯ_ПАСПОРТА
@@ -275,6 +276,8 @@ def _оголошення():
             ЗП.Поле("fixed", "her choices of scheme, colour, saturation, accent family or accent place and their sources",
                     "keep; build around them",
                     без="No fixed constraints."),
+            *((ЗП.Поле("her_wardrobe", "the clothes she already owns that fit this day: kind and main colours, as named in "
+                                       "their photos"),) if є_своє else ()),
             ЗП.Поле("reason_codes", "the only codes you may give as reasons, with their meaning", треба=True),
         ),
         правила=(
@@ -282,6 +285,9 @@ def _оголошення():
             "words. When one gives this day its own mood, take it whole, not the safest one: give its id in palette, say in "
             "scheme_reasons and base_reasons why it fits, and leave scheme, base, saturation and accent null. When another "
             "of her colours serves the day better, leave palette null and build your own.",
+            *(("The looks of the day are built on her_wardrobe first. Among the palettes that suit her and this day, take the "
+               "one in whose colours most of a whole look of hers already is, and order other_palettes the same way, "
+               "keeping every one that suits the day. Her own words about colour come before her wardrobe.",) if є_своє else ()),
             "Take a base from other_bases only when her own words or the dress code ask for that colour. Take the accent from a "
             "family that has a coloured base in bases.",
             "In other_palettes list the ids of the other ready palettes that also suit this day, the best first. When she asks "
@@ -364,6 +370,7 @@ def дані_промпта(пер):
     білий = білі_дротом(*пер["вхід_вікон"])
     return dict(ready_palettes=готові or None, ready_reasons=підстави or None, person={**пер["особа"], **білий}, case=пер["випадок"] or None, **({"day": день} if день else {}),
                 schemes=пер["схеми"], bases=пер["основи"], other_bases=[блок["id"] for блок in пер["інші_основи"]] or None, accent_families=пер["сім_ї"], fixed=фіксоване,
+                **({"her_wardrobe": пер["своє"]} if пер["своє"] else {}),
                 reason_codes=dict(ПРИЧИНИ))
 
 
@@ -375,7 +382,7 @@ def промпт(вхід):
     if not треба_обрати(вхід):
         return {"нічого": True, "лишила": []}
     пер = перелік(вхід)
-    return {"промпт": json.dumps(ЗП.зібрати(_оголошення(), дані_промпта(пер)), ensure_ascii=False),
+    return {"промпт": json.dumps(ЗП.зібрати(_оголошення(bool(пер["своє"])), дані_промпта(пер)), ensure_ascii=False),
             "лишила": _що_лишила(її), "схем": len(пер["схеми"]), "основ": len(пер["основи"]) + len(пер["інші_основи"])}
 
 
