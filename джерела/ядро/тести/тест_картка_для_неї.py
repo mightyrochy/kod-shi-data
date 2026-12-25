@@ -376,7 +376,7 @@ class РукиБезКодуПідстави(TestCase):
         межа = self._межа(self.запис["проза"])
         задум, = self._номери(межа, "stylist_note")
         self.assertEqual(межа.факти[задум]["text"], self.запис["проза"])
-        self.assertIn(задум, межа.мусить_у_тексті)
+        self.assertNotIn(задум, межа.мусить_у_тексті, "опора пояснення, а не привід питати модель удруге")
         for н in self._номери(межа, "item"):
             self.assertNotIn("details", межа.факти[н])
         описи = [ф for ф in межа.факти.values() if ф.get("field") == "details"]
