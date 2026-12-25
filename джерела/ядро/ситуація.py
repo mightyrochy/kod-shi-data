@@ -288,6 +288,18 @@ class _Записи:
         if ім == "judge_item" and "item" in аргументи:
             # річ її словами, як її записала модель у виклику: слова — з її реплік, запис — як названа річ дня
             аргументи = {**аргументи, "item": _річ_виклику(аргументи["item"], уривок, "app_action.tool.args.item")}
+        if ім == "find_item":
+            from .пошук_покупки import ПАРАМЕТРИ
+
+            фото = self.інструменти.get("фото") or ()
+            if не_її := [ф for ф in аргументи.get("goes_with_photos") or () if ф not in фото]:
+                raise Хибне("app_action.tool.args.goes_with_photos",
+                            f"{', '.join(не_її)}: not her photos; ids: {', '.join(фото) or 'none'}")
+            if "goes_with_item" in аргументи:
+                аргументи = {**аргументи, "goes_with_item": _річ_виклику(аргументи["goes_with_item"], уривок,
+                                                                         "app_action.tool.args.goes_with_item")}
+            if not {"goes_with", "goes_with_photos", "goes_with_item", "like", *ПАРАМЕТРИ} & set(аргументи):
+                raise Хибне("app_action.tool.args.record", "required: what she looks for")
         if ім == "mark_her_thing":
             аргументи = _виправлення(аргументи, "app_action.tool.args")
         return {"name": ім, "args": аргументи}

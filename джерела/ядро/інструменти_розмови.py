@@ -23,7 +23,7 @@
 from slots import КЛЮЧІ
 from та_сама_річ import сторона, та_сама_річ
 
-from . import знання, покупка, пошук_покупки, річ_гардероба, читач, ситуація as ситуація_м
+from . import до_речі, знання, покупка, пошук_покупки, річ_гардероба, читач, ситуація as ситуація_м
 from .межа_розмови import КАРТКА
 from .поняття import Збій, НазванаРіч, НЕВІДОМО
 from .назва_речі import назвати
@@ -280,7 +280,8 @@ def _з_кодами(покупка_):
     коди = [ф["code"] for р in покупка_.get("items") or () for ключ in ("findings", "supports")
             for ф in р.get(ключ) or () if isinstance(ф.get("code"), str)]
     коди += [р["day_limit"]["code"] for р in покупка_.get("items") or () if isinstance(р.get("day_limit"), dict)]
-    коди += [код for р in покупка_.get("closest") or () for код in р.get("against") or ()]
+    коди += [код for ряд in ("closest", "matches", "her_matches") for р in покупка_.get(ряд) or ()
+             for чим in ("against", "clashes", "goes") for код in р.get(чим) or ()]
     пошук = покупка_.get("search") or {}
     коди += [пошук["result"]] if "result" in пошук else []
     return {**покупка_, **({"statement_codes": визначення_заяв(коди)} if коди else {})}
@@ -516,8 +517,8 @@ def з_речами_з_фото(інструменти, с):
     ід = інструменти.get("ід") or {}
     if not речі or "find_item" not in ід:
         return інструменти
-    взірці = [*ід["find_item"].get("like", ()), *речі]
-    return {**інструменти, "ід": {**ід, "find_item": {**ід["find_item"], "like": взірці}}}
+    з_фото = {арг: [*ід["find_item"].get(арг, ()), *речі] for арг in ("like", "goes_with")}
+    return {**інструменти, "ід": {**ід, "find_item": {**ід["find_item"], **з_фото}}}
 
 
 def _взірець(ід, с, вхід, каталог):
@@ -532,10 +533,45 @@ def _взірець(ід, с, вхід, каталог):
     return річ if річ is not None and річ.запис is not None else None
 
 
+# find_item: річ, до якої шукає, — з її фото, з переліків ходу чи її словами
+_ДО_РЕЧІ = ("goes_with", "goes_with_photos", "goes_with_item")
+
+
+def _до_речі(арг, с, вхід, товари, репліки, модель):
+    """find_item із річчю, до якої шукає: речі каталогу, звірені саме з нею (`до_речі.підібрати`)."""
+    from . import запит
+
+    каталог = _каталог(вхід)
+    if not каталог:
+        return с, {"done": False, "reason": "no_catalogue"}, None, {}
+    фото = [ф for ф in арг.get("goes_with_photos") or () if ф in запит.фото_розмови(репліки)]
+    с, журнал, без_запису, невдача = yield from _прочитати_фото(фото, с, вхід, репліки, модель)
+    if невдача:
+        return с, {"done": False, **невдача}, None, журнал
+    рядки = [р for р in _записи_фото(с) if _готовий_запис(р) and set(р.get("кадри") or ()) & set(фото)]
+    опори = [покупка.річ_рядка(р) for р in рядки] + [р for ід in арг.get("goes_with") or () if (р := _взірець(ід, с, вхід, каталог))]
+    if арг.get("goes_with_item"):
+        опори.append(покупка.річ_рядка(покупка.рядок_зі_слів(_річ_з_виклику(арг["goes_with_item"]), 1)))
+    опори = tuple({р.ід: р for р in опори if р.слот != НЕВІДОМО}.values())
+    if not опори:
+        причина = "record_failed" if без_запису else "no_item_read" if фото else "no_item_in_call"
+        return с, {"done": False, "reason": причина, **({"photos": фото} if фото else {})}, None, журнал
+    її, _ = _її_для_суду([ід for ід in _її_речі(вхід) if ід not in (арг.get("goes_with") or ())], вхід)
+    її = [р for р in map(покупка.річ_рядка, її) if р.ід not in {о.ід for о in опори}]
+    опис = {к: з for к, з in арг.items() if к not in ("for_day", "like", *_ДО_РЕЧІ)}
+    try:
+        р = yield from до_речі.підібрати(dict(_вхід_суду(вхід, с, арг.get("for_day") is not False), опис=опис), каталог, опори, її,
+                                         с, модель)
+    except ValueError as помилка:
+        return с, {"done": False, "reason": str(помилка)}, None, журнал
+    товари.extend(р["картки"])
+    return с, {"done": True, **_з_кодами(р["покупка"])}, None, {**журнал, **({"описи": р["описи"]} if р["описи"] else {})}
+
+
 def _пошук(арг, с, вхід, товари=None, модель=None):
     """find_item: найближчі до її опису речі каталогу, точні — оцінені для неї картками, решта — рядком на вибір моделі.
     `товари` — сюди лягають картки, чиї номери несуть записи результату (`КАРТКА`). Генератор: вільні слова описів читає
-    модель (`покупка._за_описом`)."""
+    модель (`покупка.за_описом`)."""
     каталог = _каталог(вхід)
     if not каталог:
         return {"done": False, "reason": "no_catalogue"}, None, {}
@@ -562,6 +598,8 @@ def _до_кількості(результат, k):
     вих = {**результат, "items": речі[:k]}
     if "closest" in результат:   # найближчі йдуть після точних: не вміщається — спершу скорочуються вони
         вих["closest"] = результат["closest"][:max(0, k - len(речі))]
+    if "matches" in результат:
+        вих["matches"] = результат["matches"][:k]
     if "photos" in результат:
         вих["photos"] = [{**ф, "items": [н for н in ф["items"] if н <= k]} for ф in результат["photos"]]
     if "pairings" in результат:
@@ -591,7 +629,7 @@ def вмістити(результат, не_вміщається):
     if not isinstance(речі, list) or not не_вміщається(результат):
         return результат, None
     # найбільше k, з яким запит іще вміщається: нижче — вміщається, вище — перевірити
-    нижче, вище = 0, len(речі) + len(результат.get("closest") or ()) - 1
+    нижче, вище = 0, len(речі) + len(результат.get("closest") or результат.get("matches") or ()) - 1
     if не_вміщається(_до_кількості(результат, 0)):
         return {k: v for k, v in результат.items() if k in ("tool", "for_day")} | {"done": False, "reason": "result_too_large"}, 0
     while нижче < вище:
@@ -612,6 +650,8 @@ def виконати(виклик, с, вхід, репліки, модель=No
     try:
         if ім == "judge_item":
             с, результат, журнал = yield from _суд_і_теми(арг, с, вхід, репліки, модель, товари)
+        elif ім == "find_item" and any(арг.get(звідки) for звідки in _ДО_РЕЧІ):
+            с, результат, картка, журнал = yield from _до_речі(арг, с, вхід, товари, репліки, модель)
         elif ім == "find_item":
             результат, картка, журнал = yield from _пошук(арг, с, вхід, товари, модель)
         elif ім == "app_help":
