@@ -325,7 +325,7 @@ class Н4(unittest.TestCase):
         місце = запит["task"]["answer_schema"]["$defs"][договір_розмови.ЗАПИС_РЕЧІ]["properties"]["place"]
         прикраси = ("earrings", "necklace", "bracelet", "ring", "brooch")
         self.assertTrue(set(прикраси) <= set(місце))
-        self.assertTrue(any("when she names a place or several kinds at once" in п for п in запит["task"]["rules"]))
+        self.assertTrue(any("When she names a place (footwear, jewellery, something on top), give place instead" in п for п in запит["task"]["rules"]))
 
         self.assertEqual(с.сказала["бажання"].значення, ({"place": прикраси, "metal": ("silver",)},))
         self.assertEqual(с.сказала["бажання"].уривок, ("прикраси хочу срібні",))
