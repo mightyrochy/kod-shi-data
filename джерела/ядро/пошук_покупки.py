@@ -28,6 +28,8 @@ _ПРО_ЦЕ = ("kind", "place")
 # коричневого, а кремове до білого, і «бежеве» губило кожну четверту бежеву річ.
 НАЗВИ_КОЛЬОРУ, _НАЗВА = "colour_names", "colours.plain name"
 БЕЗ = "without"
+# Чия річ — слово крамниці (`<vendor>`) чи сама крамниця: запис за фото цього не знає.
+ЧИЄ = "made_by"
 # Сусіднє, яке ще звуть її словом (кремове для «бежевого»), іде після названого, а не впереміш із ним.
 КРАЙ, НАЗВИ_КРАЮ = "edge", "edge_colour_names"
 _НАЗВИ = {"type": "array", "minItems": 1, "items": {"type": "string", "enum": [*питання_речі.слова(_НАЗВА)]}}
@@ -57,6 +59,9 @@ _НАЗВИ = {"type": "array", "minItems": 1, "items": {"type": "string", "enum
     БЕЗ: {"type": "array", "minItems": 1, "items": ЗАПИС_ПОСИЛАННЯ,
           "description": "what the item must not be or have, one entry for each thing she rules out; never list in record all "
                          "that is left instead"},
+    ЧИЄ: {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
+          "description": "the brand or the shop whose items she wants, when she names one: its name in Latin letters as on "
+                         "its label; it never goes in beyond_record"},
     # Межа ціни — не відповідь запису, а число з її слів: відбирається за ціною картки.
     "max_price": {"type": "integer", "minimum": 1,
                   "description": "Highest price in hryvnias, only when she names a limit; for cheaper than a "
@@ -67,6 +72,11 @@ def _ціна(р):
     """Ціна картки в гривнях; 0 чи нічого — крамниця ціни не дає (`фід_розбір.чиста_ціна`)."""
     ціна = р.get("ціна")
     return ціна if isinstance(ціна, (int, float)) and not isinstance(ціна, bool) and ціна > 0 else None
+
+
+def чиє_рядка(р):
+    """Бренд і крамниця речі — ті, що їх дає крамниця."""
+    return tuple(в for в in (р.get("бренд"), р.get("магазин")) if в)
 
 
 class Знахідка(NamedTuple):
@@ -124,7 +134,7 @@ def _прочитати_опис(опис):
     назви = опис.get(НАЗВИ_КОЛЬОРУ) if isinstance(опис, dict) else None
     край = (опис.get(КРАЙ) or {}) if isinstance(опис, dict) else {}
     # «дешевше», «без шовку» — теж опис
-    без_запису = isinstance(опис, dict) and (опис.get("max_price") or без or поза or назви)
+    без_запису = isinstance(опис, dict) and (опис.get("max_price") or без or поза or назви or опис.get(ЧИЄ))
     if запис is None and без_запису:
         запис = {}
     if not isinstance(запис, dict) or not запис and not без_запису:
@@ -141,6 +151,9 @@ def _прочитати_опис(опис):
                 raise ValueError(f"find_item: unsupported value for {ключ}")
         запис = {**{к: с for к, с in запис.items() if к not in ("colours.family", "colours.lightness")}, _НАЗВА: назви}
         край = {**край, _НАЗВА: опис.get(НАЗВИ_КРАЮ, ())}
+    чиє = опис.get(ЧИЄ, ())
+    if not isinstance(чиє, (list, tuple)) or not all(isinstance(н, str) and н for н in чиє):
+        raise ValueError(f"find_item: unsupported value for {ЧИЄ}")
     ціна = опис.get("max_price")
     if ціна is not None and (type(ціна) is not int or ціна < 1) or set(опис) - ПАРАМЕТРИ.keys():
         raise ValueError("find_item: unsupported arguments")
@@ -253,6 +266,7 @@ def знайти(каталог, опис):
     де, комплект = місця(про_це | {"kind": [*про_це["kind"], *край["kind"]]} if "kind" in край else про_це), умови_речі.про_комплект(про_це)
     рисунок = any(питання_речі.ВІДПОВІДІ.get(к, {}).get("питання") == "pattern" or к == "pattern" for к in ознаки)
     речі, без_коду, мають, виключено, родини = [], Counter(), Counter(), 0, set()
+    чиї = set(опис.get(ЧИЄ) or ())
     види = про_це["kind"] if len(про_це.get("kind", ())) > 1 else ()
     for р in каталог:
         if not isinstance(р, dict) or р.get("без_показу") or not р.get("id"):
@@ -275,6 +289,8 @@ def знайти(каталог, опис):
             стан["kind"] = _КОШТУЄ[збіг]
         if порушує is Збіг.НЕ_ЗНАЄМО:
             стан[БЕЗ] = 1
+        if чиї:   # бренду не дають двадцять крамниць: там його не знаємо, а не «інший»
+            стан[ЧИЄ] = 0 if чиї & {*чиє_рядка(р)} else 2 if р.get("бренд") else 1
         ціна = _ціна(р)
         if межа is not None:
             стан["max_price"] = 1 if ціна is None else 0 if ціна <= межа else 2
