@@ -306,8 +306,9 @@ window.createMirrorPair = function(R) {
     }
     const stampButton=action('pair-reverse',reverseKey===key?'До образу':worn?'Вдягала':'Вдягала цей образ?',String(i));
     let recent='';
+    const уЗаміні=[];
     const cacheKey=АКТИВНИЙ+'/'+key+'/',saved=seenGarments;
-    pieces.forEach(p=>saved.set(cacheKey+p.id,{...p,фото:кадрРечі(p),фото_усі:[]}));
+    pieces.forEach(p=>saved.set(cacheKey+p.id,{...p}));
     /* Заміна сукні на штани додає й верх, назад — знімає: з кожного боку стільки речей, скільки змінилось. Картка,
        збережена раніше, тримає одну нову річ (`нова`). */
     const swap=(c.етапи?.заміни||[]).filter(x=>x.нові?.length||x.нова).at(-1);
@@ -321,7 +322,7 @@ window.createMirrorPair = function(R) {
       if(next.length&&old.length)recent=relation(label(old.length>1?'Були':'Була',old.map(itemPreview).join('')),'→',
         label('Тепер',next.map(itemPreview).join('')),'pair-replacement');
     }
-    function itemPreview(p){return image(кадрРечі(p),p.назва||'Річ','pair-swap-photo')+'<strong>'+e(p.назва||'Річ')+'</strong>'+(typeof p.ціна==='number'?'<small>'+e(money(p.ціна))+'</small>':'');}
+    function itemPreview(p){return (кадрРечі(p)?pieceImage(pieces.length+off.length+уЗаміні.push(p)-1,'pair-swap-photo'):'')+'<strong>'+e(p.назва||'Річ')+'</strong>'+(typeof p.ціна==='number'?'<small>'+e(money(p.ціна))+'</small>':'');}
     const itemRows=pieces.map((p,j)=>{
       const shop=/^https?:\/\//i.test(p.урл||'')?'<a class="studio-link" href="'+e(p.урл)+'" target="_blank" rel="noopener noreferrer">До крамниці</a>':'';
       const replace=!testing&&замінюванаРічП(p);
@@ -332,7 +333,7 @@ window.createMirrorPair = function(R) {
     const carryArt=oldArt?.isConnected&&(target._card===c||node('mirror-making')?.contains(oldArt));
     const sameCard=target._card===c;
     target._itemDetails=itemRows;target._pieces=pieces;target._card=c;
-    const signature=[key,testing,M.get(),worn,reverseKey,recent,itemRows,picture,tiles.join(''),попередження,JSON.stringify(pieces.map(p=>кадриРечі(p))),bodyPhoto(),entry?.дата,group?.нагода].join('·');
+    const signature=[key,testing,M.get(),worn,reverseKey,recent,itemRows,picture,tiles.join(''),попередження,JSON.stringify([...pieces,...уЗаміні].map(p=>кадриРечі(p))),bodyPhoto(),entry?.дата,group?.нагода].join('·');
     if(target._renderKey===signature)return;target._renderKey=signature;
     // Та сама картка перемальовується під її рукою: плитка, на яку вона дивиться, лишається на місці.
     const scroll=node('mirror-work'),tilesNow=()=>target.querySelectorAll('.pair-reverse-pieces>button'),seen=sameCard&&[...tilesNow()].findIndex(x=>{
@@ -344,7 +345,7 @@ window.createMirrorPair = function(R) {
     const nextArt=target.querySelector('[data-reveal-art]');
     if(carryArt&&nextArt&&oldArt!==nextArt)nextArt.replaceWith(oldArt);
     if(before!=null&&tileTop()!=null)scroll.scrollTop+=tileTop()-before;
-    bindPiecePhotos(target,[...pieces,...off.map(x=>x.річ)]);
+    bindPiecePhotos(target,[...pieces,...off.map(x=>x.річ),...уЗаміні]);
     const question=target.querySelector('[data-pair-same-piece]');
     if(question)question.replaceChildren(...питанняТієїСамоїРечі(i,''));
   }
