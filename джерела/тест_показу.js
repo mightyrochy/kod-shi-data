@@ -1494,7 +1494,9 @@ async function звіритиОднеРозуміння(){
            виразКартки().map(р => р.textContent));
       w.eval("MirrorRoom.pair.stage('understood');");
       await Promise.resolve();
-      const поправити = d.querySelector('[data-ux="pair-correct-words"]');
+      /* день після видалення нагоди лишається, тож «Змінити» є й в інших рядках: беремо кнопку рядка «Не записано» */
+      const поправити = [...d.querySelectorAll('[data-ux="pair-correct-words"]')]
+        .find(к => /Не записано/.test(к.parentElement.textContent));
       поправити?.click();
       тест("дотик до відкинутого відкриває її цитату для правки", $("чат-поле").value === "На дорозі крига!",
            $("чат-поле").value);
