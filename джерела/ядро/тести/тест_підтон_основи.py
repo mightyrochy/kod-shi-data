@@ -31,8 +31,8 @@ def _відповідь(вхід, код):
 class ПідтонОснови(TestCase):
     def test_зіставляє_зразок_без_зміни_вибору(self):
         for драп, код, прийнято in (
-            (_ТЕПЛИЙ, "light_violet", False), (_ХОЛОДНИЙ, "light_violet", True),
-            (_ТЕПЛИЙ, "vivid_orange", True), ({}, "light_violet", False),
+            (_ТЕПЛИЙ, "light_purplish_blue", False), (_ХОЛОДНИЙ, "light_purplish_blue", True),
+            (_ТЕПЛИЙ, "vivid_orange", True), ({}, "light_purplish_blue", False),
             (_ХОЛОДНИЙ, "white", False), (_ХОЛОДНИЙ, "moderate_brown", False),
         ):
             with self.subTest(драп=драп, код=код):
@@ -48,13 +48,13 @@ class ПідтонОснови(TestCase):
         for клас in ("neutral", "olive"):
             особа = {"undertone": {"class": клас, "available": True}}
             self.assertTrue(вибір_дня.підстава_підтону("scheme", None, особа, None, None)[0])
-            self.assertFalse(вибір_дня.підстава_підтону("base", "light_violet", особа, None, None)[0])
+            self.assertFalse(вибір_дня.підстава_підтону("base", "light_purplish_blue", особа, None, None)[0])
         особа = {"undertone": {"class": "cool", "available": True}}
         with patch("ядро.її_барви.вікна", return_value=Вікна({"боки_сімей": ("тепла", "холодна")}, True)):
-            self.assertFalse(вибір_дня.підстава_підтону("base", "light_violet", особа, {}, {})[0])
+            self.assertFalse(вибір_дня.підстава_підтону("base", "light_purplish_blue", особа, {}, {})[0])
 
     def test_старе_рішення_при_замінах_звіряється_з_чинним_планом(self):
-        запис = _відповідь(_вхід(_ХОЛОДНИЙ), "light_violet")
+        запис = _відповідь(_вхід(_ХОЛОДНИЙ), "light_purplish_blue")
         for драп, власна, чинна in (
             (_ХОЛОДНИЙ, False, True), (_ТЕПЛИЙ, False, False), ({}, False, False), (_ХОЛОДНИЙ, True, False),
         ):
