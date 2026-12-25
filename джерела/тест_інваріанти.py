@@ -5268,6 +5268,7 @@ console.log(JSON.stringify(назви));
 class БарвиЗаДрапуванням(unittest.TestCase):
     def test_одна_відповідь_змінює_підтон_але_не_відсіває_нейтралі(self):
         from вибір_дня import промпт
+        from ядро.відтінки import ВІДТІНКИ
 
         драп = {"білий": "не бачу різниці", "метал": "золото", "барви": "приглушені"}
         нейтралі = {о["ключ"] for о in виклик("палітри", {})["основи"]["нейтралі"]}
@@ -5282,7 +5283,10 @@ class БарвиЗаДрапуванням(unittest.TestCase):
                 self.assertEqual(екран["підтон"], {"клас": клас, "самозвіт": клас == "warm"})
                 self.assertEqual(підтон["source"] == "self_report", екран["підтон"]["самозвіт"])
                 self.assertEqual({о["ключ"] for о in екран["основи"]["нейтралі"]}, нейтралі)
-                self.assertEqual({о["id"] for о in запит["bases"] if о["neutral"]}, нейтралі)
+                її = {о["id"] for о in запит["bases"]}
+                self.assertEqual({к for к in (*її, *запит.get("other_bases", ())) if к in нейтралі}, нейтралі)
+                перелік = екран["її_кольори"]   # глибини й ясності рис не знаємо — переліку нема, і стилістка бачить усе
+                self.assertEqual(її, set(перелік["усі"]) if перелік else set(ВІДТІНКИ))
 
     def test_обрана_гама_має_перевагу_над_відповіддю_про_власні_барви(self):
         from вибір_дня import прийняти, промпт
@@ -5299,7 +5303,10 @@ class БарвиЗаДрапуванням(unittest.TestCase):
                 вхід = dict(профіль, **її)
                 запит = json.loads(промпт(вхід)["промпт"])
                 self.assertEqual(запит["fixed"]["saturation"], "vivid")
-                self.assertEqual({о["id"] for о in запит["bases"] if not о["neutral"]}, доступні)
+                барвні = {о["id"] for о in запит["bases"] if not о["neutral"]}
+                чужі = set(запит.get("other_bases", ())) - {о["ключ"] for о in меню["нейтралі"]}
+                self.assertTrue(барвні)
+                self.assertEqual(барвні | чужі, доступні)
                 відповідь = прийняти(вхід, '{"scheme":"tonal","base":"vivid_red","saturation":"muted"}')
                 стан = виклик("стан_палітри", {"її": її, "стилістка": відповідь})
                 self.assertEqual(відповідь["вибір"]["гама"], "насичені")

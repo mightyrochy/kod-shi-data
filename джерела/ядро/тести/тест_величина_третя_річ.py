@@ -211,6 +211,10 @@ class ТретяРіч(unittest.TestCase):
         сукня = _елемент("с", "сукня", **_БЕЗ_ІНТЕРЕСУ)
         self.assertEqual(_третя([сукня, _елемент("т", "взуття")])[0], {"outfit_dress_alone": "так"})
         self.assertEqual(_третя([сукня, _елемент("х", "сережки")])[0], {"outfit_dress_alone": "ні"})
+        буденна, провідна = (replace(_одяг("м", "сумка"), запис=прочитати(f"place bag | kind tote | strength {сила}", РЕДАКЦІЯ))
+                             for сила in ("background", "lead"))
+        self.assertEqual(_третя([сукня, буденна])[0], {"outfit_dress_alone": "так"})   # звичайна сумка сукні не доповнює
+        self.assertEqual(_третя([сукня, провідна])[0], {"outfit_dress_alone": "невідомо"})
         # спека знімає й K-SIL-09
         self.assertEqual(_третя([сукня], "hot")[0], {"outfit_dress_alone": "ні"})
         # сумка, головний убір, доповнення без запису, день без погоди й пори — може бути; ознака в сукні — теж

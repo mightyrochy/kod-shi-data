@@ -6549,6 +6549,10 @@
        "description": "одне речення на картці готової палітри: чому ці кольори — її. Кольорів не називай: їх видно поруч"
       },
       {
+       "const": "her_colours_why",
+       "description": "одне речення над переліком її кольорів: за чим їх відібрано. Кольорів не називай: їх видно поруч"
+      },
+      {
        "const": "ready_palettes_missing",
        "description": "рядок біля готових палітр: чого про її кольори не знаємо й тому чого в палітрах нема, або чому палітр нема зовсім"
       },
@@ -6662,6 +6666,10 @@
          {
           "const": "palette_choice_part",
           "description": "the current state of this palette part: part is scheme, base or saturation; values.value is its actual value, or null while pending; choice is its author. State only this part, do not invent a future choice after it has been made."
+         },
+         {
+          "const": "her_colours_from",
+          "description": "her colours: every colour family in the version that shares her own colouring. values.depth — how light or deep her features are (light, medium, deep; both: she carries both ends at once); values.clarity — how soft or clear they are; values.undertone — warm or cool, from the metal or white she said suits her. No undertone in values: both the warm and the cool version of a family are listed, and saying which metal or white suits her narrows the list"
          },
          {
           "const": "palette_base_echoes_hair",
