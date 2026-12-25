@@ -342,7 +342,7 @@ class ТеплоОбразу(unittest.TestCase):
         код = "outer_length_state_chosen_for_warmth"
         причини, _, _ = величини._причини([пальто], _погода("frost"))
         self.assertNotIn(код, причини, "жодне правило пропорції цьому пальту не заперечує")
-        сукня = _р("с", "place dress | kind dress | hem below knee")
+        сукня = _р("с", "place dress | kind dress | hem knee / below knee")
         причини, _, _ = величини._причини([пальто, сукня], _погода("frost"))
         self.assertEqual(причини[код], ({"weather_band": "frost", "hems_meet_at": "knee"}, (пальто.ід,)))
         self.assertEqual(величини.ПРАВИЛА[код], "K-OUT-01")

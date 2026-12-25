@@ -14,7 +14,7 @@ _РЕЧІ = (("ж-1", "сукня", "dress"), ("ж-2", "взуття", "tall boo
          ("ж-4", "сумка", "bag"), ("ж-5", "взуття", "tall boots"))
 _ТЕПЛО = "outer_length_state_chosen_for_warmth"
 # Край пальта майже збігається з подолом сукні: у мороз довжину вирішило тепло, і суд це каже (K-OUT-01).
-_ПОДІЛ = {"сукня": " | hem below knee", "верхній_шар": " | hem knee | closure front single-breasted"}
+_ПОДІЛ = {"сукня": " | hem knee / below knee", "верхній_шар": " | hem knee | closure front single-breasted"}
 _ЧОМУ = "у мороз довге застебнуте пальто важливіше за пропорцію"
 
 
