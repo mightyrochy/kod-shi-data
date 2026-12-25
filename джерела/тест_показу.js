@@ -8684,7 +8684,8 @@ async function звіритиРедакціюВидалення(){
            && ряди.map(р => р.querySelector(".пал-її-родина").textContent + ":" + р.querySelectorAll("li").length).join() === "сині:2,червоні:1,нейтралі:1"
            && ряди[0].querySelector("li").textContent === "звична " + колір.moderate_blue.назва
            && ряди[0].querySelector("i").style.background === rgb(колір.moderate_blue.hex)
-           && $("пал-її").textContent.includes(речення(мої.чому)), $("пал-її").innerHTML);
+           && $("пал-її").textContent.includes(речення(мої.чому)) && $("пал-перелік").firstChild.textContent === "Готові палітри",
+           $("пал-її").innerHTML);
       const її_чипи = [...$("пал-основа").querySelectorAll(".чип")].filter(ч => / · твій/.test(ч.textContent)).map(ч => ч.dataset.ключ.split(":")[1]);
       тест("«Увесь вибір» позначає її кольори й лишає решту", її_чипи.length > 0 && її_чипи.every(к => мої.усі.includes(к))
            && $("пал-основа").querySelectorAll(".чип").length > її_чипи.length + 1, її_чипи);
