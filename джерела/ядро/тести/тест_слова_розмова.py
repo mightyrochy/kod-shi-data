@@ -146,7 +146,18 @@ class Відповідь(unittest.TestCase):
         self.assertTrue(екран)
         self.assertEqual([list(п["colours"].values()) for п in результат["suiting_palettes"]],
                          [[к["назва"] for к in п["кольори"]] for п in екран], "ті самі, що на екрані «Барви»")
-        self.assertTrue(all(п["why"] for п in результат["suiting_palettes"]))
+        підстави = [з for п in результат["suiting_palettes"] for з in п["why"]]
+        self.assertLessEqual({з["code"] for з in підстави}, set(результат["statement_codes"]), "код без означення — здогад")
+        self.assertIn({"code": "palette_dark_from_face", "role": "dark", "feature": "eyes"}, підстави)
+
+    def test_акцент_далі_від_обличчя_названо(self):
+        """Акцент, якому місце не біля обличчя, приходить із цією підставою, і слово на неї зважає (зауваження до #7423)."""
+        ясна = готові.профіль(готові.СВІТЛА, skin_depth="very_light", hair_depth="light", hair_tone="neutral",
+                              eye_family="brown", eye_depth="light", clarity="clear")
+        профіль = {**ясна, "палітра": {"схема": "muted_complementary"}}
+        палітри = готові_палітри.для_розмови(профіль, ситуація_м.порожня("2026-12-22"))
+        self.assertIn({"code": "palette_accent_away_from_face", "role": "accent"}, [з for п in палітри for з in п["why"]])
+        self.assertIn("farther from the face", next(с.текст for с in розмова.СЛОВА if с.код == "K-PAL-01"))
 
     def test_мода_датованим_рядком_корпусу(self):
         """K-REG-04: на «що зараз носять?» відповідь має чинний датований рядок корпусу (M-09) — із сезоном і джерелом."""

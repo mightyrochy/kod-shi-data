@@ -93,9 +93,9 @@ def _з_фактів(код, текст):
         "against hers. near_face_not_known: say so. outside_near_face: put a near_face or roles_missing colour between. "
         "away_from_face: low down.")),
     _з_фактів("K-PAL-01", (
-        "Which colours suit her: name three or four from different suiting_palettes, each with her feature it answers (why); "
-        "only the one marked dark goes lower down. A colour not there is not wrong. Name furthest_colours only if she asks "
-        "what to avoid.")),
+        "Which colours suit her: name three or four from different suiting_palettes, each with her feature from why; "
+        "only role dark (not base) and an accent why puts farther from the face go low. Others are not wrong. "
+        "furthest_colours only if she asks what to avoid.")),
     _з_фактів("K-PAL-14", (
         "What to avoid: name furthest_colours as the furthest from her own, not forbidden; she can wear them away from the face. "
         "No colours given: name none. not_known: say that side is not known. no_clear_side: neither end is "
