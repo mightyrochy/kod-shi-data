@@ -147,4 +147,6 @@ def крамниця(рядок):
         підошва=tuple(підошва["не_певний"]) if isinstance(підошва, dict) else (підошва,) if підошва else (),
         пара=tuple(факти.get("pair_materials") or ()),
         ден=рядок.get("den"),
+        розміри=tuple(факти.get("sizes") or ()),
+        розміри_нема=tuple(факти.get("sizes_out") or ()),
         мірки={назва: мірка for назва, мірка in мірки.items() if "value" in мірка})

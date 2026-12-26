@@ -6377,6 +6377,72 @@
            },
            "description": "the brand or the shop whose items she wants, when she names one: its name in Latin letters as on its label; it never goes in beyond_record"
           },
+          "size": {
+           "type": "object",
+           "additionalProperties": false,
+           "minProperties": 1,
+           "properties": {
+            "letters": {
+             "type": "array",
+             "minItems": 1,
+             "items": {
+              "type": "string",
+              "enum": [
+               "XXS",
+               "XS",
+               "S",
+               "M",
+               "L",
+               "XL",
+               "XXL",
+               "XXXL",
+               "XXXXL",
+               "XXXXXL",
+               "XXXXXXL",
+               "XXXXXXXL",
+               "XXXXXXXXL"
+              ]
+             }
+            },
+            "ua": {
+             "type": "array",
+             "minItems": 1,
+             "items": {
+              "type": "number",
+              "minimum": 38,
+              "maximum": 70
+             }
+            },
+            "eu": {
+             "type": "array",
+             "minItems": 1,
+             "items": {
+              "type": "number",
+              "minimum": 30,
+              "maximum": 56
+             }
+            },
+            "jeans": {
+             "type": "array",
+             "minItems": 1,
+             "items": {
+              "type": "number",
+              "minimum": 22,
+              "maximum": 40
+             }
+            },
+            "shoes": {
+             "type": "array",
+             "minItems": 1,
+             "items": {
+              "type": "number",
+              "minimum": 33,
+              "maximum": 47
+             }
+            }
+           },
+           "description": "her own size of clothes or shoes: give it with every search for clothes or shoes once she has named it, in this message, earlier in conversation or in her_profile, so that she need not repeat it; every system she named, as she named it: ua is the ordinary number of clothes, eu only when she says it is European, jeans the waist number of jeans; never worked out from her measurements or from another system; for somebody else, their size"
+          },
           "max_price": {
            "type": "integer",
            "minimum": 1,

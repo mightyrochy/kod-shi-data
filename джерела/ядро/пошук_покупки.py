@@ -9,7 +9,7 @@ from collections import Counter
 from math import log
 from typing import NamedTuple
 
-from . import питання_речі, пул, умови_речі
+from . import питання_речі, пул, розміри, умови_речі
 from .вимоги import місця
 from .договір_розмови import ЗАПИС_ПОСИЛАННЯ
 from .поняття import НЕВІДОМО
@@ -28,6 +28,8 @@ _ПРО_ЦЕ = ("kind", "place")
 # коричневого, а кремове до білого, і «бежеве» губило кожну четверту бежеву річ.
 НАЗВИ_КОЛЬОРУ, _НАЗВА = "colour_names", "colours.plain name"
 БЕЗ = "without"
+# Її розмір: пари, якої в ньому певно нема, вона не побачить (`розміри.продає`).
+РОЗМІР = "size"
 # Чия річ — слово крамниці (`<vendor>`) чи сама крамниця: запис за фото цього не знає.
 ЧИЄ = "made_by"
 # Сусіднє, яке ще звуть її словом (кремове для «бежевого»), іде після названого, а не впереміш із ним.
@@ -62,6 +64,15 @@ _НАЗВИ = {"type": "array", "minItems": 1, "items": {"type": "string", "enum
     ЧИЄ: {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
           "description": "the brand or the shop whose items she wants, when she names one: its name in Latin letters as on "
                          "its label; it never goes in beyond_record"},
+    РОЗМІР: {"type": "object", "additionalProperties": False, "minProperties": 1, "properties": {
+        "letters": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": [*розміри.ЛІТЕРИ]}},
+        **{система: {"type": "array", "minItems": 1, "items": {"type": "number", "minimum": від, "maximum": до}}
+           for система, (від, до) in розміри.МЕЖІ.items()}},
+        "description": "her own size of clothes or shoes: give it with every search for clothes or shoes once she has named it, "
+                       "in this message, earlier in conversation or in her_profile, so that she need not repeat it; every "
+                       "system she named, as she named it: ua is the ordinary number of clothes, eu only when she says it is "
+                       "European, jeans the waist number of jeans; never worked out from her measurements or from another "
+                       "system; for somebody else, their size"},
     # Межа ціни — не відповідь запису, а число з її слів: відбирається за ціною картки.
     "max_price": {"type": "integer", "minimum": 1,
                   "description": "Highest price in hryvnias, only when she names a limit; for cheaper than a "
@@ -136,7 +147,8 @@ def _прочитати_опис(опис):
     назви = опис.get(НАЗВИ_КОЛЬОРУ) if isinstance(опис, dict) else None
     край = (опис.get(КРАЙ) or {}) if isinstance(опис, dict) else {}
     # «дешевше», «без шовку» — теж опис
-    без_запису = isinstance(опис, dict) and (опис.get("max_price") or без or поза or назви or опис.get(ЧИЄ))
+    без_запису = isinstance(опис, dict) and (опис.get("max_price") or без or поза or назви or опис.get(ЧИЄ)
+                                               or опис.get(РОЗМІР))
     if запис is None and без_запису:
         запис = {}
     if not isinstance(запис, dict) or not запис and not без_запису:
@@ -156,6 +168,8 @@ def _прочитати_опис(опис):
     чиє = опис.get(ЧИЄ, ())
     if not isinstance(чиє, (list, tuple)) or not all(isinstance(н, str) and н for н in чиє):
         raise ValueError(f"find_item: unsupported value for {ЧИЄ}")
+    if РОЗМІР in опис:
+        розміри.перевірити(опис[РОЗМІР])
     ціна = опис.get("max_price")
     if ціна is not None and (type(ціна) is not int or ціна < 1) or set(опис) - ПАРАМЕТРИ.keys():
         raise ValueError("find_item: unsupported arguments")
@@ -269,6 +283,8 @@ def знайти(каталог, опис, відмови=None):
     Речі з тим, що вона виключила (`БЕЗ`) чи від чого відмовилась раніше (`відмови` дня; крім того, що зараз сама
     просить, `умови_речі.чинні`), нема ні там, ні там.
 
+    Речі, якої крамниця в її розмірі певно не має (`РОЗМІР`), теж нема; розмірів крамниця не каже — річ серед ближчих.
+
     Близькість: спершу ціна в межі, далі решта названого — що рідша ознака серед речей цього виду, то дорожче її
     втратити (чорних спідниць багато, з паєтками мало); мовчання запису коштує половину, сусідня сходинка — чверть;
     з речей іншого кольору ближча та, що тієї самої родини."""
@@ -278,7 +294,7 @@ def знайти(каталог, опис, відмови=None):
     її_відмови = умови_речі.чинні(відмови, {**(опис.get("record") or {}), **({_НАЗВА: назви} if назви else {})})
     де, комплект = місця(про_це | {"kind": [*про_це["kind"], *край["kind"]]} if "kind" in край else про_це), умови_речі.про_комплект(про_це)
     рисунок = any(питання_речі.ВІДПОВІДІ.get(к, {}).get("питання") == "pattern" or к == "pattern" for к in ознаки)
-    речі, без_коду, мають, виключено, відмовлено, родини = [], Counter(), Counter(), 0, 0, set()
+    речі, без_коду, мають, виключено, відмовлено, не_той, родини = [], Counter(), Counter(), 0, 0, 0, set()
     чиї = set(опис.get(ЧИЄ) or ())
     види = про_це["kind"] if len(про_це.get("kind", ())) > 1 else ()
     for р in каталог:
@@ -302,6 +318,10 @@ def знайти(каталог, опис, відмови=None):
         if проти >= Збіг.МЕЖА:
             відмовлено += 1
             continue
+        розмір = розміри.продає(запис, опис[РОЗМІР]) if опис.get(РОЗМІР) else None
+        if розмір is Збіг.НІ:
+            не_той += 1
+            continue
         стан = {ключ: _КОШТУЄ[_звірити(запис, умови, край, рисунок)] for ключ, умови in ознаки.items()}
         if збіг is Збіг.МЕЖА:  # «черевики чи туфлі»
             стан["kind"] = _КОШТУЄ[збіг]
@@ -309,6 +329,8 @@ def знайти(каталог, опис, відмови=None):
             стан[БЕЗ] = 1
         if проти is Збіг.НЕ_ЗНАЄМО:
             стан[ВІДМОВА] = 1
+        if розмір is Збіг.НЕ_ЗНАЄМО:
+            стан[РОЗМІР] = 1
         if чиї:   # бренду не дають двадцять крамниць: там його не знаємо, а не «інший»
             стан[ЧИЄ] = 0 if чиї & {*чиє_рядка(р)} else 2 if р.get("бренд") else 1
         ціна = _ціна(р)
@@ -329,7 +351,8 @@ def знайти(каталог, опис, відмови=None):
         знахідка = Знахідка(р, близькість, tuple(к for к, с in стан.items() if с == 2),
                             tuple(к for к, с in стан.items() if с == 1), _КОШТУЄ[Збіг.МЕЖА] not in стан.values(), вид)
         (ближчі if знахідка.інше or знахідка.не_сказано else точні).append(знахідка)
-    return точні, ближчі, {"of_kind": len(речі) + виключено + відмовлено, "відмовлено": відмовлено, "без_коду": dict(+без_коду)}
+    return точні, ближчі, {"of_kind": len(речі) + виключено + відмовлено + не_той, "відмовлено": відмовлено,
+                            "не_той_розмір": не_той, "без_коду": dict(+без_коду)}
 
 
 def за_описом(точні, ближчі, прочитане):
@@ -411,7 +434,8 @@ def рядок_речі(запис, названі=(), списки=None):
     """Річ, яку модель зважує серед найближчих, — {ключ: слова}: вигляд і те, що вона назвала. Назвала те, чого словник не
     має, — ще й вільні слова опису (`вільні_слова`, `списки`): за ними її й обрано."""
     слова = вільні_слова(запис, списки) if списки is not None and запис is not None else ""
-    return {**відповіді(запис, dict.fromkeys((*названі, *_ВИГЛЯД))), **({"in_words": слова} if слова else {})}
+    є = розміри.перелік(запис) if запис is not None else ()
+    return {**відповіді(запис, dict.fromkeys((*названі, *_ВИГЛЯД))), **({"sizes": є} if є else {}), **({"in_words": слова} if слова else {})}
 
 
 def названі(опис):
