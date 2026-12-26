@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is 58. She has bunions on her feet. She has a wide foot. Her shoe size is 40. She cannot wear heels at all. She cannot wear narrow toes either. The outing is on Friday. She is going with her grandson to a show at the puppet theatre. Afterwards they go to a cafe. The outing is during the day. They travel by minibus. They also walk a little. It is slippery. It is minus six degrees.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"речі\": [{\"place\": [\"shoes\"], \"shoe.heel\": [\"wedge\", \"block\", \"tapered\", \"stiletto\"]}, {\"shoe.toe shape\": [\"pointed\"]}]}, \"source\": \"her_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"theatre\", \"source\": \"her_words\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"friday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": {\"value\": \"ice\", \"source\": \"derived\"}, \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"daylight\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"theatre\", \"outdoors\": \"unknown\", \"part_of_day\": \"day\", \"source\": \"her_words\", \"occasion\": \"theatre\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"social\"}, {\"place\": \"cafe\", \"outdoors\": \"unknown\", \"part_of_day\": \"day\", \"source\": \"her_words\"}], \"place\": \"theatre\", \"unknown\": [\"role\", \"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"duration_hours\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Sweater: relaxed straight cut with a soft crew neck, hip length, dusty raspberry (#A24D66), merino and cashmere blend\\nTrousers: straight leg with a comfortable elasticated back waist, full length to the ankle, deep navy (#1F2A44), warm brushed wool blend\\nCoat: quilted A-line with a two-way zip and hood, knee length, dark teal (#1F5C63), water-repellent shell with down filling\\nBoots: flat lace-up with a side zip, wide fit with a roomy round toe and soft unseamed leather over the forefoot, ankle length, dark chocolate (#3E2A23), nubuck with warm wool lining and a deeply treaded non-slip rubber sole\\nSocks: smooth seamless-toe style, mid-calf length, navy (#1F2A44), merino wool blend\\nHat: soft ribbed beanie with a turned-up brim, covering the ears, warm cream (#EFE6D5), wool and cashmere\\nScarf: wide rectangular wrap, long enough to loop once, cream with raspberry and teal check (#EFE6D5, #A24D66, #1F5C63), brushed wool\\nGloves: close-fitting with a textured grip palm, wrist-covering length, dark chocolate (#3E2A23), leather with fleece lining\\nBag: compact crossbody with a zip top, sitting at the hip, dark chocolate (#3E2A23), grained leather\\n\\nWhy this works: The raspberry sweater looks festive and neat for the theatre and stays cheerful at the cafe table once your coat is off. The warm layers and knee-length coat suit the frost and the minibus ride, and the two-way zip lets you sit and climb in comfortably. Flat boots with a deep tread give you steadier footing on ice, while the wide round toe and soft leather leave room around your bunions. The crossbody bag keeps both hands free for your grandson and for handrails.\"}],\"usage\":{\"input_tokens\":2375,\"output_tokens\":931},\"stop_reason\":\"end_turn\"}",
+  "секунд": 7.901
+ }
+}
