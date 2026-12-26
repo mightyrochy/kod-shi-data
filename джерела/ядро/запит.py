@@ -740,8 +740,8 @@ def _відлуння_її_барв(межа, картка, ситуація, з
     "day_kind_unavailable", "smooth_sole_on_ice", "short_step_on_walk", "may_slip_on_walk", "narrow_step_on_active_day",
     "narrow_step_on_stairs_or_knees", "may_slip_on_active_day", "may_slip_while_dancing", "lightest_item_on_goal_zone",
     "brightest_item_on_goal_zone", "shiniest_item_on_goal_zone"))
-# Підбор мусить дійти, коли вона ним іде, а не стоїть чи займається спортом.
-_ПІДБІР_У_ДОРОЗІ = frozenset(("heel_cost_on_walk", "heel_cost_on_surface"))
+# Підбор мусить дійти, коли вона ним іде, стоїть чи танцює; на спорт перевзуваються.
+_ПІДБОР_У_ДОРОЗІ, _ПІДБОР_НА_НОГАХ = frozenset(("heel_cost_on_walk", "heel_cost_on_surface")), ("stand", "dance")
 # Догляд за річчю після виходу (K-OUT-44, K-OUT-45) каже код.
 _ДОГЛЯД = frozenset(("suede_under_salt_no_home_cleaning", "salt_slush_warmer_wears_faster"))
 _ПІДОШВА_НА_ЛЬОДУ = {"причина": "на льоду ця пара може ковзати", "дія": "перед виходом глянь на підошву: гладка ковзає"}
@@ -908,7 +908,9 @@ def межа_картки(картка, ситуація, *, записи=None, 
             if з["код"] == "open_shoe_in_cold" and ноги_в_колготках.issuperset(речі):
                 слова = {**слова, "дія": "на довгу дорогу візьми закриту пару"}
             межа.реєстр[з["ід"]] = н = межа.знахідка(з["код"], слова, речі)
-            if поля is None and з["код"] in _ПІДБІР_У_ДОРОЗІ and є_що_зважити(з["значення"]):
+            if поля is None and є_що_зважити(з["значення"]) and (
+                    з["код"] in _ПІДБОР_У_ДОРОЗІ
+                    or з["код"] == "heel_cost_long_day" and з["значення"].get("movement") in _ПІДБОР_НА_НОГАХ):
                 межа.мусить_сказати.add(н)
             if з["код"] == ЇЇ_ВИБІР:
                 її_вибір = н

@@ -65,12 +65,14 @@ class КарткаМуситьЗнати(TestCase):
                 сказала = {"about": [межа.реєстр[заява["речі"][0]], н], "says": "Про це я тобі кажу."}
                 self.assertEqual(len(self._показ(межа, ще=[сказала])["text"]), 2, "сказане моделлю код не повторює")
 
-    def test_підбор_код_каже_лише_коли_є_що_зважити_в_дорозі(self):
+    def test_підбор_код_каже_лише_коли_є_що_зважити_на_ногах(self):
         низький = {**_ПІДБОР, "heel_cm": 2}
         for код, факти, мусить in (("heel_cost_on_walk", _ПІДБОР, True), ("heel_cost_on_walk", низький, False),
                                    ("heel_cost_on_surface", {**_ПІДБОР, "surface": "cobblestones"}, True),
+                                   ("heel_cost_long_day", {**_ПІДБОР, "movement": "dance"}, True),
+                                   ("heel_cost_long_day", {**_ПІДБОР, "movement": "stand"}, True),
                                    ("heel_cost_long_day", {**_ПІДБОР, "movement": "sport"}, False)):
-            with self.subTest(код, см=факти["heel_cm"]):
+            with self.subTest(код, см=факти["heel_cm"], рух=факти["movement"]):
                 межа = self._межа(_заява(код, ["чоботи"], "K-SHO-16", **факти))
                 self.assertEqual(self._ід(межа, код) in межа.обовʼязкові(), мусить)
 
@@ -88,6 +90,13 @@ class КарткаМуситьЗнати(TestCase):
         self.assertIn("на довгу дорогу візьми закриту", дії)
         дії = self._межа(відкрита).поради_дій({"text": [], "advice": []})
         self.assertIn("щільні колготки чи шкарпетки", дії[0]["says"])
+
+    def test_парасоля_поперед_інших_дій(self):
+        межа = self._межа(_заява("pile_on_wet_road", ["чоботи"]), _заява("legs_without_own_layer", ["сукня", "чоботи"]),
+                          _заява("outer_layer_soaks_in_rain", ["пальто"]))
+        порада = [р["says"] for р in self._показ(межа)["advice"]]
+        self.assertEqual(len(порада), 2)
+        self.assertRegex(порада[0], "парасолю")
 
     def test_слова_про_крок_спільні_з_оцінкою_її_фото(self):
         for код in ("narrow_step_on_active_day", "narrow_step_on_stairs_or_knees", "may_slip_on_active_day",
