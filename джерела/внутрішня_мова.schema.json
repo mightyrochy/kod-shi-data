@@ -1569,6 +1569,32 @@
    "minItems": 1,
    "description": "Numbers of her words this comes from"
   },
+  "size": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "in",
+    "is"
+   ],
+   "properties": {
+    "in": {
+     "type": "string",
+     "enum": [
+      "letters",
+      "ua",
+      "eu",
+      "jeans",
+      "shoes"
+     ]
+    },
+    "is": {
+     "type": [
+      "string",
+      "number"
+     ]
+    }
+   }
+  },
   "free_text": {
    "type": "object",
    "additionalProperties": false,
@@ -6375,38 +6401,15 @@
             "type": "string",
             "minLength": 1
            },
-           "description": "the brand or the shop whose items she wants, when she names one: its name in Latin letters as on its label; it never goes in beyond_record"
+           "description": "the brand or the shop whose items she wants, when she names one: in Latin letters as on its label; never in beyond_record"
           },
           "size": {
            "type": "array",
            "minItems": 1,
            "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-             "in",
-             "is"
-            ],
-            "properties": {
-             "in": {
-              "type": "string",
-              "enum": [
-               "letters",
-               "ua",
-               "eu",
-               "jeans",
-               "shoes"
-              ]
-             },
-             "is": {
-              "type": [
-               "string",
-               "number"
-              ]
-             }
-            }
+            "type": "object"
            },
-           "description": "her size, in every search for clothes or shoes once she has named it, now, earlier or in her_profile, as she named it: ua is the ordinary number of clothes; never from her measurements"
+           "description": "her size, named now, in facts or in her_profile, in every search for clothes or shoes; never from her measurements"
           },
           "max_price": {
            "type": "integer",

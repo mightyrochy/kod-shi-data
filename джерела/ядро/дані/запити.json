@@ -144,6 +144,14 @@
     ],
     "now": "Answer at once with one JSON object and nothing else: {\"yes\": [numbers], \"near\": [numbers]}."
   },
+  "розмір": {
+    "role": "You read a woman's own note about her size of clothes and shoes.",
+    "rules": [
+      "her_note is what she typed in her profile, in any words. sizes has every size of hers it names, each as {\"in\": system, \"is\": size}: letters is \"XS\", \"S\", \"M\", \"L\", \"XL\", \"XXL\", \"XXXL\" and so on, in Latin letters; ua is the ordinary number of clothes, 38 to 70; eu only when she says it is European; jeans is a waist size, 22 to 40; shoes is a number from 33 to 47, clear from her words or because no clothes have it.",
+      "One size named two ways is two entries; a range is each size in it. Her height and measurements are no size. When the note names none, sizes is empty."
+    ],
+    "now": "Answer at once with one JSON object and nothing else: {\"sizes\": [{\"in\": \"...\", \"is\": ...}]}."
+  },
   "зведення": {
     "role": "You summarise the older part of a woman's conversation with her stylist so that the conversation can go on within the model window.",
     "rules": [

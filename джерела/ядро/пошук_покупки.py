@@ -11,7 +11,7 @@ from typing import NamedTuple
 
 from . import питання_речі, пул, розміри, умови_речі
 from .вимоги import місця
-from .договір_розмови import ЗАПИС_ПОСИЛАННЯ
+from .договір_розмови import ЗАПИС_ПОСИЛАННЯ, РОЗМІРИ_ПОСИЛАННЯ
 from .поняття import НЕВІДОМО
 from .річ_таблиці import ІНШЕ, КОМПЛЕКТ, СПИСКИ
 from .умови_речі import Збіг
@@ -60,11 +60,11 @@ _НАЗВИ = {"type": "array", "minItems": 1, "items": {"type": "string", "enum
           "description": "what the item must not be or have, one entry for each thing she rules out; never list in record all "
                          "that is left instead"},
     ЧИЄ: {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
-          "description": "the brand or the shop whose items she wants, when she names one: its name in Latin letters as on "
-                         "its label; it never goes in beyond_record"},
-    РОЗМІР: {**розміри.СХЕМА,
-             "description": "her size, in every search for clothes or shoes once she has named it, now, earlier or in "
-                            "her_profile, as she named it: ua is the ordinary number of clothes; never from her measurements"},
+          "description": "the brand or the shop whose items she wants, when she names one: in Latin letters as on its label; "
+                         "never in beyond_record"},
+    РОЗМІР: {**РОЗМІРИ_ПОСИЛАННЯ,
+             "description": "her size, named now, in facts or in her_profile, in every search for clothes or shoes; never "
+                            "from her measurements"},
     # Межа ціни — не відповідь запису, а число з її слів: відбирається за ціною картки.
     "max_price": {"type": "integer", "minimum": 1,
                   "description": "Highest price in hryvnias, only when she names a limit; for cheaper than a "
