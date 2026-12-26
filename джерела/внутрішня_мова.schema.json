@@ -6325,11 +6325,11 @@
              "bronze"
             ]
            },
-           "description": "names of the neighbouring shades that some people would still call by her word: such items come after the exact ones"
+           "description": "names of the neighbouring shades, for edge"
           },
           "edge": {
            "type": "object",
-           "description": "for keys of record, their neighbouring answers that some people would still call by her word: such items come after the exact ones"
+           "description": "for keys of record, the neighbouring answers some people would still call by her word: such items come after the exact ones"
           },
           "beyond_record": {
            "type": "object",
@@ -6358,7 +6358,7 @@
              "description": "the lists of the record where a describer would write of it; left out for the shape, cut or look of the whole item"
             }
            },
-           "description": "only when she names a thing no answer of any key says: a reader then goes through the describers' own words and picks the items that are it, among those that fit record; so record still has every key that is true of it"
+           "description": "only when she names a thing no answer of any key says: a reader then looks for it in the describers' own words of the items that fit record"
           },
           "without": {
            "type": "array",
@@ -6378,70 +6378,35 @@
            "description": "the brand or the shop whose items she wants, when she names one: its name in Latin letters as on its label; it never goes in beyond_record"
           },
           "size": {
-           "type": "object",
-           "additionalProperties": false,
-           "minProperties": 1,
-           "properties": {
-            "letters": {
-             "type": "array",
-             "minItems": 1,
-             "items": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+             "in",
+             "is"
+            ],
+            "properties": {
+             "in": {
               "type": "string",
               "enum": [
-               "XXS",
-               "XS",
-               "S",
-               "M",
-               "L",
-               "XL",
-               "XXL",
-               "XXXL",
-               "XXXXL",
-               "XXXXXL",
-               "XXXXXXL",
-               "XXXXXXXL",
-               "XXXXXXXXL"
+               "letters",
+               "ua",
+               "eu",
+               "jeans",
+               "shoes"
               ]
-             }
-            },
-            "ua": {
-             "type": "array",
-             "minItems": 1,
-             "items": {
-              "type": "number",
-              "minimum": 38,
-              "maximum": 70
-             }
-            },
-            "eu": {
-             "type": "array",
-             "minItems": 1,
-             "items": {
-              "type": "number",
-              "minimum": 30,
-              "maximum": 56
-             }
-            },
-            "jeans": {
-             "type": "array",
-             "minItems": 1,
-             "items": {
-              "type": "number",
-              "minimum": 22,
-              "maximum": 40
-             }
-            },
-            "shoes": {
-             "type": "array",
-             "minItems": 1,
-             "items": {
-              "type": "number",
-              "minimum": 33,
-              "maximum": 47
+             },
+             "is": {
+              "type": [
+               "string",
+               "number"
+              ]
              }
             }
            },
-           "description": "her own size of clothes or shoes: give it with every search for clothes or shoes once she has named it, in this message, earlier in conversation or in her_profile, so that she need not repeat it; every system she named, as she named it: ua is the ordinary number of clothes, eu only when she says it is European, jeans the waist number of jeans; never worked out from her measurements or from another system; for somebody else, their size"
+           "description": "her size, in every search for clothes or shoes once she has named it, now, earlier or in her_profile, as she named it: ua is the ordinary number of clothes; never from her measurements"
           },
           "max_price": {
            "type": "integer",

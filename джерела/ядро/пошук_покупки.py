@@ -42,11 +42,10 @@ _НАЗВИ = {"type": "array", "minItems": 1, "items": {"type": "string", "enum
                     "description": "the colour she looks for: every name in the list of a shade that is exactly what her word "
                                    "names, not only its translation; record then has no colours.family and no "
                                    "colours.lightness"},
-    НАЗВИ_КРАЮ: {**_НАЗВИ, "description": "names of the neighbouring shades that some people would still call by her word: such "
-                                          "items come after the exact ones"},
+    НАЗВИ_КРАЮ: {**_НАЗВИ, "description": "names of the neighbouring shades, for edge"},
     КРАЙ: {**ЗАПИС_ПОСИЛАННЯ,
-           "description": "for keys of record, their neighbouring answers that some people would still call by her word: such "
-                          "items come after the exact ones"},
+           "description": "for keys of record, the neighbouring answers some people would still call by her word: such items "
+                          "come after the exact ones"},
     ПОЗА_СЛОВНИКОМ: {"type": "object", "additionalProperties": False, "required": ["what"], "properties": {
         "what": {"type": "string", "minLength": 1,
                  "description": "the item she means, in plain English, with what no answer of any key says and what it "
@@ -54,9 +53,8 @@ _НАЗВИ = {"type": "array", "minItems": 1, "items": {"type": "string", "enum
         "lists": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": [*СПИСКИ]},
                   "description": "the lists of the record where a describer would write of it; left out for the shape, cut or "
                                  "look of the whole item"}},
-        "description": "only when she names a thing no answer of any key says: a reader then goes through the describers' own "
-                       "words and picks the items that are it, among those that fit record; so record still has every key "
-                       "that is true of it"},
+        "description": "only when she names a thing no answer of any key says: a reader then looks for it in the describers' "
+                       "own words of the items that fit record"},
     # «Без акрилу» перелік решти волокон не каже: вовна з акрилом у ньому теж є.
     БЕЗ: {"type": "array", "minItems": 1, "items": ЗАПИС_ПОСИЛАННЯ,
           "description": "what the item must not be or have, one entry for each thing she rules out; never list in record all "
@@ -64,15 +62,9 @@ _НАЗВИ = {"type": "array", "minItems": 1, "items": {"type": "string", "enum
     ЧИЄ: {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
           "description": "the brand or the shop whose items she wants, when she names one: its name in Latin letters as on "
                          "its label; it never goes in beyond_record"},
-    РОЗМІР: {"type": "object", "additionalProperties": False, "minProperties": 1, "properties": {
-        "letters": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": [*розміри.ЛІТЕРИ]}},
-        **{система: {"type": "array", "minItems": 1, "items": {"type": "number", "minimum": від, "maximum": до}}
-           for система, (від, до) in розміри.МЕЖІ.items()}},
-        "description": "her own size of clothes or shoes: give it with every search for clothes or shoes once she has named it, "
-                       "in this message, earlier in conversation or in her_profile, so that she need not repeat it; every "
-                       "system she named, as she named it: ua is the ordinary number of clothes, eu only when she says it is "
-                       "European, jeans the waist number of jeans; never worked out from her measurements or from another "
-                       "system; for somebody else, their size"},
+    РОЗМІР: {**розміри.СХЕМА,
+             "description": "her size, in every search for clothes or shoes once she has named it, now, earlier or in "
+                            "her_profile, as she named it: ua is the ordinary number of clothes; never from her measurements"},
     # Межа ціни — не відповідь запису, а число з її слів: відбирається за ціною картки.
     "max_price": {"type": "integer", "minimum": 1,
                   "description": "Highest price in hryvnias, only when she names a limit; for cheaper than a "
@@ -169,7 +161,7 @@ def _прочитати_опис(опис):
     if not isinstance(чиє, (list, tuple)) or not all(isinstance(н, str) and н for н in чиє):
         raise ValueError(f"find_item: unsupported value for {ЧИЄ}")
     if РОЗМІР in опис:
-        розміри.перевірити(опис[РОЗМІР])
+        розміри.названий(опис[РОЗМІР])
     ціна = опис.get("max_price")
     if ціна is not None and (type(ціна) is not int or ціна < 1) or set(опис) - ПАРАМЕТРИ.keys():
         raise ValueError("find_item: unsupported arguments")
@@ -291,6 +283,7 @@ def знайти(каталог, опис, відмови=None):
     про_це, ознаки, межа, край = _прочитати_опис(опис)
     без = _без(опис)
     назви = опис.get(НАЗВИ_КОЛЬОРУ) or ()
+    її_розмір = розміри.названий(опис[РОЗМІР]) if РОЗМІР in опис else {}
     її_відмови = умови_речі.чинні(відмови, {**(опис.get("record") or {}), **({_НАЗВА: назви} if назви else {})})
     де, комплект = місця(про_це | {"kind": [*про_це["kind"], *край["kind"]]} if "kind" in край else про_це), умови_речі.про_комплект(про_це)
     рисунок = any(питання_речі.ВІДПОВІДІ.get(к, {}).get("питання") == "pattern" or к == "pattern" for к in ознаки)
@@ -318,7 +311,7 @@ def знайти(каталог, опис, відмови=None):
         if проти >= Збіг.МЕЖА:
             відмовлено += 1
             continue
-        розмір = розміри.продає(запис, опис[РОЗМІР]) if опис.get(РОЗМІР) else None
+        розмір = розміри.продає(запис, її_розмір)
         if розмір is Збіг.НІ:
             не_той += 1
             continue

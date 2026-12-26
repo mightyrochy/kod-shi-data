@@ -58,6 +58,12 @@ class ЇїРозмір(unittest.TestCase):
             with self.subTest(сире=сире, її=її):
                 self.assertIs(продає(сире, її), Збіг[збіг])
 
+    def test_точна_система_старша_за_перераховану(self):
+        """natalibolgar: «32–48, S, M, L» на «XXL або 52» — XXL крамниця не назвала, а числом розмір ніби є."""
+        сире = "32, 34, 36, 38, 40, 42, 44, 46, 48, S, M, L"
+        self.assertIs(продає(сире, {"letters": ["XXL"], "ua": [52]}), Збіг.НЕ_ЗНАЄМО)
+        self.assertIs(продає("34, 36, S, M", {"letters": ["XXL"]}), Збіг.НІ)
+
     def test_число_двох_систем_певне_лише_в_обох(self):
         self.assertIs(продає("40, 42, 44", {"ua": [44]}), Збіг.НЕ_ЗНАЄМО)   # українська 44 чи європейська 44
         self.assertIs(продає("42, 44", {"ua": [54]}), Збіг.НІ)
@@ -77,9 +83,16 @@ class ЇїРозмір(unittest.TestCase):
         self.assertIsNone(продає("ONE SIZE", {"letters": ["M"]}, "сумка", "tote"))
 
     def test_чуже_значення(self):
-        for чуже in ({}, {"cm": [90]}, {"letters": ["46"]}, {"shoes": [25]}, {"ua": []}, ["M"]):
+        for система, розмір in (("cm", 90), ("letters", "46"), ("shoes", 25), ("ua", "46"), ("ua", None)):
+            with self.subTest(система=система, розмір=розмір), self.assertRaises(ValueError):
+                розміри.названий([{"in": система, "is": розмір}])
+        for чуже in ([], {"ua": [46]}, ["M"]):
             with self.subTest(чуже=чуже), self.assertRaises(ValueError):
-                розміри.перевірити(чуже)
+                розміри.названий(чуже)
+
+    def test_назвала_двома_системами(self):
+        self.assertEqual(розміри.названий([{"in": "letters", "is": "M"}, {"in": "ua", "is": 46}, {"in": "ua", "is": 48}]),
+                         {"letters": ["M"], "ua": [46, 48]})
 
 
 class ПошукЗаРозміром(unittest.TestCase):
@@ -87,13 +100,13 @@ class ПошукЗаРозміром(unittest.TestCase):
                рядок("ж-мовчить", "pumps", "взуття", None)]
 
     def test_пари_без_її_розміру_не_видно(self):
-        точні, ближчі, лічба = пошук_покупки.знайти(self.КАТАЛОГ, {"record": {"kind": ["pumps"]}, "size": {"shoes": [42]}})
+        точні, ближчі, лічба = пошук_покупки.знайти(self.КАТАЛОГ, {"record": {"kind": ["pumps"]}, "size": [{"in": "shoes", "is": 42}]})
         self.assertEqual([з.рядок["id"] for з in точні], ["ж-є"])
         self.assertEqual([(з.рядок["id"], з.не_сказано) for з in ближчі], [("ж-мовчить", ("size",))])
         self.assertEqual((лічба["не_той_розмір"], лічба["of_kind"]), (1, 3))
 
     def test_розмір_одягу_пари_не_спиняє(self):
-        точні, _, _ = пошук_покупки.знайти(self.КАТАЛОГ, {"record": {"kind": ["pumps"]}, "size": {"letters": ["M"]}})
+        точні, _, _ = пошук_покупки.знайти(self.КАТАЛОГ, {"record": {"kind": ["pumps"]}, "size": [{"in": "letters", "is": "M"}]})
         self.assertEqual(len(точні), 3)
 
     def test_модель_бачить_розміри(self):
