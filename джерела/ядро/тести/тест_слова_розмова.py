@@ -17,13 +17,13 @@ from ядро.тести.тест_одне_вікно import ПРОФІЛЬ_ГЛ
 # Положення задачі #6864 й #7295, які жінка чує у відповіді на своє питання.
 ПОЛОЖЕННЯ = {
     "K-OUT-42", "K-SHO-13", "K-SHO-14", "K-SIZ-01", "K-END-02", "T6-3.6b", "T6-3.6f", "T6-3.6e", "T6-8", "R-USE-05", "R-USE-06",
-    "R-USE-09", "T6-3.6d", "R-USE-01", "R-USE-02", "R-USE-08", "T6-3.6a", "K-PAL-17", "K-PAL-17.face", "K-PAL-14",
-    "R-CHEV-08.face", "R-CHEV-02", "R-CHEV-18", "K-REG-04", "T8-A.1", "T6-4.6", "T6-5", "R-ONB-06"}
+    "R-USE-09", "T6-3.6d", "R-USE-01", "R-USE-02", "R-USE-08", "T6-3.6a", "K-PAL-17", "K-PAL-17.face", "K-PAL-01",
+    "K-PAL-14", "R-CHEV-08.face", "R-CHEV-02", "R-CHEV-18", "K-REG-04", "T8-A.1", "T6-4.6", "T6-5", "R-ONB-06"}
 # Їх пишуть частини про верхній шар, матеріали й прикраси, а чує жінка теж у розмові.
 СУСІДНІ = {"K-OUT-43", "K-OUT-18.buying", "K-EYE-02"}
 
-# Читають `her_wardrobe`, `her_palette_in_wardrobe` і `furthest_colours` — факти `tool_result`.
-З_ФАКТІВ = {"T6-3.6a", "K-PAL-17", "K-PAL-17.face", "K-PAL-14"}
+# Читають `her_wardrobe`, `her_palette_in_wardrobe`, `suiting_palettes` і `furthest_colours` — факти `tool_result`.
+З_ФАКТІВ = {"T6-3.6a", "K-PAL-17", "K-PAL-17.face", "K-PAL-01", "K-PAL-14"}
 
 
 def _найдальші(профіль):
@@ -138,6 +138,26 @@ class Відповідь(unittest.TestCase):
         self.assertNotIn("items", результат)
         self.assertTrue(any("tool_result has no items" in п for п in задача["rules"]))
         self.assertEqual(len(модель.запити), 2)
+
+    def test_які_барви_личать(self):
+        """Було: на «який колір мені йде?» факти називали лише найдальші від неї, і жодного свого вона не чула."""
+        результат = _питання({"topics": ["her_colours"]})[1]
+        екран = готові_палітри.для_неї(ПРОФІЛЬ_ГЛИБОКИЙ, ситуація_м.порожня("2026-12-22"))["готові"]
+        self.assertTrue(екран)
+        self.assertEqual([list(п["colours"].values()) for п in результат["suiting_palettes"]],
+                         [[к["назва"] for к in п["кольори"]] for п in екран], "ті самі, що на екрані «Барви»")
+        підстави = [з for п in результат["suiting_palettes"] for з in п["why"]]
+        self.assertLessEqual({з["code"] for з in підстави}, set(результат["statement_codes"]), "код без означення — здогад")
+        self.assertIn({"code": "palette_dark_from_face", "role": "dark", "feature": "eyes"}, підстави)
+
+    def test_акцент_далі_від_обличчя_названо(self):
+        """Акцент, якому місце не біля обличчя, приходить із цією підставою, і слово на неї зважає (зауваження до #7423)."""
+        ясна = готові.профіль(готові.СВІТЛА, skin_depth="very_light", hair_depth="light", hair_tone="neutral",
+                              eye_family="brown", eye_depth="light", clarity="clear")
+        профіль = {**ясна, "палітра": {"схема": "muted_complementary"}}
+        палітри = готові_палітри.для_розмови(профіль, ситуація_м.порожня("2026-12-22"))
+        self.assertIn({"code": "palette_accent_away_from_face", "role": "accent"}, [з for п in палітри for з in п["why"]])
+        self.assertIn("farther from the face", next(с.текст for с in розмова.СЛОВА if с.код == "K-PAL-01"))
 
     def test_мода_датованим_рядком_корпусу(self):
         """K-REG-04: на «що зараз носять?» відповідь має чинний датований рядок корпусу (M-09) — із сезоном і джерелом."""
