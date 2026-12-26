@@ -3,7 +3,7 @@ import json
 from unittest import TestCase
 from unittest.mock import patch
 
-from ядро import величини, під_день, пул, розбір, руки, суд
+from ядро import величини, запит, під_день, пул, розбір, руки, суд
 from ядро.поняття import Збій, Ситуація
 from ядро.тести.тест_вимоги_дня import _рядок
 from ядро.тести.тест_н2 import _відповідь as _відповідь_з_полями
@@ -123,6 +123,27 @@ class ПриміркаНестачі(TestCase):
                 self.assertFalse(any(з.правило == "K-CRA-07" for з in вирок.заяви))
                 self.assertEqual(вирок.чекліст["excess.one_metal"], {"стан": "немає_входу", "поле": "metal_tone"})
 
+    def test_менше_образів_ніж_просили_добирає_решту(self):
+        """Прогін 26.12: замість десяти образів прийшов один, і збір пішов далі з ним."""
+        _, сукня, пара = self._добір(self.каталог[:-1])
+
+        def образи(*іди):
+            return _відповідь_з_полями(outfits=[{"id": ід, "items": [сукня, пара]} for ід in іди])
+
+        with patch.dict(запит.ДОБІР, скласти=3):
+            for друга, стало in ((("o1", "o2", "o3"), ["o1", "o2", "o3"]), (("o2",), ["o1", "o2"]), ((), ["o1"])):
+                with self.subTest(друга=друга):
+                    self._почати(сукня, пара)
+                    повтор = json.loads(self.обмін.send(образи("o1")).модель["messages"][0]["content"])["retry"]
+                    self.assertRegex(повтор["reason"], "only 1 of 3 outfits came.*id o1, .*Return only the other 2")
+                    with self.assertRaises(StopIteration) as кінець:
+                        self.обмін.send(образи(*друга))
+                    self.assertEqual([о.номер for о in кінець.exception.value[0]], стало)
+            self._почати(сукня, пара)
+            with self.assertRaises(StopIteration):
+                self.обмін.send(образи("o1", "o2", "o3"))
+
+    @patch.dict(запит.ДОБІР, скласти=1)
     def test_носіння_доповнення_за_назвою_не_складає_вдруге(self):
         """Прогін 22.12, похорон: «щільні теплі чорні колготки» у worn назвою, а не номером, забракували всі десять
         образів, і складачка складала їх удруге."""

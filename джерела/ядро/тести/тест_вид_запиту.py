@@ -24,6 +24,11 @@ class ВидДоповнення(unittest.TestCase):
         self.пул = пул.зібрати(self.день, 1, 37, каталог)
         self.запит = запит.запит("складання", self.пул, self.день, {})
 
+    def test_прохання_писати_відразу_стоїть_у_складанні_останнім(self):
+        тіло = json.loads(self.запит.модель["messages"][0]["content"])
+        self.assertEqual(list(тіло)[-1], "now")
+        self.assertTrue(тіло["now"].startswith("Your reply starts with {"))
+
     def test_складання_отримує_допустимі_коди_виду(self):
         """Однакові коди отримують модель через текст і локальний декодер через схему."""
         модель = self.запит.модель
