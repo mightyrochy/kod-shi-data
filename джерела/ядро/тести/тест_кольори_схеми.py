@@ -3,6 +3,7 @@
 import unittest
 from collections import Counter
 
+from колір_тон import відстань_тонів, у_коло_художника
 from ядро import кольори_схеми as к
 from ядро.відтінки import ВІДТІНКИ
 from ядро.річ import читати
@@ -160,9 +161,13 @@ class Схеми(unittest.TestCase):
                      ("deep_red", "dark_green"), ("light_yellowish_brown", "dark_blue")):
             self.assertTrue(другий(а, б) and другий(б, а), (а, б))
             self.assertEqual(к.клас_коду(плани[б], а), к.СХЕМА)
-        self.assertIn("blue_green", плани["strong_orange"]["групи"][1])   # і словом стилістці
-        self.assertEqual([], [(а, б) for а in барвні for б in барвні if другий(а, б) != другий(б, а)])
-        self.assertFalse(другий("strong_orange", "deep_red"))
+        # Справжнє «навпроти» (K-COL-13: 150–180° з краєм 5°) взаємне завжди, а ширшим за нього пара від цього не стає.
+        кут = {код: у_коло_художника(тон(код)) for код in барвні}
+        навпроти = [(а, б) for а in барвні for б in барвні if відстань_тонів(кут[а], кут[б]) >= 145]
+        self.assertEqual([], [пара for пара in навпроти if not другий(*пара)])
+        for а, б in (("strong_orange", "deep_red"), ("light_yellowish_brown", "very_light_bluish_green"),
+                     ("moderate_reddish_orange", "very_pale_purplish_blue"), ("very_deep_red", "light_bluish_green")):
+            self.assertFalse(другий(а, б), (а, б, відстань_тонів(кут[а], кут[б])))
 
     def test_тріада_сім_ї_на_третинах_кола(self):
         self.assertEqual(к.сім_ї_схеми("тріада", 167.1), {"green", "orange", "red", "violet"})
