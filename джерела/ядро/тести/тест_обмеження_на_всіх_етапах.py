@@ -107,6 +107,10 @@ class ДеВоноВРечі(unittest.TestCase):
                 ((("shell", "cotton"), ("lining", "viscose"), ("filling", "wool")), Збіг.НІ, Збіг.ТАК),
                 ((("shell", "cotton"), ("lining", "viscose"), ("trim", "wool")), Збіг.НЕ_ЗНАЄМО, Збіг.ТАК),
                 ((("shell", "cotton"),), Збіг.НІ, Збіг.НЕ_ЗНАЄМО),
+                ((("shell", "cotton", 70), ("lining", "viscose")), Збіг.НЕ_ЗНАЄМО, Збіг.НЕ_ЗНАЄМО),
+                ((("shell", "cotton"), ("lining", "viscose", 60)), Збіг.НІ, Збіг.НЕ_ЗНАЄМО),
+                ((("shell", "cotton"), ("lining", "viscose"), ("trim", "silk", 60)), Збіг.НІ, Збіг.НЕ_ЗНАЄМО),
+                ((("shell", "cotton"), ("shell", "linen"), ("lining", "viscose")), Збіг.НІ, Збіг.НІ),
                 ((), Збіг.НЕ_ЗНАЄМО, Збіг.НЕ_ЗНАЄМО)):
             with self.subTest(склад=склад):
                 запис = читати(_рядок("р", "верхній_шар", пальто, **_склад(*склад))).запис
