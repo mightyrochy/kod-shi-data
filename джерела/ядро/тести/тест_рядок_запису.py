@@ -16,21 +16,22 @@ from ядро.тести.записи_проб import речі_проб, річ_
 _КАНДИДАТ = {"за": None}
 
 
-def _за_легендою(текст):
-    """Рядок так, як його читає стилістка: чого в речі нема — те звичне, що назвала легенда."""
+def _за_легендою(текст, доповнення=""):
+    """Рядок так, як його читає стилістка: чого в речі нема — те звичне, що назвала легенда. Відповіді доповнення стоять
+    у кінці рядка; кожна — про свою річ."""
+    рядки = текст.removesuffix(доповнення)
+    (цілого, речі), (ще, ще_речі) = map(стислий_запис._за_речами, (рядки, доповнення))
     вихід = []
-    for номер, блок in enumerate(стислий_запис._РІЧ_КОМПЛЕКТУ.split(текст)):
-        рядки = [р for р in блок.split("\n") if р]
-        відповіді = стислий_запис._відповіді(рядки)
-        місця = стислий_запис._місця(відповіді)
-        if номер % 2 == 0:
-            рядки = [р if "presence" not in р or "eye goes to" in р else
-                     р.replace(п, f"{п}; eye goes to whole item") for р in рядки
-                     for п in (next((в for в in р.split(" | ") if в.startswith("presence")), ""),)]
-            рядки.append(" | ".join(
-                f"{п} {в}" for п, в in рядок_запису._ЧАСТЕ.items() if not any(в.startswith(п) for в in відповіді)
-                and (not номер if п == "photos show" else місця & set(таблиця.ПИТАННЯ[п]["місця"]) - {"set"})))
-        вихід += рядки
+    for номер, (знак, річ) in {0: ("", цілого), **речі}.items():
+        сказане = стислий_запис._відповіді([*річ, *(ще_речі.get(номер, ("", ()))[1] if номер else ще)])
+        місця = стислий_запис._місця(сказане)
+        for р in річ:
+            п = next((в for в in р.split(" | ") if в.startswith("presence")), None)
+            вихід.append(р if п is None or any("eye goes to" in в for в in сказане) else р.replace(п, f"{п}; eye goes to whole item"))
+        вихід.insert(len(вихід) - len(річ), знак)
+        вихід.append(" | ".join(
+            f"{п} {в}" for п, в in рядок_запису._ЧАСТЕ.items() if not any(в.startswith(п) for в in сказане)
+            and (not номер if п == "photos show" else місця & set(таблиця.ПИТАННЯ[п]["місця"]) - {"set"})))
     return "\n".join(filter(None, вихід))
 
 
@@ -60,8 +61,9 @@ class РядокЗапису(unittest.TestCase):
         інші, повні, було, стало = [], [], 0, 0
         for ід, р in кандидати.items():
             рядок = запит._рядок(1, р, _КАНДИДАТ)
-            прочитане = _за_легендою(розгорнути(рядок["record"], рядок["kind"]))
-            інші += ((ід, *_інші_відповіді(р.запис, прочитати(прочитане, р.запис.редакція))),)
+            ще = р.запис.доповнення
+            прочитане = _за_легендою(розгорнути(рядок["record"], рядок["kind"]), ще)
+            інші += ((ід, *_інші_відповіді(р.запис, прочитати(прочитане, р.запис.редакція, доповнення=ще))),)
             if рядок["record"].startswith("\n"):
                 повні.append(ід)
             було += len(рядок_запису.опис(р.запис))
@@ -115,6 +117,29 @@ class РядокЗапису(unittest.TestCase):
             "place outer layer | kind blazer | back ? | metal gold\nclosure front does not open | material tweed\n+\n"
             "place bottom | kind skirt | pattern check; name tartan | season any / winter | waistline none\n"
             "character ordinary | adds width hips\n+1\nmetal none"))
+
+    def test_доповнення_однієї_речі_комплекту_не_відповідає_за_іншу(self):
+        """Рецензія #7444: «+1 metal silver» знімало «metal ?» з другої речі, і стилістка читала «металу нема»."""
+        річ = "\n+\nplace {} | kind {} | back closed | skin shown none | adds width nowhere | pattern none | season any"
+        запис = "place set | kind matching set | metal gold" + річ.format("top", "vest") + річ.format("bottom", "skirt")
+        коротко = рядок_запису.коротко(прочитати(запис, 6, доповнення="+ 1\nmetal silver"))
+        цілого, перша, друга, доповнення = коротко.split("\n+")
+        self.assertIn("metal gold", цілого)
+        self.assertNotIn("metal", перша)
+        self.assertIn("metal ?", друга)
+        self.assertEqual(доповнення, " 1\nmetal silver")
+
+    def test_легенда_каже_про_які_речі_питання(self):
+        """#6704: мовчання про спину й відкриту шкіру босоніжок читалось як «закрито»."""
+        легенда = рядок_запису.легенда()
+        for питання, місця in ((("skin shown",), таблиця.ПИТАННЯ["skin shown"]["місця"]),
+                               (("collar type", "closure front"), таблиця.ПИТАННЯ["closure"]["місця"])):
+            self.assertIn(f"{', '.join(питання)} — {', '.join(місця)}", легенда)
+        перелік = легенда.partition("asked only about some items: ")[2].partition(". About any other")[0]
+        названі = {п for гурт in перелік.split("; ") for п in гурт.partition(" — ")[0].split(", ")}
+        for питання in рядок_запису._ЧАСТЕ:
+            про_всі = "watch" in таблиця.ПИТАННЯ.get(питання, {"місця": ["watch"]})["місця"]
+            self.assertEqual(питання in названі, not про_всі, питання)
 
     def test_слова_крамниці_з_точних_даних(self):
         крамниця = Крамниця(склад=(Волокно("shell", "wool", 80), Волокно("shell", "polyester", 20),

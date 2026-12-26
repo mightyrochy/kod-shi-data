@@ -47,7 +47,8 @@ def _зайве():
                       if not {"звичне_коли", "звичне_місця"} & set(ч)}},
         частини=(*(f"eye goes to {в}" for в in _КУДИ_ОКО.values()),
                  *(f"{ч['частина']} {ч['звичне']}" for ч in (матеріал, блиск))),
-        питання={п: (о["місця"], о.get("звичне_до_редакції", 0)) for п, о in питання.items()}, куди=куди)
+        питання={п: (о["місця"], о.get("звичне_до_редакції", 0)) for п, о in питання.items()}, куди=куди,
+        цілого=tuple(f"{п} " for п in таблиця.ЦІЛОГО))
 
 
 def коротко(запис):
@@ -58,6 +59,21 @@ def коротко(запис):
 def опис_у_пулі(запис, вид):
     """`коротко` для рядка пулу речі виду `вид` — стисло (`стислий_запис`); читання — `легенда`."""
     return стиснути(коротко(запис), вид)
+
+
+def _місця_питань(назви):
+    """Кого питають не про все: «collar type — dress, jumpsuit, top, outer layer; …». Питання названі так, як у переліку
+    звичного; місця — з таблиці. Про решту речей пропуск не каже нічого."""
+    усі = tuple(dict.fromkeys(м for о in таблиця.ПИТАННЯ.values() for м in о["місця"]))
+    місця = {н: set(о["місця"]) for п, о in таблиця.ПИТАННЯ.items()
+             for н in (п, *(f"{п} {ч['частина']}" for ч in о.get("частини", ())))}
+    гурти = {}
+    for назва in назви:
+        if назва in місця and місця[назва] != set(усі):
+            гурти.setdefault(tuple(м for м in усі if м in місця[назва]), []).append(назва)
+    return "; ".join(
+        f"{', '.join(н)} — {', '.join(м) if len(м) <= len(усі) // 2 else 'all but ' + ', '.join(х for х in усі if х not in м)}"
+        for м, н in гурти.items())
 
 
 @cache
@@ -74,8 +90,9 @@ def легенда():
             "separated by |. The item's place is column kind, so it is not repeated: a line starting with | had it "
             "first (outerwear is an outer layer). A record with real line breaks instead of ¦ is written in full. "
             "a / b lies between a and b, ? is not known. After a line + comes the next piece of a set. Scales — "
-            f"{шкали}. Left out because it is usual, for each piece of a set separately — {звичне}. For fibre content "
-            "use shop. warms, rain and snow and wind are estimates from the photos, not the shop's words: to her, call "
+            f"{шкали}. Left out because it is usual, for each piece of a set separately — {звичне}. Some of these are "
+            f"asked only about some items: {_місця_питань(звичні)}. About any other item their absence says nothing: open "
+            "shoes have no skin shown or back answer. For fibre content use shop. warms, rain and snow and wind are estimates from the photos, not the shop's words: to her, call "
             "them your estimate («за моєю оцінкою»)")
 
 
