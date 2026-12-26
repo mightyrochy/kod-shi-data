@@ -538,7 +538,7 @@ def _факти_відхиленого(суд):
 _ДІЇ_ЗАВЖДИ = {код: місце for місце, код in enumerate((
     "outer_layer_soaks_in_rain", "legs_without_own_layer", "smooth_sole_on_ice", "open_shoe_in_cold",
     "her_pair_cold_in_frost", "low_warm_pair_in_frost", "trousers_only_layer_on_legs_in_frost", "oversize_lets_wind_in",
-    "pile_on_wet_road", "silk_scarf_in_snow"))}
+    "pile_on_wet_road", "suede_in_dry_snow", "ruined_when_wet", "silk_scarf_in_snow"))}
 
 
 def _несказані_дії(межа, показано):

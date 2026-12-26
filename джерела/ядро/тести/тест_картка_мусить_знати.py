@@ -38,6 +38,8 @@ class КарткаМуситьЗнати(TestCase):
         сніг = _заява("suede_in_dry_snow", ["пальто"], precipitation="snow")
         поради = [р["says"] for р in self._показ(self._межа(сніг))["advice"]]
         self.assertRegex(" ".join(поради), "(?i)струшуй сніг одразу")
+        понад_дві = " ".join(р["says"] for р in self._показ(self._межа(сніг), порад=2)["advice"])
+        self.assertRegex(понад_дві, "(?i)струшуй сніг одразу")
         self.assertRegex(поради[-1], "щіткою")
         під_сіллю = self._показ(self._межа(сніг, _заява("suede_under_salt_no_home_cleaning", ["пальто"])))["advice"]
         self.assertNotIn("щіткою", " ".join(р["says"] for р in під_сіллю))
