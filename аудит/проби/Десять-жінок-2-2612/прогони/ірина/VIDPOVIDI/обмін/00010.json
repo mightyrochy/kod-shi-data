@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Dress: V-neck, softly draped wrap-style front, gently flared skirt, long opaque straight sleeves to the wrist with a relaxed fit, midi length to mid-calf, deep plum (#5A2A4A), heavy matte stretch crepe\\nTights: smooth semi-opaque, full length, dark plum-brown (#3B2A30), microfiber\\nCoat: single-breasted, straight relaxed cut with a shawl collar and roomy sleeves, long midi length covering the dress, dark graphite (#3A3A40), wool and cashmere blend\\nShoes: ankle boots with an almond toe, low stable block heel, close-fitting shaft and non-slip sole, ankle length, dark plum-brown (#3B2A30), suede\\nEarrings: smooth elongated drops, short of the shoulders, soft silver (#BFC1C2), polished metal\\nBag: slim clutch with a detachable chain strap, compact, graphite (#3A3A40), satin\\n\\nThis outfit works because one deep, plain color flows through the dress and looks festive without any print, while the soft plum sits beautifully with your hair and eyes. The sleeves cover your arms fully and stay comfortably loose, and the V-neck and earrings draw attention up to your face. The flared skirt and low block heel let you sit for hours and then dance with ease. The long warm coat and non-slip boots take care of the frost between the taxi and the restaurant.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"темно-сливова сукня міді\\\",\\\"details\\\":\\\"V-подібний виріз, м'яко задрапований перед на запах, злегка розкльошена спідниця, довгі непрозорі прямі рукави до зап'ястя вільного крою, довжина міді до середини литки, щільний матовий стрейч-креп\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#5a2a4a\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темні сливово-коричневі колготки\\\",\\\"details\\\":\\\"гладкі напівнепрозорі, повної довжини, мікрофібра\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#3b2a30\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-графітове пальто\\\",\\\"details\\\":\\\"однобортне, прямий вільний крій, шалевий комір і просторі рукави, довге міді, що закриває сукню, суміш вовни та кашеміру\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#3a3a40\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темні сливово-коричневі замшеві ботильйони\\\",\\\"details\\\":\\\"мигдалеподібний носок, низький стійкий блочний каблук, прилегле голенище до щиколотки, неслизька підошва, замша\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#3b2a30\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"сріблясті сережки-краплі\\\",\\\"details\\\":\\\"гладкі видовжені краплі, не досягають плечей, м'яке срібло, полірований метал\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#bfc1c2\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"графітовий сатиновий клатч\\\",\\\"details\\\":\\\"тонкий, компактний, зі знімним ремінцем-ланцюжком, сатин\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#3a3a40\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2272,\"output_tokens\":587},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.479
+ }
+}

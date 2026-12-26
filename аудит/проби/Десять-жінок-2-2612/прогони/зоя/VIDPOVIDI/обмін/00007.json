@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"Her friend is getting married. She is a guest. The wedding is on the 29th. She is 26. White is not allowed, because it is for the bride. She does not like yellow. She wants a dress with open shoulders. It will be cold in the registry office. Her shoe size is 39. The marriage registration is during the day. Then there is a restaurant until night. It will be frosty, minus seven degrees. They will be driven by car.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"речі\": [{\"colours.family\": [\"white\"]}, {\"colours.family\": [\"yellow\"]}]}, \"source\": \"her_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"dress\", \"sundress\", \"shirt dress\", \"blazer dress\", \"sweater dress\", \"sheath dress\", \"slip dress\"], \"skin shown\": [\"shoulder\"]}, \"name\": \"сукню з відкритими плечима\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"her_words\"}], \"day\": {\"occasion\": {\"value\": \"wedding_guest\", \"source\": \"her_words\"}, \"role\": {\"value\": \"guest\", \"source\": \"her_words\"}, \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"sit\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"wedding\", \"outdoors\": false, \"part_of_day\": \"day\", \"source\": \"her_words\", \"occasion\": \"wedding_guest\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}, {\"place\": \"festive_dinner\", \"outdoors\": false, \"part_of_day\": \"evening\", \"source\": \"her_words\", \"occasion\": \"wedding_guest\", \"stage\": 1, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}], \"place\": \"wedding\", \"unknown\": [\"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Dress: off-the-shoulder, long fitted sleeves, softly draped bodice and A-line skirt, midi length, deep emerald #0F5C4A, stretch velvet\\nJacket for the registry office: cropped, collarless, open front, waist length, deep emerald #0F5C4A, wool crepe\\nCoat: tailored wrap coat with a wide collar and tie belt, long length below the dress hem, dark chocolate #3F2A23, wool and cashmere blend\\nTights: smooth semi-sheer, full length, soft black #2B2829, warm fleece-lined knit with a sheer-look finish\\nShoes: closed pointed-toe pumps with an ankle strap and stable block heel, low-cut, dark chocolate #3F2A23, suede\\nBoots for outdoors: sleek insulated boots with a non-slip sole, ankle length, dark chocolate #3F2A23, leather with warm lining\\nBag: structured clutch with a slim detachable chain, compact size, dark chocolate #3F2A23, suede\\nEarrings: slender drops, shoulder-skimming length, silver #C0C2C6, polished silver with clear crystals\\nGloves: close-fitting, wrist length, dark chocolate #3F2A23, cashmere-lined leather\\n\\nThe off-the-shoulder neckline gives you the open-shoulder dress you wanted, while long sleeves and velvet keep it comfortable in winter. Wear the cropped jacket in the cool registry office, then take it off at the restaurant to show your shoulders for the evening. The long coat, warm tights and boots cover you between the car and the door, and you can change into the pumps once inside. Rich emerald with chocolate and silver feels festive for both day and night, and leaves white to the bride.\"}],\"usage\":{\"input_tokens\":2464,\"output_tokens\":1130},\"stop_reason\":\"end_turn\"}",
+  "секунд": 9.376
+ }
+}
