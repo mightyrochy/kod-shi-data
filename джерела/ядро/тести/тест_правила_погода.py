@@ -771,7 +771,8 @@ class ЇїСловоПроПаруВзимку(unittest.TestCase):
             self.assertEqual({о: осі[о] for о in очікувано}, очікувано)
 
     def test_сумка_в_сніг_як_взуття_а_сіль_без_снігу_її_не_знімає(self):
-        """K-WEA-08, таблиця XXIX.2: «замша — вето, як у взутті»; сіль — матеріалу взуття."""
+        """K-WEA-08, таблиця XXIX.2: «замша — вето, як у взутті»; сіль — матеріалу взуття. Рукавички сухий сніг не знімає:
+        картка каже, що з ними робити."""
         for місце, опади, сіль, вирок in (("bag", "snow", True, "не"), ("bag", "snow", False, "не"),
                                           ("bag", "none", True, "так"), ("shoes", "none", True, "не"),
                                           ("gloves", "snow", True, "так")):
@@ -779,7 +780,8 @@ class ЇїСловоПроПаруВзимку(unittest.TestCase):
                 річ = річ_запису(f"place {місце} | material suede; where outside")
                 д = під_день.День(погода="frost", опади=опади, сіль=сіль)
                 вісь = "K-WEA-05" if місце == "shoes" else "K-WEA-08"
-                self.assertEqual(під_день.судити(річ, д).свідчення[вісь][:2], (вирок, "pile_on_wet_road"))
+                self.assertEqual(під_день.судити(річ, д).свідчення[вісь][:2], (
+                    вирок, "suede_in_dry_snow" if місце == "gloves" else "pile_on_wet_road"))
 
     def test_без_задника_в_холод_лише_за_її_словом(self):
         каталог = [self._запис("mules", "mules", пʼята="open", warms="not at all"),

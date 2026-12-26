@@ -48,7 +48,14 @@
     "where": ["base", "second base", "top part", "bottom part", "collar", "sleeves", "frame"]
    }
   },
-  "material": {"прохання": {"where": ["outside"]}, "відмова": {"where": ["outside", "trim"]}}
+  "material": {"прохання": {"where": ["outside"]}, "відмова": {"where": ["outside", "inside", "trim"]}}
+ },
+ "волокно_матеріалом": {"wool": ["wool suiting", "wool coating", "shearling"], "silk": ["satin or silk"]},
+ "трикотаж": ["sweater knit", "tweed", "boucle", "flannel"],
+ "утеплювач_матеріалом": {"fur": ["fur", "shearling"], "fleece": ["fleece"]},
+ "частина_темою": {
+  "shell": "склад тканини", "lining": "склад підкладки", "filling": "чим утеплена річ", "trim": "де саме оздоблення й з чого воно",
+  "shoe lining": "матеріал підкладки"
  },
  "рисунок_не_рахується": ["melange"],
  "без_підборів": {"place": ["shoes"], "shoe.heel": ["wedge", "block", "tapered", "stiletto"]},
@@ -103,6 +110,7 @@
   "jewellery": "яка прикраса"
  },
  "картка": {
+  "скрізь": "навіть у підкладці",
   "місце_в_назві": {"shoes": ["shoe.top ends at", "shoe.heel", "shoe.heel height", "shoe.sole", "shoe.sole thickness", "shoe.shaft"]},
   "без_назви": ["place", "kind", "colours.family", "colours.lightness", "colours.purity", "material.what", "pattern.what", "details.what", "composition", "style", "origin"],
   "порядок": ["hem", "neckline.lowest", "sleeve", "colours.lightness", "dressiness", "warms", "thickness", "shoe.heel height", "shoe.top ends at", "bag.size", "jewellery.scale", "jewellery.hangs to"],

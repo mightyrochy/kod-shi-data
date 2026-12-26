@@ -193,7 +193,7 @@ class Прохання(unittest.TestCase):
         суміш = (Волокно("shell", "wool", 70), Волокно("shell", "polyamide", 30), Волокно("lining", "silk", 100))
         self.assertIs(звірити(річ(светр, склад=суміш), {"composition": ["wool"]}), ТАК)
         self.assertIs(звірити(річ(светр, склад=суміш), {"composition": ["silk"]}), НІ)
-        self.assertIs(порушує(річ(светр, склад=суміш), "речі", {"composition": ["polyester", "polyamide"]}), МЕЖА)
+        self.assertIs(порушує(річ(светр, склад=суміш), "речі", {"composition": ["polyester", "polyamide"]}), ТАК)
         self.assertIs(порушує(річ(светр), "речі", {"composition": ["polyamide"]}), НЕ_ЗНАЄМО)
         туфлі = "place shoes | kind pumps | shoe heel block; heel height 3–5"
         self.assertIs(звірити(річ(туфлі, підбор_см=7), {"shoe.heel height": ["5–8"]}), ТАК)
