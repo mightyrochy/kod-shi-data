@@ -80,7 +80,7 @@
               state=value;
             }
             if(edit){
-              if(edit(state)===false)return;
+              if(edit(state,store)===false)return;
               if(!quiet)state.revision=makeId();
               store.put(state,id);
               absent.delete(state);
@@ -117,11 +117,11 @@
   async function change(edit,p,expected=cache.get(p)){
     if(!p)throw Error('Профіль ще завантажується.');
     expected ||= await load(p);
-    const updated=await storage(p,state=>{
+    const updated=await storage(p,(state,store)=>{
       if(p!==R.activeProfile())throw Error('Профіль змінився.');
       if(state.revision!==expected.revision||absent.has(state)!==absent.has(expected))
         throw Object.assign(Error('Дані змінилися. Відкрий розділ ще раз.'),{stale:true});
-      edit(state);
+      edit(state,store);
     });
     cache.set(p,updated);
     return updated;
@@ -445,25 +445,31 @@
   function toolsLine(list){return '<div class="rack-actions">'+list.join('')+'</div>';}
   async function closet(purpose='',ctx=scope()){
     if(!current(ctx))return;
-    const ticket=++actionSeq,d=await load(ctx.profile);if(ticket!==actionSeq||!current(ctx))return;
+    const ticket=++actionSeq,d=await load(ctx.profile),old=await previousCloset(d,ctx.profile);
+    if(ticket!==actionSeq||!current(ctx))return;
     picker=purpose;
     const head=purpose==='right'?'З мого гардероба':purpose==='anchor'?'Під мою річ':'Мої речі';
     const content=toolsLine([b('rack-new-own','Додати свою річ','плюс','','studio-primary'),b('rack-scan',purpose==='anchor'?'Знайти в каталозі':'Каталог','пошук')])+
       (d.closet.length?'<div class="rack-grid">'+d.closet.map((it,i)=>tile(it,pieceValue(d,'closet',null,i),d)).join('')+'</div>':'<p class="rack-empty">У гардеробі ще немає речей.</p>')+
       (purpose==='anchor'?b('take-photo','Додати фото до розмови','камера'):'')+
       toolsLine([future('wardrobe','Виділити речі з фото'),future('closet-search','Пошук у моїх речах')])+
-      (previousCloset(d)?b('rack-import','Перенести свої речі з попередньої версії','вішак'):'');
+      (old?b('rack-import','Перенести свої речі з попередньої версії','вішак'):'');
     R.showExtra('wardrobe',head,content,b(purpose==='right'?'buy':purpose==='set'?'compose':'face','Назад','назад'));
   }
-  function previousCloset(d){
+  // Один старий гардероб переноситься лише в один профіль на цьому пристрої.
+  const importKey=pid=>'дзеркало:перенесено:1:'+pid;
+  async function previousCloset(d,profile){
     let old;
     try{old=JSON.parse(localStorage.getItem('liusterko-mirror-3'));}catch{return null;}
     if(!old?.pid||d.imports?.includes(old.pid))return null;
     const items=(old.closet||[]).filter(it=>it.pid===old.pid&&it.id&&!it.ref&&it.name&&(!it.photo||it.photo.startsWith('photo-')));
-    return items.length?{pid:old.pid,items}:null;
+    if(!items.length||await читатиКв(importKey(old.pid)))return null;
+    // До спільної позначки про перенесення знала тільки шафа, у яку поклали речі.
+    for(const {ід} of ПРОФІЛІ)if(ід!==profile&&(ід===old.pid||(await читатиКв(key(ід)))?.imports?.includes(old.pid)))return null;
+    return {pid:old.pid,items};
   }
   async function importOwn(){
-    const ctx=scope(),profile=ctx.profile,old=previousCloset(await load(profile));
+    const ctx=scope(),profile=ctx.profile,old=await previousCloset(await load(profile),profile);
     if(!old||!current(ctx))return;
     const use=picker;
     let db;
@@ -484,9 +490,11 @@
         return {id:'legacy-'+it.id,name:String(it.name),image,shop:'',price:null,slot:it.slot||'other',slotLabel:catalogOptions[it.slot]||'',color:R.tone(it.color),hue:it.hue||'',url:'',material:''};
       }));
     }finally{db?.close();}
-    await change(d=>{
+    await change((d,store)=>{
       d.imports ||= [];
       if(d.imports.includes(old.pid))return;
+      // add і самі речі — одна транзакція: дві вкладки не перенесуть той самий гардероб двічі.
+      store.add(profile,importKey(old.pid));
       for(const it of items)if(!closetItem(d,it))d.closet.push(it);
       d.imports.push(old.pid);
     },profile);

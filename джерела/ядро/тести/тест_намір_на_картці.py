@@ -46,6 +46,17 @@ class НамірНаКартці(TestCase):
         self.assertEqual(рядки(день()), [("намір.0", "statement", "хочу привертати увагу")])
         self.assertEqual(рядки(два()), [("намір.0", "statement", "хочу привертати увагу"),
                                         ("намір.1", "fashion_forward", "модно й сміливо")])
+        self.assertEqual(у_складанні(два()), (["statement", "fashion_forward"], "noticeable",
+                                              "She wants to draw attention."))
+
+    def test_зміна_наміру_дістається_розмові_й_складанню_так_само_як_картці(self):
+        """Бракує story_ended. Стилістка й наступний хід дістають чинне, у Ситуації лишається історія."""
+        с = хід(_в({"intent": _ф("conventional", СКРОМНІШЕ)}), вона(УВАГА, СМІЛИВЕ, СКРОМНІШЕ), два())
+        self.assertEqual([ф.значення for ф in с.сказала["намір"]], ["statement", "fashion_forward", "conventional"])
+        self.assertEqual(рядки(с), [("намір.0", "conventional", СКРОМНІШЕ)])
+        self.assertEqual(у_складанні(с), (["conventional"], "quiet", None))
+        self.assertEqual(запит._записано(с)["facts"]["intent"],
+                         [{"value": "conventional", "source": "her_words", "quote": СКРОМНІШЕ}])
 
     def test_прибрати_знімає_намір_і_зі_складання(self):
         с = ситуація.правка(день(), "намір.0", None, "2026-12-22")
