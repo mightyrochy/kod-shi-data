@@ -28,6 +28,8 @@ class ПерелікЇїКольорів(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.усіх = {(ж, с): її(поля, драп) for ж, поля in ЖІНКИ.items() for с, драп in СЛОВА.items()}
+        cls.усіх_очей = {(ж, о, с): її({**поля, "eye_family": о}, драп) for ж, поля in ЖІНКИ.items()
+                         for о in ("blue", "green", "brown", "olive", "turquoise", "grey") for с, драп in СЛОВА.items()}
 
     def test_чому_називає_лише_те_про_що_вона_сказала(self):
         for драп, сказане in (({"метал": "срібло"}, ["metal"]), ({"білий": "вершковий"}, ["white"]),
@@ -85,10 +87,34 @@ class ПерелікЇїКольорів(unittest.TestCase):
             self.assertNotIn("undertone", self.усіх[а, "не сказала"][1]["чому"]["statements"][0]["values"])
 
     def test_родина_її_очей_є_завжди(self):
-        for (хто, слово), (вона, перелік) in self.усіх.items():
-            очі = вона.вона.очі_родина
-            if слово == "не сказала" and очі != "brown":   # карі повторює бура нейтраль
-                self.assertTrue(any(ВІДТІНКИ[к]["родина"] == очі for к in барвні(перелік)), (хто, очі))
+        for (хто, очі, слово), (вона, перелік) in self.усіх_очей.items():
+            with self.subTest(хто, очі=очі, слово=слово):
+                показані = {к["ключ"] for к in перелік["нейтралі"]} if очі == "grey" else барвні(перелік)
+                свої = {к for к in показані if (к in її_к._СІРІ_ОЧЕЙ if очі == "grey" else вона._як_очі(к))}
+                self.assertTrue(свої)
+                self.assertLessEqual(свої, set(перелік["усі"]))
+                self.assertLessEqual(len(перелік["нейтралі"]), 8)
+
+    def test_перелік_і_готові_палітри_не_суперечать(self):
+        """Кожен барвний колір готової палітри — з родини, яку вона бачить у «Твоїх барвах»."""
+        for (хто, очі, слово), (_, перелік) in self.усіх_очей.items():
+            готові = гп.для_неї(профіль({**ЖІНКИ[хто], "eye_family": очі}, СЛОВА[слово]), Ситуація(1, {}))["готові"]
+            кольори = {к["ключ"] for п in готові for к in п["кольори"]}
+            нема = {родина for р in перелік["нема"] for код, _, склад in її_к.РОДИНИ if код == р["код"] for родина in склад}
+            with self.subTest(хто, очі=очі, слово=слово):
+                self.assertLessEqual(кольори, set(перелік["усі"]))
+                self.assertFalse([к for к in кольори if кс.нейтраль_коду(к).роль != "так" and ВІДТІНКИ[к]["родина"] in нема])
+
+    def test_родини_нема_видно_чому(self):
+        for ключ, (_, перелік) in self.усіх_очей.items():
+            with self.subTest(ключ):
+                є, нема = ({р["код"] for р in перелік[ч]} for ч in ("родини", "нема"))
+                self.assertEqual(sorted([*є, *нема]), sorted(код for код, _, _ in її_к.РОДИНИ))
+                self.assertLessEqual({р["version"] for р in перелік["нема"] if "version" in р}, є)
+        чому = {р["код"]: р for р in self.усіх_очей["світла м'яка", "blue", "срібло"][1]["нема"]}
+        self.assertEqual((чому["blue_green"]["why"], чому["blue_green"]["version"]), ("temperature", "blue"))
+        глибока = її({**ТЕМНА, "skin_depth": "deep", "hair_depth": "very_deep"})[1]["нема"]
+        self.assertIn(("pink", "lighter", "red"), {(р["код"], р["why"], р.get("version")) for р in глибока})
 
     def test_чорне_глибокій_а_не_світлій_м_якій(self):
         self.assertIn("black", self.усіх["темна глибока", "не сказала"][1]["усі"])
