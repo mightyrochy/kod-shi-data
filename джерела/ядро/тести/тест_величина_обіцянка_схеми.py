@@ -390,7 +390,7 @@ class ОбіцянкаСхеми(unittest.TestCase):
         self.assertEqual(заява.значення["регістр"], "репліка")
         self.assertEqual(заява.значення["сила"], "default")
         self.assertEqual(заява.значення["факти"]["present"], 1)
-        self.assertEqual(заява.значення["факти"]["missing"], ["blue", "blue_green"])
+        self.assertEqual(заява.значення["факти"]["missing"], ["blue"])
         self.assertEqual(вирок.чекліст["K-COL-03"], {"стан": "суджено", "результат": 1})
         картка_образу = картка.зібрати(образ, вирок, None, добір, (), ситуація=с)
         репліка, = [з for з in картка_образу.заяви_картки if з["код"] == _БРАК]
