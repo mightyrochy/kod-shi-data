@@ -2,6 +2,7 @@
 import json
 from unittest import TestCase
 
+import внутрішня_мова
 from ядро import запит, оцінка_фото, розбір
 from ядро.картка import СкладКартки, слова_знахідки
 from ядро.поняття import Ситуація, Факт
@@ -95,18 +96,32 @@ class КарткаМуситьЗнати(TestCase):
         дії = " ".join(р["says"] for р in self._межа(ноги, відкрита).поради_дій({"text": [], "advice": []}))
         self.assertEqual(дії.count("колготки"), 1)
         self.assertIn("на довгу дорогу візьми закриту", дії)
-        # місце лише на одну дію — колготки лишаються
-        порада = [р["says"] for р in self._показ(self._межа(відкрита, ноги))["advice"]]
-        self.assertEqual((len(порада), "колготки" in порада[0]), (2, True))
         дії = self._межа(відкрита).поради_дій({"text": [], "advice": []})
         self.assertIn("щільні колготки чи шкарпетки", дії[0]["says"])
 
-    def test_парасоля_поперед_інших_дій(self):
-        межа = self._межа(_заява("pile_on_wet_road", ["чоботи"]), _заява("legs_without_own_layer", ["сукня", "чоботи"]),
+    def test_холод_слизьке_й_псування_код_каже_понад_дві_поради_стилістки(self):
+        """Рішення менеджера 26.12 (#5653): дві поради — від моделі, а без цього їй буде холодно чи зіпсується річ."""
+        межа = self._межа(_заява("pile_on_wet_road", ["чоботи"]), _заява("legs_without_own_layer", ["сукня", "чоботи"], weather_band="cold"),
                           _заява("outer_layer_soaks_in_rain", ["пальто"]))
-        порада = [р["says"] for р in self._показ(межа)["advice"]]
-        self.assertEqual(len(порада), 2)
-        self.assertRegex(порада[0], "парасолю")
+        порада = [р["says"] for р in self._показ(межа, порад=2)["advice"]]
+        self.assertEqual(len(порада), 5)
+        for рядок, слово in zip(порада, ("парасолю", "колготки", "просоч", "Порада перша", "Порада друга")):
+            self.assertIn(слово, рядок)
+        # сказане стилісткою код не повторює
+        колготки, = [н for н, ф in межа.факти.items() if ф["state"] == "finding_action" and "колготки" in ф["label"]]
+        сказано = [р["says"] for р in self._показ(межа, порад=2, порада_про=[колготки])["advice"]]
+        self.assertEqual((len(сказано), "колготки" in " ".join(сказано)), (4, False))
+
+    def test_решта_дій_лише_доповнює_до_двох(self):
+        тісно = _заява("outer_will_not_fit_over_bulky", ["пальто"])
+        межа = self._межа(тісно)
+        self.assertEqual([len(self._показ(межа, порад=n)["advice"]) for n in (1, 2)], [2, 2])
+        разом = self._показ(self._межа(тісно, _заява("silk_scarf_in_snow", ["пальто"])), порад=1)["advice"]
+        self.assertEqual(len(разом), 2, "місце вже зайняла обов'язкова")
+
+    def test_кожна_обовʼязкова_дія_є_серед_знахідок(self):
+        for код in розбір._ДІЇ_ЗАВЖДИ:
+            self.assertIn(код, внутрішня_мова.ЗАЯВИ)
 
     def test_слова_про_крок_спільні_з_оцінкою_її_фото(self):
         for код in ("narrow_step_on_active_day", "narrow_step_on_stairs_or_knees", "may_slip_on_active_day",
