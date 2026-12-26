@@ -149,16 +149,21 @@ class ЇїКольори:
 
         def ранг(к, L):
             від_волосся = волосся and abs(волосся[0] - L) <= 10 and кс.нейтраль_коду(к).родина == "тепла"
-            сіра_очей = self.вона.очі_сірі and к in _СІРІ_ОЧЕЙ and _СІРІ_ОЧЕЙ.isdisjoint(взяті)
-            return (not сіра_очей, к != "black" if глибина == _ТЕМНІ and L == глибина else 0, round(abs(_lab(к)[0] - L) / 8),
+            return (к != "black" if глибина == _ТЕМНІ and L == глибина else 0, round(abs(_lab(к)[0] - L) / 8),
                     de00(волосся, _lab(к)) if від_волосся else 0)
 
         взяті, сходин = [], НЕЙТРАЛЕЙ // 2
-        for н in range(сходин):
-            L = _СВІТЛІ - н * (_СВІТЛІ - глибина) / (сходин - 1)
-            for бік in боки:
+        сходинки = [_СВІТЛІ - н * (_СВІТЛІ - глибина) / (сходин - 1) for н in range(сходин)]
+        сіра = min((к for к in _СІРІ_ОЧЕЙ if self.вона.очі_сірі and к in її), default=None,
+                   key=lambda к: (abs(_lab(к)[0] - (self.вона.очі_L or 0)), к))
+        її_сходинка = сіра and min(сходинки, key=lambda L: abs(L - _lab(сіра)[0]))
+        for L in сходинки:
+            for місце, бік in enumerate(боки):
+                if місце and L == її_сходинка:
+                    взяті.append(сіра)
+                    continue
                 вільні = [к for к in її if кс.нейтраль_коду(к).родина == бік and abs(_lab(к)[0] - L) <= 15
-                          and all(_різні(к, в) for в in взяті)]
+                          and all(_різні(к, в) for в in (*взяті, *([сіра] if сіра else [])))]
                 if вільні:
                     взяті.append(min(вільні, key=lambda к: ранг(к, L)))
         return sorted(взяті, key=lambda к: -_lab(к)[0])
