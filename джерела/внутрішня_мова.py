@@ -4027,6 +4027,8 @@ if _спільні:
     "suede_in_dry_snow": "this item has a short pile (suede, nubuck): dry snow is safe only while it is shaken off before "
                          "it melts (values: weather_band — the day's weather band code; precipitation — the day's "
                          "precipitation code; salt — the road is salted)",
+    "suede_after_snow_dry_and_brush": "melted snow leaves marks on suede and nubuck: after the outing dry it away from "
+                                      "heat and brush it",
     "ruined_when_wet": "by its record this item is ruined when it gets wet, and the day brings rain or snow (values: "
                        "weather_band — the day's weather band code; precipitation — the day's precipitation code; salt — "
                        "the road is salted)",
