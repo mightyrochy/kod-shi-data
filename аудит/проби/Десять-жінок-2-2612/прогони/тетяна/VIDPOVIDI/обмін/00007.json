@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"On New Year's night she is going to friends' apartment. She wants to look festive. She wants to be able to dance. She does not wear gold, only silver. She is 27. She is petite, 152 cm tall. Her clothing size is XS. Her shoe size is 35. Shoes in her size are always hard to find. The apartment is on the fifth floor and there is a lift. She will walk there for about ten minutes. It is frosty outside.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": {\"value\": [{\"character\": [\"festive\"]}], \"source\": \"her_words\"}, \"refusals\": {\"value\": {\"речі\": [{\"metal\": [\"gold\", \"rose gold\", \"copper or bronze\"]}]}, \"source\": \"her_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"celebration\", \"source\": \"derived\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"dance\", \"source\": \"her_words\"}, \"walk_min\": {\"value\": 10, \"source\": \"her_words\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"evening\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"house_party\", \"outdoors\": false, \"part_of_day\": \"night\", \"source\": \"her_words\", \"occasion\": \"celebration\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}], \"place\": \"house_party\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Dress: fitted mini dress with a high round neck, long close sleeves and a softly flared skirt ending above the knee, emerald green (#0B6B50), stretch velvet\\n\\nTights: sheer tights with a fine silver shimmer, full length, smoke grey (#55555C), stretch nylon with metallic-look thread\\n\\nCoat: short A-line coat with a stand collar, ending just below the dress hem, deep navy (#1C2541), wool blend with a warm quilted lining\\n\\nWalking boots: flat lined ankle boots with a round toe and grippy sole, ankle height, black (#151515), leather with faux-fur lining, worn for the walk\\n\\nParty shoes: Mary Janes with a low block heel and secure strap, low-cut, silver (#C0C3C8), metallic leather, carried in a bag and changed into indoors; in size 35, children's and teen ranges are also worth checking\\n\\nLeg warmth for the walk: long over-knee socks, pulled on over the tights and taken off on arrival, black (#151515), wool knit\\n\\nEarrings: small linear drops, short, silver (#C9CCD1), silver-tone metal with clear crystals\\n\\nBag: compact crossbody with a slim strap, small, silver (#B8BCC2), metallic faux leather\\n\\nShoe bag: soft drawstring pouch, medium, navy (#1C2541), velvet\\n\\nScarf: long narrow scarf, soft white (#F2F0EB), wool and cashmere blend\\n\\nGloves: close-fitting gloves, wrist length, navy (#1C2541), wool knit\\n\\nEmerald velvet with silver details feels properly festive for New Year's night while staying comfortable among friends. The stretch fabric, flared skirt and strapped low heel let you dance freely. One continuous, neat line with a short hem and compact accessories flatters a petite frame without swamping it. The coat, warm layers and grippy boots see you through the frosty walk, and you can shed them at the door.\"}],\"usage\":{\"input_tokens\":2311,\"output_tokens\":650},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.292
+ }
+}

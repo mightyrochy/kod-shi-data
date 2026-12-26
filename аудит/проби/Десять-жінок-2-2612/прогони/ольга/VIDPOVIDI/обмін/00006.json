@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is allergic to latex. She cannot stand polyester because it makes her skin itch. She is 47. On Saturday. She is going to a skating rink with the children. She will also skate a little herself. She wears size 52. They will skate for an hour outdoors. It will be minus five. Afterwards they will warm up with cocoa in a cafe.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"речі\": [{\"material.what\": [\"rubber\"], \"composition.where\": [\"any part\"]}, {\"composition\": [\"polyester\"]}]}, \"source\": \"her_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"sport\", \"source\": \"derived\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"saturday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"sport\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": {\"value\": 1, \"source\": \"her_words\"}, \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"sport\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"sport\", \"stage\": 0, \"formality_range\": \"everyday\"}, {\"place\": \"cafe\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"her_words\"}], \"place\": \"sport\", \"unknown\": [\"role\", \"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#9d7e5c\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#472911\", \"height_cm\": 170, \"girths_cm\": {\"shoulders\": 110, \"bust\": 112, \"waist\": 98, \"hips\": 114}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Base-layer top: fitted, crew neck, long sleeves, hip length, warm cream (#EFE3CC), 100% merino wool\\nBase-layer leggings: close but not tight, ankle length, drawstring waist with no rubber elastic, dark chocolate (#3B2A22), 100% merino wool\\nSweater: relaxed straight cut, soft mock neck, high-hip length, deep teal (#0F5E63), 100% wool\\nTrousers: straight tapered leg, zip and button with drawstring adjustment, ankle length, dark chocolate (#3B2A22), wool and nylon blend twill with room to bend and no rubber elastic\\nJacket: straight cut with two-way zip and hood, mid-hip length, rich burgundy (#6E1F2F), nylon shell and nylon lining with down filling\\nSocks: smooth, mid-calf, cream (#EFE3CC), merino wool and nylon with no rubber elastic\\nBoots for the way there and the cafe: lace-up with rounded toe, ankle height, dark brown (#4A2F22), leather with wool lining and a deeply treaded polyurethane sole\\nSkates: supportive lace-up figure skates, above the ankle, black (#1C1A19), leather upper and leather lining with cotton laces and steel blades\\nHat: ribbed beanie, covering the ears, deep teal (#0F5E63), 100% wool\\nScarf: short, easy to tuck inside the jacket, warm ochre (#B7832F), 100% wool\\nGloves: five-finger, wrist-covering, dark brown (#4A2F22), leather with wool lining\\nBag: small crossbody, worn close to the body, dark brown (#4A2F22), leather with cotton lining\\n\\nWhy this works: thin merino layers under wool and down keep you warm at minus five while letting you bend, glide and help the children. In the cafe you can take off the jacket and hat and still look pulled together in the teal sweater and chocolate trousers. Deep teal, burgundy and ochre bring warmth to your complexion and stand out cheerfully against the ice. Everything is chosen without polyester or latex, so check the labels, including linings, elastic, glue and sole materials, before you buy or rent anything.\"}],\"usage\":{\"input_tokens\":2425,\"output_tokens\":1426},\"stop_reason\":\"end_turn\"}",
+  "секунд": 12.321
+ }
+}

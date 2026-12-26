@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is 52. The day is Saturday. It is her friend's jubilee. They will be sitting at a restaurant. She wears clothing size 60. Her shoe size is 41. She wants long sleeves. She does not show her arms. She wants no flowers or prints. She feels that prints make her look even bigger. It is in the evening. She will go there by taxi. It is minus four outside. They will sit for about four hours. They will probably dance.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": {\"value\": [{\"place\": [\"dress\", \"jumpsuit\", \"top\", \"outer layer\", \"set\"], \"sleeve\": [\"wrist\", \"hand\"]}], \"source\": \"her_words\"}, \"refusals\": {\"value\": {\"зона\": [\"arms\"], \"речі\": [{\"pattern\": [\"any\"]}]}, \"source\": \"her_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"celebration\", \"source\": \"her_words\"}, \"role\": {\"value\": \"guest\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"saturday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"dance\", \"source\": \"her_words\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": {\"value\": 4, \"source\": \"her_words\"}, \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"evening\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"festive_dinner\", \"outdoors\": \"unknown\", \"part_of_day\": \"evening\", \"source\": \"her_words\", \"occasion\": \"celebration\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}], \"place\": \"festive_dinner\", \"unknown\": [\"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Dress: softly fitted through the shoulders with a V-neckline, gentle side draping and a flowing A-line skirt, long set-in sleeves to the wrist, midi length to mid-calf, deep emerald (#0B4F45), opaque matte crepe with a little stretch\\nCoat: straight, relaxed wrap coat with a shawl collar and tie belt, long enough to cover the dress hem, dark graphite (#36383D), insulated wool blend\\nTights: smooth and opaque with a soft wide waistband, full length, black (#111111), warm microfiber\\nShoes for dancing: closed almond-toe pumps with an instep strap and a low, stable block heel, black (#141414), soft leather\\nBoots for the trip: flat, round-toe ankle boots with a side zip and grippy sole, ankle length, black (#141414), leather with a warm lining\\nEarrings: smooth elongated drops, medium length, warm gold (#C9A24B), polished metal\\nBag: small structured clutch with a slim detachable chain, compact size, antique gold (#A8893F), smooth leather\\nScarf: wide rectangular wrap worn loosely under the coat collar, long, soft ivory (#EFE8DA), plain cashmere blend\\nGloves: simple fitted style, wrist length, black (#161616), lined leather\\n\\nWhy this works: The deep emerald dress in one unbroken, matte color looks festive in evening light, with no flowers or prints. Its sleeves cover your arms to the wrist, while the V-neckline and gold earrings draw attention up to your face. The flowing skirt and low block heel let you sit comfortably for hours and dance with ease. The warm coat and boots see you through the frost to and from the taxi, and you can change into your pumps at the restaurant.\"}],\"usage\":{\"input_tokens\":2373,\"output_tokens\":980},\"stop_reason\":\"end_turn\"}",
+  "секунд": 8.178
+ }
+}
