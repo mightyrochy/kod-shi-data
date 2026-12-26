@@ -117,6 +117,18 @@ class ДеВоноВРечі(unittest.TestCase):
                 self.assertEqual((порушує(запис, "речі", {"composition": ["wool"]}),
                                   порушує(запис, "речі", {"composition": ["wool"], **СКРІЗЬ_ТАК})), (колеться, взагалі))
 
+    def test_невідомий_утеплювач_може_бути_пухом_і_без_складу_верху(self):
+        """Рецензія #7441: мовчання крамниці про тканину верху ховало питання про утеплювач."""
+        пуховик = "place outer layer | kind puffer\nmaterial padding; where inside"
+        for крамниця, пух in (({}, Збіг.НЕ_ЗНАЄМО), (_склад(("shell", "polyester")), Збіг.НЕ_ЗНАЄМО),
+                              (_склад(("filling", "polyester")), Збіг.НІ), ({"наповнювач": "synthetic"}, Збіг.НІ),
+                              ({"наповнювач": "down"}, Збіг.ТАК)):
+            запис = читати(_рядок("р", "верхній_шар", пуховик, **крамниця)).запис
+            self.assertIsNotNone(запис)
+            for скрізь in ({}, СКРІЗЬ_ТАК):
+                with self.subTest(крамниця=крамниця, скрізь=скрізь):
+                    self.assertEqual(порушує(запис, "речі", {"composition": ["down"], **скрізь}), пух)
+
     def test_картка_каже_про_яку_частину_не_знаємо(self):
         запис = читати(_рядок("р", "верхній_шар", "place outer layer | kind coat", **_склад(("shell", "cotton")))).запис
         self.assertEqual(умови_речі.тема(запис, "речі", {"composition": ["wool"], **СКРІЗЬ_ТАК}), "склад підкладки")
@@ -175,6 +187,22 @@ class ДеньПсуєРіч(unittest.TestCase):
         self.assertIsNone(накрито(кардиган, {}, [кардиган, пальто]))
         self.assertEqual(накрито(кардиган, {}, [кардиган]), {})
         self.assertEqual(накрито(пальто, {}, [кардиган, пальто]), {})
+
+    def test_низ_закриває_лише_верхній_шар_не_коротший_за_нього(self):
+        """Рецензія #7441: куртка до талії прибирала застереження оксамитових штанів до щиколотки."""
+        from ядро.правила_речі import ЗА_СКЛАДОМ
+
+        накрито = ЗА_СКЛАДОМ["K-WEA-01-M"]
+        верхні = {край: річ_запису(f"place outer layer | kind coat{край and ' | hem ' + край}", "п")
+                  for край in ("waist", "below calf", "")}
+        for низ, закриває in (("place bottom | kind trousers | hem ankle", ()),
+                              ("place bottom | kind midi skirt | hem below knee | material suede", ("below calf",)),
+                              ("place dress | kind dress | hem knee / below knee", ("below calf",)),
+                              ("place dress | kind dress | hem ?", ())):
+            for край, верхній in верхні.items():
+                with self.subTest(низ=низ, край=край):
+                    річ = річ_запису(низ + " | rain and snow gets ruined", "н")
+                    self.assertEqual(накрито(річ, {}, [річ, верхній]), None if край in закриває else {})
 
     def test_суд_однієї_речі_каже_про_сніг(self):
         вирок = суд.судити_річ(читати(_рядок("р", "верхній_шар", self.ДУБЛЯНКА)), _день(опади="snow", смуга_погоди="cold"), {})
