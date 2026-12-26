@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She has a job interview at a bank. The interview is this week. She is a candidate for a managerial position. She is 36. She does not wear black at all, including a black bag or black shoes. She says black makes her look older. She will not wear a skirt above the knee. She will not wear a low neckline. The interview is at eleven o'clock. She is going there by trolleybus. It is around zero outside. There is wet snow.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"зона\": [\"neckline\"], \"речі\": [{\"colours.family\": [\"black\"]}, {\"kind\": [\"skirt\", \"skort\"], \"hem\": [\"waist\", \"hip bones\", \"widest hips\", \"mid-thigh\", \"above knee\"]}]}, \"source\": \"her_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"job_interview\", \"source\": \"her_words\"}, \"role\": {\"value\": \"candidate\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"sleet\", \"source\": \"her_words\"}, \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"daylight\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": {\"value\": true, \"source\": \"computed\", \"from\": [\"weather_band\", \"precipitation\"]}, \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"job_interview\", \"outdoors\": false, \"part_of_day\": \"morning\", \"source\": \"her_words\", \"occasion\": \"job_interview\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"business\"}], \"place\": \"job_interview\", \"unknown\": [\"month\", \"weekday\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Blazer: single-breasted, softly tailored with notched lapels, hip length, deep navy (#1F2A44), wool blend\\nTrousers: straight leg with a pressed crease and mid-to-high rise, full length ending just above the sole so the hems stay clear of slush, deep navy (#1F2A44), matching wool blend\\nTop: fine-gauge sweater with a close crew neckline and long sleeves, worn tucked in, soft ivory (#F1EBDD), merino wool\\nCoat: straight, structured, with a hood and a buttoned front, below-knee length, warm camel (#B08D62), water-repellent wool with a warm lining\\nBoots: sleek ankle boots with an almond toe, low block heel and grippy rubber sole, shaft sitting under the trouser leg, dark chocolate (#3F2A20), waterproof smooth leather\\nBag: structured top-handle tote with a zip closure, large enough for a document folder, dark chocolate (#3F2A20), water-resistant grained leather\\nScarf: long and narrow, tucked inside the coat, muted burgundy (#6E2F3A), wool\\nGloves: close-fitting, wrist length, dark chocolate (#3F2A20), lined leather\\nEarrings: small smooth studs, soft gold (#C6A664), gold-tone metal\\nWatch: slim round face on a narrow strap, dark chocolate (#3F2A20) with a soft gold (#C6A664) case, leather and metal\\n\\nWhy this works: A matching navy trouser suit reads as composed and ready for a management role, with the authority a bank expects. The ivory knit brightens your face, keeps the neckline high and stays neat under the blazer. The long coat, hood, waterproof boots and lined gloves handle wet snow, salty pavements and the trolleybus ride, while the boots still look polished in the interview room. Chocolate accessories, camel and a touch of burgundy add warmth and make the whole look feel considered.\"}],\"usage\":{\"input_tokens\":2370,\"output_tokens\":955},\"stop_reason\":\"end_turn\"}",
+  "секунд": 8.04
+ }
+}
