@@ -48,6 +48,13 @@ class КарткаМуситьЗнати(TestCase):
         self.assertEqual([р["says"] for р in запас["advice"]], порада[2:])
         self.assertFalse([р for р in запас["fallback"] if "сіль" in р["says"]], "раз, а не двічі")
 
+    def test_сіль_про_дві_речі_одним_рядком(self):
+        заяви = [_заява("suede_under_salt_no_home_cleaning", [і]) for і in ("чоботи", "пальто")]
+        межа = self._межа(*заяви)
+        рядок, = межа.рядки_догляду()
+        for і in ("чоботи", "пальто"):
+            self.assertIn(межа.факти[межа.реєстр[і]]["label"], рядок["says"].lower())
+
     def test_ціну_ходи_і_річ_на_її_зоні_каже_код_з_назвою_речі_без_повтору(self):
         for заява, слово in ((_заява("heel_cost_on_walk", ["чоботи"], "K-SHO-16", **_ПІДБОР), "підбора 7 см"),
                              (_заява("short_step_on_walk", ["сукня"], cost="short_step_on_walk"), "вкорочує крок"),
@@ -88,6 +95,9 @@ class КарткаМуситьЗнати(TestCase):
         дії = " ".join(р["says"] for р in self._межа(ноги, відкрита).поради_дій({"text": [], "advice": []}))
         self.assertEqual(дії.count("колготки"), 1)
         self.assertIn("на довгу дорогу візьми закриту", дії)
+        # місце лише на одну дію — колготки лишаються
+        порада = [р["says"] for р in self._показ(self._межа(відкрита, ноги))["advice"]]
+        self.assertEqual((len(порада), "колготки" in порада[0]), (2, True))
         дії = self._межа(відкрита).поради_дій({"text": [], "advice": []})
         self.assertIn("щільні колготки чи шкарпетки", дії[0]["says"])
 
