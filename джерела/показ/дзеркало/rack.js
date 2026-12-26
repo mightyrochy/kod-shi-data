@@ -646,8 +646,10 @@
   }
   function compareOptions(){R.dialog('З чим порівняти?','<div class="studio-menu">'+b('rack-compare-own','З моєю річчю','вішак')+b('rack-shop-photo','З річчю на фото','камера','right')+b('rack-compare-store','З річчю з каталогу','пошук')+'</div>');}
   function shopOptions(){R.dialog('Яку річ купуєш?','<div class="studio-menu">'+b('rack-shop-photo','Річ на фото','камера','left')+b('rack-left','Річ із каталогу','пошук')+'</div>');}
+  // Її слово про посадку й стан — поруч із «Своя річ» усюди, де річ стоїть в образі.
+  const ownLine=(d,p,own)=>[own,herWordLine(closetItem(d,p)||{})].filter(Boolean).join(' · ');
   function composePart(list,side,d){
-    const items=list.map((p,i)=>'<button type="button" class="'+(i===0?'pair-variant-lead':'rack-mini')+'" data-ux="rack-edit" data-value="'+e(pieceValue(d,'draft',side,i))+'">'+photo(p)+'<span><b>'+e(p.name)+'</b><small>'+e(owned(d,p)?'Своя річ':cash(p))+'</small></span></button>').join('');
+    const items=list.map((p,i)=>'<button type="button" class="'+(i===0?'pair-variant-lead':'rack-mini')+'" data-ux="rack-edit" data-value="'+e(pieceValue(d,'draft',side,i))+'">'+photo(p)+'<span><b>'+e(p.name)+'</b><small>'+e(owned(d,p)?ownLine(d,p,'Своя річ'):cash(p))+'</small></span></button>').join('');
     const choose=list.length?'<div class="rack-side-total">'+e(receipt(list,d))+'</div>'+b('rack-choose','Обрати цей','',side,'studio-primary'):'';
     return '<section><div class="rack-side-label"><h2>Варіант '+(side+1)+'</h2>'+M.seal(list.map(v=>v.color),false,37)+'</div>'+(items||'<div class="rack-outline">'+ik('вішак')+'</div>')+
       b('rack-add-side','Додати річ','плюс',side)+choose+'</section>';
@@ -663,7 +665,7 @@
     return items.map((p,i)=>{
       const own=owned(d,p),v=pieceValue(d,'draft',side,i);
       const shop=p.url&&p.без_каталогу!==true?'<a class="studio-link" href="'+e(safeLink(p.url))+'" target="_blank" rel="noopener noreferrer">До крамниці</a>':'';
-      return '<details class="pair-item-details"><summary>'+e(p.name)+'</summary><div class="rack-detail">'+photo(p)+'<div><b>'+e(own?'Моя річ':cash(p))+'</b><small>'+e(p.shop||kindWord(p))+'</small><p>'+e([p.hue,p.material].filter(Boolean).join(' · '))+'</p>'+shop+'</div></div>'+
+      return '<details class="pair-item-details"><summary>'+e(p.name)+'</summary><div class="rack-detail">'+photo(p)+'<div><b>'+e(own?ownLine(d,p,'Моя річ'):cash(p))+'</b><small>'+e(p.shop||kindWord(p))+'</small><p>'+e([p.hue,p.material].filter(Boolean).join(' · '))+'</p>'+shop+'</div></div>'+
         (side!==null?toolsLine([b('rack-replace','Не ця · замінити','оберт',v),b('rack-own-instead','Маю свою','вішак',v)]):'')+'</details>';
     }).join('');
   }
@@ -682,7 +684,7 @@
     const ctx=scope(),d=await load(ctx.profile),pos=visiblePosition(d,value);
     if(pos?.source!=='draft'||!current(ctx))return false;
     const {piece:p,record:side}=pos;
-    R.dialog(p.name,'<div class="rack-detail">'+photo(p)+'<div><b>'+e(cash(p))+'</b><p>'+e(p.shop)+'</p></div></div>'+toolsLine([b('rack-replace','Замінити','оберт',value,'studio-primary'),b('rack-drop','Прибрати з варіанта '+(side+1),'',value)]));
+    R.dialog(p.name,'<div class="rack-detail">'+photo(p)+'<div><b>'+e(owned(d,p)?ownLine(d,p,'Своя річ'):cash(p))+'</b><p>'+e(p.shop)+'</p></div></div>'+toolsLine([b('rack-replace','Замінити','оберт',value,'studio-primary'),b('rack-drop','Прибрати з варіанта '+(side+1),'',value)]));
   }
   let replace=null;
   // І вибір комплекту, і вибір джерела задають той самий варіант для наступної речі.
@@ -874,7 +876,7 @@
       const ctx=scope(),d=cache.get(ctx.profile),pos=d&&position(d,value);
       if(pos?.source!=='closet')return false;
       const p=pos.piece,wear=wearOf(p.slot),tick=(name,key,label,on)=>'<label><input type="checkbox" name="'+name+'" value="'+key+'"'+(on?' checked':'')+'>'+label+'</label>';
-      R.dialog('Посадка й стан','<form id="rack-state-form"><p>'+e(p.name)+'</p><div class="rack-which">'+tick('fit','no','Не сидить на мені',p.fit==='no')+'</div><small>Таку річ в образи не беремо.</small>'+
+      R.dialog('Посадка й стан','<form id="rack-state-form"><p>'+e(p.name)+'</p><div class="rack-which">'+tick('fit','no','Не сидить на мені',p.fit==='no')+'</div><small>Стилістка не пропонуватиме цю річ. Додати її до образу сама зможеш.</small>'+
         (wear.length?'<div role="group" aria-label="Сліди носіння"><p>Сліди носіння</p><div class="rack-which">'+wear.map(k=>tick('wear',k,WEAR[k],p.wear?.includes(k))).join('')+'</div></div>':'')+
         '<button class="studio-primary" type="submit">Зберегти</button></form>');
       stateTargets.set($('rack-state-form'),{ctx,d,index:pos.index,use:picker});
