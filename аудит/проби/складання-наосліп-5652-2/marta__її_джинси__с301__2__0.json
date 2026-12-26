@@ -1,0 +1,2233 @@
+{
+ "збір": "marta__її_джинси__с301__2__0",
+ "запит": {
+  "task": {
+   "role": "You are the Lyusterko stylist. Build outfits for her case.",
+   "rules": [
+    "Each outfit is everything she wears that day: garments, shoes and accessories. Decide in every outfit about everything she wears and carries that day. The bag has to hold what she brings for that day. For every kind in required_kinds include a suitable catalogue item in that outfit's items. Match each item's kind and exact n in pool.rows using pool.cols. Pool admission says nothing about shop availability.",
+    "Return outfits_wanted distinct outfits: one per named pole and the requested free ideas. Do not duplicate a missing pole. Use a dress, a set, or both a top and a bottom in each outfit's items.",
+    "Choose what belongs in each outfit for her occasion and conditions. Items of the same kind can work together as layers. Use each catalogue item in at most two outfits. Her own items are exempt.",
+    "Use additions to name pieces missing from the outfit that you cannot choose from the supplied pool. Write name in Ukrainian with its colour, in the nominative case and in lower case except for proper names. For kind copy the exact word from addition_kinds. Use other if no word names the kind. In must_match give the main colour_family of anything she wears and, only when indispensable, warmth and material, using the words in answer_schema. Repair will offer only options from the pool for her day that were checked with this same outfit. Only a kind absent from the catalogue stays in the outfit by name without a shop link. An addition is a thing she wears or carries through the day, such as an umbrella. A means of caring for clothes, such as a lint roller, is advice, not part of the outfit: leave it out of additions.",
+    "Check every item against her day; when a condition is unknown, prefer options that work either way. Fit requires a try-on, regardless of size or garment measurements.",
+    "Keep palette colours near her face. If the occasion requires a colour outside her palette, keep it away from her face and aim for her contrast when known. For prints, look at the dominant colour and match the internal contrast to hers when known. With low contrast, favour a muted accent and avoid high-contrast prints.",
+    "Keep the JSON compact. At the top level return version and outfits. For each outfit return id, pole and items, then only the optional fields you need. For an intentional palette or condition departure, give item n and why in deliberate.",
+    "Answer at once, without working the outfits out beforehand: after this step code checks every outfit against her day and the rules, and you will choose and repair one of them with its findings. Ten good ideas matter here, not a proof that each is flawless.",
+    "Use only the supplied facts. An unknown property has no value you can assert. An interval is not a measurement.",
+    "Respect what she refused, including how she does not want to look, and distinguish what she said from derived facts.",
+    "Use formality_range for the day or each stage. A supplied formality_branch identifies the norm within that range.",
+    "Return one JSON object without Markdown or text outside the object. Use the response schema.",
+    "In worn record only how a piece is worn that the items do not tell: item and the fields you know. Give hem_visible for a garment under outerwear or tucked in and, with outerwear, visible_under_coat for each garment and necklace. Bag, headwear, gloves, shoes, scarf and earrings count as visible, scarf and earrings also as near her face, unless you write no. When both halves have volume, always give visible_line on the piece that shows it, none if there is no line. Record print_visible for items with a single print and print_role for intended roles in expressive print pairs. Leave out a field you are unsure of; write no null.",
+    "Items in her_items are her own, and every outfit includes each of them as it is. she_says holds what she told you about the item, by the questions of its record; where the two differ, she is right. Nothing else takes their places: build each outfit around them and list only the other items in items.",
+    "Emphasize or conceal a body area only when asked in silhouette.goal_from_her_words (her own words, or a tile she chose: see its source). Without such a goal, describe the effect of the clothes neutrally when discussing silhouette.",
+    "Keep body measurements and body-shape labels out of the text.",
+    "Use only the supplied height and girths to reason about her proportions. Where the measurements needed for a claim are missing, describe only the clothes. A shop image does not establish fit on her.",
+    "Use pair_context as styling evidence for the listed item numbers. Read the lightness step (value_step) and the range of the absolute C* difference (chroma_gap) before hue. Order gaps only when one range is entirely below the other. Closer intensity supports cohesion, and deliberate high-low contrast can serve her intent. Consider cross_family_no_step and analogous_no_step when relating hues, and necklace_on_edge where the edges are visible. Base eligibility on the stated day and her needs. Use only the facts supplied for each pair."
+   ]
+  },
+  "version_of_day": 3,
+  "case": {
+   "her_day_in_words": "She bought dark blue straight jeans and does not know what to wear with them. The outfit is needed for Friday. She will wear it to work. Right after work she goes straight to the cinema. It is cold outside. It is dry outside.",
+   "goal": "not_said",
+   "goal_priorities": "not_said",
+   "goal_zones": "not_said",
+   "intent": [],
+   "wishes": "not_said",
+   "refusals": "not_said",
+   "jewelry": "not_said",
+   "makeup": "not_said",
+   "palette_scheme": "not_said",
+   "named_items": [
+    {
+     "record": {
+      "kind": [
+       "jeans"
+      ],
+      "colours.family": [
+       "blue"
+      ],
+      "colours.lightness": [
+       "dark",
+       "very dark"
+      ],
+      "toward hem": [
+       "even"
+      ]
+     },
+     "name": "темно-сині прямі джинси",
+     "shop": "unknown",
+     "owned": true,
+     "source": "her_words"
+    }
+   ]
+  },
+  "day": {
+   "occasion": {
+    "value": "work",
+    "source": "her_words"
+   },
+   "role": "unknown",
+   "month": "unknown",
+   "weekday": {
+    "value": "friday",
+    "source": "her_words"
+   },
+   "weather_band": {
+    "value": "cold",
+    "source": "her_words"
+   },
+   "wind_band": "unknown",
+   "precipitation": {
+    "value": "none",
+    "source": "her_words"
+   },
+   "movement": "unknown",
+   "walk_min": "unknown",
+   "surface": "unknown",
+   "duration_hours": "unknown",
+   "season": {
+    "value": "winter",
+    "source": "date"
+   },
+   "light": "unknown",
+   "salt": "unknown",
+   "dress_code": "unknown",
+   "weather_band_range": "2 to below 10 C",
+   "stages": [
+    {
+     "place": "office",
+     "outdoors": false,
+     "part_of_day": "unknown",
+     "source": "her_words",
+     "occasion": "work",
+     "stage": 0,
+     "formality_range": "neat",
+     "formality_branch": "business"
+    },
+    {
+     "place": "unknown",
+     "outdoors": "unknown",
+     "part_of_day": "unknown",
+     "source": "her_words"
+    }
+   ],
+   "place": "office",
+   "unknown": [
+    "role",
+    "month",
+    "wind_band",
+    "movement",
+    "walk_min",
+    "surface",
+    "duration_hours",
+    "light",
+    "salt",
+    "dress_code"
+   ]
+  },
+  "person": {
+   "palette": {
+    "value": {},
+    "source": "computed",
+    "from": [
+     "profile.color",
+     "profile.palette"
+    ]
+   },
+   "body": {
+    "height_cm": 168.0,
+    "girths_cm": {
+     "shoulders": 104.0,
+     "bust": 92.0,
+     "waist": 74.0,
+     "hips": 100.0
+    }
+   },
+   "colouring": {
+    "eyes": {
+     "source": "model_hex",
+     "confidence": 0.76,
+     "available": false,
+     "status": "estimate",
+     "estimate_hex": "#805b41",
+     "family": "brown",
+     "families": [
+      "orange"
+     ],
+     "yellow_blue": "yellow",
+     "depth": {
+      "value": "mid_lightness",
+      "source": "model_code",
+      "status": "estimate",
+      "confidence": 0.9
+     }
+    },
+    "hair": {
+     "source": "model_code",
+     "confidence": {
+      "value": 0.9,
+      "contrast": 0.9,
+      "chroma": 0.9,
+      "hue": 0.3,
+      "undertone": 0.3
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "orange",
+      "yellow"
+     ],
+     "lightness": 42,
+     "chroma": 12,
+     "depth": {
+      "value": "mid_deep",
+      "source": "model_code",
+      "status": "estimate",
+      "confidence": 0.9
+     }
+    },
+    "skin": {
+     "source": "model_code",
+     "confidence": {
+      "value": 0.9,
+      "contrast": 0.9,
+      "chroma": 0.9,
+      "hue": 0.3,
+      "undertone": 0.3
+     },
+     "available": true,
+     "status": "estimate",
+     "families": [
+      "orange"
+     ],
+     "lightness": 70,
+     "chroma": 20,
+     "depth": {
+      "value": "light",
+      "source": "model_code",
+      "status": "estimate",
+      "confidence": 0.9
+     }
+    },
+    "undertone": {
+     "class": "not_asserted",
+     "source": "model_code",
+     "confidence": 0.0,
+     "available": false,
+     "status": "withheld"
+    },
+    "clarity": {
+     "value": "mid_chroma",
+     "source": "model_code",
+     "status": "estimate",
+     "confidence": 0.9
+    },
+    "contrast": [
+     "low",
+     "medium"
+    ]
+   }
+  },
+  "required_kinds": [
+   "shoes",
+   "outerwear"
+  ],
+  "kinds_missing": [],
+  "addition_kinds": [
+   "backpack",
+   "bag",
+   "baguette",
+   "balaclava",
+   "ballet flats",
+   "bandana",
+   "bangle",
+   "beach cover-up",
+   "beaded bracelet",
+   "beads",
+   "belt bag",
+   "beret",
+   "bike shorts",
+   "biker jacket",
+   "blazer",
+   "blazer dress",
+   "blouse",
+   "bodysuit",
+   "bomber",
+   "bra",
+   "briefs",
+   "brimmed hat",
+   "brooch",
+   "bucket bag",
+   "bucket hat",
+   "buckle belt",
+   "cami or bandeau",
+   "cap",
+   "cape",
+   "cardigan",
+   "chain",
+   "chain belt",
+   "chain bracelet",
+   "chelsea boots",
+   "choker",
+   "clogs",
+   "clutch",
+   "coat",
+   "cord bracelet",
+   "corset",
+   "corset belt",
+   "culottes",
+   "denim jacket",
+   "detachable collar",
+   "dress",
+   "drops",
+   "dungarees",
+   "ear cuffs",
+   "ear warmer",
+   "espadrilles",
+   "fine roll-neck",
+   "fingerless gloves",
+   "flat ankle boots",
+   "flat sandals",
+   "fur coat",
+   "glasses",
+   "gloves",
+   "hair clip",
+   "hair ribbon",
+   "hairpin",
+   "headband",
+   "heeled ankle boots",
+   "heeled sandals",
+   "hobo",
+   "hoodie",
+   "hoops",
+   "jacket",
+   "jeans",
+   "joggers",
+   "jumpsuit",
+   "kimono",
+   "knee socks",
+   "knit hat",
+   "leggings",
+   "lingerie set",
+   "loafers",
+   "long scarf",
+   "long-sleeve tee",
+   "matching set",
+   "mittens",
+   "moccasins",
+   "monks",
+   "mules",
+   "necktie",
+   "nightdress",
+   "one-piece swimsuit",
+   "over-the-knee boots",
+   "oxfords",
+   "parka",
+   "pendant",
+   "plimsolls",
+   "polo",
+   "puffer",
+   "pumps",
+   "pyjamas",
+   "raincoat",
+   "ring",
+   "robe",
+   "rubber boots",
+   "satchel",
+   "scrunchie",
+   "shearling coat",
+   "sheath dress",
+   "sheepskin boots",
+   "shirt",
+   "shirt dress",
+   "shirt jacket",
+   "shorts",
+   "shorts suit",
+   "skirt",
+   "skirt suit",
+   "skort",
+   "slides",
+   "slip dress",
+   "sneakers",
+   "snood",
+   "socks",
+   "square scarf",
+   "stockings",
+   "stole",
+   "studs",
+   "sundress",
+   "sweater",
+   "sweater dress",
+   "sweatshirt",
+   "swim bottoms",
+   "swim top",
+   "t-shirt",
+   "tall boots",
+   "tank top",
+   "thermal underwear",
+   "tie belt",
+   "tights",
+   "tote",
+   "tracksuit",
+   "trench",
+   "trouser suit",
+   "trousers",
+   "tunic",
+   "two-piece swimsuit",
+   "vest",
+   "watch",
+   "western boots",
+   "windbreaker",
+   "other"
+  ],
+  "her_items": [
+   {
+    "n": "її-с1",
+    "record": {
+     "kind": [
+      "jeans"
+     ],
+     "colours.family": [
+      "blue"
+     ],
+     "colours.lightness": [
+      "dark",
+      "very dark"
+     ],
+     "toward hem": [
+      "even"
+     ]
+    },
+    "name": "темно-сині прямі джинси",
+    "photo": false
+   }
+  ],
+  "outfits_wanted": 10,
+  "selection_policy": {
+   "priority": [
+    "her occasion, day and intent",
+    "distinct outfit idea"
+   ],
+   "findings_are_scores": false
+  },
+  "knowledge_legend": {
+   "unknown": "The value is missing. Make no claim about it.",
+   "uncertain": "Only the supplied interval or bounds are known.",
+   "not_said": "She did not speak of this. Nothing is missing: you decide it from her day in her words, the occasion, the weather and the stages."
+  },
+  "pool_keys": {
+   "n": "exact item number",
+   "price": "shop prices; an empty cell means the price is not known",
+   "record": "what is seen in the item's photos, written shortly: its lines are separated by ¦. Lines d are its details as what@where,noticeability:name — @ means at, noticeability 1 is main, 2 at once, 3 up close. Lines c are its colours (where, how much, plain name, family, lightness, purity, undertone: exact name); = as the family means the same word as the plain name. The other lines are answers as question answer, separated by |. The item's place is column kind, so it is not repeated: a line starting with | had it first (outerwear is an outer layer). A record with real line breaks instead of ¦ is written in full. a / b lies between a and b, ? is not known. Scales — dressiness: home < everyday < neat < smart < formal < evening < ceremonial; warms: not at all < slightly < moderately < well < strongly. Left out because it is usual — worn as — on the body; colours amount — main; see-through — no; sleeve volume — straight; collar type — none; closure front — does not open; own belt is — none; material where — outside; surface — smooth; shine sparkles — no; shine where — all over; logo — none; purpose — ordinary; stride — free; stays put — securely; real military uniform or insignia — no. For fibre content use shop. warms, rain and snow and wind are estimates from the photos, not the shop's words: to her, call them your estimate («за моєю оцінкою»). An empty cell means nothing is recorded about the item from photos",
+   "shop": "what the shop itself states about the item; empty or absent means the shop does not say. Fibres come first: the shell without a label, then lining, trim or filling by name. Then lining, sole, the shop's season, filling, water resistance, heel and denier: use these alongside warms, which does not establish rain protection. Then the shop's measurements: a number before a size in brackets is for that size, a list without sizes is not tied to sizes, and from is where it is measured from. A sleeve, from the waist, to the waist or front-top length is a part of the item, not its garment length",
+   "notes": "facts about this item for her and today; each is a reason to weigh, never a ban; an empty list means there is no note"
+  },
+  "pair_context": [
+   {
+    "items": [
+     "її-с1",
+     "#4·01"
+    ],
+    "chroma_gap": [
+     0.0,
+     40.3
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#34·01"
+    ],
+    "chroma_gap": [
+     0.0,
+     36.0
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#272·01"
+    ],
+    "chroma_gap": [
+     0.0,
+     36.0
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#440·01"
+    ],
+    "chroma_gap": [
+     0.0,
+     63.0
+    ],
+    "value_step": true
+   },
+   {
+    "items": [
+     "її-с1",
+     "#450·01"
+    ],
+    "chroma_gap": [
+     0.0,
+     43.599999999999994
+    ],
+    "value_step": true
+   },
+   {
+    "items": [
+     "її-с1",
+     "#534·01"
+    ],
+    "chroma_gap": [
+     0.0,
+     47.3
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#663·01"
+    ],
+    "chroma_gap": [
+     0.0,
+     40.3
+    ],
+    "value_step": true
+   },
+   {
+    "items": [
+     "її-с1",
+     "#779·01"
+    ],
+    "chroma_gap": [
+     0.0,
+     41.0
+    ],
+    "value_step": true
+   },
+   {
+    "items": [
+     "її-с1",
+     "#949·01"
+    ],
+    "chroma_gap": [
+     0.0,
+     47.3
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#1015·01"
+    ],
+    "chroma_gap": [
+     0.0,
+     47.3
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#1114·01"
+    ],
+    "chroma_gap": [
+     0.0,
+     45.3
+    ],
+    "value_step": true
+   },
+   {
+    "items": [
+     "її-с1",
+     "#1212·01"
+    ],
+    "chroma_gap": [
+     0.0,
+     34.07015555008806
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#1540·01"
+    ],
+    "chroma_gap": [
+     0.0,
+     40.3
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#1570·01"
+    ],
+    "chroma_gap": [
+     0.0,
+     47.3
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#1710·01"
+    ],
+    "chroma_gap": [
+     0.0,
+     36.0
+    ],
+    "value_step": true
+   },
+   {
+    "items": [
+     "її-с1",
+     "#1775·01"
+    ],
+    "chroma_gap": [
+     11.700000000000003,
+     116.0
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#1822·01"
+    ],
+    "chroma_gap": [
+     0.0,
+     47.3
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#1972·01"
+    ],
+    "chroma_gap": [
+     0.0,
+     40.3
+    ],
+    "value_step": true
+   },
+   {
+    "items": [
+     "її-с1",
+     "#2012·01"
+    ],
+    "chroma_gap": [
+     0.0,
+     47.3
+    ],
+    "value_step": true
+   },
+   {
+    "items": [
+     "її-с1",
+     "#2042·01"
+    ],
+    "chroma_gap": [
+     0.0,
+     43.319282709378626
+    ],
+    "value_step": true
+   },
+   {
+    "items": [
+     "її-с1",
+     "#1·02"
+    ],
+    "chroma_gap": [
+     0.0,
+     40.3
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#2·02"
+    ],
+    "chroma_gap": [
+     0.0,
+     40.3
+    ],
+    "value_step": true
+   },
+   {
+    "items": [
+     "її-с1",
+     "#3·02"
+    ],
+    "chroma_gap": [
+     0.0,
+     45.3
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#4·02"
+    ],
+    "chroma_gap": [
+     0.0,
+     42.599999999999994
+    ],
+    "value_step": true
+   },
+   {
+    "items": [
+     "її-с1",
+     "#5·02"
+    ],
+    "chroma_gap": [
+     0.0,
+     40.3
+    ],
+    "cross_family_no_step": true
+   },
+   {
+    "items": [
+     "її-с1",
+     "#6·02"
+    ],
+    "chroma_gap": [
+     0.0,
+     63.0
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#35·03"
+    ],
+    "chroma_gap": [
+     0.0,
+     44.394941214169584
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#56·03"
+    ],
+    "chroma_gap": [
+     0.0,
+     41.0
+    ],
+    "value_step": true
+   },
+   {
+    "items": [
+     "її-с1",
+     "#173·03"
+    ],
+    "chroma_gap": [
+     0.0,
+     45.3
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#192·03"
+    ],
+    "chroma_gap": [
+     0.0,
+     44.98431573996231
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#210·03"
+    ],
+    "chroma_gap": [
+     0.0,
+     40.13332974325918
+    ],
+    "value_step": true
+   },
+   {
+    "items": [
+     "її-с1",
+     "#280·03"
+    ],
+    "chroma_gap": [
+     0.0,
+     40.3
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#289·03"
+    ],
+    "chroma_gap": [
+     0.0,
+     47.3
+    ],
+    "value_step": true
+   },
+   {
+    "items": [
+     "її-с1",
+     "#454·03"
+    ],
+    "chroma_gap": [
+     0.0,
+     47.3
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#664·03"
+    ],
+    "chroma_gap": [
+     0.0,
+     37.599999999999994
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#885·03"
+    ],
+    "chroma_gap": [
+     0.0,
+     33.88686501432619
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#947·03"
+    ],
+    "chroma_gap": [
+     0.0,
+     45.699999999999996
+    ],
+    "value_step": true
+   },
+   {
+    "items": [
+     "її-с1",
+     "#1023·03"
+    ],
+    "chroma_gap": [
+     0.0,
+     42.599999999999994
+    ],
+    "value_step": true
+   },
+   {
+    "items": [
+     "її-с1",
+     "#1029·03"
+    ],
+    "chroma_gap": [
+     0.0,
+     36.0
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#1091·03"
+    ],
+    "chroma_gap": [
+     0.0,
+     42.599999999999994
+    ],
+    "value_step": true
+   },
+   {
+    "items": [
+     "її-с1",
+     "#1261·03"
+    ],
+    "chroma_gap": [
+     12.600000000000001,
+     87.7
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#1269·03"
+    ],
+    "chroma_gap": [
+     0.0,
+     29.413980067076356
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#1312·03"
+    ],
+    "chroma_gap": [
+     0.0,
+     41.0
+    ],
+    "value_step": true
+   },
+   {
+    "items": [
+     "її-с1",
+     "#1513·03"
+    ],
+    "chroma_gap": [
+     0.2367691022749141,
+     45.53676910227491
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#1786·03"
+    ],
+    "chroma_gap": [
+     0.0,
+     40.3
+    ]
+   },
+   {
+    "items": [
+     "її-с1",
+     "#1864·03"
+    ],
+    "chroma_gap": [
+     0.0,
+     47.3
+    ]
+   }
+  ],
+  "poles": [
+   {
+    "id": "anchor_first",
+    "idea": "Choose one piece whose visible detail can hold attention and build the outfit around it."
+   },
+   {
+    "id": "tonal_column",
+    "idea": "Build a visible column with a top and bottom close in hue and lightness. Use texture for depth where it serves the outfit. Keep the chosen scheme and the day's conditions in view."
+   },
+   {
+    "id": "ease_the_knot",
+    "idea": "Start from a distinct outfit idea. Compare the available alternatives within one kind and choose the one that best serves her day while keeping that idea."
+   },
+   {
+    "id": "free",
+    "idea": "Use your own distinct ideas and caption each one so that its idea shows.",
+    "outfits": 7
+   }
+  ],
+  "poles_unavailable": [
+   "break"
+  ],
+  "style_rules": [
+   {
+    "id": "K-ACC-07",
+    "rule": "A garment outside her colours passes with a scarf in one of hers at the neck; set near_face on the scarf."
+   },
+   {
+    "id": "K-WEA-02",
+    "rule": "In the cold a light scarf only decorates: where her neck needs cover take a warm one."
+   },
+   {
+    "id": "K-OUT-02",
+    "rule": "Coat hem by height: petite, short, mid-thigh for warmth; average, just above the knee; tall, below it, waisted, not belted."
+   },
+   {
+    "id": "т10 §II.2",
+    "rule": "Hem and shoes, one choice: a clean gap or meeting, no strip; well above the knee, flats or ankle boots; weighty shoes for heavy cloth, light for light."
+   },
+   {
+    "id": "K-COL-10",
+    "rule": "Two prints: shared colour, different scale, one lead."
+   },
+   {
+    "id": "K-MAT-03",
+    "rule": "Linen and seersucker read summer: today only for climate-controlled rooms."
+   },
+   {
+    "id": "T3-17",
+    "rule": "Take clean finish and simple construction, a matte or deep surface and a complex shade; shoes and bag as well kept as the clothes."
+   },
+   {
+    "id": "K-COMP-02",
+    "rule": "One focus per look, her named piece first; lightest, brightest or shiniest where she wants the eye. Print, jewellery, bag and coarse texture keep one scale; accent colour is focus or comes twice."
+   },
+   {
+    "id": "K-REG-01",
+    "rule": "One style leads, another is a quote; related or asked-for mixes: free."
+   },
+   {
+    "id": "K-VAR-01",
+    "rule": "Looks differ in silhouette, colour idea or mood, not by bag; fit any formula to her words, colouring or goal."
+   },
+   {
+    "id": "T6-3.5",
+    "rule": "Give one thing worth looking at: texture first, smooth against raised, then shape or craft, before colour or print."
+   },
+   {
+    "id": "K-ACC-01",
+    "rule": "Accessories fill one gap: colour by her face, waist, focus, one-sided accent. A heavy bag balances a full hem; belts need a fitted or tucked line, not a short torso with no waist. Work: few, a watch counts."
+   },
+   {
+    "id": "K-CRA-07",
+    "rule": "Metal: one or two tones, each repeated: buckle, bag, jewellery."
+   },
+   {
+    "id": "K-JEW-03",
+    "rule": "Same size, a clear stone on a fine chain or band looks lighter than an opaque one."
+   }
+  ],
+  "kind_notes": {
+   "top": 20,
+   "set": 6,
+   "outerwear": 20,
+   "shoes": 20,
+   "bag": 20,
+   "belt": 20,
+   "headwear": 20,
+   "scarf": 20,
+   "earrings": 20,
+   "necklace": 20,
+   "bracelet": 20,
+   "ring": 20,
+   "brooch": 20,
+   "hair": 20,
+   "gloves": 9
+  },
+  "pool": {
+   "cols": [
+    "n",
+    "price",
+    "kind",
+    "record",
+    "shop",
+    "notes"
+   ],
+   "rows": [
+    [
+     "#272·01",
+     1990,
+     "top",
+     "photos show this item¦d piping or edging@collar,3:narrow self-fabric band around the round neckline¦c base, main, burgundy, red, dark, muted, cool: heathered wine burgundy¦|kind long-sleeve tee|worn as on the body / over a thin top|metal none¦hem hip bones / widest hips|sleeve wrist / hand|neckline shape round / boat; lowest collarbones|back closed|see-through slightly|skin shown none|waistline none¦fit top fitted; waist fitted / straight; belly straight; hips straight|toward hem even|sleeve volume narrow|shoulder natural|holds shape drapes|stretch slightly / well¦collar type none|adds width nowhere|vertical lines none¦material fine jersey; where outside|composition shell: wool 80, polyester 20|origin wool natural|thickness thin|surface smooth|relief flat / faint|shine amount matte¦pattern melange; name fine darker heather flecks in burgundy; what melange; size barely visible; contrast quiet; density dense; where all over¦logo none|presence noticeable; eye goes to whole item|dressiness everyday / neat|character ordinary|purpose ordinary|warms slightly / moderately|season any / winter¦style minimalism clearly / classic slightly¦more: thin, close, very plain wool layer with long slim sleeves",
+     "80% wool, 20% polyester",
+     []
+    ],
+    [
+     "#450·01",
+     1300,
+     "top",
+     "photos show this item¦d cutout@cuff,3:extra-long close sleeve ends reaching over the hands, with thumbholes¦d piping or edging@collar,3:narrow self-fabric band around the round neck¦c base, main, other: taupe, beige, medium, greyish, neutral: dark greyish taupe¦|kind long-sleeve tee|worn as on the body¦metal none¦hem widest hips|sleeve hand|neckline shape round; lowest neck / collarbones|back closed¦see-through no / slightly|skin shown none|waistline none¦fit top fitted; waist fitted; belly fitted; hips fitted¦toward hem even|sleeve volume narrow|shoulder natural|holds shape drapes|stretch well¦collar type none¦adds width nowhere|vertical lines none¦material fine jersey; where outside¦composition shell: viscose 85%, modal 10%, elastane 5%¦thickness thin|relief flat / faint|shine; amount matte|pattern none¦presence; strength background; eye goes to whole item¦dressiness everyday / neat|character ordinary¦warms slightly|season any¦style minimalism clearly / classic slightly",
+     "10% modal, 5% elastane, 85% viscose; season spring_autumn; garment length 59 (42-44), 62 (46-48), 61 (50-52) ±9.4 cm from the shoulder line; sleeve length 60 (42-44), 61 (46-48), 62 (50-52) cm",
+     []
+    ],
+    [
+     "#663·01",
+     3490,
+     "top",
+     "photos show this item¦d patch pocket@bust,1:one chest patch pocket in contrasting diagonal stripe¦d visible buttons@front,2:white buttons down the front placket¦d wide cuff@cuff,2:deep buttoned cuffs gathering the sleeve¦d shaped edge@bottom edge,3:softly curved shirt-tail hem¦d topstitching@front,3:stitched front placket and edges¦c base, main, cream, beige, very light, muted, warm: light cream beige¦c pattern, small, sage, green, medium, greyish, neutral: muted sage check lines¦c pattern, small, powder pink, pink, medium, muted, warm: dusty pink check lines¦|kind shirt|worn as on the body / over a thin top|metal none¦hem mid-thigh|sleeve wrist|neckline shape V; lowest upper chest|back closed|skin shown none¦fit top loose / voluminous; waist loose; belly loose; hips loose|toward hem even¦sleeve volume wide|shoulder dropped|waistline none¦collar type shirt¦closure front single-breasted; with buttons; top point neck¦holds shape between / holds|stretch no|adds width shoulders|vertical lines yes¦material woven cotton or viscose; where outside¦composition shell: cotton 100%¦thickness medium|relief flat / faint|shine amount matte¦pattern check; name large open windowpane check in sage green and dusty pink lines on cream; size large; contrast quiet / medium; lines straight; density sparse; where all over¦pattern stripe; name diagonal pink and grey stripes on the chest pocket; size small; contrast quiet / medium; lines straight; density dense; direction diagonal; where one spot; spot bust¦presence strength noticeable; eye goes to bust¦dressiness everyday|character ordinary¦warms slightly / moderately|season any¦style preppy slightly / streetwear slightly¦more: relaxed boxy oversized checked shirt with a playful mismatched pocket",
+     "100% cotton; garment length 75 ±9.4 cm from the shoulder line; shoulder width 63 cm",
+     []
+    ],
+    [
+     "#1015·01",
+     1555,
+     "top",
+     "photos show this item¦d wide cuff@cuff,2:deep buttoned cuffs with two black buttons, holding the gathered sleeve¦d gathers@sleeve,2:full sleeve billowing and gathered into the fitted cuff¦d visible buttons@front,2:row of round glossy black buttons down the whole front¦d gathers@shoulders,3:slight gathered lift at the top of the sleeve¦c base, main, black, black, very dark, neutral: soft black¦c pattern, noticeable, white, white, very light, neutral: thin white linework¦|kind blouse / shirt|worn as on the body¦metal none¦hem hip bones / widest hips|sleeve wrist|neckline shape V; lowest upper chest|back closed¦see-through no|skin shown none¦waistline none¦fit top straight; waist straight; belly straight; hips straight¦toward hem even|sleeve volume wide|shoulder natural|holds shape drapes|stretch no / slightly¦collar type shirt¦closure front single-breasted; with buttons; top point neck¦adds width shoulders / nowhere|vertical lines yes¦material satin or silk; where outside¦composition shell: silk¦origin silk ?¦thickness thin|relief flat|shine amount faint¦pattern floral; name white outline drawing of large open blossoms, buds and leaves on black; size medium / large; contrast sharp; lines round; density dense; where all over¦presence strength noticeable; eye goes to whole item¦dressiness neat / smart|character ordinary¦warms slightly|season any¦style romantic slightly / classic slightly¦more: fluid shirt-blouse with a graphic floral; \"Armani silk\" is often a trade name for synthetic satin.",
+     "silk",
+     [
+      "no tint, darker than her skin"
+     ]
+    ],
+    [
+     "#1212·01",
+     1450,
+     "top",
+     "photos show this item¦d piping or edging@collar,3:thin knitted band finishing the deep round neckline¦c base, main, navy, blue, very dark, muted, cool: deep ink navy¦|kind sweater / t-shirt|worn as on the body / over a thin top|metal none¦hem hip bones / widest hips|sleeve above elbow|neckline shape round; lowest collarbones / upper chest|back closed|see-through slightly|skin shown none¦waistline none|fit top straight / fitted; waist straight; belly straight; hips straight|toward hem even|sleeve volume narrow|shoulder natural¦holds shape drapes|stretch slightly|collar type none¦adds width nowhere|vertical lines none¦material fine jersey / sweater knit; where outside|composition shell: viscose 64%, polyamide 36%|thickness thin|relief flat / faint|shine amount matte / faint¦pattern none¦presence strength background; eye goes to whole item¦dressiness everyday / neat|character ordinary|warms slightly|season summer / any¦style minimalism clearly / classic slightly¦more: fine short-sleeved knit; white edges in photos come from a layer underneath",
+     "64% viscose, 36% polyamide; season summer, spring_autumn",
+     []
+    ],
+    [
+     "#1540·01",
+     2890,
+     "top",
+     "photos show this item¦d patch pocket@bust,2:one large chest patch pocket, its check cut on the diagonal against the body¦d visible buttons@closure,3:light wood-look buttons down the full front placket¦d yoke or capelet@back,2:back yoke with the check set on the diagonal¦d pleats@back,3:single centre-back pleat under the yoke¦d wide cuff@cuff,3:buttoned shirt cuffs with a wood-look button¦d shaped edge@bottom edge,3:curved shirt-tail hem¦d slit@cuff,3:buttoned sleeve placket above the cuff¦d topstitching@front,3:light topstitching along the button placket and pocket¦c base, main, cream, white, very light, muted, warm: milky oatmeal cream¦c pattern, main, burgundy, red, dark, muted, cool / neutral: wine burgundy¦c trim, small, camel, brown, medium, muted, warm: wood-tan buttons¦|kind shirt|worn as on the body / over a thin top|metal none¦hem widest hips / mid-thigh|sleeve wrist|neckline shape V; lowest upper chest|back closed¦skin shown none|waistline none¦fit top loose; waist loose; belly loose; hips straight / loose|toward hem even|sleeve volume straight / wide|shoulder dropped¦holds shape between|stretch no|collar type shirt¦closure front single-breasted; with buttons; top point collarbones / upper chest¦adds width nowhere|vertical lines yes¦material flannel; where outside¦composition shell: cotton 65, polyester 35¦thickness medium|surface short pile|relief faint|shine amount matte¦pattern check; name large burgundy-and-cream buffalo-type check with thin beige overcheck; size large; contrast sharp; lines straight; density dense; where all over¦presence strength noticeable / lead; eye goes to whole item¦dressiness everyday|character ordinary|warms moderately|season winter / any¦style preppy slightly / workwear slightly / classic slightly¦more: relaxed, longline flannel shirt; soft casual volume, also works as a layer",
+     "65% cotton, 35% polyester",
+     []
+    ],
+    [
+     "#1822·01",
+     1960,
+     "top",
+     "photos show this item¦d tie or cord@cuff,1:long fabric ties knotted into bows with hanging ends on both cuffs¦d gathers@sleeve,2:full balloon-like sleeves gathered into the cuffs¦d pleats@shoulders,2:small pleats at the sleeve heads raising a slight puff¦d visible buttons@front,2:row of dark round buttons down the whole front¦d wide cuff@cuff,3:deep buttoned-on cuff bands holding the sleeve fullness¦d tucks or darts@bust,3:side bust darts¦c base, main, navy / black, blue, very dark, muted, cool: inky navy check threads¦c second base, main, white, =, very light, ?, neutral: white check ground¦c pattern, small, burgundy, red, dark, muted, cool: thin burgundy threads¦c pattern, small, dark green / teal, green, dark, muted, cool: thin dark teal threads¦c trim, small, chocolate / black, brown, very dark, muted, neutral: dark buttons¦|kind shirt|worn as on the body|metal none|hem hip bones / widest hips¦sleeve wrist|neckline shape V; lowest upper chest|back closed|skin shown none¦waistline none|fit top straight / loose; waist loose; belly loose; hips straight|toward hem even|sleeve volume puffed throughout|shoulder natural¦holds shape between / holds|stretch no|collar type stand; height low|closure front single-breasted; with buttons; top point upper chest¦adds width shoulders|vertical lines yes¦material woven cotton or viscose; where outside|composition shell: cotton 100%|thickness thin|relief flat|shine amount matte¦pattern check; name small gingham of navy-black and white with fine burgundy and teal threads; size small; contrast sharp; lines straight; density dense; where all over¦presence strength noticeable; eye goes to wrist¦dressiness neat|character ordinary|warms slightly|season any¦style romantic slightly / preppy slightly¦more: crisp gingham shirt with a notched stand collar and romantic voluminous sleeves¦c pattern, small, dark green / turquoise, green / turquoise, dark, muted, cool: thin dark teal threads",
+     "100% cotton",
+     []
+    ],
+    [
+     "#1972·01",
+     1255,
+     "top",
+     "photos show this item¦d contrast seam@shoulders,3:raglan seams running diagonally from the neckline to the underarms, with a narrow flat band along them¦d elastic@cuff,3:wide ribbed cuffs gathering the sleeve ends¦d elastic@bottom edge,3:ribbed hem band drawing the sweater in slightly at the bottom¦d piping or edging@collar,3:round neckline finished with a wide smooth knit band¦c base, main, cream, white, very light, muted, warm: milky cream¦|kind sweater|worn as on the body|metal none|hem widest hips|sleeve wrist / hand¦neckline shape round; lowest neck|back closed|see-through no|skin shown none|waistline none¦fit top loose; waist loose; belly loose; hips straight / loose|toward hem even / tapers|sleeve volume wide|shoulder raglan¦holds shape between|stretch well|collar type none|adds width shoulders / nowhere|vertical lines none¦material sweater knit; where outside|composition none|thickness thick|surface ribbed|relief visible|shine amount matte¦pattern none|logo none|presence strength noticeable; eye goes to whole item¦dressiness everyday / neat|character ordinary|purpose ordinary|warms well|season winter¦style minimalism clearly / classic slightly¦more: soft, slightly fluffy chunky rib, relaxed cosy oversized shape",
+     "",
+     []
+    ],
+    [
+     "#2012·01",
+     990,
+     "top",
+     "photos show this item; numbers 2 / 3 / 4 / 5¦d cutout@cuff,2:thumbholes in extra-long sleeves covering part of the hands¦d patch@cuff,3:small white label with black brand lettering on one cuff¦c base, main, white, =, very light, ?, neutral: clean soft white¦|kind long-sleeve tee|worn as on the body|metal none¦hem hip bones|sleeve hand|neckline shape round; lowest collarbones|back closed|see-through no / slightly|skin shown none|waistline none¦fit top fitted; waist fitted; hips fitted|toward hem tapers / even|sleeve volume narrow|shoulder natural|holds shape drapes|stretch well¦adds width nowhere|vertical lines none¦material fine jersey; where outside|composition shell: viscose 95%, elastane 5%|thickness thin|surface smooth|relief flat|shine amount matte|pattern none|logo small¦presence strength background; eye goes to wrist|dressiness everyday / neat|character ordinary¦warms slightly|season any¦style minimalism clearly¦more: sleek second-skin basic with very long sleeves; also shown in pale pink",
+     "95% viscose, 5% elastane; garment length 50 (S), 50 (M), 50 (L), 50 (XL) ±9.4 cm from the shoulder line; sleeve length from the seam 69 (S), 69 (M), 69 (L), 69 (XL) cm",
+     [
+      "no tint, lighter than her skin"
+     ]
+    ],
+    [
+     "#2042·01",
+     3500,
+     "top",
+     "photos show this item¦d wide cuff@cuff,2:deep ribbed cuffs at the ends of the wide sleeves¦d other@bottom edge,2:broad ribbed knit band around the hem¦d shaped edge@bottom edge,3:curved hem, not cut straight across¦c base, main, cream / off-white, white, very light, warm: soft milky cream¦|kind sweater|worn as on the body / over a thin top|hem widest hips / mid-thigh|sleeve wrist / hand|neckline shape high neck; lowest neck|back closed¦skin shown none|waistline none|fit top loose; waist loose; belly loose; hips straight / loose|toward hem even|sleeve volume wide|shoulder dropped|holds shape between|stretch slightly¦collar type turtleneck; height to chin¦adds width shoulders|vertical lines none|metal none¦material sweater knit; where outside|composition shell: wool 50%, acrylic 50%¦thickness medium / thick|surface smooth / ribbed|relief faint|shine amount matte|pattern none¦presence strength noticeable; eye goes to neck¦dressiness everyday / neat|character ordinary|warms well|season winter¦style minimalism clearly / quiet luxury slightly¦more: roomy, smooth, dense knit with a tall ribbed neck; calm and clean",
+     "50% wool, 50% acrylic",
+     []
+    ],
+    [
+     "#35·03",
+     12800,
+     "outerwear",
+     "photos show this item¦d visible zip@front,1:long silver two-way metal zip from hem to collar¦d elastic@bottom edge,2:deep gathered elasticated waistband all round, front and back¦d visible buttons@collar,2:two silver branded snap tabs closing the tall collar above the zip¦d wide cuff@cuff,3:stitched buttoned cuffs, each with one silver branded button¦d pleats@sleeve,3:folds gathering the full sleeve into the cuff¦d shaping seam@front,3:two long curved topstitched seams down the fronts¦d panel seam@back,3:horizontal back yoke seam and centre back seam¦d panel seam@shoulders,3:stitched seams setting off the big squared shoulders and sleeves¦d pocket@side,3:front pockets hidden in the seams¦c base, main, black, =, very dark, ?, neutral: smooth leather black¦|kind bomber|worn as as outerwear|hem waist / hip bones|sleeve wrist|neckline shape high neck; lowest neck|back closed¦metal silver | skin shown none¦waistline at waist|fit top loose / voluminous; waist fitted|toward hem tapers|sleeve volume wide|shoulder padded|holds shape holds|stretch slightly¦collar type stand; height to chin|closure front single-breasted; with zip / snaps; top point neck|fits under thin top / chunky sweater|removable none|adds width shoulders|vertical lines yes¦material leather; where outside|composition shell: polyamide 95%, elastane 5%; lining: viscose 100%|origin leather imitation¦thickness medium|surface smooth / grained|relief flat|shine amount faint / shiny; sparkles no|pattern none|logo small|presence strength noticeable / lead; eye goes to collarbones¦dressiness everyday / neat|character ordinary|warms moderately|season any|rain and snow protects / withstands|wind protects¦style dramatic clearly / rock slightly|real military uniform or insignia no¦more: cropped eighties-style blouson; strong broad shoulders against a snug waist.",
+     "95% polyamide, 5% elastane; lining: 100% viscose",
+     [
+      "no tint, darker than her skin"
+     ]
+    ],
+    [
+     "#173·03",
+     4490,
+     "outerwear",
+     "photos show this item¦d patch pocket@bust,1:two large square patch pockets on the chest¦d flap@bust,2:pointed-edge flaps on both chest pockets, each fastened with one button¦d visible buttons@front,2:long row of large light horn-effect buttons down a raised placket from collar to hem¦d elastic@bottom edge,2:wide ribbed knit band at the hem that draws the jacket in¦d wide cuff@cuff,2:deep ribbed knit cuffs gathering the roomy sleeves¦d yoke or capelet@shoulders,3:stitched yoke seam across the front and the back¦d metal plate@back,3:small gold-tone brand plate just below the collar at the back¦d ring or clasp@side,3:small metal ring below one chest pocket¦c base, main, grey, =, medium / dark, ?, cool: heathered mid-to-slate grey¦c trim, small, beige, =, light, muted, warm: marbled horn-beige buttons¦|kind bomber / shirt jacket|worn as as outerwear / over a thin top|metal gold¦hem widest hips|sleeve wrist|neckline shape high neck; lowest neck|back closed|skin shown none|waistline none¦fit top loose; waist loose; hips straight|toward hem tapers|sleeve volume wide|shoulder dropped¦holds shape between|stretch slightly|collar type stand; height mid-neck¦closure front single-breasted; with buttons; top point neck¦fits under chunky sweater / thin top|removable ?|adds width shoulders / bust|vertical lines yes¦material sweatshirt fabric; where outside|composition shell: viscose 26%, polyester 70%, elastane 4%¦thickness medium / thick|surface smooth|relief faint / visible|shine matte¦pattern melange; name fine light-and-dark grey heather; size barely visible; contrast quiet; density dense; where all over¦logo small|presence noticeable; eye goes to bust¦dressiness everyday / neat|character ordinary|warms moderately / well|season any|rain and snow withstands|wind lets through¦style workwear clearly / streetwear slightly / sporty slightly¦more: relaxed blouson with utility pockets; looks darker and bluer on the model than in the cut-out",
+     "26% viscose, 70% polyester, 4% elastane",
+     []
+    ],
+    [
+     "#454·03",
+     1500,
+     "outerwear",
+     "photos show this item¦d visible buttons@front,2:five large round tortoiseshell-look brown-grey four-hole buttons in one row down the placket¦d elastic@bottom edge,3:ribbed knit band around the hem, slightly drawing it in¦d elastic@cuff,3:ribbed knit cuffs gathering the sleeve at the wrist¦c base, main, black, =, very dark, ?, neutral: soft solid black¦|kind cardigan|worn as over a thin top / as outerwear|metal none¦hem hip bones|sleeve wrist|neckline shape V; lowest upper chest|back closed|skin shown none¦waistline none¦fit top loose; waist straight; belly straight; hips straight|toward hem tapers|sleeve volume straight|shoulder dropped¦holds shape between / drapes|stretch slightly / well|collar type shirt|closure front single-breasted; with buttons; top point upper chest¦fits under thin top|removable none|adds width nowhere|vertical lines yes¦material sweater knit; where outside¦composition shell: wool 70%, polyester 20%, polyamide 5%, elastane 5%¦thickness medium|surface smooth|relief faint|shine amount matte¦pattern none|presence strength background; eye goes to whole item¦dressiness everyday / neat|character ordinary¦warms moderately|season any|rain and snow withstands / gets ruined|wind lets through¦style classic slightly / minimalism slightly¦more: short boxy knit with a shirt collar, plain and soft, shirt-jacket feel",
+     "20% polyester, 5% elastane, 5% polyamide, 70% wool; season spring_autumn; garment length 52 (42-44), 53 (46-48), 54 (50-52) ±9.4 cm from the shoulder line; sleeve length 46 (42-44), 46 (46-48), 46 (50-52) cm",
+     [
+      "no tint, darker than her skin"
+     ]
+    ],
+    [
+     "#1023·03",
+     3055,
+     "outerwear",
+     "photos show this item¦d other@collar,1:wide pointed notched English lapels with glossy lining fabric behind them¦d tie or cord@waist,2:self-fabric tie belt knotted at the front with long hanging ends¦d other@collar,2:deep voluminous zip-off hood behind the lapels¦d quilting@all over,2:wide horizontal puffer channels on body and sleeves¦d elastic@cuff,2:gathered elasticated cuffs with a small ruffled edge¦d pocket@side,3:slanted welt pockets with wide flat edging¦d other@closure,3:hidden snap buttons on a double-breasted front with an inner zip beneath¦c base, main, cream / beige, beige, very light / light, greyish, warm / neutral: light stone beige¦|kind puffer|worn as as outerwear|metal ?|hem mid-thigh|sleeve wrist¦neckline shape V / wrap; lowest bust|back closed|see-through no|skin shown none¦waistline at waist|fit top voluminous; waist straight; hips loose|toward hem even / flares|sleeve volume wide|shoulder dropped|holds shape holds|stretch no¦collar type lapels;|collar type hood¦closure front double-breasted; with snaps / zip; top point bust¦own belt is removable; type tie; width medium¦fits under chunky sweater|removable hood|adds width shoulders / hips|vertical lines yes¦material raincoat fabric; where outside|material padding; where inside¦composition filling: synthetic fill¦thickness thick|surface puffer quilted|relief visible|shine amount matte / faint¦pattern none|logo none|presence strength lead / noticeable; eye goes to collarbones¦dressiness neat|character ordinary|warms strongly|season winter|rain and snow withstands / protects|wind protects¦style minimalism slightly / classic slightly¦more: puffy wrap-style jacket with tailored lapels, soft belted waist, light and elegant",
+     "filling synthetic",
+     []
+    ],
+    [
+     "#1029·03",
+     12999,
+     "outerwear",
+     "photos show this item¦d pocket@hips,2:two very large patch pockets with rounded bottom corners, cut in the same check¦d tie or cord@waist,2:wide self-fabric tie belt in the same check, knotted in front with long hanging ends¦d wide cuff@cuff,3:broad turned-back-look band at each sleeve end, check set at a different angle¦d slit@bottom edge,3:vent named by the shop, not visible in the photos¦d visible buttons@closure,3:concealed snap fastening on a single-breasted front, snaps not visible¦c base, main, burgundy, red, dark, muted, cool: deep wine burgundy¦c pattern, noticeable, grey, =, medium, -, neutral: heathered mid grey¦c pattern, noticeable, black, =, very dark, -, neutral: soft black¦c pattern, noticeable, white, =, very light, -, neutral: milky white¦c pattern, noticeable, powder pink, pink, light, greyish, cool: dusty mauve pink¦|kind coat|worn as as outerwear|metal ?|hem widest calf / below calf|sleeve wrist¦neckline shape V; lowest under bust / waist|back closed|skin shown none|waistline at waist¦fit top loose; waist straight; belly straight; hips straight|toward hem even|sleeve volume straight|shoulder dropped|holds shape between|stretch no¦collar type shawl|closure front single-breasted; with snaps / belt; top point under bust / waist|own belt is removable; type tie; width medium¦fits under chunky sweater|removable none|adds width shoulders / nowhere|vertical lines yes¦material wool coating; where outside¦composition composition shell: wool 80, acrylic 10, viscose 10¦origin wool ?¦thickness thick|surface fluffy|relief faint / visible|shine amount matte¦pattern check; name large soft-edged diagonal diamond check in burgundy, black, grey, mauve and white; size large; contrast sharp; lines straight; density dense; direction diagonal; where all over¦presence strength lead; eye goes to whole item¦dressiness everyday / neat|character ordinary|warms well|season winter|rain and snow withstands / gets ruined|wind protects / lets through¦style classic slightly / boho slightly¦more: cosy robe-like wrap look, blurry brushed check, relaxed long column",
+     "80% wool, 10% acrylic, 10% viscose; trim: 80% wool, 10% acrylic, 10% viscose; garment length 119 ±9.4 cm from the shoulder line",
+     [
+      "on her the hem falls below the calf"
+     ]
+    ],
+    [
+     "#1091·03",
+     2399,
+     "outerwear",
+     "photos show this item¦d quilting@all over,1:wide horizontal puffed baffles from collar to hem and along the sleeves¦d flap@shoulders,2:detachable voluminous hood whose pointed front edges with metal snaps spread over the shoulders when undone¦d other@front,3:long snap-fastened placket covering the zip¦d pocket@side,3:two side pockets with zips, set into the seams¦d tie or cord@waist,3:inner drawstring to cinch the waist¦c base, main, beige, =, very light / light, greyish, neutral / warm: pale oyster beige¦c pattern, noticeable, chocolate, brown, very dark, muted, warm / neutral: dark brown monogram¦|kind puffer|worn as as outerwear|metal silver¦hem below knee / widest calf|sleeve wrist / hand|neckline shape high neck; lowest neck|back closed|skin shown none|waistline none¦fit top loose; waist loose / straight; hips straight|toward hem even|sleeve volume wide|shoulder dropped|holds shape holds / between|stretch no¦collar type stand; height to chin|collar type hood|closure front single-breasted; with zip / snaps; top point neck|fits under chunky sweater|removable hood|adds width shoulders / bust|vertical lines yes¦material raincoat fabric; where outside¦material padding; where inside¦composition lining: polyamide; filling: synthetic fill¦thickness thick|surface puffer quilted|relief strong / visible|shine amount matte¦pattern lettering / geometric; name small dark brown interlocked C-like letter monograms inside a dotted diamond lattice; size small; contrast sharp; lines round; density dense; where all over¦logo small|presence strength noticeable / lead; eye goes to whole item|dressiness everyday / neat|character ordinary|warms strongly|season winter|rain and snow protects|wind protects¦style streetwear slightly / sporty slightly¦more: long roomy cocoon puffer; the monogram gives it a designer-logo look",
+     "lining: polyamide; filling synthetic; garment length 110 ±9.4 cm from the shoulder line",
+     []
+    ],
+    [
+     "#1261·03",
+     14900,
+     "outerwear",
+     "photos show this item¦d tie or cord@waist,1:wide long self-fabric tie belt, knotted in front with two long hanging ends¦d visible buttons@closure,3:small red flower-shaped buttons or snaps down the front, hidden when fastened¦d shaping seam@sleeve,3:long seams running from the shoulders down the wide sleeves¦d panel seam@back,3:lengthwise seams down the back and sides¦c base, main, red, =, medium, vivid, warm: bright scarlet red¦|kind coat|worn as as outerwear|metal none¦hem below knee|sleeve wrist / hand|neckline shape round; lowest neck|back closed|skin shown none|waistline at waist¦fit top loose; waist loose; belly loose; hips straight|toward hem even|sleeve volume wide|shoulder raglan|holds shape between / holds|stretch no¦closure front single-breasted; with snaps / buttons; top point neck¦own belt is removable; type tie; width medium / wide¦fits under chunky sweater|removable none|adds width shoulders|vertical lines yes¦material wool coating; where outside|composition shell: wool 90%, cashmere 10%|origin wool natural¦thickness medium / thick|surface smooth / short pile|relief flat / faint|shine amount matte|pattern none¦presence strength lead; eye goes to whole item¦dressiness neat / smart|character ordinary / festive|warms well|season winter / any|rain and snow withstands|wind protects¦style minimalism clearly / classic slightly¦more: clean collarless coat with kimono-like wide sleeves; belt gathers the straight shape.",
+     "90% wool, 10% cashmere",
+     [
+      "vivid tint, partly softened",
+      "outside her palette"
+     ]
+    ],
+    [
+     "#1269·03",
+     13800,
+     "outerwear",
+     "photos show this item¦d peplum@waist,1:flared peplum below a nipped waist¦d insert@collar,2:smooth cognac leather upper collar on tweed lapels¦d flap@hips,2:two flap pockets set on the peplum¦d piping or edging@cuff,2:cognac leather binding around both sleeve ends¦d visible buttons@closure,2:three dark brown buttons down the front¦d visible buttons@cuff,3:small buttons at the sleeve vent¦d shaping seam@front,3:fitted seams shaping the waist and peplum¦c base, main, brown, =, medium / dark, muted, warm: tobacco brown tweed¦c pattern, noticeable, camel, brown, medium, muted, warm: light tan check threads¦c pattern, small, brown, =, very dark, muted, warm: dark brown houndstooth¦c trim, small, cognac, brown, medium, clear, warm: cognac leather¦|kind blazer|worn as as outerwear / over a thin top|dressiness neat / smart|character restrained / ordinary|purpose ordinary|presence noticeable / lead; eye goes to waist¦metal none | hem widest hips | sleeve wrist | neckline shape V; lowest under bust | back ? | see-through no | skin shown none | waistline at waist¦fit top fitted; waist fitted; belly straight; hips loose¦toward hem flares|sleeve volume narrow|shoulder natural / padded|holds shape holds|stretch no¦collar type lapels¦closure front single-breasted; with buttons; top point under bust¦own belt is none|fits under thin top|removable nothing: none|adds width hips|vertical lines yes¦material tweed; where outside¦material leather; where trim¦composition shell: wool 100¦origin wool natural¦origin leather ?¦thickness medium|surface smooth / grained|relief visible|shine amount matte; sparkles no¦pattern check; name glen plaid with houndstooth in brown and tan; size small; contrast quiet / medium; lines straight; density dense; where all over¦logo none|warms moderately / well|season winter / any|rain and snow withstands|wind protects / lets through¦style classic clearly / preppy slightly / vintage slightly|real military uniform or insignia no¦more: equestrian-style fitted hacking jacket with heritage country feel¦removable none",
+     "100% wool",
+     []
+    ],
+    [
+     "#1312·03",
+     6100,
+     "outerwear",
+     "photos show this item¦d insert@front,1:wide vertical panels of glossy quilted raincoat fabric along both front edges, stitched in a broken geometric relief¦d patch pocket@hips,2:two large square pockets of quilted raincoat fabric with smooth piped borders¦d tie or cord@waist,2:long self-fabric wool tie belt, knotted in front with hanging ends¦d quilting@collar,2:sewn-in hood faced and backed with the same quilted raincoat fabric¦d tab or half-belt@cuff,2:wool strap with one large beige button on each sleeve¦d visible buttons@front,3:shiny silver snap studs at the upper front¦d piping or edging@front,3:narrow smooth binding around the quilted front edges and hood¦d panel seam@back,3:long centre back seam and side-back seams¦d loop@waist,3:side loops carrying the belt¦c base, main, beige, =, light, greyish, neutral: heathered oatmeal wool¦c second base, noticeable, beige, =, light, muted, neutral: pale pearl beige¦|kind coat|worn as as outerwear|metal silver¦hem below knee / widest calf|sleeve wrist|neckline shape V; lowest upper chest / bust|back closed|see-through no|skin shown none¦waistline at waist|fit top loose; waist straight; hips straight|toward hem even|sleeve volume wide|shoulder dropped|holds shape between / holds|stretch no¦collar type hood|closure front single-breasted; with snaps / belt; top point upper chest / bust|own belt is removable; type tie; width medium¦fits under chunky sweater|removable nothing|adds width nowhere|vertical lines yes¦material wool coating; where outside|material raincoat fabric; where trim|composition shell: wool 60%, viscose 30%, polyester 10%|origin wool natural¦thickness medium / thick|surface short pile / puffer quilted|relief visible|shine amount matte / faint; where small areas¦pattern melange; name soft oatmeal heathering of the wool; size barely visible; contrast quiet; density dense; where all over¦logo none|presence strength noticeable; eye goes to whole item|dressiness neat / smart|character restrained / ordinary|warms well / moderately|season any|rain and snow withstands|wind protects¦style quiet luxury clearly / minimalism slightly¦more: relaxed tonal hooded coat mixing soft wool with sporty quilting",
+     "60% wool, 30% viscose, 10% polyester",
+     []
+    ],
+    [
+     "#1513·03",
+     5200,
+     "outerwear",
+     "photos show this item¦d insert@sleeve,1:cream textile racing stripes running from the shoulders down the outer sleeves¦d visible zip@front,2:full-length front zip with a silver metal pull¦d elastic@cuff,2:gathered elasticated cuffs bunching the full sleeves¦d tie or cord@bottom edge,2:gathered drawcord hem with thin black cord loops dangling at the sides¦d panel seam@back,3:horizontal seam across the upper back¦d topstitching@shoulders,3:stitched seams on shoulders, sleeves and along the front edges¦c base, main, black, =, very dark, ?, neutral: glossy black¦c trim, noticeable, cream, white, very light, muted, warm: cream stripe¦|kind bomber|worn as as outerwear|metal silver¦hem hip bones / widest hips|sleeve wrist|neckline shape round; lowest neck / collarbones|back closed¦skin shown none|waistline none¦fit top loose / voluminous; waist loose; hips straight / loose|toward hem tapers|sleeve volume puffed throughout / wide|shoulder dropped|holds shape between|stretch slightly¦collar type none|closure front single-breasted; with zip; top point neck / collarbones¦own belt is none|fits under chunky sweater|removable ?|adds width shoulders|vertical lines yes¦material leather; where outside¦material other: textile stripe tape; where trim¦origin leather imitation¦composition shell: viscose 60, polyester 30, elastane 10¦thickness medium|surface smooth / grained|relief flat / faint|shine amount faint / shiny; where all over|pattern none|logo none¦presence strength noticeable / lead; eye goes to arm¦dressiness everyday|character ordinary|warms moderately|season any|rain and snow withstands / protects|wind protects¦style streetwear clearly / sporty clearly¦more: slouchy, short faux-leather bomber with a sporty track-jacket feel",
+     "60% viscose, 30% polyester, 10% elastane",
+     [
+      "no tint, darker than her skin"
+     ]
+    ],
+    [
+     "#1786·03",
+     4800,
+     "outerwear",
+     "photos show this item¦d visible buttons@front,2:four large round mottled beige-brown horn-look buttons, widely spaced¦d wide cuff@cuff,3:deep snug ribbed cuffs gathering the roomy sleeves¦d other@bottom edge,3:ribbed knit band around the hem¦d piping or edging@front,3:flat knitted band framing the V neckline and button front¦c base, main, chocolate, brown, dark, muted, neutral: dark cocoa chocolate¦c trim, small, beige, =, medium, muted, warm: mottled horn buttons¦|kind cardigan|worn as on the body / over a thin top / as outerwear|metal none¦hem hip bones / widest hips|sleeve wrist|neckline shape V; lowest bust|back closed|skin shown none¦waistline none|fit top loose; waist loose; belly loose; hips straight|toward hem tapers|sleeve volume wide|shoulder dropped|holds shape between|stretch well¦closure front single-breasted; with buttons; top point bust|fits under thin top|removable none¦adds width shoulders / nowhere|vertical lines yes¦material sweater knit; where outside¦composition shell: mohair 100|origin ?¦thickness medium / thick|surface fluffy|relief visible|shine amount matte|pattern none|presence strength noticeable; eye goes to whole item¦dressiness everyday / neat|character ordinary|warms well|season winter / any|rain and snow gets ruined|wind lets through¦style minimalism slightly / classic slightly / quiet luxury slightly¦more: soft hazy mohair halo, relaxed slightly blouson shape with a deep V.",
+     "100% mohair",
+     []
+    ],
+    [
+     "#1864·03",
+     9490,
+     "outerwear",
+     "photos show this item¦d cargo pocket@hips,2:two large patch pockets with flaps on the front, below the drawstring¦d tie or cord@waist,1:dark grey drawcords with metal tips, hanging in long loops from the gathered waist¦d gathers@waist,2:elasticated drawstring channel cinching the waist into ruched folds¦d yoke or capelet@bust,2:loose overlay flap across chest and upper arms with a horizontal free edge¦d flap@closure,2:wide storm placket with snaps covering the full-length zip¦d flap@collar,2:broad hood front flaps spreading like lapels, each with metal snaps¦d visible zip@closure,3:full-length zip under the placket¦d tab or half-belt@cuff,3:adjustable strap tabs on the sleeve ends¦d pocket@side,3:side hand openings on the lower pockets¦c base, main, grey, grey, medium, neutral: heathered mid grey¦c trim, small, charcoal, grey, dark, neutral: charcoal drawcords¦|kind puffer / parka|worn as as outerwear|metal silver¦hem mid-thigh|sleeve wrist|neckline shape high neck; lowest neck|back closed|skin shown none|waistline at waist¦fit top voluminous; waist fitted; belly straight; hips loose|toward hem flares / even|sleeve volume wide|shoulder dropped|holds shape holds|stretch no|adds width shoulders / bust|vertical lines yes¦collar type stand; height to chin|collar type hood¦closure front single-breasted; with zip / snaps; top point neck¦own belt is none|fits under chunky sweater|removable ?¦material raincoat fabric; where outside|material padding; where inside¦composition shell: polyester 100%; lining: polyester 70%, viscose 30%; filling: synthetic fill 100%¦thickness thick|surface smooth|relief faint|shine amount matte; sparkles no¦pattern melange; name fine light and dark grey heathering; size barely visible; contrast quiet; where all over¦presence strength noticeable; eye goes to waist¦dressiness everyday|character ordinary|warms well / strongly|season winter|rain and snow withstands|wind protects¦style streetwear slightly / outdoor slightly¦more: oversized hooded winter jacket, utility details, waist can be cinched¦pattern melange; name fine light and dark grey heathering; size barely visible; contrast quiet; density dense; where all over",
+     "100% polyester; lining: 70% polyester, 30% viscose; filling synthetic; garment length 72 (XS-S), 74 (M-L) ±9.4 cm from the shoulder line; sleeve length 59 (XS-S), 60 (M-L) cm",
+     [
+      "no tint, darker than her skin"
+     ]
+    ],
+    [
+     "#244·04",
+     4400,
+     "shoes",
+     "photos show this item¦d topstitching@shaft,1:pale contrast stitching in double wavy western curves on both sides of the shaft¦d insert@toe,2:wavy-edged wingtip overlay of the same nubuck on the pointed toe, outlined in pale stitching¦d tab or half-belt@shaft,2:upright stitched pull tabs on the sides of the shaft, rising to the top edge¦d shaped edge@shaft,2:western top edge with a dip and raised curves¦d metal plate@shaft,3:small round metal emblem on the outer pull tab¦d contrast seam@heel back,3:pale stitched curved seams around the heel counter and back of the shaft¦c base, main, khaki, brown, medium, greyish, neutral: olive taupe beige¦c sole, noticeable, black, black, very dark: black sole and heel¦c trim, small, cream, white, light, greyish, warm: pale cream stitching¦|kind western boots|metal silver / dark¦material suede; where outside|material flannel; where inside|origin suede natural¦thickness medium|surface smooth / short pile|relief faint|shine amount matte|pattern none|logo none¦presence strength noticeable; eye goes to below calf¦dressiness everyday / neat|character ordinary|warms moderately|season any|rain and snow gets ruined¦style western clearly / boho slightly¦shoe top ends at below calf; heel block / tapered; heel height 5–8; toe shape pointed; toes closed; heel back closed; instep closed; straps none; sole smooth / light tread; sole thickness thin / medium; shaft loose",
+     "season spring_autumn; filling fleece; heel 6 cm; heel height 6 cm; insole length 23.9 (36), 24.7 (37), 25.4 (38), 26.3 (39), 27 (40), 27.3 (41) cm",
+     []
+    ],
+    [
+     "#320·04",
+     5500,
+     "shoes",
+     "photos show this item¦d visible zip@heel back,2:exposed-tape back zip running the full shaft, gold-tone puller with leather tab at top¦d shaping seam@front,3:single stitched centre seam from the shaft down to the pointed toe¦d panel seam@side,3:vertical side seam down the shaft¦d sculpted sole@heel,2:slim curved low kitten heel set under the back¦c base, main, chocolate, brown, very dark, muted, warm: dark chocolate brown¦|kind heeled ankle boots|metal gold|dressiness neat / smart|character restrained¦material leather; where outside|composition none|origin leather natural¦thickness medium|surface smooth|relief flat|shine amount faint; where all over¦pattern none|logo none|presence strength noticeable; eye goes to foot¦holds shape holds|warms moderately|season any|rain and snow withstands¦style minimalism clearly / classic slightly¦shoe top ends at below calf / widest calf; heel tapered; heel height 3–5; toe shape pointed; toes closed; heel back closed; instep closed; straps none; sole smooth; sole thickness thin; shaft loose",
+     "",
+     [
+      "shaft ends by widest calf"
+     ]
+    ],
+    [
+     "#555·04",
+     8949,
+     "shoes",
+     "photos show this item¦d visible zip@side,2:full-length inner side zip with a lettered metal pull¦d shaping seam@instep,2:raised stitched curved seam wrapping the foot and lower shaft¦d sculpted sole@sole,2:chunky black sole and block heel with fine ridged sides¦d tucks or darts@shaft,3:short vertical pinch dart at the upper outer shaft¦d topstitching@shaft,3:fine stitching along the seams and top edge¦c base, main, black, black, very dark, neutral: glossy black¦c sole, noticeable, black, black, very dark, neutral: matte black¦|kind tall boots¦metal dark / silver¦holds shape holds¦material leather; where outside|material fur; where inside|material rubber; where trim¦origin leather natural|origin fur imitation¦composition none¦thickness medium / thick¦surface smooth¦relief flat¦shine amount shiny; sparkles no¦pattern none¦logo small¦presence strength noticeable; eye goes to whole item¦dressiness everyday / neat¦character restrained¦purpose ordinary¦warms well / strongly¦season winter¦rain and snow withstands¦style classic clearly / minimalism slightly¦shoe top ends at below knee; heel block; heel height 3–5; toe shape round; toes closed; heel back closed; instep closed; straps none; sole light tread; sole thickness medium / thick; shaft loose¦real military uniform or insignia no¦more: clean riding-style knee boots in polished leather on a sturdy lug-like base",
+     "season winter; filling fur; heel 5 cm; heel height 5 cm; insole length 23 cm; platform height 2 cm",
+     []
+    ],
+    [
+     "#727·04",
+     5000,
+     "shoes",
+     "photos show this item¦d lacing@front,1:long row of flat olive-khaki laces up the whole front of the boot¦d sculpted sole@sole,2:chunky olive-khaki platform sole with notched lug tread and ridged side band¦d visible zip@side,3:black zip on the inner side of the shaft¦d loop@heel back,3:black pull loop standing above the top back edge¦d eyelets@front,3:two rows of dark eyelets holding the laces¦d topstitching@all over,3:tonal stitching along toe cap, lace panels and seams¦c base, main, black, =, very dark, ?, neutral: glossy black¦c sole, noticeable, khaki, green, medium, muted, warm: greyish olive khaki¦c trim, noticeable, khaki, green, medium, muted, warm: olive khaki laces¦|kind flat ankle boots|metal dark¦material patent leather; where outside¦material rubber; where trim¦origin patent leather ?¦thickness thick|surface smooth|relief visible|shine amount shiny / mirror|pattern none|presence strength noticeable / lead; eye goes to foot¦dressiness everyday|character ordinary|warms moderately / well|season any / winter|rain and snow protects / withstands¦style rock clearly / streetwear slightly¦shoe top ends at below calf / ankle; heel even platform; heel height 3–5; toe shape round; toes closed; heel back closed; instep closed; straps none; sole deep tread; sole thickness thick; shaft fitted",
+     "polymer sole",
+     []
+    ],
+    [
+     "#772·04",
+     2968,
+     "shoes",
+     "photos show this item¦d elastic@side,2:tall black elastic gore on each side of the shaft¦d sculpted sole@sole,1:chunky black lug platform with deeply notched tread¦d piping or edging@sole,3:beaded rope-like trim circling the top of the sole¦d loop@shaft,2:leather pull loops at front and back of the top edge¦d topstitching@side,3:stitched seam outlining the elastic panels¦c base, main, black, =, very dark, ?, neutral: smooth black¦c sole, noticeable, black, =, very dark, ?, neutral: matte black¦|kind chelsea boots|metal none¦top ends at below calf|heel even platform / block|heel height 3–5|toe shape round|toes closed|heel back closed|instep closed|straps none|sole deep tread|sole thickness thick|shaft fitted / loose¦material leather; where outside|material rubber; where trim|material fur; where inside|origin leather natural|origin fur imitation¦thickness thick|surface smooth|relief faint / visible|shine amount faint¦pattern none|logo none|presence strength noticeable; eye goes to foot¦dressiness everyday|character ordinary|warms well / strongly|season winter|rain and snow protects / withstands¦style streetwear clearly / minimalism slightly / rock slightly¦more: sturdy winter chelsea with a heavy sole and clean, undecorated upper",
+     "rubber sole; filling fur",
+     []
+    ],
+    [
+     "#1318·04",
+     10658,
+     "shoes",
+     "photos show this item¦d flap@shaft,1:wide fold-over suede flap across the upper shaft, fastened on the outer side with two round metal snaps, leather-backed¦d lacing@front,2:tonal brown cord lace-up from instep to under the flap, through dark metal eyelets¦d topstitching@side,3:multiple parallel rows of tonal stitching curving along the quarters and lace panel¦d shaping seam@toe,3:stitched cap-toe seam across the front of the foot¦d distressed@toe,2:darkened burnished shading on the rounded toe and heel back¦d visible zip@side,3:gold-tone zip up the inner side of the shaft¦d sculpted sole@sole,3:chunky dark sole with a protruding welt edge and low platform¦d other@heel,2:thick square block heel with stacked-layer wood look¦c base, main, chocolate, brown, dark, muted, warm: dark chocolate brown¦c sole, noticeable, brown, =, very dark, muted, warm: dark stacked brown¦|kind heeled ankle boots|metal dark / gold|thickness thick|surface smooth / short pile|relief visible / faint|shine amount matte|pattern none|logo none¦presence strength noticeable; eye goes to ankle¦dressiness everyday|character ordinary¦material suede; where outside|material fur; where inside|material rubber; where trim¦origin suede natural|origin fur natural¦composition none¦warms well / strongly|season winter|rain and snow gets ruined¦style workwear clearly / rock slightly¦shoe top ends at ankle; heel block; heel height 5–8; toe shape round; toes closed; heel back closed; instep closed; straps none; sole light tread; sole thickness medium; shaft fitted¦real military uniform or insignia no",
+     "tpr sole; filling fur; platform height 1.5 cm",
+     []
+    ],
+    [
+     "#1362·04",
+     7100,
+     "shoes",
+     "photos show this item¦d gathers@shaft,1:soft slouchy horizontal folds bunched around the shaft from ankle to mid-calf¦d sculpted sole@heel,2:black smooth block heel, flaring slightly toward the base, contrasting with the burgundy upper¦d panel seam@instep,3:curved seam joining the pointed vamp to the slouched shaft¦d topstitching@sole,3:fine stitching along the lower edge of the upper¦c base, main, burgundy / marsala, red, dark, muted, cool / neutral: deep wine burgundy¦c sole, small, black, =, very dark, ?, neutral: black heel and sole¦|kind tall boots|metal none¦material suede; where outside|material flannel; where inside¦origin suede natural¦thickness medium|surface short pile|relief visible|shine matte¦pattern none|logo none|presence lead / noticeable; eye goes to whole item¦dressiness neat / smart|character ordinary|warms moderately / well|season any|rain and snow gets ruined¦style classic slightly / romantic slightly¦shoe top ends at below knee / widest calf; heel block; heel height 5–8; toe shape pointed; toes closed; heel back closed; instep closed; straps none; sole smooth; sole thickness thin; shaft loose¦more: elegant slouch boot with a sharp toe, rich monochrome wine colour",
+     "tunit sole; season spring_autumn; filling fleece; heel 6.5 cm; heel height 6.5 cm; shaft height 40 cm; insole length 23.5 (36), 24.2 (37), 24.8 (38), 25.5 (39), 26 (40), 26.8 (41) cm",
+     [
+      "shaft ends by widest calf"
+     ]
+    ],
+    [
+     "#1408·04",
+     7579,
+     "shoes",
+     "photos show this item¦d visible zip@side,3:full-length inner-side zip with silver pull, from foot to shaft top¦d sculpted sole@sole,2:chunky dark lug sole with deeply notched tread and welt ledge¦d slit@shaft,3:small narrow notch in the shaft's top edge¦d shaping seam@instep,3:curved seam separating the foot section from the tall shaft¦d panel seam@shaft,3:horizontal seam across the upper shaft near the knee¦c base, main, chocolate, brown, very dark, muted, neutral / cool: very dark espresso brown¦c sole, noticeable, chocolate, brown, very dark, muted, neutral / warm: dark brown sole and heel¦|kind tall boots|metal silver¦thickness medium / thick|surface short pile|relief faint|shine amount matte|pattern none|logo none¦presence strength noticeable; eye goes to whole item¦dressiness everyday / neat|character ordinary / restrained|warms well / moderately|season any / winter|rain and snow gets ruined¦material suede; where outside|material flannel; where inside|material rubber; where trim|origin suede natural¦style minimalism slightly / classic slightly¦shoe top ends at knee / below knee; heel block; heel height 3–5; toe shape round; toes closed; heel back closed; instep closed; straps none; sole deep tread; sole thickness thick; shaft loose / fitted¦more: clean, plain knee-high riding-style boot with a rugged sole",
+     "season spring_autumn; filling fleece; heel 4 cm; heel height 4 cm; insole length 23 cm",
+     []
+    ],
+    [
+     "#1469·04",
+     5000,
+     "shoes",
+     "photos show this item¦d strap@shaft,1:wide brown leather strap wrapping around the ankle above the laces¦d sculpted sole@sole,2:thick flat off-white platform sole¦d lacing@instep,2:tan-beige laces through the front¦d panel seam@side,3:stitched leather panels at toe, side and heel¦d perforation@toe,3:small punched holes on the toe¦d insert@heel back,3:padded leather tab at the top of the heel¦c base, main, cognac, brown, medium, muted, warm: warm cognac brown¦c sole, noticeable, cream, white, very light, muted, warm: creamy off-white¦c trim, small, beige, =, light, muted, warm: tan laces¦|kind sneakers¦metal ? | material leather; where outside | material rubber; where trim | origin leather ?¦composition none|thickness thick|relief faint|shine matte / faint|pattern none|logo none¦presence strength noticeable; eye goes to foot¦dressiness everyday|character ordinary|warms moderately / well|season any|rain and snow withstands¦style streetwear clearly / sporty clearly¦shoe top ends at ankle; heel even platform; heel height 3–5; toe shape round; toes closed; heel back closed; instep closed; straps around ankle; sole ?; sole thickness thick; shaft fitted¦real military uniform or insignia no¦more: retro basketball shape in warm brown, chunky and casual",
+     "",
+     []
+    ],
+    [
+     "#1517·04",
+     6100,
+     "shoes",
+     "photos show this item¦d lacing@instep,1:flat brown laces tied over the front¦d sculpted sole@sole,2:cream chunky sole with wavy edge and brown treaded bottom¦d insert@side,2:diagonal band of smooth metallic-bronze brown leather on the side¦d insert@shaft,2:padded ankle collar in metallic-bronze brown leather¦d visible zip@side,3:inner side zip¦d metal plate@side,3:small rectangular TEX badge near the heel¦d lettering or emblem@front,3:small light leaf-butterfly logo on the tongue¦d topstitching@all over,3:tonal stitched overlays on toe, side and heel¦c base, main, chocolate, brown, very dark, muted, warm: dark chocolate brown¦c trim, noticeable, bronze, brown, dark, muted, warm / neutral: metallic bronze brown¦c sole, noticeable, beige, =, light, muted, warm: creamy sand beige¦c sole, small, brown, =, dark, greyish, warm / neutral: taupe brown tread¦|kind sneakers|metal dark¦material suede; where outside|material leather; where trim|material rubber; where trim¦origin suede natural|origin leather natural¦thickness thick|surface smooth / grained|relief faint|shine amount matte; where all over; sparkles no¦pattern none|logo small|presence strength background; eye goes to whole item¦dressiness everyday|character ordinary|warms well / moderately|season winter|rain and snow protects / withstands¦shoe top ends at ankle; heel wedge / even platform; heel height 3–5; toe shape round; toes closed; heel back closed; instep closed; straps none; sole light tread / deep tread; sole thickness thick / medium; shaft fitted¦style sporty clearly¦more: practical high-top winter sneaker with membrane, wide comfort last",
+     "season winter; platform height 1.5 cm",
+     []
+    ],
+    [
+     "#313·05",
+     11720,
+     "bag",
+     "photos show this item¦d buckle@front,1:large gold-tone C-shaped Coach clasp on the flap¦d pleats@all over,2:horizontal ribbed gathered quilting across the leather body and flap¦d strap@handle or strap,2:short flat leather top handle on gold-tone clips¦d strap@handle or strap,2:detachable adjustable long leather strap with buckle and holes, draped across the front¦d tab or half-belt@flap,3:leather tab under the clasp¦d charm or medallion@side,3:small black leather hang tag at the right side¦d pocket@front,3:front slip pocket with smooth leather edge¦c base, main, black, =, very dark, ?, neutral: black leather¦|kind baguette¦metal gold¦material leather; where outside|origin leather natural¦surface finely quilted / embossed|relief visible|shine amount faint; where all over¦pattern none|logo small|presence strength noticeable; eye goes to whole item¦holds shape holds¦dressiness neat / smart|character ordinary|style classic clearly / quiet luxury slightly¦season any|rain and snow withstands¦bag size small; carried in hand, on shoulder, crossbody, under arm; shape elongated¦real military uniform or insignia no¦more: structured pleated black shoulder bag with warm brass accents",
+     "width 26 cm; height 14 cm; depth 6 cm; handle height 17.5 cm; shoulder strap length 95–113 cm",
+     []
+    ],
+    [
+     "#338·05",
+     8200,
+     "bag",
+     "photos show this item¦d strap@front,1:horizontal leather belt strap wrapping the upper body of the bag, fastened at centre¦d buckle@front,2:small rectangular gold buckle in the middle of the strap¦d strap@handle or strap,2:two rounded arched short top handles¦d flap@flaps,2:folded leather flap panels along the top, under the belt strap¦d shaped edge@side,2:side wings flaring out wider at the top than the base¦d topstitching@all over,3:stitching along the handles, strap and edges¦d studs or spikes@bottom edge,3:small gold metal feet under the base¦d other@closure,3:hidden magnet closure of the main compartment¦c base, main, chocolate, brown, dark, muted, warm: reddish bitter chocolate¦|kind satchel|dressiness neat / smart|character restrained / ordinary|purpose ordinary|presence noticeable / lead; eye goes to whole item¦metal gold | holds shape holds¦material leather; where outside|origin leather natural¦surface embossed|relief visible|shine amount faint¦pattern animal skin; name embossed crocodile scales, tone on tone in dark brown; size medium; contrast quiet; lines straight; density dense; where all over¦logo none|season any|rain and snow withstands¦style classic clearly / quiet luxury slightly¦bag size large; carried in hand; shape elongated / square¦more: structured, roomy top-handle bag with a polished, collected look¦d flap@flap,2:folded leather flap panels along the top, under the belt strap",
+     "",
+     []
+    ],
+    [
+     "#548·05",
+     2599,
+     "bag",
+     "photos show this item¦d strap@front,1:narrow leather belt threaded across the top, its two ends crossing loosely at the centre¦d ring or clasp@front,2:gold swivel snap hook joining the belt ends¦d charm or medallion@handle or strap,2:long leather luggage tag with a gold stud hanging from one handle¦d strap@handle or strap,2:two tall rounded rolled leather handles¦d ring or clasp@back,3:two gold keepers holding a flat horizontal band across the back¦d eyelets@ends,3:gold eyelets on the belt ends¦d topstitching@all over,3:tonal stitching along edges, handles and straps¦d other@bottom edge,3:small gold feet under the base¦d pocket@all over,3:inside zip pocket with a leather tab in the lining¦c base, main, cognac, brown, medium, clear, warm: warm ginger cognac¦c reverse, small, grey, grey, very light: pale woven lining¦|kind bag / tote|metal gold¦holds shape holds / between¦material leather; where outside¦composition lining: ?¦origin leather natural¦surface grained / smooth|relief faint|shine amount faint|pattern none|presence strength noticeable; eye goes to whole item¦dressiness neat / smart|character restrained / ordinary|season any|rain and snow withstands¦style classic clearly / preppy slightly¦bag size large; carried on shoulder / in hand; shape elongated / square¦more: roomy trapezoid work bag, wider at the base, with pointed top corners.¦composition none",
+     "height 45 cm; depth 13 cm; handle 52 cm; width 32 cm",
+     []
+    ],
+    [
+     "#711·05",
+     1749,
+     "bag",
+     "photos show this item¦d strap@handle or strap,2:two flat stitched top handles with ends sewn down onto the body¦d visible zip@side,2:silver zips running down the side edges, with looped leather pulls¦d visible zip@back,3:horizontal zipped pocket on one face, with a looped leather pull¦d strap@handle or strap,3:detachable adjustable long strap with silver clasps¦d other@all over,3:separate small zipped pouch with a wrist strap, included¦d ring or clasp@side,3:silver rings at the upper sides for the long strap¦d tab or half-belt@closure,3:inner snap tab fastening the open top¦d topstitching@handle or strap,3:tonal stitching along handles and edges¦c base, main, cognac, brown, medium / dark, muted, warm: chestnut cognac brown¦c reverse, small, brown, =, dark, greyish, warm / neutral: taupe-brown lining¦|kind tote|metal silver|holds shape between / drapes¦material leather; where outside|composition none|origin leather imitation¦surface grained|relief faint / visible|shine amount matte / faint¦pattern none|logo none|presence strength background / noticeable; eye goes to whole item¦dressiness everyday / neat|character ordinary|season any|rain and snow withstands¦style minimalism slightly / classic slightly¦bag size large; carried in hand, on shoulder, crossbody; shape slouchy / square¦more: soft roomy shopper in pebbled faux leather, about 50 by 34 cm",
+     "height 34 cm; depth 15 cm; handle 38 cm; width 50 cm",
+     []
+    ],
+    [
+     "#732·05",
+     14900,
+     "bag",
+     "photos show this item¦d metal plate@front,1:diamond-shaped light gold turn-lock plate with dark faceted pyramid knob at the centre of the front band¦d strap@front,2:horizontal leather band across the whole front, stitched down at both sides, holding the lock¦d strap@handle or strap,2:two rounded tubular top handles¦d ring or clasp@handle or strap,2:pointed U-shaped light gold metal brackets attaching the handles¦d piping or edging@side,3:thin dark painted edge along the side contour¦d topstitching@handle or strap,3:tonal stitching at the handle bases and along the band¦d lettering or emblem@closure,3:small brand lettering on the lock plate¦c base, main, beige, =, light, muted, neutral: barley pink-beige¦c trim, small, black, =, very dark, -, neutral: dark edge paint¦|kind satchel / bag|metal gold / dark|holds shape holds¦material leather; where outside¦composition lining: polyester 100¦origin leather natural¦relief faint|shine amount matte / faint|pattern none|logo small|presence strength noticeable; eye goes to whole item¦dressiness neat / smart|character restrained|season any|rain and snow withstands¦style classic clearly / quiet luxury slightly¦bag size large; carried in hand; shape elongated",
+     "lining: 100% polyester",
+     []
+    ],
+    [
+     "#989·05",
+     2100,
+     "bag",
+     "photos show this item¦d strap@handle or strap,1:wide black woven webbing strap, contrasting with the pale body, adjustable¦d visible zip@closure,2:black zip running along the curved top opening¦d buckle@handle or strap,3:black plastic slide adjuster on the strap¦d patch@side,3:small black side tab lettered THE BLUB¦d shaping seam@bottom edge,3:curved seams shaping the rounded bottom¦d pocket@closure,3:inner pockets¦c base, main, grey / off-white, grey / white, very light, greyish, neutral: pale stone grey¦c trim, noticeable, black, =, very dark, ?, neutral: black strap and zip¦|kind hobo|metal none|relief faint|shine amount matte / faint|pattern none¦logo small|presence strength noticeable; eye goes to whole item|dressiness everyday|character ordinary¦season any|rain and snow withstands|holds shape drapes¦material technical sports; where outside¦composition shell: polyester 100¦style streetwear clearly / sporty slightly / minimalism slightly¦bag size large; carried on shoulder / crossbody; shape crescent / slouchy¦more: large soft crinkled half-moon bag, casual and light",
+     "100% polyester",
+     []
+    ],
+    [
+     "#18·06",
+     590,
+     "belt",
+     "photos show this item; numbers 1¦d buckle@front,1:polished silver rounded-rectangle buckle with thick frame and single prong¦d topstitching@all over,3:tonal stitching along both edges of the narrow strap¦c base, main, black, black, very dark, neutral: smooth black¦c reverse, small, brown, =, medium, muted, warm: tan brown underside¦|kind buckle belt|metal silver¦material leather; where outside¦origin leather natural¦thickness thin|surface smooth|relief flat|shine amount faint¦pattern none|logo none|presence strength background / noticeable; eye goes to waist¦dressiness adapts|character restrained|season any¦worn on waist / hip bones|width narrow¦style classic clearly / minimalism clearly",
+     "",
+     []
+    ],
+    [
+     "#38·06",
+     675,
+     "belt",
+     "photos show this item¦d topstitching@all over,3:tonal pale stitching in two rows along both edges of the strap and on the keepers¦d buckle@front,2:rounded rectangular single-prong buckle in brushed silver-tone metal¦d loop@front,3:two matching leather keepers side by side next to the buckle¦d perforation@ends,3:round punched adjustment holes¦c base, main, beige, =, light, muted, warm: peachy nude beige¦|kind buckle belt¦dressiness everyday / neat|character ordinary|purpose ordinary|presence strength background; eye goes to waist¦metal silver¦material leather; where outside¦origin leather natural¦thickness medium¦surface grained¦relief faint|shine amount matte|pattern none|logo none¦season any¦style classic clearly / minimalism clearly¦worn on waist / hip bones|width narrow / medium¦real military uniform or insignia no",
+     "",
+     []
+    ],
+    [
+     "#20·07",
+     2650,
+     "headwear",
+     "photos show this item¦d turn-up@bottom edge,2:deep folded ribbed cuff around the head¦d metal plate@side,3:small narrow silver logo bar on the turned-up cuff¦c base, main, chocolate / brown, brown, dark, greyish / muted, neutral / warm: dark taupe-chocolate brown¦|kind knit hat|metal silver¦holds shape between¦material sweater knit; where outside|composition shell: wool 90%, cashmere 10%¦origin wool natural¦thickness medium|surface ribbed|relief visible|shine amount matte; where all over|pattern none¦logo small|presence strength background / noticeable; eye goes to whole item¦dressiness everyday|character ordinary|warms well|season winter|rain and snow withstands¦style minimalism clearly / classic slightly¦accessory brim none¦more: plain snug rib beanie with a slightly tall, rounded crown",
+     "90% wool, 10% cashmere",
+     []
+    ],
+    [
+     "#44·07",
+     455,
+     "headwear",
+     "photos show this item¦d turn-up@bottom edge,1:deep folded-back ribbed cuff around the forehead¦c base, main, cream / beige, beige, very light / light, muted, warm: pale creamy beige¦|kind knit hat|metal none¦holds shape between¦material sweater knit; where outside¦composition shell: cotton¦thickness medium|surface ribbed|relief faint / visible|shine amount matte; sparkles no¦pattern none|logo none|presence strength background; eye goes to whole item¦dressiness everyday|character ordinary|warms slightly / moderately|season any¦rain and snow withstands¦style minimalism clearly / sporty slightly¦brim none¦more: plain fine-ribbed beanie, tall crown slightly slouching back.",
+     "cotton",
+     []
+    ],
+    [
+     "#133·07",
+     595,
+     "headwear",
+     "photos show this item¦d turn-up@bottom edge,1:wide folded ribbed cuff around the head¦c base, main, chocolate, brown, very dark, muted, neutral: dark chocolate brown¦|kind knit hat|metal none¦holds shape between|composition none¦thickness medium|surface ribbed|relief visible|shine matte¦material sweater knit; where outside¦pattern none|logo none¦presence strength background; eye goes to whole item¦dressiness everyday|character ordinary|purpose ordinary|warms moderately / well|season any / winter|rain and snow withstands¦style minimalism clearly / streetwear slightly¦accessory brim none¦more: tall slouch-top ribbed beanie, deep cuff",
+     "",
+     []
+    ],
+    [
+     "#41·08",
+     1080,
+     "scarf",
+     "photos show this item¦d fringe@ends,2:twisted yarn fringe at both ends, coloured to match each block, beige and black¦c base, main, beige, =, light, muted, warm: oatmeal beige¦c second base, main, camel, brown, medium, muted, warm: heathered camel brown¦c pattern, noticeable, charcoal, grey, dark: heathered charcoal¦c pattern, noticeable, black, black, very dark: soft black¦c pattern, noticeable, chocolate, brown, very dark, muted, warm: dark chocolate¦|kind long scarf|metal none¦material flannel / wool coating; where outside|composition shell: wool|origin wool natural¦thickness medium|surface short pile|relief faint|shine amount matte¦pattern check; name large colour blocks crossed by thin brown, black and beige windowpane lines; what check; size large; contrast medium / sharp; lines straight; density sparse; where all over¦logo none|presence strength noticeable; eye goes to whole item¦dressiness everyday / neat|character ordinary|warms moderately / well|season winter|rain and snow withstands¦size medium / large|width medium|worn at neck¦style classic clearly¦more: soft twill-weave scarf in warm neutrals, a classic oversized check",
+     "wool",
+     []
+    ],
+    [
+     "#51·08",
+     1080,
+     "scarf",
+     "photos show this item¦d fringe@ends,2:twisted yarn fringe on both short ends¦c base, main, beige, =, medium / light, muted, warm / neutral: heathered oatmeal beige¦|kind long scarf|metal none|composition shell: wool|origin wool natural¦material other: woven wool; where outside¦thickness medium|surface short pile|relief faint|shine amount matte¦pattern melange; name fine heathered flecks of lighter and darker beige; size barely visible; contrast quiet; density dense; where all over¦presence strength background / noticeable; eye goes to whole item¦dressiness adapts|character restrained / ordinary|warms moderately / well|season winter / any|rain and snow withstands¦width medium / wide|size large|worn at neck / shoulders¦style classic clearly / minimalism slightly¦more: soft plain brushed wool scarf, quiet and versatile",
+     "wool",
+     []
+    ],
+    [
+     "#109·08",
+     1600,
+     "scarf",
+     "photos show this item¦c base, main, red, =, medium, clear, neutral / cool: deep rich red¦|kind long scarf|metal none¦material sweater knit; where outside|composition shell: wool 50%, viscose 25%, polyamide 25%|origin wool natural¦thickness medium|surface ribbed|relief faint|shine amount matte; sparkles no; where all over|pattern none|logo none¦presence strength lead / noticeable; eye goes to whole item¦dressiness everyday / neat|character ordinary|warms well / moderately|season winter|rain and snow withstands¦style classic clearly / minimalism slightly¦width medium|size medium / large|worn at neck¦real military uniform or insignia no¦more: long plain fine-rib knit scarf with clean straight ends, vivid solid colour.¦details none",
+     "50% wool, 25% viscose, 25% polyamide; season spring_autumn, winter",
+     [
+      "vivid tint, partly softened"
+     ]
+    ],
+    [
+     "#135·08",
+     4299,
+     "scarf",
+     "photos show this item¦d topstitching@ends,3:?¦c base, main, beige, =, light, greyish / muted, warm / neutral: soft oatmeal beige¦|kind long scarf|metal none|dressiness neat / everyday|character restrained / ordinary|purpose ordinary|warms well|season winter|rain and snow withstands¦accessory width medium; size large; worn at neck / shoulders¦material sweater knit; where outside|composition shell: cashmere 50%, wool 50%|thickness medium|surface ribbed|relief visible|shine amount matte|pattern none|logo none¦presence strength background / noticeable; eye goes to whole item¦style minimalism clearly / quiet luxury clearly¦more: long soft fine-rib scarf, 35 × 200 cm, hanging loosely to below the waist.",
+     "50% cashmere, 50% wool",
+     []
+    ],
+    [
+     "#151·08",
+     755,
+     "scarf",
+     "photos show this item¦d fringe@ends,2:long thick twisted dreadlock-like tassels of the same yarn hanging from both short ends¦c base, main, blue, =, medium, muted, cool: dusty denim blue¦|kind long scarf / stole|metal none¦material sweater knit; where outside|composition none¦thickness thick|surface fluffy|relief visible|shine amount matte¦pattern none|presence strength noticeable / lead; eye goes to whole item¦dressiness everyday|character ordinary|warms strongly|season winter|rain and snow withstands / gets ruined¦style boho slightly / minimalism slightly¦accessory size large; width wide; worn at neck / shoulders¦more: huge soft brushed scarf, medium blue in the photo though sold as dark blue",
+     "",
+     []
+    ],
+    [
+     "#240·08",
+     1080,
+     "scarf",
+     "photos show this item¦d fringe@ends,2:twisted multicolour yarn fringe on both short ends¦c base, main, cream, beige, very light, muted, warm: pale cream beige¦c pattern, main, brown, =, medium, greyish, neutral / warm: taupe brown¦c pattern, noticeable, caramel, brown, medium, muted, warm: ginger caramel¦c pattern, small, grey, =, medium, ?, neutral: soft heather grey¦|kind long scarf|metal none¦material wool suiting; where outside|composition shell: wool|origin wool natural¦thickness medium|surface short pile|relief faint|shine amount matte; sparkles no¦pattern check; name ginger, taupe and grey plaid with thin pale lines on cream; size large; contrast medium; lines straight; density dense; where all over¦logo none|presence strength noticeable; eye goes to whole item¦dressiness everyday / neat|character ordinary|warms moderately / well|season winter / any|rain and snow withstands¦style classic clearly / preppy slightly¦accessory width medium / wide; worn at neck¦more: soft, warm-toned classic plaid in woven twill¦accessory size large",
+     "wool",
+     []
+    ],
+    [
+     "#5·10",
+     499,
+     "earrings",
+     "photos show this item¦d charm or medallion@pendant,1:one large irregular baroque pearl hanging from each hoop, gold bead underneath¦d ring or clasp@ends,2:chunky smooth gold hoop with a small linking ring holding the pearl¦c base, main, white, =, very light, ?, neutral: lustrous pearl white¦|kind drops / hoops|metal gold¦material metal; where outside¦material pearls; where outside¦origin pearls ?¦relief faint|shine amount shiny|pattern none¦presence strength noticeable; eye goes to ear|dressiness neat / smart|character ordinary¦jewellery scale medium / large; hangs to jaw; stone opaque; lines round¦style classic slightly / romantic slightly",
+     "",
+     []
+    ],
+    [
+     "#21·10",
+     6700,
+     "earrings",
+     "photos show this item¦d other@all over,1:wheat-ear shape made of overlapping pointed polished grains in two rows, ending in one sharp tip¦d lettering or emblem@pendant,3:brand name engraved on the top grain¦c base, main, gold, =, medium, clear, warm: polished yellow gold¦|kind drops¦metal gold¦material metal; where outside¦relief strong|shine amount shiny¦pattern none¦logo small|presence strength noticeable / lead; eye goes to ear¦dressiness neat / smart|character ordinary / festive¦style ukrainian ethno slightly / dramatic slightly¦jewellery scale medium; hangs to earlobe / jaw; stone none; lines straight / round",
+     "",
+     []
+    ],
+    [
+     "#23·10",
+     855,
+     "earrings",
+     "photos show this item¦d charm or medallion@pendant,1:glossy black heart-shaped drop hanging from a small ring on each hoop¦d ring or clasp@ear,2:slim elongated oval silver hoop hugging the lobe¦c base, main, black, =, very dark, ?, neutral: glossy black¦|kind drops / hoops|metal silver¦dressiness neat|character ordinary|purpose ordinary|presence noticeable; eye goes to ear¦material metal; where outside|material other; where trim|relief flat|shine amount shiny¦pattern none|logo none¦style minimalism clearly / romantic slightly¦jewellery scale small / medium; hangs to jaw / earlobe; stone opaque; lines round¦real military uniform or insignia no¦d ring or clasp@closure,2:slim elongated oval silver hoop hugging the lobe",
+     "",
+     []
+    ],
+    [
+     "#31·10",
+     110000,
+     "earrings",
+     "photos show this item¦d shaped edge@all over,1:each stud a small four-leaf clover with rounded petals¦d beads or pearls@all over,2:fine row of tiny gold beads framing each clover¦d insert@front,2:smooth white mother-of-pearl filling the clover¦d other@front,3:four tiny gold prongs between petals holding the inlay¦d other@heel back,3:round gold post backing behind each stud¦c base, main, white, =, very light, ?, neutral / warm: milky mother-of-pearl¦|kind studs|metal gold|material other: mother-of-pearl; where outside|material metal; where trim¦relief faint / visible|shine amount faint / shiny; sparkles no; where all over|pattern none|logo none¦presence strength background / noticeable; eye goes to ear¦dressiness adapts|character restrained|purpose ordinary¦style classic clearly / quiet luxury clearly¦jewellery scale small; hangs to earlobe; stone opaque; lines round¦real military uniform or insignia no¦more: dainty, refined everyday luxury; about 1 cm across.",
+     "",
+     []
+    ],
+    [
+     "#36·10",
+     36200,
+     "earrings",
+     "photos show this item¦d charm or medallion@pendant,1:one large smooth polished ball hanging at the bottom of each earring¦d chain@chain,2:short fine link chain dropping between the two balls¦d other@all over,2:smaller polished ball sitting on the lobe as the stud¦d lettering or emblem@all over,3:small GUZEMA lettering on the upper ball¦|kind drops|metal silver¦material metal; where outside¦relief flat|shine amount mirror / shiny¦pattern none|logo small|presence strength noticeable; eye goes to ear¦dressiness smart / adapts|character ordinary / restrained¦style minimalism clearly / dramatic slightly¦jewellery scale medium / large; hangs to jaw; stone none; lines round¦more: clean white-gold double spheres that swing, sleek and modern¦c base, main, silver, =, light, ?, cool: polished white gold",
+     "",
+     []
+    ],
+    [
+     "#38·10",
+     53400,
+     "earrings",
+     "photos show this item¦d shaped edge@all over,1:small open hoop formed as a bent nail, with a flat nail head and pointed tip¦d rhinestones or stones@front,3:tiny clear stones set on the nail end¦|kind hoops|metal rose gold / gold¦dressiness adapts|character restrained / ordinary|purpose ordinary¦material metal; where outside|material stone; where trim|origin stone ?¦relief flat|shine amount shiny; sparkles yes; where small areas|pattern none|logo none¦presence strength background; eye goes to ear¦jewellery scale barely visible / small; hangs to earlobe; stone clear; lines round¦style minimalism clearly / quiet luxury clearly¦more: single fine designer earring, about 1 cm across, shown in its red box¦c base, main, rose gold, gold, medium, muted, warm: polished rose gold",
+     "",
+     []
+    ],
+    [
+     "#40·10",
+     7600,
+     "earrings",
+     "photos show this item¦d other@all over,3:uneven, organic rippled hand-made surface, like weathered stone, with sculptural curve¦d lettering or emblem@back,3:fine JECOME logo engraved inside the hoop, per shop¦|kind hoops|metal silver¦material metal; where outside¦relief faint / visible|shine amount shiny|pattern none|logo small¦presence strength background / noticeable; eye goes to ear¦dressiness adapts|character restrained / ordinary¦style minimalism clearly / boho slightly¦jewellery scale small; hangs to earlobe; stone none; lines round¦more: chunky narrow hoops hugging the lobe; the ear cuff in the photo is separate.¦colours none",
+     "",
+     []
+    ],
+    [
+     "#52·10",
+     898,
+     "earrings",
+     "photos show this item; numbers 1¦d beads or pearls@pendant,1:one large round white pearl hanging under each earring¦d ring or clasp@frame,2:open elongated rectangular silver hoop with flat polished sides¦d metal plate@pendant,3:small silver dome cap joining pearl to frame¦d ring or clasp@closure,3:hinged English lever fastening¦c base, main, white, =, very light, ?, neutral / cool: glossy pearl white¦|kind drops|metal silver¦material metal; where outside|material pearls; where outside|material plastic; where inside|origin pearls imitation¦relief flat|shine amount shiny|pattern none|presence strength noticeable; eye goes to ear|dressiness neat / smart|character restrained / ordinary|style classic clearly / minimalism slightly¦jewellery scale medium / large; hangs to jaw; stone none; lines round / straight¦more: crisp geometric frame modernises a classic pearl drop",
+     "",
+     []
+    ],
+    [
+     "#4·12",
+     1485,
+     "necklace",
+     "photos show this item¦d beads or pearls@all over,1:single short strand of small, slightly irregular freshwater pearls around the neck base¦c base, main, off-white, white, very light, warm / neutral: ivory pearl¦|kind beads|dressiness adapts|character restrained|metal none¦material pearls; where outside¦origin pearls natural¦relief faint / visible|shine amount faint / shiny|pattern none|logo none¦presence strength background / noticeable; eye goes to neck¦style classic clearly / romantic slightly / quiet luxury slightly¦jewellery scale small; hangs to neck / collarbones; stone none; lines round¦more: delicate, understated pearl strand sitting close, just above the collarbones",
+     "",
+     []
+    ],
+    [
+     "#10·12",
+     18500,
+     "necklace",
+     "photos show this item¦d charm or medallion@pendant,1:flat polished teddy-bear silhouette in yellow gold¦d other@pendant,3:engraved dot eyes and nose, short grooves marking arms and legs¦d ring or clasp@pendant,3:round jump-ring bail on top of the bear's head¦|kind pendant|metal gold¦jewellery scale small; hangs to ?; stone none; lines round¦material metal; where outside|relief faint|shine amount shiny¦pattern none¦presence strength background; eye goes to whole item¦dressiness everyday / adapts|character ordinary¦style other: playful clearly / minimalism slightly¦c base, main, gold, =, medium, ?, warm: polished yellow gold",
+     "",
+     []
+    ],
+    [
+     "#33·12",
+     8280,
+     "necklace",
+     "photos show this item¦d beads or pearls@all over,1:large round polished calcite beads of one size in mixed terracotta, peach, rust-red, honey yellow and cream¦d ring or clasp@closure,3:sculptural gold-plated twisted hook clasp at the nape¦c base, main, terracotta, orange, medium, muted, warm: terracotta rust beads¦c second base, main, peach, orange, light, muted, warm: peach pink beads¦c second base, noticeable, mustard, yellow, light, muted, warm: honey and butter beads¦c trim, small, cream, beige, very light, greyish, warm: pale cream bead¦|kind beads¦metal gold¦material stone; where outside|material metal; where trim¦origin stone natural¦relief visible¦shine amount shiny¦pattern none¦logo none¦presence strength lead; eye goes to neck¦dressiness neat / adapts|character ordinary¦jewellery scale large; hangs to neck / collarbones; stone opaque; lines round¦style boho slightly / minimalism slightly¦more: chunky short bead strand, warm autumnal mix, silver clasp base plated gold",
+     "",
+     []
+    ],
+    [
+     "#46·12",
+     8040,
+     "necklace",
+     "photos show this item¦d beads or pearls@all over,1:single short strand of small irregular white freshwater pearls, each slightly different in shape¦d ring or clasp@closure,3:gold toggle clasp with an irregular wavy ring and a bar, seen at the nape¦c base, main, white / cream, white, very light, ?, neutral / warm: pearly milk white¦c trim, small, gold, =, medium, muted, warm: gold clasp¦|kind beads|metal gold¦material pearls; where outside|material metal; where trim¦origin pearls natural¦relief visible|shine amount faint / shiny¦pattern none|presence strength noticeable; eye goes to neck|dressiness adapts|character restrained / ordinary¦style classic clearly / romantic slightly¦jewellery scale small; hangs to neck / collarbones; stone none; lines round¦more: red bead necklace layered with it in some photos is not this item",
+     "",
+     []
+    ],
+    [
+     "#56·12",
+     6240,
+     "necklace",
+     "photos show this item¦d charm or medallion@pendant,1:small polished gold bird, crescent-shaped body with fanned three-point tail¦d chain@chain,3:fine gold curb chain¦c base, main, gold, =, medium, ?, warm: polished yellow gold¦|kind pendant|dressiness adapts / neat|character ordinary / restrained¦metal gold | material metal; where outside | relief faint | shine amount shiny¦pattern none|presence strength background / noticeable; eye goes to upper chest|style minimalism slightly / romantic slightly¦jewellery scale small; hangs to ?; stone none; lines round¦more: delicate, playful little bird; shop text says silver, photos show gold¦c base, main, gold, =, medium, clear, warm: polished yellow gold",
+     "",
+     []
+    ],
+    [
+     "#3·17",
+     690,
+     "gloves",
+     "photos show this item¦c base, main, grey, =, light, ?, neutral: light heathered grey¦|kind gloves|dressiness everyday / neat|character ordinary|presence strength background; eye goes to whole item¦style classic clearly / minimalism slightly¦metal none | material sweater knit; where outside | composition shell: wool 60%, polyamide 20%, cotton 20% | origin wool natural¦thickness medium|surface smooth|relief faint|shine amount matte; sparkles no¦pattern melange; name soft grey heather; size barely visible; contrast quiet; density dense; where all over¦warms moderately / well|season winter|length wrist¦more: plain soft knit gloves with full fingers, very quiet¦details none",
+     "60% wool, 20% polyamide, 20% cotton",
+     []
+    ],
+    [
+     "#5·17",
+     3360,
+     "gloves",
+     "photos show this item¦d turn-up@cuff,3:thicker doubled band along the wrist edge¦c base, main, cream, white, very light, ?, warm: milky cream¦|kind gloves|metal none¦dressiness everyday|character ordinary|purpose ordinary|presence background / noticeable; eye goes to whole item¦material sweater knit; where outside¦composition none¦thickness medium / thick|surface fluffy / knit pattern|relief visible|shine matte|pattern none|logo none¦warms moderately / well|season winter|rain and snow gets ruined / withstands¦style minimalism slightly / classic slightly¦accessory; length wrist¦more: soft hand-knit fingered gloves with a fuzzy, homely texture",
+     "",
+     []
+    ],
+    [
+     "#7·17",
+     23100,
+     "gloves",
+     "photos show this item¦d turn-up@ends,3:stitched band finishing the long cuff¦d shaping seam@all over,3:fine seams outlining the fingers and thumb¦c base, main, black, =, very dark, ?, neutral: deep black¦|kind gloves|metal none|dressiness smart / formal|character restrained|warms slightly / moderately|season winter / any|rain and snow withstands / gets ruined¦material leather; where outside|composition lining: silk 100%|origin leather natural|thickness thin|surface smooth / grained|relief flat / faint|shine amount faint¦pattern none|logo none|presence strength noticeable; eye goes to arm¦style classic clearly / quiet luxury clearly¦accessory; length below elbow¦more: elegant elongated lambskin gloves, clean and unadorned",
+     "lining: 100% silk",
+     []
+    ],
+    [
+     "#8·17",
+     15000,
+     "gloves",
+     "photos show this item¦d fur@cuff,1:deep dark brown fur band around each wrist¦d shaping seam@front,3:fine seams running along the fingers¦c base, main, chocolate, brown, very dark, muted, warm: dark chocolate leather¦c trim, noticeable, chocolate, brown, very dark, muted, warm: dark brown fur¦|kind gloves¦metal none | length wrist / below elbow¦composition lining: cashmere 70, silk 30¦material leather; where outside|material fur; where trim|material sweater knit; where inside¦origin leather natural|origin fur ?|origin silk natural¦thickness medium|surface grained / fluffy|relief visible|shine amount faint¦pattern none|logo none|presence strength noticeable; eye goes to wrist¦dressiness smart / formal|character restrained|purpose ordinary¦warms well / strongly|season winter|rain and snow withstands / gets ruined¦style classic clearly / quiet luxury clearly¦more: long sleek gloves, plush fur cuff, very refined",
+     "lining: 70% cashmere, 30% silk",
+     []
+    ]
+   ],
+   "речей_у_повному_пулі": 275
+  }
+ },
+ "відповіді": {
+  "А": {
+   "version": "1",
+   "outfits": [
+    {
+     "id": "Бордова клітинка пальта в головній ролі",
+     "pole": "anchor_first",
+     "items": [
+      "#1029·03",
+      "#272·01",
+      "#320·04",
+      "#338·05",
+      "#10·12"
+     ],
+     "additions": [
+      {
+       "name": "темно-коричневі теплі шкарпетки",
+       "kind": "socks"
+      }
+     ],
+     "worn": [
+      {
+       "item": "#272·01",
+       "hem_visible": "yes",
+       "visible_under_coat": "yes"
+      },
+      {
+       "item": "#10·12",
+       "visible_under_coat": "yes"
+      },
+      {
+       "item": "#1029·03",
+       "print_visible": "yes"
+      }
+     ]
+    },
+    {
+     "id": "Темно-синя колона зі світлим пальтом",
+     "pole": "tonal_column",
+     "items": [
+      "#1212·01",
+      "#1312·03",
+      "#1408·04",
+      "#732·05",
+      "#54·12",
+      "#56·12",
+      "#36·10",
+      "#51·08"
+     ],
+     "additions": [
+      {
+       "name": "темно-сині теплі шкарпетки",
+       "kind": "socks"
+      }
+     ],
+     "worn": [
+      {
+       "item": "#1212·01",
+       "hem_visible": "yes",
+       "visible_under_coat": "yes"
+      },
+      {
+       "item": "#56·12",
+       "visible_under_coat": "yes"
+      }
+     ]
+    },
+    {
+     "id": "М'який кремовий светр і твідовий жакет",
+     "pole": "ease_the_knot",
+     "items": [
+      "#2042·01",
+      "#1269·03",
+      "#320·04",
+      "#548·05",
+      "#21·10",
+      "#51·08"
+     ],
+     "additions": [
+      {
+       "name": "коричневі теплі шкарпетки",
+       "kind": "socks"
+      }
+     ],
+     "worn": [
+      {
+       "item": "#2042·01",
+       "hem_visible": "no",
+       "visible_under_coat": "yes"
+      }
+     ]
+    },
+    {
+     "id": "Шоколадний кардиган і кремова база",
+     "pole": "free",
+     "items": [
+      "#2012·01",
+      "#1786·03",
+      "#1408·04",
+      "#338·05",
+      "#46·12",
+      "#5·10",
+      "#41·08"
+     ],
+     "additions": [
+      {
+       "name": "коричневі теплі шкарпетки",
+       "kind": "socks"
+      }
+     ],
+     "worn": [
+      {
+       "item": "#2012·01",
+       "hem_visible": "no",
+       "visible_under_coat": "yes"
+      },
+      {
+       "item": "#46·12",
+       "visible_under_coat": "yes"
+      }
+     ]
+    },
+    {
+     "id": "Червоний акцент пальта і чорне взуття",
+     "pole": "free",
+     "items": [
+      "#450·01",
+      "#1261·03",
+      "#772·04",
+      "#313·05",
+      "#40·10",
+      "#140·13"
+     ],
+     "additions": [
+      {
+       "name": "чорні теплі шкарпетки",
+       "kind": "socks"
+      },
+      {
+       "name": "графітовий теплий шарф",
+       "kind": "long scarf",
+       "must_match": {
+        "colour_family": "grey",
+        "warmth": "well"
+       }
+      }
+     ],
+     "deliberate": [
+      {
+       "item": "#1261·03",
+       "why": "яскраве пальто як єдиний акцент; біля обличчя його відділяє графітовий шарф"
+      }
+     ],
+     "worn": [
+      {
+       "item": "#450·01",
+       "hem_visible": "no",
+       "visible_under_coat": "yes"
+      }
+     ]
+    },
+    {
+     "id": "Затишний світлий пуховик і теплі кеди",
+     "pole": "free",
+     "items": [
+      "#1972·01",
+      "#1023·03",
+      "#1517·04",
+      "#711·05",
+      "#10·10"
+     ],
+     "additions": [
+      {
+       "name": "бежеві теплі шкарпетки",
+       "kind": "socks"
+      }
+     ],
+     "worn": [
+      {
+       "item": "#1972·01",
+       "hem_visible": "no",
+       "visible_under_coat": "yes"
+      }
+     ]
+    },
+    {
+     "id": "Клітинка сорочки в стилі преппі",
+     "pole": "free",
+     "items": [
+      "#1540·01",
+      "#173·03",
+      "#1318·04",
+      "#548·05",
+      "#40·10",
+      "#133·07"
+     ],
+     "additions": [
+      {
+       "name": "темно-коричневі теплі шкарпетки",
+       "kind": "socks"
+      }
+     ],
+     "worn": [
+      {
+       "item": "#1540·01",
+       "hem_visible": "yes",
+       "visible_under_coat": "yes",
+       "print_visible": "yes"
+      }
+     ]
+    },
+    {
+     "id": "Графічна квіткова блуза для офісу й кіно",
+     "pole": "free",
+     "items": [
+      "#1015·01",
+      "#1786·03",
+      "#555·04",
+      "#313·05",
+      "#52·10",
+      "#18·06"
+     ],
+     "additions": [
+      {
+       "name": "чорні теплі шкарпетки",
+       "kind": "socks"
+      }
+     ],
+     "worn": [
+      {
+       "item": "#1015·01",
+       "hem_visible": "no",
+       "visible_under_coat": "yes",
+       "print_visible": "yes"
+      }
+     ]
+    },
+    {
+     "id": "Вестерн-нотка з тепло-бежевим коміром",
+     "pole": "free",
+     "items": [
+      "#272·01",
+      "#1312·03",
+      "#244·04",
+      "#711·05",
+      "#33·12",
+      "#38·06"
+     ],
+     "additions": [
+      {
+       "name": "бежеві теплі шкарпетки",
+       "kind": "socks"
+      }
+     ],
+     "worn": [
+      {
+       "item": "#272·01",
+       "hem_visible": "no",
+       "visible_under_coat": "yes"
+      },
+      {
+       "item": "#33·12",
+       "visible_under_coat": "yes"
+      }
+     ]
+    },
+    {
+     "id": "Бордові чоботи і гінгем під кардиганом",
+     "pole": "free",
+     "items": [
+      "#1822·01",
+      "#454·03",
+      "#1362·04",
+      "#732·05",
+      "#4·12",
+      "#109·08",
+      "#1269·03"
+     ],
+     "additions": [
+      {
+       "name": "бордові теплі шкарпетки",
+       "kind": "socks"
+      }
+     ],
+     "worn": [
+      {
+       "item": "#1822·01",
+       "hem_visible": "no",
+       "visible_under_coat": "yes"
+      },
+      {
+       "item": "#4·12",
+       "visible_under_coat": "yes"
+      },
+      {
+       "item": "#454·03",
+       "visible_under_coat": "yes"
+      }
+     ]
+    }
+   ]
+  },
+  "Б": {
+   "version": "1",
+   "outfits": [
+    {
+     "id": "tvid-v-tsentri",
+     "pole": "anchor_first",
+     "items": [
+      "#1269·03",
+      "#272·01",
+      "#320·04",
+      "#338·05",
+      "#135·08",
+      "#40·10",
+      "#7·17"
+     ],
+     "additions": [
+      {
+       "name": "темно-коричневі теплі шкарпетки",
+       "kind": "socks",
+       "must_match": {
+        "colour_family": "brown"
+       }
+      }
+     ],
+     "worn": [
+      {
+       "item": "#272·01",
+       "visible_under_coat": "yes",
+       "hem_visible": "no"
+      },
+      {
+       "item": "її-с1",
+       "visible_under_coat": "yes"
+      },
+      {
+       "item": "#1269·03",
+       "visible_line": "defined_waist"
+      }
+     ]
+    },
+    {
+     "id": "synia-kolona",
+     "pole": "tonal_column",
+     "items": [
+      "#1212·01",
+      "#1312·03",
+      "#555·04",
+      "#313·05",
+      "#151·08",
+      "#38·10",
+      "#7·17"
+     ],
+     "additions": [
+      {
+       "name": "темно-сині теплі шкарпетки",
+       "kind": "socks",
+       "must_match": {
+        "colour_family": "blue"
+       }
+      }
+     ],
+     "worn": [
+      {
+       "item": "#1212·01",
+       "visible_under_coat": "yes",
+       "hem_visible": "no"
+      },
+      {
+       "item": "її-с1",
+       "visible_under_coat": "yes"
+      }
+     ]
+    },
+    {
+     "id": "moloshnyi-komir",
+     "pole": "ease_the_knot",
+     "items": [
+      "#2042·01",
+      "#1023·03",
+      "#1517·04",
+      "#711·05",
+      "#20·07",
+      "#31·10",
+      "#5·17"
+     ],
+     "additions": [
+      {
+       "name": "коричневі теплі шкарпетки",
+       "kind": "socks",
+       "must_match": {
+        "colour_family": "brown"
+       }
+      }
+     ],
+     "worn": [
+      {
+       "item": "#2042·01",
+       "visible_under_coat": "yes",
+       "hem_visible": "no"
+      },
+      {
+       "item": "її-с1",
+       "visible_under_coat": "yes"
+      }
+     ]
+    },
+    {
+     "id": "chornyi-shovk-dlia-kino",
+     "pole": "free",
+     "items": [
+      "#1015·01",
+      "#35·03",
+      "#772·04",
+      "#313·05",
+      "#23·10",
+      "#109·08",
+      "#7·17"
+     ],
+     "additions": [
+      {
+       "name": "чорні теплі шкарпетки",
+       "kind": "socks",
+       "must_match": {
+        "colour_family": "black"
+       }
+      }
+     ],
+     "deliberate": [
+      {
+       "item": "#35·03",
+       "why": "Чорна куртка дає чіткий вечірній настрій, а червоний шарф відділяє її від обличчя."
+      }
+     ],
+     "worn": [
+      {
+       "item": "#109·08",
+       "near_face": "yes"
+      },
+      {
+       "item": "#1015·01",
+       "visible_under_coat": "yes",
+       "hem_visible": "no"
+      },
+      {
+       "item": "її-с1",
+       "visible_under_coat": "yes"
+      }
+     ]
+    },
+    {
+     "id": "bordova-klitynka-i-siryi",
+     "pole": "free",
+     "items": [
+      "#1540·01",
+      "#1864·03",
+      "#727·04",
+      "#989·05",
+      "#133·07",
+      "#40·10",
+      "#3·17"
+     ],
+     "additions": [
+      {
+       "name": "сірі теплі шкарпетки",
+       "kind": "socks",
+       "must_match": {
+        "colour_family": "grey"
+       }
+      }
+     ],
+     "worn": [
+      {
+       "item": "#1540·01",
+       "visible_under_coat": "yes",
+       "hem_visible": "no"
+      },
+      {
+       "item": "її-с1",
+       "visible_under_coat": "yes"
+      }
+     ]
+    },
+    {
+     "id": "dovhe-palto-v-rombah",
+     "pole": "free",
+     "items": [
+      "#1972·01",
+      "#1029·03",
+      "#1362·04",
+      "#732·05",
+      "#5·10",
+      "#8·17"
+     ],
+     "additions": [
+      {
+       "name": "бордові теплі шкарпетки",
+       "kind": "socks",
+       "must_match": {
+        "colour_family": "red"
+       }
+      }
+     ],
+     "worn": [
+      {
+       "item": "#1972·01",
+       "visible_under_coat": "yes",
+       "hem_visible": "no"
+      },
+      {
+       "item": "її-с1",
+       "visible_under_coat": "yes"
+      }
+     ]
+    },
+    {
+     "id": "taup-i-shokolad",
+     "pole": "free",
+     "items": [
+      "#450·01",
+      "#1091·03",
+      "#1318·04",
+      "#548·05",
+      "#44·07",
+      "#240·08",
+      "#21·10",
+      "#3·17"
+     ],
+     "additions": [
+      {
+       "name": "коричневі теплі шкарпетки",
+       "kind": "socks",
+       "must_match": {
+        "colour_family": "brown"
+       }
+      }
+     ],
+     "worn": [
+      {
+       "item": "#450·01",
+       "visible_under_coat": "yes",
+       "hem_visible": "no"
+      },
+      {
+       "item": "її-с1",
+       "visible_under_coat": "yes"
+      }
+     ]
+    },
+    {
+     "id": "klitynka-pid-kardyhanom",
+     "pole": "free",
+     "items": [
+      "#1822·01",
+      "#1786·03",
+      "#1312·03",
+      "#320·04",
+      "#548·05",
+      "#4·12",
+      "#31·10",
+      "#8·17"
+     ],
+     "additions": [
+      {
+       "name": "темно-коричневі теплі шкарпетки",
+       "kind": "socks",
+       "must_match": {
+        "colour_family": "brown"
+       }
+      }
+     ],
+     "worn": [
+      {
+       "item": "#1822·01",
+       "visible_under_coat": "yes",
+       "hem_visible": "no"
+      },
+      {
+       "item": "#1786·03",
+       "visible_under_coat": "yes",
+       "hem_visible": "no"
+      },
+      {
+       "item": "#4·12",
+       "visible_under_coat": "yes"
+      },
+      {
+       "item": "її-с1",
+       "visible_under_coat": "yes"
+      }
+     ]
+    },
+    {
+     "id": "miskyi-sport-z-chervonym",
+     "pole": "free",
+     "items": [
+      "#1972·01",
+      "#1513·03",
+      "#1469·04",
+      "#989·05",
+      "#109·08",
+      "#40·10",
+      "#5·17"
+     ],
+     "additions": [
+      {
+       "name": "молочні теплі шкарпетки",
+       "kind": "socks",
+       "must_match": {
+        "colour_family": "white"
+       }
+      }
+     ],
+     "worn": [
+      {
+       "item": "#109·08",
+       "near_face": "yes"
+      },
+      {
+       "item": "#1972·01",
+       "visible_under_coat": "yes",
+       "hem_visible": "no"
+      },
+      {
+       "item": "її-с1",
+       "visible_under_coat": "yes"
+      }
+     ]
+    },
+    {
+     "id": "miaka-klitynka-i-siryi-bomber",
+     "pole": "free",
+     "items": [
+      "#663·01",
+      "#173·03",
+      "#1408·04",
+      "#711·05",
+      "#51·08",
+      "#21·10",
+      "#3·17"
+     ],
+     "additions": [
+      {
+       "name": "темно-коричневі теплі шкарпетки",
+       "kind": "socks",
+       "must_match": {
+        "colour_family": "brown"
+       }
+      }
+     ],
+     "worn": [
+      {
+       "item": "#663·01",
+       "visible_under_coat": "yes",
+       "hem_visible": "yes"
+      },
+      {
+       "item": "її-с1",
+       "visible_under_coat": "yes"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
