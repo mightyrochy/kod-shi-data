@@ -146,6 +146,11 @@ class НазваНеСклад(unittest.TestCase):
         self.assertEqual((_волокна(річ), річ.крамниця.названо), ([("lining", "polyester", None)], ("silk", "viscose")))
         self.assertIn("composition lining: polyester |", річ.рядки)
 
+    def test_оздоба_не_стає_верхом(self):
+        річ, знак = self._каталог("shell: silk; lace: polyester"), умови_речі.Збіг
+        self.assertEqual((_волокна(річ), річ.крамниця.названо), ([("trim", "polyester", None)], ("silk",)))
+        self.assertEqual(self._звірити(річ, "polyester"), (знак.НЕ_ЗНАЄМО, знак.НЕ_ЗНАЄМО))
+
     def test_склад_який_крамниця_дала_лишається(self):
         шовк = [("shell", "silk", None)]
         for склад, параметри, волокна in (
