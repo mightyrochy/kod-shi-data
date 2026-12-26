@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is breastfeeding. Her baby is four months old. The christening is on Sunday. They are christening her son. She is 31. She needs to be able to nurse quickly, with front buttons or a wrap closure. She wants something light-coloured. She does not want black or anything dark. First they are at church, then at a cafe. They are going in their own car. It is minus three degrees.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": {\"value\": [{\"closure.front\": [\"single-breasted\", \"double-breasted\", \"wrap\"]}], \"source\": \"her_words\"}, \"refusals\": {\"value\": {\"речі\": [{\"colours.family\": [\"black\"]}, {\"colours.lightness\": [\"dark\", \"very dark\"]}]}, \"source\": \"her_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"colours.lightness\": [\"very light\", \"light\"]}, \"name\": \"світле\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"her_words\"}], \"day\": {\"occasion\": {\"value\": \"church\", \"source\": \"derived\"}, \"role\": {\"value\": \"close_family\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"sunday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"sit\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"church_service\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"church\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}, {\"place\": \"cafe\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"celebration\", \"stage\": 1, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}], \"place\": \"church_service\", \"unknown\": [\"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Dress: true wrap with crossover front and side tie, softly fitted bodice, long sleeves, gently flared skirt, midi length below the knee, warm ivory (#F1E9DA), medium-weight wool-blend jersey\\nNursing bra: soft, wire-free, drop-down cups, short bra length, light beige (#D9C3AE), cotton jersey\\nCoat: wrap coat with shawl collar and tie belt, relaxed straight cut, long length covering the dress hem, light oatmeal (#D8CBB6), wool blend\\nTights: smooth, close-fitting, full length, light nude beige (#D2B49C), warm fleece-lined knit with a sheer look\\nBoots: sleek ankle-hugging boots with a low block heel and grippy sole, mid-calf length, light taupe (#B8A593), leather with warm lining\\nScarf: soft rectangular scarf to cover your head in church if customary, long length, pale champagne (#E8DCC8), wool and silk blend\\nBag: structured top-handle bag with room for nursing pads and a small cloth, medium size, cream (#EDE3D1), leather\\nEarrings: small pearl studs, close to the ear, soft white (#F4F0E8), pearl with gold-tone posts\\n\\nWhy this works: The wrap front lets you open one side and nurse quickly, both at church and at the cafe, without taking the dress off. Layered ivory, oatmeal and champagne tones look festive and light, right for your son's christening. The long coat, lined boots and warm tights protect you from the frost between the car and the door, while the dress stays comfortable indoors. Stud earrings and no necklace leave nothing for little hands to catch while you hold him.\"}],\"usage\":{\"input_tokens\":2434,\"output_tokens\":965},\"stop_reason\":\"end_turn\"}",
+  "секунд": 9.033
+ }
+}
