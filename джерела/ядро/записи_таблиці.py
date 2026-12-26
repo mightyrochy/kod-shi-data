@@ -136,6 +136,7 @@ def крамниця(рядок):
     return Крамниця(
         склад=tuple(Волокно(в["part"], в["fiber"], None if в["share"] == НЕВІДОМО else в["share"])
                     for в in факти.get("fiber") or ()),
+        не_волокна=tuple(факти.get("not_fiber") or ()),
         наповнювач=утеплення.get("filling") if isinstance(утеплення, dict) else утеплення,
         підкладка=факти.get("lining"),
         сезон=tuple(факти.get("shop_season") or ()),
