@@ -147,6 +147,23 @@ class Схеми(unittest.TestCase):
         self.assertIn("blue_green", к.сім_ї_схеми("приглушена_комплементарна", тон("moderate_brown")))
         self.assertEqual(к.сім_ї_схеми("приглушена_комплементарна", 167.1), {"green", "orange", "red"})
 
+    def test_пара_працює_в_обидва_боки(self):
+        """K-COL-03 §4: бордо ↔ хвоя, кемел ↔ нейві, бірюза ↔ мідь — хай котрий колір основа."""
+        барвні = [код for код in ВІДТІНКИ if not к.нейтральний_блок(код)]
+        плани = {код: к.кольори_схеми(к.ПАРА, тон(код), блок=код) for код in барвні}
+
+        def другий(основа, код):
+            група = плани[основа]["групи"][1]
+            return к.несе_полюс((код,), група, к.напроти_полюса(плани[основа], група))
+
+        for а, б in (("moderate_bluish_green", "strong_orange"), ("dark_greenish_blue", "light_orange"),
+                     ("deep_red", "dark_green"), ("light_yellowish_brown", "dark_blue")):
+            self.assertTrue(другий(а, б) and другий(б, а), (а, б))
+            self.assertEqual(к.клас_коду(плани[б], а), к.СХЕМА)
+        self.assertIn("blue_green", плани["strong_orange"]["групи"][1])   # і словом стилістці
+        self.assertEqual([], [(а, б) for а in барвні for б in барвні if другий(а, б) != другий(б, а)])
+        self.assertFalse(другий("strong_orange", "deep_red"))
+
     def test_тріада_сім_ї_на_третинах_кола(self):
         self.assertEqual(к.сім_ї_схеми("тріада", 167.1), {"green", "orange", "red", "violet"})
 
