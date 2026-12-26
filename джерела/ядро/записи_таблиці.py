@@ -143,5 +143,6 @@ def крамниця(рядок):
         підбор_см=підбор if точний else None,
         підбор_до_см=(факти.get("heel_max_cm") if підбор is None else None) if точний else підбор[1],
         підошва=tuple(підошва["не_певний"]) if isinstance(підошва, dict) else (підошва,) if підошва else (),
+        пара=tuple(факти.get("pair_materials") or ()),
         ден=рядок.get("den"),
         мірки={назва: мірка for назва, мірка in мірки.items() if "value" in мірка})
