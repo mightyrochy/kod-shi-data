@@ -189,12 +189,14 @@ class Е2_СхемаСкладання(unittest.TestCase):
         self.assertIn("verified_outfits_kept", {рядок.get("заява") for рядок in звіт})
 
     def test_правильний_образ_доходить_до_суду(self):
-        from ядро import руки, суд
+        from unittest import mock
+
+        from ядро import запит, руки, суд
         from ядро.поняття import Збій
         from ядро.тести.тест_н2 import _відповідь
 
         for рука in (1, 2):
-            with self.subTest(рука=рука):
+            with self.subTest(рука=рука), mock.patch.dict(запит.ДОБІР, скласти=1):   # відповідь — один образ
                 день, кандидати, адреси = _склад_стенда(рука)
                 звіт = []
                 обмін = руки._обмін("складання", кандидати, день, {}, {}, звіт)
@@ -209,7 +211,9 @@ class Е2_СхемаСкладання(unittest.TestCase):
                 self.assertFalse([рядок for рядок in звіт if рядок.get("збій")])
 
     def test_обрив_однієї_частини_не_знімає_іншу(self):
-        from ядро import руки
+        from unittest import mock
+
+        from ядро import запит, руки
         from ядро.тести.тест_н2 import _відповідь, _запис
 
         каталог = [_запис(ід, слот) for ід, слот in (
@@ -221,7 +225,8 @@ class Е2_СхемаСкладання(unittest.TestCase):
         перша, друга = next(складання)
         відповідь = _відповідь(outfits=[{"id": "o1", "items": list(друга.номери)}])
         обрив = {"збій": {"вид": "обрізано", "що": "answer_truncated_at_output_ceiling"}}
-        (повтор,) = складання.send({перша.ключ: обрив, друга.ключ: відповідь})
+        with mock.patch.dict(запит.ДОБІР, скласти=1):   # відповідь — один образ
+            (повтор,) = складання.send({перша.ключ: обрив, друга.ключ: відповідь})
         self.assertEqual(повтор.номери, перша.номери)
         with self.assertRaises(StopIteration) as результат:
             складання.send({повтор.ключ: обрив})
