@@ -127,6 +127,7 @@ class ЗнахідкаОпису(TestCase):
         def відповідь(з):
             if з["вид"] == "заміна":
                 тіло = json.loads(з["модель"]["messages"][0]["content"])
+                self.assertEqual([р["why"] for р in тіло["replacement"]["refused"]], [["against_her_refusal"]])
                 к = тіло["candidates"]["cols"].index("n")
                 return {"текст": json.dumps({"item": тіло["candidates"]["rows"][0][к]})}
             if з["вид"] not in ("опис", "текст_картки"):
