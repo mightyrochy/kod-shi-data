@@ -48,6 +48,7 @@ class СкладСловами(unittest.TestCase):
                                ("composition yarn: wool 50; lining 2: viscose 100", [верх, підкладка]),
                                ("top: wool 50; skirt: linen 100", [верх, ("shell", "linen", 100)]),
                                ("shell: wool 50; lace: cotton 100", [верх, ("trim", "cotton", 100)]),
+                               ("lace: cotton 100; knit: wool 50", [("trim", "cotton", 100), верх]), ("lace: wool 50", [верх]),
                                ("waistband: elastane 50", [("trim", "elastane", 50)])):
             with self.subTest(склад=склад):
                 self.assertEqual((_волокна(_річ(склад)), _вади(_річ(склад))), (волокна, []))
