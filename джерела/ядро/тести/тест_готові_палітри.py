@@ -221,15 +221,15 @@ class ВидимоРізні(unittest.TestCase):
         готові = self.готові(жінка, {"метал": "золото"})
         self.різні(готові, жінка)
         self.assertEqual([кольори(г).get("акцент") is None for г in готові], [True, False, False])
-        жінка = {**self.КАРООКА, "skin_depth": "very_light", "hair_depth": "light", "hair_tone": "neutral",
+        жінка = {**self.КАРООКА, "skin_depth": "very_light", "hair_depth": "light", "hair_tone": "ash",
                  "eye_depth": "light", "clarity": "clear"}
-        срібло = {"метал": "срібло"}
+        золото = {"метал": "золото"}
         with з_каталогом(self.лічба):
-            готові = палітри(профіль(жінка, срібло), схема="muted_complementary")["готові"]
+            готові = палітри(профіль(жінка, золото), схема="muted_complementary")["готові"]
         self.assertTrue(all("акцент" in кольори(г) for г in готові))
         self.assertIn("palette_accent_away_from_face", {ч["код"] for ч in готові[-1]["чому"]})
         with з_каталогом(self.лічба):
-            взята = палітри(профіль(жінка, срібло), готові[-1]["вибір"], схема="muted_complementary")["взята"]
+            взята = палітри(профіль(жінка, золото), готові[-1]["вибір"], схема="muted_complementary")["взята"]
         self.assertEqual({к: взята[к] for к in ("кольори", "чому", "заміни")}, {к: готові[-1][к] for к in ("кольори", "чому", "заміни")})
 
     def test_видно_той_самий_крок_що_в_корпусі(self):
