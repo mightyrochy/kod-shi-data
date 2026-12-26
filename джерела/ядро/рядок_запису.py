@@ -122,6 +122,7 @@ def слова_крамниці(крамниця):
     к = крамниця
     наповнювач = None if к.наповнювач is None else (
         "no insulation" if к.наповнювач == "none" else f"filling {к.наповнювач}")
-    return [с for с in (*_волокна(к.склад), _ПІДКЛАДКА.get(к.підкладка), *(f"{м} sole" for м in к.підошва),
+    названо = f"only called {', '.join(к.названо)}, composition not stated" if к.названо else None
+    return [с for с in (*_волокна(к.склад), названо, _ПІДКЛАДКА.get(к.підкладка), *(f"{м} sole" for м in к.підошва),
                         "season " + ", ".join(к.сезон) if к.сезон else None, наповнювач, _ВОДА.get(к.водостійкість),
                         _підбор(к), None if к.ден is None else f"{_число(к.ден)} den") if с]
