@@ -19,6 +19,8 @@ import xml.etree.ElementTree as ET
 ЖНИВАРКА = Path(__file__).resolve().parent
 sys.path.insert(0, str(ЖНИВАРКА))
 sys.path += [str(ЖНИВАРКА.parent / "джерела"), str(ЖНИВАРКА.parent / "джерела" / "прилади")]
+from bs4 import BeautifulSoup  # noqa: E402
+import вибір_розміру  # noqa: E402
 import виконавець  # noqa: E402
 import власник_кадру  # noqa: E402
 import жнива_каталог  # noqa: E402
@@ -32,6 +34,7 @@ import річ_каталогу  # noqa: E402
 import складальник  # noqa: E402
 import фід_власник_кадру  # noqa: E402
 import фід_розбір  # noqa: E402
+import фід_розміри  # noqa: E402
 import фід_фото  # noqa: E402
 
 ЗАПИСАНЕ = json.loads(gzip.decompress((ЖНИВАРКА / "фікстури" / "жнива_записані.json.gz").read_bytes()))
@@ -416,6 +419,55 @@ def hash_ід(колір):
 def кадр(колір):
     """Адреса кадру кольору."""
     return "https://cdn.shop.test/files/%d.jpg" % hash_ід(колір)
+
+
+class РозміриТовару(unittest.TestCase):
+    """Розміри й наявність кожного — з вибору, який бачить жінка: від сторінки крамниці до мітки розміру у фіді."""
+
+    СТОРІНКИ = {                                        # розмітка крамниці → (усі розміри, з них зараз є)
+        "список під підписом": (
+            '<div class="modification"><div class="modification__title">Оберіть розмір:</div><ul><li class="is-disabled disabled"><a>36</a></li>'
+            '<li><a>37</a></li><li><a>38 <small>Ще 2 шт</small></a></li></ul></div>', ["36", "37", "38"], ["37", "38"]),
+        "select із вимкненим": (
+            '<p><label>Розмір</label><select><option value="">Оберіть</option><option disabled>S</option><option>М</option></select></p>',
+            ["S", "M"], ["M"]),
+        "підпис на самій кнопці": (
+            '<div class="lg:[padding:var(--product-sidebar)]"><button aria-label="size xs" data-stock="0"></button>'
+            '<button aria-label="size s" data-stock="3"></button></div>', ["XS", "S"], ["S"]),
+        "перемикачі далі в блоці розміру": (
+            '<div class="product-size"><div><span>Розмір:</span> <label>42-44</label></div><div class="list">'
+            '<input type="radio" id="a"><label for="a">42-44</label><input type="radio" id="b" disabled><label for="b">46-48</label></div></div>',
+            ["42-44", "46-48"], ["42-44"]),
+        "фільтр розділу": ('<div class="filter-block"><b>Розмір</b><ul><li>S</li><li>M</li><li>62-66</li></ul></div>', [], []),
+        "таблиця мірок": ('<table><tr><th>Розмір</th><td>S</td><td>M</td></tr><tr><th>Груди</th><td>84</td><td>88</td></tr></table>', [], []),
+    }
+
+    def test_вибір_за_підписом(self):
+        for назва, (розмітка, усі, є) in self.СТОРІНКИ.items():
+            with self.subTest(назва):
+                кор = BeautifulSoup("<body><h1>Річ</h1>%s</body>" % розмітка, "html.parser")
+                self.assertEqual(вибір_розміру.розміри_вибору(кор), (усі, є))
+                self.assertEqual(вибір_розміру.розміри_вибору(кор, товар_є=False), (усі, []))
+
+    def test_розмір_єдиної_речі_стоїть_характеристикою(self):
+        мірки = [["Напівобхват талії", "32"], ["Розмір на моделі", "M"], ["Розмір", "UK6 | XS"]]
+        self.assertEqual(вибір_розміру.розміри_характеристики(мірки), ["UK6", "XS"])
+        self.assertEqual(вибір_розміру.розміри_характеристики(мірки[:2]), [])
+
+    def test_мітка_фіду(self):
+        """Одна мітка — один напис, хоч би як її писала крамниця; чого не прочитано, те не розмір."""
+        мітки = {"XXXXL": "4XL", "2XS": "XXS", "S-M": "S/M", "S/M(42-44)": "S/M", "44(M)": "44", "ONESIZE": "ONE SIZE", "ХС": "XS",
+                 "42-44": "42-44", "150": None, "UK6": None, "23 СМ": None}
+        self.assertEqual({м: фід_розміри.мітка_розміру(м) for м in мітки}, мітки)
+
+    def test_наявність_кожного_розміру_доходить_до_фіду(self):
+        def мітки(**параметри):
+            р = фід_розміри.розміри_одягу({"параметри": параметри})
+            return р.get("розміри"), р.get("розміри_нема")
+        усі = {"розміри": "S, M, L", "розміри_джерело": "dom"}
+        self.assertEqual(мітки(**усі, розміри_в_наявності="M"), (("M",), ("S", "L")))
+        self.assertEqual(мітки(**усі), (None, ("S", "M", "L")), "усе розпродано")
+        self.assertEqual(мітки(розміри="S, M"), (("S", "M"), None), "наявності крамниця не назвала")
 
 
 class КольориТовару(unittest.TestCase):
