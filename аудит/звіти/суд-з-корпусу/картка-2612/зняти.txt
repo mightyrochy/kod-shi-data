@@ -1,0 +1,37 @@
+import sys, json, multiprocessing, importlib.util
+from pathlib import Path
+корінь=Path(sys.argv[2]); вихід, кеш = sys.argv[3], sys.argv[4]
+sys.argv=[sys.argv[0],"--корінь",str(корінь)]
+s=importlib.util.spec_from_file_location("пд", корінь/"прилади/правила_діють.py"); пд=importlib.util.module_from_spec(s); sys.modules["пд"]=пд; s.loader.exec_module(пд)
+каталог=пд.рядки(кеш)
+from ядро import пул as пул_м
+теки=sorted(т for т in пд.ПРОГОНИ.glob("Прогін-пачки-12*") if т.is_dir())
+дні,_=пд.записані_дні(теки); дні+=пд.сцени_тестів(дні[0][2])
+пд._СПІЛЬНЕ.update(дні=дні,каталог=каталог)
+print(len(дні),flush=True)
+from ядро import запит, картка, суд
+from ядро.поняття import Збій
+def день(i):
+    назва,с,проф=дні[i]; out=[]
+    try:
+        пул=пул_м.зібрати(с,1,пд.СІД,каталог,профіль=проф)
+        for о in пд._склади(назва,с,проф,пул):
+            if len(out)>=12: break
+            if list(пул.виконання.пропуски([пул.записи[р["н"]] for р in о.речі])): continue
+            в=суд._суд_складу(о,с,пул,проф,(),примірка=True)
+            if isinstance(в,Збій): continue
+            скл=картка.зібрати(о,в,None,пул,(),ситуація=с)
+            м=запит.межа_картки(скл,с,записи=пул.записи,укладка=о.носіння,профіль_силуету=проф)
+            т=запит.запит("опис",пул,с,проф,образи=(о,),вироки={о.ід:в},модель=пд.МОДЕЛЬ,текстова_межа=м)
+            if isinstance(т,Збій): out.append(dict(день=назва,образ=о.ід,збій=str(т)));continue
+            out.append(dict(день=назва,образ=о.ід,речі=[р["ід"] for р in о.речі],факти=м.факти,обов=sorted(м.обовʼязкові()),текст=sorted(м.мусить_у_тексті),
+              заяви=sorted({(з.правило or "—",з.код) for з in в.заяви}),картка=sorted({з["код"] for з in скл.заяви_картки}),
+              поза=sorted(getattr(м,"поза_запитом",())),запит=т.модель["messages"]))
+    except Exception as e:
+        out.append(dict(день=назва,збій=repr(e)[:300]))
+    return out
+if __name__=="__main__":
+    with multiprocessing.get_context("fork").Pool(2) as p, open(вихід,"w") as f:
+        for рр in p.imap(день,range(len(дні)),1):
+            for р in рр: f.write(json.dumps(р,ensure_ascii=False,default=list)+"\n")
+            f.flush()
