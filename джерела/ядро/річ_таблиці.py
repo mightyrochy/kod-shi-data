@@ -203,7 +203,7 @@ def лицьові_тканини(склад):
     "волокно": ("cotton", "linen", "wool", "cashmere", "alpaca", "mohair", "angora", "silk", "viscose", "modal", "lyocell",
                 "cupro", "acetate", "polyester", "polyamide", "acrylic", "elastane", "metallic_yarn", "ramie", "hemp",
                 "polyethylene", "polyurethane"),
-    "наповнювач": ("none", "down", "synthetic", "wool", "fur", "fleece"),
+    "наповнювач": ("none", "down", "synthetic", "wool", "fur", "fleece", "flannel"),
     "підкладка": ("none", "partial", "full"),
     "сезон": ("summer", "spring_autumn", "winter", "all_season"),
     "водостійкість": ("waterproof", "water_repellent", "not_protected"),
