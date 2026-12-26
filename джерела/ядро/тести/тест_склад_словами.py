@@ -1,9 +1,9 @@
 """`склад` — слова крамниці чи жінки, переказані моделлю: волокна й частки стають даними крамниці (#6473)."""
 import unittest
 
-from параметри_складу import не_волокна
+from параметри_складу import не_волокна, сказані_волокна
 from читання_запису import зі_збереженого
-from ядро import питання_речі as таблиця
+from ядро import питання_речі as таблиця, рядок_запису, умови_речі
 from ядро.записи_речей import вкласти
 from ядро.річ_таблиці import КОДИ_КРАМНИЦІ, ПОЗА_ПЕРЕЛІКОМ, ПРОПУЩЕНО, Волокно, Крамниця
 from ядро.тести.записи_проб import місце_слота
@@ -116,6 +116,62 @@ class СкладСловами(unittest.TestCase):
         self.assertEqual(set(питання["коди"].values()), set(КОДИ_КРАМНИЦІ["волокно"]))
         self.assertLessEqual({*питання["наповнювачі"].values(), *питання["наповнювач_із_волокна"].values()},
                              set(КОДИ_КРАМНИЦІ["наповнювач"]))
+
+
+class НазваНеСклад(unittest.TestCase):
+    """Прогін 26.12 (#7448): «блуза з шовку» була штучним шовком — модель запису взяла волокно з назви «Блуза шовкова»."""
+
+    def _каталог(self, склад, параметри=None, доповнення=""):
+        запис = {"редакція": 5, "рядки": f"place {місце_слота('верх')}\nkind blouse | composition {склад} | thickness thin",
+                 "доповнення": доповнення}
+        рядок, = вкласти([{"id": "ж-1", "слот": "верх"}], {"ж-1": запис},
+                         [{"id": "ж-1", "назва": "Блуза шовкова", "параметри": параметри or {}}])
+        self.assertEqual(вкласти([рядок]), [рядок])
+        return зі_збереженого(рядок["запис"])
+
+    def _звірити(self, річ, волокно):
+        умови = {"composition": [волокно]}
+        return умови_речі.звірити(річ, умови), умови_речі.порушує(річ, "річ", умови)
+
+    def test_без_складу_крамниці_шовк_лише_назва(self):
+        річ, знак = self._каталог("shell: silk"), умови_речі.Збіг
+        self.assertEqual((_волокна(річ), річ.крамниця.названо), ([], ("silk",)))
+        self.assertIn("kind blouse | composition not stated | thickness thin", річ.рядки)
+        self.assertEqual(рядок_запису.слова_крамниці(річ.крамниця), ["only called silk, composition not stated"])
+        self.assertEqual(self._звірити(річ, "silk"), (знак.НЕ_ЗНАЄМО, знак.ТАК))
+        self.assertEqual(self._звірити(річ, "polyester"), (знак.НЕ_ЗНАЄМО, знак.НЕ_ЗНАЄМО))
+
+    def test_решта_частин_лишається(self):
+        річ = self._каталог("front: silk; back: viscose; lining: polyester")
+        self.assertEqual((_волокна(річ), річ.крамниця.названо), ([("lining", "polyester", None)], ("silk", "viscose")))
+        self.assertIn("composition lining: polyester |", річ.рядки)
+
+    def test_оздоба_не_стає_верхом(self):
+        річ, знак = self._каталог("shell: silk; lace: polyester"), умови_речі.Збіг
+        self.assertEqual((_волокна(річ), річ.крамниця.названо), ([("trim", "polyester", None)], ("silk",)))
+        self.assertEqual(self._звірити(річ, "polyester"), (знак.НЕ_ЗНАЄМО, знак.НЕ_ЗНАЄМО))
+
+    def test_склад_який_крамниця_дала_лишається(self):
+        шовк = [("shell", "silk", None)]
+        for склад, параметри, волокна in (
+                ("shell: silk 100", {}, [("shell", "silk", 100)]), ("shell: silk", {"~Матеріал": "Шовк"}, шовк),
+                ("shell: silk", {"склад": "шовк/трикотаж"}, шовк),
+                ("shell: wool, polyester", {"склад": "вовна/поліестр, тенсел"}, [("shell", "wool", None), ("shell", "polyester", None)])):
+            with self.subTest(склад=склад, параметри=параметри):
+                річ = self._каталог(склад, параметри)
+                self.assertEqual((_волокна(річ), річ.крамниця.названо), (волокна, ()))
+
+    def test_назва_тканини_в_параметрі_не_волокно(self):
+        self.assertEqual(self._каталог("shell: cotton", {"склад": "Кулір"}).крамниця.названо, ("cotton",))
+        self.assertEqual(сказані_волокна({"параметри": {"склад": "Кулір", "~Підкладка": "віскоза"}}), ())
+
+    def test_штучний_шовк_не_зветься_шовком(self):
+        річ = self._каталог("shell: silk", {"склад": "Штучний шовк"})
+        self.assertEqual((_волокна(річ), річ.крамниця.названо), ([], ()))
+        self.assertIn("composition not stated", річ.рядки)
+
+    def test_склад_її_речі_каже_вона(self):
+        self.assertEqual(_волокна(_річ("shell: silk")), [("shell", "silk", None)])
 
 
 if __name__ == "__main__":
