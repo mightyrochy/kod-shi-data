@@ -149,4 +149,5 @@ def крамниця(рядок):
         ден=рядок.get("den"),
         розміри=tuple(факти.get("sizes") or ()),
         розміри_нема=tuple(факти.get("sizes_out") or ()),
+        обхвати=tuple(факти.get("girths") or ()),
         мірки={назва: мірка for назва, мірка in мірки.items() if "value" in мірка})
