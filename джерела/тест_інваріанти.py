@@ -33,6 +33,16 @@ from стислий_запис import розгорнути
 # Номер, якого нема в жодному пулі.
 ВИГАДАНА_РІЧ = "#9999·99"
 
+
+
+def _у_пулі(рядки):
+    """Рядки запису так, як їх каже рядок пулу: без звичного, з «?» там, де відповіді нема."""
+    from читання_запису import прочитати
+    from ядро.питання_речі import РЕДАКЦІЯ
+    from ядро.рядок_запису import коротко
+    return коротко(прочитати(рядки, РЕДАКЦІЯ))
+
+
 ЗОВНІШНІ_ВХОДИ = {
     "excess.layer_hems_apart": "код пункту чекліста вироку (`ядро/дані`, корпус; пише `ядро/суд.py`)",
     "point": "місце дотику у фікстурі часткова_оцінка_17782.json",
@@ -1551,7 +1561,7 @@ class Посадка_ОдинКрай(unittest.TestCase):
                 пул = json.loads(запит["модель"]["messages"][0]["content"])["pool"]
                 рядок, = (dict(zip(пул["cols"], р)) for р in пул["rows"] if р[пул["cols"].index("kind")] == "dress")
                 # Без кадру нічого не йде як побачене (Посадка, п.5): довжину крамниці рядок не несе.
-                self.assertEqual(розгорнути(рядок["record"], рядок["kind"]), запис_у_рядку)
+                self.assertEqual(розгорнути(рядок["record"], рядок["kind"]), _у_пулі(запис_у_рядку))
                 self.assertFalse({"length", "sources"} & set(рядок), рядок)
 
     def test_картка_називає_факти_краю_а_мірок_тіла_не_несе(self):
@@ -1653,7 +1663,7 @@ class Річ_МісцеІзЗапису(unittest.TestCase):
         рядки = Річ_КолірМітка.пул([жакет])
         self.assertEqual([р["kind"] for р in рядки.values()], ["outerwear"])
         рядок, = рядки.values()
-        self.assertEqual(розгорнути(рядок["record"], рядок["kind"]), рядки_запису)
+        self.assertEqual(розгорнути(рядок["record"], рядок["kind"]), _у_пулі(рядки_запису))
 
 
 class Річ_КолірМітка(unittest.TestCase):
@@ -1701,7 +1711,7 @@ class Річ_КолірМітка(unittest.TestCase):
         self.assertEqual(колір, {"названа": "темно-червоний", "без-відповіді": None})
         рядки = self.пул(каталог)
         self.assertEqual(sorted(розгорнути(р["record"], р["kind"]) for р in рядки.values()),
-                         sorted(р["запис"]["рядки"] for р in каталог))
+                         sorted(_у_пулі(р["запис"]["рядки"]) for р in каталог))
         self.assertNotIn("білий", json.dumps(list(рядки.values()), ensure_ascii=False), "слово крамниці про колір")
         колонки_кольору = {к for р in рядки.values() for к in р} & {"color", "hex", "branch_source", "sources"}
         self.assertFalse(колонки_кольору, "колір речі йде стилістці вдруге, поза записом: %s" % колонки_кольору)
@@ -1896,7 +1906,7 @@ class Річ_МіркиКрамниці(unittest.TestCase):
         рядки_запису = "photos show this item\nplace bottom | kind trousers"
         рядок, = Річ_КолірМітка.пул([вкладений(річ, рядки_запису)]).values()
         # Місце — із запису (штани → низ), а не з каталожного «комплект».
-        self.assertEqual((рядок["kind"], розгорнути(рядок["record"], рядок["kind"])), ("bottom", рядки_запису))
+        self.assertEqual((рядок["kind"], розгорнути(рядок["record"], рядок["kind"])), ("bottom", _у_пулі(рядки_запису)))
         self.assertEqual(рядок["shop"], "garment length 94 cm")
         self.assertNotIn("sources", рядок)
 
