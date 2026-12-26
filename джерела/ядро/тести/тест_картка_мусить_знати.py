@@ -34,6 +34,16 @@ class КарткаМуситьЗнати(TestCase):
         н, = [н for н, ф in межа.факти.items() if ф["state"] == стан]
         return н
 
+    def test_замша_в_сніг_надворі_порада_вдома_догляд(self):
+        сніг = _заява("suede_in_dry_snow", ["пальто"], precipitation="snow")
+        поради = [р["says"] for р in self._показ(self._межа(сніг))["advice"]]
+        self.assertRegex(" ".join(поради), "(?i)струшуй сніг одразу")
+        понад_дві = " ".join(р["says"] for р in self._показ(self._межа(сніг), порад=2)["advice"])
+        self.assertRegex(понад_дві, "(?i)струшуй сніг одразу")
+        self.assertRegex(поради[-1], "щіткою")
+        під_сіллю = self._показ(self._межа(сніг, _заява("suede_under_salt_no_home_cleaning", ["пальто"])))["advice"]
+        self.assertNotIn("щіткою", " ".join(р["says"] for р in під_сіллю))
+
     def test_сіль_каже_код_поза_двома_порадами_а_моделі_її_не_дають(self):
         сіль = (_заява("suede_under_salt_no_home_cleaning", ["чоботи"]),
                 _заява("salt_slush_warmer_wears_faster", ["пальто"]))

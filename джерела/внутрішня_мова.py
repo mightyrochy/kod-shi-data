@@ -1216,6 +1216,10 @@ def _опис_keep_by():
                                    "pair",
     "waterproof_before_wet_day": "not in this weather untreated: waterproof it beforehand, three times with full "
                                  "drying in between",
+    "shake_off_snow_then_dry_and_brush": "the item may stay: shake dry snow off before it melts, then dry it away from "
+                                         "heat and brush the pile",
+    "keep_dry_and_dry_at_once": "the item may stay: keep it from getting wet (an umbrella, snow shaken off at once) and "
+                                "dry it away from heat",
     # ── ЇЇ ВЛАСНА РІЧ: ЧИ ПІДІЙДЕ (`річ_з_фото.вердикт`) ─────────────────────
     "item_suits": "the item suits her",
     "item_suits_with_condition": "the item suits her with a condition",
@@ -4020,6 +4024,14 @@ if _спільні:
     "pile_on_wet_road": "this item has a short pile (suede, nubuck) that a wet or salted road spoils (values: "
                         "weather_band — the day's weather band code; precipitation — the day's precipitation code; "
                         "salt — the road is salted)",
+    "suede_in_dry_snow": "this item has a short pile (suede, nubuck): dry snow is safe only while it is shaken off before "
+                         "it melts (values: weather_band — the day's weather band code; precipitation — the day's "
+                         "precipitation code; salt — the road is salted)",
+    "suede_after_snow_dry_and_brush": "melted snow leaves marks on suede and nubuck: after the outing dry it away from "
+                                      "heat and brush it",
+    "ruined_when_wet": "by its record this item is ruined when it gets wet, and the day brings rain or snow (values: "
+                       "weather_band — the day's weather band code; precipitation — the day's precipitation code; salt — "
+                       "the road is salted)",
     "wet_protection_unknown": "the record says neither whether this item is protected from water nor its surface, so "
                               "whether it holds a wet or salted road is unknown (values: weather_band — the day's "
                               "weather band code; precipitation — the day's precipitation code; salt — the road is "
