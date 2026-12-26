@@ -41,6 +41,20 @@ class СкладСловами(unittest.TestCase):
         self.assertEqual((_волокна(ще), _вади(ще)), ([("shell", "cotton", 80), ("shell", "linen", 20)], []))
         self.assertEqual(_вади(_річ("shell: cotton 80, other 20")), [])
 
+    def test_своя_назва_частини_верх_де_верху_не_названо(self):
+        """rito, sunwin: «composition composition shell: …» і «yarn: …» ставали оздобою, і «без вовни» лишалось без відповіді."""
+        верх, підкладка = ("shell", "wool", 50), ("lining", "viscose", 100)
+        for склад, волокна in (("composition shell: wool 50", [верх]), ("composition: wool 50", [верх]), ("yarn: wool 50", [верх]),
+                               ("composition yarn: wool 50; lining 2: viscose 100", [верх, підкладка]),
+                               ("top: wool 50; skirt: linen 100", [верх, ("shell", "linen", 100)]),
+                               ("shell: wool 50; lace: cotton 100", [верх, ("trim", "cotton", 100)]),
+                               ("lace: cotton 100; knit: wool 50", [("trim", "cotton", 100), верх]), ("lace: wool 50", [верх]),
+                               ("waistband: elastane 50", [("trim", "elastane", 50)])):
+            with self.subTest(склад=склад):
+                self.assertEqual((_волокна(_річ(склад)), _вади(_річ(склад))), (волокна, []))
+        ще = _річ("composition none", доповнення="composition shell: wool 50")
+        self.assertEqual(_волокна(ще), [верх])
+
     def test_параметр_крамниці_старший_за_слова(self):
         вовна = Крамниця(склад=(Волокно("shell", "wool", 60), Волокно("shell", "acrylic", 40)), наповнювач="down")
         річ = _річ("shell: wool 80, acrylic 20; lining: viscose 100; filling: synthetic fill", вовна)
