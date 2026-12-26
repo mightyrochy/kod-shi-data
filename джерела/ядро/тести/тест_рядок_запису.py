@@ -3,35 +3,73 @@
 import unittest
 from dataclasses import replace
 
+import стислий_запис
 from стислий_запис import розгорнути, стиснути
 from читання_запису import прочитати
 
 from ядро import запит, пул, рядок_запису
+from ядро import питання_речі as таблиця
 from ядро.поняття import НЕВІДОМО
-from ядро.річ_таблиці import Волокно, Крамниця
+from ядро.річ_таблиці import НЕ_ПИТАЛИ, СПИСКИ, Волокно, Крамниця
 from ядро.тести.записи_проб import речі_проб, річ_запису
 
 _КАНДИДАТ = {"за": None}
 
 
+def _за_легендою(текст):
+    """Рядок так, як його читає стилістка: чого в речі нема — те звичне, що назвала легенда."""
+    вихід = []
+    for номер, блок in enumerate(стислий_запис._РІЧ_КОМПЛЕКТУ.split(текст)):
+        рядки = [р for р in блок.split("\n") if р]
+        відповіді = стислий_запис._відповіді(рядки)
+        місця = стислий_запис._місця(відповіді)
+        if номер % 2 == 0:
+            рядки = [р if "presence" not in р or "eye goes to" in р else
+                     р.replace(п, f"{п}; eye goes to whole item") for р in рядки
+                     for п in (next((в for в in р.split(" | ") if в.startswith("presence")), ""),)]
+            рядки.append(" | ".join(
+                f"{п} {в}" for п, в in рядок_запису._ЧАСТЕ.items() if not any(в.startswith(п) for в in відповіді)
+                and (not номер if п == "photos show" else місця & set(таблиця.ПИТАННЯ[п]["місця"]) - {"set"})))
+        вихід += рядки
+    return "\n".join(filter(None, вихід))
+
+
+def _інші_відповіді(було, стало):
+    """Питання, на які запис відповідає, а рядок за легендою каже інше або нічого."""
+    for ціле, рядок in zip((було, *було.речі), (стало, *стало.речі), strict=True):
+        for ключ, опис in таблиця.ВІДПОВІДІ.items():
+            if опис["питання"] in СПИСКИ or (в := ціле[ключ]).стан == НЕ_ПИТАЛИ:
+                continue
+            нове = рядок[ключ]
+            мовчазне = нове.стан == НЕ_ПИТАЛИ and в.слова == (опис.get("звичне"),)
+            if (в.знаємо, в.слова, в.своє) != (нове.знаємо, нове.слова, нове.своє) and not мовчазне:
+                yield ключ
+        for питання in СПИСКИ:
+            частини = [к for к, о in таблиця.ВІДПОВІДІ.items() if о["питання"] == питання]
+            if any([[р[к.partition(".")[2]].слова for к in частини if "." in к] for р in річ.списки.get(питання, ())]
+                   != [[р[к.partition(".")[2]].слова for к in частини if "." in к]
+                       for р in ціле.списки.get(питання, ())] for річ in (рядок,)):
+                yield питання
+
+
 class РядокЗапису(unittest.TestCase):
-    def test_кожен_запис_проб_відновлюється_з_рядка_до_знака(self):
+    def test_кожна_відповідь_проб_читається_з_рядка_такою_як_у_записі(self):
         речі = речі_проб()
         # Білизна й інше поза місцями добору рядком кандидата не стають.
         кандидати = {ід: р for ід, р in речі.items() if р.слот in пул.СЛОТИ}
         інші, повні, було, стало = [], [], 0, 0
         for ід, р in кандидати.items():
             рядок = запит._рядок(1, р, _КАНДИДАТ)
-            if розгорнути(рядок["record"], рядок["kind"]) != рядок_запису.опис(р.запис):
-                інші.append(ід)
+            прочитане = _за_легендою(розгорнути(рядок["record"], рядок["kind"]))
+            інші += ((ід, *_інші_відповіді(р.запис, прочитати(прочитане, р.запис.редакція))),)
             if рядок["record"].startswith("\n"):
                 повні.append(ід)
             було += len(рядок_запису.опис(р.запис))
             стало += len(рядок["record"])
-        self.assertEqual(інші, [])
+        self.assertEqual([і for і in інші if len(і) > 1], [])
         self.assertEqual(повні, [])
         self.assertGreater(len(кандидати), 300)
-        self.assertLess(стало, було * 0.95)
+        self.assertLess(стало, було * 0.88)
 
     def test_стислий_рядок_не_повторює_місця_й_пише_коротко(self):
         запис = ("d pocket at bust, at once: two pockets | see more\nc base, main, black, black, very dark, -, warm: jet"
@@ -63,7 +101,20 @@ class РядокЗапису(unittest.TestCase):
     def test_відповідь_на_повторне_питання_теж_видно(self):
         річ = replace(річ_запису("place dress | kind dress"),
                       запис=прочитати("place dress | kind dress", 1, доповнення="warms slightly"))
-        self.assertEqual(запит._рядок(7, річ, _КАНДИДАТ)["record"], "|kind dress¦warms slightly")
+        self.assertEqual(запит._рядок(7, річ, _КАНДИДАТ)["record"], "|kind dress¦back ?|adds width ?¦warms slightly")
+
+    def test_звичного_рядок_не_повторює_а_без_відповіді_каже_знак_питання(self):
+        запис = прочитати(
+            "photos show this item\nplace set | kind matching set | presence strength lead; eye goes to whole item\n+\n"
+            "place outer layer | kind blazer | back ? | metal gold | pattern none | logo none | season any\n"
+            "closure front does not open | skin shown none | adds width nowhere | material tweed; where outside\n+\n"
+            "place bottom | kind skirt | metal none | pattern check; name tartan | season any / winter | waistline none\n"
+            "character ordinary | skin shown none | adds width hips", 6, доповнення="+1\nmetal none")
+        self.assertEqual(рядок_запису.коротко(запис), (
+            "place set | kind matching set | presence strength lead\n+\n"
+            "place outer layer | kind blazer | back ? | metal gold\nclosure front does not open | material tweed\n+\n"
+            "place bottom | kind skirt | pattern check; name tartan | season any / winter | waistline none\n"
+            "character ordinary | adds width hips\n+1\nmetal none"))
 
     def test_слова_крамниці_з_точних_даних(self):
         крамниця = Крамниця(склад=(Волокно("shell", "wool", 80), Волокно("shell", "polyester", 20),
@@ -86,6 +137,9 @@ class РядокЗапису(unittest.TestCase):
         self.assertIn("dressiness: home < everyday < neat < smart < formal < evening < ceremonial", ключ)
         self.assertIn("see-through — no", ключ)
         self.assertIn("collar type — none", ключ)
+        self.assertIn("pattern — none", ключ)
+        self.assertNotIn("character — ", ключ)
+        self.assertNotIn("waistline — ", ключ)
         self.assertNotIn("shoulder — ", ключ)  # у нинішній редакції пропуск уже не звичне
 
 
