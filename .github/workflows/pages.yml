@@ -6,6 +6,8 @@
 # без Jekyll, і черга без скасування:
 #  - прочитаний каталог (`каталог_прочитаний.bin`, #6984) у git не лежить: запуск складає його з `index.html` свого
 #    коміту, звіряє з вшитим у неї sha256 і кладе в артефакт поруч з нею;
+#  - `index.html` коміту — одним файлом; на сайт вона йде поділеною (`розділити_сторінку.py`, #5653): мала сторінка, а
+#    код Python, каталог та індекс пошуку — файлами поруч;
 #  - один запуск за раз; новий чекає, поки йде поточний (`cancel-in-progress: false`), а з кількох, що чекають, лишається
 #    найновіший — він розгортає голову `main`, у якій є все попереднє, тож жоден коміт сайта не губиться;
 #  - запуск розгортає, лише коли вміст сайта на його коміті інший, ніж той, що сайт віддає зараз (відбиток
@@ -117,6 +119,7 @@ jobs:
             /джерела/прилади/сайт_pages.py
             /джерела/прочитаний_каталог.py
             /джерела/build_байткод.py
+            /джерела/розділити_сторінку.py
             /.github/scripts/pages-artifact.cjs
             *.html
             *.htm
@@ -129,7 +132,8 @@ jobs:
           set -euo pipefail
           cp .github/scripts/pages-artifact.cjs "${RUNNER_TEMP}/pages-artifact.cjs"
           mkdir "${RUNNER_TEMP}/katalog"
-          cp джерела/прочитаний_каталог.py джерела/build_байткод.py "${RUNNER_TEMP}/katalog/"
+          cp джерела/прочитаний_каталог.py джерела/build_байткод.py джерела/розділити_сторінку.py \
+            "${RUNNER_TEMP}/katalog/"
           python3 -I джерела/прилади/сайт_pages.py --одиниці HEAD | tee -a "$GITHUB_STEP_SUMMARY"
           python3 -I джерела/прилади/сайт_pages.py --шаблони HEAD > "${RUNNER_TEMP}/shablony"
           VIDBYTOK=$(python3 -I джерела/прилади/сайт_pages.py --відбиток HEAD)
@@ -164,6 +168,16 @@ jobs:
               sed '/^[[:space:]]/d' "${TEKA}/zhurnal" | cut -c1-300 | tail -n 8
               echo '```'
             } | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # Ціла сторінка не вміє нічого, доки не приїде вся; поділена оживає одразу, а каталог доїжджає в тлі. Не поділилась —
+      # сайт іде з цілою.
+      - name: мала сторінка, решта файлами поруч
+        run: |
+          set -euo pipefail
+          if ! python3 -I "${RUNNER_TEMP}/katalog/розділити_сторінку.py" index.html . | tee -a "$GITHUB_STEP_SUMMARY"; then
+            rm -f показ_код.*.zip показ_каталог.*.zip показ_пошук.*.gz index.html.нова
+            echo "сторінку не поділено — сайт викладається з цілою" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
       - id: pakunok

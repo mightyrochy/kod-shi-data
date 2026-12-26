@@ -13,7 +13,9 @@ window.MirrorIndex = (() => {
   async function openSnapshot() {
     let response;
     try {
-      response = await fetch(window.MirrorFiles?.[assetName] || assetName);
+      /* викладена сторінка везе індекс файлом поруч (`ФАЙЛИ_ПОКАЗУ_П`), зібрана — у собі */
+      response = ФАЙЛИ_ПОКАЗУ_П ? await fetch(ФАЙЛИ_ПОКАЗУ_П.пошук, {cache: "force-cache"})
+        : await fetch(window.MirrorFiles?.[assetName] || assetName);
     } catch {
       throw unavailable("Не вдалося завантажити каталог. Відкрий сайт або автономний файл Люстерка й повтори пошук.");
     }
