@@ -176,7 +176,7 @@ jobs:
         run: |
           set -euo pipefail
           if ! python3 -I "${RUNNER_TEMP}/katalog/розділити_сторінку.py" index.html . | tee -a "$GITHUB_STEP_SUMMARY"; then
-            rm -f показ_код.*.zip показ_каталог.*.zip показ_пошук.*.gz index.html.нова
+            rm -f показ_код.*.zip показ_каталог.*.zip показ_пошук.*.gz показ_прочитаний.*.bin index.html.нова
             echo "сторінку не поділено — сайт викладається з цілою" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
