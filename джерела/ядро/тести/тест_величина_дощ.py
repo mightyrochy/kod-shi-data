@@ -2,6 +2,7 @@
 import json
 from dataclasses import replace
 from unittest import TestCase
+from unittest.mock import patch
 
 from ядро import запит, картка, придатність, пул, розбір, руки, ситуація, суд
 from ядро.поняття import Збій, Факт
@@ -32,6 +33,7 @@ def _шар(ід, вода="gets ruined", *, вид="coat", гріє="slightly",
                              f"outside | closure front single-breasted | rain and snow {вода}")
 
 
+@patch.dict(запит.ДОБІР, скласти=1)   # стенд відповідає одним образом
 class ДощУСуді(TestCase):
     def setUp(self):
         сукня = збережений("place dress | kind dress | hem knee | sleeve sleeveless | warms moderately")
