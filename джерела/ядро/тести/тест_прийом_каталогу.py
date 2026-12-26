@@ -168,6 +168,26 @@ class МовніВерсіїСторінки(unittest.TestCase):
         каталог = _оферта("<offers>%s</offers>" % "".join("<offer><url>https://a.ua%s</url></offer>" % а for а in адреси))
         self.assertEqual(чистка_каталогу.мовні_двійники(каталог), [])
 
+    @staticmethod
+    def _повтори(*речі):
+        """{номер знятої: номер лишеної}: (варіація, колір, стиль, чи в наявності, кадр) речей однієї сторінки Shopify."""
+        каталог = _оферта("<offers>%s</offers>" % "".join(
+            '<offer id="%d" available="%s"><url>https://w.ua/products/s?variant=%s</url>%s<param name="Колір">%s</param>'
+            '<param name="~Стиль">%s</param></offer>' % (і, є, ід, "<picture>https://w.ua/%s.jpg</picture>" % кадр if кадр else "",
+                                                         колір, стиль)
+            for і, (ід, колір, стиль, є, кадр) in enumerate(речі)))
+        return {int(о.get("id")): int(л.get("id")) for о, л in чистка_каталогу.всі_двійники(каталог)}
+
+    def test_кольори_однієї_сторінки_різні_речі_і_без_кадрів_і_зі_спільним(self):
+        for кадр in ("", "спільний"):
+            with self.subTest(кадр):
+                self.assertEqual(self._повтори(("1", "Чорний", "", "true", кадр), ("2", "Білий", "", "true", кадр),
+                                               ("3", "Білий", "смуга", "true", кадр)), {})
+
+    def test_з_повторів_лишається_наявна(self):
+        self.assertEqual(self._повтори(("1", "Чорний", "", "false", ""), ("2", "чорний ", "", "true", "")), {0: 1})
+        self.assertEqual(self._повтори(("1", "Чорний", "", "true", ""), ("2", "Чорний", "", "true", "")), {1: 0})
+
 
 class ЗаписРечі(unittest.TestCase):
     def test_R_FP_03_кожна_група_ознак_має_питання_таблиці(self):
