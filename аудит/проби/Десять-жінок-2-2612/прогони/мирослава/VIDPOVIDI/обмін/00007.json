@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is retired and 64 years old. Every morning she walks her dog in the park. It is muddy there. There is ice there. She has an artificial joint. Bending and squatting are hard for her. She wants soles that do not slip. Her shoe size is 37. Her jacket size is 54. Her morning walk lasts about forty minutes. It is minus eight outside. It is windy.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": {\"value\": [{\"place\": [\"shoes\"], \"shoe.sole\": [\"light tread\", \"deep tread\"]}], \"source\": \"her_words\"}, \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"walk\", \"source\": \"her_words\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"possible_rain\", \"source\": \"derived\"}, \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": {\"value\": 40, \"source\": \"her_words\"}, \"surface\": {\"value\": \"ice\", \"source\": \"her_words\"}, \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"daylight\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"park\", \"outdoors\": true, \"part_of_day\": \"morning\", \"source\": \"her_words\", \"occasion\": \"walk\", \"stage\": 0, \"formality_range\": \"everyday\"}], \"place\": \"park\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"duration_hours\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Thermal top: close but not tight, crew neck, long sleeves, hip length, soft grey (#B8B8B6), merino wool\\nFleece layer: straight cut, stand collar, full front zip with a large pull, hip length, dusty teal (#4F7F83), midweight fleece\\nTrousers: straight, pull-on with a wide elastic waist, ankle length with room over boot tops, charcoal (#3A3D40), windproof, water-resistant stretch softshell with a fleece lining\\nParka: relaxed A-line with room over the fleece, two-way front zip, insulated hood, mid-thigh length, raspberry (#A8325A), windproof, water-resistant shell with synthetic insulation\\nBoots: waterproof winter boots, wide easy-entry opening with a full side zip and large pull, ankle height, low flat heel, black (#1E1E1E), sealed upper with warm lining and a deep-tread rubber sole made for grip on ice (put them on seated, with a long-handled shoehorn)\\nSocks: cushioned, non-binding top, mid-calf length, dark grey (#55585C), wool blend\\nHat: snug beanie covering the ears, deep fit, cream (#E9E1D0), wool with a fleece band\\nNeck warmer: closed tube, pulls up over the chin, dusty teal (#4F7F83), fleece\\nGloves: insulated, long cuffs, textured palms for holding the leash, black (#1E1E1E), water-resistant shell with warm lining\\nBag: small crossbody worn over the parka, wide strap, easy-open top, charcoal (#3A3D40), water-resistant nylon, for keys, phone, treats and dog bags\\n\\nThis outfit keeps you warm through a windy, frosty walk, with a parka and trousers that also cope with damp weather. The deep-tread ice-grip soles and low heel help you feel steadier, though no sole is completely slip-proof, so still take short steps on glazed patches. The side zips, shoehorn and pull-on trousers reduce bending while dressing, and the dark lower half hides mud. The raspberry parka and cream hat look cheerful and help you stand out in the park.\"}],\"usage\":{\"input_tokens\":2276,\"output_tokens\":1086},\"stop_reason\":\"end_turn\"}",
+  "секунд": 9.099
+ }
+}
