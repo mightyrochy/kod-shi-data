@@ -53,9 +53,30 @@
  "волокно_матеріалом": {"wool": ["wool suiting", "wool coating", "shearling"], "silk": ["satin or silk"]},
  "трикотаж": ["sweater knit", "tweed", "boucle", "flannel"],
  "утеплювач_матеріалом": {"fur": ["fur", "shearling"], "fleece": ["fleece"]},
+ "матеріал_пари": {
+  "leather": {"what": ["leather"], "origin": "natural"},
+  "suede": {"what": ["suede"], "origin": "natural"},
+  "shearling": {"what": ["shearling", "fur"], "origin": "natural", "composition": ["wool"]},
+  "fur": {"what": ["fur", "shearling"], "origin": "natural"},
+  "fur_unnamed": {"what": ["fur", "shearling"]},
+  "imitation_leather": {"what": ["leather", "suede"], "origin": "imitation"},
+  "imitation_fur": {"what": ["fur", "shearling"], "origin": "imitation", "composition": ["synthetic"]},
+  "wool": {"composition": ["wool"]},
+  "cotton": {"composition": ["cotton"]},
+  "linen": {"composition": ["linen"]},
+  "viscose": {"composition": ["viscose"]},
+  "polyester": {"composition": ["polyester"]},
+  "polyamide": {"composition": ["polyamide"]},
+  "synthetic": {"composition": ["synthetic"]},
+  "textile": {"unknown": ["synthetic"]},
+  "foam_or_rubber": {},
+  "other": {"unknown": ["synthetic", "leather", "suede", "fur", "shearling", "wool"]}
+ },
+ "справжнє_без_слова": {"shoes": ["leather", "patent leather", "suede"]},
+ "синтетика": ["polyester", "polyamide", "acrylic"],
  "частина_темою": {
   "shell": "склад тканини", "lining": "склад підкладки", "filling": "чим утеплена річ", "trim": "де саме оздоблення й з чого воно",
-  "shoe lining": "матеріал підкладки"
+  "shoe upper": "з чого верх пари", "shoe lining": "матеріал підкладки", "shoe insole": "матеріал устілки"
  },
  "рисунок_не_рахується": ["melange"],
  "без_підборів": {"place": ["shoes"], "shoe.heel": ["wedge", "block", "tapered", "stiletto"]},
