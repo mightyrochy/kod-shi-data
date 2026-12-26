@@ -6325,11 +6325,11 @@
              "bronze"
             ]
            },
-           "description": "names of the neighbouring shades that some people would still call by her word: such items come after the exact ones"
+           "description": "names of the neighbouring shades, for edge"
           },
           "edge": {
            "type": "object",
-           "description": "for keys of record, their neighbouring answers that some people would still call by her word: such items come after the exact ones"
+           "description": "for keys of record, the neighbouring answers some people would still call by her word: such items come after the exact ones"
           },
           "beyond_record": {
            "type": "object",
@@ -6358,7 +6358,7 @@
              "description": "the lists of the record where a describer would write of it; left out for the shape, cut or look of the whole item"
             }
            },
-           "description": "only when she names a thing no answer of any key says: a reader then goes through the describers' own words and picks the items that are it, among those that fit record; so record still has every key that is true of it"
+           "description": "only when she names a thing no answer of any key says: a reader then looks for it in the describers' own words of the items that fit record"
           },
           "without": {
            "type": "array",
@@ -6376,6 +6376,37 @@
             "minLength": 1
            },
            "description": "the brand or the shop whose items she wants, when she names one: its name in Latin letters as on its label; it never goes in beyond_record"
+          },
+          "size": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+             "in",
+             "is"
+            ],
+            "properties": {
+             "in": {
+              "type": "string",
+              "enum": [
+               "letters",
+               "ua",
+               "eu",
+               "jeans",
+               "shoes"
+              ]
+             },
+             "is": {
+              "type": [
+               "string",
+               "number"
+              ]
+             }
+            }
+           },
+           "description": "her size, in every search for clothes or shoes once she has named it, now, earlier or in her_profile, as she named it: ua is the ordinary number of clothes; never from her measurements"
           },
           "max_price": {
            "type": "integer",
