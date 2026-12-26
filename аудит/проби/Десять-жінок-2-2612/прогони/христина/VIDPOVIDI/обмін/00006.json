@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is 58. She has bunions on her feet. She has a wide foot. Her shoe size is 40. She cannot wear heels at all. She cannot wear narrow toes either. The outing is on Friday. She is going with her grandson to a show at the puppet theatre. Afterwards they go to a cafe. The outing is during the day. They travel by minibus. They also walk a little. It is slippery. It is minus six degrees.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"речі\": [{\"place\": [\"shoes\"], \"shoe.heel\": [\"wedge\", \"block\", \"tapered\", \"stiletto\"]}, {\"shoe.toe shape\": [\"pointed\"]}]}, \"source\": \"her_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"theatre\", \"source\": \"her_words\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"friday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": {\"value\": \"ice\", \"source\": \"derived\"}, \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"daylight\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"theatre\", \"outdoors\": \"unknown\", \"part_of_day\": \"day\", \"source\": \"her_words\", \"occasion\": \"theatre\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"social\"}, {\"place\": \"cafe\", \"outdoors\": \"unknown\", \"part_of_day\": \"day\", \"source\": \"her_words\"}], \"place\": \"theatre\", \"unknown\": [\"role\", \"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"duration_hours\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#caa38d\", \"hair_hex\": \"#b6b6b6\", \"eyes_hex\": \"#9093bd\", \"height_cm\": 164, \"girths_cm\": {\"shoulders\": 106, \"bust\": 108, \"waist\": 94, \"hips\": 112}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Sweater: soft V-neck, relaxed but not bulky, hip length, periwinkle blue (#8589B8), merino wool\\nTrousers: straight leg with a comfortable high-rise waist, full length, deep navy (#27324A), wool blend with a warm brushed lining\\nCoat: gently A-line with a stand collar and two-way zip, knee length, dusty blue-grey (#5F6F87), water-resistant shell with light down filling\\nBoots: flat winter ankle boots with no heel, wide rounded toe, wide fitting with a side zip and lace adjustment, ankle height, dark navy (#1F2638), soft supple leather with warm lining and a non-slip rubber winter sole\\nSocks: soft, non-binding cuff, mid-calf length, navy (#27324A), merino blend\\nScarf: long rectangle, worn loosely looped, chest length, soft lavender (#A9A6CC), wool and cashmere blend\\nHat: close-fitting beanie with a fold-back brim, covering the ears, soft lavender (#A9A6CC), wool knit with fleece lining\\nGloves: snug with textured palms for grip, wrist length with ribbed cuffs, deep navy (#27324A), leather with fleece lining\\nBag: compact crossbody with a zip top and adjustable strap, hip length, deep plum (#5E4266), soft grained leather\\nEarrings: small round studs, close to the ear, silver (#C0C0C4), silver-tone metal\\n\\nThe periwinkle and lavender echo your eyes and sit beautifully with your silver hair, while the navy gives a calm, neat base for the theatre and café. The flat, wide, rounded boots leave room around your bunions, and their winter sole helps you stay steady on ice. The warm coat handles the frost and walk, and once it comes off, the soft sweater and trousers feel comfortable and polished for sitting with your grandson. The crossbody bag keeps both hands free for him and for handrails on the minibus.\"}],\"usage\":{\"input_tokens\":2518,\"output_tokens\":1179},\"stop_reason\":\"end_turn\"}",
+  "секунд": 9.947
+ }
+}
