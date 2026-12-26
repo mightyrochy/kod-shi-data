@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Dress: off-the-shoulder, long fitted sleeves, fitted bodice with a softly flared skirt, midi length to mid-calf, deep emerald (#14533f), stretch velvet\\nWrap (for the registry office): wide stole draped over the shoulders, hip length, deep emerald (#1d4a3c), wool and cashmere blend\\nCoat (for going outside): straight wrap coat with a tie belt and large collar, long to below the dress hem, dark chocolate (#43302b), thick wool\\nTights: sheer with a soft matte finish, full length, warm nude (#c99a80), 20–30 denier\\nShoes: closed-toe pumps with an ankle strap, size 39, stable block heel of medium height, dark chocolate (#43302b), suede with a non-slip sole\\nEarrings: slim drops, shoulder-grazing length, rose gold (#b97a6c), polished metal\\nClutch: small structured envelope shape, hand-held, dark chocolate (#43302b), satin\\nGloves (for the way to and from the car): close-fitting, wrist length, dark chocolate (#43302b), leather with a warm lining\\n\\nThis outfit gives you the open shoulders you wanted, while long velvet sleeves and a midi skirt keep you much warmer. The stole covers you in the chilly registry office and comes off easily at the restaurant, and the long coat protects you from the frost between the car and the door. Deep emerald brings out your green eyes and sets off your warm brown hair, with chocolate and rose gold keeping the look soft and festive. It stays clear of white and yellow, and feels elegant from the daytime ceremony through to the evening celebration.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"темно-смарагдова сукня з відкритими плечима\\\",\\\"details\\\":\\\"відкриті плечі, довгі облягаючі рукави, приталений ліф із м’яко розкльошеною спідницею, довжина міді до середини литки, стрейч-оксамит\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#14533f\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-смарагдовий палантин\\\",\\\"details\\\":\\\"широкий палантин, накинутий на плечі, довжина до стегон, суміш вовни та кашеміру\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#1d4a3c\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-шоколадне пальто на запах\\\",\\\"details\\\":\\\"пряме пальто на запах із поясом і великим коміром, довжиною нижче подолу сукні, щільна вовна\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#43302b\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"теплі тілесні напівпрозорі колготки\\\",\\\"details\\\":\\\"напівпрозорі з м’яким матовим фінішем, повної довжини, 20–30 ден\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#c99a80\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-шоколадні туфлі з ремінцем\\\",\\\"details\\\":\\\"закритий носок, ремінець на щиколотці, розмір 39, стійкий блочний каблук середньої висоти, замша з неслизькою підошвою\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#43302b\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"сережки-підвіски кольору рожевого золота\\\",\\\"details\\\":\\\"тонкі підвіски довжиною майже до плечей, полірований метал\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#b97a6c\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-шоколадний клатч\\\",\\\"details\\\":\\\"невеликий структурований клатч у формі конверта, носиться в руці, атлас\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#43302b\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-шоколадні шкіряні рукавички\\\",\\\"details\\\":\\\"облягаючі, довжиною до зап’ястя, шкіра з теплою підкладкою\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#43302b\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2350,\"output_tokens\":725},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.022
+ }
+}
