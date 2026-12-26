@@ -6,7 +6,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 import параметри_крамниці
-from ядро import запит, протокол, розбір, умови_речі
+from ядро import записи_таблиці, запит, пошук_покупки, протокол, розбір, рядок_запису, умови_речі
 from ядро.річ import читати
 from ядро.річ_таблиці import КОД_ПАРИ, Крамниця
 from ядро.тести import обвязка
@@ -56,6 +56,30 @@ class Читання(TestCase):
         self.assertEqual(Крамниця.з_json(json.loads(json.dumps(дані.в_json()))), дані)
         with self.assertRaises(ValueError):
             Крамниця(пара=("lining silk",))
+
+
+class Повнота(TestCase):
+    """Для якої стопи пара, пише крамниця: жінці з широкою стопою казали «про повноту нічого не відомо» (#7463)."""
+
+    def _крамниця(self, **параметри):
+        return записи_таблиці.крамниця({"факти_крамниці": параметри_крамниці.факти(параметри, "взуття")})
+
+    def test_від_параметра_до_слів_стилістці(self):
+        for параметри, коди, слова in (
+                ({"~Повнота": "G (середня), H (широка)"}, ("medium", "wide"), ["for a medium or wide foot"]),
+                ({"~Повнота:": "Середня"}, ("medium",), ["for a medium foot"]),
+                ({"Повнота": "N (вузька)"}, ("narrow",), ["for a narrow foot"]),
+                ({"~Повнота взуття": "Стандартне"}, ("medium",), ["for a medium foot"]),
+                ({"~Повнота": "регулюється шнурівкою"}, (), []),
+                ({"~Повнота": "Широка", "~Повнота взуття": "Вузьке"}, (), [])):
+            with self.subTest(параметри):
+                к = self._крамниця(**параметри)
+                self.assertEqual((к.повнота, рядок_запису.слова_крамниці(к)), (коди, слова))
+                self.assertEqual(Крамниця.з_json(json.loads(json.dumps(к.в_json()))), к)
+
+    def test_пошук_читає_повноту_разом_із_описом(self):
+        self.assertEqual(пошук_покупки.вільні_слова(_пара(повнота=("wide",))), "shop: for a wide foot")
+        self.assertEqual(пошук_покупки.вільні_слова(_пара()), "")
 
 
 class Відмови(TestCase):
