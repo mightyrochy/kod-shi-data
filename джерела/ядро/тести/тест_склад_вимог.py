@@ -391,12 +391,12 @@ class СкладВимог(TestCase):
         self.assertNotIn("interest_sources_below_floor", {факт["state"] for факт in факти.values()})
         бажання = [н for н, факт in факти.items() if факт["state"] == "her_request"]
         self.assertEqual([факти[н]["quote"] for н in бажання], ["хочу чоботи", "хочу Арію"])
-        колір, = [н for н, факт in факти.items() if факт["state"] == "held" and факт["field"] == "колір"]
-        відповідь = {"text": [{"about": [*про_речі, *бажання], "says": "Я залишила твою блузу й сумку Арія та замінила чоботи."},
-                              {"about": [колір], "says": "Я не змогла підтвердити кольори цих речей."}],
+        self.assertNotIn("held", {факт["state"] for факт in факти.values()}, "невідоме каже код")
+        відповідь = {"text": [{"about": [*про_речі, *бажання], "says": "Я залишила твою блузу й сумку Арія та замінила чоботи."}],
                      "advice": [{"about": [чоботи], "says": f"Приміряй чоботи ({чоботи}) перед виходом."}]}
         with self.assertRaises(StopIteration) as стоп:
             з.send({"текст": json.dumps(відповідь)})
         показ = стоп.exception.value
         self.assertIsNone(показ.збій)
         self.assertEqual({р["ід"] for р in показ.речі}, {її, "штани", "арія", "інші чоботи"})
+        self.assertTrue(any("колір" in р["текст"] for р in показ.речення["unknown"]))

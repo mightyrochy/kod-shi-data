@@ -93,12 +93,16 @@ class ЇїРечіНаКартці(TestCase):
                 self.assertEqual(self._картка(self._образ("ж-1", "ж-2", "ж-3", "ж-4")).докуплене, ())
 
     def test_річ_яку_зняв_день_має_причину_від_коду(self):
-        self._добір(_її("own-1", "sneakers", "shoes"), купівля=None)
+        self._добір(_її("own-1", "sneakers", "shoes"))
         self.assertEqual([з["слот"] for з in self.добір.знято_її], ["взуття"])
         склад = self._картка(образ := self._образ("ж-1", "ж-2", "ж-3", "ж-4"))
         факт, = [ф for ф in self._факти(образ, склад).values() if ф["state"] == "left_out"]
         self.assertEqual((факт["what"], факт["hers"], факт["why"]),
                          ("Моя річ own-1", True, "it is not warm enough for that day"))
+        # про своє вона не просила — картка про невзяте мовчить (#5653)
+        self._добір(_її("own-1", "sneakers", "shoes"), купівля=None)
+        склад = self._картка(образ := self._образ("ж-1", "ж-2", "ж-3", "ж-4"))
+        self.assertNotIn("left_out", {ф["state"] for ф in self._факти(образ, склад).values()})
 
     def _невзяті(self, *іди, поза=()):
         склад = self._картка(self._образ(*іди, поза=поза))
@@ -155,7 +159,7 @@ class ЇїРечіНаКартці(TestCase):
                            if стан not in ("item", "known", "held", "left_out") for н in номери)],
                 "advice": [{"about": [місце["outerwear"]], "says": "Застебни пальто перед виходом."}],
                 "unknown": [{"about": [н], "says": "Цього я не змогла перевірити."} for н in за_станом.get("held", ())],
-                "left_out": [{"about": [за_станом["left_out"][0]], "kinds": ["shoes"], "says": каже}]}, ensure_ascii=False)})
+                "left_out": [{"about": [за_станом["left_out"][0]], "says": каже}]}, ensure_ascii=False)})
         опис, *_ = стоп.exception.value
         self.assertNotIsInstance(опис, Збій, опис)
         self.assertEqual([р["says"] for р in опис.речення["left_out"]], [каже])

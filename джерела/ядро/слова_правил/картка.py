@@ -16,9 +16,9 @@ _ПОЯСНЕННЯ = (ВИБІР, ОПИС, РОЗМОВА)
 
 СЛОВА = (
     Слово("T6-4",
-          "Give each reason in full: which visible feature of the piece does it, what it does, for which fact of her day, words "
-          "or aim, and under what condition if it holds only under one. Name a weak point only with what she can do about it. "
-          "Never cite a rule.",
+          "A reason says what in the piece does it and what that gives her on this day; add a condition only when it holds "
+          "under no other. Say it in short plain sentences, one thought each. Name a weak point only with what she can do "
+          "about it. Never cite a rule.",
           запити=_ПОЯСНЕННЯ),
     Слово("K-SIG-01",
           "Confidence, status, mood, looking costly, fit and staying warm cannot be known, nor fashion past a dated note given "
