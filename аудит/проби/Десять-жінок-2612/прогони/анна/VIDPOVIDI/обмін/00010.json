@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Blouse: relaxed straight cut with a high round neckline and long sleeves, hip length, soft ivory (#F2EBDD), opaque viscose or polyester crepe.\\n\\nSweater: fine-knit V-free crew-neck pullover, regular fit, hip length, warm camel (#B08D63), acrylic-wool blend, worn over the blouse with the collar line kept high.\\n\\nTrousers: straight leg with a comfortable mid rise, full length to the top of the shoe, deep navy (#1F2A44), thick polyester-viscose suiting.\\n\\nCoat: single-breasted straight wool-blend coat with a button-up collar, knee length, charcoal grey (#44464A), wool and polyester mix, worn for the walk and taken off indoors.\\n\\nShoes: closed lace-up derbies with a flat, grippy sole, ankle height, dark brown (#4A3428), faux leather.\\n\\nSocks: warm crew socks, mid-calf, navy (#1F2A44), cotton blend.\\n\\nScarf: medium rectangular wrap, long enough to loop once, muted burgundy (#6E2B3A), soft acrylic.\\n\\nBag: structured tote with room for notebooks, medium size, dark brown (#4A3428), faux leather.\\n\\nThis outfit reads as neat and grown-up, which helps you look like the teacher in front of a 9th-grade class while meeting every one of the headmistress's rules. The coat and scarf keep you warm on your twenty-minute walk, and in the warm classroom you can slip off the sweater and still look finished in the blouse. Navy, ivory and camel mix easily with one another, so these pieces can be re-paired through the whole practice. All of them are easy to find in budget chains or second-hand shops, and you can start with whatever similar items you already own.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"блуза кольору слонової кістки\\\",\\\"details\\\":\\\"вільний прямий крій, високий круглий виріз, довгі рукави, довжина до стегон, непрозорий віскозний або поліестеровий креп\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#f2ebdd\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"теплий кемеловий джемпер\\\",\\\"details\\\":\\\"тонка в'язка, круглий виріз, звичайна посадка, довжина до стегон, суміш акрилу та вовни, поверх блузи\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#b08d63\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-сині прямі штани\\\",\\\"details\\\":\\\"прямий крій, зручна середня посадка, повна довжина до верху взуття, щільна костюмна тканина з поліестеру та віскози\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#1f2a44\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"графітове пряме пальто\\\",\\\"details\\\":\\\"однобортне прямого крою, комір на ґудзиках, довжина до колін, суміш вовни та поліестеру, для дороги, у приміщенні знімається\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#44464a\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-коричневі дербі\\\",\\\"details\\\":\\\"закриті, на шнурівці, пласка нековзна підошва, висота до щиколотки, штучна шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#4a3428\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-сині теплі шкарпетки\\\",\\\"details\\\":\\\"класичні теплі, до середини литки, бавовняна суміш\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#1f2a44\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"приглушений бордовий шарф\\\",\\\"details\\\":\\\"прямокутний, середнього розміру, достатньо довгий для одного обороту, м'який акрил\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#6e2b3a\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-коричнева сумка-тоут\\\",\\\"details\\\":\\\"структурована, середнього розміру, з місцем для зошитів, штучна шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#4a3428\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2404,\"output_tokens\":712},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.113
+ }
+}

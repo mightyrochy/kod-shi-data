@@ -136,11 +136,13 @@ def крамниця(рядок):
     return Крамниця(
         склад=tuple(Волокно(в["part"], в["fiber"], None if в["share"] == НЕВІДОМО else в["share"])
                     for в in факти.get("fiber") or ()),
+        не_волокна=tuple(факти.get("not_fiber") or ()),
         наповнювач=утеплення.get("filling") if isinstance(утеплення, dict) else утеплення,
         підкладка=факти.get("lining"),
         сезон=tuple(факти.get("shop_season") or ()),
         підбор_см=підбор if точний else None,
         підбор_до_см=(факти.get("heel_max_cm") if підбор is None else None) if точний else підбор[1],
         підошва=tuple(підошва["не_певний"]) if isinstance(підошва, dict) else (підошва,) if підошва else (),
+        пара=tuple(факти.get("pair_materials") or ()),
         ден=рядок.get("den"),
         мірки={назва: мірка for назва, мірка in мірки.items() if "value" in мірка})

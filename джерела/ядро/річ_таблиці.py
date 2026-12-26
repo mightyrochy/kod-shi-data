@@ -209,6 +209,11 @@ def лицьові_тканини(склад):
     "водостійкість": ("waterproof", "water_repellent", "not_protected"),
     "підошва": ("leather", "rubber", "polyurethane", "tpr", "eva", "tunit", "neolite", "polymer", "jute"),
 }
+_МАТЕРІАЛИ_ПАРИ = ("leather", "suede", "shearling", "fur", "fur_unnamed", "imitation_leather", "imitation_fur", "wool",
+                   "cotton", "linen", "viscose", "polyester", "polyamide", "synthetic", "textile", "foam_or_rubber", "other")
+# Код `Крамниця.пара` → (частина взуття, матеріал).
+КОД_ПАРИ = {f"{ч} {м}": (ч, м) for ч in ("upper", "lining", "insole") for м in _МАТЕРІАЛИ_ПАРИ}
+КОДИ_КРАМНИЦІ["пара"] = tuple(КОД_ПАРИ)
 
 
 @dataclass(frozen=True)
@@ -216,6 +221,7 @@ class Крамниця:
     """Точні дані крамниці поруч із записом: старші за сходинку моделі, їх вона не вгадує. None чи порожньо — крамниця не
     каже. Чужий вид чи код — ValueError тут, а не мовчання в правилі."""
     склад: tuple = ()  # Волокно, …
+    не_волокна: tuple = ()  # коди: крамниця назвала ними штучну тканину верху («штучний шовк»)
     наповнювач: str | None = None
     підкладка: str | None = None
     сезон: tuple = ()  # коди: крамниця може назвати кілька
@@ -223,6 +229,7 @@ class Крамниця:
     підбор_см: float | None = None  # точна висота; 0 — підбора нема
     підбор_до_см: float | None = None  # лише верхня межа, коли точної нема: «до 4 см», «4–6 см»
     підошва: tuple = ()  # коди: крамниця може назвати кілька матеріалів
+    пара: tuple = ()  # з чого верх, підкладка й устілка взуття: «lining leather»; `textile`, `synthetic` — без назви волокна
     ден: float | None = None
     мірки: dict = field(default_factory=dict)  # назва → {"value": см чи [від, до], "unit": "cm", …}
 
@@ -230,11 +237,13 @@ class Крамниця:
         for поле in ("наповнювач", "підкладка", "водостійкість"):
             if getattr(self, поле) is not None:
                 self._код(поле, getattr(self, поле))
-        for поле in ("сезон", "підошва", "склад"):
+        for поле in ("сезон", "підошва", "пара", "склад", "не_волокна"):
             self._вид(поле, isinstance(getattr(self, поле), tuple))
-        for поле in ("сезон", "підошва"):
+        for поле in ("сезон", "підошва", "пара"):
             for код in getattr(self, поле):
                 self._код(поле, код)
+        for код in self.не_волокна:
+            self._код("волокно", код)
         for волокно in self.склад:
             self._вид("склад", isinstance(волокно, Волокно) and _число(волокно.частка))
             self._код("частина", волокно.частина)
