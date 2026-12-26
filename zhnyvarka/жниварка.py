@@ -92,6 +92,7 @@ import xml.etree.ElementTree as ET
 from urllib.parse import urljoin, urlparse, urlunparse, parse_qs, parse_qsl, urlencode, quote
 from ідентичність_сторінки import ідентифікатор_сторінки, ідентифікатор_запису
 from вибір_кольору import факти_вибору, переліки_кольору
+from вибір_розміру import розміри_вибору, розміри_характеристики
 
 try:
     import requests
@@ -1745,12 +1746,6 @@ _ЧУЖИЙ_КЛАС = re.compile(r"(?<![a-z])(?:related|similar|recommend(?:ed|
 _ЗАГОЛОВКИ = ("h1", "h2", "h3", "h4", "h5")
 
 
-def _не_розмір_числом(текст):
-    """Голе число поза 30–60 — мірка в см чи лічильник, не розмір одягу/взуття; «M», «42», «36.5» лишаються."""
-    м = re.fullmatch(r"(\d{2,3})(?:[.,]5)?", текст)
-    return bool(м) and not 30 <= int(м.group(1)) <= 60
-
-
 def _плитки(вузол):
     """Діти вузла, що повторюють одну будову плитки сусіднього товару: однаковий тег і клас, коротка, з посиланням і ціною.
     Дві і більше такі дитини — вузол є переліком чужих товарів."""
@@ -2166,26 +2161,13 @@ def факти_з_картки(html_текст, url, селектори=None):
             ф["селектор_помилка"] = селектори["склад"]; ел_складу = None
         if ел_складу is not None and _текст(ел_складу, 400):
             ф["характеристики"]["склад"] = _текст(ел_складу, 400); ф["склад_джерело"] = "селектор рецепта"
-    # розміри: контейнери, чиї клас/ім'я/текст мітки кажуть «розмір»
-    розміри, в_наявн = [], []
-    for конт in кор.select('[class*="size"], [class*="rozmir"], [class*="razmer"], [id*="size"], [data-attribute*="size"],'
-                           ' select[name*="size"], select[name*="rozmir"], [class*="variant"], [class*="option"], [class*="sku-props"]'):
-        if re.search(r"gallery|image|photo|slider|swiper", " ".join(конт.get("class") or []), re.I):
-            continue                                          # «gallery-size-large» — розмір кадру, не одягу
-        for ел in конт.find_all(["option", "button", "label", "a", "li", "span", "input", "div"]):
-            текст = (ел.get("value") if ел.name in ("input", "option") and not _текст(ел, 20) else _текст(ел, 20)) or ""
-            текст = текст.strip().upper()
-            if not текст or not _РОЗМІР.match(текст) or len(текст) > 12 or _не_розмір_числом(текст):
-                continue
-            класи = " ".join(ел.get("class") or []) + " " + " ".join(конт.get("class") or []) + " " + str(ел.get("disabled") or "")
-            немає = bool(re.search(r"disabled|out|sold|unavail|нема|немає|відсут|inactive|soldout|not-available", класи, re.I)) \
-                    or ел.has_attr("disabled")
-            if текст not in розміри:
-                розміри.append(текст)
-                if not немає:
-                    в_наявн.append(текст)
+    розміри, в_наявн = розміри_вибору(кор, ф["available"])
+    джерело = "dom"
+    if not розміри:                                       # вибору нема: розмір єдиної речі стоїть рядком характеристик
+        розміри, джерело = розміри_характеристики(ф["характеристики_сирі"]), "характеристика"
+        в_наявн = [] if ф["available"] is False else розміри
     if розміри:
-        ф["розміри"], ф["розміри_в_наявності"], ф["розміри_джерело"] = розміри[:20], в_наявн[:20], "dom"
+        ф["розміри"], ф["розміри_в_наявності"], ф["розміри_джерело"] = розміри[:20], в_наявн[:20], джерело
     # галерея — лише коли JSON-LD/og дали < 2 фото; блоки сусідів вирізаються
     if len(ф["фото"]) < 2:
         for сус in кор.select('[class*="related"], [class*="similar"], [class*="recommend"], [class*="also"], '
