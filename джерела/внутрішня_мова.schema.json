@@ -867,7 +867,18 @@
        "ramie",
        "hemp",
        "polyethylene",
-       "polyurethane"
+       "polyurethane",
+       "down"
+      ]
+     },
+     "minItems": 1
+    },
+    "composition.where": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "any part"
       ]
      },
      "minItems": 1
@@ -7491,6 +7502,14 @@
           "description": "not in this weather untreated: waterproof it beforehand, three times with full drying in between"
          },
          {
+          "const": "shake_off_snow_then_dry_and_brush",
+          "description": "the item may stay: shake dry snow off before it melts, then dry it away from heat and brush the pile"
+         },
+         {
+          "const": "keep_dry_and_dry_at_once",
+          "description": "the item may stay: keep it from getting wet (an umbrella, snow shaken off at once) and dry it away from heat"
+         },
+         {
           "const": "item_suits",
           "description": "the item suits her"
          },
@@ -11689,6 +11708,14 @@
          {
           "const": "pile_on_wet_road",
           "description": "this item has a short pile (suede, nubuck) that a wet or salted road spoils (values: weather_band — the day's weather band code; precipitation — the day's precipitation code; salt — the road is salted)"
+         },
+         {
+          "const": "suede_in_dry_snow",
+          "description": "this item has a short pile (suede, nubuck): dry snow is safe only while it is shaken off before it melts (values: weather_band — the day's weather band code; precipitation — the day's precipitation code; salt — the road is salted)"
+         },
+         {
+          "const": "ruined_when_wet",
+          "description": "by its record this item is ruined when it gets wet, and the day brings rain or snow (values: weather_band — the day's weather band code; precipitation — the day's precipitation code; salt — the road is salted)"
          },
          {
           "const": "wet_protection_unknown",

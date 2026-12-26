@@ -2963,7 +2963,7 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
 
     _КАРАМЕЛЬНЕ = {"colours.family": ["brown"], "colours.lightness": ["medium"], "colours.undertone": ["warm"]}
 
-    def _знайти_пальто(self, каталог=None, запис=None, модель=None, **опис):
+    def _знайти_пальто(self, каталог=None, запис=None, модель=None, день=None, **опис):
         """→ (результат моделі, назви карток, назви найближчих рядком)."""
         from conversation_tools import прийняти_виклик
         from ядро import інструменти_розмови, ситуація
@@ -2972,7 +2972,7 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
         інструмент, вади = прийняти_виклик({"name": "find_item", "args": {"record": {"kind": ["coat"], **(запис or {})}, **опис}})
         self.assertFalse(вади)
         вхід = {"дата": self._ДАТА, "каталог": каталог or self._пальта(), "профіль": {"мірки": self._ТІЛА[0]}}
-        дані, картка, _ = до_кінця(інструменти_розмови._пошук(інструмент["args"], ситуація.порожня(self._ДАТА), вхід), модель)
+        дані, картка, _ = до_кінця(інструменти_розмови._пошук(інструмент["args"], день or ситуація.порожня(self._ДАТА), вхід), модель)
         return (дані, [в["id"].partition("@")[0] for в in картка["варіанти"]],
                 [р["name"] for р in дані.get("closest", ())])
 
@@ -3030,22 +3030,16 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
         self.assertTrue(all("beyond_record" in р["not_stated"] for р in дані["closest"]))
 
     def test_річ_проти_її_відмови_не_пропонується_й_серед_найближчих(self):
-        from dataclasses import replace
-        from unittest.mock import patch
+        from ядро import відмови, ситуація
 
-        from ядро import пул
-
-        справжня = пул.зібрати
-
-        def з_відмовою(*а, **к):
-            добір = справжня(*а, **к)
-            відкинуто = [{"ід": "т1@shop.example", "межа": "її_відмова"},
-                         *(в for в in добір.відкинуто if в["ід"] != "т1@shop.example")]
-            return replace(добір, відкинуто=tuple(відкинуто), речі=tuple(р for р in добір.речі if р["ід"] != "т1@shop.example"))
-
-        with patch.object(пул, "зібрати", side_effect=з_відмовою):
-            *_, найближчі = self._знайти_пальто(запис=self._КАРАМЕЛЬНЕ)
+        без_бежевого = {"речі": [{"colours.family": ["beige"]}]}
+        день = ситуація.скласти(1, {"відмови": відмови.факт(
+            без_бежевого, {ід: "без бежевого" for ід, _, _ in відмови.умови(без_бежевого)})}, self._ДАТА)
+        дані, _, найближчі = self._знайти_пальто(запис=self._КАРАМЕЛЬНЕ, день=день)
         self.assertCountEqual(найближчі, ["т2", "т3", "т4"])
+        self.assertEqual(дані["search"]["left_out_by_her_refusals"], 1)
+        мовчить = {р["name"]: р.get("not_stated") for р in дані["closest"]}
+        self.assertEqual(мовчить, {"т2": None, "т4": None, "т3": ["colours", "her_refusal"]})
 
     def test_пошук_відбирає_за_ціною_картки_а_дорожчі_й_без_ціни_йдуть_окремо(self):
         дані, картки, найближчі = self._знайти_пальто(max_price=3000)

@@ -391,7 +391,7 @@ class ДоповненняПісляРемонту(TestCase):
         self.assertIsInstance(к, Картка)
         self.assertIn("scarf", {р["ід"] for р in к.речі})
         self.assertNotIn(код, {з["код"] for з in к.заяви_картки})
-        self.assertEqual([з["речі"] for з in к.заяви_картки if з["код"] == "pile_on_wet_road"], [["scarf"]])
+        self.assertEqual([з["речі"] for з in к.заяви_картки if з["код"] == "suede_in_dry_snow"], [["scarf"]])
 
     def test_повтор_назви_не_прибирає_образ_перед_вибором(self):
         """Повтор `additions` у ремонті з проходу 03.12 не знімає відповідний образ або підтверджений склад."""
