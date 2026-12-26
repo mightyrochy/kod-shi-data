@@ -152,8 +152,8 @@ class Відповідь(unittest.TestCase):
 
     def test_акцент_далі_від_обличчя_названо(self):
         """Акцент, якому місце не біля обличчя, приходить із цією підставою, і слово на неї зважає (зауваження до #7423)."""
-        ясна = готові.профіль(готові.СВІТЛА, skin_depth="very_light", hair_depth="light", hair_tone="neutral",
-                              eye_family="brown", eye_depth="light", clarity="clear")
+        ясна = готові.профіль(готові.СВІТЛА, {"метал": "золото"}, skin_depth="very_light", hair_depth="light",
+                              hair_tone="neutral", eye_family="brown", eye_depth="light", clarity="clear")
         профіль = {**ясна, "палітра": {"схема": "muted_complementary"}}
         палітри = готові_палітри.для_розмови(профіль, ситуація_м.порожня("2026-12-22"))
         self.assertIn({"code": "palette_accent_away_from_face", "role": "accent"}, [з for п in палітри for з in п["why"]])
