@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Dress: soft empire-line knit dress with the seam just under the bust, a loose A-line skirt that falls freely over the belly, long sleeves and a gentle V-neck, midi length, deep berry (#7A2E4A), lightweight fine merino jersey.\\nSocks: knee-high socks with wide, soft non-binding tops, knee length, dark plum (#4A2438), fine merino blend.\\nCoat: roomy swing coat with a shawl collar and a single large button at the top, easy over the belly, knee length, warm camel (#B58A5A), wool blend; wear it outside and in the car, and take it off indoors.\\nShoes: closed step-in shoes with a rounded toe, firm heel that doesn't fold down, flat and flexible rubber sole with deep grippy tread, no laces or fastenings, ankle-low cut, chocolate brown (#4E342E), soft nubuck; a long-handled shoehorn lets you slip them on without bending.\\nEarrings: small rounded drops, short, soft gold (#C9A45C), gold-plated metal.\\nBag: small soft shoulder bag with an open top, compact, chocolate brown (#4E342E), pebbled leather.\\n\\nThe airy knit skims past your belly without squeezing it, so you can sit comfortably through the celebration in a warm home. The rich berry shade and a touch of gold feel festive and special for his mother's birthday without being too formal for a family gathering. The coat covers you for the cold trip and comes off easily once you're inside. The step-in shoes spare you any fastening, and their gripping soles help on the slippery ground, though it's still worth taking your husband's arm from the door to the car.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"ягідна трикотажна сукня\\\",\\\"details\\\":\\\"м'яка сукня в стилі ампір зі швом під грудьми, вільною спідницею А-силуету, що спадає по животу, довгими рукавами та неглибоким V-вирізом; довжина міді, легкий тонкий джерсі з мериносової вовни\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#7a2e4a\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-сливові гольфи\\\",\\\"details\\\":\\\"гольфи до коліна з широкими м'якими резинками, що не стискають; суміш тонкої мериносової вовни\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#4a2438\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"кемелове пальто-трапеція\\\",\\\"details\\\":\\\"просторе пальто розкльошеного крою з шалевим коміром і одним великим ґудзиком угорі, вільне на животі, довжина до коліна, вовняна суміш; носити надворі та в машині, у приміщенні знімати\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#b58a5a\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"шоколадні нубукові туфлі\\\",\\\"details\\\":\\\"закриті туфлі без шнурків і застібок із заокругленим носком, твердим задником, що не заминається, пласкою гнучкою гумовою підошвою з глибоким рельєфним протектором; низький виріз по щиколотку, м'який нубук\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#4e342e\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"золотисті сережки-краплі\\\",\\\"details\\\":\\\"маленькі заокруглені короткі краплі м'якого золотого кольору, метал із позолотою\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#c9a45c\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"шоколадна сумка на плече\\\",\\\"details\\\":\\\"маленька м'яка компактна сумка на плече з відкритим верхом, зерниста шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#4e342e\\\",\\\"worn\\\":\\\"true\\\"}]}\"}],\"usage\":{\"input_tokens\":2349,\"output_tokens\":673},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.9
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Dress: empire-line, loose from just under the bust, soft V-neck, long sleeves, midi length ending at mid-calf, dusty plum (#7D4F63), fine stretch viscose-wool knit\\n\\nSocks: knee-high, with wide, soft, non-binding tops, deep cocoa (#4E3B35), merino blend\\n\\nCoat: roomy A-line, soft shoulders, no belt, below the knee, warm oatmeal (#B9A58C), wool blend\\n\\nShoes: slip-on ankle boots with a wide elasticated opening, a firm heel counter, a flat, deeply treaded non-slip rubber sole and a warm lining, dark chocolate (#43302A), water-resistant suede\\n\\nEarrings: small rounded drops, soft gold (#C6A46A), brushed gold-tone metal\\n\\nBag: small soft shoulder bag with an open top, cocoa brown (#5A443A), grained leather\\n\\nThe dress skims over your belly without pressing on it, and its soft knit is comfortable for sitting through a family celebration in a warm home. The plum looks festive for his mother's birthday and sits gently with your skin, hair and eyes. The boots go on without any fastening (a long-handled shoehorn saves you bending), and their treaded soles help on ice, though it's still worth taking your husband's arm. The coat keeps you warm between home and car and comes off easily when you arrive.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"сукня сливового кольору з м’яким V-вирізом\\\",\\\"details\\\":\\\"ампірний силует, вільна від лінії під грудьми, м’який V-виріз, довгі рукави, довжина міді до середини литки, тонкий еластичний трикотаж із віскози та вовни\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#7D4F63\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"гольфи кольору темного какао\\\",\\\"details\\\":\\\"до коліна, з широкими м’якими верхами, що не тиснуть, суміш із мериносовою вовною\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#4E3B35\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"пальто теплого вівсяного кольору\\\",\\\"details\\\":\\\"вільний А-силует, м’яка лінія плечей, без пояса, нижче коліна, суміш із вовною\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#B9A58C\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-шоколадні замшеві черевики\\\",\\\"details\\\":\\\"без застібок, із широким еластичним отвором, міцним задником, пласкою нековзною гумовою підошвою з глибоким протектором і теплою підкладкою, водовідштовхувальна замша\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#43302A\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"сережки-краплі кольору м’якого золота\\\",\\\"details\\\":\\\"невеликі округлі краплі, матований метал золотистого тону\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C6A46A\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"сумка на плече кольору какао\\\",\\\"details\\\":\\\"невелика м’яка, з відкритим верхом, зерниста шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#5A443A\\\",\\\"worn\\\":\\\"true\\\"}]}\"}],\"usage\":{\"input_tokens\":2270,\"output_tokens\":585},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.45
+ }
+}
