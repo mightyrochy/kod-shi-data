@@ -29,6 +29,8 @@ class ДресКод(unittest.TestCase):
                 ("cocktail", "above knee / knee", (ТАК, None)), ("cocktail", "floor", (ТАК, None)),
                 ("black_tie", "knee", КОРОТКА), ("black_tie", "widest calf", (ТАК, None)),
                 ("white_tie", "widest calf", КОРОТКА), ("white_tie", "floor", (ТАК, None)),
+                ("white_tie", "ankle", КОРОТКА), ("white_tie", "ankle / floor", (ТАК, None)),
+                ("black_tie", "ankle", (ТАК, None)),
                 ("cocktail", "?", None), ("smart_casual", "mid-thigh", None), (None, "mid-thigh", None)):
             with self.subTest(код=код, край=край):
                 self.assertEqual(_вирок(f"{СУКНЯ}hem {край}", код), очікувано)
