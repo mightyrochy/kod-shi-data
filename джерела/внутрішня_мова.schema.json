@@ -12001,7 +12001,7 @@
           "description": "the record says nothing of this item's weather — no shop season, warmth or thickness — so whether it suits the day's weather band is unknown (values: weather_band — the day's weather band code)"
          },
          {
-          "const": "not_in_his_dress_code",
+          "const": "outside_written_dress_code_row",
           "description": "this item does not belong to the dress code written on his invitation or kept at his work (values: dress_code — the code; none for the office)"
          },
          {
@@ -12109,7 +12109,7 @@
           "description": "a bomber, a denim jacket or a biker jacket is worn over a blazer; a coat goes over it"
          },
          {
-          "const": "blazer_shows_below_his_outer_layer",
+          "const": "blazer_not_covered_by_outer_layer",
           "description": "the blazer shows below the outer layer worn over it (values: edge — hem or sleeve); his coat or jacket covers the blazer completely"
          },
          {
@@ -12129,15 +12129,15 @@
           "description": "a plain collarless top and trousers stand alone on a day that is not warm; an open overshirt, a jacket or a light sweater completes them"
          },
          {
-          "const": "item_near_his_face_opposite_eye_side",
+          "const": "item_near_face_off_eye_side_hint",
           "description": "a coloured item near his face is on the yellow-blue side opposite to his eye colour. This was tested on women's faces only, so treat it as a hint (values: eyes — the side of his eyes)"
          },
          {
-          "const": "his_legs_bare_in_cold",
+          "const": "legs_need_long_warm_socks",
           "description": "his legs are bare between the lower garment and the shoes on a day that needs outerwear; long trousers or high warm socks cover them"
          },
          {
-          "const": "trousers_only_layer_on_his_legs_in_frost",
+          "const": "no_thermal_layer_under_trousers_in_frost",
           "description": "trousers are the only layer on his legs in frost; a thermal base layer and long thick socks under them keep him warm, most of all on a long walk"
          }
         ]

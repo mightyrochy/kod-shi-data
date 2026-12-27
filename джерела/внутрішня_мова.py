@@ -4160,8 +4160,8 @@ if _спільні:
                        "thickness — so whether it suits the day's weather band is unknown (values: weather_band — the "
                        "day's weather band code)",
     # K-KOH-05, K-MEN-10 — складник, якого чоловічий письмовий дрес-код не має (`правила_речі/дрес_код.py`).
-    "not_in_his_dress_code": "this item does not belong to the dress code written on his invitation or kept at his "
-                             "work (values: dress_code — the code; none for the office)",
+    "outside_written_dress_code_row": "this item does not belong to the dress code written on his invitation or kept "
+                                      "at his work (values: dress_code — the code; none for the office)",
     # Чоловічі м'які осі добору (`правила_речі/чоловічі.py`, `постать_і_силует.py`, `верхній_одяг.py`).
     "jacket_ends_on_belly": "the jacket ends at the waist or pulls in there, so its edge lies on the belly he wants "
                             "to give less emphasis",
@@ -4206,8 +4206,8 @@ if _спільні:
                                     "continue the leg",
     "casual_jacket_over_blazer": "a bomber, a denim jacket or a biker jacket is worn over a blazer; a coat goes over "
                                  "it",
-    "blazer_shows_below_his_outer_layer": "the blazer shows below the outer layer worn over it (values: edge — hem or "
-                                          "sleeve); his coat or jacket covers the blazer completely",
+    "blazer_not_covered_by_outer_layer": "the blazer shows below the outer layer worn over it (values: edge — hem or "
+                                         "sleeve); his coat or jacket covers the blazer completely",
     "outer_layers_end_level": "the open outer layer ends level with the layer under it, which looks accidental; one of "
                               "them ends clearly longer (values: level — where both hems fall)",
     "outfit_two_saturated_items": "two items in view have saturated colours, and he chose no palette of his own; one "
@@ -4216,12 +4216,12 @@ if _спільні:
                                     "is the usual choice (values: count)",
     "outfit_plain_top_without_layer": "a plain collarless top and trousers stand alone on a day that is not warm; an "
                                       "open overshirt, a jacket or a light sweater completes them",
-    "item_near_his_face_opposite_eye_side": "a coloured item near his face is on the yellow-blue side opposite to his "
-                                            "eye colour. This was tested on women's faces only, so treat it as a hint "
-                                            "(values: eyes — the side of his eyes)",
-    "his_legs_bare_in_cold": "his legs are bare between the lower garment and the shoes on a day that needs "
-                             "outerwear; long trousers or high warm socks cover them",
-    "trousers_only_layer_on_his_legs_in_frost": "trousers are the only layer on his legs in frost; a thermal base "
+    "item_near_face_off_eye_side_hint": "a coloured item near his face is on the yellow-blue side opposite to his "
+                                        "eye colour. This was tested on women's faces only, so treat it as a hint "
+                                        "(values: eyes — the side of his eyes)",
+    "legs_need_long_warm_socks": "his legs are bare between the lower garment and the shoes on a day that needs "
+                                 "outerwear; long trousers or high warm socks cover them",
+    "no_thermal_layer_under_trousers_in_frost": "trousers are the only layer on his legs in frost; a thermal base "
                                                 "layer and long thick socks under them keep him warm, most of all on "
                                                 "a long walk",
 })

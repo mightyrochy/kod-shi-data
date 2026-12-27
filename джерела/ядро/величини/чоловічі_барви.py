@@ -19,7 +19,7 @@ from .третя_річ import інтерес_речі
 ДВІ_ЯСКРАВІ = "outfit_two_saturated_items"
 ТРИ_РИСУНКИ = "outfit_three_patterned_items"
 БЕЗ_ШАРУ = "outfit_plain_top_without_layer"
-ПРОТИ_ОЧЕЙ = "item_near_his_face_opposite_eye_side"
+ПРОТИ_ОЧЕЙ = "item_near_face_off_eye_side_hint"
 ПРАВИЛА = {ДВІ_ЯСКРАВІ: "K-COL-02", ТРИ_РИСУНКИ: "K-COL-10", БЕЗ_ШАРУ: "K-CRA-01", ПРОТИ_ОЧЕЙ: "R-COL-16"}
 КОМУ = dict.fromkeys(ПРАВИЛА, ЧОЛОВІК)
 ПІДКАЗКИ = frozenset(ПРАВИЛА)

@@ -116,7 +116,7 @@ class Осі(TestCase):
                 self.assertEqual(_вісь(код, запис, день), причина)
 
     def test_письмовий_код(self):
-        ні = "not_in_his_dress_code"
+        ні = "outside_written_dress_code_row"
         self._пари("K-KOH-05", _день(письмовий_код="cocktail"),
                    ("place bottom | kind jeans", ні), ("place bottom | kind trousers", None),
                    ("place top | kind t-shirt", ні), ("place top | kind shirt", None), ("place top | kind polo shirt", None),
@@ -130,8 +130,8 @@ class Осі(TestCase):
 
     def test_ділова_норма(self):
         self._пари("K-KOH-05", _день(подія="work"), ("place shoes | kind sneakers", None),
-                   ("place top | kind tank top", "not_in_his_dress_code"),
-                   ("place shoes | kind slides", "not_in_his_dress_code"))
+                   ("place top | kind tank top", "outside_written_dress_code_row"),
+                   ("place shoes | kind slides", "outside_written_dress_code_row"))
 
     def test_біла_сорочка_на_прощання(self):
         біла = "place top | kind shirt\nc base, main, white, white, very light, greyish: біла"
@@ -213,7 +213,7 @@ class Величини(TestCase):
         self.assertNotIn(код, _коди(день, *рядки, **вдягнено))
 
     def test_піджак_під_курткою(self):
-        код, довгий = "blazer_shows_below_his_outer_layer", _ПІДЖАК.replace("widest hips", "mid-thigh")
+        код, довгий = "blazer_not_covered_by_outer_layer", _ПІДЖАК.replace("widest hips", "mid-thigh")
         коротка = "place outer layer | kind jacket | hem hip bones | sleeve wrist"
         self._є(код, _день(смуга_погоди="cool"), _СОРОЧКА, _ШТАНИ, довгий, коротка)
         self._нема(код, _день(смуга_погоди="cool"), _СОРОЧКА, _ШТАНИ, довгий, коротка.replace("jacket", "coat")
@@ -228,7 +228,7 @@ class Величини(TestCase):
         бомбер = "place outer layer | kind bomber | hem hip bones"
         коди = _коди(_день(смуга_погоди="cool"), _СОРОЧКА, _ШТАНИ, _ПІДЖАК, бомбер)
         self.assertIn("casual_jacket_over_blazer", коди)
-        self.assertNotIn("blazer_shows_below_his_outer_layer", коди, "про одну пару — одна заява")
+        self.assertNotIn("blazer_not_covered_by_outer_layer", коди, "про одну пару — одна заява")
         self._нема("casual_jacket_over_blazer", _день(), _СОРОЧКА, _ШТАНИ, _ПІДЖАК, бомбер.replace("bomber", "coat"))
 
     def test_краї_верхніх_шарів_врівень(self):
@@ -304,11 +304,11 @@ class Величини(TestCase):
 
     def test_ноги_без_колготок(self):
         д = _день(смуга_погоди="cold")
-        self._є("his_legs_bare_in_cold", д, _СОРОЧКА, "place bottom | kind shorts | hem above knee",
+        self._є("legs_need_long_warm_socks", д, _СОРОЧКА, "place bottom | kind shorts | hem above knee",
                 "place shoes | kind oxfords | shoe top ends at foot")
         self.assertNotIn("legs_without_own_layer", _коди(д, _СОРОЧКА, "place bottom | kind shorts | hem above knee",
                                                        "place shoes | kind oxfords | shoe top ends at foot"))
-        for код in ("his_legs_bare_in_cold", "trousers_only_layer_on_his_legs_in_frost"):
+        for код in ("legs_need_long_warm_socks", "no_thermal_layer_under_trousers_in_frost"):
             self.assertNotIn("колгот", величини.СЛОВА[код]["дія"])
 
     def test_яскраве_й_рисунки(self):

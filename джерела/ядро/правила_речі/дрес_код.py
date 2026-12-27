@@ -134,7 +134,7 @@ def _дрес_код_чоловіка(річ, д):
     факти = д.частини.get("дрес_код") or {}
     код = факти.get("код") or (_ОФІС if факти.get("діловий") else None)
     if any(код in коди and певна_вада(річ, д, місця, умови) for коди, місця, умови in НЕ_З_КОДУ):
-        return НЕ, "not_in_his_dress_code", {} if код == _ОФІС else {"dress_code": код}
+        return НЕ, "outside_written_dress_code_row", {} if код == _ОФІС else {"dress_code": код}
     return None
 
 

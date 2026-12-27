@@ -4,8 +4,8 @@
 from ..стать import ЧОЛОВІК
 from . import ноги, тепло
 
-ВІДКРИТІ = "his_legs_bare_in_cold"
-САМІ_ШТАНИ = "trousers_only_layer_on_his_legs_in_frost"
+ВІДКРИТІ = "legs_need_long_warm_socks"
+САМІ_ШТАНИ = "no_thermal_layer_under_trousers_in_frost"
 ПРАВИЛА = {ВІДКРИТІ: "K-WEA-07", САМІ_ШТАНИ: "K-WEA-07"}
 КОМУ = dict.fromkeys(ПРАВИЛА, ЧОЛОВІК)
 З_РЕМОНТОМ = frozenset((ВІДКРИТІ,))

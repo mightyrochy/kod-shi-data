@@ -16,7 +16,7 @@ from ..стать import ЧОЛОВІК
 from . import краї_шарів
 
 КОРОТКА_НА_ПІДЖАКУ = "casual_jacket_over_blazer"
-ВИЗИРАЄ = "blazer_shows_below_his_outer_layer"
+ВИЗИРАЄ = "blazer_not_covered_by_outer_layer"
 ВРІВЕНЬ = "outer_layers_end_level"
 ПРАВИЛА = {КОРОТКА_НА_ПІДЖАКУ: "K-MEN-20", ВИЗИРАЄ: "K-OUT-05", ВРІВЕНЬ: "K-OUT-03"}
 КОМУ = dict.fromkeys(ПРАВИЛА, ЧОЛОВІК)
