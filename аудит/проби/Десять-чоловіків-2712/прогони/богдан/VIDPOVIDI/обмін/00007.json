@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"his_day_in_words\": \"He needs something to wear for freezing weather. He will be outdoors all day. He will be standing. He will be selling honey at a fair. It will be minus seventeen degrees. It will be windy. He will be there from eight in the morning until six in the evening. He is going there by minibus.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": {\"value\": [{\"warms\": [\"well\", \"strongly\"]}], \"source\": \"his_words\"}, \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"derived\"}, \"role\": {\"value\": \"worker\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"deep_frost\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"stand\", \"source\": \"his_words\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": {\"value\": 10, \"source\": \"derived\"}, \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"daylight\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"below -8 C\", \"stages\": [{\"place\": \"unknown\", \"outdoors\": true, \"part_of_day\": \"day\", \"source\": \"his_words\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"everyday\"}], \"unknown\": [\"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Thermal top: close-fitting crew-neck with long sleeves, hip length, charcoal (#36454F), heavyweight merino wool\\nThermal long johns: close-fitting with a flat waistband, ankle length, black (#1C1C1C), heavyweight merino wool\\nSweater: regular-fit turtleneck with ribbed cuffs, below the waist, oatmeal (#CDBFA3), thick wool\\nInsulated trousers: straight, roomy cut with a high back rise and wind cuffs, full length over the boot tops, dark brown (#4A3728), windproof nylon shell with synthetic insulation and fleece lining\\nParka: relaxed cut with an insulated hood, two-way zip, storm flap and deep fleece-lined pockets, mid-thigh length, deep olive (#4B5320), windproof water-resistant shell with down fill\\nWinter boots: round roomy toe, lace-up with a thick lugged sole and removable felt liners, mid-calf height, dark brown (#3B2A1E), waterproof leather and rubber\\nSocks: cushioned boot socks worn as a single thick pair, mid-calf length, gray (#7A7A7A), wool blend\\nHat: snug trapper style with ear flaps and a chin strap, covering the ears and forehead, dark brown (#4A3728), wool shell with fleece lining\\nNeck gaiter: close tube that pulls up over the nose, long enough to tuck into the collar, mustard (#C8952E), merino wool\\nFingerless gloves: snug with a fold-back mitten flap, long ribbed cuffs over the wrists, charcoal (#36454F), wool with fleece lining\\nOver-mittens: roomy pull-on with a wrist cord, long gauntlet cuffs, black (#1C1C1C), windproof nylon with synthetic insulation\\nApron: sturdy bib style with deep front pockets, sized to fit over the parka, knee length, honey amber (#B7791F), cotton canvas\\n\\nThis outfit is built for a long, windy day of standing in hard frost, with wool next to the skin, a thick middle layer and windproof insulation outside. The roomy boots with felt liners and the long parka protect the places that chill first when you aren't moving much, so bring a thick foam mat or piece of cardboard to stand on and a spare pair of socks and mitts. The fold-back gloves free your fingers for jars and money, and the mittens go straight over them between customers. Olive, brown and oatmeal with mustard and amber accents suit a honey stall and make you look like its natural host.\"}],\"usage\":{\"input_tokens\":2208,\"output_tokens\":1154},\"stop_reason\":\"end_turn\"}",
+  "секунд": 10.252
+ }
+}
