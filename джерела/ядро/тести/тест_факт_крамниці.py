@@ -63,6 +63,17 @@ class ФактКрамниці(TestCase):
         self.assertEqual(чоботи["shop_season"], ["winter"])
         self.assertNotIn("shop_season", пальто)
 
+    def test_сезон_читається_всіма_формами_слова(self):
+        """У чоловічих крамницях «Осінні» губилось, і осінні челсі радили в мороз без застереження (#7528, вада 8)."""
+        from параметри_крамниці import факти
+        демі, обидва = ["spring_autumn"], ["spring_autumn", "winter"]
+        for слово, коди in (("Осінні", демі), ("Демі", демі), ("Демісезонні", демі), ("Весна, осінь,", демі), ("Зимові", ["winter"]),
+                            ("зима.", ["winter"]), ("Літні", ["summer"]), ("Осінь — зима", обидва), ("осінь/зима.", обидва),
+                            ("Осiнь / Лiто / Весна", ["summer", "spring_autumn"]), ("Весна–літо", ["summer", "spring_autumn"]),
+                            ("осінь-зима 2026/27", None), ("Fall/Winter 25-26", None), ("зима, до -20 градусів.", None)):
+            with self.subTest(слово):
+                self.assertEqual(факти({"~сезон": слово}, "взуття").get("shop_season", {}).get("значення"), коди)
+
     def test_сказане_без_утеплювача_доходить_до_правила_тепла(self):
         self.assertIs(придатність.утеплена(self._річ("пальто", "place outer layer | kind coat | warms ?")), False)
 
