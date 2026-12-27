@@ -1,0 +1,46 @@
+"""Примірка й читання портрета про чоловіка (#7493, крок 8): той самий запит, його займенник, борода на місці."""
+import json
+import re
+from unittest import TestCase
+
+import міст_вхід
+import приміряння
+
+_ЖІНОЧЕ = re.compile(r"(?<![A-Za-z])(she|her|hers|herself|wom[ae]n)(?![A-Za-z])", re.IGNORECASE)
+_ВХІД = {"з_фото": [{"назва": "піджак", "власна": True}], "без_фото": [{"назва": "туфлі"}], "як_носити": ["не застібай"],
+         "обличчя": True, "повтор": True}
+
+
+def _примірка(**ще):
+    return json.loads(приміряння.приміряння({**_ВХІД, **ще}))["промпт"]
+
+
+class Примірка(TestCase):
+    def test_без_статі_запит_жінки(self):
+        self.assertEqual(_примірка(), _примірка(sex="woman"))
+        self.assertIn("Photo 1 is a woman", _примірка())
+        self.assertNotIn("beard", _примірка())
+
+    def test_запит_чоловіка_каже_про_нього_і_лишає_бороду(self):
+        for макіяж in (None, {"рівень": "нюд"}):
+            запит = json.loads(_примірка(sex="man", макіяж=макіяж))
+            self.assertEqual(запит["task"]["role"], "Photo 1 is a man. Dress him in the outfit below.")
+            self.assertIn("beard", запит["task"]["rules"][0])
+            self.assertIsNone(_ЖІНОЧЕ.search(json.dumps(запит, ensure_ascii=False)))
+            self.assertEqual(запит["item_photos"][0]["his"], True)
+            self.assertEqual(запит["how_to_wear"], ["не застібай"])
+
+
+class Портрет(TestCase):
+    def test_жінці_промпт_той_самий(self):
+        промпти = міст_вхід.промпти_кольору()
+        self.assertEqual(промпти["woman"], міст_вхід.промпт_кольору())
+        self.assertNotIn("beard", промпти["woman"])
+
+    def test_чоловікові_волосся_голеної_голови_це_борода(self):
+        промпт = міст_вхід.промпти_кольору()["man"]
+        self.assertIsNone(_ЖІНОЧЕ.search(промпт))
+        self.assertIn("on a shaved or bald head it is the beard", промпт)
+        жінка, чоловік = (json.loads(т)["task"]["answer_schema"] for т in (міст_вхід.промпт_кольору(), промпт))
+        self.assertEqual(list(жінка), list(чоловік))   # реєстр читає ті самі поля
+        self.assertEqual(жінка["hair_depth"], чоловік["hair_depth"])
