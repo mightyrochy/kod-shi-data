@@ -6460,6 +6460,7 @@ async function звіритиРедакціюВидалення(){
       {
         const зКаталогу = w.MirrorIndex.get;
         w.MirrorIndex.get = async ід => { const р = каталогШ.find(р => р.id === ід); return р && {id: р.id, name: р.назва, price: р.ціна, url: р.url}; };
+        w.eval("ЧАТ_П").at(-1).інструмент.без_розміру = {[рШ.решта[0]]: "42"};   // решта прийшла з ядра з позначкою: її розмір розпродано
         await w.MirrorRoom.openScreen("rack-found");
         const екран = () => $("rack-found"), плитокШ = () => екран().querySelectorAll(".rack-tile").length, було = плитокШ();
         const кроки = [];
@@ -6475,6 +6476,9 @@ async function звіритиРедакціюВидалення(){
              && екран().querySelectorAll("strong").length === номериШ.length, [було, кроки]);
         тест("річ крамниці на екрані знайденого підписано крамницею, а не «Своя річ»",
              [...екран().querySelectorAll(".rack-tile > small")].slice(0, було).every(п => п.textContent === "fixture"), екран().textContent.slice(0, 200));
+        тест("«Ще речі»: на плитці решти, де її розмір розпродано, про це написано, і лише на ній",
+             [...екран().querySelectorAll(".rack-tile")].filter(п => /42/.test(п.textContent) && /нема/.test(п.textContent)).map(п => п.dataset.value).join() === рШ.решта[0],
+             [рШ.решта[0], ...екран().querySelectorAll(".rack-tile")].slice(-33).map(п => п.outerHTML || п).slice(0, 3));
         /* екран уже відкритий давнішим пошуком: дотик під новою відповіддю показує його від початку, без шухляди поверх */
         $("mirror-work").scrollTop = 500;
         w.Rack.showFound(w.eval("ЧАТ_П").at(-1).інструмент);
