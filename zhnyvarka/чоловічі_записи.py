@@ -22,6 +22,7 @@ import sys
 import xml.etree.ElementTree as ET
 from urllib.parse import urlparse
 
+import жниварка
 import кадри_маніфест
 import складальник as с
 
@@ -44,7 +45,7 @@ def xml(шлях=ЗАПИСИ):
 
 def справжня(к):
     """Картка речі, яку продають: ціна, фото і розміри чи відома наявність."""
-    return bool(к.get("ціна") and к.get("фото") and (к.get("розміри") or к.get("наявність") not in (None, "невідомо")))
+    return bool(к.get("ціна") and к.get("фото") and (к.get("розміри") or жниварка.наявність_речі(к) != "невідомо"))
 
 
 def додати(картки, шлях=ЗАПИСИ, основний=с.ЗАПИСИ, секунд_на_кадри=0):
