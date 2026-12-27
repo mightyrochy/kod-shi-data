@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from ядро import під_день, слова_правил  # noqa: E402
 from ядро.поняття import Факт  # noqa: E402
 from ядро.річ_таблиці import Крамниця  # noqa: E402
+from ядро.стать import ЧОЛОВІК  # noqa: E402
 from ядро.тести.записи_проб import день_прохання, річ_запису  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
 
@@ -34,6 +35,51 @@ def _коди(день, *речі, вид="складання"):
 СУКНЯ = _річ("place dress | kind dress | hem knee")
 ПОВНІ_ШТАНИ = _річ("place bottom | kind trousers | hem floor")
 КОРОТКІ_ШТАНИ = _річ("place bottom | kind trousers | hem widest calf")
+
+
+class СловаЙогоВзуття(unittest.TestCase):
+    """Чоловікові — шкарпетки, штанина й строгість пари; колготки — лише коли їх назвав він сам (K-MEN-72)."""
+    ДО_КОСТЮМА = _річ("place bottom | kind trousers | material wool suiting; where outside")
+    ДЖИНСИ = _річ("place bottom | kind jeans")
+    МАСИВНІ = _річ("place shoes | kind sneakers | shoe sole thickness thick")
+    ТОНКІ = _річ("place shoes | kind sneakers | shoe sole thickness thin")
+    ШОРТИ = _річ("place bottom | kind shorts | hem mid-thigh")
+
+    def _він(self, **сказала):
+        return replace(_день(**сказала), стать=ЧОЛОВІК)
+
+    def test_колготки_лише_з_його_слова(self):
+        холод = self._він(смуга_погоди="cool")
+        self.assertFalse({"K-HOS-01", "K-HOS-02"} & _коди(холод, self.ШОРТИ, КОРОТКІ_ШТАНИ))
+        self.assertIn("K-HOS-01", _коди(день_прохання(холод, kind=("tights",)), self.ШОРТИ))
+
+    def test_шкарпетки_під_штани_до_костюма(self):
+        прохолода, спека = self._він(смуга_погоди="cool"), self._він(смуга_погоди="hot")
+        for день, низ, є in ((прохолода, self.ДО_КОСТЮМА, True), (_день(смуга_погоди="cool"), self.ДО_КОСТЮМА, False),
+                             (прохолода, self.ДЖИНСИ, False), (спека, self.ДО_КОСТЮМА, False)):
+            with self.subTest(низ=низ.ід, погода=день.погода):
+                self.assertEqual("K-MEN-61" in _коди(день, низ, вид="опис"), є)
+
+    def test_масивні_кросівки_й_класичні_штани(self):
+        день = self._він(смуга_погоди="mild")
+        for вид in ("ремонт", "вибір"):
+            self.assertIn("K-MEN-48", _коди(день, self.МАСИВНІ, self.ДО_КОСТЮМА, вид=вид))
+            for речі in ((self.МАСИВНІ, self.ДЖИНСИ), (self.ТОНКІ, self.ДО_КОСТЮМА)):
+                self.assertNotIn("K-MEN-48", _коди(день, *речі, вид=вид))
+
+    def test_строгість_пари_в_діловий_день(self):
+        робота = {"подія": "work", "смуга_погоди": "mild"}
+        self.assertIn("K-MEN-12", _коди(self._він(**робота), ЛОФЕРИ))
+        self.assertNotIn("K-MEN-12", _коди(_день(**робота), ЛОФЕРИ))
+        мороз = self._він(**{**робота, "смуга_погоди": "frost"})
+        self.assertNotIn("K-MEN-12", _коди(мороз, ЛОФЕРИ), "у мороз пару вибирає тепло")
+        self.assertNotIn("K-MEN-12", _коди(self._він(подія="walk", смуга_погоди="mild"), ЛОФЕРИ))
+
+    def test_штанина_на_взутті_своя_для_кожного(self):
+        слова = [next(п["rule"] for п in слова_правил.для("складання", день, (ЛОФЕРИ, ПОВНІ_ШТАНИ)) if п["id"] == "т10 §II.2")
+                 for день in (_день(), self._він())]
+        self.assertTrue(слова[1].startswith("His trousers"))
+        self.assertFalse(слова[0].startswith("His"))
 
 
 class СловаВзуття(unittest.TestCase):
