@@ -64,6 +64,20 @@ class ПошукКольором(unittest.TestCase):
             self.assertEqual(П.рядок_речі(читати(річ("т", *кольори)).запис)["colours.family"], назви)
 
 
+class СкладІзЧастками(unittest.TestCase):
+    def test_рядок_речі_каже_частки_крамниці_за_частинами(self):
+        """#7485, випадок 5: «частка вовни невідома», а крамниця пише 55 %."""
+        пальто = _рядок("пальто", "верхній_шар", "place outer layer | kind coat")
+        пальто["запис"]["крамниця"] = {"склад": [["shell", "wool", 55], ["shell", "polyester", 40], ["shell", "acrylic", 5],
+                                                 ["lining", "viscose", None]], "наповнювач": "synthetic"}
+        запис = читати(пальто).запис
+        склад = ["55% wool, 40% polyester, 5% acrylic", "lining: viscose", "filling synthetic"]
+        for названо in ((), ("composition",)):
+            self.assertEqual(П.рядок_речі(запис, названо)["composition"], склад)
+        self.assertEqual(інструменти_розмови._із_чого(читати(пальто))["shop_fibres"], ["55% wool", "40% polyester", "5% acrylic"])
+        self.assertNotIn("composition", П.рядок_речі(читати(_рядок("м", "верхній_шар", "place outer layer | kind coat")).запис))
+
+
 class ПошукЗвичноюНазвою(unittest.TestCase):
     """«Бежеве» — і кемел, який запис кладе в родину коричневих, і кремове з родини білих; чисто-біле й шоколадне — ні."""
 
