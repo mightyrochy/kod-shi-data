@@ -1208,5 +1208,14 @@ class ПередКомітом(unittest.TestCase):
             зведення.перевірити([річ], складальник.скласти(ШАПКА, [річ])[:-9])
 
 
+class НаявністьЗаРозміром(unittest.TestCase):
+    """Які розміри є зараз, чи є річ і на який зріст пошито розмір."""
+
+    def test_клас_розпроданого_через_дефіс(self):
+        ф = факти('<div><span>Розмір</span><div><a href="/s" class="set-item-size"><label>S</label></a>'
+                  '<a href="javascript:void(0);" class="set-item-size out-stock"><label>M</label></a></div></div>')
+        self.assertEqual((ф["розміри"], ф["розміри_в_наявності"]), (["S", "M"], ["S"]))
+
+
 if __name__ == "__main__":
     unittest.main()

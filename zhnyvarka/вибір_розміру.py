@@ -29,7 +29,7 @@ from urllib.parse import unquote, urlsplit
 МАКЕТ = re.compile(r"\S*-position-\S*|\S*(?<![a-z])(?:no|without|with|has)[-_]sidebar\S*|\S*product(?:-page)?__sidebar(?![\w-])"
                    r"|elementor-widget(?![a-z])", re.I)
 НЕМА_КЛАС = re.compile(r"(?:^|[\s_-])(?:disabled|unavailable|not-?available|stock-?out|out-?of-?stock(?![-_]?low)|no-?stock|sold-?out|soldout|"
-                       r"outofstock|missing|absent)(?:$|[\s_-])", re.I)
+                       r"out[-_]stock|outofstock|missing|absent)(?:$|[\s_-])", re.I)
 НЕМА_СЛОВО = re.compile(r"нема|нет в наличии|out of stock|sold out|відсутн|повідомити", re.I)
 ІНШИЙ_ПІДПИС = re.compile(r"\W*(?:зріст|ріст|рост|height)\s*[:*]?\s*", re.I)   # підпис іншої мірки: кнопки під ним — не розміри
 ЛІТЕРИ = r"(?:\d{1,2}\s?)?X{0,5}[SLМСM]"
