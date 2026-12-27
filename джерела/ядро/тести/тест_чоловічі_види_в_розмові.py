@@ -3,8 +3,9 @@
 import json
 import unittest
 
+import мовний_шар
 from читання_запису import прочитати
-from ядро import договір_розмови, питання_речі, пошук_покупки, ситуація, слова_умов, умови_речі, читач
+from ядро import договір_розмови, питання_речі, пошук_покупки, протокол, ситуація, слова_умов, умови_речі, читач
 from ядро.збережений_день import _чинний
 from ядро.стать import ЖІНКА, ЧОЛОВІК
 from ядро.умови_речі import Збіг, звірити, порушує
@@ -76,6 +77,30 @@ class ЙогоСлова(unittest.TestCase):
 
     def test_збережений_день_із_його_словами_чинний(self):
         self.assertTrue(_чинний({"kind": ["dinner jacket"], "shirt cuff": ["for cufflinks"]}))
+
+
+class Коментар(unittest.TestCase):
+    """Коментар до картки перекладає міст, а вимоги з нього записує ядро — обидва його словами."""
+    СЛОВА = "без дербі"
+    ВИМОГИ = {"refusals": [{"kind": "item", "record": {"kind": ["derbies"]}, "words": [1, 2]}]}
+
+    def міст(self, **вхід):
+        return json.loads(мовний_шар.мова({"вхід": "verdict_comment", "слова": self.СЛОВА, "речі": [], **вхід}))
+
+    def test_модель_бачить_його_слова_а_в_жінки_запит_той_самий(self):
+        self.assertIn("derbies", self.міст(sex=ЧОЛОВІК)["промпт"])
+        self.assertNotIn("derbies", self.міст(sex=ЖІНКА)["промпт"])
+        self.assertEqual(self.міст(sex=ЖІНКА), self.міст())
+
+    def test_відмова_доходить_до_дня(self):
+        відповідь = json.dumps({"requirements": self.ВИМОГИ})
+        внутрішня = self.міст(sex=ЧОЛОВІК, відповідь_моделі=відповідь)["внутрішня"]
+        self.assertEqual(внутрішня["requirements"], self.ВИМОГИ)
+        self.assertNotIn("requirements", self.міст(відповідь_моделі=відповідь)["внутрішня"])
+        вихід = протокол.коментар({"розмова": "к", "ситуація": None, "дата": "2026-12-27", "репліки": [], "коментар": self.СЛОВА,
+                                   "внутрішня": внутрішня, "sex": ЧОЛОВІК})
+        self.assertIsNone(вихід["збій"])
+        self.assertEqual(вихід["ситуація"]["сказала"]["відмови"]["межі"], {"речі": [{"kind": ["derbies"]}]})
 
 
 class Звірка(unittest.TestCase):
