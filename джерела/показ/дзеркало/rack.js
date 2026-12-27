@@ -266,7 +266,7 @@
     // change() перевіряє редакцію, на якій розв’язали цей вибір.
     return value.startsWith('piece:')?position(d,value).piece:{...p};
   }
-  function tile(p,value=p.id,closet=null){return '<button type="button" class="rack-tile" data-ux="rack-item" data-value="'+e(value)+'">'+photo(p)+'<small>'+e(p.shop||kindWord(p)||'Своя річ')+'</small><b>'+e(p.name)+'</b>'+recordLine(p,closet,closet?herWordLine(p)||'У гардеробі':cash(p))+'</button>';}
+  function tile(p,value=p.id,closet=null){return '<button type="button" class="rack-tile" data-ux="rack-item" data-value="'+e(value)+'">'+photo(p)+'<small>'+e(p.shop||kindWord(p)||'Своя річ')+'</small><b>'+e(p.name)+'</b>'+recordLine(p,closet,closet?herWordLine(p)||'У гардеробі':cash(p))+(!closet&&catalogId(p)&&p.без_каталогу!==true?написНемаЗаразП(p)+написРозміруНемаП(p.розмір_нема):'')+'</button>';}
   // Однакові назви в різних крамницях можливі. Зберігаємо порядок і номери відповіді.
   let shownSearch,foundRest=[];
   const lastSearch=()=>ЧАТ_П.findLast(r=>r.інструмент?.tool==='find_item')?.інструмент;
@@ -277,7 +277,7 @@
       result===shownSearch};
   }
   // Сітка знайденого пошуком: картки «Варіант N», за ними речі, які стилістка назвала понад них, і «Ще речі».
-  const card=p=>slim({id:p.id,name:p.назва,shop:крамниця(p.id),price:p.ціна,url:p.урл,image:p.фото});
+  const card=p=>({...slim({id:p.id,name:p.назва,shop:крамниця(p.id),price:p.ціна,url:p.урл,image:p.фото}),...(p.розмір_нема?{розмір_нема:p.розмір_нема}:{})});
   function foundGrid(result){
     shownSearch=result;
     const variants=(result.варіанти||[]).map(card),ids=new Set(variants.map(p=>p.id));
