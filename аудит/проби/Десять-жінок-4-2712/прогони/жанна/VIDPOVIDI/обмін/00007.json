@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"On Sunday she is going out with her children. They are going to a Christmas market and then sledding. She is 38. She wears size M. Her shoe size is 37. She gets terribly cold and wants to be warm. Her hands and feet get especially cold. She does not want to look round and bulky like a dough ball. They will be walking outdoors for about four hours. It will be minus seventeen degrees. There will be snow. It will be windy. Afterwards they will go home by bus.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": {\"value\": [{\"warms\": [\"well\", \"strongly\"]}], \"source\": \"her_words\"}, \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"walk\", \"source\": \"derived\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"sunday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"deep_frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"her_words\"}, \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": {\"value\": 4, \"source\": \"her_words\"}, \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"below -8 C\", \"stages\": [{\"place\": \"walk\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"walk\", \"stage\": 0, \"formality_range\": \"everyday\"}, {\"place\": \"park\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"walk\", \"stage\": 1, \"formality_range\": \"everyday\"}], \"place\": \"walk\", \"unknown\": [\"role\", \"month\", \"wind_band\", \"walk_min\", \"surface\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Thermal top: close-fitting, crew neck, long sleeves with thumbholes, hip length, deep berry #6E2440, merino wool\\nThermal leggings: close-fitting, high-rise, ankle length, black #1C1C1E, merino wool\\nSweater: slim but not tight, high fold-over neck, hip length, warm cream #EFE6D5, dense wool with cashmere\\nInsulated trousers: straight, slim through the leg, high-rise, full length to cover the boot tops, black #1C1C1E, windproof and waterproof shell with thin synthetic insulation\\nDown parka: softly shaped with an inner drawcord waist, narrow vertical side panels, deep fur-free hood, inner storm cuffs, two-way zip, mid-thigh length, dark pine green #1F3D34, matte windproof and water-resistant shell with high-loft down fill\\nSocks: smooth and snug without squeezing, mid-calf length, charcoal #3A3B3E, thick merino wool\\nWinter boots: lace-up, rounded toe with room to wiggle your toes, mid-calf length, deep-tread non-slip sole, black #1C1C1E, waterproof leather and nylon with insulated lining and removable felt liner\\nGlove liners: close-fitting, wrist length, black #1C1C1E, merino wool\\nMittens: streamlined, long gauntlet over the parka cuffs, black #1C1C1E, waterproof shell with synthetic insulation and fleece lining\\nHat: close-fitting beanie with a fold that covers the ears, berry #6E2440, wool with fleece band\\nNeck gaiter: slim tube that pulls up over the chin and nose, warm cream #EFE6D5, merino wool\\nBackpack: small, flat, close to the back, black #1C1C1E, water-resistant nylon\\nHeat packs: thin air-activated hand warmers for the mittens and toe warmers made for boots, white #F5F5F3, nonwoven fabric\\n\\nWhy this works: Thin merino layers under a down parka and windproof trousers hold in warmth without piling up bulk, while mittens, liners, roomy boots and heat packs look after your cold hands and feet. The shaped waist, side panels, matte fabric and slim straight legs keep the silhouette neat rather than round. The mid-thigh length and two-way zip let you sit on a sled and move freely, and you can unzip on the bus. Dark pine and black hide slush well, and the berry and cream bring a festive Christmas market touch near your face.\"}],\"usage\":{\"input_tokens\":2325,\"output_tokens\":1201},\"stop_reason\":\"end_turn\"}",
+  "секунд": 9.326
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Dress: A-line with a softly draped V-neckline, a gently defined waist and fitted sleeves ending just below the elbow; midi length to mid-calf; dusty periwinkle blue (#6F769F); matte silk-blend crepe with a fluid lining.\\nCoat: single-breasted with a soft shawl collar and a straight, slightly flared line; long, falling below the dress hem; deep slate blue (#3E4863); wool and cashmere blend.\\nTights: sheer with a smooth finish; full length; soft neutral beige (#BE9A84); fine stretch nylon.\\nShoes: closed almond-toe pumps with an instep strap and a low block heel; low-cut; pewter (#8A8785); soft leather with a cushioned insole and non-slip sole.\\nEarrings: small sculpted drops; short, just below the lobe; brushed silver (#BFC1C4); silver-plated metal.\\nBracelet: slim, open cuff; narrow width; brushed silver (#BFC1C4); silver-plated metal.\\nBag: structured clutch with a tuck-in chain strap; compact size; pewter (#8A8785); satin.\\n\\nWhy it works: The dusty periwinkle picks up the blue of your eyes and sits beautifully with your silver hair, so you look radiant and elegant without anything loud. The sleeves keep your upper arms covered all evening, even when you take off your coat and dance. The fluid midi skirt moves easily, and the strapped block heels stay secure on the dance floor. The long wool coat keeps you warm between the car and the hall while continuing the same calm, polished color story.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"приглушено-барвінкова сукня А-силуету\\\",\\\"details\\\":\\\"А-силует із м'яко драпірованим V-вирізом, делікатно окресленою талією та приталеними рукавами трохи нижче ліктя; міді до середини литки; матовий креп із суміші шовку, плинна підкладка\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#6F769F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темне сіро-синє пальто з шалевим коміром\\\",\\\"details\\\":\\\"однобортне, з м'яким шалевим коміром і прямим, злегка розкльошеним силуетом; довге, нижче подолу сукні; суміш вовни та кашеміру\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#3E4863\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"нейтрально-бежеві прозорі колготки\\\",\\\"details\\\":\\\"прозорі, з гладким фінішем; повної довжини; тонкий еластичний нейлон\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#BE9A84\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"олов'яно-сірі туфлі з ремінцем\\\",\\\"details\\\":\\\"закриті, з мигдалеподібним носком, ремінцем на підйомі та низьким блочним підбором; низький крій; м'яка шкіра, амортизувальна устілка, неслизька підошва\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#8A8785\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"сріблясті сережки-краплі\\\",\\\"details\\\":\\\"невеликі скульптурні краплі; короткі, трохи нижче мочки; матоване срібло, посріблений метал\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#BFC1C4\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"сріблястий тонкий браслет\\\",\\\"details\\\":\\\"тонкий відкритий браслет-манжета; вузький; матоване срібло, посріблений метал\\\",\\\"slot\\\":\\\"bracelet\\\",\\\"color_hex\\\":\\\"#BFC1C4\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"олов'яно-сірий атласний клатч\\\",\\\"details\\\":\\\"структурований клатч із ланцюжком, що ховається всередину; компактний; атлас\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#8A8785\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2333,\"output_tokens\":722},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.943
+ }
+}

@@ -312,7 +312,7 @@
     try{fresh=(await Promise.all(foundRest.slice(0,18).map(id=>I.get(id)))).filter(Boolean);}
     catch{if(live()){button.disabled=false;button.insertAdjacentHTML('beforebegin','<p>Каталог недоступний.</p>');}return false;}
     if(!live())return false;
-    fresh=fresh.map(p=>slim({...p,catalog:true}));
+    fresh=fresh.map(p=>({...slim({...p,catalog:true}),...(result.без_розміру?.[p.id]?{розмір_нема:result.без_розміру[p.id]}:{})}));
     fresh.forEach(p=>products.set(p.id,p));
     shown=[...shown,...fresh];foundRest=foundRest.slice(18);
     div.querySelector('.rack-grid').insertAdjacentHTML('beforeend',fresh.map(p=>tile(p)).join(''));

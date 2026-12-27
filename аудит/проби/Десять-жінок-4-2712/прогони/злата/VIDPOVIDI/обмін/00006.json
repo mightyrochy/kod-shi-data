@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is going to the theatre. It is a premiere. She is going on Friday. She is going with colleagues. She is tired of black. She wants something beautiful. She does not want it to be fully evening dress. She wears clothing size EU 38. Her shoe size is 39. It is at seven in the evening. She is getting there by metro. Then she walks for about five minutes. It is minus one outside. It is wet outside.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"речі\": [{\"colours.family\": [\"black\"]}, {\"dressiness\": [\"evening\", \"ceremonial\"]}]}, \"source\": \"her_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"theatre\", \"source\": \"her_words\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"friday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"possible_rain\", \"source\": \"derived\"}, \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": {\"value\": 5, \"source\": \"her_words\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"evening\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"theatre\", \"outdoors\": false, \"part_of_day\": \"evening\", \"source\": \"her_words\", \"occasion\": \"theatre\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}], \"place\": \"theatre\", \"unknown\": [\"role\", \"month\", \"wind_band\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#cca296\", \"hair_hex\": \"#716051\", \"eyes_hex\": \"#705f63\", \"height_cm\": 172, \"girths_cm\": {\"shoulders\": 92, \"bust\": 88, \"waist\": 70, \"hips\": 96}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Dress: softly fitted knit-to-flare dress with a high draped neckline and long sleeves, midi length, deep teal #1f5c63, fine merino wool\\nCoat: single-breasted wrap coat with a shawl collar and tie belt, long length over the dress hem, warm camel #b08560, water-repellent wool and cashmere blend\\nTights: semi-opaque, full length, soft taupe #8a7068, warm microfibre\\nBoots: sleek heeled ankle boots with an almond toe, low block heel and grippy sole, size 39, ankle height, dark chocolate #4a2f27, water-resistant leather\\nBag: small structured top-handle bag with a slim shoulder strap, compact length, plum #6e3550, smooth leather\\nEarrings: sculptural drop earrings, short length, brushed gold #b8975a, gold-plated metal\\nScarf: long rectangular scarf, loosely draped, muted rose #b7807d, cashmere\\nGloves: close-fitting, wrist length, dark chocolate #4a2f27, leather\\n\\nDeep teal gives you a rich, festive colour for a premiere without any black, and it sits beautifully against your skin and soft brown hair. The draped neckline and fluid skirt feel special, while merino and a midi length keep it well short of full evening dress, so you will look at ease among colleagues. The long coat, warm tights, scarf and gloves handle a frosty, damp evening, and the low block heel with a grippy sole is comfortable for the metro and the walk. Plum, gold and rose add warmth and depth, making the whole look feel considered and beautiful.\"}],\"usage\":{\"input_tokens\":2446,\"output_tokens\":541},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.349
+ }
+}
