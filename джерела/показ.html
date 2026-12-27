@@ -70,6 +70,11 @@
     <p class="лише-старт">Три кроки — і далі ти лише кажеш, куди йдеш.</p>
     <p class="лише-старт"><button class="тихо" id="кол-без-портрета" type="button">Обрати кольори без портрета</button></p>
   </div>
+  <!-- Стать — перше, що питає профіль: від неї залежать розміри, крамниці й поради (`показ/стать.js`). -->
+  <div class="розділ" id="стать-блок" hidden>
+    <h2>Для кого образи</h2>
+    <div class="ряд" id="стать-вибір" role="group" aria-label="Для кого образи"></div>
+  </div>
   <div id="ф-блок-місце">
   <div id="ф-блок">
   <div class="сцена">
@@ -105,7 +110,7 @@
   <div class="розділ" id="проф-блок">
     <h2>Як тебе звати</h2>
     <label class="поле" for="пр-імʼя"><span>Ім'я або псевдонім</span></label>
-    <input type="text" id="пр-імʼя" placeholder="напр., Оля К." autocomplete="nickname">
+    <input type="text" id="пр-імʼя" data-стать placeholder="напр., Оля К." autocomplete="nickname">
     <label class="згода"><input type="checkbox" id="пр-згода">
       <span>Дозволяю записувати мою зовнішність разом із вердиктами</span></label>
     <p class="підказка">Це відтінки, мірки, розмова, тексти карток і фото примірки. Без згоди запишуться лише твій вердикт і коментар, речі, нагода й погода.</p>
@@ -166,14 +171,14 @@
   <!-- ШЛЯХ «НЕ ЗНАЮ»: образи збирають і без обхватів. Розмір — її слово, зріст — полем вище; жодне не обовʼязкове.
        Кнопка стоїть, лише доки якоїсь мірки бракує (малювач `без-обхватів`, `екран/профіль.js`). -->
   <label class="поле" for="мр-розмір"><span>Розмір одягу, який носиш</span></label>
-  <input type="text" id="мр-розмір" placeholder="напр., М або 46" maxlength="40" autocomplete="off" aria-describedby="мр-розмір-підказка">
-  <p class="підказка" id="мр-розмір-підказка">Пиши, як на бирці. Можна й кілька, разом із взуттям: «М або 46, взуття 38».</p>
+  <input type="text" id="мр-розмір" data-стать placeholder="напр., М або 46" maxlength="40" autocomplete="off" aria-describedby="мр-розмір-підказка">
+  <p class="підказка" id="мр-розмір-підказка" data-стать>Пиши, як на бирці. Можна й кілька, разом із взуттям: «М або 46, взуття 38».</p>
   <div class="ряд"><button class="тихо" id="мр-без" type="button">Не знаю обхватів — збирати без них</button></div>
   </div>
 
   <details class="розкривач лише-профіль" id="мр-розширені">
     <summary>Розширені виміри</summary>
-    <p class="підказка">Необов'язково. Що більше виміряно, то точніше стилістка судить посадку; чого нема — так і скаже: «не міряла».</p>
+    <p class="підказка" data-стать>Необов'язково. Що більше виміряно, то точніше стилістка судить посадку; чого нема — так і скаже: «не міряла».</p>
     <div class="розширені">
       <label><span>Високе стегно</span><input type="number" id="мр-високе-стегно" inputmode="numeric" placeholder="напр. 88"><b>см</b>
         <i>18 см нижче природної талії, по кістці тазу</i></label>
@@ -212,6 +217,7 @@
   </div>
   <div class="мітка">Про тебе</div>
   <div class="список">
+    <button type="button" class="рядок" id="ог-стать-рядок" data-аркуш="стать-блок" data-назва="Для кого образи" hidden><span class="н"><b>Для кого образи</b><small>розміри, речі й поради</small></span><span class="прев" id="ог-стать"></span></button>
     <button type="button" class="рядок" data-аркуш="ф-блок" data-назва="Фото"><span class="н"><b>Фото</b><small>портрет і на повний зріст</small></span><span class="прев фото" id="ог-фото"></span></button>
     <button type="button" class="рядок" data-аркуш="кол-блок" data-назва="Твої кольори"><span class="н"><b>Твої кольори</b><small id="ог-кольори-під"></small></span><span class="прев" id="ог-кольори"></span></button>
     <button type="button" class="рядок" data-аркуш="проф-блок" data-назва="Як тебе звати"><span class="н"><b>Ім'я</b><small>і згода на запис зовнішності</small></span><span class="прев" id="ог-імʼя-прев"></span></button>
@@ -668,6 +674,7 @@
 <script src="показ/сховище_образів.js"></script>
 <script src="показ/інструменти.js"></script>
 <script src="показ/профілі.js"></script>
+<script src="показ/стать.js"></script>
 <script src="показ/кольори.js"></script>
 <script src="показ/випадок.js"></script>
 <script src="показ/паспорт.js"></script>
