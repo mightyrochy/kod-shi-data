@@ -22,10 +22,11 @@ from urllib.parse import unquote
 КЛАС_ПІДПИСУ = re.compile(r"size[\w-]*(?:title|label|name|head)", re.I)
 КЛАС_РОЗМІРУ = re.compile(r"size|rozmir|razmer", re.I)
 ФІЛЬТР = re.compile(r"filter|facet|woof|sidebar|widget|fltsect", re.I)
-# Клас-налаштування макета (`no-sidebar`, `reviews-position-tabs`) чи колонка самої картки (`product__sidebar`) — не назва
-# панелі чи чужого блока: усередині лежить сам товар.
-МАКЕТ = re.compile(r"\S*-position-\S*|\S*(?<![a-z])(?:no|without|with|has)[-_]sidebar\S*|\S*product(?:-page)?__sidebar(?![\w-])", re.I)
-НЕМА_КЛАС = re.compile(r"(?:^|[\s_-])(?:disabled|unavailable|not-?available|stock-?out|out-?of-?stock|no-?stock|sold-?out|soldout|"
+# Клас-налаштування макета (`no-sidebar`, `reviews-position-tabs`), колонка самої картки (`product__sidebar`) чи обгортка
+# конструктора (`elementor-widget` на кожному блоці) — не назва панелі чи чужого блока: усередині лежить сам товар.
+МАКЕТ = re.compile(r"\S*-position-\S*|\S*(?<![a-z])(?:no|without|with|has)[-_]sidebar\S*|\S*product(?:-page)?__sidebar(?![\w-])"
+                   r"|elementor-widget(?![a-z])", re.I)
+НЕМА_КЛАС = re.compile(r"(?:^|[\s_-])(?:disabled|unavailable|not-?available|stock-?out|out-?of-?stock(?![-_]?low)|no-?stock|sold-?out|soldout|"
                        r"outofstock|missing|absent)(?:$|[\s_-])", re.I)
 НЕМА_СЛОВО = re.compile(r"нема|нет в наличии|out of stock|sold out|відсутн|повідомити", re.I)
 ЛІТЕРИ = r"(?:\d{1,2}\s?)?X{0,5}[SLМСM]"
@@ -55,6 +56,11 @@ def _розмір(вузол):
     if not напис and вузол.name != "option":
         з_даних = вузол.select_one("[data-text]")
         напис = (вузол.get("title") or (з_даних.get("data-text") if з_даних is not None else "") or "").strip()
+    return _напис_розміру(напис)
+
+
+def _напис_розміру(напис):
+    """Напис → канонічний розмір або None."""
     напис = напис.upper().replace("М", "M").replace("С", "S").replace("Х", "X") if len(напис) <= 9 else напис.upper()
     return ДЖИНСОВИЙ.sub(r"W\1L\2", напис) if РОЗМІР.fullmatch(напис) else None
 
@@ -152,6 +158,9 @@ def розміри_вибору(кор, товар_є=None):
             напис = (кор.find("label", attrs={"for": радіо["id"]}) if радіо.get("id") else None) or радіо.find_parent("label")
             if напис is not None and (р := _розмір(напис)):
                 знайдено[р] = знайдено.get(р, False) or _нема(напис) or _нема(радіо)
+    for ел in кор.select("[data-taxonomy][data-term]"):     # варіант Woo називає атрибут і значення сам
+        if АТРИБУТ_РОЗМІРУ.search(unquote(ел["data-taxonomy"])) and not _у_фільтрі(ел) and (р := _напис_розміру(ел["data-term"].strip())):
+            знайдено[р] = знайдено.get(р, False) or _нема(ел)
     if not знайдено:                                        # підпис стоїть на самих кнопках
         знайдено = {р: _нема(в) for в in кор.select("button[aria-label], [role=option][aria-label], [role=radio][aria-label]")
                     if КНОПКА_РОЗМІРУ.fullmatch(в["aria-label"].strip()) and not _у_фільтрі(в) and (р := _розмір(в))}

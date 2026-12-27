@@ -7,6 +7,8 @@ import json
 import re
 from urllib.parse import urljoin, urlsplit
 
+from вибір_розміру import МАКЕТ
+
 
 СВОТЧІ = ('[class*="swatch"], [class*="color"], [class*="colour"], '
           '[class*="kolir"], [class*="colir"], [data-color], [data-hex], '
@@ -82,7 +84,7 @@ def факти_вибору(кор, база, база_фото=None, товар
     """Читає вибір сторінки; до перевірки всіх переліків власник галереї невідомий."""
     вихід = []
     for ел in _вузли_свотчів(кор):
-        if any(ФІЛЬТР.search(" ".join(п.get("class") or []) + " " + str(п.get("id") or ""))
+        if any(ФІЛЬТР.search(МАКЕТ.sub("", " ".join(п.get("class") or []) + " " + str(п.get("id") or ""))) and п.name != "body"
                for п in [ел, *ел.parents]):
             continue
         кнопка = ел.name == "button" and ел.has_attr("data-onevalue")
