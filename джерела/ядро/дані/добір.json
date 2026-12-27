@@ -32,5 +32,23 @@
       "краватка": "шарф", "знімний_комір": "шарф", "комбінезон": "сукня"
     }
   },
+  "дні_місць": {
+    "краватка_метелик": {
+      "коди": ["white_tie", "black_tie", "creative_black_tie", "black_tie_optional", "business_formal"],
+      "де": ["job_interview", "wedding_guest", "wedding", "formal_event", "mourning", "funeral"]
+    },
+    "костюмний_жилет": {"коди": ["white_tie"], "де": ["wedding_guest", "wedding"]},
+    "нагрудна_хустка": {
+      "коди": ["white_tie", "black_tie", "creative_black_tie", "black_tie_optional", "business_formal", "cocktail",
+               "semi_formal", "festive"],
+      "де": ["job_interview", "wedding_guest", "wedding", "formal_event", "mourning", "funeral"]
+    },
+    "запонки": {"коди": ["white_tie", "black_tie", "creative_black_tie"], "де": []},
+    "затискач_краватки": {
+      "коди": ["black_tie_optional", "business_formal"],
+      "де": ["job_interview", "wedding_guest", "wedding", "formal_event", "mourning", "funeral"],
+      "крім_кодів": ["white_tie", "black_tie", "creative_black_tie"]
+    }
+  },
   "прикраси": ["прикраси", "сережки", "намисто", "кольє", "браслет", "каблучка", "брошка"]
 }
