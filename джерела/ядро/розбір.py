@@ -556,8 +556,10 @@ def _факти_відхиленого(суд):
 # Без цього їй буде холодно чи слизько або зіпсується річ: таку дію код каже понад дві поради стилістки (рішення менеджера
 # 26.12, #5653), і в цьому порядку — парасоля (K-WEA-01), колготки (K-WEA-07), лід, холодна пара, решта холоду, матеріал.
 _ДІЇ_ЗАВЖДИ = {код: місце for місце, код in enumerate((
-    "outer_layer_soaks_in_rain", "legs_without_own_layer", "smooth_sole_on_ice", "open_shoe_in_cold",
-    "her_pair_cold_in_frost", "low_warm_pair_in_frost", "trousers_only_layer_on_legs_in_frost", "oversize_lets_wind_in",
+    "outer_layer_soaks_in_rain", "legs_without_own_layer", "legs_need_long_warm_socks", "smooth_sole_on_ice",
+    "open_shoe_in_cold", "open_shoe_in_cold_short_way",
+    "her_pair_cold_in_frost", "low_warm_pair_in_frost", "trousers_only_layer_on_legs_in_frost",
+    "no_thermal_layer_under_trousers_in_frost", "oversize_lets_wind_in",
     "pile_on_wet_road", "suede_in_dry_snow", "ruined_when_wet", "silk_scarf_in_snow"))}
 
 
