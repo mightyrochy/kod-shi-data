@@ -1221,8 +1221,9 @@ def перелік_із_розділів(транспорт, база, розд�
 # П2: заглушки за адресою (той самий регекс, що feed._НЕ_ФОТО, плюс gif/спінери/іконки).
 _НЕ_ФОТО = re.compile(r"\.svg(?:$|\?)|\.(?:mp4|m4v|mov|webm|avi|mkv)(?:$|\?)|/loader|lazy\.|placeholder|no[-_]?image|empty[-_]?image|default[-_]?image|no[-_]?photo|/cart\.|/stickers?/|mainLoader|"
                       r"\.gif(?:$|\?)|/logo|icon|/flags?/|payment|visa|mastercard|/banner|badge|size[-_]?"
-                      r"(chart|table|guide)|tablica|blank\.|spacer|pixel\.|1x1|/social|telegram|viber|"
-                      r"instagram|facebook|/thumb(?:nail)?s?/(?:small|xs)|_50x|/50x50|_100x100|data:image", re.I)
+                      r"(chart|table|guide)|tablica|blank\.|spacer|pixel\.|1x1|/social|/language/|"
+                      # ім'я з датою після назви месенджера — фото, переслане з нього, а не значок
+                      r"(?:telegram|viber|instagram|facebook)(?![-_]\d{4}[-_]?\d\d)|/thumb(?:nail)?s?/(?:small|xs)|_50x|/50x50|_100x100|data:image", re.I)
 # П2: блоки, з яких фото брати не можна — там сусідній товар.
 _СУСІДИ = re.compile(r"related|similar|recommend|also|recent|upsell|cross|viewed|carousel-products|"
                      r"product-list|products-list|catalog|listing|footer|header|menu|nav|review|коментар|"
@@ -2200,9 +2201,12 @@ def факти_з_картки(html_текст, url, селектори=None):
             клітини = ряд.find_all("span", recursive=False)
             if len(клітини) == 2:
                 додати(ряд, клітини[0], клітини[1])
-    for ряд in кор.find_all("div") if у_вузлі else ():      # вузол назвав рецепт: рядок — `div` із двох клітинок без вкладеного
+    названі = {id(в) for в in вузли} if у_вузлі else set()
+    for ряд in кор.find_all("div") if у_вузлі else ():
+        # вузол назвав рецепт: рядок — `div` із двох клітинок без вкладеного; названий самим селектором — із двох написів
         клітини = ряд.find_all(True, recursive=False)
-        if len(клітини) == 2 and not any(к.find(True) for к in клітини) and в_межах(ряд):
+        if len(клітини) == 2 and в_межах(ряд) and (not any(к.find(True) for к in клітини)
+                                                  or id(ряд) in названі and all(len(list(к.stripped_strings)) == 1 for к in клітини)):
             додати(ряд, *клітини)
     for ряд in кор.find_all("div"):          # `x-key` + `x-val`, `x__name` + `x__value`: пара з класів однієї основи
         клітини = ряд.find_all(True, recursive=False)

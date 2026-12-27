@@ -382,6 +382,7 @@ def картка_з_dom(url, html, dom, факти=None):
     фото = [x for x in dict.fromkeys(розмітка) if isinstance(x, str) and x and x not in фото] + фото
     if o.get("og:image") and o["og:image"] not in фото:
         фото.insert(0, urljoin(url, o["og:image"]))
+    фото = [x for x in фото if not ж._НЕ_ФОТО.search(x)]
     розміри = sorted({(s["р"] + (" нема" if s.get("нема") else "")) for s in dom.get("sizes") or []}) \
         or sorted(р + ("" if р in (факти.get("розміри_в_наявності") or []) else " нема") for р in факти.get("розміри") or [])
     склад_блоку = (факти.get("характеристики") or {}).get("склад")

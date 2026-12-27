@@ -43,7 +43,7 @@ def _напис(вузол):
     частини = []
     for рядок in вузол.find_all(string=True):
         примітка = next((п for п in рядок.parents if п is вузол or (п.name in ("small", "sup", "script", "style", "template", "svg")
-                         or п.has_attr("hidden") or re.search("tooltip|popover|popup", " ".join(п.get("class") or []), re.I))), вузол)
+                         or п.has_attr("hidden") or re.search("tooltip|popover|popup|status|notif", " ".join(п.get("class") or []), re.I))), вузол)
         if примітка is вузол:
             частини.append(str(рядок))
     return " ".join(" ".join(частини).split())
