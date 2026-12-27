@@ -44,3 +44,9 @@ class Портрет(TestCase):
         жінка, чоловік = (json.loads(т)["task"]["answer_schema"] for т in (міст_вхід.промпт_кольору(), промпт))
         self.assertEqual(list(жінка), list(чоловік))   # реєстр читає ті самі поля
         self.assertEqual(жінка["hair_depth"], чоловік["hair_depth"])
+
+    def test_причина_волосся_нема_лише_в_запиті_про_чоловіка(self):
+        причини = {стать: json.loads(т)["task"]["answer_schema"]["unknown"]["<field>"].split("|")
+                   for стать, т in міст_вхід.промпти_кольору().items()}
+        self.assertEqual(причини["man"], [*причини["woman"], "none"])
+        self.assertIn("reason none", міст_вхід.промпти_кольору()["man"])
