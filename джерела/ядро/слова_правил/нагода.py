@@ -5,8 +5,8 @@
 хоче, щоб дивились: названу зону каже ще `постать.py`) і різні образи з вибором
 саме для неї, де формула — лише початок (K-VAR-01; у ньому ж K-SYS-09 і K-COMP-07). Ведучий стиль (K-REG-01; у ньому ж
 K-KOH-04) — лише там, де стилі речей чужі. Жест носіння — одне слово: він зсуває ошатність (K-CRA-05) і щонайбільше один
-(K-CRA-03); чує його ремонт і картка, де пишуть, як носити: відповідь складання такого поля не має. Вечір щабля в словах
-не додає: норму вечора вже дає `драбина.смуга_норми` (K-KOH-06).
+(K-CRA-03), а чоловікові — до двох (K-MEN-14); чує його ремонт і картка, де пишуть, як носити: відповідь складання
+такого поля не має. Вечір щабля в словах не додає: норму вечора вже дає `драбина.смуга_норми` (K-KOH-06).
 Мінімум інтересу (K-INT-04; у ньому ж «спершу фактура», K-COMP-06) — коли вона не просить тихого, а образ може лишитися
 чи лишився без жодного джерела (у складеному джерелом є й прикраса, шарф, взуття та сумка, K-ACC-06); інакше те саме
 речення під T6-3.5 — коли тихі її риси, або коли день тихий, а серед речей є і гладке, і рельєфне. Решта приходить лише
@@ -15,8 +15,9 @@ K-KOH-04) — лише там, де стилі речей чужі. Жест н�
 
 Чоловікові (`кому=ЧОЛОВІК`, #7493) код нагоди, весілля, жалоби, храму й стилю каже його річ за річчю: K-KOH-05 — частини саме
 того коду, який названо (K-MEN-10), K-REG-10…22 — склад свого стилю (K-MEN-73…84, 24). Де коду й стилю він не назвав, основу
-дає нагода: робота (K-MEN-54), співбесіда чи виступ (55), гість на весіллі (56), побачення (58), вихід (59), решта днів —
-буденне (68). Рівня дня не знаємо — K-MEN-11. Банк це, ІТ чи цех, Ситуація не каже, тож слово дає моделі обидва боки.
+дає нагода: робота (K-MEN-54), співбесіда чи виступ (55), гість на весіллі (56), побачення (58), вихід (59), решта днів
+— буденне (68); у спеку — без светра й шару (51). Рівня дня не знаємо — K-MEN-11. Банк це, ІТ чи цех, Ситуація не каже,
+тож слово дає моделі обидва боки.
 
 Чого тут нема: слів про три слова її профілю (т6 §1.3, §4.7) і про «не хочу виглядати як…» (т6 §1.5a) — такого поля
 нема; K-REG-03 — довіра до стилю стоїть у рядку речі; K-REG-04 (мода без джерела) — у «Чесній мові картки»
@@ -31,6 +32,7 @@ from ..кольори_схеми import гама_коду, нейтраль_ба
 from ..місце_речі import ПРИКРАСИ
 from ..правила_речі.відкритість import ЛІМІТ_ДНЯ, відкриті_зони
 from ..правила_речі.рух import танцює
+from ..правила_речі.чоловічі import чорний_костюм
 from ..правила_речі.основа import щаблі
 from ..поняття import НЕВІДОМО
 from ..правила_речі.реєстри import РЕЄСТРИ, названі_стилі, чужі
@@ -39,8 +41,8 @@ from ..фактура import блищить, поверхня, рельєф
 from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
 from .барви import _помітний_макіяж
 from .матеріали import _ПАЛЬТОВІ
-from .умови import (_значення, будь, є, є_пункт, жалоба, запис, місце_дня, нагода, назвала_стиль, намір, не, носії, певно,
-                    взяті_кольори, сказала, тихо, усі, її_контраст)
+from .умови import (_значення, будь, є, є_пункт, жалоба, запис, лише_місця, місце_дня, нагода, назвала_стиль, намір, не,
+                    носії, певно, взяті_кольори, погода, сказала, тихо, усі, її_контраст)
 
 _НА_СКЛАДЕНОМУ = (РЕМОНТ, ВИБІР)
 _ОДЯГ = ("верх", "низ", "сукня", "комплект", "верхній_шар")
@@ -403,6 +405,9 @@ def _гість_на_весіллі(д):
     """K-MEN-56 і K-KOH-08: білим не ходить лише костюм; без коду — ще й основа гостя."""
     if _код_названо(д, ()):
         return "A white shirt is right at a wedding, a white suit only if the couple asks."
+    if погода("warm", "hot")(д, ()) and not _вечір(д, ()):
+        return ("Wedding guest: a lighter or linen suit by day, navy or grey by evening; light shirt, tie, leather shoes; a white "
+                "suit only if the couple asks.")
     return "Wedding guest: navy or grey suit, light shirt, tie, leather shoes; a white suit only if the couple asks."
 
 
@@ -419,10 +424,14 @@ _співбесіда = будь(нагода("job_interview"), місце_дн�
 _робота = будь(нагода("work"), місце_дня("office", "office_corporate", "office_creative", "conference"))
 _побачення = нагода("date")
 _УРОЧИСТІ_МІСЦЯ = ("opera_premiere", "fine_dining")
-_вихід = будь(нагода("theatre", "celebration", "formal_event"),
-              місце_дня("theatre", "restaurant_upscale", "festive_dinner", *_УРОЧИСТІ_МІСЦЯ))
+# K-MEN-11, BREAKS: пляж, пікнік і свято просто неба — без піджака; театр і урочиста подія в парку його лишають.
+_не_до_піджака = будь(лише_місця("beach"), усі(
+    лише_місця("beach", "park", "playground", "walk", "sport"), не(нагода("theatre", "formal_event"))))
+_вихід = усі(не(_не_до_піджака), будь(
+    нагода("theatre", "celebration", "formal_event"),
+    місце_дня("theatre", "restaurant_upscale", "festive_dinner", *_УРОЧИСТІ_МІСЦЯ)))
 _лише_своє = будь(нагода("sport", "home"), місце_дня("sport", "home", "beach"))
-_урочисто = будь(нагода("formal_event"), місце_дня(*_УРОЧИСТІ_МІСЦЯ))
+_урочисто = усі(не(_не_до_піджака), будь(нагода("formal_event"), місце_дня(*_УРОЧИСТІ_МІСЦЯ)))
 # Одне вбрання на весь день: основу дає найвимогливіший етап, а не кожен свою.
 _ОСНОВИ = (("інше слово", будь(_весілля, _храм, _співбесіда)), ("вихід", _урочисто), ("робота", місце_дня("office_corporate")),
            ("побачення", усі(_побачення, не(_робота))), ("робота", _робота), ("вихід", _вихід), ("своє", _лише_своє))
@@ -432,6 +441,9 @@ def _основа(назва):
     return lambda д, речі: next((н for н, чи in _ОСНОВИ if чи(д, речі)), "буденне") == назва
 
 
+_спека = погода("hot")
+
+
 def _барви_основи(д):
     """K-MEN-16: основа барв — лише поки палітри дня не взято."""
     return "" if взяті_кольори(д) else "; navy, grey, white"
@@ -439,19 +451,31 @@ def _барви_основи(д):
 
 def _буденна_основа(д):
     барви = "" if взяті_кольори(д) else " Navy, grey, white, light blue, one accent."
-    return f"No style named: easy everyday pieces; outfits differ in layer, trousers and shoes.{барви}"
+    чим = "top" if _спека(д, ()) else "layer"
+    return f"No style named: easy everyday pieces; outfits differ in {чим}, trousers and shoes.{барви}"
 
 
 def _робота_без_краватки(д):
     if місце_дня("office_corporate")(д, ()):
         return "Corporate office: navy or grey suit, shirt, tie, leather shoes and bag, dark socks."
+    if _спека(д, ()):
+        return (f"Work: shirt or knit polo, light chinos, loafers{_барви_основи(д)}. IT: the same with trainers; manual work: "
+                "sturdy clothes.")
     return (f"Work: soft blazer or fine sweater, shirt or polo, chinos, loafers{_барви_основи(д)}. IT: jeans, trainers; manual "
             "work: sturdy clothes.")
+
+
+def _на_побачення(д):
+    низ_і_верх = ("chinos or linen trousers, shirt or knit polo" if _спека(д, ()) else
+                  "dark jeans or chinos, shirt or knit polo, jacket or overshirt")
+    return f"Date: {низ_і_верх}, clean shoes; no tie. His signature piece stays."
 
 
 def _вийти(д):
     if _урочисто(д, ()):
         return "Formal evening: a suit, or a blazer with classic trousers; shirt, leather shoes."
+    if _спека(д, ()):
+        return "Light chinos or linen trousers, shirt or knit polo, leather shoes; no sportswear."
     return "Dark jeans or chinos, shirt or fine sweater, blazer, leather shoes; no sportswear."
 
 
@@ -466,10 +490,28 @@ def _рівень_невідомий(д, _речі):
 
 
 def _чорний_костюм(_д, речі):
-    """Піджак чи костюм, чий основний колір певно чорний."""
-    return any(певно(р, "kind", *{"верхній_шар": ("blazer",), "комплект": ("trouser suit",)}.get(р.слот, ()))
-               and any(к["amount"].є("main") is True and к["family"].є("black") is True for н in носії(р) for к in н.кольори)
-               for р in речі)
+    return any(map(чорний_костюм, речі))
+
+
+def _непомітно(д, речі):
+    """K-MEN-67: сховатись хоче він сам; назвав зони — просив прикрити їх, і про них каже K-MEN-30."""
+    from ..мета_дня import мета_дня
+
+    return тихо(д, речі) and not мета_дня(д.ситуація).зони
+
+
+def _середня_ошатність(д, _речі):
+    """K-MEN-38: етап дня приймає щабель `neat` — офіс без костюма, вечерю, побачення."""
+    from ..під_день import смуги_нагоди
+
+    return any(низ <= _ЩАБЕЛЬ["neat"] <= верх for низ, верх in (щаблі(с) for _, с in смуги_нагоди(д)))
+
+
+# Де склад уже сказано й полу місця нема.
+_день_костюма = будь(жалоба, _співбесіда, _весілля, _храм, _урочисто, місце_дня("office_corporate"), _вечірній_код,
+                     сказала("письмовий_код", "business_formal", "cocktail", "semi_formal"))
+_вуличне = назвала_стиль("streetwear", "sporty", "rock", "workwear", "outdoor")
+_ПРОСТА_ПАРА = ("sneakers", "plimsolls")
 
 
 def _мілітарі(д, речі):
@@ -497,7 +539,12 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
     Слово("K-CRA-03",
           "How it is worn shifts the look: tucked or buttoned is stricter, rolled sleeves or an open collar easier: at most one "
           "such gesture, toward her occasion.",
-          усі(_вбрання_носять_по_різному, не(_строгий_день)), (РЕМОНТ, ОПИС)),
+          усі(_вбрання_носять_по_різному, не(_строгий_день)), (РЕМОНТ, ОПИС), кому=ЖІНКА),
+    # K-MEN-14: чоловікові — до двох жестів разом.
+    Слово("K-CRA-03",
+          "How it is worn shifts the look: tucked or buttoned is stricter; an open collar, rolled sleeves or turned-up hems "
+          "easier: at most two of them, toward his occasion.",
+          усі(_вбрання_носять_по_різному, не(_строгий_день)), (РЕМОНТ, ОПИС), кому=ЧОЛОВІК),
     Слово("K-CRA-03B",
           "A strict occasion: worn tucked and buttoned, and say so; no careless gesture.",
           усі(_вбрання_носять_по_різному, _строгий_день), (РЕМОНТ, ОПИС)),
@@ -578,12 +625,11 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
           _робота_без_краватки,
           усі(_на_вибір_дня, _основа("робота")), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     Слово("K-MEN-55",
-          "Interview: one step above their daily wear. IT: dark jeans, shirt. Workshop: chinos, boots. Else navy or grey "
+          "Interview or talk: one step above their daily wear. IT: dark jeans, shirt. Workshop: chinos, boots. Else navy or grey "
           "suit, white shirt, plain tie.",
           усі(_без_коду, не(жалоба), _співбесіда), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     Слово("K-MEN-58",
-          "Date: dark jeans or chinos, shirt or knit polo, jacket or overshirt, clean shoes; no tie. His signature "
-          "piece stays.",
+          _на_побачення,
           усі(_на_вибір_дня, _основа("побачення")), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     Слово("K-MEN-59",
           _вийти,
@@ -591,17 +637,27 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
     # K-MEN-68 із барвами K-MEN-16; одну мову образу (K-MEN-69) каже спільне K-REG-01.
     Слово("K-MEN-68",
           _буденна_основа,
-          усі(_на_вибір_дня, _основа("буденне"), не(тихо)), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
+          усі(_на_вибір_дня, _основа("буденне"), не(_непомітно)), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     # K-MEN-11 несе й `драбина.стеля_норми`; чоловікові слово каже ще, чим саме піднятись.
     Слово("K-MEN-11",
           "How smart it is, is not known: one step smarter, by a blazer or tie he can take off.",
-          усі(_без_коду, _рівень_невідомий, будь(_вихід, місце_дня("conference")), не(_побачення), не(жалоба)),
+          усі(_без_коду, _рівень_невідомий, будь(_вихід, місце_дня("conference", "school_parents_meeting")),
+              не(_побачення), не(жалоба)),
           (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     Слово("K-MEN-13",
           "By day a black suit is for mourning or a code: take navy or charcoal. His own black one: white shirt, a tie in "
           "colour.",
           усі(_без_коду, будь(_робота, _співбесіда, _весілля), не(_вечір), не(жалоба),
               не(назвала_стиль("minimalism", "rock", "dramatic")), _чорний_костюм), (РЕМОНТ,), кому=ЧОЛОВІК),
+    Слово("K-MEN-38",
+          "Where a T-shirt is too plain and a shirt too much: a fine knit polo.",
+          усі(погода("warm", "hot"), будь(_середня_ошатність, _побачення), не(_день_костюма), не(_вуличне),
+              є("верх", "kind", "polo")), (СКЛАДАННЯ, ВИБІР), кому=ЧОЛОВІК),
+    Слово("K-MEN-49",
+          "Jeans, a shirt and trainers plainer than this day: change the shoes first, to boots or loafers, not the top.",
+          усі(будь(_середня_ошатність, _побачення, _вихід, _робота), не(_день_костюма), не(_вуличне), не(_кросівки_задано),
+              є(("низ",), "kind", "jeans"), є("верх", "kind", "shirt"), є("взуття", "kind", *_ПРОСТА_ПАРА)),
+          (РЕМОНТ,), кому=ЧОЛОВІК),
     Слово("K-MEN-36",
           "He sits long: a waist that neither presses nor slips, nothing bulky behind. If he said wheelchair: sleeves "
           "clear of the wheels, a wide or zipped leg.",
@@ -676,7 +732,7 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
           усі(намір(*_СМІЛИВІ), не(_СУВОРО)), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-MEN-67",
           "He wants to stay unnoticed: pieces he is used to, quiet colours, one new to him at most.",
-          усі(тихо, _на_вибір_дня, не(будь(_весілля, _співбесіда, _храм))), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
+          усі(_непомітно, _на_вибір_дня, не(будь(_весілля, _співбесіда, _храм))), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     Слово("K-CRA-08",
           "She asked for a current look: put one clearly current piece on a lasting base. A whole outfit in this season's shapes "
           "dates fast and reads as costume.",

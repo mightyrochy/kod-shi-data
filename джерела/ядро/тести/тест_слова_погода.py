@@ -60,8 +60,8 @@ class ЙогоПогода(unittest.TestCase):
         self._звірити("K-MEN-53", [(self._він("cold", опади="rain"), self.ПАРА)],
                       [(self._він("cold", опади="none"), self.ПАРА), (_день("cold", опади="rain"), self.ПАРА),
                        (self._він("frost", опади="sleet"), self.ПАРА)])
-        self._звірити("K-MEN-51", [(self._він("hot", подія="work"), self.ШТАНИ)],
-                      [(self._він("hot", подія="walk"), self.ШТАНИ), (self._він("warm", подія="work"), self.ШТАНИ),
+        self._звірити("K-MEN-51", [(self._він("hot", подія="work"), self.ШТАНИ), (self._він("hot", подія="walk"), self.ШТАНИ)],
+                      [(self._він("hot", подія="sport"), self.ШТАНИ), (self._він("warm", подія="work"), self.ШТАНИ),
                        (_день("hot", подія="work"), self.ШТАНИ)])
 
     def test_спека_не_сперечається_з_кодом_і_нагодою(self):

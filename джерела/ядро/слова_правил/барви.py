@@ -163,9 +163,9 @@ def _його_контраст(д):
             "contrast.")
 
 
-# K-MEN-15, BREAKS: вечірній код сам каже чорне й біле.
-_без_вечірнього_коду = не(сказала("письмовий_код", "black_tie_optional", "black_tie", "creative_black_tie",
-                                  "white_tie"))
+# K-MEN-15, BREAKS: вечірній код сам каже чорне й біле, а прощання — темне з білою сорочкою (K-OCC-01).
+_не_сказано_інше = не(будь(жалоба, сказала("письмовий_код", "black_tie_optional", "black_tie", "creative_black_tie",
+                                           "white_tie")))
 
 
 def _чорне_не_її(д):
@@ -184,6 +184,14 @@ def _не_її_колір(д):
                 "(near_face); keep the look's contrast close to her face's.")
     return ("The day calls for a colour that is not hers: keep it from her face, or break it there with her own white, metal "
             "or scarf (near_face); keep the look's contrast close to her face's.")
+
+
+def _не_його_колір(д):
+    """K-PAL-08 чоловікові: на прощанні біля обличчя вже біла сорочка з темною краваткою (K-OCC-01)."""
+    if жалоба(д, ()):
+        return "Mourning colours are not his: the white shirt keeps them from his face, and nothing else is needed for that."
+    return ("The day calls for a colour that is not his: keep it from his face, or break it there with his own white, metal "
+            "or scarf (near_face); keep the look's contrast close to his face's.")
 
 
 def _помітність(д):
@@ -333,11 +341,11 @@ _чужий_колір_дня = усі(_колорит_відомий, будь(
     Слово("K-CON-01",
           _контраст_образу, усі(_контраст_певний, не(близькі_кроки)), (СКЛАДАННЯ,), кому=ЖІНКА),
     Слово("K-CON-01",
-          _його_контраст, усі(_контраст_певний, не(близькі_кроки), _без_вечірнього_коду), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
+          _його_контраст, усі(_контраст_певний, не(близькі_кроки), _не_сказано_інше), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     Слово("K-CON-01.repair",
           _контраст_образу, _контраст_певний, (РЕМОНТ,), кому=ЖІНКА),
     Слово("K-CON-01.repair",
-          _його_контраст, усі(_контраст_певний, _без_вечірнього_коду), (РЕМОНТ,), кому=ЧОЛОВІК),
+          _його_контраст, усі(_контраст_певний, _не_сказано_інше), (РЕМОНТ,), кому=ЧОЛОВІК),
     Слово("R-COL-17",
           _за_очима,
           _є_за_очима, (СКЛАДАННЯ, РЕМОНТ), з_речей=True, кому=ЖІНКА),
@@ -367,7 +375,9 @@ _чужий_колір_дня = усі(_колорит_відомий, будь(
           "head-to-lips monochrome is the deliberate idea.",
           є_річ_кольору_губ, (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-PAL-08",
-          _не_її_колір, _чужий_колір_дня),
+          _не_її_колір, _чужий_колір_дня, кому=ЖІНКА),
+    Слово("K-PAL-08",
+          _не_його_колір, _чужий_колір_дня, кому=ЧОЛОВІК),
     Слово("K-PAL-12",
           _помітність,
           усі(намір("statement"), _м_яка)),

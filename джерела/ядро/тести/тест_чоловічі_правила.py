@@ -46,6 +46,10 @@ _ТАБЛИЦЯ = json.loads((Path(ядро.__file__).parent / "дані" / "п�
     "K-BOD-02": "Слово постатей не називає: каже зони, які людина назвала сама, тож воно те саме для обох.",
     "K-MUA-01": "Говорить лише про макіяж, названий самою людиною.",
     "R-MUA-04": "Говорить лише про макіяж, названий самою людиною.",
+    "K-CRA-03": "Чоловікові корпус дозволяє два такі жести, а не один (K-CRA-05, K-MEN-14).",
+    "K-OUT-42": "Піджак і пальто чоловік бере за плечима: їх кравець не переробляє (K-MEN-27).",
+    "K-PAL-08": "На прощанні чоловікові біля обличчя вже біла сорочка з краваткою, тож відкритого коміра не радять.",
+    "K-SHO-13": "Те саме, лише взуття чоловік міряє в шкарпетках, а не в колготках.",
     "K-MEN-11": "Рівень нагоди жінці вже підносить сама драбина; чоловікові слово каже, чим його піднести.",
     "K-SHO-05": "Позначка про найширше місце литки; халяву під штанами не видно, а довжину штанів каже «т10 §II.2».",
     "K-SHO-08-TONE": "Говорить лише там, де край низу відкриває ногу; під довгими штанами мовчить в обох.",
@@ -61,11 +65,10 @@ _ТАБЛИЦЯ = json.loads((Path(ядро.__file__).parent / "дані" / "п�
 # Чоловічі правила без власного носія: код, що каже їхнє замість них. Чи каже все — `аудит/звіти/суд-з-корпусу/чоловік.md`.
 НЕСЕ_ІНШИЙ = {
     "K-MEN-07": "K-FIT-06", "K-MEN-15": "K-CON-01", "K-MEN-21": "K-BOD-02", "K-MEN-22": "K-MEN-72",
-    "K-MEN-25": "K-MEN-55", "K-MEN-27": "K-MEN-01", "K-MEN-31": "K-LEN-01", "K-MEN-32": "K-MEN-34",
-    "K-MEN-33": "K-MEN-34", "K-MEN-38": "K-MEN-58", "K-MEN-40": "K-CRA-01", "K-MEN-41": "K-MEN-54",
-    "K-MEN-43": "K-MEN-46", "K-MEN-45": "K-PUR-04", "K-MEN-49": "K-MEN-68.wardrobe", "K-MEN-57": "K-OCC-01",
-    "K-MEN-63": "K-HAT-02", "K-MEN-64": "K-ACC-01", "K-MEN-65": "K-COL-10", "K-MEN-66": "K-MEN-09",
-    "K-MEN-69": "K-REG-01", "K-MEN-70": "K-MEN-10", "K-MEN-71": "K-MEN-72", "K-MEN-73": "K-REG-10",
+    "K-MEN-25": "K-MEN-01", "K-MEN-27": "K-MEN-01", "K-MEN-31": "K-LEN-01", "K-MEN-32": "K-MEN-34",
+    "K-MEN-33": "K-MEN-34", "K-MEN-40": "K-CRA-01", "K-MEN-41": "K-MEN-54",
+    "K-MEN-45": "K-PUR-04", "K-MEN-57": "K-OCC-01", "K-MEN-64": "K-ACC-01", "K-MEN-65": "K-COL-10", "K-MEN-66": "K-MEN-09",
+    "K-MEN-69": "K-REG-01", "K-MEN-70": "K-MEN-28", "K-MEN-71": "K-MEN-72", "K-MEN-73": "K-REG-10",
     "K-MEN-74": "K-REG-11", "K-MEN-75": "K-REG-12", "K-MEN-76": "K-REG-13", "K-MEN-77": "K-REG-14",
     "K-MEN-78": "K-REG-15", "K-MEN-79": "K-REG-16", "K-MEN-80": "K-REG-17", "K-MEN-81": "K-REG-18",
     "K-MEN-82": "K-REG-19", "K-MEN-83": "K-REG-20", "K-MEN-84": "K-REG-21",
@@ -73,8 +76,6 @@ _ТАБЛИЦЯ = json.loads((Path(ядро.__file__).parent / "дані" / "п�
 # Чоловічі правила, яких не несе ніщо.
 НЕ_НЕСЕ = {
     "K-MEN-35": "Віку людини день не знає, тож коду нема звідки впізнати підлітка.",
-    "K-MEN-37": "Посадку футболки видно лише на тілі, а слова опису про неї ще нема.",
-    "K-MEN-50": "Спідньої футболки нема ні в записі речі, ні в образі, а слова опису про неї ще нема.",
 }
 
 
@@ -209,6 +210,145 @@ class НосіїСлів(TestCase):
             self.assertTrue(чому.endswith("."), код)
 
 
+_ТЕМНИЙ_КОСТЮМ = ("place set | kind suit | material wool suiting; where outside\n"
+                  "c base, main, blue, blue, very dark, muted: темно-синій")
+_ФУТБОЛКА, _ДЖИНСИ, _КЕДИ = "place top | kind t-shirt", "place bottom | kind jeans", "place shoes | kind sneakers"
+_СОРОЧКА_Ч, _ПОЛО = "place top | kind shirt | sleeve wrist | collar type shirt", "place top | kind polo"
+
+
+class СловаЗаЗвіркою(TestCase):
+    """Де чоловіче слово говорить і де мовчить — за корпусом і звіркою (`аудит/звіти/суд-з-корпусу/чоловік.md`)."""
+
+    def _слово(self, код, день, *рядки, вид=слова_правил.СКЛАДАННЯ):
+        """Текст слова чи None."""
+        речі = tuple(_його(р, f"р{н}") for н, р in enumerate(рядки))
+        return next((с["rule"] for с in слова_правил.для(вид, день, речі) if с["id"] == код), None)
+
+    def _етап(self, місце, **ще):
+        return (Етап("е", місце=місце, **ще),)
+
+    def test_костюм_без_краватки(self):
+        """K-MEN-18: де краватка належить дню, слово просить її, а не поло."""
+        def слово(**сказала):
+            return self._слово("K-MEN-18", _день(**сказала), _ТЕМНИЙ_КОСТЮМ, вид=слова_правил.РЕМОНТ)
+        for поля in ({"подія": "mourning"}, {"подія": "job_interview"}, {"подія": "wedding_guest"}, {"письмовий_код": "cocktail"},
+                     {"письмовий_код": "business_formal"}, {"етапи": self._етап("office_corporate")}):
+            with self.subTest(поля):
+                self.assertIn("asks for a tie", слово(**поля))
+                self.assertNotIn("polo", слово(**поля))
+        self.assertIn("not black", слово(подія="wedding_guest"))
+        for поля in ({"подія": "theatre"}, {"подія": "job_interview", "письмовий_код": "smart_casual"}):
+            self.assertIn("polo", слово(**поля))
+        self.assertIsNone(слово(письмовий_код="black_tie"))
+        self.assertIsNone(self._слово("K-MEN-18", _день(подія="theatre"), _ТЕМНИЙ_КОСТЮМ, "place neckwear | kind necktie",
+                                      вид=слова_правил.РЕМОНТ))
+
+    def test_штанина_за_стилем(self):
+        речі = "place bottom | kind jeans | hem floor | fit hips straight | toward hem even", _КЕДИ
+        for стиль, є in ((None, True), ("rock", True), ("streetwear", False), ("dramatic", False)):
+            день = _стиль(_день(), стиль) if стиль else _день()
+            with self.subTest(стиль):
+                self.assertEqual(self._слово("т10 §II.2", день, *речі) is not None, є)
+                self.assertEqual(self._слово("K-MEN-05", день, *речі, вид=слова_правил.ОПИС) is not None, є)
+        self.assertIn("heavy boots", self._слово("т10 §II.2", _день(), *речі))
+        self.assertNotIn("heavy boots", self._слово("т10 §II.2", _стиль(_день(), "rock"), *речі))
+
+    def test_спека_без_светра_й_шару(self):
+        for поля, код in (({"подія": "work"}, "K-MEN-54"), ({"подія": "date"}, "K-MEN-58"), ({"подія": "theatre"}, "K-MEN-59")):
+            слово = self._слово(код, _день(смуга_погоди="hot", **поля))
+            for зайве in ("sweater", "jacket", "blazer", "overshirt"):
+                self.assertNotIn(зайве, слово, код)
+            self.assertNotEqual(слово, self._слово(код, _день(смуга_погоди="mild", **поля)))
+        for подія in ("everyday", "date", "church"):
+            self.assertIn("linen", self._слово("K-MEN-51", _день(смуга_погоди="hot", подія=подія)))
+        self.assertIsNone(self._слово("K-MEN-51", _день(смуга_погоди="hot", подія="sport")))
+        self.assertIsNone(self._слово("K-MEN-51", _день(смуга_погоди="warm", подія="date")))
+
+    def test_літнє_весілля(self):
+        for погода, частина, є in (("hot", "day", True), ("warm", "day", True), ("hot", "evening", False), ("cool", "day", False)):
+            день = _день(подія="wedding_guest", смуга_погоди=погода, етапи=self._етап("wedding", частина_дня=частина))
+            self.assertEqual("linen" in self._слово("K-KOH-08B", день), є, (погода, частина))
+
+    def test_непомітний_не_той_хто_назвав_зону(self):
+        self.assertIsNotNone(self._слово("K-MEN-67", _день(подія="everyday", мета="conceal")))
+        із_зоною = _день(подія="everyday", мета="conceal", мета_зони=("belly",))
+        self.assertIsNone(self._слово("K-MEN-67", із_зоною))
+        self.assertIsNotNone(self._слово("K-MEN-68", із_зоною), "основа дня лишається")
+
+    def test_окремий_чорний_піджак_не_костюм(self):
+        for вид, є in (("suit jacket", True), ("tailored jacket", False)):
+            річ, день = f"place outer layer | kind {вид}\nc base, main, black, black, very dark, greyish: чорний", _день(подія="work")
+            self.assertEqual(self._слово("K-MEN-13", день, річ, вид=слова_правил.РЕМОНТ) is not None, є, вид)
+            self.assertEqual(_вісь("K-MEN-13", річ, день, _його) is not None, є, вид)
+
+    def test_піджак_не_на_пляж(self):
+        for місце, є in (("beach", False), ("park", False), ("house_party", True), ("restaurant_upscale", True)):
+            день = _день(подія="celebration", етапи=self._етап(місце))
+            for код in ("K-MEN-11", "K-MEN-59"):
+                self.assertEqual(self._слово(код, день) is not None, є, (місце, код))
+        self.assertIsNotNone(self._слово("K-MEN-11", _день(етапи=self._етап("school_parents_meeting"))))
+        self.assertIsNone(self._слово("K-MEN-11", _день(етапи=self._етап("cafe"))))
+
+    def test_шорти_на_спорт(self):
+        шорти = "place bottom | kind shorts"
+        self.assertIsNone(self._слово("K-MEN-44", _день(подія="sport", смуга_погоди="cold"), шорти))
+        self.assertIsNotNone(self._слово("K-MEN-44", _день(подія="walk", смуга_погоди="cold"), шорти))
+        self.assertIsNotNone(self._слово("K-MEN-44", _день(подія="sport", етапи=self._етап("office")), шорти))
+
+    def test_змінна_пара_в_мороз(self):
+        пальто, чоботи, туфлі = "place outer layer | kind coat", "place shoes | kind chelsea boots", "place shoes | kind derbies"
+        for подія, пара, є in (("walk", чоботи, False), ("walk", туфлі, True), ("work", чоботи, True)):
+            слово = self._слово("K-MEN-52", _день(подія=подія, смуга_погоди="frost"), пальто, пара)
+            self.assertEqual("dress shoes" in слово, є, (подія, пара))
+
+    def test_виступ_і_співбесіда(self):
+        for поля in ({"подія": "job_interview"}, {"етапи": self._етап("presentation")}):
+            self.assertTrue(self._слово("K-MEN-55", _день(**поля)).startswith("Interview or talk:"))
+
+    def test_розмова_чоловікові(self):
+        for код, слово in (("K-OUT-42", "shoulders"), ("K-SHO-13", "socks"), ("T6-3.6b", "another colour"),
+                           ("K-MEN-01", "plain navy wool"), ("K-MEN-28", "his own blazer")):
+            його = self._слово(код, _день(), вид=слова_правил.РОЗМОВА)
+            self.assertIn(слово, його)
+            for зайве in ("tights", "heels", "the larger"):
+                self.assertNotIn(зайве, його, код)
+        for код in ("K-OUT-42", "K-SHO-13", "T6-3.6b"):
+            self.assertLessEqual(len(self._слово(код, _день(), вид=слова_правил.РОЗМОВА)),
+                                 len(self._слово(код, _день(ЖІНКА), вид=слова_правил.РОЗМОВА)))
+
+    def test_поло_між_футболкою_й_сорочкою(self):
+        for поля, є in (({"подія": "date", "смуга_погоди": "hot"}, True), ({"подія": "date", "смуга_погоди": "cool"}, False),
+                        ({"подія": "wedding_guest", "смуга_погоди": "hot"}, False), ({"подія": "home", "смуга_погоди": "hot"}, False)):
+            self.assertEqual(self._слово("K-MEN-38", _день(**поля), _ПОЛО) is not None, є, поля)
+        self.assertIsNone(self._слово("K-MEN-38", _день(подія="date", смуга_погоди="hot"), _СОРОЧКА_Ч))
+
+    def test_спершу_взуття(self):
+        for подія, речі, є in (("date", (_ДЖИНСИ, _СОРОЧКА_Ч, _КЕДИ), True), ("date", (_ДЖИНСИ, _ФУТБОЛКА, _КЕДИ), False),
+                               ("date", (_ДЖИНСИ, _СОРОЧКА_Ч, "place shoes | kind chukka boots"), False),
+                               ("walk", (_ДЖИНСИ, _СОРОЧКА_Ч, _КЕДИ), False)):
+            self.assertEqual(self._слово("K-MEN-49", _день(подія=подія), *речі, вид=слова_правил.РЕМОНТ) is not None, є)
+
+    def test_капелюх_і_шарф(self):
+        капелюх, шарф = "place headwear | kind brimmed hat", "place scarf | kind long scarf"
+        self.assertIsNotNone(self._слово("K-MEN-63", _день(), капелюх))
+        self.assertIsNone(self._слово("K-MEN-63", день_прохання(_день(), kind=("brimmed hat",)), капелюх))
+        self.assertIsNone(self._слово("K-MEN-63", _день(), "place headwear | kind knit hat"))
+        for поля, є in (({"смуга_погоди": "cold"}, True), ({"смуга_погоди": "mild"}, False),
+                        ({"смуга_погоди": "cold", "подія": "mourning"}, False)):
+            self.assertEqual("one colour" in (self._слово("K-ACC-01", _день(**поля), шарф) or ""), є, поля)
+
+    def test_футболка_й_комір(self):
+        def слово(код, *рядки):
+            return self._слово(код, _день(), *рядки, вид=слова_правил.ОПИС)
+        піджак, светр = "place outer layer | kind tailored jacket", "place top | kind sweater"
+        self.assertIsNotNone(слово("K-MEN-37", _ФУТБОЛКА, _ДЖИНСИ))
+        self.assertIsNone(слово("K-MEN-37", _ФУТБОЛКА, піджак))
+        self.assertIsNone(слово("K-MEN-37", _ФУТБОЛКА + " | fit top loose"))
+        self.assertIsNotNone(слово("K-MEN-50", _СОРОЧКА_Ч))
+        self.assertIsNone(слово("K-MEN-50", _СОРОЧКА_Ч, светр))
+        self.assertIsNone(слово("K-MEN-50", _СОРОЧКА_Ч, "place neckwear | kind necktie"))
+
+
 class Осі(TestCase):
     def _пари(self, код, день, *рядки):
         """[(запис, причина чи None)] — для чоловіка; жінці жодна з цих причин не звучить."""
@@ -264,7 +404,9 @@ class Осі(TestCase):
     def test_піджак_і_костюм(self):
         self._пари("K-MEN-03", _день(), ("place outer layer | kind blazer | hem hip bones", "blazer_leaves_seat_uncovered"),
                    ("place outer layer | kind blazer | hem hip bones / widest hips", None),
+                   ("place outer layer | kind blazer | hem waist", None),
                    ("place outer layer | kind bomber | hem hip bones", None))
+        self.assertIsNone(_вісь("K-MEN-03", "place outer layer | kind blazer | hem hip bones", _стиль(_день(), "dramatic")))
         чорний = ("place outer layer | kind blazer | material wool suiting; where outside\n"
                   "c base, main, black, black, very dark, greyish: чорний")
         for д, причина in ((_день(подія="work"), "black_suit_by_day"), (_день(подія="mourning"), None), (_день(), None),
@@ -281,6 +423,11 @@ class Осі(TestCase):
         self.assertIsNone(_вісь("K-MEN-42", рвані, _стиль(_день(), "rock")))
         карго = "place bottom | kind shorts\nd cargo pocket at thigh, at once: кишені"
         self._пари("K-MEN-44", _день(), (карго, "cargo_pockets_on_shorts"), ("place bottom | kind shorts", None))
+        штани_карго = "place bottom | kind trousers\nd cargo pocket at thigh, at once: кишені"
+        self._пари("K-MEN-43", _день(подія="work"), (штани_карго, "cargo_trousers_out_of_place"),
+                   ("place bottom | kind trousers", None), (карго, None))
+        for д in (_день(), _день(подія="walk"), _стиль(_день(подія="work"), "workwear"), _стиль(_день(подія="work"), "streetwear")):
+            self.assertIsNone(_вісь("K-MEN-43", штани_карго, д))
         self._пари("K-MEN-44", _день(подія="theatre"), ("place bottom | kind shorts", "shorts_out_of_place"))
         self._пари("K-MEN-47", _день(подія="date"), ("place bottom | kind joggers", "joggers_out_of_place"))
         self._пари("K-MEN-47", _день(подія="walk"), ("place bottom | kind joggers", None),

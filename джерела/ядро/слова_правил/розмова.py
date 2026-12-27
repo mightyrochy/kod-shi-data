@@ -56,11 +56,19 @@ _ГУБИ = ("Lipstick: redder lips tend to make skin look lighter, darker lips 
         "choice to her. What is known and not known stays the same.")),
     _слово("K-OUT-42", (
         "Between two clothing sizes, coats above all, the larger: a tailor can take in, but hardly let out. Alteration "
-        "costs extra, trying on decides; name no size for her.")),
+        "costs extra, trying on decides; name no size for her."), ЖІНКА),
+    # K-MEN-27: плечей кравець не переробляє.
+    _слово("K-OUT-42", (
+        "Between two sizes of a blazer or coat: the one that fits his shoulders; a tailor takes in the rest. Alteration costs "
+        "extra, trying on decides; name no size for him."), ЧОЛОВІК),
     _слово("K-SHO-13", (
         "Shoe size: give insole length from shop_measurements by size; one number alone: say the shop names no size for it; "
         "none: not known. She measures her foot the shop's way and tries on in the socks or tights she will wear: toe, "
-        "heel, upper decide. Pick no size.")),
+        "heel, upper decide. Pick no size."), ЖІНКА),
+    _слово("K-SHO-13", (
+        "Shoe size: give insole length from shop_measurements by size; one number alone: say the shop names no size for it; "
+        "none: not known. He measures his foot the shop's way and tries on in the socks he will wear: toe, heel, upper "
+        "decide. Pick no size."), ЧОЛОВІК),
     _слово("K-SIZ-01", (
         "Hat, belt, bracelet, watch, glasses: name the size the shop gives for the item itself (head size, length, case, frame) "
         "and what a try-on should show. Prescription lenses: an optician. Do not ask for her measurements.")),
@@ -72,7 +80,10 @@ _ГУБИ = ("Lipstick: redder lips tend to make skin look lighter, darker lips 
         "and which feature would remove it, not another colour of the same.")),
     _слово("T6-3.6b", (
         "She says an item finally fits and such fit is hard for her: that shape and size are worth repeating in another colour, "
-        "trousers also with a hem for heels and one for flats. Do not push her to buy.")),
+        "trousers also with a hem for heels and one for flats. Do not push her to buy."), ЖІНКА),
+    _слово("T6-3.6b", (
+        "He says an item finally fits and such fit is hard for him: that shape and size are worth repeating in another colour; "
+        "do not push him."), ЧОЛОВІК),
     _слово("T6-3.6f", (
         "Altering an item: take it in with a little ease left, since too tight can hardly be undone. At the fitting she raises "
         "her arms and sits down in it.")),
