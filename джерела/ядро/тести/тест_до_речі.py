@@ -29,6 +29,20 @@ class ДоРечі(unittest.TestCase):
                         "до сукні верх і низ не потрібні")
         self.assertEqual(с.сказала["названі_речі"].__class__, str, "про річ лише спитано: у день вона не йде")
 
+    def test_яких_зараз_нема_після_наявних(self):
+        """Рішення 27.12: річ, якої крамниця зараз не має, лишається, та йде після наявних, і модель про це знає."""
+        сумки = [р["id"] for р in _каталог_стенда() if р["слот"] == "сумка"]
+        нема = set(сумки[:-3])
+        каталог = [dict(р, available=р["id"] not in нема) for р in _каталог_стенда()]
+        for аргументи in ({"record": {"place": ["bag"]}}, {"goes_with_photos": ["ф1"], "record": {"place": ["bag"]}}):
+            with self.subTest(аргументи=аргументи):
+                модель, _, збій, _ = _до(аргументи, кого=lambda р: р.get("matches", р.get("items"))[:1], каталог=каталог)
+                self.assertIsNone(збій)
+                р = модель.результат
+                позначки = [м.get("not_in_shop_now", False) for м in р.get("matches", р.get("items"))]
+                self.assertIn(True, позначки)
+                self.assertEqual(позначки, sorted(позначки))
+
     def test_назвала_вид_лише_такі(self):
         модель, _, збій, ч = _до({"goes_with_photos": ["ф1"], "record": {"place": ["bag"]}}, кого=lambda р: р["matches"])
         self.assertIsNone(збій)
