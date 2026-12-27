@@ -151,6 +151,12 @@ def _темний_костюм(д, речі):
 
 _краватка = є(None, "kind", "necktie")
 
+
+def _довга_краватка(_д, речі):
+    """K-MEN-17: ширина, кінчик і вузол — не про метелика; спільне слово виду в них одне."""
+    return any(н["kind"].є("necktie") is True and н["kind"].є("bow tie") is not True for р in речі for н in носії(р))
+
+
 # K-MEN-17: де краватка належить дню — за кодом, а без коду за нагодою.
 _день_краватки = будь(
     жалоба, сказала("письмовий_код", "business_formal", "black_tie_optional", "cocktail", "semi_formal"),
@@ -231,7 +237,7 @@ _ОПРАВА = "Frame shape is her taste, echoing or contrasting her features, 
           (РЕМОНТ,), кому=ЧОЛОВІК),
     Слово("K-MEN-17",
           "Tie: as wide as the lapel, plain or with a small pattern, tip at the belt, small knot, collar buttoned.",
-          _краватка, (РЕМОНТ, ОПИС), кому=ЧОЛОВІК),
+          _довга_краватка, (РЕМОНТ, ОПИС), кому=ЧОЛОВІК),
     # Той самий колір — K-ACC-10.
     Слово("K-MEN-18",
           "Pocket square: never the tie's cloth or exact colour; if unsure, white linen.",

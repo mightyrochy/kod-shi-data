@@ -243,6 +243,11 @@ class СловаЗаЗвіркою(TestCase):
         self.assertIsNone(self._слово("K-MEN-17.absent", _день(подія="theatre"), _ТЕМНИЙ_КОСТЮМ, "place neckwear | kind necktie",
                                       вид=слова_правил.РЕМОНТ))
 
+    def test_слово_про_вузол_не_метеликові(self):
+        for вид, є in (("necktie", True), ("bow tie", False)):
+            self.assertEqual(self._слово("K-MEN-17", _день(письмовий_код="black_tie"), f"place neckwear | kind {вид}",
+                                         вид=слова_правил.ОПИС) is not None, є, вид)
+
     def test_хустка_не_з_тканини_краватки(self):
         """K-MEN-18 і K-ACC-10."""
         хустка, краватка = "place pocket square | kind pocket square", "place neckwear | kind necktie"
