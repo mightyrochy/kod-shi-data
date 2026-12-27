@@ -2,11 +2,13 @@
 import json
 import unittest
 from dataclasses import replace
+from pathlib import Path
 
 from ядро import запит, картка, під_день, пул, розбір, слова_правил, суд
 from ядро.поняття import Етап, Запит, Образ, Пул, Факт, Ситуація
 from ядро.слова_правил import нагода
-from ядро.тести.записи_проб import місце_слота, речі_проб, річ_запису
+from ядро.стать import ЖІНКА, ЧОЛОВІК
+from ядро.тести.записи_проб import барва, місце_слота, речі_проб, річ_запису
 
 СПІЛЬНІ = {"K-COMP-02", "K-VAR-01"}
 НА_ПУЛІ = {*СПІЛЬНІ, "K-REG-01", "K-INT-04"}  # у `ПУЛ` чужі стилі й жодного джерела інтересу
@@ -24,9 +26,9 @@ def _річ(рядки):
        _річ("shoes | kind sneakers | style streetwear clearly"))
 
 
-def _день(стиль=None, етапи=(), виведено=None, **сказала):
+def _день(стиль=None, етапи=(), виведено=None, стать=None, **сказала):
     поля = {п: в if isinstance(в, (tuple, Факт)) else Факт(в, "форма") for п, в in сказала.items()}
-    день = під_день.день(Ситуація(1, {**поля, **({"етапи": етапи} if етапи else {})}, виведено or {}))
+    день = під_день.день(Ситуація(1, {**поля, **({"етапи": етапи} if етапи else {})}, виведено or {}), стать=стать)
     return replace(день, бажання=({"source": "wishes", "her_wish": {"style": (стиль,)}},)) if стиль else день
 
 
@@ -502,6 +504,150 @@ def _смуга(щабель):
     from ядро.драбина import смуга_щабля
 
     return смуга_щабля(щабель)
+
+
+def знання_коду():
+    """Усі коди запрошення, які знає Ситуація."""
+    файл = Path(__file__).resolve().parents[1] / "дані/ситуація_v1.json"
+    return set(json.loads(файл.read_text("utf-8"))["факти"]["dress_code"]["значення"])
+
+
+def _слово(код, день, *речі, вид="складання"):
+    """Текст слова `код` цього дня або None."""
+    return next((п["rule"] for п in слова_правил.для(вид, день, речі or ПУЛ) if п["id"] == код), None)
+
+
+ОСНОВИ = {"K-MEN-54", "K-MEN-55", "K-MEN-58", "K-MEN-59", "K-MEN-68", "K-MEN-67", "K-KOH-08B"}
+ЧОРНИЙ_ПІДЖАК = _річ("outer layer | kind blazer | style classic clearly\n" + барва("black"))
+
+
+class СловаЧоловіка(unittest.TestCase):
+    """#7493: те саме слово каже йому його речі; жінці — дослівно, що й казало."""
+
+    def test_код_називає_частини_лише_свого_коду(self):
+        """K-MEN-10: у запиті частини саме того коду, який стоїть у Ситуації; жінці — її таблиця."""
+        коди = знання_коду()
+        self.assertEqual(set(нагода._ЧОЛОВІЧИЙ_КОД), коди)
+        for код in коди:
+            слово = _слово("K-KOH-05", _день(письмовий_код=код, стать=ЧОЛОВІК))
+            with self.subTest(код=код):
+                self.assertTrue(слово.lower().replace("-", " ").startswith(код.replace("_", " ")), слово)
+                self.assertLessEqual(len(слово), 260)
+                self.assertEqual("not a dinner suit" in слово, код in ("black_tie", "creative_black_tie"))
+        self.assertIsNone(_слово("K-KOH-05", _день(подія="work", стать=ЧОЛОВІК)))
+        self.assertIn("floor length", _слово("K-KOH-05", _день(письмовий_код="black_tie")))
+
+    def test_чого_бракує_вечірньому_коду_кажуть(self):
+        """K-MEN-10 і K-MEN-23: стилістка називає брак у `additions`, картка — у пораді; на діловий код — мовчать."""
+        for код, є in (("black_tie", True), ("white_tie", True), ("business_formal", False)):
+            день = _день(письмовий_код=код, стать=ЧОЛОВІК)
+            with self.subTest(код=код):
+                self.assertEqual("K-MEN-23" in _коди(день), є)
+                self.assertEqual("K-MEN-10" in _коди(день, вид="опис"), є)
+
+    def test_основа_дня_одна_й_за_нагодою(self):
+        """K-MEN-54…59, 67, 68: один день — одна основа; код чи названий стиль кажуть самі."""
+        for поля, код in (({"подія": "everyday"}, "K-MEN-68"), ({"подія": "work"}, "K-MEN-54"), ({"подія": "date"}, "K-MEN-58"),
+                          ({"подія": "theatre"}, "K-MEN-59"), ({"подія": "job_interview"}, "K-MEN-55"),
+                          ({"подія": "wedding_guest", "роль": "guest"}, "K-KOH-08B"),
+                          ({"подія": "everyday", "мета": "conceal"}, "K-MEN-67"),
+                          ({"подія": "sport"}, None), ({"подія": "mourning"}, None),
+                          ({"подія": "work", "письмовий_код": "business_formal"}, None),
+                          ({"подія": "everyday", "стиль": "rock"}, None)):
+            with self.subTest(поля=поля):
+                self.assertEqual(_коди(_день(**поля, стать=ЧОЛОВІК)) & ОСНОВИ, {код} - {None})
+                self.assertFalse(_коди(_день(**поля)) & (ОСНОВИ - {"K-KOH-08B"}), "жінці чоловічої основи нема")
+
+    def test_кілька_етапів_одна_основа(self):
+        """Вбрання на день одне: основу дає найвимогливіший етап."""
+        for подія, місця, код in (("date", ("office_corporate", "restaurant_casual"), "K-MEN-54"),
+                                  ("date", ("office", "restaurant_casual"), "K-MEN-54"),
+                                  ("date", ("opera_premiere",), "K-MEN-59"), ("work", ("office", "theatre"), "K-MEN-54"),
+                                  ("work", ("office_corporate", "opera_premiere"), "K-MEN-59")):
+            день = _день(подія=подія, етапи=tuple(Етап(уривок="там", місце=м) for м in місця), стать=ЧОЛОВІК)
+            with self.subTest(подія=подія, місця=місця):
+                self.assertEqual(_коди(день) & ОСНОВИ, {код})
+
+    def test_місце_міняє_основу(self):
+        """K-MEN-54 і K-MEN-59: корпоративний офіс — костюм із краваткою, прем'єра — костюм, решта — без них."""
+        for подія, місце, є in (("work", "office_corporate", "suit, shirt, tie"), ("work", "office", "soft blazer"),
+                                ("theatre", "opera_premiere", "a suit, or"), ("theatre", "theatre", "Dark jeans")):
+            слово = _слово("K-MEN-54" if подія == "work" else "K-MEN-59",
+                           _день(подія=подія, етапи=(Етап(уривок="там", місце=місце),), стать=ЧОЛОВІК))
+            self.assertIn(є, слово)
+
+    def test_весілля_білий_лише_костюм(self):
+        """K-MEN-56: біла сорочка гостя — норма; наречений стоїть на щабель вище за гостей."""
+        гість = _день(подія="wedding_guest", роль="guest", стать=ЧОЛОВІК)
+        self.assertIn("a white suit only if the couple asks", _слово("K-KOH-08B", гість))
+        за_кодом = _слово("K-KOH-08B", _день(подія="wedding_guest", роль="guest", письмовий_код="cocktail", стать=ЧОЛОВІК))
+        self.assertIn("white shirt is right", за_кодом)
+        self.assertNotIn("tie", за_кодом, "склад коду каже K-KOH-05")
+        self.assertIn("K-MEN-56", _коди(_день(подія="wedding_guest", роль="main_person", стать=ЧОЛОВІК)))
+        self.assertNotIn("K-MEN-56", _коди(гість))
+        наречений = {"подія": "wedding_guest", "роль": "main_person", "стать": ЧОЛОВІК}
+        self.assertIn("navy suit", _слово("K-MEN-56", _день(**наречений)))
+        self.assertNotIn("suit", _слово("K-MEN-56", _день(**наречений, письмовий_код="white_tie")), "склад каже код")
+
+    def test_чорний_костюм_удень(self):
+        """K-MEN-13: лише коли він уже в образі, день світлий і ні коду, ні жалоби, ні чорного стилю нема."""
+        синій = _річ("outer layer | kind blazer | style classic clearly\n" + барва("dark_blue"))
+        пальто = _річ("outer layer | kind coat | style classic clearly\n" + барва("black"))
+        for річ, поля, є in ((ЧОРНИЙ_ПІДЖАК, {"подія": "work"}, True), (синій, {"подія": "work"}, False),
+                             (пальто, {"подія": "work"}, False), (ЧОРНИЙ_ПІДЖАК, {"подія": "mourning"}, False),
+                             (ЧОРНИЙ_ПІДЖАК, {"подія": "work", "стиль": "rock"}, False),
+                             (ЧОРНИЙ_ПІДЖАК, {"подія": "work", "письмовий_код": "business_formal"}, False),
+                             (ЧОРНИЙ_ПІДЖАК, {"подія": "everyday"}, False)):
+            with self.subTest(річ=річ.ід, поля=поля):
+                self.assertEqual("K-MEN-13" in _коди(_день(**поля, стать=ЧОЛОВІК), річ, вид="ремонт"), є)
+        self.assertNotIn("K-MEN-13", _коди(_день(подія="work"), ЧОРНИЙ_ПІДЖАК, вид="ремонт"))
+
+    def test_храм_і_прощання_без_шапки(self):
+        self.assertIn("hat off", _слово("T5-1", _день(подія="church", стать=ЧОЛОВІК)))
+        self.assertIn("covered head", _слово("T5-1", _день(подія="church")))
+        self.assertIn("hat off", _слово("K-OCC-01-CARD", _день(подія="mourning", стать=ЧОЛОВІК), вид="опис"))
+
+    def test_військове_лише_де_воно_може_бути(self):
+        """K-MEN-60: робочий чи гірський стиль або камуфляж в образі — не щодня."""
+        камуфляж = _річ("bottom | kind trousers | style streetwear clearly | pattern camouflage")
+        for день, речі, є in ((_день(стать=ЧОЛОВІК), (ШТАНИ,), False), (_день("workwear", стать=ЧОЛОВІК), (ШТАНИ,), True),
+                              (_день("outdoor", стать=ЧОЛОВІК), (ШТАНИ,), True), (_день("streetwear", стать=ЧОЛОВІК), (ШТАНИ,), False),
+                              (_день(стать=ЧОЛОВІК), (камуфляж,), True), (_день("workwear"), (ШТАНИ,), False),
+                              (_день(стать=ЧОЛОВІК), (камуфляж, ШТАНИ), False)):   # пул, а не образ
+            with self.subTest(речі=[р.ід for р in речі]):
+                self.assertEqual("K-MEN-60" in _коди(день, *речі, вид="ремонт"), є)
+
+    def test_стиль_має_дві_версії_під_одним_кодом(self):
+        """K-REG-10…22: він — «He wants», вона — «She wants», і кожен чує одну."""
+        стилі = {"classic", "minimalism", "preppy", "streetwear", "workwear", "sporty", "romantic", "boho", "rock",
+                 "quiet luxury", "outdoor", "dramatic", "ukrainian ethno"}
+        for стиль in стилі:
+            for стать, хто in ((ЧОЛОВІК, "He wants"), (ЖІНКА, "She wants")):
+                свої = [п["rule"] for п in слова_правил.для("складання", _день(стиль, стать=стать), ПУЛ)
+                        if п["rule"].startswith((хто, "He wants", "She wants"))]
+                with self.subTest(стиль=стиль, стать=стать):
+                    self.assertEqual([т.startswith(хто) for т in свої], [True])
+
+    def test_дві_відкриті_зони_не_про_шорти(self):
+        """K-KOH-10 і K-MEN-72: шорти з майкою — літо, а спідниця з відкритими плечима — те саме слово, що й жінці."""
+        шорти = _річ("bottom | kind shorts | hem mid-thigh")
+        майка = _річ("top | kind tank top | sleeve none | neckline lowest upper chest")
+        сукня = _річ("dress | kind dress | hem mid-thigh | neckline shape off shoulder | neckline lowest bust | sleeve none")
+        день = _день(подія="everyday", стать=ЧОЛОВІК)
+        self.assertNotIn("K-KOH-10", _коди(день, шорти, майка, вид="ремонт"))
+        self.assertEqual("K-KOH-10" in _коди(день, сукня, вид="ремонт"),
+                         "K-KOH-10" in _коди(_день(подія="everyday"), сукня, вид="ремонт"))
+
+    def test_довго_сидить(self):
+        """K-MEN-36: лише коли рух дня — сидіти."""
+        for рух, є in ((("sit",), True), (("sit", "walk"), False), (("walk",), False)):
+            self.assertEqual("K-MEN-36" in _коди(_день(рух=Факт(рух, "форма"), стать=ЧОЛОВІК)), є, рух)
+
+    def test_рівня_події_не_знаємо(self):
+        """K-MEN-11: на щабель ошатніше — лише поки норми дня нема."""
+        for виведено, є in (({}, True), ({"смуга_ошатності": Факт((5, 6), "код", з_чого=("ошатність",))}, False)):
+            день = _день(подія="celebration", виведено=виведено, стать=ЧОЛОВІК)
+            self.assertEqual("K-MEN-11" in _коди(день), є)
 
 
 if __name__ == "__main__":
