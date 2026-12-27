@@ -1221,7 +1221,7 @@ def перелік_із_розділів(транспорт, база, розд�
 # П2: заглушки за адресою (той самий регекс, що feed._НЕ_ФОТО, плюс gif/спінери/іконки).
 _НЕ_ФОТО = re.compile(r"\.svg(?:$|\?)|\.(?:mp4|m4v|mov|webm|avi|mkv)(?:$|\?)|/loader|lazy\.|placeholder|no[-_]?image|empty[-_]?image|default[-_]?image|no[-_]?photo|/cart\.|/stickers?/|mainLoader|"
                       r"\.gif(?:$|\?)|/logo|icon|/flags?/|payment|visa|mastercard|/banner|badge|size[-_]?"
-                      r"(chart|table|guide)|tablica|blank\.|spacer|pixel\.|1x1|/social|/language/|"
+                      r"(chart|table|guide)|tablica|rozmirn|(?<![a-z])(?:vymiry|reviews?\d*[-_.])|blank\.|spacer|pixel\.|1x1|/social|/language/|"
                       # ім'я з датою після назви месенджера — фото, переслане з нього, а не значок
                       r"(?:telegram|viber|instagram|facebook)(?![-_]\d{4}[-_]?\d\d)|/thumb(?:nail)?s?/(?:small|xs)|_50x|/50x50|_100x100|data:image", re.I)
 # П2: блоки, з яких фото брати не можна — там сусідній товар.

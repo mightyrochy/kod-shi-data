@@ -606,7 +606,9 @@ class ФормиЧоловічихКрамниць(unittest.TestCase):
 
     def test_фото_з_месенджера_і_прапорець_мови(self):
         for адреса, чуже in (("/x/photo_viber_2026-06-12_10-00.jpg", False), ("/x/viber.png", True),
-                             ("/catalog/language/uk-ua.png", True)):
+                             ("/catalog/language/uk-ua.png", True),
+                             ("/x/futbolka-rozmirna-sitka.jpg", True), ("/x/Product_Review2-1100x1650.webp", True),
+                             ("/x/preview_1.jpg", False), ("/x/oversize-u-neck-2.webp", False)):
             with self.subTest(адреса):
                 self.assertEqual(bool(жниварка._НЕ_ФОТО.search(адреса)), чуже)
 
