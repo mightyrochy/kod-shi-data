@@ -6409,12 +6409,17 @@
            "items": {
             "type": "object"
            },
-           "description": "her size, named now, in facts or in her_profile, in every search for clothes or shoes; never from her measurements"
+           "description": "only a size named for this search; the app itself uses her own"
           },
           "max_price": {
            "type": "integer",
            "minimum": 1,
            "description": "Highest price in hryvnias, only when she names a limit; for cheaper than a shown item, below that item's price"
+          },
+          "for_someone_else": {
+           "type": "boolean",
+           "const": true,
+           "description": "it is for another person"
           },
           "goes_with": {
            "type": "array",
