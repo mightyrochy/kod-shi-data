@@ -64,7 +64,7 @@ def _вада(річ, д, місця, умови, стилі=()):
 
 def _короткий_піджак(річ, д):
     """K-MEN-03."""
-    короткий = {"kind": ["blazer"], "hem": ["hip bones"]}
+    короткий = {"kind": ["blazer", "tailored jacket", "suit jacket", "dinner jacket"], "hem": ["hip bones"]}
     return (НЕ, "blazer_leaves_seat_uncovered") if _вада(річ, д, ("outer layer",), (короткий,), ("dramatic",)) else None
 
 
@@ -113,7 +113,7 @@ def _джинси(річ, д):
 
 def _карго(річ, д):
     """K-MEN-43."""
-    карго = {"kind": ["trousers", "jeans"], "details.what": ["cargo pocket"]}
+    карго = {"kind": ["trousers", "jeans", "chinos"], "details.what": ["cargo pocket"]}
     if (_дня(д)["де"] & (_УРОЧИСТЕ | _РОБОТА | _ВЕЧЕРЯ)
             and _вада(річ, д, ("bottom",), (карго,), ("streetwear", "workwear"))):
         return НЕ, "cargo_trousers_out_of_place"

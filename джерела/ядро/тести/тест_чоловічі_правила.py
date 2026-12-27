@@ -327,6 +327,8 @@ class СловаЗаЗвіркою(TestCase):
                                ("date", (_ДЖИНСИ, _СОРОЧКА_Ч, "place shoes | kind chukka boots"), False),
                                ("walk", (_ДЖИНСИ, _СОРОЧКА_Ч, _КЕДИ), False)):
             self.assertEqual(self._слово("K-MEN-49", _день(подія=подія), *речі, вид=слова_правил.РЕМОНТ) is not None, є)
+        кава = _день(етапи=(Етап("е", подія="date", місце="cafe"),))
+        self.assertIsNone(self._слово("K-MEN-49", кава, _ДЖИНСИ, _СОРОЧКА_Ч, _КЕДИ, вид=слова_правил.РЕМОНТ))
 
     def test_капелюх_і_шарф(self):
         капелюх, шарф = "place headwear | kind brimmed hat", "place scarf | kind long scarf"
@@ -407,6 +409,8 @@ class Осі(TestCase):
                    ("place outer layer | kind blazer | hem waist", None),
                    ("place outer layer | kind bomber | hem hip bones", None))
         self.assertIsNone(_вісь("K-MEN-03", "place outer layer | kind blazer | hem hip bones", _стиль(_день(), "dramatic")))
+        for вид in ("tailored jacket", "suit jacket", "dinner jacket"):   # його таблиця ділить піджаки докладніше
+            self.assertIsNotNone(_вісь("K-MEN-03", f"place outer layer | kind {вид} | hem hip bones", _день(), _його), вид)
         чорний = ("place outer layer | kind blazer | material wool suiting; where outside\n"
                   "c base, main, black, black, very dark, greyish: чорний")
         for д, причина in ((_день(подія="work"), "black_suit_by_day"), (_день(подія="mourning"), None), (_день(), None),
@@ -426,6 +430,8 @@ class Осі(TestCase):
         штани_карго = "place bottom | kind trousers\nd cargo pocket at thigh, at once: кишені"
         self._пари("K-MEN-43", _день(подія="work"), (штани_карго, "cargo_trousers_out_of_place"),
                    ("place bottom | kind trousers", None), (карго, None))
+        for вид in ("chinos", "trousers", "jeans"):
+            self.assertIsNotNone(_вісь("K-MEN-43", штани_карго.replace("trousers", вид), _день(подія="work"), _його), вид)
         for д in (_день(), _день(подія="walk"), _стиль(_день(подія="work"), "workwear"), _стиль(_день(подія="work"), "streetwear")):
             self.assertIsNone(_вісь("K-MEN-43", штани_карго, д))
         self._пари("K-MEN-44", _день(подія="theatre"), ("place bottom | kind shorts", "shorts_out_of_place"))
