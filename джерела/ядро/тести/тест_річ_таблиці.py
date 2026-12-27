@@ -156,6 +156,17 @@ class Читання(unittest.TestCase):
         self.assertIn(("", НЕ_ПРОЧИТАНО, "щось дивне"), вади)
         self.assertIn(("shoe.sole", ПРОПУЩЕНО, ""), вади)
 
+    def test_усі_частини_питання_без_його_назви(self):
+        """Рядок «top ends at …; heel …» без слова `shoe` — теж про взуття: усі ці частини має лише одне питання."""
+        пара = річ("place shoes | kind loafers\ntop ends at foot; heel block; heel height up to 3 cm; toes closed; sole ?")
+        self.assertTrue(пара["shoe.heel"].є("block"))
+        self.assertTrue(пара["shoe.top ends at"].є("foot"))
+        self.assertNotIn(НЕ_ПРОЧИТАНО, {в.чому for в in пара.вади})
+        сумка = річ("place bag | kind tote\nsize large; carried on shoulder / in hand; shape tall")
+        self.assertTrue(сумка["bag.size"].є("large"))
+        чуже = річ("place bag | kind tote\nsize large; heel block")
+        self.assertIn(НЕ_ПРОЧИТАНО, {в.чому for в in чуже.вади})
+
     def test_порожнє_й_частина_без_питання(self):
         р = річ("place headwear | kind beret | metal\nbrim none")
         self.assertEqual((р["metal"].стан, р["metal"].слова), (СКАЗАНО, ()))
