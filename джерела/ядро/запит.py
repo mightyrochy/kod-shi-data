@@ -2691,7 +2691,7 @@ def прочитати_розмір(текст, стать=ЖІНКА):
     if not isinstance(є, list):
         return None
     try:
-        return [{"in": с, "is": р} for с, названі in розміри.названий(є, стать).items() for р in названі] if є else []
+        return розміри.записи_розміру(є, стать) if є else []
     except ValueError:
         return None
 
