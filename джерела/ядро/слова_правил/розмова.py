@@ -59,7 +59,7 @@ _ГУБИ = ("Lipstick: redder lips tend to make skin look lighter, darker lips 
         "costs extra, trying on decides; name no size for her."), ЖІНКА),
     # K-MEN-27: плечей кравець не переробляє.
     _слово("K-OUT-42", (
-        "Between two sizes of a blazer or coat: the one that fits his shoulders; a tailor takes in the rest. Alteration costs "
+        "Between two sizes of a blazer or coat: the one that fits his shoulders; a tailor takes in the rest. Alteration is "
         "extra, trying on decides; name no size for him."), ЧОЛОВІК),
     _слово("K-SHO-13", (
         "Shoe size: give insole length from shop_measurements by size; one number alone: say the shop names no size for it; "
@@ -82,8 +82,8 @@ _ГУБИ = ("Lipstick: redder lips tend to make skin look lighter, darker lips 
         "She says an item finally fits and such fit is hard for her: that shape and size are worth repeating in another colour, "
         "trousers also with a hem for heels and one for flats. Do not push her to buy."), ЖІНКА),
     _слово("T6-3.6b", (
-        "He says an item finally fits and such fit is hard for him: that shape and size are worth repeating in another colour; "
-        "do not push him."), ЧОЛОВІК),
+        "He says an item finally fits and such fit is hard for him: that shape and size are worth repeating in another colour. "
+        "Do not push him to buy."), ЧОЛОВІК),
     _слово("T6-3.6f", (
         "Altering an item: take it in with a little ease left, since too tight can hardly be undone. At the fitting she raises "
         "her arms and sits down in it.")),
