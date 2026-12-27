@@ -560,7 +560,7 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
           "suit, white shirt, plain tie.",
           усі(_без_коду, не(жалоба), _співбесіда), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     Слово("K-MEN-58",
-          "Date: dark whole jeans or chinos, shirt or knit polo, jacket or overshirt, clean shoes; no tie. His signature "
+          "Date: dark jeans or chinos, shirt or knit polo, jacket or overshirt, clean shoes; no tie. His signature "
           "piece stays.",
           усі(_на_вибір_дня, _побачення), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     Слово("K-MEN-59",
@@ -568,7 +568,7 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
           усі(_на_вибір_дня, _вихід, не(_побачення), не(_весілля)), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     # K-MEN-68 із барвами K-MEN-16; одну мову образу (K-MEN-69) каже спільне K-REG-01.
     Слово("K-MEN-68",
-          "Base: dark jeans or chinos, plain top, clean shoes; navy, grey, white, light blue, one accent.",
+          "Dark jeans or chinos, plain top, clean shoes; navy, grey, white, light blue, one accent.",
           усі(_на_вибір_дня, _буденне, не(тихо)), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     # K-MEN-11 несе й `драбина.стеля_норми`; чоловікові слово каже ще, чим саме піднятись.
     Слово("K-MEN-11",
