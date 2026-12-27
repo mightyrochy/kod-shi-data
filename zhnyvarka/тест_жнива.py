@@ -1216,6 +1216,22 @@ class НаявністьЗаРозміром(unittest.TestCase):
                   '<a href="javascript:void(0);" class="set-item-size out-stock"><label>M</label></a></div></div>')
         self.assertEqual((ф["розміри"], ф["розміри_в_наявності"]), (["S", "M"], ["S"]))
 
+    def test_підписане_нема_речі_а_не_сусідньої(self):
+        вибір = '<div><span>Розмір</span><div><button>40</button></div></div>'
+        ф = факти(вибір + '<ul><li class="product__meta-availability">Наявність: <span class="text-error">Немає в наявності</span></li></ul>')
+        self.assertEqual((ф["наявність"], ф["розміри"], ф["розміри_в_наявності"]), ("нема", ["40"], []))
+        for чуже in ('<div class="product-card__availability"><span>Немає в наявності</span></div>',
+                     '<div class="modal"><div class="out_stock">Немає в наявності</div></div>'):
+            with self.subTest(чуже):
+                ф = факти(вибір + чуже)
+                self.assertEqual((ф["наявність"] == "нема", ф["розміри_в_наявності"]), (False, ["40"]))
+
+    def test_залишки_магазину_й_прихований_шаблон_не_псують_наявності(self):
+        for шум in ('<div id="modal-product-balances" role="dialog"><p>КИЇВ: Немає в наявності</p></div>',
+                    '<div class="wc-product-alert">Немає в наявності</div>', '<p style="display: none">Розпродано</p>'):
+            with self.subTest(шум):
+                self.assertEqual(факти(шум)["наявність"], "є")
+
 
 if __name__ == "__main__":
     unittest.main()

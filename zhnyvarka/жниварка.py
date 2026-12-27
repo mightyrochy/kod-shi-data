@@ -1620,6 +1620,49 @@ def оригінал_фото(url):
 _РЯДОК_Є = re.compile(r"наявність\s*:+\s*(?:є\s+)?в наявності", re.I)
 
 
+_РЯДОК_НЕМА = re.compile(r"\W*(?:наявність\W*)?(?:нема[єе]?|нет) (?:в наявності|в наличии)\W*", re.I)
+_КЛАС_СТАНУ = re.compile(r"availab|stock|наявн|nalich", re.I)
+# Стан не цієї речі (картка іншої, залишки магазину, вікно) чи не всієї речі (один варіант, один розмір).
+_ЧУЖИЙ_СТАН = re.compile(r"card|related|similar|recommend|viewed|modal|popup|tooltip|balance|store|warehouse|badge|sticker|"
+                         r"option|size|swatch|variant", re.I)
+# Шаблон повідомлення й вікно: їхні слова на сторінці стоять завжди, а стану речі не кажуть.
+_ВІКНО = re.compile(r"modal|popup|dialog|tooltip|toast|alert|notif|balance", re.I)
+
+
+def _ім_вузла(в):
+    return " ".join(в.get("class") or []) + " " + str(в.get("id") or "")
+
+
+def сказано_що_нема(кор):
+    """Крамниця підписала стан самої речі «Немає в наявності»: увесь напис елемента наявності — саме ці слова."""
+    for рядок in кор.find_all(string=_РЯДОК_НЕМА):
+        вузол = рядок.parent
+        if not _РЯДОК_НЕМА.fullmatch(" ".join(вузол.get_text(" ").split())) or not _видно(вузол, кор):
+            continue
+        обгортки = []
+        for в in (вузол, *вузол.parents):
+            if в is кор:
+                break
+            обгортки.append(_ім_вузла(в))
+        if _КЛАС_СТАНУ.search(" ".join(обгортки[:3])) and not _ЧУЖИЙ_СТАН.search(" ".join(обгортки)):
+            return True
+    return False
+
+
+def текст_без_вікон(кор):
+    """Видимий текст речі без вікон і шаблонів повідомлень."""
+    частини = []
+    for рядок in кор.find_all(string=True):
+        в = рядок.parent
+        while в is not None and в is not кор:
+            if в.name in ("template", "dialog") or в.get("role") == "dialog" or _ВІКНО.search(_ім_вузла(в)) or not _видно(в, в.parent):
+                break
+            в = в.parent
+        else:
+            частини.append(str(рядок))
+    return " ".join(частини)
+
+
 def _наявність_ld(зн):
     s = str(зн or "").lower()
     if not s:
@@ -2184,6 +2227,8 @@ def факти_з_картки(html_текст, url, селектори=None):
     # видимий підписаний рядок картки «Наявність: В наявності» сильніший за схему, яку крамниця не оновлює
     if ф["available"] is False and _РЯДОК_Є.search(кор.get_text(" ")):
         ф["available"], ф["наявність"] = True, "є"
+    if сказано_що_нема(кор):                          # і навпаки: підписане «нема» сильніше за схему й за кнопки розмірів
+        ф["available"], ф["наявність"] = False, "нема"
     блок_опису = None
     for сел in (селектори.get("опис"), '[itemprop="description"]'):
         try:
@@ -2417,7 +2462,7 @@ def факти_з_картки(html_текст, url, селектори=None):
     if ф["наявність"] in (None, "є") and лише_передзамовлення(кор):
         ф["available"], ф["наявність"] = True, "під замовлення"
     if ф["available"] is None:
-        текст_низ = кор.get_text(" ").lower()
+        текст_низ = текст_без_вікон(кор).lower()
         # лише з тексту сторінки — ПІДКАЗКА: «нема в наявності» може стояти біля одного розміру чи в шаблоні
         # (welfare 05.09: 1 474 живих товари відкинуто). Відмова — тільки зі структурних джерел.
         if re.search(r"під замовлення|предзаказ|pre-?order", текст_низ):
