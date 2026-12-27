@@ -465,7 +465,7 @@
     const px = safeSize(size,96);
     let svg=sources[name].znak({id:nextId(),px,barvy:actual,vinets:worn?materials[name].pigment:null,
       patoky:name==='kahlia'&&worn,misce:name==='kahlia',rysky:name==='kahlia'&&px>=56,
-      pidpys:'Знак образу. '+materials[name].name+(worn?' · вдягала':'')});
+      pidpys:'Знак образу. '+materials[name].name+(worn?' · '+заСтаттюП('вдягала'):'')});
     return svgType(svg,'seal',name,'data-worn="' + Boolean(worn) + '"');
   }
   function petal(theme, color, size=22) {
