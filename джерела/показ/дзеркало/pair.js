@@ -91,7 +91,7 @@ window.createMirrorPair = function(R) {
     const card=картаСценаріюЯдраП();
     const nativeFacts=card?coreFacts(card):[];
     const selected=occasionLabel();
-    let content='<div class="pair-column-titles"><span>Ти сказала</span><span>Люстерко зрозуміло</span></div>';
+    let content='<div class="pair-column-titles"><span>'+заСтаттюП('Ти сказала')+'</span><span>Люстерко зрозуміло</span></div>';
     if(selected&&!nativeFacts.length)content+=row('<strong>'+e(selected)+'</strong>','=',b('pair-edit',selected,'','нагода','studio-text pair-confirmed'),'key');
     if(nativeFacts.length)content+=nativeFacts.join('');
     /* сказане, якого модель не читала, стоїть поруч із фактами; прочитане — лише фактами, а поки картка їх не має
@@ -100,7 +100,7 @@ window.createMirrorPair = function(R) {
     for(const note of unread)content+=row('«'+e(note.текст)+'»','·','Збережено в нагоді','unread');
     if(utterances.length&&!unread.length&&!nativeFacts.length)content+=row('«'+e(utterances.at(-1).текст)+'»','…','Очікує уточнення');
     if(!selected&&!utterances.length&&!nativeFacts.length)content+=row(action('pair-occasion','Обрати нагоду'),'?','Куди збираєшся?');
-    const more=fields.filter(([key])=>key!=='нагода').map(([key,title])=>{
+    const more=fields.filter(([key])=>key!=='нагода'&&(key!=='макіяж'||макіяжПропонуємоП())).map(([key,title])=>{
       const val=byText('зн-'+key);
       const filled=val&&!/^(—|не (обрано|вказано)|не задано|за нагодою)$/i.test(val);
       return '<button type="button" data-ux="pair-edit" data-value="'+key+'"><span>'+title+'</span><strong>'+e(filled?val:'Додати')+'</strong></button>';
@@ -303,9 +303,9 @@ window.createMirrorPair = function(R) {
       const keyArt=[M.get(),key,colors,worn].join('/');
       if(target._stampKey!==keyArt){target._stampKey=keyArt;target._stamp=M.seal(colors,worn,76);}
       const meta=[group?.нагода,entry?.дата].filter(Boolean).map(t=>'<small>'+e(t)+'</small>').join('');
-      spread='<section class="pair-result-record">'+target._stamp+meta+(worn?'<strong>Вдягала</strong>':'')+action('pair-worn',worn?'Зняти позначку':'Вдягала',key)+'</section>';
+      spread='<section class="pair-result-record">'+target._stamp+meta+(worn?'<strong>'+заСтаттюП('Вдягала')+'</strong>':'')+action('pair-worn',worn?'Зняти позначку':заСтаттюП('Вдягала'),key)+'</section>';
     }
-    const stampButton=action('pair-reverse',reverseKey===key?'До образу':worn?'Вдягала':'Вдягала цей образ?',String(i));
+    const stampButton=action('pair-reverse',reverseKey===key?'До образу':заСтаттюП(worn?'Вдягала':'Вдягала цей образ?'),String(i));
     let recent='';
     const уЗаміні=[];
     const cacheKey=АКТИВНИЙ+'/'+key+'/',saved=seenGarments;
@@ -466,7 +466,7 @@ window.createMirrorPair = function(R) {
   }
   function future(key){
     const f=planned.find(t=>t[0]===key);if(!f)return;
-    R.dialog(f[1],'<p class="pair-plan-status">У планах</p>'+relation(e(f[2]),'·',e(f[3]),'pair-plan')+'<p>'+e(f[4])+'</p>');
+    R.dialog(f[1],'<p class="pair-plan-status">У планах</p>'+relation(e(заСтаттюП(f[2])),'·',e(f[3]),'pair-plan')+'<p>'+e(f[4])+'</p>');
   }
   function photo(){const field=node('ф-зріст')?.querySelector('input[type=file]');if(field)field.click();else{R.route('профіль',false);відкритиАркушПрофілю('ф-блок');}}
   function afterOccasion(key){if(!key)R.openDrawer(true);}
