@@ -555,6 +555,7 @@ def _взірець(ід, с, вхід, каталог):
 
 
 # find_item: річ, до якої шукає, — з її фото, з переліків ходу чи її словами
+_НЕ_ПРО_РІЧ = ("for_day", "like", пошук_покупки.НЕ_ЇЙ)
 _ДО_РЕЧІ = ("goes_with", "goes_with_photos", "goes_with_item")
 
 
@@ -579,10 +580,10 @@ def _до_речі(арг, с, вхід, товари, репліки, моде�
         return с, {"done": False, "reason": причина, **({"photos": фото} if фото else {})}, None, журнал
     її, _ = _її_для_суду([ід for ід in _її_речі(вхід) if ід not in (арг.get("goes_with") or ())], вхід)
     її = [р for р in map(покупка.річ_рядка, її) if р.ід not in {о.ід for о in опори}]
-    опис = {к: з for к, з in арг.items() if к not in ("for_day", "like", *_ДО_РЕЧІ)}
+    опис = {к: з for к, з in арг.items() if к not in (*_НЕ_ПРО_РІЧ, *_ДО_РЕЧІ)}
     try:
         опис, нема = yield from покупка.чиє(каталог, опис, с, модель)
-        р = yield from до_речі.підібрати(dict(_вхід_суду(вхід, с, арг.get("for_day") is not False), опис=опис), каталог, опори, її,
+        р = yield from до_речі.підібрати(dict(_вхід_суду(вхід, с, арг.get("for_day") is not False), опис=опис, не_їй=арг.get(пошук_покупки.НЕ_ЇЙ)), каталог, опори, її,
                                          с, модель)
     except ValueError as помилка:
         return с, {"done": False, "reason": str(помилка)}, None, журнал
@@ -597,7 +598,7 @@ def _пошук(арг, с, вхід, товари=None, модель=None):
     каталог = _каталог(вхід)
     if not каталог:
         return {"done": False, "reason": "no_catalogue"}, None, {}
-    опис = {к: з for к, з in арг.items() if к not in ("for_day", "like")}
+    опис = {к: з for к, з in арг.items() if к not in _НЕ_ПРО_РІЧ}
     взірець = _взірець(арг["like"], с, вхід, каталог) if арг.get("like") else None
     if взірець is not None:
         опис = пошук_покупки.схожа(взірець.запис, опис)
@@ -606,7 +607,7 @@ def _пошук(арг, с, вхід, товари=None, модель=None):
         if нема and not опис:
             return ({"done": True, "made_by_unknown": list(нема), "items": [],
                      "search": {"result": "catalogue_has_none", "count": 0}}, {"варіанти": [], "решта": []}, {})
-        р = yield from покупка.пошук(dict(_вхід_суду(вхід, с, арг.get("for_day") is not False), опис=опис,
+        р = yield from покупка.пошук(dict(_вхід_суду(вхід, с, арг.get("for_day") is not False), опис=опис, не_їй=арг.get(пошук_покупки.НЕ_ЇЙ),
                                крім=взірець and взірець.ід), каталог, с, модель)
     except ValueError as помилка:
         return {"done": False, "reason": str(помилка)}, None, {}
