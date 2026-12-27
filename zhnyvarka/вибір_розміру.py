@@ -5,23 +5,35 @@
 фільтр розділу й підпис без вибору — не вибір.
 """
 import re
+from urllib.parse import unquote
 
 ПІДПИС = re.compile(r"\W*(?:(?:оберіть|виберіть|вкажіть|обрати|вибрати|выберите|select|choose)\s+)?(?:ваш\s+|свій\s+|a\s+|your\s+)?"
-                    r"(?:розміри?|размеры?|sizes?)(?:\s+(?:взуття|одягу|обуви|одежды))?(?:\s*\(?(?:eu|eur|ua|int)\)?)?\s*[:*]?\s*", re.I)
+                    r"(?:розміри?|размеры?|sizes?)(?:\s+(?:чоловіч(?:ий|і|их|ого)|жіноч(?:ий|і|их|ого)|мужск(?:ой|ие|их|ого)|женск(?:ий|ие|их|ого)))?"
+                    r"(?:\s+(?:взуття|одягу|білизни|обуви|одежды|белья))?(?:\s*\(?(?:eu|eur|ua|int)\)?)?\s*[:*]?\s*", re.I)
 КНОПКА_РОЗМІРУ = re.compile(r"(?:size|розмір|размер)\s+(\S.*)", re.I)          # `aria-label="size xs"`: підпис на самій кнопці
-ВАРІАНТ = "option, button, a, label, li, input, [role=radio], [role=option], [class*=size-option], [class*=size__item]"
+ВАРІАНТ = ("option, button, a, label, li, input, [role=radio], [role=option], [class*=size-option], [class*=size__item], "
+           "[class*=size__tile], [class*=size-btn]")
+# Чим крамниця дає вибрати в рядку таблиці «Розмір | …»: таблиця мірок має в клітинках лише текст.
+КЕРУВАННЯ = ("select, button, input[type=radio], input[type=checkbox], [role=radio], [role=option], [class*=swatch], "
+             "[class*=variable-item], [class*=size-option], [class*=size__], [class*=size-btn]")
+# Атрибут розміру варіації Woo: такий `select` чи радіо — вибір розміру й без видимого підпису.
+АТРИБУТ_РОЗМІРУ = re.compile(r"attribute_(?:pa_)?(?:rozmi?r|razmer|size|розмір|размер)", re.I)
 ПІДПИС_ЧАСТИНИ = re.compile(r"(?:розмір|размер|size)\s.{2,40}", re.I)        # набір: «Розмір Топ LOUNGE» у вузлі `…sizes-title`
 КЛАС_ПІДПИСУ = re.compile(r"size[\w-]*(?:title|label|name|head)", re.I)
 КЛАС_РОЗМІРУ = re.compile(r"size|rozmir|razmer", re.I)
 ФІЛЬТР = re.compile(r"filter|facet|woof|sidebar|widget|fltsect", re.I)
+# Клас-налаштування макета (`no-sidebar`, `reviews-position-tabs`) чи колонка самої картки (`product__sidebar`) — не назва
+# панелі чи чужого блока: усередині лежить сам товар.
+МАКЕТ = re.compile(r"\S*-position-\S*|\S*(?<![a-z])(?:no|without|with|has)[-_]sidebar\S*|\S*product(?:-page)?__sidebar(?![\w-])", re.I)
 НЕМА_КЛАС = re.compile(r"(?:^|[\s_-])(?:disabled|unavailable|not-?available|stock-?out|out-?of-?stock|no-?stock|sold-?out|soldout|"
                        r"outofstock|missing|absent)(?:$|[\s_-])", re.I)
 НЕМА_СЛОВО = re.compile(r"нема|нет в наличии|out of stock|sold out|відсутн|повідомити", re.I)
 ЛІТЕРИ = r"(?:\d{1,2}\s?)?X{0,5}[SLМСM]"
 # Під підписом «Розмір» будь-яке коротке число чи літера — розмір; решта слів («Оберіть», «Таблиця розмірів») — ні.
 РОЗМІР = re.compile(r"(?:(?:EU|EUR|IT|FR|UK|US|DE|UA|INT|W|L)?\s?\d{1,3}(?:[.,]\d)?(?:\s*[-–/]\s*\d{1,3}(?:[.,]\d)?){0,3}(?:\s*(?:EU|UA))?"
-                    r"|%s(?:\s*[-–/]\s*%s)*|ONE\s*SIZE|1\s?SZ|OS|UN|UNI|OVERSIZE|УНІВЕРСАЛ\w*|ОДИН РОЗМІР)"
+                    r"|W\s?\d{2}\s?[-/X×]?\s?L\s?\d{2}|%s(?:\s*[-–/]\s*%s)*|ONE\s*SIZE|1\s?SZ|OS|UN|UNI|OVERSIZE|УНІВЕРСАЛ\w*|ОДИН РОЗМІР)"
                     r"(?:\s*\([\w\s.,/–-]{1,14}\))?" % (ЛІТЕРИ, ЛІТЕРИ), re.I)
+ДЖИНСОВИЙ = re.compile(r"W\s?(\d{2})\s?[-/X×]?\s?L\s?(\d{2})")      # талія й довжина: один напис «W30L32»
 КРОКІВ_УГОРУ = 5
 
 
@@ -44,7 +56,7 @@ def _розмір(вузол):
         з_даних = вузол.select_one("[data-text]")
         напис = (вузол.get("title") or (з_даних.get("data-text") if з_даних is not None else "") or "").strip()
     напис = напис.upper().replace("М", "M").replace("С", "S").replace("Х", "X") if len(напис) <= 9 else напис.upper()
-    return напис if РОЗМІР.fullmatch(напис) else None
+    return ДЖИНСОВИЙ.sub(r"W\1L\2", напис) if РОЗМІР.fullmatch(напис) else None
 
 
 def _перемикач(вузол):
@@ -91,18 +103,20 @@ def _класи(вузол):
 
 
 def _у_фільтрі(вузол):
-    return any(ФІЛЬТР.search(_класи(п) + " " + str(п.get("id") or "")) and п.name not in ("html", "body")
+    return any(ФІЛЬТР.search(МАКЕТ.sub("", _класи(п) + " " + str(п.get("id") or ""))) and п.name not in ("html", "body")
                for п in [вузол, *вузол.parents])
 
 
 def _підписи(кор):
-    """[(вузол, з якого шукати вибір, вузол підпису)]: видимий підпис або `aria-label` самого вибору."""
+    """[(вузол, з якого шукати вибір, вузол підпису)]: видимий підпис, `aria-label` самого вибору чи атрибут `select`."""
     вихід = []
     for рядок in кор.find_all(string=True):
         слова = " ".join(рядок.split()) if len(рядок) < 400 else ""
         if слова and (ПІДПИС.fullmatch(слова) or ПІДПИС_ЧАСТИНИ.fullmatch(слова) and КЛАС_ПІДПИСУ.search(_класи(рядок.parent))):
             вихід.append((рядок.parent, рядок.parent))
-    return вихід + [(в, None) for в in кор.select("[aria-label]") if ПІДПИС.fullmatch(в["aria-label"].strip())]
+    вихід += [(в, None) for в in кор.select("[aria-label]") if ПІДПИС.fullmatch(в["aria-label"].strip())]
+    return вихід + [(в, None) for в in кор.select("select")
+                    if АТРИБУТ_РОЗМІРУ.search(unquote(" ".join(str(в.get(а) or "") for а in ("name", "id", "data-attribute_name"))))]
 
 
 def _вибір(вузол, підпис, кор):
@@ -110,7 +124,11 @@ def _вибір(вузол, підпис, кор):
     розміру (dolcedonna), тому блок, що сам зветься розміром, читаємо весь."""
     варіанти = {}
     for _ in range(КРОКІВ_УГОРУ):
-        if вузол is None or вузол.name in ("table", "tr", "dl", "body", "html", "[document]"):
+        if вузол is None or вузол.name in ("table", "dl", "body", "html", "[document]"):
+            break
+        if вузол.name == "tr":                              # підпис в одній клітинці, вибір — в іншій того самого рядка
+            if вузол.select_one(КЕРУВАННЯ) is not None:
+                варіанти = _варіанти(вузол, підпис) or варіанти
             break
         if not варіанти or КЛАС_РОЗМІРУ.search(_класи(вузол)):
             варіанти = _варіанти(вузол, підпис) or варіанти
@@ -129,6 +147,11 @@ def розміри_вибору(кор, товар_є=None):
         if not _у_фільтрі(вузол):
             for розмір, нема in _вибір(вузол, підпис, кор).items():
                 знайдено[розмір] = знайдено.get(розмір, False) or нема
+    for радіо in кор.select("input[type=radio][name]"):
+        if АТРИБУТ_РОЗМІРУ.search(unquote(радіо["name"])) and not _у_фільтрі(радіо):
+            напис = (кор.find("label", attrs={"for": радіо["id"]}) if радіо.get("id") else None) or радіо.find_parent("label")
+            if напис is not None and (р := _розмір(напис)):
+                знайдено[р] = знайдено.get(р, False) or _нема(напис) or _нема(радіо)
     if not знайдено:                                        # підпис стоїть на самих кнопках
         знайдено = {р: _нема(в) for в in кор.select("button[aria-label], [role=option][aria-label], [role=radio][aria-label]")
                     if КНОПКА_РОЗМІРУ.fullmatch(в["aria-label"].strip()) and not _у_фільтрі(в) and (р := _розмір(в))}
@@ -141,8 +164,12 @@ def розміри_характеристики(пари):
 
     «Розмір на моделі» й «Розмір сумки» — інші підписи, їх не беремо."""
     значення = next((зн for ключ, зн in пари if ПІДПИС.fullmatch(ключ)), "")
-    частки = [" ".join(ч.upper().split()) for ч in re.split(r"[,;|]", значення)]
-    return list(dict.fromkeys(ч for ч in частки if РОЗМІР.fullmatch(ч)))
+    частки = []
+    for ч in re.split(r"[,;|]", значення):
+        ч = " ".join(ч.upper().split()).rstrip(" .")
+        окремі = re.sub(r"\b([2-9]) (?=X{0,2}L\b)", r"\1", ч).split()      # «50 52 54», але «2 XL» — один розмір
+        частки += окремі if not РОЗМІР.fullmatch(ч) and all(РОЗМІР.fullmatch(о) for о in окремі) else [ч]
+    return list(dict.fromkeys(ДЖИНСОВИЙ.sub(r"W\1L\2", ч) for ч in частки if РОЗМІР.fullmatch(ч)))
 
 
 _РОЗМІР_ЧИ_ЗАМІР = re.compile(r"\bРозмір\s+(one size|[\w/.-]{1,9})\s*:|\b((?:Довжина|Ширина|(?:Напів|Пів)?[Оо]бхват|Об[’'ʼ]?єм)\b[^:;|\d]{0,40}?)\s*:\s*(\d+(?:[.,]\d+)?(?:\s*[-–—]\s*\d+(?:[.,]\d+)?)?)\b")

@@ -92,7 +92,7 @@ import xml.etree.ElementTree as ET
 from urllib.parse import urljoin, urlparse, urlunparse, parse_qs, parse_qsl, urlencode, quote
 from ідентичність_сторінки import ідентифікатор_сторінки, ідентифікатор_запису
 from вибір_кольору import факти_вибору, переліки_кольору
-from вибір_розміру import заміри_за_розміром, розміри_вибору, розміри_характеристики
+from вибір_розміру import МАКЕТ, заміри_за_розміром, розміри_вибору, розміри_характеристики
 
 try:
     import requests
@@ -1853,7 +1853,7 @@ def прибрати_чуже(суп, h1, селектори=None):
         if вузол.decomposed or id(вузол) in предки:
             continue
         клас = " ".join(вузол.get("class") or []) + " " + str(вузол.get("id") or "")
-        if вузол.name in ("header", "footer", "nav") or _ЧУЖИЙ_КЛАС.search(клас):
+        if вузол.name in ("header", "footer", "nav") or _ЧУЖИЙ_КЛАС.search(МАКЕТ.sub("", клас)):
             вузол.decompose(); вирізано += 1
     return вирізано
 

@@ -209,9 +209,11 @@ _РОЗДІЛ_ТАК = re.compile(r"sukn|platt|plat[iy]|dress|bluz|blous|sorochk
     .filter(Boolean).flatMap(s => String(s).split(',').map(x => x.trim().split(' ')[0])).filter(s => /\\.(jpe?g|webp|png)/i.test(s) && !/logo|icon|sprite|payment|visa|master|flag|banner|placeholder|pixel|1x1|sizes?\\.(jpe?g|png|webp)|size[-_]?(chart|table|guide)/i.test(s));
   const main = блок ? блок.cloneNode(true) : null;
   if (main) main.querySelectorAll('script, style, noscript, header, footer, nav').forEach(e => e.remove());
-  const sizeRe = /^(XXS|XS|S|M|L|XL|XXL|XXXL|3XL|4XL|5XL|\\d{2}([-\\/]\\d{2})?|ONE ?SIZE|UNI|універсальн\\w*|один розмір)$/i;
+  const sizeRe = /^(XXS|XS|S|M|L|XL|XXL|XXXL|[2-9]XL|\\d{2}([-\\/]\\d{2})?|W\\d{2} ?\\/? ?L\\d{2}|ONE ?SIZE|UNI|універсальн\\w*|один розмір)$/i;
   const sizes = [];
-  (блок ? блок.querySelectorAll('select option, button, label, a, span, li, div') : []).forEach(e => { if (e.children.length <= 1) { const t = T(e);
+  const примітка = n => /^(SMALL|SUP|BR)$/.test(n.nodeName);             // «40» + «26 см» устілки — розмір 40
+  const свій = e => e.querySelector('small, sup') && [...e.childNodes].filter(n => !примітка(n)).map(n => n.textContent).join(' ').replace(/\\s+/g, ' ').trim() || T(e);
+  (блок ? блок.querySelectorAll('select option, button, label, a, span, li, div') : []).forEach(e => { if ([...e.children].filter(c => !примітка(c)).length <= 1) { const t = свій(e);
     if (sizeRe.test(t)) sizes.push({р: t.toUpperCase(), нема: !!(e.disabled || /disabled|out-of-stock|outofstock|sold|nostock|unavailable|not-available|нема|немає/i.test(e.className + ' ' + (e.title || '')))}); } });
   const crumbs = [...document.querySelectorAll('[class*=breadcrumb] a, [class*=breadcrumb] span, nav[aria-label*=read] a, [itemtype*=BreadcrumbList] [itemprop=name]')].map(T).filter(Boolean);
   const opts = [...document.querySelectorAll('[class*=color] [title], [class*=colour] [title], [data-color], [class*=color] option')].map(e => e.title || e.dataset.color || T(e)).filter(Boolean);
