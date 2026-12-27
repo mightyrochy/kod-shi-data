@@ -952,7 +952,7 @@ class Виконавець:
                 зап.update(await self._розібрати(вкладка, р, url, html, ж))
         except Exception as e:  # noqa
             зап["стан"], зап["помилка"] = "збій", (str(e).splitlines() or [type(e).__name__])[0][:160]
-        if html and зап["стан"] not in ("картка", "зникла"):
+        if html and (self.a.усі_сторінки or зап["стан"] not in ("картка", "зникла")):
             зап["сторінка"] = прохід.зберегти_сторінку(url, html)
         self._пиши(прохід, л, зап)
         return зап["стан"]
@@ -1049,6 +1049,7 @@ def main(argv=None):
     п.add_argument("--розділів", type=int, default=0, help="розділів на магазин (0 — за розміром крамниці: до 80, доки розділи дають нові адреси)")
     п.add_argument("--сторінок", type=int, default=0, help="сторінок пагінації на розділ (0 — до останньої)")
     п.add_argument("--пауза", type=float, default=0.8)
+    п.add_argument("--усі-сторінки", action="store_true", help="лишити в журналі й сторінки готових карток: нове читання — без крамниці")
     п.add_argument("--видимо", action="store_true")
     a = п.parse_args(argv)
     try:
