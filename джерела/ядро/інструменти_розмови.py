@@ -266,7 +266,7 @@ def готова_річ(ід, поле, с, вхід):
         try:
             return str(шафа[ід]["id"]), річ_гардероба.названа(шафа[ід], _з_каталогу(шафа[ід], вхід))
         except річ_гардероба.Непрочитна as чому:
-            raise читач.Хибне(поле, f"{ід}: the app cannot put this thing of hers into looks ({чому}); leave item out")
+            raise читач.Хибне(поле, f"{ід}: the app cannot put this thing of hers into looks ({чому}); leave item out") from чому
     if ід in записані:
         return ід, записані[ід]
     на_екрані = (інструменти.get("речі_екрана") or {}).get(ід)
