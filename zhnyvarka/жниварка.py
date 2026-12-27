@@ -2081,6 +2081,8 @@ def факти_з_картки(html_текст, url, селектори=None):
         ф["є_товар"] = False; ф["є_список"] = True       # розділ за адресою й без Product у розмітці (gepur 154, cher17)
     if not ф["фото"]:
         og = re.findall(r'<meta[^>]+property=["\']og:image(?::secure_url)?["\'][^>]+content=["\']([^"\']+)["\']', т, re.I)
+        # крамниця буває клеїть до домену назву речі замість шляху («https://opium.in.uaХуді…») — це не адреса знімка
+        og = [x for x in og if "://" not in x or re.match(r"https?://[\w.-]+(?::\d+)?/", x, re.I | re.A)]
         if og:
             ф["фото"] = [розекранувати(x) for x in og]; ф["фото_джерело"] = "og:image"
     альт = re.search(r'<link[^>]+hreflang=["\']uk(?:-ua)?["\'][^>]+href=["\']([^"\']+)["\']', т, re.I) or \

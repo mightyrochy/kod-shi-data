@@ -764,6 +764,13 @@ class ФормиЧоловічихКрамниць(unittest.TestCase):
                 маг = {"домен": "x.ua", "стать_типово": "чоловіче"}
                 self.assertEqual(жниварка.канонічний_запис(ф, маг, "картка")["слот"], чекаємо)
 
+    def test_назва_речі_замість_шляху_в_og_image_не_фото(self):
+        def фото(адреса):
+            return жниварка.факти_з_картки(
+                '<meta property="og:image" content="%s"><h1>Худі чоловічий</h1>' % адреса, "https://x.com.ua/p/1")["фото"]
+        self.assertEqual(фото("https://x.com.uaХуді чоловічий “Fear no one"), [])
+        self.assertEqual(фото("https://x.com.ua/a/b.jpg"), ["https://x.com.ua/a/b.jpg"])
+
     def test_назва_з_словом_обох_мов_не_російська(self):
         self.assertEqual(жниварка.російське("Кофта FLEECE пісочний"), [])
         self.assertEqual(жниварка.російське("Укорочені брюки - Білий"), [])
