@@ -12,7 +12,8 @@ from ядро.величини.силует import у_тон_низові  # noq
 from ядро.мірки import профіль_суду  # noqa: E402
 from ядро.поняття import Факт  # noqa: E402
 from ядро.слова_правил import постать  # noqa: E402
-from ядро.тести.записи_проб import річ_запису  # noqa: E402
+from ядро.стать import СТАТІ, ЧОЛОВІК  # noqa: E402
+from ядро.тести.записи_проб import день_прохання, річ_запису  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
 
 ЗОНА, ВИЩЕ = {"мета_зони": ("belly",)}, {"мета_важливо": ("taller",)}
@@ -25,10 +26,10 @@ def _річ(рядки, ід="р", довжина_см=None):
     return річ_запису(рядки, ід, поля={"довжина_виробу": Факт(мірка, "крамниця")} if довжина_см else {})
 
 
-def _день(зріст=None, **сказала):
+def _день(зріст=None, стать=None, **сказала):
     с = ситуація("ж3")
     с = replace(с, сказала={**с.сказала, **{п: Факт(в, "форма") for п, в in сказала.items()}})
-    return під_день.день(с, профіль=зріст and профіль_суду({"зріст": зріст}))
+    return під_день.день(с, профіль=зріст and профіль_суду({"зріст": зріст}), стать=стать)
 
 
 def _коди(день, *речі, вид="складання"):
@@ -143,16 +144,71 @@ class СловаПостаті(unittest.TestCase):
         self.assertEqual(_коди(_день(**ВИЩЕ), *речі, вид="опис"), {"K-BOD-05"})
 
     def test_звичайний_день_не_довший_за_800_знаків(self):
-        """Без її мети частина додає щонайбільше близько 800 знаків, хоч би які речі були в пулі."""
-        загальні = [с for с in постать.СЛОВА if "складання" in с.запити and с.код not in
-                    {"K-COL-08", "K-SIL-04"}]
+        """Без мети людини частина додає щонайбільше близько 800 знаків, хоч би які речі були в пулі."""
         речі = (*(_річ(f"place bottom | kind skirt | hem {край}", край) for край in ("mid-thigh", "below knee", "ankle")),
                 _річ("place bottom | kind skirt | fit hips fitted | toward hem even", "о"),
                 _річ("place bottom | kind skirt | toward hem flares", "а"),
                 _річ("place bottom | kind skirt | holds shape drapes", "с"),
                 _річ("place bottom | kind skirt\nd pleats at whole item, main: складки", "п"))
-        день = _день(154)
-        self.assertLessEqual(sum(len(с.мовити(день, речі)) + 30 for с in загальні), 800)
+        for хто in СТАТІ:
+            загальні = [с for с in постать.СЛОВА if "складання" in с.запити and с.кому in (None, хто)
+                        and с.код not in {"K-COL-08", "K-SIL-04", "K-MEN-30"}]
+            with self.subTest(хто):
+                self.assertLessEqual(sum(len(с.мовити(_день(154, хто), речі)) + 30 for с in загальні), 800)
+
+
+class Чоловікові(unittest.TestCase):
+    """Слова чоловічої постаті — лише за його мети; жінчиних він не чує, а вона — його."""
+    ВІЛЬНІ = (_річ("place top | kind shirt | collar type shirt | fit top voluminous; waist loose; hips straight", "верх"),
+              _річ("place bottom | kind trousers | hem ankle | fit waist straight; hips loose", "низ"))
+
+    def _слова(self, день, *речі, вид="складання"):
+        return {с["id"]: с["rule"] for с in слова_правил.для(вид, день, речі)}
+
+    def test_мети_не_названо_постаті_не_виправляє(self):
+        for вид in ("складання", "ремонт", "розмова"):
+            слова = self._слова(_день(178, ЧОЛОВІК), *self.ВІЛЬНІ, вид=вид)
+            self.assertFalse({"K-MEN-30", "K-SIL-04", "K-LEN-01"} & set(слова), вид)
+        слова = self._слова(_день(178, ЧОЛОВІК), *self.ВІЛЬНІ)
+        self.assertIn("complete on him", слова["K-SIL-01"], "вільне з вільним — цілий силует")
+
+    def test_його_мета(self):
+        живіт = _день(178, ЧОЛОВІК, мета="conceal", мета_зони=("belly",))
+        for вид, код in (("складання", "K-MEN-30"), ("ремонт", "K-MEN-30")):
+            self.assertIn(код, self._слова(живіт, *self.ВІЛЬНІ, вид=вид))
+            self.assertNotIn(код, self._слова(_день(178, мета="conceal", мета_зони=("belly",)), *self.ВІЛЬНІ, вид=вид))
+        вище = self._слова(_день(170, ЧОЛОВІК, **ВИЩЕ), *self.ВІЛЬНІ)
+        self.assertIn("shoes in the tone of the trousers", вище["K-SIL-04"])
+        self.assertNotIn("slit", вище["K-SIL-04"])
+
+    def test_ростовка_за_його_зростом(self):
+        for зріст, слово in ((168, "short (S)"), (178, None), (190, "long (L)"), (None, None)):
+            with self.subTest(зріст):
+                є = self._слова(_день(зріст, ЧОЛОВІК)).get("K-LEN-01")
+                self.assertIs(є is not None and слово in є if слово else є is None, True)
+        self.assertNotIn("coat", self._слова(_день(168, ЧОЛОВІК, смуга_погоди="frost"))["K-LEN-01"],
+                         "у мороз довжину верхнього шару вирішує тепло")
+
+    def test_поли_сорочки_й_довгі_штани(self):
+        сорочка, низ = self.ВІЛЬНІ
+        жакет = _річ("place outer layer | kind blazer | collar type lapels", "жакет")
+        день = _день(178, ЧОЛОВІК)
+        self.assertIn("mid-seat", self._слова(день, сорочка, низ, вид="ремонт")["K-MEN-29"])
+        self.assertIn("always tucked in", self._слова(день, сорочка, низ, жакет, вид="ремонт")["K-MEN-29"])
+        self.assertNotIn("K-MEN-29", self._слова(день, _річ("place top | kind t-shirt", "ф"), низ, вид="ремонт"))
+        штани = "place bottom | kind trousers | hem {} | fit hips straight | toward hem even"
+        self.assertIn("K-MEN-05", self._слова(день, _річ(штани.format("floor"), "д"), вид="опис"))
+        for край in ("foot / floor", "ankle"):
+            self.assertNotIn("K-MEN-05", self._слова(день, _річ(штани.format(край), край), вид="опис"), край)
+
+    def test_спідниця_лише_його_або_названа_ним(self):
+        """K-MEN-72: річ, яку чоловік сам назвав чи має, стилістка вдягає добре; каталожної йому не пояснюють."""
+        рядки = "place bottom | kind skirt | hem below knee"
+        день = _день(178, ЧОЛОВІК)
+        self.assertNotIn("K-SIL-10", self._слова(день, _річ(рядки, "к")))
+        self.assertIn("K-SIL-10", self._слова(день, replace(_річ(рядки, "ш"), чия="її")))
+        self.assertIn("K-SIL-10", self._слова(день_прохання(день, kind=("skirt",)), _річ(рядки, "к")))
+        self.assertIn("K-SIL-10", self._слова(_день(178), _річ(рядки, "к")))
 
 
 class ПозначкиПостаті(unittest.TestCase):
@@ -187,6 +243,14 @@ class ПозначкиПостаті(unittest.TestCase):
         for поле in ({"поверхня": "stairs"}, {"рух": "kneel"}, {"рух": "sit", "поверхня": "stairs"}):
             self.assertEqual(self._позначки(_день(**поле), вузька), ["narrow hem: hard for her stairs or knees"], поле)
         self.assertEqual(self._позначки(_день(), _річ("place dress | kind dress | hem ankle | stride ?", "н")), [], "запис мовчить")
+
+
+    def test_край_на_його_зріст_лише_з_сантиметрів(self):
+        """Оцінка з фото рахує від зросту моделі-жінки, тож чоловікові її не кажемо."""
+        for см, слова in ((122, ["on him the hem falls below the calf"]), (None, [])):
+            пальто = _річ("place outer layer | kind coat | hem widest calf", f"п{см}", см)
+            with self.subTest(см):
+                self.assertEqual(self._позначки(_день(152, ЧОЛОВІК), пальто), слова)
 
 
 class ЛініяВТон(unittest.TestCase):
