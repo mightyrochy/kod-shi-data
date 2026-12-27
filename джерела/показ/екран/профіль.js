@@ -186,6 +186,7 @@ const міркаЗОдиницеюП = (к, число) => String(число).re
    у чоловіка інші (`data-стать`), міняються тут; решту питають свої малювачі (`заСтаттюП`). */
 Екран.малювач('стать', ['стать', 'профілі'], () => {
   const видно = вибірСтатіВидноП(), обрана = чоловікП() ? 'man' : 'woman', ряд = $('стать-вибір');
+  document.documentElement.dataset.людина = обрана;   /* малюнки порожніх полів (`показ.css`, `--portrait-art`) */
   document.querySelectorAll('[data-стать]').forEach(е => {
     const поле = е.matches('input') ? 'placeholder' : 'textContent';
     е.dataset.жінці ||= е[поле].trim();
