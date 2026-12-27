@@ -255,17 +255,12 @@ def одна_версія(адреси, мова):
 
 
 def json_ld(html):
+    from жниварка import розібрати_ld
     вих = []
     for м in re.finditer(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', html or "", re.S | re.I):
-        т = м.group(1).strip()
-        try:
-            в = json.loads(т)
-        except Exception:  # noqa
-            try:
-                в = json.loads(re.sub(r",\s*([\]}])", r"\1", т))
-            except Exception:  # noqa
-                continue
-        вих.extend(в if isinstance(в, list) else [в])
+        в = розібрати_ld(м.group(1))
+        if в is not None:
+            вих.extend(в if isinstance(в, list) else [в])
     return вих
 
 
