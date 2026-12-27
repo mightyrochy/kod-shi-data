@@ -166,7 +166,10 @@ class УДоборі(unittest.TestCase):
         self.assertEqual(self._знайдено(_профіль(ХРИСТИНА), не_їй=True)[1], 0)
         профіль = _профіль(ХРИСТИНА, ("ua", 50))
         self.assertEqual(self._знайдено(профіль, size=[{"in": "ua", "is": 42}])[1], 0)
-        self.assertEqual(self._знайдено(профіль, size=[{"in": "ua", "is": 50}])[1], 1)
+        self.assertEqual(self._знайдено(профіль, size=[{"in": "eu", "is": 36}])[1], 0)   # те саме 42
+        for свій in ({"in": "ua", "is": 50}, {"in": "eu", "is": 44}, {"in": "letters", "is": "XL"}):
+            with self.subTest(свій=свій):
+                self.assertEqual(self._знайдено(профіль, size=[свій])[1], 1)
 
 
 if __name__ == "__main__":
