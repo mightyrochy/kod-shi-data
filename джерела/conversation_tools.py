@@ -22,7 +22,7 @@ import re
 
 import slots as _СЛОТИ
 from ядро.договір_розмови import НОМЕРИ_СЛІВ as _НОМЕРИ_СЛІВ, РІЧ_З_ЇЇ_СЛІВ as _РІЧ_З_ЇЇ_СЛІВ, СЛОВА as _СЛОВА
-from ядро.пошук_покупки import ПАРАМЕТРИ as ПАРАМЕТРИ_ПОШУКУ
+from ядро.пошук_покупки import НЕ_ЇЙ, ПАРАМЕТРИ as ПАРАМЕТРИ_ПОШУКУ
 from ядро.пул import СЛОТИ as _МІСЦЯ
 from ядро.слова_правил.розмова import ТЕМИ as _ТЕМИ_ПИТАННЯ
 
@@ -210,6 +210,7 @@ _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
         "коли": "she asks to find an item in the catalogue, or what to buy, take or wear with a thing she has or sees",
         "вхід": {"type": "object", "additionalProperties": False,
                  "properties": {**ПАРАМЕТРИ_ПОШУКУ,
+                                НЕ_ЇЙ: {"type": "boolean", "const": True, "description": "it is for another person"},
                                 "goes_with": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
                                               "description": "ids of what she has or sees and wants something to go with; the "
                                                              "app compares every item with it; record is only what she asks "
