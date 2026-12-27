@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is going to the theatre. It is a premiere. She is going on Friday. She is going with colleagues. She is tired of black. She wants something beautiful. She does not want it to be fully evening dress. She wears clothing size EU 38. Her shoe size is 39. It is at seven in the evening. She is getting there by metro. Then she walks for about five minutes. It is minus one outside. It is wet outside.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"речі\": [{\"colours.family\": [\"black\"]}, {\"dressiness\": [\"evening\", \"ceremonial\"]}]}, \"source\": \"her_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"theatre\", \"source\": \"her_words\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"friday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"possible_rain\", \"source\": \"derived\"}, \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": {\"value\": 5, \"source\": \"her_words\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"evening\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"theatre\", \"outdoors\": false, \"part_of_day\": \"evening\", \"source\": \"her_words\", \"occasion\": \"theatre\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}], \"place\": \"theatre\", \"unknown\": [\"role\", \"month\", \"wind_band\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Dress – softly fitted knit sheath with a high draped neckline and long sleeves, midi length to mid-calf, deep emerald (#0F5C4A), fine merino wool.\\nCoat – single-breasted wrap coat with a shawl collar and tie belt, long, covering the dress hem, warm camel (#B58A5E), wool and cashmere blend with a water-repellent finish.\\nTights – semi-opaque, full length, deep emerald (#12493C), microfibre.\\nBoots – sleek ankle boots with an almond toe, low block heel and grippy rubber sole, ankle height, size 39, chocolate brown (#4A2E22), water-resistant smooth leather.\\nScarf – long, narrow, loosely draped, soft ivory (#EDE4D3), cashmere.\\nGloves – close-fitting, wrist length, chocolate brown (#4A2E22), leather with a wool lining.\\nBag – small structured top-handle bag with a detachable shoulder strap, compact, deep burgundy (#6B1F2E), smooth leather.\\nEarrings – sculptural drops, short, warm gold (#C9A24B), gold-plated brass.\\n\\nEmerald gives you the richness a premiere deserves without any black, while the fine knit and clean midi line keep it beautiful but well short of evening dress, so you will sit comfortably among colleagues. The long camel coat and soft scarf keep you warm between the metro and the theatre. The low, grippy boots handle the wet, freezing pavement and still look polished indoors. Gold earrings and a burgundy bag add just enough sense of occasion once your coat is off.\"}],\"usage\":{\"input_tokens\":2309,\"output_tokens\":544},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.227
+ }
+}

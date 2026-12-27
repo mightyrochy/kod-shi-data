@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Dress: softly fitted A-line with a gentle V-neck and full-length sheer sleeves, midi length falling to mid-calf, dusty sapphire blue (#4A6284), silk-blend crepe with silk chiffon sleeves and a matching lining in the body\\nCoat: straight, softly tailored wrap coat with a shawl collar and tie belt, long enough to cover the dress, deep navy (#1F2A44), wool and cashmere blend\\nTights: smooth and sheer, full length, soft neutral beige (#C4A089), fine microfibre\\nShoes: closed almond-toe pumps with an ankle strap and a low, stable block heel, low-cut upper, muted taupe (#8C7B70), suede\\nBag: small structured clutch with a slim detachable chain, compact length, muted taupe (#8C7B70), suede\\nEarrings: small pearl-drop style, short drop, soft grey (#A9A9B0), grey pearl with silver-tone setting\\nBracelet: slim single line, close fit at the wrist, silver (#B8BCC2), silver-tone metal with small crystals\\nGloves: simple fitted pair for the journey, wrist length, deep navy (#1F2A44), leather with a warm lining\\n\\nWhy this works: The dusty sapphire is rich and graceful for the mother of the bride, while staying calm and leaving white to the bride. The sheer sleeves keep your arms covered and still feel light and festive indoors. The fluid skirt and secure, low heel let you stand through the ceremony and dance comfortably into the evening. The warm long coat and gloves see you through the frost between the car and the hall.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"приглушено-сапфірова сукня А-силуету\\\",\\\"details\\\":\\\"м'яко приталений А-силует, делікатний V-подібний виріз, довгі напівпрозорі рукави, довжина міді до середини литки; шовковий креп, рукави з шовкового шифону, підкладка в тон\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#4A6284\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-синє пальто на запах\\\",\\\"details\\\":\\\"пряме, м'яко скроєне, із шалевим коміром і поясом, достатньо довге, щоб закрити сукню; суміш вовни та кашеміру\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"бежеві прозорі колготки\\\",\\\"details\\\":\\\"гладкі, прозорі, повної довжини; тонка мікрофібра\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#C4A089\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"сіро-коричневі замшеві туфлі\\\",\\\"details\\\":\\\"закритий мигдалеподібний носок, ремінець на щиколотці, низький стійкий блочний підбор, низький виріз; замша\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#8C7B70\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"сіро-коричневий замшевий клатч\\\",\\\"details\\\":\\\"невеликий структурований, компактний, з тонким знімним ланцюжком; замша\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#8C7B70\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"сірі перлинні сережки-підвіски\\\",\\\"details\\\":\\\"невеликі, з короткою підвіскою-краплею; сірі перли в оправі сріблястого кольору\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#A9A9B0\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"сріблястий тонкий браслет\\\",\\\"details\\\":\\\"тонка одинарна лінія, щільно прилягає до зап'ястя; сріблястий метал із дрібними кристалами\\\",\\\"slot\\\":\\\"bracelet\\\",\\\"color_hex\\\":\\\"#B8BCC2\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-сині шкіряні рукавички\\\",\\\"details\\\":\\\"прості, облягаючі, до зап'ястя, для дороги; шкіра з теплою підкладкою\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2341,\"output_tokens\":761},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.098
+ }
+}

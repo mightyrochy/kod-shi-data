@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is 49. The day is Wednesday. She is giving a presentation to management. She wears clothing size 46. Her shoe size is 39. She wants a skirt. She wants to look confident. It is warm in the office. She gets there by car. It is minus six outside.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"skirt\"]}, \"name\": \"спідницю\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"her_words\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"derived\"}, \"role\": {\"value\": \"speaker\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"wednesday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"sit\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"presentation\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"business\"}], \"place\": \"presentation\", \"unknown\": [\"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-knit turtleneck, slim but not tight, long sleeves, hip length, worn tucked in, soft ivory #EDE6D6, merino wool\\nPencil skirt, high-waisted with a back vent for easy sitting, just below the knee, deep navy #1F2A44, wool blend with a little stretch\\nSingle-breasted blazer, softly structured shoulders, one button, hip length, deep navy #1F2A44, wool blend matching the skirt\\nTights, semi-opaque, full length, dark navy #202638, microfibre\\nPumps, almond toe, stable block heel of medium height, size 39, burgundy #6B1F2E, smooth leather\\nBelt, narrow with a small clean buckle, burgundy #6B1F2E, smooth leather\\nEarrings, small sculpted studs, gold tone #C9A24A, polished metal\\nWatch, slim round face, narrow strap, burgundy #6B1F2E, leather\\nCoat for the way to and from the car, straight wrap style with a tie belt, mid-calf length, camel #B08A5E, wool with cashmere\\nBoots for the way, ankle height, flat grippy sole, size 39, dark brown #3B2A22, leather, swapped for the pumps at the office\\n\\nThe navy blazer and skirt read as one suit, which gives you a composed, authoritative line in front of management. The ivory knit brightens your face and keeps the look softer than a stiff shirt while staying comfortable in a warm office, where you can take the blazer off if needed. Burgundy shoes and accessories add one confident accent without pulling attention from what you are saying. The camel coat and grippy boots cover the frost between home, car and office.\"}],\"usage\":{\"input_tokens\":2231,\"output_tokens\":559},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.052
+ }
+}
