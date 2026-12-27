@@ -252,6 +252,4 @@ class ПовзПротокол(TestCase):
                          self._міст(мовний_шар.мова, **вхід, відповідь_моделі=json.dumps(відповідь)))
         for ключ, з in (("відповідь_моделі", '{"her_wish": 1}'), ("відповіді_шару", [{"відповідь_моделі": '{"her_wish": 1}'}])):
             його = {"sex": "man", ключ: json.loads(json.dumps(з).replace("her_wish", "his_wish"))}
-            отримано = []
-            про_нього.крок(його, lambda в: отримано.append(в) or "{}")
-            self.assertEqual(отримано[0][ключ], з)
+            self.assertEqual(json.loads(про_нього.крок(його, json.dumps))[ключ], з)
