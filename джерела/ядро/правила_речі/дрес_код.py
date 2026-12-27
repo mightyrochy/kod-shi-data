@@ -60,7 +60,6 @@ _СМОКІНГ = {"kind": ["dinner jacket", "dinner suit"]}
     ((*_БАЛЬНІ, "business_formal"), ("top",), ({"kind": ["polo"]},), None),
     (_З_ПІДЖАКОМ, ("top",), ({"collar.type": ["camp"]},), None),
     (_БАЛЬНІ, ("top",), ({"collar.type": ["button-down"]},), None),
-    (("white_tie",), ("top",), ({"shirt cuff": ["ordinary"]},), None),
     (_ВЕЧІРНІ, ("outer layer", "set"), ({"kind": ["suit jacket", "suit"]},), None),
     (_БАЛЬНІ, ("outer layer",), ({"kind": ["tailored jacket"]},), None),
     (("business_formal", "cocktail", "semi_formal", "business_casual", "smart_casual", "dressy_casual", "casual", _ОФІС),
