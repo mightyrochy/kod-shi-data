@@ -4,18 +4,22 @@
 // Ідентифікатори збігаються з ідентифікаторами рушія.
 window.MirrorIndex = (() => {
   const initialCount = 28890; // Значення з build_index.py.
-  const assetName = "catalog.json.gz";
+  // Полиця в жінки й у чоловіка своя (`індекс_пошуку.py`); чужої не показуємо: нема свого файла — каталог недоступний.
+  const SHELVES = {woman:{file:"пошук",asset:"catalog.json.gz"},man:{file:"пошук_чоловіка",asset:"catalog-men.json.gz"}};
+  const mine = () => SHELVES[чоловікП() ? "man" : "woman"];
+  const address = side => ФАЙЛИ_ПОКАЗУ_П ? ФАЙЛИ_ПОКАЗУ_П[side.file] : window.MirrorFiles?.[side.asset] || side.asset;
   function unavailable(reason) {
     const error = new Error(reason);
     error.name = "MirrorCatalogueError";
     return error;
   }
-  async function openSnapshot() {
+  async function openSnapshot(side) {
+    const from = address(side);
+    if (!from) throw unavailable("Не вдалося завантажити каталог. Спробуй ще раз.");
     let response;
     try {
       /* викладена сторінка везе індекс файлом поруч (`ФАЙЛИ_ПОКАЗУ_П`), зібрана — у собі */
-      response = ФАЙЛИ_ПОКАЗУ_П ? await fetch(ФАЙЛИ_ПОКАЗУ_П.пошук, {cache: "force-cache"})
-        : await fetch(window.MirrorFiles?.[assetName] || assetName);
+      response = ФАЙЛИ_ПОКАЗУ_П ? await fetch(from, {cache: "force-cache"}) : await fetch(from);
     } catch {
       throw unavailable("Не вдалося завантажити каталог. Відкрий сайт або автономний файл Люстерка й повтори пошук.");
     }
@@ -46,13 +50,15 @@ window.MirrorIndex = (() => {
     }
     return {rows:json.rows,meta:json.meta,byId};
   }
-  let loaded, loading;
-  function store() {
-    if (loaded) return Promise.resolve(loaded);
-    if (!loading) {
-      loading = openSnapshot().then(db => { loaded=db; return db; }).finally(() => { loading=null; });
-    }
-    return loading;
+  function store(side = mine()) {
+    if (side.loaded) return Promise.resolve(side.loaded);
+    side.loading ||= openSnapshot(side).then(db => side.loaded=db).finally(() => { side.loading=null; });
+    return side.loading;
+  }
+  // Кладе файл своєї полиці в кеш браузера: відкриють каталог — він уже на телефоні.
+  function prefetch() {
+    const from = ФАЙЛИ_ПОКАЗУ_П && address(mine());
+    if (from) fetch(from, {priority:"low",cache:"force-cache"}).then(r => r.arrayBuffer()).catch(() => {});
   }
   function asProduct(row) {
     if (!row) return null;
@@ -66,7 +72,7 @@ window.MirrorIndex = (() => {
     return asProduct(db.byId.get(id));
   }
   // Без очікування: рядок каталогу, null — такого нема, undefined — індекс ще не прочитано.
-  function now(id) { return loaded ? asProduct(loaded.byId.get(id)) : undefined; }
+  function now(id) { const {loaded}=mine(); return loaded ? asProduct(loaded.byId.get(id)) : undefined; }
   function naturalInteger(value, fallback, maximum) {
     if (value==null || !Number.isFinite(Number(value))) return fallback;
     return Math.min(maximum,Math.max(0,Math.floor(Number(value))));
@@ -95,5 +101,5 @@ window.MirrorIndex = (() => {
     const rows=shelfRows(db,(seed||0)>>>0);
     return {results:rows.slice(from,from+count).map(asProduct),total:rows.length,offset:from,limit:count};
   }
-  return {shelf,get,now,ready:()=>store().then(()=>{}),get count(){return loaded?.meta.count || initialCount;},get metadata(){return loaded?.meta || null;}};
+  return {shelf,get,now,prefetch,ready:()=>store().then(()=>{}),get count(){return mine().loaded?.meta.count || initialCount;},get metadata(){return mine().loaded?.meta || null;}};
 })();

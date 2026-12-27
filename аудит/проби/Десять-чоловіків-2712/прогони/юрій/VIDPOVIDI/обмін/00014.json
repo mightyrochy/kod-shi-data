@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is his.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"own\": \"<id from his_items or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\", \"\\\"his_items\\\" — his own items; an item of the description that is one of them gets its id in \\\"own\\\"\"]}, \"description\": \"Coat: straight single-breasted car coat with a turn-down collar, mid-thigh length, deep navy (#1F2A3D), water-repellent wool blend with a warm lining\\nSweater (yours): crew-neck, grey, wool\\nT-shirt: close-fitting crew-neck worn fully under the sweater, hip length, off-white (#F1EEE7), cotton jersey\\nJeans (yours): straight, dark blue, denim\\nBoots (yours): brown suede\\nSocks: ribbed, mid-calf, charcoal (#36383D), merino wool blend\\nBelt: slim, with a simple brushed metal buckle, dark brown (#4A2F22), smooth leather\\nScarf: long, narrow, camel (#B08A5B), soft wool\\nUmbrella: compact folding, black (#161616), water-resistant polyester\\n\\nThe grey sweater, dark jeans and brown suede make a relaxed but put-together look that suits an evening date at a restaurant. The navy coat keeps the lines clean and protects you from the cold and rain between the car and the door, then comes off easily at the table. A camel scarf and dark brown belt pick up the warmth of your boots and tie the outfit together. Treat the suede with a water-repellent spray beforehand and use the umbrella on the way in to keep the boots looking good.\", \"his_items\": [{\"id\": \"її-с1\", \"name\": \"темно-сині прямі джинси\"}, {\"id\": \"її-с2\", \"name\": \"сірий вовняний светр\"}, {\"id\": \"її-с3\", \"name\": \"коричневі замшеві черевики\"}]}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"темно-синє пальто\\\",\\\"details\\\":\\\"пряме однобортне пальто з відкладним коміром, до середини стегна, водовідштовхувальна вовняна суміш із теплою підкладкою\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#1F2A3D\\\",\\\"own\\\":null,\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"сірий вовняний светр\\\",\\\"details\\\":\\\"круглий виріз, вовна\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":null,\\\"own\\\":\\\"її-с2\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"молочна футболка\\\",\\\"details\\\":\\\"прилегла, з круглим вирізом, повністю схована під светром, до стегон, бавовняний трикотаж\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#F1EEE7\\\",\\\"own\\\":null,\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-сині прямі джинси\\\",\\\"details\\\":\\\"прямий крій, денім\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":null,\\\"own\\\":\\\"її-с1\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"коричневі замшеві черевики\\\",\\\"details\\\":\\\"замша\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":null,\\\"own\\\":\\\"її-с3\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"графітові шкарпетки\\\",\\\"details\\\":\\\"у рубчик, до середини литки, суміш із мериносовою вовною\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#36383D\\\",\\\"own\\\":null,\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-коричневий шкіряний ремінь\\\",\\\"details\\\":\\\"тонкий, із простою матовою металевою пряжкою, гладка шкіра\\\",\\\"slot\\\":\\\"belt\\\",\\\"color_hex\\\":\\\"#4A2F22\\\",\\\"own\\\":null,\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"кемеловий шарф\\\",\\\"details\\\":\\\"довгий вузький, м’яка вовна\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#B08A5B\\\",\\\"own\\\":null,\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"чорна складана парасолька\\\",\\\"details\\\":\\\"компактна, водостійкий поліестер\\\",\\\"slot\\\":\\\"accessory\\\",\\\"color_hex\\\":\\\"#161616\\\",\\\"own\\\":null,\\\"worn\\\":\\\"true\\\"}]}\"}],\"usage\":{\"input_tokens\":2373,\"output_tokens\":794},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.177
+ }
+}

@@ -132,6 +132,7 @@ class ВкластиЗаписиТест(unittest.TestCase):
         позначкою сторожа «військові знаки» в індекс не йде зовсім (ПРОДУКТ, «Каталог і розбір»; власник 10.12)."""
         import contextlib
         import gzip
+        import pickle
         from pathlib import Path
         from tempfile import TemporaryDirectory
         from unittest.mock import patch
@@ -162,7 +163,16 @@ class ВкластиЗаписиТест(unittest.TestCase):
             збірка.write_text("", encoding="utf-8")
             індекс_пошуку.build(збірка, вихід)
             рядки = json.loads(gzip.decompress(вихід.read_bytes()))["rows"]
+            # полиця чоловіка: речі з його прочитаного каталогу, порціями, а не з готової бази
+            каталог = Path(тека) / "каталог_чоловіка.bin"
+            with gzip.open(каталог, "wb") as файл:
+                for частина in (2, [{"id": "купальник"}], [{"id": "без-фото"}], ["далі не рядки"]):
+                    pickle.dump(частина, файл)
+            (Path(тека) / "чоловіки.xml").write_text("<offers/>", encoding="utf-8")
+            індекс_пошуку.build(збірка, вихід, men=(Path(тека) / "чоловіки.xml", каталог))
+            чоловікові = json.loads(gzip.decompress(вихід.read_bytes()))["rows"]
         self.assertEqual(sorted((р[0], len(р[9]), р[14]) for р in рядки), [("без-фото", 0, False), ("сукня", 1, True)])
+        self.assertEqual({р[0] for р in чоловікові if р[14]}, {"купальник", "без-фото"})
 
     def test_пошук_каталогу_не_бере_вгаданої_родини_тканини(self):
         import індекс_пошуку

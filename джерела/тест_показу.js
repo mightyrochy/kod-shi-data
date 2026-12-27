@@ -249,6 +249,7 @@ function підставити(html, фід, підпис) {
     return html
       .replace(/const МОДУЛІ_ПОКАЗУ = "[^"]*";/, 'const МОДУЛІ_ПОКАЗУ = "ЗАГЛУШКА";')
       .replace(/const packed = "[a-zA-Z0-9+/=]{1000,}";/, 'const packed = "";')
+      .replace(/const packedMen = "[a-zA-Z0-9+/=]{1000,}";/, 'const packedMen = "";')
       .replace(/const ФІД_П = "[^"]*";/, 'const ФІД_П = ' + JSON.stringify(фід) + ';')
       .replace(/const КАТАЛОГ_ПІДПИС_П = "[^"]*";/, 'const КАТАЛОГ_ПІДПИС_П = ' + JSON.stringify(підпис) + ';');
   }
@@ -8199,6 +8200,20 @@ async function звіритиРедакціюВидалення(){
          && чоловік[1].каталог.адреса === new URL('каталог_чоловіка.bin?v=bbbbbbbbbbbb', адреса).href
          && чоловік[1].каталог.сума === 'b'.repeat(64) && чоловік[1].каталог.розмір === 20 && чоловік[1].каталог.лише_файл === true,
          чоловік);
+    /* полиця каталогу в гардеробі: та сама стать — той самий набір речей, що й у доборі */
+    const брано = [], старийFetch = с.w.fetch, полиця = {};
+    const рядок = (ід, назва) => [ід + "@к", назва, "top", "Верх", "к", 100, "", "", "", [], "", "", true, "", true];
+    с.w.fetch = async адр => { брано.push(адр); const його = /men/.test(адр);
+      const байти = new с.w.TextEncoder().encode(JSON.stringify({meta: {count: 1}, rows: [його ? рядок("ч", "Піджак") : рядок("ж", "Блуза")]}));
+      return {ok: true, arrayBuffer: async () => байти.buffer}; };
+    for (const стать of ["man", "woman", "man"]) {
+      с.w.eval(`ДАНІ_ПРОФІЛЮ_П.sex = '${стать}'`);
+      полиця[стать] = [(await с.w.MirrorIndex.shelf({limit: 5, seed: 1})).results.map(р => р.name).join(), с.w.MirrorIndex.now("ч@к")?.name ?? null];
+    }
+    с.w.fetch = старийFetch;
+    тест("полиця каталогу — своя в чоловіка й у жінки, кожну читаємо раз; річ чужої полиці за ід не знаходимо",
+         полиця.man.join() === "Піджак,Піджак" && полиця.woman[0] === "Блуза" && полиця.woman[1] === null
+         && брано.join() === "catalog-men.json.gz,catalog.json.gz", {полиця, брано});
     с.w.eval("ДАНІ_ПРОФІЛЮ_П.sex = null");
     с.w.eval("window.__підчасПідйому = () => { window.__підчасПідйому = null; ДАНІ_ПРОФІЛЮ_П.sex = 'man'; };");
     await клич();
