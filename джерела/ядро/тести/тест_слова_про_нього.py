@@ -4,10 +4,11 @@ import json
 import re
 from pathlib import Path
 from unittest import TestCase
+from unittest.mock import patch
 
 import слова_про_нього as про_нього
 import ядро
-from ядро import протокол
+from ядро import протокол, слова_правил
 from ядро.тести import обвязка
 from ядро.тести.тест_н2 import _складений_каталог
 from ядро.тести.тест_н3 import _складач
@@ -131,6 +132,24 @@ class Слова(TestCase):
         self.assertEqual(непевні, set())
 
 
+def _без_шкали(запити):
+    """Запити без того, що чоловікові своє за змістом, а не займенником, — шкали розмірів: її систем у формі відповіді розмови
+    і правил читання розміру. Їх звіряє `тест_чоловічі_розміри`."""
+    вихід = json.loads(json.dumps(list(запити)))
+    for вид, модель in вихід:
+        if вид not in ("розмова", "розмір"):
+            continue
+        з, = модель["messages"]
+        тіло = json.loads(з["content"])
+        if вид == "розмір":
+            del тіло["task"]["rules"]
+        else:
+            for договір in (модель["response_format"]["json_schema"]["schema"], тіло["task"]["answer_schema"]):
+                del договір["$defs"]["size"]["properties"]["in"]["enum"]
+        з["content"] = json.dumps(тіло)
+    return вихід
+
+
 class Запити(TestCase):
     def _збір(self, хто):
         # `мова_картки` просить пояснення образу; самої відповіді на нього не даємо — досить запиту.
@@ -155,7 +174,11 @@ class Запити(TestCase):
                 жіночі, чоловічі = запити(None), запити("man")
                 self.assertEqual(запити("woman"), жіночі)
                 self.assertEqual([в for в, _ in чоловічі], [в for в, _ in жіночі])
-                self.assertEqual(чоловічі, [(в, про_нього.запит(в, м)) for в, м in жіночі])
+                # Різне за позначкою `кому` каже `тест_стать`; тут — що спільне про нього те саме.
+                with patch.multiple(слова_правил, **{назва: tuple(с for с in getattr(слова_правил, назва) if с.кому is None)
+                                                     for назва in ("СЛОВА", "ПОЗНАЧКИ")}):
+                    self.assertEqual(_без_шкали(запити("man")),
+                                     _без_шкали((в, про_нього.запит(в, м)) for в, м in запити(None)))
                 for вид, модель in чоловічі:
                     тіла = [json.loads(п["content"]) for п in модель["messages"]] + [модель.get("response_format")]
                     вказівки = (т.replace(про_нього.ВІН["en"], "") for т in _указівки(тіла))   # там і про саму стилістку
