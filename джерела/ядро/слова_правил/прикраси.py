@@ -143,7 +143,7 @@ _З_КОСТЮМОМ = будь(_костюм, є("верхній_шар", "kind
 
 
 def _темний_костюм(д, речі):
-    """K-MEN-18: темний костюм із костюмної тканини. Світлий, лляний чи бавовняний живе без краватки."""
+    """K-MEN-17: темний костюм із костюмної тканини. Світлий, лляний чи бавовняний живе без краватки."""
     return any(є_пункт(н.матеріали, "wool suiting", "smooth suiting", where=("outside",))
                and any(к["amount"].є("main") is True and к["lightness"].є("dark", "very dark") is True for к in н.кольори)
                for р in речі if р.слот == "комплект" for н in носії(р))
@@ -151,7 +151,7 @@ def _темний_костюм(д, речі):
 
 _краватка = є(None, "kind", "necktie")
 
-# K-MEN-18: де краватка належить дню — за кодом, а без коду за нагодою.
+# K-MEN-17: де краватка належить дню — за кодом, а без коду за нагодою.
 _день_краватки = будь(
     жалоба, сказала("письмовий_код", "business_formal", "black_tie_optional", "cocktail", "semi_formal"),
     усі(не(сказала("письмовий_код")), будь(_співбесіда, _весілля, місце_дня("office_corporate"))))
@@ -160,7 +160,7 @@ _метелик = сказала("письмовий_код", "black_tie", "crea
 
 
 def _без_краватки(д):
-    """K-MEN-18; на весіллі чорна краватка — прощальна (K-MEN-13)."""
+    """K-MEN-17; на весіллі чорна краватка — прощальна (K-MEN-13)."""
     if _день_краватки(д, ()):
         яка = "a plain one, not black" if _весілля(д, ()) and not жалоба(д, ()) else "a plain dark one"
         return f"This day asks for a tie with the dark suit: {яка}."
@@ -229,12 +229,14 @@ _ОПРАВА = "Frame shape is her taste, echoing or contrasting her features, 
           "or a bike a plain dark backpack.",
           усі(є("сумка", "kind", "backpack", "belt bag"), будь(_З_КОСТЮМОМ, є("верхній_шар", "kind", "coat"))),
           (РЕМОНТ,), кому=ЧОЛОВІК),
-    # K-MEN-17 разом із K-MEN-18: як краватку зав'язати й чим доповнити.
     Слово("K-MEN-17",
-          "Tie: as wide as the lapel, plain or with a small pattern, tip at the belt, small knot, collar buttoned. A "
-          "pocket square never of its cloth; when unsure, white linen.",
+          "Tie: as wide as the lapel, plain or with a small pattern, tip at the belt, small knot, collar buttoned.",
           _краватка, (РЕМОНТ, ОПИС), кому=ЧОЛОВІК),
+    # Той самий колір — K-ACC-10.
     Слово("K-MEN-18",
+          "Pocket square: never the tie's cloth or exact colour; if unsure, white linen.",
+          усі(_краватка, є("нагрудна_хустка")), (СКЛАДАННЯ, РЕМОНТ, ОПИС), кому=ЧОЛОВІК),
+    Слово("K-MEN-17.absent",
           _без_краватки,
           усі(_темний_костюм, _костюм, не(_краватка), не(_метелик)), (РЕМОНТ,), кому=ЧОЛОВІК),
     Слово("K-MEN-63",
