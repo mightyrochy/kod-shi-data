@@ -40,7 +40,7 @@ from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Позна
 from .барви import _помітний_макіяж
 from .матеріали import _ПАЛЬТОВІ
 from .умови import (_значення, будь, є, є_пункт, жалоба, запис, місце_дня, нагода, назвала_стиль, намір, не, носії, певно,
-                    сказала, тихо, усі, її_контраст)
+                    взяті_кольори, сказала, тихо, усі, її_контраст)
 
 _НА_СКЛАДЕНОМУ = (РЕМОНТ, ВИБІР)
 _ОДЯГ = ("верх", "низ", "сукня", "комплект", "верхній_шар")
@@ -380,11 +380,11 @@ _ЧОЛОВІЧИЙ_КОД = {
     "business_formal": "Business formal: dark suit, shirt, tie, leather shoes, dark socks.",
     "cocktail": "Cocktail: dark suit, shirt, leather shoes; a tie he can take off.",
     "semi_formal": "Semi-formal: dark suit, shirt, leather shoes; a tie he can take off.",
-    "festive": "Festive: dark suit or one special jacket, shirt, leather shoes; colour or texture in one piece.",
-    "business_casual": "Business casual: jacket or fine knit, shirt or polo, chinos or wool trousers, loafers or derbies.",
-    "smart_casual": "Smart casual: jacket, collared shirt, chinos or flannel trousers, leather shoes; whole dark jeans only where "
+    "festive": "Festive: dark suit or one special blazer, shirt, leather shoes; colour or texture in one piece.",
+    "business_casual": "Business casual: blazer or fine knit, shirt or polo, chinos or wool trousers, loafers or derbies.",
+    "smart_casual": "Smart casual: blazer, collared shirt, chinos or flannel trousers, leather shoes; whole dark jeans only where "
                     "the place is relaxed.",
-    "dressy_casual": "Dressy casual: jacket or good sweater, shirt or polo, trousers or dark jeans.",
+    "dressy_casual": "Dressy casual: blazer or good sweater, shirt or polo, trousers or dark jeans.",
     "casual": "Casual: clean whole jeans or chinos, plain T-shirt, polo or shirt, clean shoes.",
 }
 _СМОКІНГ = " A black suit with a bow tie is not a dinner suit."
@@ -419,17 +419,27 @@ _лише_своє = будь(нагода("sport", "home"), місце_дня("
 _буденне = не(будь(_співбесіда, _робота, _побачення, _вихід, _весілля, _храм, _лише_своє))
 
 
+def _барви_основи(д):
+    """K-MEN-16: основа барв — лише поки палітри дня не взято."""
+    return "" if взяті_кольори(д) else "; navy, grey, white"
+
+
+def _буденна_основа(д):
+    барви = "" if взяті_кольори(д) else " Navy, grey, white, light blue, one accent."
+    return f"No style named: easy everyday pieces; outfits differ in layer, trousers and shoes.{барви}"
+
+
 def _робота_без_краватки(д):
     if місце_дня("office_corporate")(д, ()):
         return "Corporate office: navy or grey suit, shirt, tie, leather shoes and bag, dark socks."
-    return ("Work: soft jacket or fine sweater, shirt or polo, chinos, loafers; navy, grey, white. IT: jeans, trainers; manual "
+    return (f"Work: soft blazer or fine sweater, shirt or polo, chinos, loafers{_барви_основи(д)}. IT: jeans, trainers; manual "
             "work: sturdy clothes.")
 
 
 def _вийти(д):
     if будь(нагода("formal_event"), місце_дня(*_УРОЧИСТІ_МІСЦЯ))(д, ()):
-        return "Formal evening: a suit, or a jacket with classic trousers; shirt, leather shoes."
-    return "Dark jeans or chinos, shirt or fine sweater, jacket, leather shoes; no sportswear."
+        return "Formal evening: a suit, or a blazer with classic trousers; shirt, leather shoes."
+    return "Dark jeans or chinos, shirt or fine sweater, blazer, leather shoes; no sportswear."
 
 
 def _лише_сидить(д, _речі):
@@ -515,7 +525,7 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
           "she says the loss is distant or long past, this eases. Never question her timing.",
           жалоба, кому=ЖІНКА),
     Слово("K-OCC-01",
-          "Funeral or mourning: dark suit, or dark jacket and trousers; white shirt, plain dark tie, closed shoes; no "
+          "Funeral or mourning: dark suit, or dark blazer and trousers; white shirt, plain dark tie, closed shoes; no "
           "shine. The family's custom wins; a distant or old loss eases it. Never question his timing.",
           жалоба, кому=ЧОЛОВІК),
     Слово("K-OCC-01-CARD",
@@ -568,11 +578,11 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
           усі(_на_вибір_дня, _вихід, не(_побачення), не(_весілля)), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     # K-MEN-68 із барвами K-MEN-16; одну мову образу (K-MEN-69) каже спільне K-REG-01.
     Слово("K-MEN-68",
-          "Dark jeans or chinos, plain top, clean shoes; navy, grey, white, light blue, one accent.",
+          _буденна_основа,
           усі(_на_вибір_дня, _буденне, не(тихо)), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     # K-MEN-11 несе й `драбина.стеля_норми`; чоловікові слово каже ще, чим саме піднятись.
     Слово("K-MEN-11",
-          "How smart it is, is not known: one step smarter, by a jacket or tie he can take off.",
+          "How smart it is, is not known: one step smarter, by a blazer or tie he can take off.",
           усі(_без_коду, _рівень_невідомий, будь(_вихід, місце_дня("conference")), не(_побачення), не(жалоба)),
           (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     Слово("K-MEN-13",
@@ -581,8 +591,8 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
           усі(_без_коду, будь(_робота, _співбесіда, _весілля), не(_вечір), не(жалоба),
               не(назвала_стиль("minimalism", "rock", "dramatic")), _чорний_костюм), (РЕМОНТ,), кому=ЧОЛОВІК),
     Слово("K-MEN-36",
-          "He sits long: a waist that neither presses nor slips, nothing bulky behind; in a wheelchair sleeves clear of "
-          "the wheels, a wide or zipped leg.",
+          "He sits long: a waist that neither presses nor slips, nothing bulky behind. If he said wheelchair: sleeves "
+          "clear of the wheels, a wide or zipped leg.",
           _лише_сидить, (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     Слово("K-KOH-05B",
           "The host's words about dress win.",
@@ -676,7 +686,7 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
           "accent. Chunky trainers only as the single quote; no cargo, graphic print or technical fabric.",
           _хоче_стиль("classic"), кому=ЖІНКА),
     Слово("K-REG-10",
-          "He wants classic: navy jacket, grey wool trousers, collared shirt, wool coat, leather shoes; precise fit; "
+          "He wants classic: navy blazer, grey wool trousers, collared shirt, wool coat, leather shoes; precise fit; "
           "navy, grey, camel, white. No cargo or chunky trainers, no tie with a casual jacket.",
           _хоче_стиль("classic"), кому=ЧОЛОВІК),
     Слово("R-SYN-02",
@@ -775,7 +785,7 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
           _хоче_стиль("ukrainian ethno"), (СКЛАДАННЯ,), кому=ЖІНКА),
     Слово("K-REG-22",
           "He wants Ukrainian ethno: one embroidered shirt on a plain modern base: jeans or chinos daily, dark classic "
-          "trousers and leather shoes for a holiday; a soft open jacket, no tie.",
+          "trousers and leather shoes for a holiday; a soft open blazer, no tie.",
           _хоче_стиль("ukrainian ethno"), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     Слово("K-MEN-24",
           "The embroidered Ukrainian piece is this outfit's one focus: plain modern base, minimal other jewellery, no folk-costume "

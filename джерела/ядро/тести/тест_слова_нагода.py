@@ -560,7 +560,7 @@ class СловаЧоловіка(unittest.TestCase):
 
     def test_місце_міняє_основу(self):
         """K-MEN-54 і K-MEN-59: корпоративний офіс — костюм із краваткою, прем'єра — костюм, решта — без них."""
-        for подія, місце, є in (("work", "office_corporate", "suit, shirt, tie"), ("work", "office", "soft jacket"),
+        for подія, місце, є in (("work", "office_corporate", "suit, shirt, tie"), ("work", "office", "soft blazer"),
                                 ("theatre", "opera_premiere", "a suit, or"), ("theatre", "theatre", "Dark jeans")):
             слово = _слово("K-MEN-54" if подія == "work" else "K-MEN-59",
                            _день(подія=подія, етапи=(Етап(уривок="там", місце=місце),), стать=ЧОЛОВІК))
