@@ -55,6 +55,7 @@ from ..дорога import МОКРІ, СНІГ
 from сценарій import ЛІТНІ_СМУГИ, СМУГИ_ПОГОДИ, відстань_смуги
 from slots import АКСЕСУАРИ_ПОГОДИ, ВЗУТТЯ_І_СУМКА, СЛОТИ_ВЕРХНЬОГО_ВИХОДУ
 from ..сказане import НЕМА
+from ..стать import ЖІНКА, ЧОЛОВІК
 from .основа import МОВЧИТЬ, НЕ, ТАК, замшева, запис, носії
 
 ЧЕРГА = 10
@@ -63,6 +64,7 @@ from .основа import МОВЧИТЬ, НЕ, ТАК, замшева, запи
 УМОВИ = {"pile_on_wet_road": "waterproof_before_wet_day", "smooth_sole_on_ice": "not_a_ban_her_choice",
          "her_pair_cold_in_frost": "warm_socks_and_less_time_outdoors",
          "open_shoe_in_cold": "dense_tights_or_closed_pair",
+         "open_shoe_in_cold_short_way": "less_time_outdoors_or_closed_pair",
          "low_warm_pair_in_frost": "dry_ground_and_less_time_outdoors",
          "suede_in_dry_snow": "shake_off_snow_then_dry_and_brush",
          "ruined_when_wet": "keep_dry_and_dry_at_once", "not_protected_from_wet": "keep_dry_and_dry_at_once"}
@@ -219,6 +221,13 @@ def _сезон_і_будова(річ, д):
     if д.погода == "cold" and _відкрита_ззаду(річ) and _утеплення_і_сезон(річ, д) == (ТАК, None):
         return ТАК, "open_shoe_in_cold"
     return _утеплення_і_сезон(річ, д)
+
+
+def _сезон_і_будова_чоловіка(річ, д):
+    """K-WEA-04 для чоловіка: до відкритої пари в холод колготок не радимо, а шкарпеток до сандалів не носять (K-MEN-61)."""
+    if _сезон_і_будова(річ, д) == (ТАК, "open_shoe_in_cold"):
+        return ТАК, "open_shoe_in_cold_short_way"
+    return _сезон_і_будова(річ, д)
 
 
 def _утеплення_і_сезон(річ, д):
@@ -436,6 +445,8 @@ def _нижчий_ярус(річ, д):
 
 # Перша «не» називає причину відсіву: після стану дороги перевіряємо сезон і тепло запису.
 ПРАВИЛА = (("K-WEA-05", _вологе), ("K-WEA-08", _аксесуари), ("K-WEA-01-M", _одяг),
-           ("K-WEA-06", _підошва), ("K-WEA-04", _сезон_і_будова), ("K-WEA-04-M", _нижчий_ярус))
+           ("K-WEA-06", _підошва), ("K-WEA-04", _сезон_і_будова), ("K-WEA-04-M", _нижчий_ярус),
+           ("K-WEA-04", _сезон_і_будова_чоловіка))
+КОМУ = {_сезон_і_будова: ЖІНКА, _сезон_і_будова_чоловіка: ЧОЛОВІК}
 М_ЯКІ = ("K-WEA-04-M",)
 ЗА_СКЛАДОМ = {"K-WEA-01-M": _накрито}
