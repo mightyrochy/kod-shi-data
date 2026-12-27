@@ -1532,6 +1532,18 @@ html .studio.pair-app .studio-work{display:block;height:auto;grid-row:2;grid-col
   --portrait-art:url("показ/дзеркало/фото/klyny-portret.webp");
   --body-art:url("показ/дзеркало/фото/klyny-postat.webp");
 }
+[data-людина=man][data-mirror-material=kahlia] {
+  --portrait-art:url("показ/дзеркало/фото/kahlia-portret-cholovik.webp");
+  --body-art:url("показ/дзеркало/фото/kahlia-postat-cholovik.webp");
+}
+[data-людина=man][data-mirror-material=vytynanka] {
+  --portrait-art:url("показ/дзеркало/фото/vytynanka-portret-cholovik.webp");
+  --body-art:url("показ/дзеркало/фото/vytynanka-postat-cholovik.webp");
+}
+[data-людина=man][data-mirror-material=klyny] {
+  --portrait-art:url("показ/дзеркало/фото/klyny-portret-cholovik.webp");
+  --body-art:url("показ/дзеркало/фото/klyny-postat-cholovik.webp");
+}
 .pair-photo-add { display:grid; gap:5px; justify-items:center; color:var(--accent); font-size:.94rem; }
 .pair-photo-add .мі-ік, .pair-profile [data-ux="pair-photos"] .мі-ік { width:18px; height:18px; }
 .pair-profile [data-ux="pair-photos"]:not(:has(img))::before,
