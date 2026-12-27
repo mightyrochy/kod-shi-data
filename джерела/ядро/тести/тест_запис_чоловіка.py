@@ -69,6 +69,11 @@ class ЧоловічаТаблиця(unittest.TestCase):
 
 
 class ЧоловічийЗапис(unittest.TestCase):
+    def test_краватка_розміру_не_має(self):
+        """Розмір — для шарфа; без «none» модель про кожну краватку питали б удруге."""
+        запис = річ("place neckwear | kind necktie\naccessory; width narrow; size none; worn at neck")
+        self.assertEqual((запис["accessory.size"].є("none"), [в.ключ for в in запис.вади if в.ключ.startswith("accessory")]), (True, []))
+
     def test_дербі_це_оксфорди_для_спільного_правила_але_не_навпаки(self):
         дербі, оксфорди = (річ(f"place shoes | kind {в}")["kind"] for в in ("derbies", "oxfords"))
         self.assertEqual((дербі.є("oxfords"), дербі.є("derbies"), дербі.є("monks")), (True, True, False))

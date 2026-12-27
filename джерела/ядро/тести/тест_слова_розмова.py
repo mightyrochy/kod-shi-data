@@ -220,7 +220,8 @@ class Відповідь(unittest.TestCase):
 
 
 class РозмоваЗЧоловіком(unittest.TestCase):
-    """#7493: перший хід каже йому, чого не дивуватись і як пояснити пораду; з фактами шафи — з чого почати гардероб."""
+    """#7493: перший хід каже йому, чого не дивуватись, як пояснити пораду й підібрати піджак;
+    з фактами шафи — з чого почати гардероб."""
 
     @staticmethod
     def _слова(вид, **поля):
@@ -228,9 +229,10 @@ class РозмоваЗЧоловіком(unittest.TestCase):
         с = replace(день.ситуація, сказала={**день.ситуація.сказала, **поля})
         return {п["id"]: п["rule"] for п in слова_правил.для(вид, replace(день, ситуація=с), ())}
 
-    def test_два_слова_першого_ходу(self):
+    def test_слова_першого_ходу(self):
         слова = self._слова(слова_правил.РОЗМОВА)
-        self.assertEqual({код for код in слова if код.startswith("K-MEN")}, {"K-MEN-72", "K-MEN-09"})
+        self.assertEqual({код for код in слова if код.startswith("K-MEN")},
+                         {"K-MEN-72", "K-MEN-09", "K-MEN-01", "K-MEN-28", "K-MEN-34"})
         self.assertIn("no surprise or refusal", слова["K-MEN-72"])
         self.assertIn("only for a goal he named", слова["K-MEN-09"])
         self.assertIn("K-MEN-68.wardrobe", self._слова(слова_правил.РОЗМОВА_З_ФАКТАМИ))

@@ -53,7 +53,7 @@ def потреби(пул, названі):
     групи = []
     for і, назване in enumerate(названі, 1):
         вид = назване["kind"]
-        види = frozenset(запитані(вид))
+        види = frozenset(запитані(вид, пул.стать))
         if not види and вид != "other":
             raise ValueError("unknown or ambiguous addition kind")
         слот = слот_видів(види, пул.стать)
