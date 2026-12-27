@@ -15,7 +15,7 @@ K-SHO-16 — порада наперед, а не «не»: корпус вел�
 Виріз туфлі й край халяви проти шкіри судить `величини.ноги`; тут — умова, коли колготок чи шкіри ніхто не назвав."""
 from сценарій import МОРОЗНІ_СМУГИ
 
-from . import ВИБІР, ОПИС, Позначка, РЕМОНТ, СКЛАДАННЯ, Слово
+from . import ОПИС, Позначка, РЕМОНТ, СКЛАДАННЯ, Слово
 from .. import питання_речі as таблиця
 from ..стать import ЖІНКА, ЧОЛОВІК
 from ..величини import ноги
@@ -129,6 +129,29 @@ def _є_штани_до_костюма(_д, речі):
     return any(map(_штани_до_костюма, речі))
 
 
+def _штанина_й_взуття(д, речі):
+    """K-MEN-05, 42, 48; пару до шортів (K-MEN-44) кажемо лише тоді, коли шорти сьогодні доречні."""
+    шорти = (погода("warm", "hot")(д, речі) and not _ошатний_чи_робочий(д, речі)
+             and any(р.слот == "низ" and певно(р, "kind", "shorts") for р in речі))
+    return ("His trousers just meet the shoe, one light break at most; straight legs over heavy boots, narrower over chelseas; "
+            f"chunky trainers only under loose jeans{'; low shoes with shorts' if шорти else ''}.")
+
+
+# K-MEN-12: ряд від найошатнішого; дербі — теж `oxfords` спільної таблиці, тож їх питаємо першими.
+_РЯД_ВЗУТТЯ = (("derbies",), ("oxfords",), ("monks",), ("loafers",), ("chelsea boots",), ("chukka boots",),
+               ("sneakers", "plimsolls"))
+# Вечірній код називає туфлі сам (K-MEN-10).
+_ВЕЧІРНІЙ_КОД = ("black_tie", "creative_black_tie", "white_tie")
+_ПРОСТЕ_ВЗУТТЯ = ("chukka boots", "sneakers", "plimsolls")
+
+
+def _є_що_вибрати_за_рядом(_д, речі):
+    """Дві пари різних щаблів або проста пара, яку є чим підняти; самі оксфорди слова не потребують."""
+    пари = [р for р in речі if р.слот == "взуття"]
+    щаблі = {next((види for види in _РЯД_ВЗУТТЯ if певно(р, "kind", *види)), None) for р in пари} - {None}
+    return len(щаблі) > 1 or any(певно(р, "kind", *_ПРОСТЕ_ВЗУТТЯ) for р in пари)
+
+
 def _масивні_кросівки(д, речі):
     """K-MEN-48: кросівки на товстій підошві й класичні штани."""
     return _є_штани_до_костюма(д, речі) and any(
@@ -160,8 +183,8 @@ _КРАЙ_НА_ГОЛІЙ = усі(_ботильйони_під_спіднице
     Слово("K-HOS-02-FIX", _КРАЙ_БОТИЛЬЙОНА, усі(_назвав_колготки, _КРАЙ_НА_ГОЛІЙ), (РЕМОНТ,), кому=ЧОЛОВІК),
     # У мороз шкарпетки ще до складання каже K-WEA-07 (`погода`); літні, невидимі, модель знає сама.
     Слово("K-MEN-61",
-          "With these trousers advise long dark socks in the trouser colour, not the shoe's, so that no shin shows when he sits.",
-          усі(погода("cold", "cool", "mild"), _є_штани_до_костюма), (ОПИС,), кому=ЧОЛОВІК),
+          "Advise long dark socks in the trouser colour, not the shoe's: no shin when he sits.",
+          усі(погода("cold", "cool", "mild"), _ошатний_чи_робочий, _є_штани_до_костюма), (ОПИС,), кому=ЧОЛОВІК),
     # K-SHO-07 і K-SHO-08 на складеному: що поруч із краєм, склад не каже — умова; у тон — опора картці. Певний край
     # каже заява `величини.ноги`.
     Слово("K-SHO-08",
@@ -179,17 +202,16 @@ _КРАЙ_НА_ГОЛІЙ = усі(_ботильйони_під_спіднице
           "Hem and shoes, one choice: a clean gap or meeting, no strip; well above the knee, flats or ankle boots; weighty "
           "shoes for heavy cloth, light for light.",
           усі(є("взуття"), є(("низ", "сукня", "комплект"))), (СКЛАДАННЯ,), кому=ЖІНКА),
-    Слово("т10 §II.2",
-          "His trousers just meet the shoe, one light break at most; straight legs over heavy boots, narrower over chelseas; "
-          "chunky trainers only under loose jeans; low shoes with shorts.",
-          усі(є("взуття"), є(("низ", "комплект"))), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
+    Слово("т10 §II.2", _штанина_й_взуття, усі(є("взуття"), є(("низ", "комплект"))), (СКЛАДАННЯ,), з_речей=True,
+          кому=ЧОЛОВІК),
     Слово("K-MEN-12",
-          "His shoes, dressiest first: oxfords, derbies, monks, loafers, chelseas, chukkas, trainers; leather over suede; no "
-          "trainers with a dark wool suit.",
-          усі(не(погода(*МОРОЗНІ_СМУГИ)), _ошатний_чи_робочий, є("взуття")), (СКЛАДАННЯ, РЕМОНТ), кому=ЧОЛОВІК),
+          "His shoes, dressiest first: oxfords, derbies, monks, loafers, chelsea boots, chukka boots, sneakers; leather over "
+          "suede; no sneakers with a wool suit.",
+          усі(не(погода(*МОРОЗНІ_СМУГИ)), _ошатний_чи_робочий, не(сказала("письмовий_код", *_ВЕЧІРНІЙ_КОД)),
+              _є_що_вибрати_за_рядом), (СКЛАДАННЯ, РЕМОНТ), кому=ЧОЛОВІК),
     Слово("K-MEN-48",
           "Chunky trainers go with loose jeans, never with tailored trousers: there take shoes or slim plain leather trainers.",
-          _масивні_кросівки, (РЕМОНТ, ВИБІР), кому=ЧОЛОВІК),
+          _масивні_кросівки, (РЕМОНТ,), кому=ЧОЛОВІК),
     Слово("K-ACC-04",
           _край_сумки, усі(_важить_край_сумки, є("сумка", "bag.carried", "crossbody", "on shoulder")), (СКЛАДАННЯ,)),
     Слово("K-ACC-05",

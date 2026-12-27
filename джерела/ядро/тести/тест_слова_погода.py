@@ -58,10 +58,22 @@ class ЙогоПогода(unittest.TestCase):
 
     def test_дощ_і_спека(self):
         self._звірити("K-MEN-53", [(self._він("cold", опади="rain"), self.ПАРА)],
-                      [(self._він("cold", опади="none"), self.ПАРА), (_день("cold", опади="rain"), self.ПАРА)])
+                      [(self._він("cold", опади="none"), self.ПАРА), (_день("cold", опади="rain"), self.ПАРА),
+                       (self._він("frost", опади="sleet"), self.ПАРА)])
         self._звірити("K-MEN-51", [(self._він("hot", подія="work"), self.ШТАНИ)],
                       [(self._він("hot", подія="walk"), self.ШТАНИ), (self._він("warm", подія="work"), self.ШТАНИ),
                        (_день("hot", подія="work"), self.ШТАНИ)])
+
+    def test_спека_не_сперечається_з_кодом_і_нагодою(self):
+        """Де склад вбрання вже названо, спека міняє лише тканину: ні закочених рукавів, ні поло замість сорочки."""
+        def слово(**сказала):
+            return next(п["rule"] for п in слова_правил.для("складання", self._він("hot", **сказала), (self.ШТАНИ,))
+                        if п["id"] == "K-MEN-51")
+        self.assertIn("knitted polo", слово(подія="work"))
+        for строго in ({"подія": "job_interview"}, {"подія": "work", "письмовий_код": "business_formal"}):
+            with self.subTest(строго):
+                self.assertNotIn("polo", слово(**строго))
+                self.assertIn("unlined", слово(**строго))
 
     def test_шорти_й_джогери(self):
         прогулянка, офіс, холод = self._він("hot", подія="walk"), self._він("hot", подія="work"), self._він("cool", подія="walk")

@@ -6,19 +6,21 @@
 чим образи різняться (K-OUT-32, K-MEN-02). Опис радить лише те, що в образі є: шарфа чи пояса, якого нема, не називає.
 
 Чоловікові (`кому`): пальта не підперезують і на плечі не накидають, двобортне носять застібнутим, а піджак веде вибір.
-K-MEN-46 — разом із K-MEN-39 (рукав сорочки під піджаком) і другою половиною K-MEN-20 (куртка на піджак не йде); перша,
-довжина пальта, — у K-OUT-02. K-MEN-01 — разом із K-MEN-27: плечей кравець не переробить, тож це одна порада про купівлю.
+K-MEN-46 — разом із K-MEN-39 (рукав і комір сорочки під піджаком), K-MEN-43 (низ на гумці, карго) і другою половиною K-MEN-20
+(куртка на піджак не йде); перша, довжина пальта, — у K-OUT-02. K-MEN-01 — разом із K-MEN-27: плечей кравець не переробить,
+тож це одна порада про купівлю.
 """
 from сценарій import МОРОЗНІ_СМУГИ, СИЛЬНИЙ_ВІТЕР
 
-from .. import придатність
+from .. import питання_речі as таблиця, придатність
 from ..величини import краї_шарів, шар_під_шаром
 from ..мета_дня import мета_дня
 from ..правила_речі.основа import розгорнути
 from ..правила_речі.погода import прикраса_шиї
 from ..стать import ЖІНКА, ЧОЛОВІК
 from . import ВИБІР, ОПИС, РЕМОНТ, РОЗМОВА, СКЛАДАННЯ, Позначка, Слово
-from .умови import без_рисунка, будь, запис, нагода, не, носії, певно, погода, усі, є, є_пункт
+from .умови import (без_рисунка, будь, жалоба, запис, місце_дня, нагода, назвала_стиль, не, носії, певно, погода, сказала,
+                    усі, є, є_пункт)
 
 _ШАР = "верхній_шар"
 # Поли розводять, коли тепла вистачає й так (K-OUT-01, K-OUT-32: «не мороз»; холод — застібнуто, `стан_піл`).
@@ -40,6 +42,7 @@ _БУДЕННА_ТКАНИНА = ("denim", "corduroy", "flannel", "sweatshirt fa
 _ТРИКОТАЖ = ("fine jersey", "sweater knit", "sweatshirt fabric", "fleece")
 # K-MEN-46: гладка костюмна тканина, з якою піджак — верх від костюма.
 _КОСТЮМНА_ТКАНИНА = ("wool suiting", "smooth suiting")
+_ВІД_КОСТЮМА = ("suit jacket", "dinner jacket")
 # K-MEN-20: короткі куртки, з-під яких піджак визирає.
 _КОРОТКІ_КУРТКИ = ("biker jacket", "bomber", "denim jacket", "windbreaker")
 _ПІД_ПРОСТІБКОЮ = frozenset({"shoulders", "arms", "bust", "belly", "back", "hips"})
@@ -234,27 +237,57 @@ def _сорочка_з_довгим_рукавом(річ):
             and з["sleeve"].від("wrist") is True and not є_пункт(з.матеріали, *_ТРИКОТАЖ, where=("outside",)))
 
 
+def _піджак(з):
+    """Вид чоловічої таблиці каже це сам; спільне «blazer» — лише з лацканами."""
+    return (з["kind"].є("tailored jacket", *_ВІД_КОСТЮМА) is True
+            or з["kind"].є("blazer") is True and з["collar.type"].є(*_ЛАЦКАНИ) is True)
+
+
 def _піджаки(речі):
     """Записи піджаків серед речей — окремих і тих, що в костюмі."""
-    return [н for р in речі for н in носії(р) if н["kind"].є("blazer") is True and н["collar.type"].є(*_ЛАЦКАНИ) is True]
+    return [н for р in речі for н in носії(р) if _піджак(н)]
+
+
+def _від_костюма(з):
+    """K-MEN-46: верх від костюма — за видом; запис спільної таблиці такого виду не мав, тож там каже гладка тканина."""
+    вид = з["kind"].є(*_ВІД_КОСТЮМА)
+    return вид is True or (вид is None and _піджак(з)
+                           and є_пункт(з.матеріали, *_КОСТЮМНА_ТКАНИНА, where=("outside",)))
 
 
 def _відкриває_сідниці(_д, річ):
     """K-MEN-03: піджак певно до кісток таза; коротший, до талії, — вкорочений за задумом."""
     край = запис(річ)["hem"]
-    return _жакет(річ) and край.до("waist") is not True and край.до("hip bones") is True
+    return _піджак(запис(річ)) and край.до("waist") is not True and край.до("hip bones") is True
+
+
+# K-MEN-46: сюди джинсів не вдягають зовсім, тож і піджака до них не радимо.
+_БЕЗ_ДЖИНСІВ = будь(
+    жалоба, нагода("wedding_guest", "formal_event"), місце_дня("office_corporate", "wedding", "opera_premiere", "fine_dining"),
+    сказала("письмовий_код", "white_tie", "black_tie", "creative_black_tie", "black_tie_optional", "business_formal",
+            "cocktail", "semi_formal", "festive"))
 
 
 def _костюмний_із_джинсами(_д, речі):
-    """K-MEN-46: піджак від костюма й джинси; фактурна вовна поруч із гладкою в записі правила не вмикає."""
-    return (any(певно(р, "kind", "jeans") for р in речі)
-            and any(_жакет(р) and є_пункт(запис(р).матеріали, *_КОСТЮМНА_ТКАНИНА, where=("outside",)) for р in речі))
+    return any(певно(р, "kind", "jeans") for р in речі) and any(_від_костюма(запис(р)) for р in речі)
 
 
-def _короткий_рукав_під_піджаком(_д, речі):
-    """K-MEN-39: під піджаком ткана сорочка, чий рукав не сягає ліктя."""
+def _літня_сорочка_під_піджаком(_д, речі):
+    """K-MEN-39: під піджаком ткана сорочка, чий рукав не сягає ліктя або комір курортний."""
     return bool(_піджаки(речі)) and any(
-        певно(р, "kind", "shirt") and запис(р)["sleeve"].до("above elbow") is True for р in речі)
+        певно(р, "kind", "shirt") and (запис(р)["sleeve"].до("above elbow") is True or певно(р, "collar.type", "camp"))
+        for р in речі)
+
+
+def _буденний_низ(з):
+    """K-MEN-43: карго, джогери й пояс на самій гумці; шнурок поруч зі шльовками класичних штанів не псує."""
+    тримає = з["trousers held by"]
+    return (з["kind"].є("joggers") is True or є_пункт(з.деталі, "cargo pocket")
+            or тримає.є("elastic or drawstring") is True and тримає.є("belt loops") is not True)
+
+
+def _буденний_низ_до_піджака(_д, речі):
+    return bool(_піджаки(речі)) and any(р.слот == "низ" and _буденний_низ(запис(р)) for р in речі)
 
 
 def _куртка_на_піджак(д, речі):
@@ -263,8 +296,9 @@ def _куртка_на_піджак(д, речі):
             and any(р.слот == _ШАР and певно(р, "kind", *_КОРОТКІ_КУРТКИ) for р in речі))
 
 
-_ПІДЖАК = ((_костюмний_із_джинсами, "with jeans soft textured cloth, no smooth suit jacket"),
-           (_короткий_рукав_під_піджаком, "under it long shirt sleeves"),
+_ПІДЖАК = ((усі(_костюмний_із_джинсами, не(_БЕЗ_ДЖИНСІВ)), "with jeans a textured tailored jacket, not a suit jacket"),
+           (усі(_буденний_низ_до_піджака, не(назвала_стиль("streetwear", "sporty"))), "no elastic waist or cargo pockets"),
+           (_літня_сорочка_під_піджаком, "under it a long-sleeved shirt, no camp collar"),
            (_куртка_на_піджак, "over it a coat, no short jacket"))
 
 
@@ -273,9 +307,13 @@ def _про_піджак(д, речі):
     return f"His blazer: {'; '.join(слова for умова, слова in _ПІДЖАК if умова(д, речі))}."
 
 
+_ПІДЖАК_ЧИ_КОСТЮМ = {"blazer", "trouser suit", *(
+    вид for вид, ширше in таблиця.ЧОЛОВІЧА.ширше["kind"].items() if ширше in ("blazer", "trouser suit"))}
+
+
 def _шукає_піджак(д, _речі):
     """K-MEN-01, K-MEN-28: піджак чи костюм він назвав сам або його просить подія дня."""
-    return (any({"blazer", "trouser suit"}.intersection(п["her_wish"].get("kind") or ()) for п in д.бажання)
+    return (any(_ПІДЖАК_ЧИ_КОСТЮМ.intersection(п["her_wish"].get("kind") or ()) for п in д.бажання)
             or нагода("job_interview", "wedding_guest", "formal_event")(д, ()))
 
 
@@ -413,12 +451,13 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
     Слово("K-MEN-08", "A blazer's button meets a mid or high waistband; over a low rise wear it open.",
           усі(_шар(_жакет), _на(("низ",), lambda р: певно(р, "rise", "low"))),
           (СКЛАДАННЯ, РЕМОНТ, ОПИС)),
-    Слово("K-MEN-46", _про_піджак, будь(*(умова for умова, _ in _ПІДЖАК)), з_речей=True, кому=ЧОЛОВІК),
+    Слово("K-MEN-46", _про_піджак, будь(*(умова for умова, _ in _ПІДЖАК)), (СКЛАДАННЯ, РЕМОНТ), з_речей=True,
+          кому=ЧОЛОВІК),
     Слово("K-MEN-26", "His blazer: the button at the waist is fastened when he stands, the lowest one never, all undone when he "
           "sits.", _застібає_піджак, (ОПИС,), кому=ЧОЛОВІК),
     Слово("K-MEN-01", "Buying his blazer: shoulders first, then collar, chest, length. A tailor changes sleeve, waist and hem a "
-          "little, never shoulders, jacket length or trouser rise.", _шукає_піджак, (РОЗМОВА,), кому=ЧОЛОВІК),
-    Слово("K-MEN-28", "His jacket goes by chest, trousers by waist, so sizes may differ; S, R, L is height. A European size is half "
+          "little, never shoulders, blazer length or trouser rise.", _шукає_піджак, (РОЗМОВА,), кому=ЧОЛОВІК),
+    Слово("K-MEN-28", "His blazer goes by chest, trousers by waist, so sizes may differ; S, R, L is height. A European size is half "
           "his chest in cm, a British or US one all of it in inches: unclear, ask.",
           _шукає_піджак, (РОЗМОВА,), кому=ЧОЛОВІК),
 )

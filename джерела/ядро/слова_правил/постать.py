@@ -143,7 +143,7 @@ def _за_ростовкою(д):
     if _ростовка(д) == "L":
         return "At his height regular lengths run short: sleeves reach the wrist bone, trousers the shoe; prefer the long (L) length."
     пальто = "" if д.погода in ("frost", "deep_frost") else " and a coat no lower than the knee"
-    return f"At his height regular lengths run long: take a jacket no lower than the seat{пальто}; prefer the short (S) length."
+    return f"At his height regular lengths run long: take a blazer or jacket no lower than the seat{пальто}; prefer the short (S) length."
 
 
 def _каже_про_постать(д, _речі):
@@ -202,7 +202,7 @@ def _штанина_гармошкою(запис):
           "A dress or jumpsuit alone looks unstyled: add a layer or structured accessory.",
           усі(є("сукня"), не(погода(*ТЕПЛО_СМУГИ))), (СКЛАДАННЯ,), кому=ЖІНКА),
     Слово("K-SIL-09",
-          "A one-piece alone looks unstyled on him: add an overshirt, jacket or cardigan.",
+          "A one-piece alone looks unstyled on him: add an overshirt, blazer or cardigan.",
           усі(є("сукня"), не(погода(*ТЕПЛО_СМУГИ))), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     Слово("K-FIT-06",
           "Oversized is a choice, not a misfit. One clearer line, such as a slim piece, a bare wrist or ankle, or a waist, can "

@@ -186,10 +186,24 @@ def _довгі_штани(д, речі):
     return f"For this day he takes long trousers, not {' or '.join(чого)}."
 
 
+# K-MEN-51: ці дні склад вбрання вже каже нагода чи код («код лишається кодом»), тож спека міняє лише тканину.
+_СКЛАД_КАЖЕ_НАГОДА = будь(
+    жалоба, сказала("письмовий_код"), нагода("job_interview", "wedding_guest", "formal_event", "church"),
+    місце_дня("office_corporate", "job_interview", "presentation", "wedding", "church_service", "opera_premiere",
+              "fine_dining"))
+
+
+def _у_спеку(д):
+    if _СКЛАД_КАЖЕ_НАГОДА(д, ()):
+        return "In this heat keep to what the day asks, but in light wool, linen or thin cotton, unlined; no polyester."
+    return ("In this heat his trousers stay long: roomy linen, thin cotton or light wool, with a rolled-sleeve shirt or knitted "
+            "polo; an unlined blazer; no polyester.")
+
+
 def _у_мороз(д):
     """K-MEN-52: холодніше за межу сильного морозу вовняного пальта замало."""
     верх = "a puffer or parka" if д.погода == "deep_frost" else "a coat or parka"
-    return f"In frost he takes {верх} below the seat and thick rubber soles; with a suit, shoes to change into."
+    return f"In frost he takes {верх} below the seat and thick rubber soles; dress shoes he changes into indoors."
 
 
 ПОЗНАЧКИ = (
@@ -232,13 +246,11 @@ def _у_мороз(д):
     Слово("K-WEA-08.wet", "The hat, scarf or gloves spoil when wet: today keep them under an umbrella or a hood.",
           _серед(_аксесуар_псується), (РЕМОНТ, ОПИС)),
     Слово("K-MEN-52", _у_мороз, усі(_МОРОЗ, є("верхній_шар")), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
+    # У мороз верх і підошву вже сказало K-MEN-52: плащ там не гріє.
     Слово("K-MEN-53",
-          "In the wet he takes rubber soles, not smooth leather; a raincoat over a blazer, otherwise a hooded parka or waxed "
+          "In the wet he takes rubber soles, not leather ones; a raincoat over a blazer, otherwise a hooded parka or waxed "
           "jacket.",
-          усі(опади(*МОКРІ), є("взуття")), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
-    Слово("K-MEN-51",
-          "In this heat his trousers stay long: roomy linen, thin cotton or light wool, with a rolled-sleeve shirt or knitted "
-          "polo; an unlined blazer; no polyester.",
-          усі(погода("hot"), _ошатний_чи_робочий), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
-    Слово("K-MEN-44", _довгі_штани, будь(_ШОРТИ, _ДЖОГЕРИ), з_речей=True, кому=ЧОЛОВІК),
+          усі(опади(*МОКРІ), не(_МОРОЗ), є("взуття")), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
+    Слово("K-MEN-51", _у_спеку, усі(погода("hot"), _ошатний_чи_робочий), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
+    Слово("K-MEN-44", _довгі_штани, будь(_ШОРТИ, _ДЖОГЕРИ), (СКЛАДАННЯ, РЕМОНТ), з_речей=True, кому=ЧОЛОВІК),
 )
