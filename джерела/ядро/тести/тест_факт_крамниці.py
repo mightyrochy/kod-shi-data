@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 import фід_каталог
-from ядро import придатність, річ
+from ядро import записи_таблиці, придатність, річ
 from ядро.записи_речей import вкласти
 from ядро.річ_таблиці import Крамниця
 from ядро.тести.записи_проб import вкладений
@@ -62,6 +62,17 @@ class ФактКрамниці(TestCase):
         чоботи, пальто = покупка.оцінити({"профіль": {}, "для_дня": False}, рядки)["покупка"]["items"]
         self.assertEqual(чоботи["shop_season"], ["winter"])
         self.assertNotIn("shop_season", пальто)
+
+    def test_вузький_крій_крамниці(self):
+        """«Крій: Slim fit» — дані крамниці; інший крій («прямий», «regular», «напівприталений») нічого не доводить (#7528)."""
+        from параметри_крамниці import факти
+        for слово, код in (("Slim fit", "slim"), ("приталений", "slim"), ("Приталений крій. Дві шліци ззаду", "slim"), ("Regular", None),
+                           ("Напівприталений", None), ("Regular fit, slim fit", None), ("Прямий", None)):
+            with self.subTest(слово):
+                self.assertEqual(факти({"~Крій": слово}, "верх").get("cut", {}).get("значення"), код)
+        self.assertEqual(факти({"~Крій": "Slim fit", "~силует": "прямий"}, "верх"), {})
+        рядок = {"факти_крамниці": факти({"~Крій": "Slim fit"}, "верх")}
+        self.assertEqual(записи_таблиці.крамниця(рядок).крій, "slim")
 
     def test_сказане_без_утеплювача_доходить_до_правила_тепла(self):
         self.assertIs(придатність.утеплена(self._річ("пальто", "place outer layer | kind coat | warms ?")), False)
