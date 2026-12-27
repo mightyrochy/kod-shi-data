@@ -196,8 +196,44 @@ function рядокЗмінноїПари(п, {позиціяКупівлі} = {
   if (кр) під.push(кр);
   if (ц) під.push('<span class="ціна">' + ц + '</span>');
   if (під.length){ const пд = ел('div', 'під'); розміткаЖінціП(пд, під.join(' · '), 'card_item_details_failed'); н.appendChild(пд); }
+  н.insertAdjacentHTML('beforeend', написНемаЗаразП(річОбразуП(п)) + написРозміруНемаП(п.розмір_нема));
   р.appendChild(н); о.appendChild(р);
   return о;
+}
+
+/* «ЗАРАЗ НЕМА В КРАМНИЦІ» — на плитці картки, знайденого й у рядку розмови. Стан питаємо в каталогу щоразу, а в образ не
+   пишемо: завтра річ може повернутись. Каталог ще читається — на місці напису порожній вузол; не прочитався — напису нема,
+   картка та сама. `р` — {id, url, image, hue}: під тим самим ідом крамниця може вже продавати інший колір (`та_сама_річ.js`). */
+const НЕМА_ЗАРАЗ_П = 'зараз нема в крамниці';
+const НАПИС_НЕМА_ЗАРАЗ_П = '<small class="нема-зараз">' + НЕМА_ЗАРАЗ_П + '</small>';
+let НАЯВНІСТЬ_ЧИТАЄТЬСЯ_П = false;
+function немаЗаразП(р){
+  if (!крамниця(р.id)) return false;
+  const є = MirrorIndex.now(р.id);
+  return є === undefined ? undefined : !!є && є.id === р.id && є.available === false && таСамаРічКаталогуП(р, є);
+}
+/* Без кольору: на картці він словом із запису речі, а в каталозі — словом крамниці, і вони різняться на тій самій речі. */
+const річОбразуП = р => ({id: р.id, url: р.урл, image: р.фото});
+function написНемаЗаразП(р){
+  const н = немаЗаразП(р);
+  if (н === false) return '';
+  if (н) return НАПИС_НЕМА_ЗАРАЗ_П;
+  if (!НАЯВНІСТЬ_ЧИТАЄТЬСЯ_П){
+    НАЯВНІСТЬ_ЧИТАЄТЬСЯ_П = true;
+    MirrorIndex.ready().then(показатиНемаЗаразП, err => збійЖінціП(null, 'piece_stock_unknown', err));
+  }
+  const що = JSON.stringify({id: р.id, url: р.url, image: р.image, hue: р.hue});
+  return '<i hidden data-наявність="' + MirrorRoom.escape(що) + '"></i>';
+}
+/* Річ у крамниці є, а її розмір розпродано: `розмір` — її розмір словами («42», «M чи 46»), каже ядро (`розмір_нема`). */
+const написРозміруНемаП = розмір => розмір ? '<small class="нема-зараз">твого ' + MirrorRoom.escape(розмір) + ' зараз нема</small>' : '';
+function показатиНемаЗаразП(){
+  document.querySelectorAll('[data-наявність]').forEach(в => {
+    if (!немаЗаразП(JSON.parse(в.dataset.наявність))){ в.remove(); return; }
+    const плитка = в.closest('button[aria-label]');
+    в.outerHTML = НАПИС_НЕМА_ЗАРАЗ_П;
+    плитка?.setAttribute('aria-label', плитка.getAttribute('aria-label') + ', ' + НЕМА_ЗАРАЗ_П);
+  });
 }
 
 function силуетКадру(){ const а = document.createElement('i'); а.className = 'арка'; return а; }

@@ -65,6 +65,8 @@ window.MirrorIndex = (() => {
     const db=await store();
     return asProduct(db.byId.get(id));
   }
+  // Без очікування: рядок каталогу, null — такого нема, undefined — індекс ще не прочитано.
+  function now(id) { return loaded ? asProduct(loaded.byId.get(id)) : undefined; }
   function naturalInteger(value, fallback, maximum) {
     if (value==null || !Number.isFinite(Number(value))) return fallback;
     return Math.min(maximum,Math.max(0,Math.floor(Number(value))));
@@ -93,5 +95,5 @@ window.MirrorIndex = (() => {
     const rows=shelfRows(db,(seed||0)>>>0);
     return {results:rows.slice(from,from+count).map(asProduct),total:rows.length,offset:from,limit:count};
   }
-  return {shelf,get,get count(){return loaded?.meta.count || initialCount;},get metadata(){return loaded?.meta || null;}};
+  return {shelf,get,now,ready:()=>store().then(()=>{}),get count(){return loaded?.meta.count || initialCount;},get metadata(){return loaded?.meta || null;}};
 })();

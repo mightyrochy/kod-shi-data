@@ -3749,7 +3749,7 @@ async function звіритиСтатусПропозиції(){
     const sheet=d.getElementById("mirror-sheet"), вміст=d.getElementById("mirror-sheet-content");
     const дія=(ім,вузол=d)=>вузол.querySelector('[data-ux="'+ім+'"]');
     const плитка=ід=>[...d.querySelectorAll('#rack-results [data-ux="rack-item"]')].find(x=>x.dataset.value===ід+"@test.invalid");
-    const рядків=()=>[...вміст.querySelectorAll("small")].filter(x=>x.textContent==="За даними крамниці, зараз нема").length;
+    const рядків=()=>[...вміст.querySelectorAll("small")].filter(x=>x.textContent==="зараз нема в крамниці").length;
     const тик=()=>new Promise(r=>setTimeout(r,30));
     await R.openScreen("features");
     const каталог=()=>дія("catalog",d.getElementById("mirror-extras"));
@@ -3759,6 +3759,10 @@ async function звіритиСтатусПропозиції(){
     const число=d.querySelector("#rack-results .rack-count").textContent;
     тест("полиця показує й лічить лише речі, які бере стилістка",
       !плитка("без-запису")&&d.querySelectorAll('#rack-results [data-ux="rack-item"]').length===4&&число.startsWith("4 "),число);
+    const напис=ід=>плитка(ід).querySelectorAll(".нема-зараз").length;
+    тест("напис «зараз нема в крамниці» — уже на плитці, і лише там, де так каже крамниця",
+      напис("нема")===1&&плитка("нема").querySelector(".нема-зараз").textContent==="зараз нема в крамниці"&&
+      напис("є")===0&&напис("невідомо")===0,плитка("нема").innerHTML);
     async function відкрити(ід){
       R.close();плитка(ід).click();
       await чекатиНа(()=>sheet.open&&d.getElementById("mirror-sheet-title").textContent==="Пальто "+ід,"картка «"+ід+"»");
@@ -3766,7 +3770,7 @@ async function звіритиСтатусПропозиції(){
     }
     await відкрити("нема");
     тест("крамниця каже «нема» — рядок є, один, над посиланням до крамниці",
-      рядків()===1&&вміст.querySelector(".studio-link")?.previousElementSibling?.textContent==="За даними крамниці, зараз нема",вміст.innerHTML);
+      рядків()===1&&вміст.querySelector(".studio-link")?.previousElementSibling?.textContent==="зараз нема в крамниці",вміст.innerHTML);
     for(const [ід,що] of [["є","є в крамниці"],["невідомо","наявність невідома"],["моя","річ уже в неї"]]){
       await відкрити(ід);
       тест(що+" — рядка нема",рядків()===0&&!!вміст.querySelector(".studio-link"),вміст.innerHTML);
@@ -6780,14 +6784,15 @@ async function звіритиРедакціюВидалення(){
     await чекатиНа(()=>host.querySelector('[data-ux=pair-piece]'), 'нема плиток комплекту');
     const плитки=()=>host.querySelectorAll('[data-ux=pair-piece]');
     const вміст=d.getElementById('mirror-sheet-content');
-    const є=()=>вміст.textContent.includes('За даними крамниці, зараз нема');
+    const є=()=>вміст.textContent.includes('зараз нема в крамниці');
     const тик=()=>new Promise(r=>setTimeout(r,30));
     const відкрити=async i=>{w.MirrorRoom.close();плитки()[i].click();await тик();};
     const образ=()=>w.eval('JSON.stringify(П)');
     const доОбраз=образ();
+    const зНаписом=()=>[...плитки()].flatMap((х,i)=>х.querySelector('.нема-зараз')?[i]:[]);
     await відкрити(0);
     тест('індекс не завантажився — подробиці є, рядка й слова про збій нема',
-      d.getElementById('mirror-sheet').open&&вміст.textContent.includes('До крамниці')&&!є()&&спроб===1,вміст.textContent);
+      d.getElementById('mirror-sheet').open&&вміст.textContent.includes('До крамниці')&&!є()&&спроб===1,[спроб,вміст.textContent]);
     тест('…а причина лягла в журнал',w.eval("ЖУРНАЛ_ЗБОЇВ_ЖІНЦІ_П.some(з=>з.вид==='piece_stock_unknown'||з.місце==='piece_stock_unknown')"),null);
     await відкрити(0);
     w.MirrorRoom.close();
@@ -6795,9 +6800,21 @@ async function звіритиРедакціюВидалення(){
     тест('подробиці відкрилися, поки індекс вантажиться',d.getElementById('mirror-sheet-title').textContent==='Є'&&!є(),вміст.textContent);
     відповісти();await тик();
     тест('відповідь про закриту річ, якої нема, чужій речі рядка не кладе',!є(),вміст.textContent);
+    тест('на картці напис стоїть при самій речі: лише там, де крамниця каже «нема», і назва для читача екрана його несе',
+      зНаписом().join()==='0'&&плитки()[0].querySelector('.нема-зараз').textContent==='зараз нема в крамниці'
+      &&плитки()[0].getAttribute('aria-label').endsWith(', зараз нема в крамниці')&&!/зараз нема/.test(плитки()[1].getAttribute('aria-label')),
+      [зНаписом(),плитки()[0].getAttribute('aria-label')]);
+    {
+      const рядок=w.eval("рядокЗмінноїПари({id:'нема@0',назва:'Нема',ціна:100})"),інша=w.eval("рядокЗмінноїПари({id:'є@0',назва:'Є',ціна:100})");
+      тест('рядок речі в розмові (пошук, «що докупити») каже те саме',рядок.querySelector('.нема-зараз')?.textContent==='зараз нема в крамниці'
+        &&!інша.querySelector('.нема-зараз'),рядок.innerHTML);
+      const безРозміру=w.eval("рядокЗмінноїПари({id:'є@0',назва:'Є',ціна:100,розмір_нема:'42'})");
+      тест('річ є, а її розміру зараз нема — підпис каже про розмір',
+        [...безРозміру.querySelectorAll('.нема-зараз')].map(х=>х.textContent).join()==='твого 42 зараз нема',безРозміру.innerHTML);
+    }
     await відкрити(0);
     тест('крамниця каже «нема» — рядок є, один, дрібний, над кнопками речі',
-      вміст.querySelectorAll('small').length===1&&вміст.querySelector('small').textContent==='За даними крамниці, зараз нема'
+      вміст.querySelectorAll('small').length===1&&вміст.querySelector('small').textContent==='зараз нема в крамниці'
       &&вміст.querySelector('small').parentElement.nextElementSibling?.matches('.pair-inline'),вміст.innerHTML);
     for(const [i,що] of [[1,'є в крамниці'],[2,'невідомо'],[3,'речі нема в індексі'],[4,'в індексі лише інший варіант'],[5,'її власна річ'],[6,'річ без каталогу']]){
       await відкрити(i);
