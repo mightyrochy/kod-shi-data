@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is going to a contemporary art exhibition. She is 33. She wants to look interesting, not boring. Her hips are wide and she does not want them to catch the eye. She does not like leather things. The outing is on Saturday. She is going in the daytime. She is travelling by metro. She will also walk for about fifteen minutes. It is plus one degree Celsius outside. It is damp outside.\", \"goal\": {\"value\": \"conceal\", \"source\": \"her_words\"}, \"goal_priorities\": \"not_said\", \"goal_zones\": {\"value\": [\"hips\"], \"source\": \"her_words\"}, \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"речі\": [{\"material.what\": [\"leather\", \"patent leather\", \"suede\"]}]}, \"source\": \"her_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"museum\", \"source\": \"derived\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"saturday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"possible_rain\", \"source\": \"derived\"}, \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": {\"value\": 15, \"source\": \"her_words\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"daylight\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"museum\", \"outdoors\": false, \"part_of_day\": \"day\", \"source\": \"her_words\", \"occasion\": \"museum\", \"stage\": 0, \"formality_range\": \"everyday\"}], \"place\": \"museum\", \"unknown\": [\"role\", \"month\", \"wind_band\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#9d7e5c\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#472911\", \"height_cm\": 170, \"girths_cm\": {\"shoulders\": 96, \"bust\": 88, \"waist\": 68, \"hips\": 112}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Sweater: fine-to-medium knit with a soft funnel neck and gently rounded, voluminous sleeves, ending just below the waist and worn loose, deep teal (#14646A), merino wool\\nLong waistcoat: sleeveless, collarless, straight cut, worn open, mid-thigh length, charcoal (#33343A), wool blend\\nTrousers: high-rise, straight leg falling cleanly from the hip, flat front with no hip pockets, full length just clear of the ground, charcoal (#33343A), heavy wool-blend twill\\nCoat: straight, softly structured, with a stand collar and concealed buttons, no belt or hip pockets, mid-calf length, ink navy (#1F2A44), water-repellent wool blend\\nBoots: ankle boots with a rounded-square toe and low chunky waterproof sole, worn under the trouser hem, black (#17171A), waterproof technical textile with rubber\\nScarf: long and wide, wrapped high at the neck, abstract colour-block pattern in rust (#A9502F), mustard (#C4912F) and teal (#14646A), wool\\nEarrings: large asymmetrical sculptural shapes, short drop, warm gold (#C29B4B), brushed brass\\nHat: soft rounded beanie with a deep fold, rust (#A9502F), wool knit\\nGloves: close-fitting, wrist length, mustard (#C4912F), wool knit\\nBag: small curved shoulder bag on a short strap, sitting high under the arm, rust (#A9502F), water-resistant nylon\\nUmbrella: compact folding, deep teal (#14646A), recycled polyester\\n\\nWhy it works: The sculptural sleeves, bold scarf and artful earrings make the look interesting and keep attention up around your face, where the warm and jewel tones flatter your colouring. The matching charcoal trousers and long open waistcoat form a calm, unbroken column that leaves your hips quiet, even after you take your coat off in the gallery. The water-repellent coat, warm wool layers and waterproof boots will keep you comfortable on a cold, damp walk from the metro.\"}],\"usage\":{\"input_tokens\":2449,\"output_tokens\":1423},\"stop_reason\":\"end_turn\"}",
+  "секунд": 12.707
+ }
+}

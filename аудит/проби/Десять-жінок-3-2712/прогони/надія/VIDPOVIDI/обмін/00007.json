@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is 45. It is on Friday. It is a work party. It is in a restaurant. Everyone will be dressed up. She wants to look nice. She does not want anything clinging to her belly. She does not wear mini. It is in the evening. She goes there and back by taxi. It is minus three degrees outside. There will be dancing.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"речі\": [{\"fit.belly\": [\"fitted\"]}, {\"place\": [\"dress\", \"jumpsuit\", \"bottom\", \"set\"], \"hem\": [\"widest hips\", \"mid-thigh\"]}]}, \"source\": \"her_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"celebration\", \"source\": \"derived\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"friday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"dance\", \"source\": \"her_words\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"evening\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"festive_dinner\", \"outdoors\": false, \"part_of_day\": \"evening\", \"source\": \"her_words\", \"occasion\": \"celebration\", \"stage\": 0, \"formality_range\": \"formal\", \"formality_branch\": \"social\"}], \"place\": \"festive_dinner\", \"unknown\": [\"role\", \"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Dress: wrap-free A-line with a softly raised waist, round V-neckline and three-quarter sleeves, fluid skirt falling loosely to mid-calf, deep emerald (#0B5D4B), matte heavy crepe with a satin-backed drape\\n\\nCoat: straight, relaxed wrap-free cut with a shawl collar, long enough to cover the dress hem, black (#111111), wool and cashmere blend\\n\\nTights: sheer black (#1C1C1C), 30 denier, with a soft, wide, non-digging waistband\\n\\nShoes: closed-toe pumps with an ankle strap and a sturdy mid-height block heel, black (#111111), suede with a non-slip sole\\n\\nEarrings: linear drops, shoulder-skimming but light, warm gold (#C9A45C), polished metal\\n\\nBracelet: slim rigid cuff, warm gold (#C9A45C), polished metal\\n\\nBag: small structured clutch with a slip-in chain strap, antique gold (#A8894F), satin\\n\\nScarf: long, softly draped stole for the walk to and from the taxi, ivory (#F1EADB), wool and silk blend\\n\\nEmerald crepe looks rich under evening restaurant lights and feels properly dressed up for a work party without being too much among colleagues. The raised waist and fluid skirt glide past your belly, while the mid-calf length moves beautifully when you dance. The strapped block heel keeps you steady on the dance floor, and the long coat and stole keep you warm between the taxi and the door at minus three.\"}],\"usage\":{\"input_tokens\":2302,\"output_tokens\":770},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.977
+ }
+}
