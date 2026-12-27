@@ -63,6 +63,7 @@ import паспорт_нагоди as _ПН, нагода_з_показу as _Н
 from occasion import ВЕЧІРНІ_ПОРИ
 import сценарій as _СЦ
 from ядро import драбина as _ФОРМ_
+from ядро.місце_речі import КОД_МІСЦЯ as _КОД_МІСЦЯ
 from ядро.стать import ЖІНКА as _ЖІНКА, ЧОЛОВІК as _ЧОЛОВІК, з_профілю as _стать
 import face_contrast as _KC
 import портрет_вхід as _ПВХ
@@ -830,7 +831,7 @@ def _речі_коментаря_для_моделі(речі):
     for н, р in enumerate(речі, 1):
         номер = str(н)
         коди = _ВМ.річ_заяви(р) or {}
-        перелік.append(dict(id=номер, slot=_ВМ.код("slot", р.get("слот")) or U,
+        перелік.append(dict(id=номер, slot=_КОД_МІСЦЯ.get(р.get("слот")) or U,
                             **{к: в for к, в in коди.items() if к != "item_id"}))
         відповідники[номер] = str(р["id"])
     return перелік, відповідники
@@ -852,6 +853,8 @@ def _код(v):
 # `<рід>_generic` стоїть у переліку поля, — цей код; решта кодів поза переліком — як були (`незнайомі`).
 def _код_переліку(v, перелік):
     """Код `v` у переліку `перелік` (голий рід — його `<рід>_generic`) або None."""
+    if isinstance(v, str) and v.strip() in перелік:      # слова таблиці речі — коди з пробілом: «pocket square»
+        return v.strip()
     к = _код(v)
     if not isinstance(к, str):
         return None
@@ -1254,6 +1257,8 @@ def прийняти_вхід(вид, відповідь, ід_речей=None, 
         return dict(внутрішня={}, незнайомі=[], невідомо=[], заглушки=[],
                     причина="not_json_object: %s" % (чому_не or type(об).__name__))
     в = ВИДИ_ВХОДУ[вид]
+    if вид == "review_items_fix":
+        в = {**в, "поля": _ВМ.виправлення_переліку(стать)}
     сирий, перше, решта_списку, частково = об, [], [], []
     не_ці_речі = []
     if ід_речей is not None and isinstance(об.get("about_items"), list):
@@ -3145,7 +3150,13 @@ def _ознаки_речі_en():
 ОГОЛОШЕННЯ_ВХОДУ = {вид: _оголошення_входу(вид) for вид, в in ВИДИ_ВХОДУ.items() if "скелет" in в}
 _КОМЕНТАР_ЧОЛОВІКА = _ВМ.схема_коментаря(_ЧОЛОВІК)
 _ОГОЛОШЕННЯ_СТАТІ = {("verdict_comment", _ЧОЛОВІК): _оголошення_входу("verdict_comment", {
-    "поля": _КОМЕНТАР_ЧОЛОВІКА["properties"], "скелет": _ДОГОВІР.текстом(_КОМЕНТАР_ЧОЛОВІКА)})}
+    "поля": _КОМЕНТАР_ЧОЛОВІКА["properties"], "скелет": _ДОГОВІР.текстом(_КОМЕНТАР_ЧОЛОВІКА)}),
+    ("review_items_fix", _ЧОЛОВІК): _оголошення_входу("review_items_fix", {
+        "поля": _ВМ.виправлення_переліку(_ЧОЛОВІК),
+        "опис": {**ВИДИ_ВХОДУ["review_items_fix"]["опис"],
+                 "actions.slot": "the place of the item in the look — when she named the place, or named an item that "
+                                 "has its own slot code and no kind code",
+                 "actions.kind": "the kind of the item as she named it — only a code of this list; none fits — no kind"}})}
 
 
 def _довідник_en(поле):
@@ -3817,7 +3828,7 @@ def паспорт_кодами(п):
     речі = []
     for р in п.get("речі_з_фото") or []:
         if isinstance(р, dict) and (р.get("назва") or р.get("слот")):
-            р_к = {"name": str(р.get("назва") or ""), "slot": _ВМ.код("slot", р.get("слот"))}
+            р_к = {"name": str(р.get("назва") or ""), "slot": _КОД_МІСЦЯ.get(р.get("слот"))}
             if р.get("фото"):
                 р_к["from_photo"] = True
             речі.append({к: v for к, v in р_к.items() if v})
