@@ -30,8 +30,8 @@ import os
 import random
 
 import слова_про_нього
-from slots import КЛЮЧІ
 from . import готовий_каталог, картка as картка_м, запит, інструменти_розмови, палітра_дня, пошук_покупки, пул, розбір, руки, річ_гардероба, ситуація, суд, зміна_образу, знання
+from .місце_речі import КОДИ_РОЗМОВИ
 from .прибирання import збирач_спить
 from .поняття import Збій, Запит, Картка, ХибнеЗначення
 from .стать import ЖІНКА, ЧОЛОВІК, СТАТІ, з_профілю
@@ -629,7 +629,7 @@ def _одна_зміна(дані):
             or додати not in (None, True, False) or зняти and додати):
         raise ValueError("Expected an item address and boolean flags for removal or addition")
     if слот is not None:
-        слот = КЛЮЧІ.get(слот, слот)
+        слот = КОДИ_РОЗМОВИ.get(слот, слот)
         if слот not in пул.СЛОТИ:
             raise ValueError("Unknown replacement kind")
     if нове:

@@ -4172,7 +4172,7 @@ if _спільні:
     "low_rise_under_belly": "the waistband of these trousers sits low, under the belly he wants to give less emphasis",
     "outer_layer_narrows_shoulders": "this outer layer has a raglan or dropped shoulder, without a clear shoulder line, and "
                                      "he named his shoulders",
-    "blazer_leaves_seat_uncovered": "the blazer ends at the hip bones or higher and leaves his seat uncovered",
+    "blazer_leaves_seat_uncovered": "the blazer ends at the hip bones and leaves his seat uncovered",
     "black_suit_by_day": "a black suit reads as evening wear or mourning; for work and a daytime wedding navy or grey "
                          "comes first",
     "narrow_leg_under_belly": "the trouser legs narrow toward the hem under the belly he wants to give less emphasis, "
@@ -4185,6 +4185,7 @@ if _спільні:
     "shorts_out_of_place": "shorts do not fit an event or a place of his day: work, theatre, a church, a farewell or "
                            "a formal event",
     "cargo_pockets_on_shorts": "these shorts have cargo pockets; plain shorts look tidier",
+    "cargo_trousers_out_of_place": "cargo trousers are for everyday wear, not for work, a dinner or an event of his day",
     "joggers_out_of_place": "joggers do not fit an event or a place of his day: work, a dinner or an event",
     "tracksuit_not_asked_for": "a tracksuit is for sport and home, and his day names neither",
     "smooth_sole_in_rain": "the sole is smooth and slips on wet ground",

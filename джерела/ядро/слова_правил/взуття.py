@@ -24,7 +24,7 @@ from ..мета_дня import мета_дня
 from ..правила_речі.основа import просить
 from ..під_день import ПЛАСКА_ДО_СМ
 from .матеріали import _ошатний_чи_робочий
-from .умови import є, є_пункт, запис, намір, не, носії, певно, погода, сказала, усі
+from .умови import є, є_пункт, запис, намір, назвала_стиль, не, носії, певно, погода, сказала, усі
 
 _ВІДКРИТИЙ_НИЗ = ("skirt", "skort", "shorts", "bike shorts")
 _ШТАНИ = ("jeans", "trousers", "joggers", "culottes")
@@ -130,10 +130,12 @@ def _є_штани_до_костюма(_д, речі):
 
 
 def _штанина_й_взуття(д, речі):
-    """K-MEN-05, 42, 48; пару до шортів (K-MEN-44) кажемо лише тоді, коли шорти сьогодні доречні."""
+    """K-MEN-05, 42, 48; пару до шортів (K-MEN-44) кажемо лише тоді, коли шорти сьогодні доречні. Рок над важкими
+    черевиками любить вузьке (K-MEN-42)."""
     шорти = (погода("warm", "hot")(д, речі) and not _ошатний_чи_робочий(д, речі)
              and any(р.слот == "низ" and певно(р, "kind", "shorts") for р in речі))
-    return ("His trousers just meet the shoe, one light break at most; straight legs over heavy boots, narrower over chelseas; "
+    чоботи = "" if назвала_стиль("rock")(д, речі) else "straight legs over heavy boots, narrower over chelseas; "
+    return (f"His trousers just meet the shoe, one light break at most; {чоботи}"
             f"chunky trainers only under loose jeans{'; low shoes with shorts' if шорти else ''}.")
 
 
@@ -202,7 +204,8 @@ _КРАЙ_НА_ГОЛІЙ = усі(_ботильйони_під_спіднице
           "Hem and shoes, one choice: a clean gap or meeting, no strip; well above the knee, flats or ankle boots; weighty "
           "shoes for heavy cloth, light for light.",
           усі(є("взуття"), є(("низ", "сукня", "комплект"))), (СКЛАДАННЯ,), кому=ЖІНКА),
-    Слово("т10 §II.2", _штанина_й_взуття, усі(є("взуття"), є(("низ", "комплект"))), (СКЛАДАННЯ,), з_речей=True,
+    Слово("т10 §II.2", _штанина_й_взуття,
+          усі(є("взуття"), є(("низ", "комплект")), не(назвала_стиль("streetwear", "dramatic"))), (СКЛАДАННЯ,), з_речей=True,
           кому=ЧОЛОВІК),
     Слово("K-MEN-12",
           "His shoes, dressiest first: oxfords, derbies, monks, loafers, chelsea boots, chukka boots, sneakers; leather over "
