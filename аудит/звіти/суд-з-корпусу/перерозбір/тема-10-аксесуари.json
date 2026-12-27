@@ -369,15 +369,16 @@
   "факти": [],
   "брак": [],
   "чому_не_кодом": "",
-  "зараз": "джерела/ядро/слова_правил/прикраси.py — слово K-MEN-17: лише про тканину",
+  "зараз": "джерела/ядро/слова_правил/прикраси.py — слово K-MEN-18",
   "запуск": [],
-  "діє": "частково",
+  "діє": "так",
   "частина": "прикраси й аксесуари",
-  "крок": "Чоловікові додати «не точно в колір краватки»: у `джерела/ядро/слова_правил/прикраси.py`, слово K-MEN-17: «A pocket square never of its cloth; when unsure, white linen.» → «A pocket square never of the tie's cloth or its exact colour; when unsure, white linen.».",
-  "змінено": "чоловіки в продукті (#7493): краватка в нас є",
+  "крок": "",
+  "змінено": "чоловіки в продукті (#7493): краватка в нас є; «not exactly the tie's colour» додано в #7526",
   "слова": {
-   "en": "A pocket square never of the tie's cloth or its exact colour; when unsure, white linen."
-  }
+   "en": "Pocket square: never the tie's cloth or exact colour; if unsure, white linen."
+  },
+  "доказ": "ядро/тести/тест_чоловічі_правила.py::СловаЗаЗвіркою::test_хустка_не_з_тканини_краватки"
  },
  {
   "код": "K-ACC-11",
