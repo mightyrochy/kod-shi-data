@@ -255,10 +255,11 @@ def _від_костюма(з):
                            and є_пункт(з.матеріали, *_КОСТЮМНА_ТКАНИНА, where=("outside",)))
 
 
-def _відкриває_сідниці(_д, річ):
-    """K-MEN-03: піджак певно до кісток таза; коротший, до талії, — вкорочений за задумом."""
+def _відкриває_сідниці(д, річ):
+    """K-MEN-03: піджак певно до кісток таза; коротший, до талії, і в стилі dramatic — вкорочений за задумом."""
     край = запис(річ)["hem"]
-    return _піджак(запис(річ)) and край.до("waist") is not True and край.до("hip bones") is True
+    return (not назвала_стиль("dramatic")(д, ()) and _піджак(запис(річ)) and край.до("waist") is not True
+            and край.до("hip bones") is True)
 
 
 # K-MEN-46: сюди джинсів не вдягають зовсім, тож і піджака до них не радимо.
@@ -447,9 +448,11 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
           "sits.", _застібає_піджак, (ОПИС,), кому=ЧОЛОВІК),
     # Його репліки день ще не знає, коли складається запит розмови: чи порада до речі, вирішує модель.
     Слово("K-MEN-01", "Buying his blazer: shoulders first, then collar, chest, length. A tailor changes sleeve, waist and hem a "
-          "little, never shoulders, blazer length or trouser rise.", запити=(РОЗМОВА,), кому=ЧОЛОВІК),
+          "little, never shoulders, blazer length or trouser rise. A first suit: plain navy "
+          "wool, single-breasted.", запити=(РОЗМОВА,), кому=ЧОЛОВІК),
     Слово("K-MEN-28", "His blazer goes by chest, trousers by waist, so sizes may differ; S, R, L is height. A European size is half "
-          "his chest in cm, a British or US one all of it in inches: unclear, ask.",
+          "his chest in cm, a British or US one all of it in inches: unclear, ask. Compare shop measurements with his own blazer "
+          "that fits.",
           запити=(РОЗМОВА,), кому=ЧОЛОВІК),
 )
 
