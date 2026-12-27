@@ -22,6 +22,8 @@ import json as _json
 import колір_річ as _КОЛІР
 import збирач_промптів as _ЗП
 import внутрішня_мова as _ВМ
+import слова_про_нього as _ВІН
+from ядро.стать import ЖІНКА, ЧОЛОВІК, з_профілю as _стать
 
 ЗОВНІШНІ_ВХОДИ = {
     "з_фото": "вхід із показу (`приміряти`): речі, чиї фото йдуть у виклик, у порядку зображень після її фото: "
@@ -32,6 +34,7 @@ import внутрішня_мова as _ВМ
     "макіяж": "вхід із показу: макіяж паспорта {рівень, губи}, коли вона його обрала",
     "як_носити": "вхід із показу: «Як це носити» картки",
     "обличчя": "вхід із показу: другим зображенням іде крупний план її обличчя з того самого фото",
+    "sex": "вхід із показу: стать людини з профілю (`статьПрофіляП`); нема — жінка",
     "повтор": "вхід із показу: попередня картинка вийшла ширша за фото 1 (кілька кадрів поруч)",
 }
 
@@ -53,11 +56,13 @@ def опис_речі(р, *, з_фото=False):
     return о
 
 
-_ЛИШАЄТЬСЯ = ("Change only the clothes on photo 1: her face, body, pose, hands, hair, light, background, "
+# Що на голові й обличчі лишається з фото: чоловікові модель картинки домальовує щетину або голить.
+_ВОЛОССЯ = {ЖІНКА: "hair", ЧОЛОВІК: "hair, beard or clean-shaven chin"}
+_ЛИШАЄТЬСЯ = ("Change only the clothes on photo 1: her face, body, pose, hands, {волосся}, light, background, "
               "framing and angle stay exactly as on photo 1.")
 _ЛИШАЄТЬСЯ_З_МАКІЯЖЕМ = ("Change the clothes and the makeup on photo 1: her facial features, face shape, "
                          "expression and angle stay exactly as on photo 1, and so "
-                         "do her body, pose, hands, hair, light, background and framing.")
+                         "do her body, pose, hands, {волосся}, light, background and framing.")
 _ЛИШЕ_ПЕРЕЛІЧЕНЕ = ("She wears every listed item, and the clothes, shoes, bag, headwear and jewelry in the picture are "
                     "only the listed ones. From photo 1 stay her glasses, her rings, and what covers a part of the "
                     "body for which nothing is listed. Her hands change only to hold a listed bag or umbrella or to "
@@ -92,7 +97,7 @@ _КРАЙ = ("where the lower edge of the item is on the body", "end the item ex
         _ЗП.Поле("items_without_photo[].hers", "her own item", як=_ЇЇ_РІЧ),
     ),
     правила=(
-        _ЛИШАЄТЬСЯ,
+        _ЛИШАЄТЬСЯ.format(волосся=_ВОЛОССЯ[ЖІНКА]),
         _ЛИШЕ_ПЕРЕЛІЧЕНЕ,
         _ВИДНО_ВСЕ,
         "One image with one frame: the same single woman filling the frame, in the proportions of photo 1.",
@@ -106,7 +111,7 @@ _КРАЙ = ("where the lower edge of the item is on the body", "end the item ex
 _РІВНІ = tuple(_ВМ.ТАБЛИЦЯ["makeup_level"].values())
 
 
-def промпт(з_фото=(), без_фото=(), макіяж=None, як_носити=(), повтор=False, обличчя=False):
+def промпт(з_фото=(), без_фото=(), макіяж=None, як_носити=(), повтор=False, обличчя=False, стать=ЖІНКА):
     """Промпт приміряння рядком JSON. `з_фото` — у порядку зображень після її фото й крупного плану обличчя."""
     import dataclasses as _dc
     мк = None
@@ -121,14 +126,14 @@ def промпт(з_фото=(), без_фото=(), макіяж=None, як_н�
                 items_without_photo=[опис_речі(р) for р in (без_фото or ())],
                 makeup=мк, how_to_wear=[str(х) for х in (як_носити or ()) if str(х or "").strip()],
                 previous_picture=("wider than photo 1: several frames side by side" if повтор else None))
-    о = ПРИМІРЯННЯ if not мк else _dc.replace(
-        ПРИМІРЯННЯ, правила=(_ЛИШАЄТЬСЯ_З_МАКІЯЖЕМ,) + ПРИМІРЯННЯ.правила[1:])
-    return _json.dumps(_ЗП.зібрати(о, дані), ensure_ascii=False)
+    лишається = (_ЛИШАЄТЬСЯ_З_МАКІЯЖЕМ if мк else _ЛИШАЄТЬСЯ).format(волосся=_ВОЛОССЯ[стать])
+    запит = _ЗП.зібрати(_dc.replace(ПРИМІРЯННЯ, правила=(лишається,) + ПРИМІРЯННЯ.правила[1:]), дані)
+    return _json.dumps(_ВІН.тіло(запит) if стать == ЧОЛОВІК else запит, ensure_ascii=False)
 
 
 def приміряння(вхід):
-    """Ендпойнт мосту: {з_фото, без_фото, макіяж?, як_носити?, обличчя?, повтор?} → {промпт}."""
+    """Ендпойнт мосту: {з_фото, без_фото, макіяж?, як_носити?, обличчя?, повтор?, sex?} → {промпт}."""
     d = _json.loads(вхід) if isinstance(вхід, str) else (вхід or {})
     return _json.dumps(dict(промпт=промпт(d.get("з_фото"), d.get("без_фото"), d.get("макіяж"),
                                           d.get("як_носити"), bool(d.get("повтор")),
-                                          bool(d.get("обличчя")))), ensure_ascii=False)
+                                          bool(d.get("обличчя")), _стать(d))), ensure_ascii=False)
