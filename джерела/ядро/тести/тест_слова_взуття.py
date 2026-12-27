@@ -9,6 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from ядро import під_день, слова_правил  # noqa: E402
 from ядро.поняття import Факт  # noqa: E402
 from ядро.річ_таблиці import Крамниця  # noqa: E402
+from ядро.питання_речі import ЧОЛОВІЧА  # noqa: E402
+from ядро.стать import ЧОЛОВІК  # noqa: E402
 from ядро.тести.записи_проб import день_прохання, річ_запису  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
 
@@ -34,6 +36,64 @@ def _коди(день, *речі, вид="складання"):
 СУКНЯ = _річ("place dress | kind dress | hem knee")
 ПОВНІ_ШТАНИ = _річ("place bottom | kind trousers | hem floor")
 КОРОТКІ_ШТАНИ = _річ("place bottom | kind trousers | hem widest calf")
+
+
+class СловаЙогоВзуття(unittest.TestCase):
+    """Чоловікові — шкарпетки, штанина й строгість пари; колготки — лише коли їх назвав він сам (K-MEN-72)."""
+    ДО_КОСТЮМА = _річ("place bottom | kind trousers | material wool suiting; where outside")
+    ДЖИНСИ = _річ("place bottom | kind jeans")
+    МАСИВНІ = _річ("place shoes | kind sneakers | shoe sole thickness thick")
+    ТОНКІ = _річ("place shoes | kind sneakers | shoe sole thickness thin")
+    ШОРТИ = _річ("place bottom | kind shorts | hem mid-thigh")
+
+    def _він(self, **сказала):
+        return replace(_день(**сказала), стать=ЧОЛОВІК)
+
+    def test_колготки_лише_з_його_слова(self):
+        холод = self._він(смуга_погоди="cool")
+        self.assertFalse({"K-HOS-01", "K-HOS-02"} & _коди(холод, self.ШОРТИ, КОРОТКІ_ШТАНИ))
+        self.assertIn("K-HOS-01", _коди(день_прохання(холод, kind=("tights",)), self.ШОРТИ))
+
+    def test_шкарпетки_під_штани_до_костюма(self):
+        прохолода, спека = (self._він(смуга_погоди=п, подія="work") for п in ("cool", "hot"))
+        for день, низ, є in ((прохолода, self.ДО_КОСТЮМА, True),
+                             (_день(смуга_погоди="cool", подія="work"), self.ДО_КОСТЮМА, False),
+                             (прохолода, self.ДЖИНСИ, False), (спека, self.ДО_КОСТЮМА, False)):
+            with self.subTest(низ=низ.ід, погода=день.погода):
+                self.assertEqual("K-MEN-61" in _коди(день, низ, вид="опис"), є)
+
+    def test_масивні_кросівки_й_класичні_штани(self):
+        день = self._він(смуга_погоди="mild")
+        self.assertIn("K-MEN-48", _коди(день, self.МАСИВНІ, self.ДО_КОСТЮМА, вид="ремонт"))
+        for речі in ((self.МАСИВНІ, self.ДЖИНСИ), (self.ТОНКІ, self.ДО_КОСТЮМА)):
+            self.assertNotIn("K-MEN-48", _коди(день, *речі, вид="ремонт"))
+
+    def test_строгість_пари_в_діловий_день(self):
+        робота = {"подія": "work", "смуга_погоди": "mild"}
+        дербі, оксфорди, чака = (річ_запису(f"place shoes | kind {в}", в, редакція=ЧОЛОВІЧА.РЕДАКЦІЯ)
+                                 for в in ("derbies", "oxfords", "chukka boots"))
+        офіс, мороз = self._він(**робота), self._він(**{**робота, "смуга_погоди": "frost"})
+        вечір = self._він(**робота, письмовий_код="black_tie")
+        for речі in ((дербі, оксфорди), (чака,), (ЛОФЕРИ, оксфорди), (self.ТОНКІ,)):
+            self.assertIn("K-MEN-12", _коди(офіс, *речі))
+        for день, *речі in ((офіс, дербі), (офіс, ЛОФЕРИ), (_день(**робота), дербі, оксфорди), (мороз, дербі, оксфорди),
+                            (вечір, дербі, оксфорди), (self._він(подія="walk", смуга_погоди="mild"), дербі, оксфорди)):
+            with self.subTest(погода=день.погода, речі=[р.ід for р in речі]):
+                self.assertNotIn("K-MEN-12", _коди(день, *речі))
+
+    def test_штанина_на_взутті_своя_для_кожного(self):
+        слова = [next(п["rule"] for п in слова_правил.для("складання", день, (ЛОФЕРИ, ПОВНІ_ШТАНИ)) if п["id"] == "т10 §II.2")
+                 for день in (_день(), self._він())]
+        self.assertTrue(слова[1].startswith("His trousers"))
+        self.assertFalse(слова[0].startswith("His"))
+
+    def test_взуття_до_шортів_лише_коли_шорти_доречні(self):
+        for сказала, є in (({"смуга_погоди": "hot", "подія": "walk"}, True), ({"смуга_погоди": "cool", "подія": "walk"}, False),
+                           ({"смуга_погоди": "hot", "подія": "work"}, False)):
+            слово, = (п["rule"] for п in слова_правил.для("складання", self._він(**сказала), (ЛОФЕРИ, self.ШОРТИ))
+                      if п["id"] == "т10 §II.2")
+            with self.subTest(сказала):
+                self.assertEqual("shorts" in слово, є)
 
 
 class СловаВзуття(unittest.TestCase):
