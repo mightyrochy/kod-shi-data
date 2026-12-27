@@ -19,7 +19,8 @@ from ..величини.схема import її_обране
 from ..придатність import ТЕПЛО_СМУГИ
 from ..стать import ЖІНКА, ЧОЛОВІК
 from . import ОПИС, РЕМОНТ, РОЗМОВА, СКЛАДАННЯ, Слово
-from .умови import будь, є, є_пункт, запис, нагода, намір, не, носії, погода, сказала, усі
+from .нагода import _весілля, _сам_обрав, _співбесіда
+from .умови import (будь, є, є_пункт, жалоба, запис, місце_дня, нагода, намір, не, носії, певно, погода, сказала, усі)
 
 _ПРИКРАСИ = ("прикраси", "сережки", "кольє", "браслет", "каблучка", "брошка")
 _З_МЕТАЛОМ = (*_ПРИКРАСИ, "пояс", "сумка")
@@ -86,6 +87,7 @@ def _його_аксесуар(д, речі):
         ("Belt in his shoes' colour family.", є_місце("пояс")),
         ("Thin dark hat with a wool coat, thick with a puffer.", холод and є_місце("головний_убір")),
         ("Gloves brown, black with black shoes.", холод and є_місце("рукавички")),
+        ("A scarf may be the one colour when the rest is quiet.", холод and є_місце("шарф") and not жалоба(д, ())),
         ("Near his face a collar, tie or scarf.", є_місце("шарф") and not холод)) if чи)
 
 
@@ -147,7 +149,28 @@ def _темний_костюм(д, речі):
                for р in речі if р.слот == "комплект" for н in носії(р))
 
 
-_краватка = _серед(("шарф",), "kind", "necktie")
+_краватка = є(None, "kind", "necktie")
+
+# K-MEN-18: де краватка належить дню — за кодом, а без коду за нагодою.
+_день_краватки = будь(
+    жалоба, сказала("письмовий_код", "business_formal", "black_tie_optional", "cocktail", "semi_formal"),
+    усі(не(сказала("письмовий_код")), будь(_співбесіда, _весілля, місце_дня("office_corporate"))))
+# Смокінг і фрак — не темний костюм із краваткою: їх каже K-KOH-05.
+_метелик = сказала("письмовий_код", "black_tie", "creative_black_tie", "white_tie")
+
+
+def _без_краватки(д):
+    """K-MEN-18; на весіллі чорна краватка — прощальна (K-MEN-13)."""
+    if _день_краватки(д, ()):
+        яка = "a plain one, not black" if _весілля(д, ()) and not жалоба(д, ()) else "a plain dark one"
+        return f"This day asks for a tie with the dark suit: {яка}."
+    return ("A dark suit without a tie looks unfinished: a polo or fine sweater instead of the shirt, or a white linen "
+            "pocket square.")
+
+
+def _крислатий(д, речі):
+    """K-HAT-01, K-MEN-63: серед речей є крислатий капелюх, якого він не назвав і не має."""
+    return any(р.слот == "головний_убір" and певно(р, "kind", "brimmed hat") and not _сам_обрав(р, д) for р in речі)
 
 
 # K-EYE-02: одне речення і картці з окулярами, і розмові.
@@ -212,9 +235,11 @@ _ОПРАВА = "Frame shape is her taste, echoing or contrasting her features, 
           "pocket square never of its cloth; when unsure, white linen.",
           _краватка, (РЕМОНТ, ОПИС), кому=ЧОЛОВІК),
     Слово("K-MEN-18",
-          "A dark suit without a tie looks unfinished: a polo or fine sweater instead of the shirt, or a white linen "
-          "pocket square.",
-          усі(_темний_костюм, _костюм, не(_краватка)), (РЕМОНТ,), кому=ЧОЛОВІК),
+          _без_краватки,
+          усі(_темний_костюм, _костюм, не(_краватка), не(_метелик)), (РЕМОНТ,), кому=ЧОЛОВІК),
+    Слово("K-MEN-63",
+          "A brimmed hat only if he named one.",
+          _крислатий, (СКЛАДАННЯ, РЕМОНТ), кому=ЧОЛОВІК),
     Слово("K-MEN-19",
           "Business: spare jewellery; a watch counts as a piece, a wedding ring does not.",
           усі(_ДІЛОВА, будь(є(_ПРИКРАСИ), _на_місці("watch"))), (РЕМОНТ,), кому=ЖІНКА),

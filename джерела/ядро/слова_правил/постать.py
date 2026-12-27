@@ -169,6 +169,20 @@ def _штанина_гармошкою(запис):
             and запис["fit.hips"].до("straight") is True and запис["toward hem"].є("tapers", "even") is True)
 
 
+
+def _футболка_сама(_д, речі):
+    """K-MEN-37: футболка — весь верх; вільна сидить за власним правилом (K-MEN-07)."""
+    верхи = [ч for р in речі if р.слот in ("верх", "верхній_шар") for ч in носії(р)]
+    return bool(верхи) and all(ч["kind"].є("t-shirt") is True and ч["fit.top"].від("loose") is not True for ч in верхи)
+
+
+def _розстебнутий_комір(_д, речі):
+    """K-MEN-50: під коміром сорочки щось видно, лише коли його не закривають светр і краватка."""
+    верхи = [ч for р in речі if р.слот == "верх" for ч in носії(р)]
+    return (any(_сорочка(ч) for ч in верхи) and all(ч["kind"].є("shirt") is True for ч in верхи)
+            and not є(None, "kind", "necktie")(_д, речі))
+
+
 СЛОВА = (
     Слово("K-SIL-01",
           "One clear shape: wide with narrow, straight, waisted, cocoon. Both halves full: show waist, a fitted piece, wrist, "
@@ -213,7 +227,13 @@ def _штанина_гармошкою(запис):
     Слово("K-MEN-05",
           "On the photo these trousers pile up on the shoe: advise him to have them hemmed so that they just touch it, one light "
           "break at most.",
-          усі(_є(("низ",), _штанина_гармошкою), не(назвала_стиль("streetwear"))), (ОПИС,), кому=ЧОЛОВІК),
+          усі(_є(("низ",), _штанина_гармошкою), не(назвала_стиль("streetwear", "dramatic"))), (ОПИС,), кому=ЧОЛОВІК),
+    Слово("K-MEN-37",
+          "What to check on him: the T-shirt's shoulder seam on the bone, sleeve to mid-biceps, hem at mid-fly.",
+          _футболка_сама, (ОПИС,), кому=ЧОЛОВІК),
+    Слово("K-MEN-50",
+          "Under his open collar no undershirt shows: a deep V, thin, grey or skin-toned.",
+          _розстебнутий_комір, (ОПИС,), кому=ЧОЛОВІК),
     # Її зона.
     Слово("K-BOD-02",
           "Work from her measurements and stated aim, never a body-type label. For the area she named choose one route: volume "

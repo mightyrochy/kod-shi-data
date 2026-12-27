@@ -90,8 +90,9 @@ def _вхід_ядра(вхід):
     в = д.get("вхід") if isinstance(д, dict) else None
     if д.get("дія") == "розмова" and isinstance(в, dict) and "екран" in в:
         import conversation_tools
+        from ядро.стать import з_профілю
         в = {к: з for к, з in в.items() if к != "екран"}
-        в["інструменти"] = conversation_tools.для_ядра(д["вхід"]["екран"] or {})
+        в["інструменти"] = conversation_tools.для_ядра(д["вхід"]["екран"] or {}, з_профілю(в.get("профіль")))
         д = {**д, "вхід": в}
     if д.get("дія") == "розмова" and isinstance(в, dict) and isinstance(в.get("довідка"), dict):
         # довідка застосунку й стан її екрана для `app_help`: стан — дротом внутрішньої мови (`міст_помічниця.стан`)
