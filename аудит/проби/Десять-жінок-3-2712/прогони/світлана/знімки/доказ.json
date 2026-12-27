@@ -1,0 +1,70 @@
+{
+ "формат": 1,
+ "прилад": "рв6_стенд",
+ "run_id": "run-my574kk2-e908a44e",
+ "почато": "2026-12-27T01:55:10.994Z",
+ "код": {
+  "дерево": "cc53f977405c4c7733c220d8ea00947ff02dd54c",
+  "збірка": "cc53f977405c4c7733c220d8ea00947ff02dd54c",
+  "відбиток": "b02221be8986",
+  "каталог": null
+ },
+ "режим": {
+  "FOTO": "1",
+  "CHAT_TEXT": "ось моя блузка і спідниця, хочу збирати зі свого. мені 36, взуття 39. збери з ними образ на роботу, в нас діловий дрес-код",
+  "FOTO_RECHI": "аудит/проби/фото_сцен/bluza.jpg,джерела/аудит/фото_v2/ж-06852@natalibolgar.com.jpg",
+  "ZHINKA": "/home/user/kod-shi-data/аудит/проби/Десять-жінок-3-2712/жінки/світлана.json",
+  "ROZMOVA_HODY": "[\"в офісі тепло, їду на машині, надворі мінус чотири\"]",
+  "ZNIMKY": "/home/user/kod-shi-data/аудит/проби/Десять-жінок-3-2712/прогони/світлана/знімки",
+  "ZHYVA": "sonnet",
+  "ZHYVA_BIN": "/home/user/kod-shi-data/аудит/проби/Десять-жінок-3-2712/claude_обгортка.py",
+  "OTSINKA": "0",
+  "VIDPOVIDI": "/home/user/kod-shi-data/аудит/проби/Десять-жінок-3-2712/прогони/світлана/VIDPOVIDI",
+  "ZHYVA_EFFORT": "low",
+  "CHROMIUM": "/opt/pw-browsers/chromium",
+  "ZVIT_OUT": "/home/user/kod-shi-data/аудит/проби/Десять-жінок-3-2712/прогони/світлана/вердикти.txt",
+  "сід": 621
+ },
+ "модель": {
+  "стилістка": "claude:sonnet",
+  "мова": null,
+  "версії": [
+   "sonnet"
+  ]
+ },
+ "входи": {
+  "сторінка": {
+   "шлях": "/tmp/стенд/index.html",
+   "sha256": "915ccc169f4dde3f801bda1f4856da0f0bcd33af167afcc7d472c2cb69267dd8"
+  },
+  "жінка": {
+   "шлях": "/home/user/kod-shi-data/аудит/проби/Десять-жінок-3-2712/жінки/світлана.json",
+   "sha256": "bf7ef8f6c52be3df9f1f318e0dffe83a494be4b4387f725986cd95d56f841edf"
+  }
+ },
+ "очікувано": {
+  "мережа_фото": "так",
+  "карток": 4,
+  "фото_прийшло": {
+   "мін": 1
+  }
+ },
+ "факт": {
+  "мережа_фото": "так",
+  "обривів_до_повтору · збирання → чотири картки": 0,
+  "стінний_с · збирання → чотири картки": 29.4,
+  "карток": 4,
+  "живих_карток": 2,
+  "фото_прийшло": 8,
+  "фото_картинок": 8
+ },
+ "подія": null,
+ "кінець": null,
+ "обрив": "кидок: page.evaluate: TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.\n    at кегль (eval at evaluate (:311:30), <anonymous>:7:36)\n    at eval (eval at evalu",
+ "вердикт": {
+  "доведено": false,
+  "чому": [
+   "нема події завершення (кидок: page.evaluate: TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.\n    at кегль (eval at evaluate (:311:30), <anonymous>:7:36)\n    at eval (eval at evalu)"
+  ]
+ }
+}
