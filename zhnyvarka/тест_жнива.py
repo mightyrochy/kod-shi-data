@@ -8,6 +8,7 @@ nyni.shop — JSON, andretan.ua, gepur.com і alot.com.ua — розділ, nata
 import argparse
 import asyncio
 import gzip
+import html
 import json
 from pathlib import Path
 import sys
@@ -1231,6 +1232,47 @@ class НаявністьЗаРозміром(unittest.TestCase):
                     '<div class="wc-product-alert">Немає в наявності</div>', '<p style="display: none">Розпродано</p>'):
             with self.subTest(шум):
                 self.assertEqual(факти(шум)["наявність"], "є")
+
+    def test_наявність_варіацій_а_не_кнопок(self):
+        """Тема кладе варіації у своє поле; розмір на чужому атрибуті з зростом у позначці — `5XL` на 182-188."""
+        ф = факти(варіації([{"attribute_pa_classic-shirt": р} for р in ("l-182-188sm", "5xl-182-188sm", "5xl-188-192sm")], {1})
+                  + кнопки("attribute_pa_classic-shirt", {"l-182-188sm": "L (182-188см)", "5xl-182-188sm": "5XL (182-188см)",
+                                                          "5xl-188-192sm": "5XL (188-192см)"}))
+        self.assertEqual((ф["наявність"], ф["розміри"], ф["розміри_в_наявності"], ф["розміри_за_зростом"]),
+                         ("є", ["L", "5XL"], ["5XL"], "5XL: 182-188"))
+
+    def test_зріст_окремою_віссю_від_попередньої_сходинки(self):
+        зрости = {"2-do-164-sm": "2 (до 164 см)", "4-do-176-sm": "4 (до 176 см)", "3-do-170-sm": "3 (до 170 см)"}
+        пари = [{"attribute_pa_size": р, "attribute_pa_zrist": з} for р in ("46-uk", "48") for з in зрости]
+        сторінка = варіації(пари, {0, 4}) + кнопки("attribute_pa_size", {"46-uk": "46", "48": "48"}) + кнопки("attribute_pa_zrist", зрости)
+        ф = факти(сторінка)
+        self.assertEqual((ф["розміри"], ф["розміри_в_наявності"], ф["розміри_за_зростом"]),
+                         (["46", "48"], ["46", "48"], "46: -164; 48: 170-176"))
+        запис = жниварка.канонічний_запис(ф, {"домен": "x.ua"}, "картка")
+        self.assertEqual(запис["розміри_за_зростом"], ф["розміри_за_зростом"])
+
+    def test_усі_варіації_розпродано(self):
+        ф = факти(варіації([{"attribute_pa_size": "m"}], set()) + кнопки("attribute_pa_size", {"m": "M"}))
+        self.assertEqual((ф["наявність"], ф["розміри"], ф["розміри_в_наявності"]), ("нема", ["M"], []))
+
+    def test_картинка_таблиці_мірок_цієї_речі(self):
+        ф = факти('<div class="image_size_chart"><img src="/image/catalog/A1.jpg" alt="Розмірна сітка"></div>')
+        self.assertEqual(ф["розмірна_сітка_фото"], "https://x.ua/image/catalog/A1.jpg")
+        for чуже in ('<div class="size-guide"><img src="/static/ui/size-guide/measure.webp"></div>',
+                     '<img src="/image/size-guide-shirt.jpg" alt="Сорочка">'):
+            with self.subTest(чуже):
+                self.assertIsNone(факти(чуже).get("розмірна_сітка_фото"))
+
+
+def варіації(атрибути, є):
+    """Поле з даними варіацій; `є` — номери наявних."""
+    дані = [{"attributes": а, "is_in_stock": н in є, "max_qty": 1 if н in є else ""} for н, а in enumerate(атрибути)]
+    return f'<input type="hidden" class="wc-product-variations-data" value="{html.escape(json.dumps(дані))}">'
+
+
+def кнопки(атрибут, позначки):
+    return f'<div data-name="{атрибут}"><span>Розмір</span>' + "".join(
+        f'<label><input type="radio" value="{з}"><span>{п}</span></label>' for з, п in позначки.items()) + "</div>"
 
 
 if __name__ == "__main__":

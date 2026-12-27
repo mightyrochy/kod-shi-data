@@ -6,7 +6,7 @@
 """
 import json
 import re
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 ПІДПИС = re.compile(r"\W*(?:(?:оберіть|виберіть|вкажіть|обрати|вибрати|выберите|select|choose)\s+)?(?:ваш\s+|свій\s+|a\s+|your\s+)?"
                     r"(?:розміри?|размеры?|sizes?)(?:\s+(?:чоловіч(?:ий|і|их|ого)|жіноч(?:ий|і|их|ого)|мужск(?:ой|ие|их|ого)|женск(?:ий|ие|их|ого)))?"
@@ -218,6 +218,114 @@ def розміри_вибору(кор, товар_є=None, адреса=None, �
             знайдено[р] = True
     є = [] if товар_є is False else [р for р, нема in знайдено.items() if not нема]
     return list(знайдено), є
+
+
+# Дані варіацій форми купівлі (Woo і теми, що їх кладуть у своє поле): чи є кожна варіація — каже лише там.
+ДАНІ_ВАРІАЦІЙ = "[data-product_variations], input[class*=variations-data][value]"
+ОСЬ_ЗРОСТУ = re.compile(r"zrist|rost|rist|height|зріст|ріст|рост", re.I)
+ОСЬ_КОЛЬОРУ = re.compile(r"colou?r|kol[io]r|tsvet|cvet|колір|цвет", re.I)
+_СМ = r"(1[4-9]\d|2[01]\d)"
+ЗРІСТ_МЕЖАМИ = re.compile(_СМ + r"\s*[-–—]\s*" + _СМ)
+ЗРІСТ_ДО = re.compile(r"(?:до|do)[\s-]*" + _СМ, re.I)
+ЗРІСТ_У_ПОЗНАЧЦІ = re.compile(r"[\s(-]*%s\s*[-–—]\s*%s\s*(?:см|cm|sm)\s*\)?\s*$" % (_СМ, _СМ), re.I)    # «5XL (182-188см)»
+
+
+def _дані_варіацій(кор):
+    for ел in кор.select(ДАНІ_ВАРІАЦІЙ):
+        try:
+            дані = json.loads(ел.get("data-product_variations") or ел.get("value") or "")
+        except ValueError:
+            continue
+        if isinstance(дані, list) and дані and all(isinstance(в, dict) and isinstance(в.get("attributes"), dict)
+                                                   and "is_in_stock" in в for в in дані):
+            return дані
+    return None
+
+
+def _позначки(кор, ключ):
+    """{значення атрибута: напис, який бачить жінка} — у порядку сторінки."""
+    вихід = {}
+    for група in кор.find_all(lambda в: any(в.get(а) == ключ for а in ("name", "data-name", "data-attribute_name"))):
+        for в in [група] if група.name == "input" else група.select("option, input, li[data-value]"):
+            значення = в.get("value") or в.get("data-value")
+            if not значення:
+                continue
+            if в.name == "input":
+                напис = (кор.find("label", attrs={"for": в["id"]}) if в.get("id") else None) or в.find_parent("label")
+            else:
+                напис = в
+            if напис is not None and (текст := _напис(напис) or (напис.get("data-title") or "").strip()):
+                вихід.setdefault(значення, текст)
+    return вихід
+
+
+def _позначка(значення, позначки):
+    return позначки.get(значення) or unquote(значення)
+
+
+def _розмір_і_зріст(напис):
+    """«5XL (182-188см)» → ("5XL", (182, 188)); без зросту — (розмір, None)."""
+    м = ЗРІСТ_У_ПОЗНАЧЦІ.search(напис)
+    if м:
+        return _напис_розміру(напис[:м.start()].strip()), (int(м[1]), int(м[2]))
+    return _напис_розміру(напис.strip()), None
+
+
+def розміри_варіацій(кор, адреса):
+    """(чи є хоч одна варіація, усі розміри, наявні розміри, «розмір: зріст» наявних пар) із даних варіацій; None — даних нема.
+
+    Розмірів нема чи їх не прочитати — (є, None, None, None): наявність речі дані все одно кажуть. Зріст — окрема вісь
+    («до 176 см») або хвіст напису розміру; «до 176» — від попередньої сходинки зросту цієї ж сторінки."""
+    дані = _дані_варіацій(кор)
+    if дані is None:
+        return None
+    обране = {к: з for к, з in parse_qsl(urlsplit(адреса).query) if к.startswith("attribute_")}
+    дані = [в for в in дані if all(в["attributes"].get(к) in (None, "", з) for к, з in обране.items())] or дані
+    наявні = [в for в in дані if в.get("is_in_stock") and str(в.get("max_qty")) != "0"
+              and в.get("is_purchasable", True) and в.get("variation_is_visible", True)]
+    розмірні, ростові = [], []
+    for ключ in dict.fromkeys(к for в in дані for к in в["attributes"]):
+        позначки = _позначки(кор, ключ)
+        значення = list(позначки)
+        значення += [з for з in dict.fromkeys(в["attributes"].get(ключ) for в in дані) if з and з not in значення]
+        назва = unquote(ключ)
+        if ОСЬ_ЗРОСТУ.search(назва):
+            ростові.append((ключ, позначки, значення))
+            continue
+        прочитані = [_розмір_і_зріст(_позначка(з, позначки)) for з in значення]
+        if АТРИБУТ_РОЗМІРУ.search(назва) or (not ОСЬ_КОЛЬОРУ.search(назва) and all(р for р, _ in прочитані)
+                                             and any(з or re.search("[SML]", р) for р, з in прочитані)):
+            розмірні.append((ключ, значення, прочитані))
+    if len(розмірні) != 1 or not all(р for р, _ in розмірні[0][2]):
+        return bool(наявні), None, None, None
+    ключ, значення, прочитані = розмірні[0]
+    за_значенням = dict(zip(значення, прочитані))
+    усі = list(dict.fromkeys(р for р, _ in прочитані))
+    є = {за_значенням[з][0] for в in наявні for з in ([в["attributes"].get(ключ)] if в["attributes"].get(ключ) else значення)}
+
+    зрости = {}                                               # значення осі зросту → (нижня чи None, верхня)
+    for _, позначки, свої in ростові:
+        for з in свої:
+            напис = _позначка(з, позначки)
+            if м := ЗРІСТ_МЕЖАМИ.search(напис):
+                зрости[з] = (int(м[1]), int(м[2]))
+            elif м := ЗРІСТ_ДО.search(напис):
+                зрости[з] = (None, int(м[1]))
+    сходинки = sorted({в for _, в in зрости.values()})
+    пари = set()
+    for в in наявні:
+        свій = в["attributes"].get(ключ)
+        for з in ([свій] if свій else значення):
+            розмір, з_напису = за_значенням[з]
+            мої = [з_напису] if з_напису else []
+            for вісь, _, свої in ростові:
+                обраний = в["attributes"].get(вісь)
+                мої += [зрости[х] for х in ([обраний] if обраний else свої) if х in зрости]
+            for низ, верх in мої:
+                низ = низ or max((с for с in сходинки if с < верх), default=None)
+                пари.add((усі.index(розмір), верх, низ or 0, розмір))
+    за_зростом = [f"{р}: {низ or ''}-{верх}" for _, верх, низ, р in sorted(пари)]
+    return bool(наявні), усі, [р for р in усі if р in є], за_зростом
 
 
 def _товар_даних(дані, хвіст):
