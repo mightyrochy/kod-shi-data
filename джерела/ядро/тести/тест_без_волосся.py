@@ -61,6 +61,16 @@ class БезВолосся(TestCase):
                 self.assertTrue(її_барви.колір_профілю({"колір": колір})[1])
                 self.assertTrue(json.loads(bridge.виклик("помади", json.dumps(колір)))["поділ"]["є"])
 
+    def test_у_браку_волосся_лише_коли_його_не_видно(self):
+        """Чого нема, того екран не питає; «не видно» — питає, як і питав."""
+        for чому, є in (("none", False), ("hidden", True)):
+            for хто in ({}, {"sex": ЖІНКА}, {"sex": ЧОЛОВІК}):
+                with self.subTest(чому=чому, **хто):
+                    меню = json.loads(bridge.виклик("палітри", json.dumps({**_колір(_портрет(чому)), **хто}, ensure_ascii=False)))
+                    брак = меню["готові_брак"]
+                    self.assertEqual("волосся" in {р["риса"] for р in брак["риси"]}, є)
+                    self.assertEqual("palette_hair_unknown" in json.dumps(брак), є)
+
     def test_нейтралі_з_акцентом_мають_основу(self):
         """K-PAL-06: основа — власна нейтраль людини; волосся в підставах і в браку не згадано."""
         for хто in (ЖІНКА, ЧОЛОВІК):
