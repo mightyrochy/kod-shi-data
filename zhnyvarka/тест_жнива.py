@@ -566,6 +566,50 @@ def факти(тіло, назва="Черевики", **селектори):
 class ФормиЧоловічихКрамниць(unittest.TestCase):
     """Форми розмітки чоловічих крамниць читає спільний читач; поруч — схожа розмітка, яку брати не можна."""
 
+    def test_таблиця_woo_і_віджети_конструктора(self):
+        """Клітинка з вибором — не склеєний перелік; `elementor-widget` — не фільтр; «low stock» — не «нема»."""
+        ряд = ('<div class="elementor-widget-container"><table class="variations"><tr><th>Розмір</th><td><select '
+               'name="attribute_pa_rozmir"><option value="">Виберіть варіант</option><option value="40">40</option><option '
+               'value="41">41</option></select></td></tr><tr><th>Колір</th><td><select><option value="">Виберіть варіант'
+               '</option><option value="haki">Хакі</option></select></td></tr></table></div>')
+        ф = факти(ряд)
+        self.assertEqual((ф["розміри"], ф["характеристики"]["колір"], "розмір" in ф["характеристики"]), (["40", "41"], "Хакі", False))
+        плитки = ('<div data-taxonomy="attribute_pa_size" data-term="M" class="swatch out-of-stock-low">M</div>'
+                  '<div data-taxonomy="attribute_pa_size" data-term="L" class="swatch out-of-stock">L</div>')
+        ф = факти(плитки)
+        self.assertEqual((ф["розміри"], ф["розміри_в_наявності"]), (["M", "L"], ["M"]))
+
+    def test_зріст_і_розміри_окремими_адресами(self):
+        ф = факти('<div><div>Розмір</div><div><button>48</button></div><div>Зріст</div><div><button>3</button></div></div>')
+        self.assertEqual(ф["розміри"], ["48"])
+        for хвіст, розміри in (("1-", ["40", "41"]), ("2-", [])):
+            посилання = "".join(f'<a href="/product/{хвіст}{р}">{р}</a>' for р in (40, 41))
+            with self.subTest(хвіст):
+                self.assertEqual(факти(посилання).get("розміри"), розміри)
+
+    def test_підписана_наявність_сильніша_за_схему(self):
+        схема = '<script type="application/ld+json">{"@type": "Product", "offers": {"availability": "OutOfStock"}}</script>'
+        for рядок, є in (("Наявність: В наявності", True), ("В наявності в Києві", False)):
+            with self.subTest(рядок):
+                self.assertIs(факти(схема + f"<p>{рядок}</p>")["available"], є)
+
+    def test_склад_верху_і_названого_вузла(self):
+        for тіло, склад in (("<table><tr><td>Матеріал внутрішній</td><td>Кожпідкладка</td></tr>"
+                             "<tr><td>Матеріал зовнішній</td><td>Шкіра</td></tr></table>", "Шкіра"),
+                            ("<table><tr><td>Верх</td><td>Замша</td></tr></table>", "Замша"),
+                            ("<table><tr><td>Верх</td><td>На блискавці</td></tr></table>", None),
+                            ("<ul><li>100% органічна бавовна</li></ul>", "100% органічна бавовна"),
+                            ("<ul><li>100% гарантія</li></ul>", None),
+                            ("<p>Тканина – льон<br/>Нитки – бавовна</p>", "льон")):
+            with self.subTest(тіло):
+                self.assertEqual(факти(f'<div class="х">{тіло}</div>', характеристик=".х")["характеристики"].get("склад"), склад)
+
+    def test_фото_з_месенджера_і_прапорець_мови(self):
+        for адреса, чуже in (("/x/photo_viber_2026-06-12_10-00.jpg", False), ("/x/viber.png", True),
+                             ("/catalog/language/uk-ua.png", True)):
+            with self.subTest(адреса):
+                self.assertEqual(bool(жниварка._НЕ_ФОТО.search(адреса)), чуже)
+
     def test_рядок_характеристики_ділиться_на_розміри(self):
         for значення, розміри in (("50 52 54 56 58 60", ["50", "52", "54", "56", "58", "60"]), ("52,54,56,58.", ["52", "54", "56", "58"]),
                                   ("2 XL 3 XL", ["2XL", "3XL"]), ("2 XL", ["2 XL"]), ("W30 L32", ["W30L32"]), ("EU 38 40", [])):
@@ -674,7 +718,8 @@ class ФормиЧоловічихКрамниць(unittest.TestCase):
         слот = lambda назва: жниварка.слот_речі([], назва, "https://x.ua/p/1")[0]
         for назва, чекаємо in (("Черевики чоловічі зимові на шнурку", "взуття"), ("Ботинки на шнурках", "взуття"),
                                ("Шнурки для взуття", None), ("Кроссівки чоловічі", "взуття"),
-                               ("Боксерки чоловічі зі спортивною резинкою", None), ("Труси чоловічі", None)):
+                               ("Боксерки чоловічі зі спортивною резинкою", None), ("Труси чоловічі", None),
+                               ("Берці зимові", "взуття"), ("Чоловіча вишиванка «Ковель»", "верх")):
             with self.subTest(назва):
                 self.assertEqual(слот(назва), чекаємо)
         self.assertEqual(жниварка._вид_речі({"назва": "Боксерки чоловічі зі спортивною резинкою", "категорія": ""})[0], None)
