@@ -228,15 +228,15 @@ class СловаЧоловіка(unittest.TestCase):
         self.assertNotIn("K-HAT-02", _коди(_день(), шапка, вид="ремонт"))
 
     def test_краватка_й_костюм_без_неї(self):
-        """K-MEN-17 — коли краватка є; K-MEN-18 — коли темний вовняний костюм без неї."""
+        """K-MEN-17 — коли краватка є; K-MEN-17.absent — коли темний вовняний костюм без неї."""
         краватка = _річ("scarf | kind necktie")
         темний, лляний, світлий = (
             _річ(f"set | kind trouser suit\nmaterial {тканина}; where outside\nc base, main, grey, grey, {світлота}, ?, neutral: grey")
             for тканина, світлота in (("wool suiting", "dark"), ("linen", "dark"), ("wool suiting", "light")))
-        for речі, є in (((темний, краватка), {"K-MEN-17"}), ((темний,), {"K-MEN-18"}), ((лляний,), set()), ((світлий,), set())):
+        for речі, є in (((темний, краватка), {"K-MEN-17"}), ((темний,), {"K-MEN-17.absent"}), ((лляний,), set()), ((світлий,), set())):
             with self.subTest(речі=[р.ід for р in речі]):
-                self.assertEqual(_коди(_день(стать=ЧОЛОВІК), *речі, вид="ремонт") & {"K-MEN-17", "K-MEN-18"}, є)
-                self.assertFalse(_коди(_день(), *речі, вид="ремонт") & {"K-MEN-17", "K-MEN-18"})
+                self.assertEqual(_коди(_день(стать=ЧОЛОВІК), *речі, вид="ремонт") & {"K-MEN-17", "K-MEN-17.absent"}, є)
+                self.assertFalse(_коди(_день(), *речі, вид="ремонт") & {"K-MEN-17", "K-MEN-17.absent"})
         self.assertIn("K-MEN-17", _коди(_день(стать=ЧОЛОВІК), краватка, вид="опис"))
 
     def test_рюкзак_до_костюма(self):

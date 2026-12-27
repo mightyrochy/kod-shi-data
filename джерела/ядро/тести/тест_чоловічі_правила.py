@@ -228,9 +228,9 @@ class СловаЗаЗвіркою(TestCase):
         return (Етап("е", місце=місце, **ще),)
 
     def test_костюм_без_краватки(self):
-        """K-MEN-18: де краватка належить дню, слово просить її, а не поло."""
+        """K-MEN-17: де краватка належить дню, слово просить її, а не поло."""
         def слово(**сказала):
-            return self._слово("K-MEN-18", _день(**сказала), _ТЕМНИЙ_КОСТЮМ, вид=слова_правил.РЕМОНТ)
+            return self._слово("K-MEN-17.absent", _день(**сказала), _ТЕМНИЙ_КОСТЮМ, вид=слова_правил.РЕМОНТ)
         for поля in ({"подія": "mourning"}, {"подія": "job_interview"}, {"подія": "wedding_guest"}, {"письмовий_код": "cocktail"},
                      {"письмовий_код": "business_formal"}, {"етапи": self._етап("office_corporate")}):
             with self.subTest(поля):
@@ -240,8 +240,15 @@ class СловаЗаЗвіркою(TestCase):
         for поля in ({"подія": "theatre"}, {"подія": "job_interview", "письмовий_код": "smart_casual"}):
             self.assertIn("polo", слово(**поля))
         self.assertIsNone(слово(письмовий_код="black_tie"))
-        self.assertIsNone(self._слово("K-MEN-18", _день(подія="theatre"), _ТЕМНИЙ_КОСТЮМ, "place neckwear | kind necktie",
+        self.assertIsNone(self._слово("K-MEN-17.absent", _день(подія="theatre"), _ТЕМНИЙ_КОСТЮМ, "place neckwear | kind necktie",
                                       вид=слова_правил.РЕМОНТ))
+
+    def test_хустка_не_з_тканини_краватки(self):
+        """K-MEN-18 і K-ACC-10."""
+        хустка, краватка = "place pocket square | kind pocket square", "place neckwear | kind necktie"
+        for вид in (слова_правил.СКЛАДАННЯ, слова_правил.РЕМОНТ, слова_правил.ОПИС):
+            self.assertIn("exact colour", self._слово("K-MEN-18", _день(подія="wedding_guest"), хустка, краватка, вид=вид))
+            self.assertIsNone(self._слово("K-MEN-18", _день(подія="wedding_guest"), хустка, вид=вид))
 
     def test_штанина_за_стилем(self):
         речі = "place bottom | kind jeans | hem floor | fit hips straight | toward hem even", _КЕДИ
