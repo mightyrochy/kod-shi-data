@@ -14,7 +14,6 @@
 K-SIL-04 — разом із K-MEN-31, а K-MEN-34 розмови — з K-MEN-32 і K-MEN-33: мети «міцніший» чи «вужчі плечі» запис дня не має.
 K-SIL-10 оживає, коли спідниця його або він її попросив (K-MEN-72). K-BOD-02 спільне: карт фігур воно не називає."""
 from ..величини.обсяг_силуету import об_ємні_місця
-from ..мета_дня import мета_дня
 from ..мірка_подолу import край_на_ній, край_оцінено, проти_моделі
 from ..місце_речі import за_записом
 from ..пам_запиту import раз
@@ -146,12 +145,6 @@ def _за_ростовкою(д):
     return f"At his height regular lengths run long: take a blazer or jacket no lower than the seat{пальто}; prefer the short (S) length."
 
 
-def _каже_про_постать(д, _речі):
-    """K-MEN-09, K-MEN-34: він сам назвав мету образу, зону чи довшу лінію."""
-    мета = мета_дня(д.ситуація)
-    return bool(мета.відома or мета.показати or мета.вище)
-
-
 def _живіт(д, _речі):
     return "belly" in (_факти(д).get("зони") or ())
 
@@ -261,7 +254,7 @@ def _штанина_гармошкою(запис):
     Слово("K-MEN-34",
           "Asked about his build: tall and slim, layers and thick cloth, not a bigger size; athletic, fit the widest place, take in "
           "the waist; narrow shoulders, light padding; short neck, a low collar.",
-          _каже_про_постать, (РОЗМОВА,), кому=ЧОЛОВІК),
+          запити=(РОЗМОВА,), кому=ЧОЛОВІК),
 )
 
 

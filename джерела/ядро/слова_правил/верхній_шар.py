@@ -12,7 +12,7 @@ K-MEN-46 — разом із K-MEN-39 (рукав і комір сорочки �
 """
 from сценарій import МОРОЗНІ_СМУГИ, СИЛЬНИЙ_ВІТЕР
 
-from .. import питання_речі as таблиця, придатність
+from .. import придатність
 from ..величини import краї_шарів, шар_під_шаром
 from ..мета_дня import мета_дня
 from ..правила_речі.основа import розгорнути
@@ -307,16 +307,6 @@ def _про_піджак(д, речі):
     return f"His blazer: {'; '.join(слова for умова, слова in _ПІДЖАК if умова(д, речі))}."
 
 
-_ПІДЖАК_ЧИ_КОСТЮМ = {"blazer", "trouser suit", *(
-    вид for вид, ширше in таблиця.ЧОЛОВІЧА.ширше["kind"].items() if ширше in ("blazer", "trouser suit"))}
-
-
-def _шукає_піджак(д, _речі):
-    """K-MEN-01, K-MEN-28: піджак чи костюм він назвав сам або його просить подія дня."""
-    return (any(_ПІДЖАК_ЧИ_КОСТЮМ.intersection(п["her_wish"].get("kind") or ()) for п in д.бажання)
-            or нагода("job_interview", "wedding_guest", "formal_event")(д, ()))
-
-
 def _застібає_піджак(_д, речі):
     """K-MEN-26: однобортний піджак на сорочці чи з костюма; буденний на футболці можна й не застібати, а над низькою
     посадкою його носять розстебнутим (K-MEN-08)."""
@@ -455,11 +445,12 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
           кому=ЧОЛОВІК),
     Слово("K-MEN-26", "His blazer: the button at the waist is fastened when he stands, the lowest one never, all undone when he "
           "sits.", _застібає_піджак, (ОПИС,), кому=ЧОЛОВІК),
+    # Його репліки день ще не знає, коли складається запит розмови: чи порада до речі, вирішує модель.
     Слово("K-MEN-01", "Buying his blazer: shoulders first, then collar, chest, length. A tailor changes sleeve, waist and hem a "
-          "little, never shoulders, blazer length or trouser rise.", _шукає_піджак, (РОЗМОВА,), кому=ЧОЛОВІК),
+          "little, never shoulders, blazer length or trouser rise.", запити=(РОЗМОВА,), кому=ЧОЛОВІК),
     Слово("K-MEN-28", "His blazer goes by chest, trousers by waist, so sizes may differ; S, R, L is height. A European size is half "
           "his chest in cm, a British or US one all of it in inches: unclear, ask.",
-          _шукає_піджак, (РОЗМОВА,), кому=ЧОЛОВІК),
+          запити=(РОЗМОВА,), кому=ЧОЛОВІК),
 )
 
 ПОЗНАЧКИ = (
