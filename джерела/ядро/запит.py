@@ -2666,11 +2666,9 @@ def прочитати_розмір(текст):
     if not isinstance(є, list):
         return None
     try:
-        if є:
-            розміри.названий(є)
+        return [{"in": с, "is": р} for с, названі in розміри.названий(є).items() for р in названі] if є else []
     except ValueError:
         return None
-    return [{"in": з["in"], "is": з["is"]} for з in є]
 
 
 def прочитати_вибір(текст, усього):

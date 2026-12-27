@@ -191,6 +191,8 @@ class _Записи:
                     значення = розміри.для_дня(д["value"], опис["поле"])
                 except ValueError as помилка:
                     raise Хибне(f"{ключ}.value", str(помилка)) from None
+                if not значення:   # розмір, якого код не має, — невідомий, а не збій ходу
+                    return Факт()
             else:
                 значення = _значення_факту(д["value"], опис["вид"])
             if "words" not in д and д.get("from_card") is True:
