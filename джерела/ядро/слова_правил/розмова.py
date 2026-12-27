@@ -12,8 +12,13 @@ R-TYP-04 і R-CHEV-12 — у T6-8, т6 §3.6c — у R-USE-06, т8 §A.1–§A.3
 `картка`, ті самі слова. Факти до слів — у `tool_result`: мірки крамниці з устілкою й `own_items` дає суд речі, `her_wardrobe` —
 список «Мої речі», `her_palette_in_wardrobe` — той самий список проти її палітри (`шафа_і_палітра`), `suiting_palettes` —
 готові палітри екрана «Барви», далекі від неї барви — `готові_палітри.найдальші`.
+
+Чоловікові (`кому=ЧОЛОВІК`, #7493) перший хід додає два слова: K-MEN-72 (з K-MEN-22 і K-MEN-71 — чого не казати без запиту) і
+K-MEN-09 (з K-MEN-66 — як пояснити пораду). Гардероб з нуля (K-MEN-68) — лише там, де шафу видно.
 """
-from . import РОЗМОВА, РОЗМОВА_З_ФАКТАМИ, Слово
+from ..стать import ЖІНКА, ЧОЛОВІК
+from . import РОЗМОВА, РОЗМОВА_З_ФАКТАМИ, Слово, завжди
+from .умови import сказала
 
 # Питання без речі, для якого потрібні факти: код у `judge_item.topics` → коли його просити (`інструменти_розмови`).
 ТЕМИ = {
@@ -22,15 +27,26 @@ from . import РОЗМОВА, РОЗМОВА_З_ФАКТАМИ, Слово
 }
 
 
-def _слово(код, текст):
-    return Слово(код, текст, запити=(РОЗМОВА,))
+def _слово(код, текст, кому=None, коли=завжди):
+    return Слово(код, текст, коли, (РОЗМОВА,), кому=кому)
 
 
-def _з_фактів(код, текст):
-    return Слово(код, текст, запити=(РОЗМОВА_З_ФАКТАМИ,))
+def _з_фактів(код, текст, кому=None):
+    return Слово(код, текст, запити=(РОЗМОВА_З_ФАКТАМИ,), кому=кому)
+
+
+# K-MEN-72: про помаду чоловікові — лише тоді, коли макіяж дня він назвав сам.
+_ГУБИ = ("Lipstick: redder lips tend to make skin look lighter, darker lips darker. Call it a tendency, and do not reason about "
+         "lips as about a garment.")
 
 
 СЛОВА = (
+    _слово("K-MEN-72", (
+        "A skirt, pearls, makeup or heels he names: advise as on any piece, no surprise or refusal; name a place's code "
+        "once, he decides. Never offer them first. No word on manliness, age, weight, beard or hair unless he asks."), ЧОЛОВІК),
+    _слово("K-MEN-09", (
+        "Change his proportions only for a goal he named; no goal: a good fit is enough. Give each advice one practical "
+        "reason: what it goes with, where he can wear it."), ЧОЛОВІК),
     _слово("T6-4.6", (
         "If your answer is no, give the reason and one better option: the feature that would serve her better, which you can "
         "look for in the catalogue. Offer it once; her no is final. What she believes a print or cut does to her figure is "
@@ -68,7 +84,10 @@ def _з_фактів(код, текст):
         "would need new purchases. If you know none of hers, ask which two or three she would wear it with.")),
     _слово("R-USE-09", (
         "How long it lasts, only if she asks: unpadded coats and jackets over 6 years, dresses about 4.5, jeans and T-shirts "
-        "about 4. Call it a survey average. For padded coats and other kinds it is not known.")),
+        "about 4. Call it a survey average. For padded coats and other kinds it is not known."), ЖІНКА),
+    _слово("R-USE-09", (
+        "How long it lasts, only if he asks: unpadded coats over 6 years, jeans and T-shirts about 4. Call it a survey "
+        "average. For suit jackets, shirts, padded coats and other kinds it is not known."), ЧОЛОВІК),
     _слово("T6-3.6d", (
         "She is in a shop or going to one: try the item with the whole outfit, shoes included, and buy from a list of what she "
         "lacks, not in a rush before the event.")),
@@ -85,6 +104,9 @@ def _з_фактів(код, текст):
     _з_фактів("T6-3.6a", (
         "What her wardrobe lacks: in her_wardrobe look for neutral basics, solid colours, prints and textures, and name the "
         "class with none; equal shares are not needed. No her_wardrobe: say you do not know her clothes and ask for a few.")),
+    _з_фактів("K-MEN-68.wardrobe", (
+        "Wardrobe from nothing: dark jeans, beige chinos, plain T-shirts, light-blue shirt, navy sweater, clean trainers; "
+        "then boots or loafers, a jacket; a blazer last unless work needs one."), ЧОЛОВІК),
     _з_фактів("K-PAL-17", (
         "What her wardrobe lacks by colour: roles_missing in her_palette_in_wardrobe; name one or two as the next useful "
         "piece, not as a fault. Always add what is not known: roles_unclear, colour_not_known, not_known.")),
@@ -106,9 +128,8 @@ def _з_фактів(код, текст):
     _слово("R-CHEV-02", (
         "How a colour acts on her skin: skin can look shifted away from the hue of the garment by the face, so green can make it "
         "look pinker; how strongly is not known. Never promise that a complementary colour freshens skin.")),
-    _слово("R-CHEV-18", (
-        "Lipstick: redder lips tend to make skin look lighter, darker lips darker. Call it a tendency, and do not reason about "
-        "lips as about a garment.")),
+    _слово("R-CHEV-18", _ГУБИ, ЖІНКА),
+    _слово("R-CHEV-18", _ГУБИ, ЧОЛОВІК, сказала("макіяж")),
     # Датований рядок корпусу M-09 (тема 13, частина IV): чинний до 2027. Сезон стоїть у самому реченні, тож і після строку
     # воно каже «відзначали в сезоні X», а не «зараз носять». Рядок замінили новішим — міняється й речення.
     _слово("K-REG-04", (
