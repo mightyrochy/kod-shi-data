@@ -4,7 +4,7 @@ from unittest import TestCase
 
 from читання_запису import прочитати
 
-from ядро import додатки, зайняте, питання_речі, протокол, пул, розбір
+from ядро import додатки, докупити, зайняте, питання_речі, протокол, пул, розбір
 from ядро.величини import тепло
 from ядро.види_доповнень import ВИБІР_ВИДУ, вибір_виду, види_речі
 from ядро.місце_речі import ЙОГО_СЛОТИ, за_записом
@@ -124,6 +124,31 @@ class Доповнення(TestCase):
             поля = розбір.схема("складання", хто)["properties"]["outfits"]["items"]["properties"]["additions"]["items"]
             self.assertEqual(set(поля["properties"]["kind"]["enum"]), види)
 
+    def test_жіночого_йому_сама_не_пропонує_а_назване_ним_є(self):
+        звичайне = set(вибір_виду(ЧОЛОВІК))
+        self.assertTrue(звичайне.isdisjoint(("dress", "skirt", "pumps", "clutch", "tights", "hoops", "bra", "hair clip")))
+        self.assertLessEqual({"jumpsuit", "chain", "ring", "cord bracelet", "loafers", "thermal underwear", "socks",
+                              "backpack", "swim shorts"}, звичайне)
+        for умови, додано in (({"kind": ["skirt"]}, {"skirt"}), ({"place": ["earrings"]}, {"studs", "drops", "hoops", "ear cuffs"}),
+                              ({"place": ["shoes"]}, set()), ({"kind": ["loafers"]}, set())):
+            добір = _пул(ЧОЛОВІК, _день(умови, подія="wedding_guest", письмовий_код="black_tie"))
+            self.assertEqual(set(докупити.види_для_стилістки(добір)) - звичайне, додано, умови)
+
+    def test_відповідь_із_жіночим_видом_читається(self):
+        поля = розбір.межа("складання", ЧОЛОВІК).схема["properties"]["outfits"]["items"]["properties"]["additions"]["items"]
+        for вид in ("skirt", "bow tie", "derbies"):
+            self.assertIn(вид, поля["properties"]["kind"]["enum"])
+
+    def test_місць_якого_день_не_потребує_доповненням_не_наповнює(self):
+        його = {"necktie", "bow tie", "waistcoat", "pocket square", "cufflinks", "tie clip"}
+        буденні, на_весілля = (його.intersection(докупити.види_для_стилістки(_пул(ЧОЛОВІК, _день(подія=подія))))
+                               for подія in ("everyday", "wedding_guest"))
+        self.assertEqual((буденні, на_весілля), (set(), його - {"cufflinks"}))
+
+    def test_плавки_серед_потрібного_коли_купувати_не_хоче(self):
+        ощадний = _день(подія="everyday", купівля="own_first")
+        self.assertIn("swim shorts", докупити.види_для_стилістки(_пул(ЧОЛОВІК, ощадний, лише_потрібне=True)))
+
     def test_вид_речі_каже_його_таблиця(self):
         self.assertEqual({р["id"]: види_речі(читати(р)) for р in КАТАЛОГ if р["id"] in ("дербі", "краватка", "жилет")},
                          {"дербі": ("derbies",), "краватка": ("necktie",), "жилет": ("waistcoat",)})
@@ -147,10 +172,15 @@ class Збір(TestCase):
                                                                 "місце_акценту": "other_accessories"}})
         _, журнал = обвязка.прогнати(протокол, вхід, _складач)
         модель = next(з["модель"] for з in журнал["запити"] if з["вид"] == "складання")
-        return json.dumps(модель, ensure_ascii=False)
+        return json.loads(модель["messages"][0]["content"])
 
     def test_у_запиті_є_його_місця(self):
         речі = ("necktie", "waistcoat", "pocket square", "cufflinks", "tie clip")
         for подія, код, є in (("wedding_guest", "black_tie", речі[:4]), ("everyday", "smart_casual", ())):
             запит = self._запит_складання(ЧОЛОВІК, подія, код)
-            self.assertEqual(tuple(р for р in речі if f"|kind {р}¦" in запит), є)
+            рядки = json.dumps(запит["pool"]["rows"])
+            види = запит["answer_schema"]["properties"]["outfits"]["items"]["properties"]["additions"]["items"]["properties"]
+            self.assertEqual(tuple(р for р in речі if f"|kind {р}" in рядки), є)
+            self.assertEqual(tuple(р for р in речі if р in запит["addition_kinds"]), є)
+            self.assertEqual(запит["addition_kinds"], види["kind"]["enum"])
+            self.assertTrue(set(запит["kinds_missing"]).isdisjoint(_МІСЦЯ), запит["kinds_missing"])
