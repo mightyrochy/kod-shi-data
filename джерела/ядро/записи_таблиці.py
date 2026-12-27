@@ -152,6 +152,7 @@ def крамниця(рядок):
         підошва=_коди(факти.get("sole_material")),
         повнота=_коди(факти.get("shoe_width")),
         розмірність=факти.get("size_run"),
+        крій=факти.get("cut"),
         пара=tuple(факти.get("pair_materials") or ()),
         ден=рядок.get("den"),
         розміри=tuple(факти.get("sizes") or ()),

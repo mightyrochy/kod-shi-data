@@ -6,7 +6,8 @@ from unittest import TestCase
 import ядро
 from ядро import величини, питання_речі, правила_речі, під_день, ситуація, слова_правил
 from ядро.поняття import Етап, Ситуація, Факт
-from ядро.правила_речі.основа import НЕ, ТАК
+from ядро.правила_речі.основа import МОВЧИТЬ, НЕ, ТАК
+from ядро.річ_таблиці import Крамниця
 from ядро.стать import ЖІНКА, ЧОЛОВІК
 from ядро.тести.записи_проб import день_прохання, річ_запису
 
@@ -407,6 +408,23 @@ class Осі(TestCase):
         self._пари("K-MEN-30", д, ("place bottom | kind trousers | fit hips fitted | toward hem tapers", "narrow_leg_under_belly"),
                    ("place bottom | kind trousers | fit hips fitted", None))
         self.assertIsNone(_вісь("K-MEN-30", "place bottom | kind trousers | fit hips fitted | toward hem tapers", _день()))
+        сорочка = "place top | kind shirt | hem widest hips | fit waist {}; belly straight"
+        self._пари("K-MAT-06", д, (сорочка.format("fitted"), "narrow_waist_over_belly"), (сорочка.format("straight"), None),
+                   ("place top | kind shirt | hem widest hips | fit belly fitted", "clings_to_goal_zone"),
+                   ("place bottom | kind trousers | hem ankle | fit waist fitted; hips straight", None),
+                   ("place outer layer | kind blazer | hem widest hips | fit waist fitted; belly straight", None))
+        self.assertEqual(_ОСІ["K-MAT-06"](річ_запису(сорочка.format("fitted / straight")), д), (МОВЧИТЬ, "narrow_waist_over_belly"))
+        self.assertIsNone(_вісь("K-MAT-06", сорочка.format("fitted"), _день()))
+        хоче = день_прохання(д, **{"kind": ("shirt",), "fit.waist": ("fitted",)})
+        self.assertIsNone(_вісь("K-MAT-06", сорочка.format("fitted"), хоче))
+
+    def test_вузький_крій_крамниці_обтягує_живіт(self):
+        """Тарасові, що просив, аби живіт не стирчав, дали Slim fit: на манекені вона на животі пряма (#7528, вада 6)."""
+        д = _день(мета="conceal", мета_зони=("belly",))
+        for вид, причина in (("place top | kind shirt", "narrow_waist_over_belly"), ("place outer layer | kind blazer", None)):
+            річ = річ_запису(f"{вид} | hem widest hips | fit waist straight; belly straight", дані_крамниці=Крамниця(крій="slim"))
+            with self.subTest(вид):
+                self.assertEqual(_вісь("K-MAT-06", річ, д, читати=lambda р: р), причина)
 
     def test_плечі(self):
         реглан, плечики = ("place outer layer | kind coat | shoulder " + с for с in ("raglan", "padded"))

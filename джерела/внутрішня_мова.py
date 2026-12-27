@@ -4180,6 +4180,8 @@ if _спільні:
     "jacket_ends_on_belly": "the jacket ends at the waist or pulls in there, so its edge lies on the belly he wants "
                             "to give less emphasis",
     "low_rise_under_belly": "the waistband of these trousers sits low, under the belly he wants to give less emphasis",
+    "narrow_waist_over_belly": "this top is cut narrow at the waist, where the belly he wants to give less emphasis lies, "
+                               "so it may be tight over it (values: zones — his goal zone codes)",
     "outer_layer_narrows_shoulders": "this outer layer has a raglan or dropped shoulder, without a clear shoulder line, and "
                                      "he named his shoulders",
     "blazer_leaves_seat_uncovered": "the blazer ends at the hip bones and leaves his seat uncovered",
