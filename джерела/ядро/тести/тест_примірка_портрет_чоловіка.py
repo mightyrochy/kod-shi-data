@@ -5,6 +5,7 @@ from unittest import TestCase
 
 import міст_вхід
 import приміряння
+from ядро.місце_речі import ЙОГО_СЛОТИ
 
 _ЖІНОЧЕ = re.compile(r"(?<![A-Za-z])(she|her|hers|herself|wom[ae]n)(?![A-Za-z])", re.IGNORECASE)
 _ВХІД = {"з_фото": [{"назва": "піджак", "власна": True}], "без_фото": [{"назва": "туфлі"}], "як_носити": ["не застібай"],
@@ -29,6 +30,10 @@ class Примірка(TestCase):
             self.assertIsNone(_ЖІНОЧЕ.search(json.dumps(запит, ensure_ascii=False)))
             self.assertEqual(запит["item_photos"][0]["his"], True)
             self.assertEqual(запит["how_to_wear"], ["не застібай"])
+
+    def test_місце_лише_його_речі_має_код(self):
+        for слот, код in ЙОГО_СЛОТИ.items():
+            self.assertEqual(приміряння.опис_речі({"слот": слот, "назва": "річ"})["slot"], код)
 
 
 class Портрет(TestCase):
