@@ -37,8 +37,15 @@ class ПозначкиКрамниці(unittest.TestCase):
             with self.subTest(сире=сире):
                 self.assertEqual(прочитати({"параметри": {"розміри": сире}}, місце), (є, нема))
 
-    def test_наявні_старші(self):
-        self.assertEqual(прочитати({"параметри": {"розміри": "S, M", "розміри_в_наявності": "S"}}, "верх"), (("S",), ()))
+    def test_чого_нема_серед_наявних_розпродано(self):
+        for усі, наявні, available, є, нема in (
+                ("XL, L, M, S, XS", "M, XS", True, ("M", "XS"), ("XL", "L", "S")), ("S/M, M/L", "S/M", True, ("S", "M"), ("L",)),
+                ("S, M", None, True, ("S", "M"), ()), ("S, M", None, None, ("S", "M"), ()), ("S, M", None, False, (), ("S", "M")),
+                ("S, S нема, M", None, False, (), ("S", "M")), ("S, M", "M", False, (), ("S", "M")),
+                ("ONE SIZE, S, M, 38", "S", True, ("S",), ()), (None, "S", True, ("S",), ()), ("S, M", "150", True, ("S", "M"), ())):
+            with self.subTest(усі=усі, наявні=наявні, available=available):
+                параметри = {к: в for к, в in (("розміри", усі), ("розміри_в_наявності", наявні)) if в}
+                self.assertEqual(прочитати({"параметри": параметри, "available": available}, "верх"), (є, нема))
 
 
 class ЇїРозмір(unittest.TestCase):
