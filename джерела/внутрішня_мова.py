@@ -4159,6 +4159,71 @@ if _спільні:
     "weather_unknown": "the record says nothing of this item's weather — no shop season, warmth or "
                        "thickness — so whether it suits the day's weather band is unknown (values: weather_band — the "
                        "day's weather band code)",
+    # K-KOH-05, K-MEN-10 — складник, якого чоловічий письмовий дрес-код не має (`правила_речі/дрес_код.py`).
+    "not_in_his_dress_code": "this item does not belong to the dress code written on his invitation or kept at his "
+                             "work (values: dress_code — the code; none for the office)",
+    # Чоловічі м'які осі добору (`правила_речі/чоловічі.py`, `постать_і_силует.py`, `верхній_одяг.py`).
+    "jacket_ends_on_belly": "the jacket ends at the waist or pulls in there, so its edge lies on the belly he wants "
+                            "to give less emphasis",
+    "low_rise_under_belly": "the waistband of these trousers sits low, under the belly he wants to give less emphasis",
+    "outer_layer_narrows_shoulders": "this outer layer has a raglan or dropped shoulder, without a clear shoulder line, and "
+                                     "he named his shoulders",
+    "blazer_leaves_seat_uncovered": "the blazer ends at the hip bones or higher and leaves his seat uncovered",
+    "black_suit_by_day": "a black suit reads as evening wear or mourning; for work and a daytime wedding navy or grey "
+                         "comes first",
+    "narrow_leg_under_belly": "the trouser legs narrow toward the hem under the belly he wants to give less emphasis, "
+                              "so the belly looks larger against them",
+    "large_print_over_belly": "a large print covers the top over the belly he wants to give less emphasis",
+    "ripped_jeans": "these jeans are ripped, and he named no style where that belongs",
+    "worn_out_jeans": "these jeans are strongly distressed, and he named no style where that belongs",
+    "skinny_jeans": "these jeans are tight at the hip and narrow to the ankle; a straight or slim leg suits more "
+                    "outfits",
+    "shorts_out_of_place": "shorts do not fit an event or a place of his day: work, theatre, a church, a farewell or "
+                           "a formal event",
+    "cargo_pockets_on_shorts": "these shorts have cargo pockets; plain shorts look tidier",
+    "joggers_out_of_place": "joggers do not fit an event or a place of his day: work, a dinner or an event",
+    "tracksuit_not_asked_for": "a tracksuit is for sport and home, and his day names neither",
+    "smooth_sole_in_rain": "the sole is smooth and slips on wet ground",
+    # Чоловічі величини складеного образу (`величини/чоловічі_*.py`, `чоловічий_костюм.py`).
+    "low_rise_under_closed_blazer": "the trousers sit low under the closed blazer, so a wedge of shirt shows between "
+                                    "the button and the waistband; a higher rise closes it, and so does the blazer "
+                                    "worn open",
+    "sport_shoes_with_smooth_suit": "trainers or canvas shoes stand with a suit of smooth suiting; leather shoes "
+                                    "belong to it, while a cotton, linen or textured suit takes clean trainers",
+    "belt_and_dress_shoes_black_against_brown": "the belt and the leather shoes are both in view, one black and the "
+                                                "other brown; black goes with black and brown with brown (values: "
+                                                "belt, shoes — the colour family of each)",
+    "several_jewellery_pieces_with_suit": "the suit carries more than one piece of jewellery besides a watch; one is "
+                                          "enough, and a wedding ring does not count (values: count)",
+    "short_sleeve_with_tie_or_suit": "a short-sleeved shirt stands under a tie or a suit; a long sleeve belongs there",
+    "smooth_suit_jacket_with_jeans": "the jacket is of smooth suiting and looks like half of a suit beside jeans; a "
+                                     "textured or unstructured blazer goes with them",
+    "necktie_with_jeans": "a tie stands with jeans; an open collar goes with them, or tailored trousers with the tie",
+    "chunky_sneakers_with_tailored_trousers": "thick-soled trainers stand with tailored trousers; a plain low pair or "
+                                              "leather shoes go with them",
+    "socks_with_sandals": "socks show in open sandals",
+    "white_socks_with_dress_shoes": "white socks stand with leather dress shoes; socks in the colour of the trousers "
+                                    "continue the leg",
+    "casual_jacket_over_blazer": "a bomber, a denim jacket or a biker jacket is worn over a blazer; a coat goes over "
+                                 "it",
+    "blazer_shows_below_his_outer_layer": "the blazer shows below the outer layer worn over it (values: edge — hem or "
+                                          "sleeve); his coat or jacket covers the blazer completely",
+    "outer_layers_end_level": "the open outer layer ends level with the layer under it, which looks accidental; one of "
+                              "them ends clearly longer (values: level — where both hems fall)",
+    "outfit_two_saturated_items": "two items in view have saturated colours, and he chose no palette of his own; one "
+                                  "bright item with quiet ones around it is the usual choice",
+    "outfit_three_patterned_items": "three or more items in view have a pattern; two at most, with the third plain, "
+                                    "is the usual choice (values: count)",
+    "outfit_plain_top_without_layer": "a plain collarless top and trousers stand alone on a day that is not warm; an "
+                                      "open overshirt, a jacket or a light sweater completes them",
+    "item_near_his_face_opposite_eye_side": "a coloured item near his face is on the yellow-blue side opposite to his "
+                                            "eye colour. This was tested on women's faces only, so treat it as a hint "
+                                            "(values: eyes — the side of his eyes)",
+    "his_legs_bare_in_cold": "his legs are bare between the lower garment and the shoes on a day that needs "
+                             "outerwear; long trousers or high warm socks cover them",
+    "trousers_only_layer_on_his_legs_in_frost": "trousers are the only layer on his legs in frost; a thermal base "
+                                                "layer and long thick socks under them keep him warm, most of all on "
+                                                "a long walk",
 })
 
 
