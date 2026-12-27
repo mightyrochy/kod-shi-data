@@ -42,6 +42,14 @@ class ПозначкиКрамниці(unittest.TestCase):
 
 
 class ЇїРозмір(unittest.TestCase):
+    def test_розпродано(self):
+        for сире, є in (("S, M нема", True), ("S, M, M нема", False), ("S, M", False), ("S, L нема", False), ("ONE SIZE нема", True),
+                        ("ONE SIZE", False), ("L нема, XL нема", False), (None, False)):
+            with self.subTest(сире=сире):
+                запис = зі_збереженого(рядок("ж-1", "blouse", "верх", сире)["запис"])
+                self.assertEqual(розміри.розпродано(запис, {"letters": ["M"]}), є)
+                self.assertFalse(розміри.розпродано(запис, {"shoes": [42]}))
+
     def test_взуття(self):
         for сире, розмір, збіг in (
                 ("36, 37, 38", 42, "НІ"), ("40, 41, 42", 42, "ТАК"), ("41, 42 нема", 42, "НЕ_ЗНАЄМО"), ("38, 41 нема", 42, "НІ"), ("41, 42, 42 нема", 42, "НЕ_ЗНАЄМО"),
