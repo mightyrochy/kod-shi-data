@@ -183,4 +183,5 @@ def мовчить(код, річ):
         return True
     if код == РЕМІНЬ:
         return not any(к["amount"].є("main") and к["family"].знаємо for к in свій.кольори)
-    return код in _ПИТАЄ_ТКАНИНУ and any({"outer layer", "bottom"} & set(з.місця) and not з.матеріали for з in записи)
+    return код in _ПИТАЄ_ТКАНИНУ and any({"outer layer", "bottom"} & set(з.місця) and not (з.матеріали and all(
+        м["what"].знаємо and м["where"].знаємо for м in з.матеріали)) for з in записи)

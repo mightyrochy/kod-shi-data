@@ -190,6 +190,7 @@ class Осі(TestCase):
         self._пари("K-MEN-47", _день(подія="date"), ("place bottom | kind joggers", "joggers_out_of_place"))
         self._пари("K-MEN-47", _день(подія="walk"), ("place bottom | kind joggers", None),
                    ("place full outfit | kind tracksuit", "tracksuit_not_asked_for"))
+        self._пари("K-MEN-47", _день(подія="theatre"), ("place full outfit | kind tracksuit", "tracksuit_not_asked_for"))
         self._пари("K-MEN-47", _день(подія="sport"), ("place full outfit | kind tracksuit", None))
 
     def test_гладка_підошва(self):
@@ -261,6 +262,9 @@ class Величини(TestCase):
         self._є(код, _день(), _СОРОЧКА, _ШТАНИ, _ПІДЖАК, кеди)
         self._нема(код, _день(), _СОРОЧКА, _ШТАНИ, _ПІДЖАК, _ТУФЛІ)
         self._нема(код, _день(), _СОРОЧКА, _ШТАНИ.replace("wool suiting", "linen"), _ПІДЖАК.replace("wool suiting", "linen"), кеди)
+        for тканина, мовчить in (("linen; where outside", False), ("?; where outside", True), ("linen; where ?", True)):
+            з_тканини = річ_запису(_ПІДЖАК.replace("wool suiting; where outside", тканина), "нова")
+            self.assertIs(величини.чоловічий_костюм.мовчить(код, з_тканини), мовчить, тканина)
         масивні = кеди.replace("medium", "thick")
         self._є("chunky_sneakers_with_tailored_trousers", _день(), _СОРОЧКА, _ШТАНИ, масивні)
         self._нема("chunky_sneakers_with_tailored_trousers", _день(), _СОРОЧКА, "place bottom | kind jeans", масивні)

@@ -115,9 +115,9 @@ def _шорти(річ, д):
 def _джогери(річ, д):
     """K-MEN-47."""
     де = _дня(д)["де"]
-    if де & (_УРОЧИСТЕ | _РОБОТА | _ВЕЧЕРЯ):
-        джогери = {"kind": ["joggers"]}
-        return (НЕ, "joggers_out_of_place") if _вада(річ, д, ("bottom",), (джогери,), ("streetwear",)) else None
+    ошатно, джогери = де & (_УРОЧИСТЕ | _РОБОТА | _ВЕЧЕРЯ), {"kind": ["joggers"]}
+    if ошатно and _вада(річ, д, ("bottom",), (джогери,), ("streetwear",)):
+        return НЕ, "joggers_out_of_place"
     if де & _СПОРТ_І_ДІМ or not запис(річ)["kind"].є("tracksuit"):
         return None
     if названі_стилі(д).intersection(("streetwear", "sporty")) or д.звірка.названа(річ):
