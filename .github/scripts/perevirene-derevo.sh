@@ -67,10 +67,10 @@ zberehty_dokaz() {
     return 1
   fi
   teky="$RUNNER_TEMP/dokaz"
-  printf 'Доказ: дерево %s, спроба %s. Готую index.html і звіт досяжності.\n' "$derevo" "$GITHUB_RUN_ATTEMPT"
+  printf 'Доказ: дерево %s, спроба %s. Готую index.html, каталог чоловіка і звіт досяжності.\n' "$derevo" "$GITHUB_RUN_ATTEMPT"
   mkdir -p "$teky"
   printf '%s\n' "$sha" > "$teky/sha"
-  cp index.html "$teky/"
+  cp index.html каталог_чоловіка.bin "$teky/"
   cp джерела/аудит/ДОСЯЖНІСТЬ.md "$teky/"
   for chastyna in 0 1; do
     zapys="$RUNNER_TEMP/perevirene-zapysy/replay-summary-$chastyna-$sha/replay-summary.json"
@@ -103,6 +103,7 @@ if показ.count(старий_штамп) != 1:
     raise SystemExit('Штамп показу не відповідає SHA перевіреного коміту PR')
 Path('index.html').write_bytes(показ.replace(старий_штамп, рід + новий.encode() + b'"'))
 PY
+  cp "$teky/каталог_чоловіка.bin" .
   cp "$teky/ДОСЯЖНІСТЬ.md" джерела/аудит/
 }
 
