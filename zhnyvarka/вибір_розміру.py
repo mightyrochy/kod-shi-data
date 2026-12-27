@@ -4,6 +4,7 @@
 розмітки: класи в кожної платформи свої, підпис один. Розміри — кнопки, пункти й перемикачі біля підпису. Таблиця мірок,
 фільтр розділу й підпис без вибору — не вибір.
 """
+import json
 import re
 from urllib.parse import unquote, urlsplit
 
@@ -156,12 +157,19 @@ def _вибір(вузол, підпис, кор):
     return варіанти
 
 
-def розміри_вибору(кор, товар_є=None, адреса=None):
+def розміри_вибору(кор, товар_є=None, адреса=None, названі=()):
     """(усі розміри, розміри в наявності) вибору цього товару. Кілька виборів того самого товару (телефон і стіл) — один перелік.
+
+    `названі` — варіанти, які селектор рецепта назвав вибором розміру без підпису. Коли частина з них — посилання, а
+    решта ні, тих, куди перейти не можна, нема.
 
     `товар_є` — False, коли сторінка каже, що товару нема: тоді й обраний розмір, біля якого позначки не ставлять, — нема."""
     знайдено = {}
-    for вузол, підпис in _підписи(кор):
+    посилання = any(в.name == "a" and в.get("href") for в in названі)
+    for в in названі:
+        if р := _розмір(в):
+            знайдено[р] = знайдено.get(р, False) or _нема(в) or посилання and not (в.name == "a" and в.get("href"))
+    for вузол, підпис in _підписи(кор) if not знайдено else ():
         if not _у_фільтрі(вузол):
             for розмір, нема in _вибір(вузол, підпис, кор).items():
                 знайдено[розмір] = знайдено.get(розмір, False) or нема
@@ -182,6 +190,47 @@ def розміри_вибору(кор, товар_є=None, адреса=None):
                     and urlsplit(а["href"]).path.rstrip("/").lower() == f"{хвіст}-{р.lower()}"}
     є = [] if товар_є is False else [р for р, нема in знайдено.items() if not нема]
     return list(знайдено), є
+
+
+def _товар_даних(дані, хвіст):
+    """Об'єкт товару з цією адресою (`urlPart`, `options`, `productItems` — так дає платформа Wix) будь-де в даних."""
+    черга = [дані]
+    while черга:
+        х = черга.pop()
+        if isinstance(х, dict):
+            if х.get("urlPart") == хвіст and isinstance(х.get("options"), list) and isinstance(х.get("productItems"), list):
+                return х
+            черга.extend(х.values())
+        elif isinstance(х, list):
+            черга.extend(х)
+    return None
+
+
+def розміри_даних(скрипти, адреса, товар_є=None):
+    """(усі розміри, розміри в наявності) з даних товару в `script type=application/json`: вибір, який малює скрипт.
+
+    Лише товар із адресою цієї сторінки: поруч лежать дані інших речей."""
+    хвіст = unquote(urlsplit(адреса).path.rstrip("/").rsplit("/", 1)[-1])
+    for сирий in скрипти:
+        if '"productItems"' not in сирий:
+            continue
+        try:
+            товар = _товар_даних(json.loads(сирий), хвіст)
+        except ValueError:
+            continue
+        if товар is None:
+            continue
+        є_в = {ід for п in товар["productItems"] if п.get("isVisible", True)
+               and (п.get("inventory") or {}).get("status") != "out_of_stock" for ід in п.get("optionsSelections") or []}
+        знайдено = {}
+        for опція in товар["options"]:
+            if ПІДПИС.fullmatch(str(опція.get("title") or "")):
+                for вибір in опція.get("selections") or []:
+                    if р := _напис_розміру(str(вибір.get("value") or "").strip()):
+                        знайдено[р] = знайдено.get(р, False) or bool(товар["productItems"]) and вибір.get("id") not in є_в
+        if знайдено:
+            return list(знайдено), [] if товар_є is False else [р for р, нема in знайдено.items() if not нема]
+    return [], []
 
 
 def розміри_характеристики(пари):

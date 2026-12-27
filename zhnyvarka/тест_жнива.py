@@ -593,6 +593,35 @@ class ФормиЧоловічихКрамниць(unittest.TestCase):
             with self.subTest(рядок):
                 self.assertIs(факти(схема + f"<p>{рядок}</p>")["available"], є)
 
+    def test_названий_рецептом_вибір_без_підпису(self):
+        """Варіанти без слова «Розмір» читає селектор рецепта; серед посилань те, куди перейти не можна, — не в наявності."""
+        вибір = '<div class="v"><a class="в" href="/a">40</a><span class="в">41<svg></svg></span></div>'
+        self.assertEqual(факти(вибір).get("розміри"), [])
+        ф = факти(вибір, розміри=".в")
+        self.assertEqual((ф["розміри"], ф["розміри_в_наявності"]), (["40", "41"], ["40"]))
+        self.assertEqual(жниварка.селектори_рецепта({"селектор_розмірів": ".в", "селектор_складу": None}), {"розміри": ".в"})
+
+    def test_розміри_з_даних_сторінки(self):
+        """Вибір, який малює скрипт (Wix): розміри й залишок — з даних товару з адресою цієї сторінки, не сусіднього."""
+        def товар(адреса, розміри, нема):
+            return {"urlPart": адреса, "options": [{"title": "Розмір", "selections": [{"id": н, "value": р} for н, р in enumerate(розміри)]}],
+                    "productItems": [{"optionsSelections": [н], "inventory": {"status": "out_of_stock" if р == нема else "in_stock"}}
+                                     for н, р in enumerate(розміри)]}
+        дані = json.dumps({"a": [товар("2", ["XXL"], None), товар("1", ["S", "M"], "M")]}, ensure_ascii=False)
+        ф = факти(f'<script type="application/json">{дані}</script>')
+        self.assertEqual((ф["розміри"], ф["розміри_в_наявності"], ф["розміри_джерело"]), (["S", "M"], ["S"], "дані сторінки"))
+
+    def test_гола_коса_риска_не_губить_розмітку_товару(self):
+        ф = факти(r'''<script type="application/ld+json">{"@type": "Product", "name": "мод 26-27 ч\з \"а\"",
+                      "offers": {"availability": "OutOfStock"}}</script>''')
+        self.assertEqual((ф["є_товар"], ф["available"]), (True, False))
+
+    def test_стан_показу_не_робить_другої_адреси(self):
+        for чистить in (жниварка.канонічна, виконавець.адреса):
+            with self.subTest(чистить.__name__):
+                self.assertEqual(чистить("https://x.ua/good/1?reviews=false"), "https://x.ua/good/1")
+                self.assertEqual(чистить("https://x.ua/good/1?variant=2&reviews"), "https://x.ua/good/1?variant=2")
+
     def test_склад_верху_і_названого_вузла(self):
         for тіло, склад in (("<table><tr><td>Матеріал внутрішній</td><td>Кожпідкладка</td></tr>"
                              "<tr><td>Матеріал зовнішній</td><td>Шкіра</td></tr></table>", "Шкіра"),
