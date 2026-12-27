@@ -540,7 +540,7 @@ def прийняти_колір(відповідь):
     поля = (р["колорит"] or {}).get("поля") or {}
     if any(поля.values()) and not вада_фото:
         р["стан"] = "частково"
-    брак = [п for п in ("skin_depth", "hair_depth") if not поля.get(п)]
+    брак = _ККОД.брак_глибин(р["колорит"])
     сказано = об.get("unknown") if isinstance(об, dict) else None
     сказано = сказано if isinstance(сказано, dict) else {}
     if р["колорит"] and not вада_фото and all(об.get(п) is None and сказано.get(п) in _ККОД.ПРИЧИНИ for п in брак):

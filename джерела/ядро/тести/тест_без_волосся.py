@@ -32,6 +32,9 @@ class БезВолосся(TestCase):
         # шкіра без причини «нема» не буває
         без_шкіри = _портрет("none", skin_depth=None, unknown={"skin_depth": "none", "hair_depth": "none"})
         self.assertEqual((без_шкіри["колорит"]["невідомо"]["skin_depth"], без_шкіри["стан"]), ("hidden", "частково"))
+        # шкіри не видно з названої причини, а волосся нема: удруге читати нічого
+        темно = _портрет("none", skin_depth=None, unknown={"skin_depth": "light", **dict.fromkeys(_ВОЛОССЯ, "none")})
+        self.assertEqual((темно["стан"], темно["повтор"]), ("частково", None))
 
     def test_моделі_що_читає_жінку_причини_нема(self):
         self.assertNotIn(колорит_коду.НЕМА_ВОЛОССЯ, колорит_коду.ПРИЧИНИ)
