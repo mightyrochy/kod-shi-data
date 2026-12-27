@@ -38,6 +38,16 @@ class ПередаванняМежі(unittest.TestCase):
         self.assertEqual(без_межі['h1'], '')
         self.assertEqual(без_межі['rows'], [])
 
+    def test_зліпок_читає_2xl_талію_з_довжиною_й_розмір_без_устілки(self):
+        with sync_playwright() as p:
+            браузер = p.chromium.launch(headless=True)
+            сторінка = браузер.new_page()
+            сторінка.set_content('''<div class="product"><h1>Джинси</h1><button>2XL</button><div>W30 L32</div>
+                <div class="product-size-btn">40<br><small>26</small></div><a><small>44</small></a></div>''')
+            dom = сторінка.evaluate(виконавець.ЗЛІПОК_DOM, '.product')
+            браузер.close()
+        self.assertEqual({s['р'] for s in dom['sizes']}, {'2XL', 'W30 L32', '40', '44'})
+
     def test_селектор_рецепта_надходить_до_зліпка(self):
         сторінка = Mock()
         сторінка.goto = AsyncMock(return_value=Mock(status=200))

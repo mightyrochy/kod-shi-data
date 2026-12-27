@@ -484,6 +484,28 @@ class РозміриТовару(unittest.TestCase):
             ["42-44", "46-48"], ["42-44"]),
         "фільтр розділу": ('<div class="filter-block"><b>Розмір</b><ul><li>S</li><li>M</li><li>62-66</li></ul></div>', [], []),
         "таблиця мірок": ('<table><tr><th>Розмір</th><td>S</td><td>M</td></tr><tr><th>Груди</th><td>84</td><td>88</td></tr></table>', [], []),
+        "таблиця мірок M–XXL": ('<table><tr><th><span>Розмір</span></th><th>M</th><th>L</th><th>XXL</th></tr>'
+                                '<tr><td>Ширина</td><td>46</td><td>48</td><td>52</td></tr></table>', [], []),
+        "сторінка без бічної панелі": ('<div class="page no-sidebar"><div class="product__sidebar"><div class="sidebar-position-without">'
+                                       '<b>Розмір</b> <button>40</button></div></div></div>', ["40"], ["40"]),
+        "фільтр у бічній панелі": ('<div class="catalog__sidebar"><b>Розмір</b> <button>40</button></div>'
+                                   '<div class="left-sidebar"><b>Розмір</b> <button>41</button></div>', [], []),
+        "вибір у сусідній клітинці": ('<table><tr><th><label>Розмір</label></th><td><select><option>Оберіть</option><option>50</option>'
+                                      '<option disabled>52</option></select></td></tr></table>', ["50", "52"], ["50"]),
+        "select варіації без підпису": ('<select name="attribute_pa_rozmir-kostyumiv"><option value="">Виберіть</option><option>44</option>'
+                                        '<option>46</option></select>', ["44", "46"], ["44", "46"]),
+        "select кольору без підпису": ('<select name="attribute_pa_color"><option>44</option></select>', [], []),
+        "радіо варіації з підписом": ('<input type="radio" name="attribute_pa_size" id="a"><label for="a">50</label>'
+                                      '<input type="radio" name="attribute_pa_size" id="b" disabled><label for="b">52</label>',
+                                      ["50", "52"], ["50"]),
+        "розмір білизни": ('<div><b>Розмір білизни:</b> <button>M</button></div>', ["M"], ["M"]),
+        "розмір чоловічий": ('<div><b>Розмір чоловічий</b> <button>41</button></div>', ["41"], ["41"]),
+        "розмір чоловічі": ('<div><b>Розмір чоловічі</b> <button>52</button></div>', ["52"], ["52"]),
+        "розмір чоловічого взуття": ('<div><b>Розмір чоловічого взуття</b> <button>42</button></div>', ["42"], ["42"]),
+        "розмір на моделі": ('<div><b>Розмір на моделі</b> <button>M</button></div>', [], []),
+        "талія й довжина": ('<div><b>Розмір</b> <div class="product__size__tile">W30 L32</div><div class="product__size__tile">W32L34</div></div>',
+                            ["W30L32", "W32L34"], ["W30L32", "W32L34"]),
+        "довжина устілки під розміром": ('<div><b>Розмір</b> <div class="product-size-btn">40 <small>26 см</small></div></div>', ["40"], ["40"]),
     }
 
     def test_вибір_за_підписом(self):
@@ -533,6 +555,130 @@ class РозміриТовару(unittest.TestCase):
         self.assertEqual(мітки(**усі, розміри_в_наявності="M"), (("M",), ("S", "L")))
         self.assertEqual(мітки(**усі), (None, ("S", "M", "L")), "усе розпродано")
         self.assertEqual(мітки(розміри="S, M"), (("S", "M"), None), "наявності крамниця не назвала")
+
+
+def факти(тіло, назва="Черевики", **селектори):
+    """Факти сторінки речі з межею `.p`."""
+    return жниварка.факти_з_картки(f'<div class="p"><h1>{назва}</h1><button>Купити</button>{тіло}</div>',
+                                   "https://x.ua/product/1", {"блок": ".p", **селектори})
+
+
+class ФормиЧоловічихКрамниць(unittest.TestCase):
+    """Форми розмітки чоловічих крамниць читає спільний читач; поруч — схожа розмітка, яку брати не можна."""
+
+    def test_рядок_характеристики_ділиться_на_розміри(self):
+        for значення, розміри in (("50 52 54 56 58 60", ["50", "52", "54", "56", "58", "60"]), ("52,54,56,58.", ["52", "54", "56", "58"]),
+                                  ("2 XL 3 XL", ["2XL", "3XL"]), ("2 XL", ["2 XL"]), ("W30 L32", ["W30L32"]), ("EU 38 40", [])):
+            with self.subTest(значення):
+                self.assertEqual(вибір_розміру.розміри_характеристики([["Розмір", значення]]), розміри)
+
+    def test_блок_з_налаштуванням_відгуків_не_забирає_товар(self):
+        тіло = '<div class="%s"><div itemprop="description">Свій опис</div></div>'
+        for клас, лишився in (("reviews-position-tabs", True), ("product-reviews", False)):
+            with self.subTest(клас):
+                суп = BeautifulSoup("<h1>Річ</h1>" + тіло % клас, "html.parser")
+                жниварка.прибрати_чуже(суп, суп.h1)
+                self.assertEqual("Свій опис" in суп.get_text(), лишився)
+
+    def test_json_ld_з_присвоєнням_перед_обʼєктом(self):
+        обʼєкт = '{"@type": "Product", "name": "Труси", "offers": {"price": "450", "priceCurrency": "UAH"}}'
+        блок = '<script type="application/ld+json">%s</script>'
+        for сирий in ('window.product_first_price = 450; ' + обʼєкт, 'window.p = {"a": 1};\n' + обʼєкт + ";"):
+            with self.subTest(сирий[:30]):
+                ф = жниварка.факти_з_картки(блок % сирий, "https://x.ua/product/1", {})
+                self.assertEqual((ф["ціна"], ф["валюта"]), (450.0, "UAH"))
+                self.assertEqual(виконавець.ld_product(блок % сирий)["name"], "Труси")
+        for сирий in ('window.p = 450; track({"id": 1})', '{"@type": "Product", "offers": {"@type": "Offer", "price": 1} зламано'):
+            with self.subTest(сирий[:30]):
+                self.assertEqual(жниварка.json_ld(блок % сирий), [])
+
+    def test_гривня_з_тексту_сторінки_коли_валюти_нема(self):
+        дані = '<script type="application/ld+json">{"@type": "Product", "offers": {"price": "3200"}}</script>'
+        for напис, валюта in (("3 200 грн", "UAH"), ("₴3200", "UAH"), ("$3200", None), ("від 500 грн доставка безкоштовна", None)):
+            with self.subTest(напис):
+                self.assertEqual(факти(дані + f"<p>{напис}</p>")["валюта"], валюта)
+
+    def test_характеристики_з_рядків_опису_й_пар_за_класами(self):
+        опис = ('<div class="d">Колір: Чорний<br><br>Крій – Slim Fit<br>Склад –<br>98% вовна,<br>2% еластан<br>'
+                'Матеріал — приємний до тіла<br>Тканина – 100% конопля</div>')
+        характеристики = факти(опис, опис=".d")["характеристики"]
+        self.assertEqual({к: характеристики.get(к) for к in ("колір", "склад")}, {"колір": "Чорний", "склад": "100% конопля"})
+        пари = lambda тіло: факти(тіло)["характеристики"]
+        self.assertEqual(пари(опис.replace('class="d"', 'itemprop="description"'))["крій"], "Slim Fit")
+        self.assertEqual(пари('<div itemprop="description">Склад:<br>98% вовна,<br>2% еластан</div>')["склад"], "98% вовна, 2% еластан")
+        self.assertNotIn("склад", пари('<div itemprop="description">Матеріал — приємний до тіла<br>і все</div>'))
+        self.assertEqual(пари('<div class="x-row"><span class="x-key">Матеріал</span><span class="x-val">Шкіра</span></div>')["склад"], "Шкіра")
+        self.assertNotIn("склад", пари('<div><span class="a-key">Матеріал</span><span class="b-val">Шкіра</span></div>'))
+        кольори = '<div itemprop="description"><p>Колір : <strong>сафарі</strong>, <a href="/k-black">чорний</a>.</p></div>'
+        self.assertEqual(пари(кольори)["колір"], "сафарі")
+        self.assertEqual(жниварка.канонічний_запис(факти(кольори), {"домен": "x.ua"}, "картка")["колір"], "сафарі")
+
+    def test_тип_тканини_лише_коли_складу_нема(self):
+        рядок = "<tr><td>%s</td><td>%s</td></tr>"
+        сам = факти("<table>" + рядок % ("Тип тканини", "Велсофт") + "</table>")["характеристики"]
+        із_складом = факти("<table>" + рядок % ("Тип тканини", "Трикотаж") + рядок % ("Склад", "95% бавовна") + "</table>")
+        self.assertEqual((сам["склад"], із_складом["характеристики"]["склад"]), ("Велсофт", "95% бавовна"))
+
+    def test_колір_активного_зразка(self):
+        зразок = ('<ul class="colors"><li><label class="product__color active"><input type="radio" checked>'
+                  '<img src="/1.jpg" alt="Коньячний "></label></li><li><a href="/other"><img src="/2.jpg" alt="Білий"></a></li></ul>')
+        колір = lambda тіло, назва="Кеди": жниварка.канонічний_запис(факти(тіло, назва), {"домен": "x.ua"}, "картка")["колір"]
+        self.assertEqual(колір(зразок), "коньячний")
+        self.assertEqual(колір(зразок, "Кеди білі"), "білий", "чинний порядок: назва раніше за зразок")
+        self.assertIsNone(колір(зразок.replace(" active", "")))
+        self.assertIsNone(колір(зразок.replace("Коньячний ", "Кеди чоловічі")))
+
+    def test_стать_з_розділу_після_картки(self):
+        чоловічий = [("https://x.ua/c/48/", "Чоловікам")]
+        стать = lambda назва="Куртка", **ще: жниварка.стать_речі([], "https://x.ua/p/1", назва, **ще)
+        self.assertEqual(стать(розділи=чоловічий), ("чоловіче", "розділ крамниці"))
+        self.assertEqual(стать(розділи=чоловічий, типова="жіноче"), ("чоловіче", "розділ крамниці"))
+        self.assertEqual(стать("Куртка жіноча", розділи=чоловічий), ("жіноче", "назва"))
+        self.assertEqual(стать(розділи=чоловічий, ld="Female"), ("жіноче", "json-ld"))
+        self.assertEqual(стать(розділи=чоловічий, характеристика="жіноча"), ("жіноче", "характеристика"))
+        for розділи in (чоловічий + [("https://x.ua/c/49/", "Жінкам")], [("https://x.ua/c/1/", "Чоловікам і жінкам")],
+                        [("https://x.ua/c/2/", "Куртки")]):
+            with self.subTest(розділи=розділи):
+                self.assertEqual(стать(розділи=розділи)[0], "невідомо")
+
+    def test_стать_з_прямих_слів_опису(self):
+        стать = lambda опис, **ще: жниварка.стать_речі([], "", "Пальто", опис=опис, **ще)[0]
+        self.assertEqual(стать("Пальто, чоловічий крій."), "чоловіче")
+        self.assertEqual(стать("Пальто чоловічий крій", типова="жіноче"), "жіноче")
+        self.assertEqual(стать("Чоловіча куртка", розділи=[("https://x.ua/zhinochi/", "")]), "жіноче")
+        for опис in ("Жакет чоловічого крою", "Сорочка в чоловічому стилі", "Жіноче пальто, чоловічий крій"):
+            with self.subTest(опис):
+                self.assertNotEqual(стать(опис), "чоловіче")
+
+    def test_розділ_доходить_від_обходу_до_запису(self):
+        with tempfile.TemporaryDirectory(prefix="жнива-") as тека:
+            корінь = "https://shop.test"
+            річ = ('<div itemscope itemtype="https://schema.org/Product"><h1>Черевики шкіряні</h1><button>Купити</button></div>'
+                   + "<!--" + " " * 2000 + "-->")
+            крамниця = Крамниця({
+                корінь + "/": (200, "", []),
+                корінь + "/c/48": (200, "<h1>Взуття <span>чоловікам</span></h1>",
+                                   [{"href": корінь + "/product/1", "text": "", "near": "900 грн", "img": True}]),
+                корінь + "/product/1": (200, річ, {})})
+            рецепт = {"домен": "shop.test", "старт": корінь + "/", "сімейство": "список", "транспорт": "браузер", "пошук": "лише розділи: /c/48"}
+            а = argparse.Namespace(журнал=Path(тека), стеля=0, секунд_на_магазин=60, без_огляду=True, оновити_перелік=False,
+                                   пауза=0, розділів=0, сторінок=0, усі_сторінки=False)
+            жнива = виконавець.Виконавець(а)
+            жнива.каталог = []
+            with mock.patch.object(виконавець, "лог"):
+                asyncio.run(жнива._магазин(крамниця, рецепт, asyncio.Semaphore(1)))
+            (з,) = журнал_карток.прочитати(Path(тека) / "сирі" / "shop.test.jsonl")[0]
+        self.assertEqual((з["записи"][0]["стать"], з["записи"][0]["стать_джерело"]), ("чоловіче", "розділ крамниці"))
+
+    def test_вид_і_слот(self):
+        слот = lambda назва: жниварка.слот_речі([], назва, "https://x.ua/p/1")[0]
+        for назва, чекаємо in (("Черевики чоловічі зимові на шнурку", "взуття"), ("Ботинки на шнурках", "взуття"),
+                               ("Шнурки для взуття", None), ("Кроссівки чоловічі", "взуття"),
+                               ("Боксерки чоловічі зі спортивною резинкою", None), ("Труси чоловічі", None)):
+            with self.subTest(назва):
+                self.assertEqual(слот(назва), чекаємо)
+        self.assertEqual(жниварка._вид_речі({"назва": "Боксерки чоловічі зі спортивною резинкою", "категорія": ""})[0], None)
+        self.assertEqual(жниварка._вид_речі({"назва": "Резинка для волосся", "категорія": ""})[0], "резинка")
 
 
 class КольориТовару(unittest.TestCase):
