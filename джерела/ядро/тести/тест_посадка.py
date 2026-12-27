@@ -162,6 +162,15 @@ class Посадка(unittest.TestCase):
                 self.assertEqual(_збіг(джинси("а", 40, рядки=рядки), ЯРОСЛАВА)[0], збіг)
         self.assertEqual(_збіг(джинси("а", 43, рядки=ДЖИНСИ.replace("slightly", "well")), ЯРОСЛАВА), (Збіг.ТАК, None))
 
+    def test_запис_вагається_як_тягнеться(self):
+        """Богданові, талія 98, радили штани на 82 см (#7528): «трохи чи добре» — ще не «добре»."""
+        вагається, тіло = ДЖИНСИ.replace("slightly", "slightly / well"), {"талія": 98, "стегна": 106}
+        for рядки, см, є in ((вагається, 41, (Збіг.НІ, ("waist",))), (вагається, 43, (None, ("waist",))), (вагається, 50, (Збіг.ТАК, None)),
+                             (вагається + "\nd elastic at waist, at once: elasticated waistband", 41, (None, ("waist",))),
+                             (ДЖИНСИ.replace("slightly", "well"), 41, (None, ("waist",)))):
+            with self.subTest(рядки=рядки, см=см):
+                self.assertEqual(_збіг(джинси("б", см, рядки=рядки), тіло), є)
+
     def test_впритул_це_перевір(self):
         """#7472: пальто на запах, 132 см у грудях проти її 134, радили як просторе."""
         пальто = "kind coat\nfit top loose; waist loose; hips straight\nclosure front wrap\nstretch no"
