@@ -4,7 +4,7 @@ from pathlib import Path
 from unittest import TestCase
 
 import ядро
-from ядро import величини, правила_речі, під_день, ситуація
+from ядро import величини, питання_речі, правила_речі, під_день, ситуація
 from ядро.поняття import Етап, Ситуація, Факт
 from ядро.правила_речі.основа import НЕ
 from ядро.стать import ЖІНКА, ЧОЛОВІК
@@ -67,8 +67,13 @@ def _стиль(день, *стилі):
 _ОСІ = dict(правила_речі.ПРАВИЛА)
 
 
-def _вісь(код, рядки, день):
-    вирок = _ОСІ[код](річ_запису(рядки), день)
+def _його(рядки, ід="р"):
+    """Річ із запису його таблиці питань."""
+    return річ_запису(рядки, ід, редакція=питання_речі.ЧОЛОВІЧА.РЕДАКЦІЯ)
+
+
+def _вісь(код, рядки, день, читати=річ_запису):
+    вирок = _ОСІ[код](читати(рядки), день)
     return None if вирок is None or вирок[0] != НЕ else вирок[1]
 
 
@@ -323,3 +328,107 @@ class Величини(TestCase):
         три = [р + рисунок for р in ("place top | kind shirt", "place bottom | kind trousers", "place scarf | kind long scarf")]
         self._є("outfit_three_patterned_items", _день(), *три)
         self._нема("outfit_three_patterned_items", _день(), *три[:2], "place scarf | kind long scarf")
+
+
+class ЧоловічіВиди(TestCase):
+    """Що дають види, яких спільний запис не розрізняє: смокінг, костюм, метелик, чиноси, дербі, чаки."""
+
+    def _коди(self, день, *рядки, читати=_його):
+        return set(величини._причини(tuple(читати(р, f"р{н}") for н, р in enumerate(рядки)), день, 0, {}).рядки)
+
+    def test_склад_коду(self):
+        ні = "outside_written_dress_code_row"
+        for код, пари in {
+            "black_tie": (("outer layer | kind suit jacket", ні), ("outer layer | kind tailored jacket", ні),
+                          ("outer layer | kind dinner jacket", None), ("set | kind suit", ні), ("set | kind dinner suit", None),
+                          ("neckwear | kind necktie", ні), ("neckwear | kind bow tie", None),
+                          ("belt | kind buckle belt", ні), ("belt | kind braces", None), ("belt | kind cummerbund", None),
+                          ("top | kind shirt | collar type button-down", ні), ("top | kind shirt | collar type wing", None),
+                          ("shoes | kind monks", ні), ("shoes | kind chukka boots", ні), ("shoes | kind oxfords", None),
+                          ("shoes | kind oxfords\nd perforation at toe, at once: перфорація", ні),
+                          ("shoes | kind loafers | material suede; where outside", ні),
+                          ("shoes | kind loafers | material patent leather; where outside", None),
+                          ("shoes | kind loafers", None), ("outer layer | kind coat", None)),
+            "creative_black_tie": (("outer layer | kind tailored jacket", None), ("outer layer | kind suit jacket", ні)),
+            "business_formal": (("bottom | kind chinos", ні), ("bottom | kind trousers", None), ("set | kind suit", None),
+                                ("set | kind dinner suit", ні), ("shoes | kind chukka boots", ні), ("shoes | kind derbies", None),
+                                ("shoes | kind loafers", None), ("top | kind polo", ні), ("neckwear | kind necktie", None)),
+            "business_casual": (("bottom | kind chinos", None), ("top | kind polo", None), ("outer layer | kind dinner jacket", ні),
+                                ("top | kind shirt | collar type camp", ні), ("shoes | kind chukka boots", None)),
+        }.items():
+            день = _день(письмовий_код=код)
+            for рядок, причина in пари:
+                with self.subTest(код=код, запис=рядок):
+                    self.assertEqual(_вісь("K-KOH-05", "place " + рядок, день, _його), причина)
+
+    def test_спільний_запис_про_ці_види_мовчить(self):
+        """«Blazer» спільного запису може бути й смокінгом, «necktie» — метеликом: код не знає."""
+        день = _день(письмовий_код="black_tie")
+        for рядок in ("place outer layer | kind blazer", "place set | kind trouser suit", "place scarf | kind necktie"):
+            self.assertIsNone(_вісь("K-KOH-05", рядок, день), рядок)
+        self.assertFalse(self._коди(день, "place set | kind trouser suit", "place scarf | kind necktie", читати=річ_запису)
+                         & {"written_dress_code_part_missing", "suit_with_bow_tie_is_not_black_tie"})
+
+    def test_чого_бракує_до_коду(self):
+        код, костюм, туфлі = "written_dress_code_part_missing", "place set | kind suit", "place shoes | kind oxfords"
+        сорочка, краватка, метелик = "place top | kind shirt", "place neckwear | kind necktie", "place neckwear | kind bow tie"
+
+        def бракує(письмовий, *рядки):
+            склад = tuple(_його(р, f"р{н}") for н, р in enumerate(рядки))
+            рядок = величини._причини(склад, _день(письмовий_код=письмовий), 0, {}).рядки.get(код)
+            return None if рядок is None else tuple(next(ф for ф in рядок if isinstance(ф, dict))["missing"])
+
+        self.assertEqual(бракує("business_formal", костюм, сорочка, туфлі), ("tie",))
+        self.assertIsNone(бракує("business_formal", костюм, сорочка, туфлі, краватка))
+        self.assertEqual(бракує("black_tie", сорочка, туфлі, "place set | kind dinner suit"), ("bow tie",))
+        self.assertEqual(бракує("cocktail", сорочка, туфлі, "place bottom | kind chinos"), ("jacket",))
+        self.assertIsNone(бракує("cocktail", сорочка, туфлі, "place outer layer | kind tailored jacket"))
+        self.assertIsNone(бракує("smart_casual", сорочка, туфлі))
+        self.assertIsNone(бракує("business_formal", костюм, сорочка, "place neckwear"), "вид речі невідомий")
+        self.assertIn(код, величини.ПІДКАЗКИ)
+        self.assertIsNone(бракує("black_tie", костюм, сорочка, метелик, туфлі), "про смокінг каже своя заява")
+
+    def test_костюм_із_метеликом_не_смокінг(self):
+        код, метелик = "suit_with_bow_tie_is_not_black_tie", "place neckwear | kind bow tie"
+        день = _день(письмовий_код="black_tie")
+        self.assertIn(код, self._коди(день, "place set | kind suit", метелик))
+        self.assertNotIn(код, self._коди(день, "place set | kind dinner suit", метелик))
+        self.assertNotIn(код, self._коди(_день(), "place set | kind suit", метелик))
+
+    def test_оксфорди_до_джинсів(self):
+        код, джинси = "plain_black_oxfords_with_jeans", "place bottom | kind jeans"
+        чорні, гладкі = "\nc base, main, black, black, very dark, greyish: чорний", "\nd eyelets at top edge, at once: люверси"
+        self.assertIn(код, self._коди(_день(), джинси, "place shoes | kind oxfords" + гладкі + чорні))
+        for туфлі in ("kind derbies" + гладкі + чорні, "kind oxfords" + гладкі, "kind oxfords" + чорні,
+                      "kind oxfords\nd perforation at toe, at once: перфорація" + чорні):
+            self.assertNotIn(код, self._коди(_день(), джинси, "place shoes | " + туфлі), туфлі)
+        self.assertNotIn(код, self._коди(_день(), джинси, "place shoes | kind oxfords" + гладкі + чорні, читати=річ_запису))
+
+    def test_піджак_від_костюма_до_джинсів(self):
+        код, джинси = "smooth_suit_jacket_with_jeans", "place bottom | kind jeans"
+        синій = " | material wool suiting; where outside\nc base, main, blue, blue, very dark, muted: темно-синій"
+        self.assertIn(код, self._коди(_день(), джинси, "place outer layer | kind suit jacket" + синій))
+        self.assertNotIn(код, self._коди(_день(), джинси, "place outer layer | kind tailored jacket"
+                                         + синій.replace("blue, blue", "grey, grey")))
+
+    def test_окремий_піджак_не_костюм(self):
+        штани = "place bottom | kind trousers | material wool suiting; where outside"
+        піджак = "place outer layer | kind {} | material wool suiting; where outside"
+        кеди, код = "place shoes | kind sneakers", "sport_shoes_with_smooth_suit"
+        self.assertIn(код, self._коди(_день(), штани, піджак.format("suit jacket"), кеди))
+        self.assertNotIn(код, self._коди(_день(), штани, піджак.format("tailored jacket"), кеди))
+        чорний, робота = "\nc base, main, black, black, very dark, greyish: чорний", _день(подія="work")
+        for вид, причина in (("suit jacket", "black_suit_by_day"), ("tailored jacket", None)):
+            self.assertEqual(_вісь("K-MEN-13", піджак.format(вид) + чорний, робота, _його), причина)
+
+    def test_курортний_комір(self):
+        код, сорочка = "camp_collar_under_jacket_or_tie", "place top | kind shirt | collar type camp"
+        self.assertIn(код, self._коди(_день(), сорочка, "place outer layer | kind tailored jacket"))
+        self.assertIn(код, self._коди(_день(), сорочка, "place neckwear | kind necktie"))
+        self.assertNotIn(код, self._коди(_день(), сорочка, "place outer layer | kind bomber"))
+        self.assertNotIn(код, self._коди(_день(), сорочка.replace("camp", "button-down"), "place neckwear | kind necktie"))
+
+    def test_підтяжки_без_ременя(self):
+        ремінь, підтяжки = "place belt | kind buckle belt", "place belt | kind braces"
+        self.assertIn("belt_with_braces", self._коди(_день(), ремінь, підтяжки))
+        self.assertNotIn("belt_with_braces", self._коди(_день(), підтяжки))

@@ -4190,6 +4190,15 @@ if _спільні:
                                     "worn open",
     "sport_shoes_with_smooth_suit": "trainers or canvas shoes stand with a suit of smooth suiting; leather shoes "
                                     "belong to it, while a cotton, linen or textured suit takes clean trainers",
+    "plain_black_oxfords_with_jeans": "plain black oxfords, the dressiest lace-ups, stand with jeans; loafers, derbies, "
+                                      "chukka or chelsea boots go with them",
+    "belt_with_braces": "a belt and braces are worn together; one of them holds the trousers",
+    "camp_collar_under_jacket_or_tie": "a camp-collar shirt stands under a jacket or with a tie; it is worn open and "
+                                       "loose, on its own",
+    "suit_with_bow_tie_is_not_black_tie": "the invitation asks for a dinner suit, and an ordinary suit with a bow tie is "
+                                          "not one; tell him so and suggest renting or his own (values: dress_code)",
+    "written_dress_code_part_missing": "the outfit has no part that the dress code on his invitation is built of; name "
+                                       "it and suggest renting or his own (values: dress_code, missing — the parts)",
     "belt_and_dress_shoes_black_against_brown": "the belt and the leather shoes are both in view, one black and the "
                                                 "other brown; black goes with black and brown with brown (values: "
                                                 "belt, shoes — the colour family of each)",

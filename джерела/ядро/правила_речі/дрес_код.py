@@ -16,8 +16,9 @@
 комбінезон і смокінг правило не судить: жіночий смокінг під black tie допустимий (K-MEN-10).
 
 Для чоловіка (`_дрес_код_чоловіка`) складник коду інший — чоловічий рядок K-MEN-10. Що певно не з нього, тримає таблиця
-`НЕ_З_КОДУ`: до якого коду, на якому місці й з яким записом. Види, яких запис ще не розрізняє (смокінг, піджак від
-костюма, метелик), додадуться рядками таблиці.
+`НЕ_З_КОДУ`: до якого коду, на якому місці, з яким записом і за яким винятком. Смокінг, костюм, метелик, чиноси й чаки
+розрізняє лише його запис; спільний про них каже «не знаємо», і рядок мовчить. Чого в образі бракує, каже величина
+`чоловічий_дрес_код`. Фрака запис не має, тож до white tie найближчий смокінг не відсуваємо.
 
 Правило міняє чергу, а не знімає річ (`М_ЯКІ`): невдала для коду йде лише до підлоги місця. Прохану нею довжину, виріз,
 бретелі чи взуття (`основа.просить`) пропускає. Запис мовчить чи межа посередині — правило не каже нічого, і місце речі
@@ -40,19 +41,39 @@ _КРІЙ = ("верх", "сукня", "комплект")
 
 _КОСТЮМНІ = ("white_tie", "black_tie", "creative_black_tie", "black_tie_optional", "business_formal", "cocktail",
              "semi_formal", "festive")
+_ВЕЧІРНІ = ("white_tie", "black_tie", "creative_black_tie")
+_БАЛЬНІ = ("white_tie", "black_tie")
 _З_ПІДЖАКОМ = (*_КОСТЮМНІ, "business_casual")
 _З_КОМІРОМ = (*_З_ПІДЖАКОМ, "smart_casual")
 _НЕ_БУДЕННІ = (*_З_КОМІРОМ, "dressy_casual")
 # Ділова норма без письмового коду.
 _ОФІС = "office"
-# K-MEN-10, чого чоловічий рядок коду певно не приймає: (коди, місця запису, умови запису — досить однієї).
+_СМОКІНГ = {"kind": ["dinner jacket", "dinner suit"]}
+# K-MEN-10, чого чоловічий рядок коду певно не приймає: (коди, місця запису, умови запису — досить однієї, виняток).
 НЕ_З_КОДУ = (
-    (_З_ПІДЖАКОМ, ("bottom",), ({"kind": ["jeans"]},)),
-    (_НЕ_БУДЕННІ, ("bottom",), ({"kind": ["joggers", "leggings", "shorts", "bike shorts"]}, {"details.what": ["ripped", "distressed"]})),
-    (_З_КОМІРОМ, ("top",), ({"kind": ["t-shirt", "long-sleeve tee", "sweatshirt", "hoodie"]},)),
-    ((*_НЕ_БУДЕННІ, _ОФІС), ("top",), ({"kind": ["tank top"]},)),
-    (_З_КОМІРОМ, ("shoes",), ({"kind": ["sneakers", "plimsolls", "espadrilles"]},)),
-    ((*_НЕ_БУДЕННІ, _ОФІС), ("shoes",), ({"shoe.toes": ["open"]}, {"kind": ["slides", "flat sandals", "clogs"]})),
+    (_З_ПІДЖАКОМ, ("bottom",), ({"kind": ["jeans"]},), None),
+    (_НЕ_БУДЕННІ, ("bottom",), ({"kind": ["joggers", "leggings", "shorts", "bike shorts"]},
+                                {"details.what": ["ripped", "distressed"]}), None),
+    (tuple(к for к in _КОСТЮМНІ if к != "festive"), ("bottom",), ({"kind": ["chinos"]},), None),
+    (_З_КОМІРОМ, ("top",), ({"kind": ["t-shirt", "long-sleeve tee", "sweatshirt", "hoodie"]},), None),
+    ((*_НЕ_БУДЕННІ, _ОФІС), ("top",), ({"kind": ["tank top"]},), None),
+    ((*_БАЛЬНІ, "business_formal"), ("top",), ({"kind": ["polo"]},), None),
+    (_З_ПІДЖАКОМ, ("top",), ({"collar.type": ["camp"]},), None),
+    (_БАЛЬНІ, ("top",), ({"collar.type": ["button-down"]},), None),
+    (("white_tie",), ("top",), ({"shirt cuff": ["ordinary"]},), None),
+    (_ВЕЧІРНІ, ("outer layer", "set"), ({"kind": ["suit jacket", "suit"]},), None),
+    (_БАЛЬНІ, ("outer layer",), ({"kind": ["tailored jacket"]},), None),
+    (("business_formal", "cocktail", "semi_formal", "business_casual", "smart_casual", "dressy_casual", "casual", _ОФІС),
+     ("outer layer", "set"), (_СМОКІНГ,), None),
+    (_ВЕЧІРНІ, ("scarf",), ({"kind": ["necktie"]},), {"kind": ["bow tie"]}),
+    (_ВЕЧІРНІ, ("belt",), ({"kind": ["buckle belt"]},), None),
+    (_З_КОМІРОМ, ("shoes",), ({"kind": ["sneakers", "plimsolls", "espadrilles"]},), None),
+    ((*_НЕ_БУДЕННІ, _ОФІС), ("shoes",), ({"shoe.toes": ["open"]}, {"kind": ["slides", "flat sandals", "clogs"]}), None),
+    # K-MEN-12: порядок ошатності туфель — до вечірнього коду лише гладкі, до ділового не замша й не чака.
+    (_ВЕЧІРНІ, ("shoes",), ({"kind": ["monks", "chelsea boots"]}, {"details.what": ["perforation"]}), None),
+    (_БАЛЬНІ, ("shoes",), ({"kind": ["loafers"]},), {"material.what": ["patent leather", "velvet"]}),
+    ((*_ВЕЧІРНІ, "black_tie_optional", "business_formal"), ("shoes",),
+     ({"kind": ["chukka boots"]}, {"material.what": ["suede"]}), None),
 )
 
 
@@ -131,9 +152,12 @@ def _дрес_код(річ, д):
 
 def _дрес_код_чоловіка(річ, д):
     """K-KOH-05 за чоловічим рядком коду (K-MEN-10): річ, якої в ньому певно нема, — «не»."""
+    from ..умови_речі import Збіг, звірити
+
     факти = д.частини.get("дрес_код") or {}
     код = факти.get("код") or (_ОФІС if факти.get("діловий") else None)
-    if any(код in коди and певна_вада(річ, д, місця, умови) for коди, місця, умови in НЕ_З_КОДУ):
+    if any(код in коди and певна_вада(річ, д, місця, умови) and (виняток is None or звірити(запис(річ), виняток) is Збіг.НІ)
+           for коди, місця, умови, виняток in НЕ_З_КОДУ):
         return НЕ, "outside_written_dress_code_row", {} if код == _ОФІС else {"dress_code": код}
     return None
 
