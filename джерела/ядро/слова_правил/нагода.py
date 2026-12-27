@@ -406,6 +406,12 @@ def _гість_на_весіллі(д):
     return "Wedding guest: navy or grey suit, light shirt, tie, leather shoes; a white suit only if the couple asks."
 
 
+def _нареченому(д):
+    """K-MEN-56: склад костюма — лише коли коду не названо; названий код каже свій."""
+    return "If he is the groom: one step above the guests, level with the bride" + (
+        "." if _код_названо(д, ()) else "; a grey or navy suit with a waistcoat, white shirt.")
+
+
 # День без коду й названого стилю: основу дає нагода (K-MEN-54…59, 68). Стиль, який він назвав, має своє слово.
 _без_коду = не(_код_названо)
 _на_вибір_дня = усі(_без_коду, не(жалоба), lambda д, _речі: not названі_стилі(д))
@@ -416,7 +422,14 @@ _УРОЧИСТІ_МІСЦЯ = ("opera_premiere", "fine_dining")
 _вихід = будь(нагода("theatre", "celebration", "formal_event"),
               місце_дня("theatre", "restaurant_upscale", "festive_dinner", *_УРОЧИСТІ_МІСЦЯ))
 _лише_своє = будь(нагода("sport", "home"), місце_дня("sport", "home", "beach"))
-_буденне = не(будь(_співбесіда, _робота, _побачення, _вихід, _весілля, _храм, _лише_своє))
+_урочисто = будь(нагода("formal_event"), місце_дня(*_УРОЧИСТІ_МІСЦЯ))
+# Одне вбрання на весь день: основу дає найвимогливіший етап, а не кожен свою.
+_ОСНОВИ = (("інше слово", будь(_весілля, _храм, _співбесіда)), ("вихід", _урочисто), ("робота", місце_дня("office_corporate")),
+           ("побачення", усі(_побачення, не(_робота))), ("робота", _робота), ("вихід", _вихід), ("своє", _лише_своє))
+
+
+def _основа(назва):
+    return lambda д, речі: next((н for н, чи in _ОСНОВИ if чи(д, речі)), "буденне") == назва
 
 
 def _барви_основи(д):
@@ -437,7 +450,7 @@ def _робота_без_краватки(д):
 
 
 def _вийти(д):
-    if будь(нагода("formal_event"), місце_дня(*_УРОЧИСТІ_МІСЦЯ))(д, ()):
+    if _урочисто(д, ()):
         return "Formal evening: a suit, or a blazer with classic trousers; shirt, leather shoes."
     return "Dark jeans or chinos, shirt or fine sweater, blazer, leather shoes; no sportswear."
 
@@ -517,8 +530,7 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
           _гість_на_весіллі,
           усі(_у_гостях, _весілля), кому=ЧОЛОВІК),
     Слово("K-MEN-56",
-          "If he is the groom: one step above the guests, level with the bride; a grey or navy suit with a waistcoat, "
-          "white shirt.",
+          _нареченому,
           усі(_весілля, _його_день), кому=ЧОЛОВІК),
     Слово("K-OCC-01",
           "Funeral or mourning: dark, quiet colours, scarf and bag too; no shine near the face. Follow the family's custom; if "
@@ -564,7 +576,7 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
     # Основа дня, коли коду й стилю він не назвав.
     Слово("K-MEN-54",
           _робота_без_краватки,
-          усі(_на_вибір_дня, _робота, не(_співбесіда)), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
+          усі(_на_вибір_дня, _основа("робота")), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     Слово("K-MEN-55",
           "Interview: one step above their daily wear. IT: dark jeans, shirt. Workshop: chinos, boots. Else navy or grey "
           "suit, white shirt, plain tie.",
@@ -572,14 +584,14 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
     Слово("K-MEN-58",
           "Date: dark jeans or chinos, shirt or knit polo, jacket or overshirt, clean shoes; no tie. His signature "
           "piece stays.",
-          усі(_на_вибір_дня, _побачення), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
+          усі(_на_вибір_дня, _основа("побачення")), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     Слово("K-MEN-59",
           _вийти,
-          усі(_на_вибір_дня, _вихід, не(_побачення), не(_весілля)), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
+          усі(_на_вибір_дня, _основа("вихід")), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     # K-MEN-68 із барвами K-MEN-16; одну мову образу (K-MEN-69) каже спільне K-REG-01.
     Слово("K-MEN-68",
           _буденна_основа,
-          усі(_на_вибір_дня, _буденне, не(тихо)), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
+          усі(_на_вибір_дня, _основа("буденне"), не(тихо)), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     # K-MEN-11 несе й `драбина.стеля_норми`; чоловікові слово каже ще, чим саме піднятись.
     Слово("K-MEN-11",
           "How smart it is, is not known: one step smarter, by a blazer or tie he can take off.",

@@ -558,6 +558,16 @@ class СловаЧоловіка(unittest.TestCase):
                 self.assertEqual(_коди(_день(**поля, стать=ЧОЛОВІК)) & ОСНОВИ, {код} - {None})
                 self.assertFalse(_коди(_день(**поля)) & (ОСНОВИ - {"K-KOH-08B"}), "жінці чоловічої основи нема")
 
+    def test_кілька_етапів_одна_основа(self):
+        """Вбрання на день одне: основу дає найвимогливіший етап."""
+        for подія, місця, код in (("date", ("office_corporate", "restaurant_casual"), "K-MEN-54"),
+                                  ("date", ("office", "restaurant_casual"), "K-MEN-54"),
+                                  ("date", ("opera_premiere",), "K-MEN-59"), ("work", ("office", "theatre"), "K-MEN-54"),
+                                  ("work", ("office_corporate", "opera_premiere"), "K-MEN-59")):
+            день = _день(подія=подія, етапи=tuple(Етап(уривок="там", місце=м) for м in місця), стать=ЧОЛОВІК)
+            with self.subTest(подія=подія, місця=місця):
+                self.assertEqual(_коди(день) & ОСНОВИ, {код})
+
     def test_місце_міняє_основу(self):
         """K-MEN-54 і K-MEN-59: корпоративний офіс — костюм із краваткою, прем'єра — костюм, решта — без них."""
         for подія, місце, є in (("work", "office_corporate", "suit, shirt, tie"), ("work", "office", "soft blazer"),
@@ -575,6 +585,9 @@ class СловаЧоловіка(unittest.TestCase):
         self.assertNotIn("tie", за_кодом, "склад коду каже K-KOH-05")
         self.assertIn("K-MEN-56", _коди(_день(подія="wedding_guest", роль="main_person", стать=ЧОЛОВІК)))
         self.assertNotIn("K-MEN-56", _коди(гість))
+        наречений = {"подія": "wedding_guest", "роль": "main_person", "стать": ЧОЛОВІК}
+        self.assertIn("navy suit", _слово("K-MEN-56", _день(**наречений)))
+        self.assertNotIn("suit", _слово("K-MEN-56", _день(**наречений, письмовий_код="white_tie")), "склад каже код")
 
     def test_чорний_костюм_удень(self):
         """K-MEN-13: лише коли він уже в образі, день світлий і ні коду, ні жалоби, ні чорного стилю нема."""
