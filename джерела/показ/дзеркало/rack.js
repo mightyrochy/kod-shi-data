@@ -24,7 +24,8 @@
      потім править. Копії речі в чернетці, порівнянні й збережених образах звуться так само. */
   const NAMELESS='Нова річ';
   const PLACE_KIND={верх:'top',низ:'bottom',сукня:'dress',верхній_шар:'coat',взуття:'shoes',сумка:'bag',
-    сережки:'jewels',кольє:'jewels',браслет:'jewels',каблучка:'jewels',брошка:'jewels'};
+    сережки:'jewels',кольє:'jewels',браслет:'jewels',каблучка:'jewels',брошка:'jewels',
+    костюмний_жилет:'top',запонки:'jewels',затискач_краватки:'jewels'};
   function describe(d,p,said){
     Object.assign(p,said);
     for(const copy of [...d.outfit.sets.flat(),...d.saved.flatMap(v=>v.things),d.compare.left,d.compare.right])
