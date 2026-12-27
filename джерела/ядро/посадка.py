@@ -61,8 +61,8 @@ class Вона(NamedTuple):
 
     @property
     def відома(self):
-        """Чи є з чим звіряти: вона назвала розмір чи мірки."""
-        return bool(self.розмір or self.тіло)
+        """Чи є з чим звіряти: вона назвала розмір, мірки чи зріст."""
+        return bool(self.розмір or self.тіло or self.зріст)
 
 
 class Посадка(NamedTuple):
