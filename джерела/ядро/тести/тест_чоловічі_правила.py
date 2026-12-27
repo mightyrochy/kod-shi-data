@@ -594,6 +594,13 @@ class ЧоловічіВиди(TestCase):
     def _коди(self, день, *рядки, читати=_його):
         return set(величини._причини(tuple(читати(р, f"р{н}") for н, р in enumerate(рядки)), день, 0, {}).рядки)
 
+    def test_жилет_третя_річ_а_краватка_й_хустка_ні(self):
+        склад = ("place top | kind t-shirt | collar type none | surface smooth", _ШТАНИ, _ТУФЛІ)
+        код, день = "outfit_plain_top_without_layer", _день(смуга_погоди="cool")
+        self.assertNotIn(код, self._коди(день, *склад, "place waistcoat | kind waistcoat"))
+        self.assertIn(код, self._коди(день, *склад, "place neckwear | kind necktie",
+                                      "place pocket square | kind pocket square"))
+
     def test_склад_коду(self):
         ні = "outside_written_dress_code_row"
         for код, пари in {
