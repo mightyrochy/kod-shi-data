@@ -43,6 +43,25 @@ class ДоРечі(unittest.TestCase):
                 self.assertIn(True, позначки)
                 self.assertEqual(позначки, sorted(позначки))
 
+    def test_нема_після_наявних_крізь_місця_й_межу_ціни(self):
+        """Рецензія #7479: місце, де відсутнє все, не випереджає інших місць, а відсутня в межі ціни — наявної дорожчої."""
+        каталог = [dict(р, available=р["слот"] != "взуття") for р in _каталог_стенда()]
+        модель, _, збій, ч = _до({"goes_with_photos": ["ф1"]}, каталог=каталог, кого=lambda р: р["matches"][-1:])
+        self.assertIsNone(збій)
+        позначки = [м.get("not_in_shop_now", False) for м in модель.результат["matches"]]
+        self.assertEqual((позначки[0], позначки[-1]), (False, True))
+        self.assertEqual(позначки, sorted(позначки))
+        self.assertEqual([в["назва"] for в in ч["результат"]["названі"]], [м["name"] for м in модель.названі])
+        self.assertEqual({self.слот[в["id"]] for в in ч["результат"]["названі"]}, {"взуття"})
+
+        межа = 3000
+        каталог = [dict(р, available=р["слот"] != "сумка" or р["ціна"] > межа) for р in _каталог_стенда()]
+        опис = {"record": {"place": ["bag"], "pattern.what": ["animals and figures"]}, "max_price": межа}
+        модель, *_ = _до(опис, каталог=каталог, кого=lambda р: [])
+        позначки = [м.get("not_in_shop_now", False) for м in модель.результат["closest"]]
+        self.assertEqual((позначки[0], позначки[-1]), (False, True))
+        self.assertEqual(позначки, sorted(позначки))
+
     def test_назвала_вид_лише_такі(self):
         модель, _, збій, ч = _до({"goes_with_photos": ["ф1"], "record": {"place": ["bag"]}}, кого=lambda р: р["matches"])
         self.assertIsNone(збій)
