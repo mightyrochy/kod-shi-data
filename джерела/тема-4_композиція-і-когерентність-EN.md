@@ -492,7 +492,7 @@ A 1–10 working scale. **`[folkloric constant]` — the granularity is ours; no
 
 ## IX.2 Dress codes → concrete
 
-> **K-KOH-05.** The code applies to the chosen form of dress. The dress lengths below refer to womenswear. For traditional menswear, White tie calls for evening tails and a white bow tie, Black tie for a dinner suit and black bow tie. Black tie optional also admits a dark suit with a dress shirt and tie. Compare the complete components in theme 12, rule 10. The invitation overrides the generic convention.
+> **K-KOH-05.**
 > - **White tie** — floor-length gown.
 > - **Black Tie (9)** — evening dress, floor-length or an impeccable midi. **Black Tie Optional (8)** is a distinct invitation.
 > - **Cocktail** — knee-to-midi dress, heels or elegant footwear.
@@ -507,11 +507,11 @@ A 1–10 working scale. **`[folkloric constant]` — the granularity is ours; no
 
 > **K-KOH-07. Item formality for the occasion.** Check whether the formality of each item reaches the stated occasion level.
 
-> **K-KOH-08. Guest taboos.** Where the couple reserves white, check the scope. An all-white guest dress or suit can compete with the ceremonial role. A white shirt within a dark suit can be expressly required. Follow the couple’s actual request for either wardrobe. Check the local meaning of black at a celebration.
+> **K-KOH-08. Guest taboos.** White at a wedding (unless the couple asked); black at a celebration in cultures that read it as mourning; outshining the host. These are hard vetoes, not preferences.
 > **Source (run 2, 2026-09-05).** Emily Post Institute `[⚠ relayed]` — white at a wedding as one of the coarsest guest errors; the history of black mourning in the Western tradition (a mass norm from 1861) explains the *mechanism* of the second taboo. Provenance is stated honestly: the wording reached us through wedding material, not from emilypost.com directly.
-> **FORCE:** `hard` for an explicit requirement of the hosts. Check local custom when the invitation is silent.
+> **FORCE:** `hard` — unchanged; this is a veto, not an assessment.
 
-> **K-OCC-01. Mourning is a state with a duration, not a date.** Follow the family’s stated wishes for all guests. In the dark, quiet tradition, avoid prominent bright surfaces and shine near the face. Black is traditional; other dark shades are accepted. Head covering and the black kerchief are a separate norm of respect, not palette.
+> **K-OCC-01. Mourning is a state with a duration, not a date.** Dark and quiet: no bright or light large surfaces, no shine near the face. Black is traditional; other dark shades are accepted. Head covering and the black kerchief are a separate norm of respect, not palette.
 > **WHEN:** the person declares mourning (occasion `траур`, with closeness and months elapsed as inputs). **FORCE:** `hard` on the person's declaration, **decaying with time** — a year for parents, spouse, children; half a year for grandparents; three months for distant kin; again on the anniversary. The decay is the rule, not a switch. **Tier:** T4 — cultural convention; six independent Ukrainian sources agree on direction and on the durations (clergy stress it is a norm of respect, not dogma). **BREAKS:** durations are customary, vary by family and region, and are never a number to argue with the person; the rule takes the person's own timing. **CHANGES:** at `нагода="траур"` bright and light large surfaces are vetoed (`outfit.нагода_палітра`), and the veto weakens as months pass instead of vanishing. Born in code (2026), added here because the gate battery showed it changes the candidate set on the mourning scenario; it was cited as a corpus rule while absent from every theme.
 
 > **K-KOH-09. Scenario → parameters before anything else.** Occasion, venue, role (guest / host / speaker), weather, walking distance, transport, duration, children in arms. These produce `formality_range`, `vetoes`, `weather_layer`, `risk_posture` — and they run **first**, before silhouette or colour.
@@ -1011,28 +1011,3 @@ The distillation of this theme into instructions an LLM stylist actually execute
 17. Signal meanings differ in the Ukrainian market from the Western research this is drawn from. Do not transfer directly: a defined waist and dressed-up quality rate higher here, casual and oversize lower.
 
 **Honest verdict on the payload.** Roughly six of these seventeen genuinely change an LLM's default behaviour: #5 (grouping → proportion), #7 (tone over pattern), #10 (near-face colour as a direction), #11 (moderate matching), #14 (loud/quiet register), #15 (range over median). The rest is hygiene — useful because it makes the implicit explicit, not because it adds knowledge. **Which of the seventeen actually work is still unproven.** The only test is a run on real input from the feed, showing which lines changed the output and which stayed silent.
-
----
-
-## Жінки й чоловіки
-
-**Спільний порядок.** Коли змінюється тільки стать у профілі, лишаються чинними
-ті самі обмеження, мета й право відмови (K-PER-00, K-PER-05, K-P0-01, K-BOD-02,
-K-LNG-04). Для K-IO-01…06, K-CUT-00 розрізняй вимір, названу властивість, враження
-від фото та невідоме. Відмова від купівлі або фіксована річ діють до кінця добору.
-
-| Правила | Спільне для жінок і чоловіків | Де змінити дію і чому |
-|---|---|---|
-| K-COMP-01…07 | Перевір домінанту, повтор, різницю фактур і бажану міру узгодженості | У §II.3 для жіночого одягу лінійна модель пояснювала частину оцінок, для чоловічого зв’язок незначущий. Квадратична дала R² 0,44 і 0,28 відповідно. Оцінювали різні набори комбінацій, причину розбіжності не встановлено. Не підвищуй оцінку чоловічого образу просто за більшу кількість збігів |
-| K-SIL-01…07, K-FIT-03, K-FIT-04, K-FIT-06 | Контур, вертикалі, поділ, масштаб, акценти та навмисний об’єм читаються однаково | У жіночій сукні зі швом на талії поділ закладено в крій. У чоловічій сорочці поверх штанів його може задавати край сорочки. Підняття пояса змінить видиму пропорцію лише коли стик відкритий. Перевір після застібання піджака |
-| K-SIL-09, K-SIL-10, K-SHO-01…05 | Для суцільного крою оціни загальний контур, для спідниці — форму й рух. Для всіх звір край низу з взуттям | Зі спідницею між подолом і халявою може бути видима нога. З довгими штанами нижній край може спиратися на підйом. Заміна взуття в першому разі змінює проміжок, у другому ще й залом. Стать носія не змінює цього |
-| K-COL-01…03, K-COL-05…08, K-COL-10…13, K-PRN-01 | Зістав світлоту, насиченість, площу, спорідненість нейтралей, масштаб і повтор | На жіночій сукні великий мотив може бути видимий повністю, на чоловічій краватці видно фрагмент. Читай масштаб на відкритій площі. Орієнтири площі й кількості акцентів однаково поступаються навмисному контрасту |
-| K-MAT-01…06, K-WEA-01, K-WEA-03 | Узгоджуй поведінку тканини з формою, станом, умовами носіння та захистом | Та сама тканина на підкладці й без неї дає різну жорсткість і вентиляцію. Це зміна конструкції. За однакового матеріалу, шарів і умов немає окремого чоловічого правила |
-| K-KOH-01…04, K-KOH-06…07, K-KOH-09 | Спершу місце і роль, окремо ошатність речей і свідомий злам стилю | За вільного коду спільна логіка. Якщо заклад перелічує окремі вимоги, перевір склад відповідної гілки. Однакова оцінка ошатності не гарантує наявності обов’язкової деталі |
-| K-KOH-05, K-KOH-08, K-OCC-01 | Перевір точний текст коду і прохання родини | Для жіночої вечірньої сукні протокол може визначати довжину, для чоловічого смокінга — склад і оздоблення. На весіллі з’ясуй, чи стосується застереження про біле цілого вбрання або будь-якої деталі. У жалобі звір особистий звичай, термін і колір |
-| K-KOH-10 | Звір фактичне відкриття тіла з бажанням людини й місцем | Лічба відкритих зон походить із жіночої стилізації. Для чоловічого вбрання окремо звір глибину розстібання, відкритий торс, плечі й довжину шортів. Джерела не встановлюють еквівалентності між коміром без краватки й декольте |
-| K-CRA-01…06, K-ACC-01 | Фокус, редагування деталей, зміна краю й видимість шарів однаково залежать від задуму | На суцільній речі фокус може бути в крої. На чоловічому переді його може утворити вузол у рамці лацканів. Коли фокус уже є, додатковий шар може його перекрити. Звір вигляд у приміщенні й надворі |
-| K-CRA-07…10, K-SYS-07…09, K-VAR-01 | Метали, актуальність, кількість цитат, вигляд у камері й різноманітність варіантів оцінюй за тією самою метою | Відмінність у джерелі тренду не встановлює вимоги для іншого гардероба. Традиційний стрій оцінюй за його роллю. При зміні варіанта збережи обмеження, поясни, який прийом змінився |
-
-Шкали й числові орієнтири зберігають межі своїх джерел. Для подробиць див.
-[дрес-коди](тема-5_знання.md#жінки-й-чоловіки) та [стильові напрями](тема-13_стилі-реєстри.md#жінки-й-чоловіки).
