@@ -50,6 +50,7 @@ from .. import поверхні
 from ..краї_низу import є
 from ..поняття import НЕВІДОМО
 from ..правила_речі.реєстри import названі_стилі
+from ..стать import ЖІНКА
 from .носіння_верхнього_шару import має_пояс
 from .фокус import веде
 
@@ -58,6 +59,8 @@ from .фокус import веде
 # третьої речі, яку додає стилістка (рішення менеджера 10.12).
 ПРАВИЛА = {"outfit_no_third_piece": "K-CRA-01", "outfit_dress_alone": "K-SIL-09"}
 ПІДКАЗКИ = frozenset(("outfit_dress_alone",))
+# Третя річ чоловіка — шар, а не прикраса (`чоловічі_барви`).
+КОМУ = {"outfit_no_third_piece": ЖІНКА}
 # Картка про це не каже (#6778): оцінка складу без дії.
 СЛОВА = dict.fromkeys(ПРАВИЛА)
 
