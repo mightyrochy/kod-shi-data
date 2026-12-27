@@ -125,11 +125,13 @@ class Посадка(unittest.TestCase):
 
 
 class Запити(unittest.TestCase):
-    def test_у_договорі_розмови_міняється_лише_форма_розміру(self):
+    def test_у_договорі_розмови_міняються_лише_форма_розміру_й_слова_речі(self):
         її, його = (договір_розмови.схема(стать=с) for с in (ЖІНКА, ЧОЛОВІК))
         self.assertEqual(договір_розмови.схема(), її)
         self.assertEqual(її["$defs"].pop("size")["properties"]["in"]["enum"], ["letters", "ua", "eu", "jeans", "shoes"])
         self.assertEqual(set(його["$defs"].pop("size")["properties"]["in"]["enum"]), {"letters", "ua", "eu", "jeans", "length", "collar", "shoes"})
+        for договір in (її, його):   # слова речі звіряє `тест_чоловічі_види_в_розмові`
+            del договір["$defs"][договір_розмови.ЗАПИС_РЕЧІ]
         self.assertEqual(її, його)
 
     def test_розмір_із_поля_профілю(self):

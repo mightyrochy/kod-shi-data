@@ -4,6 +4,11 @@
 `величини/носіння_верхнього_шару`, черга за її зоною й примірка — `правила_речі/верхній_одяг`. Слова про носіння йдуть
 туди, де образ уже складено й де відповідь може їх виконати: у ремонт і опис. Вибір образу не міняє, тож дістає лише те,
 чим образи різняться (K-OUT-32, K-MEN-02). Опис радить лише те, що в образі є: шарфа чи пояса, якого нема, не називає.
+
+Чоловікові (`кому`): пальта не підперезують і на плечі не накидають, двобортне носять застібнутим, а піджак веде вибір.
+K-MEN-46 — разом із K-MEN-39 (рукав і комір сорочки під піджаком), K-MEN-43 (низ на гумці, карго) і другою половиною K-MEN-20
+(куртка на піджак не йде); перша, довжина пальта, — у K-OUT-02. K-MEN-01 — разом із K-MEN-27: плечей кравець не переробить,
+тож це одна порада про купівлю.
 """
 from сценарій import МОРОЗНІ_СМУГИ, СИЛЬНИЙ_ВІТЕР
 
@@ -12,8 +17,10 @@ from ..величини import краї_шарів, шар_під_шаром
 from ..мета_дня import мета_дня
 from ..правила_речі.основа import розгорнути
 from ..правила_речі.погода import прикраса_шиї
-from . import ВИБІР, ОПИС, РЕМОНТ, РОЗМОВА, СКЛАДАННЯ, Слово
-from .умови import без_рисунка, будь, запис, не, певно, погода, усі, є, є_пункт
+from ..стать import ЖІНКА, ЧОЛОВІК
+from . import ВИБІР, ОПИС, РЕМОНТ, РОЗМОВА, СКЛАДАННЯ, Позначка, Слово
+from .умови import (без_рисунка, будь, жалоба, запис, місце_дня, нагода, назвала_стиль, не, носії, певно, погода, сказала,
+                    усі, є, є_пункт)
 
 _ШАР = "верхній_шар"
 # Поли розводять, коли тепла вистачає й так (K-OUT-01, K-OUT-32: «не мороз»; холод — застібнуто, `стан_піл`).
@@ -33,6 +40,11 @@ _ШИРОКИЙ_РУКАВ = (*_ПИШНИЙ_РУКАВ, "wide", "flared to wris
 # K-MEN-02: тканини, з яких жакет буденний.
 _БУДЕННА_ТКАНИНА = ("denim", "corduroy", "flannel", "sweatshirt fabric", "fleece", "suede")
 _ТРИКОТАЖ = ("fine jersey", "sweater knit", "sweatshirt fabric", "fleece")
+# K-MEN-46: гладка костюмна тканина, з якою піджак — верх від костюма.
+_КОСТЮМНА_ТКАНИНА = ("wool suiting", "smooth suiting")
+_ВІД_КОСТЮМА = ("suit jacket", "dinner jacket")
+# K-MEN-20: короткі куртки, з-під яких піджак визирає.
+_КОРОТКІ_КУРТКИ = ("biker jacket", "bomber", "denim jacket", "windbreaker")
 _ПІД_ПРОСТІБКОЮ = frozenset({"shoulders", "arms", "bust", "belly", "back", "hips"})
 
 
@@ -54,6 +66,11 @@ def _зони(д):
 def _просить_стегна(д, _речі):
     """K-OUT-39 для стегон додає ширини вгорі, тож мовчить, коли вона відводить погляд і від плечей."""
     return "hips" in _зони(д) and "shoulders" not in _зони(д)
+
+
+def _просить_плечей(д, речі):
+    """K-MEN-34, K-MEN-09: він сам хоче показати плечі або відводить погляд від стегон; широких плечей код не ховає."""
+    return "shoulders" in мета_дня(д.ситуація).показати or _просить_стегна(д, речі)
 
 
 def _просить_менше_об_єму(д, _речі):
@@ -220,6 +237,84 @@ def _сорочка_з_довгим_рукавом(річ):
             and з["sleeve"].від("wrist") is True and not є_пункт(з.матеріали, *_ТРИКОТАЖ, where=("outside",)))
 
 
+def _піджак(з):
+    """Вид чоловічої таблиці каже це сам; спільне «blazer» — лише з лацканами."""
+    return (з["kind"].є("tailored jacket", *_ВІД_КОСТЮМА) is True
+            or з["kind"].є("blazer") is True and з["collar.type"].є(*_ЛАЦКАНИ) is True)
+
+
+def _піджаки(речі):
+    """Записи піджаків серед речей — окремих і тих, що в костюмі."""
+    return [н for р in речі for н in носії(р) if _піджак(н)]
+
+
+def _від_костюма(з):
+    """K-MEN-46: верх від костюма — за видом; запис спільної таблиці такого виду не мав, тож там каже гладка тканина."""
+    вид = з["kind"].є(*_ВІД_КОСТЮМА)
+    return вид is True or (вид is None and _піджак(з)
+                           and є_пункт(з.матеріали, *_КОСТЮМНА_ТКАНИНА, where=("outside",)))
+
+
+def _відкриває_сідниці(_д, річ):
+    """K-MEN-03: піджак певно до кісток таза; коротший, до талії, — вкорочений за задумом."""
+    край = запис(річ)["hem"]
+    return _піджак(запис(річ)) and край.до("waist") is not True and край.до("hip bones") is True
+
+
+# K-MEN-46: сюди джинсів не вдягають зовсім, тож і піджака до них не радимо.
+_БЕЗ_ДЖИНСІВ = будь(
+    жалоба, нагода("wedding_guest", "formal_event"), місце_дня("office_corporate", "wedding", "opera_premiere", "fine_dining"),
+    сказала("письмовий_код", "white_tie", "black_tie", "creative_black_tie", "black_tie_optional", "business_formal",
+            "cocktail", "semi_formal", "festive"))
+
+
+def _костюмний_із_джинсами(_д, речі):
+    return any(певно(р, "kind", "jeans") for р in речі) and any(_від_костюма(запис(р)) for р in речі)
+
+
+def _літня_сорочка_під_піджаком(_д, речі):
+    """K-MEN-39: під піджаком ткана сорочка, чий рукав не сягає ліктя або комір курортний."""
+    return bool(_піджаки(речі)) and any(
+        певно(р, "kind", "shirt") and (запис(р)["sleeve"].до("above elbow") is True or певно(р, "collar.type", "camp"))
+        for р in речі)
+
+
+def _буденний_низ(з):
+    """K-MEN-43: карго, джогери й пояс на самій гумці; шнурок поруч зі шльовками класичних штанів не псує."""
+    тримає = з["trousers held by"]
+    return (з["kind"].є("joggers") is True or є_пункт(з.деталі, "cargo pocket")
+            or тримає.є("elastic or drawstring") is True and тримає.є("belt loops") is not True)
+
+
+def _буденний_низ_до_піджака(_д, речі):
+    return bool(_піджаки(речі)) and any(р.слот == "низ" and _буденний_низ(запис(р)) for р in речі)
+
+
+def _куртка_на_піджак(д, речі):
+    """K-MEN-20: у мороз куртку поверх костюма вдягають заради тепла."""
+    return (д.погода not in МОРОЗНІ_СМУГИ and bool(_піджаки(речі))
+            and any(р.слот == _ШАР and певно(р, "kind", *_КОРОТКІ_КУРТКИ) for р in речі))
+
+
+_ПІДЖАК = ((усі(_костюмний_із_джинсами, не(_БЕЗ_ДЖИНСІВ)), "with jeans a textured tailored jacket, not a suit jacket"),
+           (усі(_буденний_низ_до_піджака, не(назвала_стиль("streetwear", "sporty"))), "no elastic waist or cargo pockets"),
+           (_літня_сорочка_під_піджаком, "under it a long-sleeved shirt, no camp collar"),
+           (_куртка_на_піджак, "over it a coat, no short jacket"))
+
+
+def _про_піджак(д, речі):
+    """Лише те, що ці речі дають зробити не так."""
+    return f"His blazer: {'; '.join(слова for умова, слова in _ПІДЖАК if умова(д, речі))}."
+
+
+def _застібає_піджак(_д, речі):
+    """K-MEN-26: однобортний піджак на сорочці чи з костюма; буденний на футболці можна й не застібати, а над низькою
+    посадкою його носять розстебнутим (K-MEN-08)."""
+    return (any(н["closure.front"].є("single-breasted") is True for н in _піджаки(речі))
+            and any(р.слот == "комплект" or _сорочка_з_довгим_рукавом(р) for р in речі)
+            and not any(певно(р, "rise", "low") for р in речі))
+
+
 def _не_вміщає(д, речі):
     """K-OUT-06: під застебнутим шаром річ, яка в нього не влазить."""
     вимір = шар_під_шаром.виміряти(речі, д, вдягнено=д.вдягнено)
@@ -250,7 +345,10 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
     Слово("K-WEA-02", _тепло_першим, усі(будь(погода(*МОРОЗНІ_СМУГИ), _легкий_шарф), _шар(lambda р: True)), (СКЛАДАННЯ,)),
     Слово("K-OUT-39", "She wants less focus on her hips: outerwear with defined shoulders, a wide collar or fur trim at the "
           "neck balances them.",
-          усі(_просить_стегна, _шар(lambda р: True))),
+          усі(_просить_стегна, _шар(lambda р: True)), кому=ЖІНКА),
+    Слово("K-OUT-39", "He wants his shoulders to lead or less focus on his hips: a coat or blazer with a set-in, lightly padded "
+          "shoulder, not a raglan, over straight, darker trousers.",
+          усі(_просить_плечей, _шар(lambda р: True)), кому=ЧОЛОВІК),
     # Розмір секцій каже опис речі, який стилістка бачить; напрям стьожки корпус лишає спірним. Вужчі секції стискають
     # наповнювач (K-OUT-17), тож тепло перше.
     Слово("K-OUT-25", "She wants less focus on an area this layer covers: among quilted coats warm enough for the day, narrow "
@@ -259,7 +357,9 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
     # Межу холоду K-OUT-02 бере з K-OUT-01: у мороз довжину вирішує тепло. М'якшої погоди верхній шар — не пальто.
     Слово("K-OUT-02", "Coat hem by height: petite, short, mid-thigh for warmth; average, just above the knee; tall, below it, "
           "waisted, not belted.",
-          усі(погода("cold", "cool"), _зріст_відомий, _шар(_пальто)), (СКЛАДАННЯ,)),
+          усі(погода("cold", "cool"), _зріст_відомий, _шар(_пальто)), (СКЛАДАННЯ,), кому=ЖІНКА),
+    Слово("K-OUT-02", "His handiest coat ends just above the knee and is longer than the blazer under it.",
+          усі(погода("cold", "cool"), _шар(_пальто)), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     Слово("K-OUT-10", "A long plain single-breasted coat worn closed can look like one heavy block: break it with a scarf, a "
           "visible collar or an open front.", усі(_М_ЯКО, _ДОВГЕ_ГЛАДКЕ), (РЕМОНТ,)),
     Слово("K-OUT-10-CARD", "A long plain single-breasted coat worn closed can look like one heavy block: advise wearing it open.",
@@ -270,11 +370,15 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
           "visible collar.", усі(_ХОЛОД, _ДОВГЕ_ГЛАДКЕ), (РЕМОНТ,)),
     # Пальто лишається, міняється носіння: тож слово дістає й картка.
     Слово("K-OUT-11", "The hem under her own coat cuts the line: keep the coat, worn open or belted tightly at the waist.",
-          усі(_М_ЯКО, _свій_шар_сперечається), (РЕМОНТ, ОПИС)),
+          усі(_М_ЯКО, _свій_шар_сперечається), (РЕМОНТ, ОПИС), кому=ЖІНКА),
+    Слово("K-OUT-11", "The hem under his own coat cuts the line: keep the coat, worn open.",
+          усі(_М_ЯКО, _свій_шар_сперечається, не(_двобортне(lambda р: True))), (РЕМОНТ, ОПИС), кому=ЧОЛОВІК),
     Слово("K-OUT-11.cold", "The hem under her own coat cuts the line: keep the coat, closed and belted tightly at the waist.",
-          усі(_ХОЛОД, _свій_шар_сперечається), (РЕМОНТ,)),
+          усі(_ХОЛОД, _свій_шар_сперечається), (РЕМОНТ,), кому=ЖІНКА),
+    Слово("K-OUT-11.cold", "The hem under his own coat cuts the line: keep the coat, closed, and take a shorter layer under it.",
+          усі(_ХОЛОД, _свій_шар_сперечається), (РЕМОНТ,), кому=ЧОЛОВІК),
     Слово("K-OUT-11.cold-CARD", "The hem under her own coat cuts the line: advise belting it tightly at the waist, closed.",
-          усі(_ХОЛОД, _свій_шар_сперечається, будь(є("пояс"), _шар(lambda р: _є_пояс(р) is True))), (ОПИС,)),
+          усі(_ХОЛОД, _свій_шар_сперечається, будь(є("пояс"), _шар(lambda р: _є_пояс(р) is True))), (ОПИС,), кому=ЖІНКА),
     Слово("K-OUT-13", "The high collar of this outer layer already shields the neck from the wind: close it to the top, and "
           "skip the scarf or keep it thin.",
           усі(_вітер, _шар(_висока_стійка)), (РЕМОНТ, ОПИС)),
@@ -289,26 +393,32 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
     Слово("K-OUT-19.cold", "Knot the trench belt rather than buckling it.", усі(_ХОЛОД, _шар(_плащ_із_пряжкою)), (ОПИС,)),
     Слово("K-OUT-19.tie", "If this coat is worn open, its belt ties at the back.", усі(_М_ЯКО, _шар(_м_який_пояс)), (ОПИС,)),
     Слово("K-OUT-26", "This bulky layer has no waist: put a belt over it, unless the padding is very thick, or wear it open for "
-          "a longer, narrower line.", усі(_М_ЯКО, _ТАЛІЯ), (РЕМОНТ,)),
+          "a longer, narrower line.", усі(_М_ЯКО, _ТАЛІЯ), (РЕМОНТ,), кому=ЖІНКА),
     Слово("K-OUT-26-CARD", "This bulky layer has no waist: advise wearing it open for a longer, narrower line.",
-          усі(_М_ЯКО, _ТАЛІЯ), (ОПИС,)),
+          усі(_М_ЯКО, _ТАЛІЯ), (ОПИС,), кому=ЖІНКА),
     Слово("K-OUT-26.cold", "This bulky layer has no waist: put a belt over it, unless the padding is very thick.",
-          усі(_ХОЛОД, _ТАЛІЯ), (РЕМОНТ,)),
+          усі(_ХОЛОД, _ТАЛІЯ), (РЕМОНТ,), кому=ЖІНКА),
     Слово("K-OUT-26.cold-CARD", "This bulky layer has no waist: advise her belt over it, unless the padding is very thick.",
-          усі(_ХОЛОД, _ТАЛІЯ, є("пояс")), (ОПИС,)),
+          усі(_ХОЛОД, _ТАЛІЯ, є("пояс")), (ОПИС,), кому=ЖІНКА),
     Слово("K-OUT-29", "Optional: turn the collar up for warmth and a livelier look.",
           усі(будь(_ХОЛОД, погода("cool", "mild")), _без_шарфа,
               _шар(lambda р: певно(р, "kind", *_ВЕРХНЄ) and певно(р, "collar.type", *_ВІДКЛАДНИЙ))),
           (ОПИС,)),
     Слово("K-OUT-32", "Puffy sleeves do not fit into this slim outer layer: take a roomier one or a cape.",
-          _ПИШНИЙ_ПІД_ВУЗЬКИМ, (РЕМОНТ, ВИБІР)),
+          _ПИШНИЙ_ПІД_ВУЗЬКИМ, (РЕМОНТ, ВИБІР), кому=ЖІНКА),
+    Слово("K-OUT-32", "Full sleeves do not fit into this slim outer layer: take a roomier one or a thinner top.",
+          _ПИШНИЙ_ПІД_ВУЗЬКИМ, (РЕМОНТ, ВИБІР), кому=ЧОЛОВІК),
     Слово("K-OUT-33", "What is under this layer does not fit its sleeves or body: it can be draped over the shoulders for a "
           "short, mild transfer; a double-breasted one holds best.",
-          усі(_М_ЯКО, будь(_ПИШНИЙ_ПІД_ВУЗЬКИМ, _не_вміщає), _шар(_накинути_можна)), (РЕМОНТ, ОПИС)),
+          усі(_М_ЯКО, будь(_ПИШНИЙ_ПІД_ВУЗЬКИМ, _не_вміщає), _шар(_накинути_можна)), (РЕМОНТ, ОПИС), кому=ЖІНКА),
+    Слово("K-OUT-33", "What is under this layer does not fit it: a roomier layer or a thinner top, not a coat draped over his "
+          "shoulders.", усі(_М_ЯКО, _не_вміщає), (РЕМОНТ,), кому=ЧОЛОВІК),
     Слово("K-OUT-35", "This double-breasted layer can be worn open only with its belt taken off; otherwise fasten it.",
-          усі(_М_ЯКО, не(_вітер), _двобортне(lambda р: _є_пояс(р) is True)), (ОПИС,)),
+          усі(_М_ЯКО, не(_вітер), _двобортне(lambda р: _є_пояс(р) is True)), (ОПИС,), кому=ЖІНКА),
     Слово("K-OUT-35.beltless", "This double-breasted layer has no belt, so it may also be worn open.",
-          усі(_М_ЯКО, не(_вітер), _двобортне(lambda р: _є_пояс(р) is False)), (ОПИС,)),
+          усі(_М_ЯКО, не(_вітер), _двобортне(lambda р: _є_пояс(р) is False)), (ОПИС,), кому=ЖІНКА),
+    Слово("K-OUT-35", "This double-breasted layer is worn fastened: he undoes it only when he sits.",
+          усі(_М_ЯКО, _двобортне(lambda р: True)), (ОПИС,), кому=ЧОЛОВІК),
     # K-OUT-27: «пуховик» у назві ще не означає пуху; засвідчений пух слова не потребує.
     Слово("K-OUT-27", "The shop does not say what fills this quilted layer: say so, never call it down, whatever its name.",
           _шар(lambda р: р.з_крамниці and _наповнювач()(р)), (ОПИС,)),
@@ -331,4 +441,18 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
     Слово("K-MEN-08", "A blazer's button meets a mid or high waistband; over a low rise wear it open.",
           усі(_шар(_жакет), _на(("низ",), lambda р: певно(р, "rise", "low"))),
           (СКЛАДАННЯ, РЕМОНТ, ОПИС)),
+    Слово("K-MEN-46", _про_піджак, будь(*(умова for умова, _ in _ПІДЖАК)), (СКЛАДАННЯ, РЕМОНТ), з_речей=True,
+          кому=ЧОЛОВІК),
+    Слово("K-MEN-26", "His blazer: the button at the waist is fastened when he stands, the lowest one never, all undone when he "
+          "sits.", _застібає_піджак, (ОПИС,), кому=ЧОЛОВІК),
+    # Його репліки день ще не знає, коли складається запит розмови: чи порада до речі, вирішує модель.
+    Слово("K-MEN-01", "Buying his blazer: shoulders first, then collar, chest, length. A tailor changes sleeve, waist and hem a "
+          "little, never shoulders, blazer length or trouser rise.", запити=(РОЗМОВА,), кому=ЧОЛОВІК),
+    Слово("K-MEN-28", "His blazer goes by chest, trousers by waist, so sizes may differ; S, R, L is height. A European size is half "
+          "his chest in cm, a British or US one all of it in inches: unclear, ask.",
+          запити=(РОЗМОВА,), кому=ЧОЛОВІК),
+)
+
+ПОЗНАЧКИ = (
+    Позначка("K-MEN-03", "ends above his seat", _відкриває_сідниці, кому=ЧОЛОВІК),
 )

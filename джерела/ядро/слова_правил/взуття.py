@@ -8,15 +8,23 @@ K-SHO-10): це й каже слово «т10 §II.2». Довшу лінію в
 код не рахує: ні зріст, ні довжина ременя його не дають (K-ACC-04), тож це вибір сумки.
 K-SHO-16 — порада наперед, а не «не»: корпус велить назвати ціну підбора, а вибір лишити їй. Крок і тримкість того ж дня
 каже K-P0-01 (`постать`).
+Чоловікові (`кому`) колготок не радять, доки він сам їх не назвав (K-MEN-72): теплий шар ніг каже K-WEA-07 (`погода`), а
+шкарпетки — K-MEN-61, яке заступає K-HOS-02. Штанину на взутті несе друга версія «т10 §II.2» — разом із K-MEN-05, K-MEN-42
+(ширина штанини до пари) і K-MEN-48; вона ж заступає K-SHO-05, бо халяви під штанами не видно. Своє слово K-MEN-48 — лише
+там, де масивна пара вже стоїть із класичними штанами. K-MEN-12 у мороз мовчить: пару вибирає тепло.
 Виріз туфлі й край халяви проти шкіри судить `величини.ноги`; тут — умова, коли колготок чи шкіри ніхто не назвав."""
+from сценарій import МОРОЗНІ_СМУГИ
+
 from . import ОПИС, Позначка, РЕМОНТ, СКЛАДАННЯ, Слово
 from .. import питання_речі as таблиця
+from ..стать import ЖІНКА, ЧОЛОВІК
 from ..величини import ноги
 from ..величини.ноги import ХОЛОДНО_НОГАМ
 from ..мета_дня import мета_дня
 from ..правила_речі.основа import просить
 from ..під_день import ПЛАСКА_ДО_СМ
-from .умови import є, запис, намір, не, носії, певно, погода, сказала, усі
+from .матеріали import _ошатний_чи_робочий
+from .умови import є, є_пункт, запис, намір, не, носії, певно, погода, сказала, усі
 
 _ВІДКРИТИЙ_НИЗ = ("skirt", "skort", "shorts", "bike shorts")
 _ШТАНИ = ("jeans", "trousers", "joggers", "culottes")
@@ -105,6 +113,57 @@ def _ботильйони_під_спідницею(д, речі):
                for р in пари for край in подоли)
 
 
+def _назвав_колготки(д, _речі):
+    """K-MEN-72: колготки чоловік назвав сам — далі правила про них ті самі, що й для всіх."""
+    return any("tights" in (п["her_wish"].get("kind") or ()) for п in д.бажання)
+
+
+def _штани_до_костюма(річ):
+    """Штани з костюмної тканини чи зі стрілкою — самі чи в костюмі."""
+    return річ.слот in ("низ", "комплект") and any(
+        ч["kind"].є("trousers") is True and (є_пункт(ч.матеріали, "wool suiting", "smooth suiting", where=("outside",))
+                                             or є_пункт(ч.деталі, "pressed crease")) for ч in носії(річ))
+
+
+def _є_штани_до_костюма(_д, речі):
+    return any(map(_штани_до_костюма, речі))
+
+
+def _штанина_й_взуття(д, речі):
+    """K-MEN-05, 42, 48; пару до шортів (K-MEN-44) кажемо лише тоді, коли шорти сьогодні доречні."""
+    шорти = (погода("warm", "hot")(д, речі) and not _ошатний_чи_робочий(д, речі)
+             and any(р.слот == "низ" and певно(р, "kind", "shorts") for р in речі))
+    return ("His trousers just meet the shoe, one light break at most; straight legs over heavy boots, narrower over chelseas; "
+            f"chunky trainers only under loose jeans{'; low shoes with shorts' if шорти else ''}.")
+
+
+# K-MEN-12: ряд від найошатнішого; дербі — теж `oxfords` спільної таблиці, тож їх питаємо першими.
+_РЯД_ВЗУТТЯ = (("derbies",), ("oxfords",), ("monks",), ("loafers",), ("chelsea boots",), ("chukka boots",),
+               ("sneakers", "plimsolls"))
+# Вечірній код називає туфлі сам (K-MEN-10).
+_ВЕЧІРНІЙ_КОД = ("black_tie", "creative_black_tie", "white_tie")
+_ПРОСТЕ_ВЗУТТЯ = ("chukka boots", "sneakers", "plimsolls")
+
+
+def _є_що_вибрати_за_рядом(_д, речі):
+    """Дві пари різних щаблів або проста пара, яку є чим підняти; самі оксфорди слова не потребують."""
+    пари = [р for р in речі if р.слот == "взуття"]
+    щаблі = {next((види for види in _РЯД_ВЗУТТЯ if певно(р, "kind", *види)), None) for р in пари} - {None}
+    return len(щаблі) > 1 or any(певно(р, "kind", *_ПРОСТЕ_ВЗУТТЯ) for р in пари)
+
+
+def _масивні_кросівки(д, речі):
+    """K-MEN-48: кросівки на товстій підошві й класичні штани."""
+    return _є_штани_до_костюма(д, речі) and any(
+        р.слот == "взуття" and певно(р, "kind", "sneakers") and певно(р, "shoe.sole thickness", "thick") for р in речі)
+
+
+_КОЛГОТКИ = ("Additions: tights under a skirt, dress or shorts, sheer for light cloth, dense for wool, knit, leather, in "
+             "the shoe's tone to lengthen, the clothes' to calm; in frost dense, warm, also under trousers not warm by row.")
+_КРАЙ_БОТИЛЬЙОНА = "An ankle boot cuts a bare leg, but tights join the two: do not change the pair for that."
+_КРАЙ_НА_ГОЛІЙ = усі(_ботильйони_під_спідницею, не(_край_взуття(ноги.УМОВНИЙ)))
+
+
 СЛОВА = (
     Слово("K-SHO-12",
           "Toe shape is a quiet cue, not formality: a pointed toe carries the line on, a round or square one ends it and reads "
@@ -115,29 +174,44 @@ def _ботильйони_під_спідницею(д, речі):
           "She asked for a longer line and the pointed toe carries it on: give that as the reason for the shoes, not as a sign of "
           "dressiness.",
           усі(_довша_лінія, _гострий_носок), (ОПИС,)),
-    Слово("K-HOS-01",
-          "Additions: tights under a skirt, dress or shorts, sheer for light cloth, dense for wool, knit, leather, in "
-          "the shoe's tone to lengthen, the clothes' to calm; in frost dense, warm, also under trousers not warm by row.",
-          _ноги_в_холод, (СКЛАДАННЯ,)),
+    Слово("K-HOS-01", _КОЛГОТКИ, _ноги_в_холод, (СКЛАДАННЯ,), кому=ЖІНКА),
+    Слово("K-HOS-01", _КОЛГОТКИ, усі(_назвав_колготки, _ноги_в_холод), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     Слово("K-HOS-02",
           "Cropped trousers show the socks: in the tone of the trousers or shoes.",
-          _щиколотку_видно, (СКЛАДАННЯ,)),
-    Слово("K-HOS-02-FIX",
-          "An ankle boot cuts a bare leg, but tights join the two: do not change the pair for that.",
-          усі(_ботильйони_під_спідницею, не(_край_взуття(ноги.УМОВНИЙ))), (РЕМОНТ,)),
+          _щиколотку_видно, (СКЛАДАННЯ,), кому=ЖІНКА),
+    Слово("K-HOS-02-FIX", _КРАЙ_БОТИЛЬЙОНА, _КРАЙ_НА_ГОЛІЙ, (РЕМОНТ,), кому=ЖІНКА),
+    Слово("K-HOS-02-FIX", _КРАЙ_БОТИЛЬЙОНА, усі(_назвав_колготки, _КРАЙ_НА_ГОЛІЙ), (РЕМОНТ,), кому=ЧОЛОВІК),
+    # У мороз шкарпетки ще до складання каже K-WEA-07 (`погода`); літні, невидимі, модель знає сама.
+    Слово("K-MEN-61",
+          "Advise long dark socks in the trouser colour, not the shoe's: no shin when he sits.",
+          усі(погода("cold", "cool", "mild"), _ошатний_чи_робочий, _є_штани_до_костюма), (ОПИС,), кому=ЧОЛОВІК),
     # K-SHO-07 і K-SHO-08 на складеному: що поруч із краєм, склад не каже — умова; у тон — опора картці. Певний край
     # каже заява `величини.ноги`.
     Слово("K-SHO-08",
           "The top edge of these shoes cuts the longer leg line she wants unless the tights or skin beside it are close in "
           "tone: a condition to mention, not a reason to change the pair.",
-          _край_взуття(ноги.УМОВНИЙ), (РЕМОНТ, ОПИС)),
+          _край_взуття(ноги.УМОВНИЙ), (РЕМОНТ, ОПИС), кому=ЖІНКА),
+    Слово("K-SHO-08",
+          "The top edge of these shoes cuts the longer leg line he wants where the leg shows: hidden socks, or socks close in tone "
+          "to the shoes, soften it; do not change the pair for that.",
+          _край_взуття(ноги.УМОВНИЙ), (РЕМОНТ, ОПИС), кому=ЧОЛОВІК),
     Слово("K-SHO-08-TONE",
           "The shoe edge is close in tone to the leg beside it, so the longer line she wants runs on: a reason for the shoes.",
           _край_взуття(ноги.У_ТОН), (ОПИС,)),
     Слово("т10 §II.2",
           "Hem and shoes, one choice: a clean gap or meeting, no strip; well above the knee, flats or ankle boots; weighty "
           "shoes for heavy cloth, light for light.",
-          усі(є("взуття"), є(("низ", "сукня", "комплект"))), (СКЛАДАННЯ,)),
+          усі(є("взуття"), є(("низ", "сукня", "комплект"))), (СКЛАДАННЯ,), кому=ЖІНКА),
+    Слово("т10 §II.2", _штанина_й_взуття, усі(є("взуття"), є(("низ", "комплект"))), (СКЛАДАННЯ,), з_речей=True,
+          кому=ЧОЛОВІК),
+    Слово("K-MEN-12",
+          "His shoes, dressiest first: oxfords, derbies, monks, loafers, chelsea boots, chukka boots, sneakers; leather over "
+          "suede; no sneakers with a wool suit.",
+          усі(не(погода(*МОРОЗНІ_СМУГИ)), _ошатний_чи_робочий, не(сказала("письмовий_код", *_ВЕЧІРНІЙ_КОД)),
+              _є_що_вибрати_за_рядом), (СКЛАДАННЯ, РЕМОНТ), кому=ЧОЛОВІК),
+    Слово("K-MEN-48",
+          "Chunky trainers go with loose jeans, never with tailored trousers: there take shoes or slim plain leather trainers.",
+          _масивні_кросівки, (РЕМОНТ,), кому=ЧОЛОВІК),
     Слово("K-ACC-04",
           _край_сумки, усі(_важить_край_сумки, є("сумка", "bag.carried", "crossbody", "on shoulder")), (СКЛАДАННЯ,)),
     Слово("K-ACC-05",
@@ -179,8 +253,10 @@ def _халява_на_литці(д, річ):
 
 
 ПОЗНАЧКИ = (
-    Позначка("K-SHO-05", "shaft ends by widest calf", _халява_на_литці),
-    Позначка("K-SHO-16", "heel on a day long on her feet", _підбор_на_ногах),
+    Позначка("K-SHO-05", "shaft ends by widest calf", _халява_на_литці, кому=ЖІНКА),
+    Позначка("K-SHO-16", "heel on a day long on her feet", _підбор_на_ногах, кому=ЖІНКА),
+    # Помітний підбор, який носить чоловік, коштує йому того самого (K-MEN-72).
+    Позначка("K-SHO-16", "heel on a day long on his feet", _підбор_на_ногах, кому=ЧОЛОВІК),
     *(Позначка("K-ACC-05", f"{розмір} bag", _розмір(слово)) for слово, розмір in (
         ("tiny", "mini"), ("small", "small"), ("medium", "medium"), ("large", "large"))),
 )
