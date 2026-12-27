@@ -209,6 +209,7 @@ def лицьові_тканини(склад):
     "водостійкість": ("waterproof", "water_repellent", "not_protected"),
     "підошва": ("leather", "rubber", "polyurethane", "tpr", "eva", "tunit", "neolite", "polymer", "jute"),
     "повнота": ("narrow", "medium", "wide"),
+    "розмірність": ("small", "large", "true"),
 }
 _МАТЕРІАЛИ_ПАРИ = ("leather", "suede", "shearling", "fur", "fur_unnamed", "imitation_leather", "imitation_fur", "wool",
                    "cotton", "linen", "viscose", "polyester", "polyamide", "synthetic", "textile", "foam_or_rubber", "other")
@@ -233,6 +234,7 @@ class Крамниця:
     підошва: tuple = ()  # коди: крамниця може назвати кілька матеріалів
     пара: tuple = ()  # з чого верх, підкладка й устілка взуття: «lining leather»; `textile`, `synthetic` — без назви волокна
     повнота: tuple = ()  # коди: для якої стопи пара; крамниця може назвати дві
+    розмірність: str | None = None  # річ маломірить, великомірить чи йде розмір у розмір
     ден: float | None = None
     розміри: tuple = ()  # «S», 46, 37.5, «one size» — які є (`розміри_крамниці`); звіряє з її розміром `розміри.продає`
     розміри_нема: tuple = ()  # про які крамниця пише «нема»
@@ -240,7 +242,7 @@ class Крамниця:
     мірки: dict = field(default_factory=dict)  # назва → {"value": см чи [від, до], "unit": "cm", …}
 
     def __post_init__(self):
-        for поле in ("наповнювач", "підкладка", "водостійкість"):
+        for поле in ("наповнювач", "підкладка", "водостійкість", "розмірність"):
             if getattr(self, поле) is not None:
                 self._код(поле, getattr(self, поле))
         for поле in ("сезон", "підошва", "пара", "повнота", "склад", "не_волокна", "названо", "розміри", "розміри_нема",
