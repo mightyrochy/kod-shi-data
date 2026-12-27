@@ -23,6 +23,7 @@ import колір_річ as _КОЛІР
 import збирач_промптів as _ЗП
 import внутрішня_мова as _ВМ
 import слова_про_нього as _ВІН
+from ядро.місце_речі import ЙОГО_СЛОТИ
 from ядро.стать import ЖІНКА, ЧОЛОВІК, з_профілю as _стать
 
 ЗОВНІШНІ_ВХОДИ = {
@@ -46,7 +47,9 @@ def опис_речі(р, *, з_фото=False):
         о = {к: вид[к] for к in ("kind", "ends_at", "looks", "colors") if вид.get(к) and not (з_фото and к == "colors")}
     else:
         # слот без коду — «unknown», не українське слово (п.12)
-        о = {"slot": _ВМ.код("slot", р.get("слот")) or _ВМ.UNKNOWN, "name": р.get("назва") or _ВМ.UNKNOWN}
+        слот = р.get("слот")
+        о = {"slot": _ВМ.код("slot", слот) or ЙОГО_СЛОТИ.get(слот) or _ВМ.UNKNOWN,
+             "name": р.get("назва") or _ВМ.UNKNOWN}
         if р.get("деталі"):
             о["details"] = р["деталі"]
         if not з_фото and (колір := _КОЛІР.hex_кольору(р)):
