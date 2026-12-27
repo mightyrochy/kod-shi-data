@@ -1214,6 +1214,7 @@ def _опис_keep_by():
                                          "a boot or an ankle boot",
     "dense_tights_or_closed_pair": "the pair may stay: dense tights under it and less time standing outdoors, or a closed "
                                    "pair",
+    "less_time_outdoors_or_closed_pair": "the pair may stay for a short time outdoors; for a long way a closed pair",
     "waterproof_before_wet_day": "not in this weather untreated: waterproof it beforehand, three times with full "
                                  "drying in between",
     "shake_off_snow_then_dry_and_brush": "the item may stay: shake dry snow off before it melts, then dry it away from "
@@ -3991,6 +3992,8 @@ if _спільні:
                               "weather band code)",
     "open_shoe_in_cold": "by its record this pair leaves the toes or the heel open on a cold day (values: weather_band — "
                          "the day's weather band code)",
+    "open_shoe_in_cold_short_way": "by its record this pair leaves the toes or the heel open on a cold day, and socks do "
+                                   "not go with open sandals (values: weather_band — the day's weather band code)",
     "shoes_type_unknown": "the record does not say whether these shoes are a boot or an ankle boot, which a frost day "
                           "needs (values: weather_band — the day's weather band code)",
     "shoes_warmth_unknown": "the record does not say whether these shoes warm in this deep frost: neither insulation "

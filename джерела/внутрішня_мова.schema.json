@@ -7537,6 +7537,10 @@
           "description": "the pair may stay: dense tights under it and less time standing outdoors, or a closed pair"
          },
          {
+          "const": "less_time_outdoors_or_closed_pair",
+          "description": "the pair may stay for a short time outdoors; for a long way a closed pair"
+         },
+         {
           "const": "waterproof_before_wet_day",
           "description": "not in this weather untreated: waterproof it beforehand, three times with full drying in between"
          },
@@ -11707,6 +11711,10 @@
          {
           "const": "open_shoe_in_cold",
           "description": "by its record this pair leaves the toes or the heel open on a cold day (values: weather_band — the day's weather band code)"
+         },
+         {
+          "const": "open_shoe_in_cold_short_way",
+          "description": "by its record this pair leaves the toes or the heel open on a cold day, and socks do not go with open sandals (values: weather_band — the day's weather band code)"
          },
          {
           "const": "shoes_type_unknown",
