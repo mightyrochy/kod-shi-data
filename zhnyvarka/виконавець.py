@@ -720,8 +720,8 @@ class Виконавець:
                     речі = дані.get("products") if р["сімейство"] == "shopify" and isinstance(дані, dict) else дані
                     if not isinstance(речі, list) or any(not isinstance(p, dict) for p in речі):
                         raise ValueError("хибна структура сторінки JSON API")
-                    if р["сімейство"] == "woo" and ж.woo_рецепт(р["домен"]):
-                        await self._варіації(контекст, корінь, речі)
+                    if р["сімейство"] == "woo" and (зі_складом := ж.woo_з_варіаціями(речі, ж.woo_рецепт(р["домен"]))):
+                        await self._варіації(контекст, корінь, зі_складом)
                     збережена = сторінка(прохід.тека, n, {"речі": речі, "префікс": пр})
                     await asyncio.sleep(self.a.пауза)
                     break

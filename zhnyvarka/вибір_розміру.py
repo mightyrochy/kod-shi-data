@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlsplit
                     r"(?:\s+(?:взуття|одягу|білизни|обуви|одежды|белья))?(?:\s*\(?(?:eu|eur|ua|int)\)?)?\s*[:*]?\s*", re.I)
 КНОПКА_РОЗМІРУ = re.compile(r"(?:size|розмір|размер)\s+(\S.*)", re.I)          # `aria-label="size xs"`: підпис на самій кнопці
 ВАРІАНТ = ("option, button, a, label, li, input, [role=radio], [role=option], [class*=size-option], [class*=size__item], "
-           "[class*=size__tile], [class*=size-btn]")
+           "[class*=sizes-item], [class*=sizes__item], [class*=size__tile], [class*=size-btn]")
 # Чим крамниця дає вибрати в рядку таблиці «Розмір | …»: таблиця мірок має в клітинках лише текст.
 КЕРУВАННЯ = ("select, button, input[type=radio], input[type=checkbox], [role=radio], [role=option], [class*=swatch], "
              "[class*=variable-item], [class*=size-option], [class*=size__], [class*=size-btn]")
@@ -22,6 +22,7 @@ from urllib.parse import unquote, urlsplit
 ПІДПИС_ЧАСТИНИ = re.compile(r"(?:розмір|размер|size)\s.{2,40}", re.I)        # набір: «Розмір Топ LOUNGE» у вузлі `…sizes-title`
 КЛАС_ПІДПИСУ = re.compile(r"size[\w-]*(?:title|label|name|head)", re.I)
 КЛАС_РОЗМІРУ = re.compile(r"size|rozmir|razmer", re.I)
+АТРИБУТ_Є = ("y", "yes", "true", "1")          # значення `data-available` варіанта, який крамниця продає
 ФІЛЬТР = re.compile(r"filter|facet|woof|sidebar|widget|fltsect", re.I)
 # Клас-налаштування макета (`no-sidebar`, `reviews-position-tabs`), колонка самої картки (`product__sidebar`) чи обгортка
 # конструктора (`elementor-widget` на кожному блоці) — не назва панелі чи чужого блока: усередині лежить сам товар.
@@ -38,6 +39,12 @@ from urllib.parse import unquote, urlsplit
                     r"(?:\s*\([\w\s.,/–-]{1,14}\))?" % (ЛІТЕРИ, ЛІТЕРИ), re.I)
 ДЖИНСОВИЙ = re.compile(r"W\s?(\d{2})\s?[-/X×]?\s?L\s?(\d{2})")      # талія й довжина: один напис «W30L32»
 КРОКІВ_УГОРУ = 5
+# Крамниця зве розмір словом («Маленький», «Середній», «Великий») — це S, M, L; лише коли слово є всім написом варіанта.
+СЛОВО_РОЗМІРУ = tuple((re.compile(шаблон, re.I), літера) for шаблон, літера in (
+    (r"мал(?:еньк(?:ий|і|ие|ая|а)|ий|ый|і)", "S"), (r"(?:середн|средн)(?:ій|і|ий|ие|яя|я)", "M"),
+    (r"(?:велик(?:ий|і|а)|больш(?:ой|ие|ая))", "L")))
+# Кома між цифрою й п'ятіркою без пропуску — половина розміру («10,5»), а не межа переліку.
+МЕЖА_ПЕРЕЛІКУ = re.compile(r"[;|]|(?<!\d),|,(?!5(?!\d))")
 
 
 def _напис(вузол):
@@ -61,8 +68,19 @@ def _розмір(вузол):
     return _напис_розміру(напис)
 
 
+def _розмір_атрибута(вузол):
+    """Розмір порожнього вузла, який назвав рецепт: дані варіанта (`data-…size…="S"`) замість напису."""
+    if _напис(вузол):
+        return None
+    return next((р for а, з in вузол.attrs.items() if а.startswith("data-") and КЛАС_РОЗМІРУ.search(а)
+                 and (р := _напис_розміру(str(з).strip()))), None)
+
+
 def _напис_розміру(напис):
     """Напис → канонічний розмір або None."""
+    for слово, літера in СЛОВО_РОЗМІРУ:
+        if слово.fullmatch(напис):
+            return літера
     напис = напис.upper().replace("М", "M").replace("С", "S").replace("Х", "X") if len(напис) <= 9 else напис.upper()
     return ДЖИНСОВИЙ.sub(r"W\1L\2", напис) if РОЗМІР.fullmatch(напис) else None
 
@@ -161,14 +179,19 @@ def розміри_вибору(кор, товар_є=None, адреса=None, �
     """(усі розміри, розміри в наявності) вибору цього товару. Кілька виборів того самого товару (телефон і стіл) — один перелік.
 
     `названі` — варіанти, які селектор рецепта назвав вибором розміру без підпису. Коли частина з них — посилання, а
-    решта ні, тих, куди перейти не можна, нема.
+    решта ні, тих, куди перейти не можна, нема. Порожній вузол даних називає розмір атрибутом; `data-available`
+    варіанта, коли він є, і є відповіддю про наявність.
 
     `товар_є` — False, коли сторінка каже, що товару нема: тоді й обраний розмір, біля якого позначки не ставлять, — нема."""
     знайдено = {}
     посилання = any(в.name == "a" and в.get("href") for в in названі)
     for в in названі:
-        if р := _розмір(в):
-            знайдено[р] = знайдено.get(р, False) or _нема(в) or посилання and not (в.name == "a" and в.get("href"))
+        if р := _розмір(в) or _розмір_атрибута(в):
+            if в.has_attr("data-available"):    # крамниця каже прямо: `data-quantity="0"` поруч із «є» — не облік
+                нема = str(в["data-available"]).strip().lower() not in АТРИБУТ_Є or в.has_attr("disabled")
+            else:
+                нема = _нема(в) or посилання and not (в.name == "a" and в.get("href"))
+            знайдено[р] = знайдено.get(р, False) or нема
     for вузол, підпис in _підписи(кор) if not знайдено else ():
         if not _у_фільтрі(вузол):
             for розмір, нема in _вибір(вузол, підпис, кор).items():
@@ -188,6 +211,11 @@ def розміри_вибору(кор, товар_є=None, адреса=None, �
         хвіст = urlsplit(адреса).path.rstrip("/").lower()
         знайдено = {р: _нема(а) for а in кор.select("a[href]") if (р := _розмір(а)) and not _у_фільтрі(а)
                     and urlsplit(а["href"]).path.rstrip("/").lower() == f"{хвіст}-{р.lower()}"}
+    for р in [р for р, нема in знайдено.items() if not нема]:
+        # прихований `select` форми купівлі: склад варіанта, чиї кнопки цього не кажуть (кнопка обраного — без позначки)
+        склади = [str(о["data-stock"]).strip() for о in кор.select("option[data-stock]") if _напис_розміру(_напис(о)) == р]
+        if склади and all(с == "0" for с in склади):
+            знайдено[р] = True
     є = [] if товар_є is False else [р for р, нема in знайдено.items() if not нема]
     return list(знайдено), є
 
@@ -239,7 +267,10 @@ def розміри_характеристики(пари):
     «Розмір на моделі» й «Розмір сумки» — інші підписи, їх не беремо."""
     значення = next((зн for ключ, зн in пари if ПІДПИС.fullmatch(ключ)), "")
     частки = []
-    for ч in re.split(r"[,;|]", значення):
+    # «4,5,6» — перелік цілих по зростанню, а не 4,5 і 6
+    цілі = [int(х) for х in значення.split(",")] if re.fullmatch(r"\s*\d+(?:,\d+){2,}\s*", значення) else []
+    межа = "," if цілі and цілі == sorted(set(цілі)) else МЕЖА_ПЕРЕЛІКУ
+    for ч in re.split(межа, значення):
         ч = " ".join(ч.upper().split()).rstrip(" .")
         окремі = re.sub(r"\b([2-9]) (?=X{0,2}L\b)", r"\1", ч).split()      # «50 52 54», але «2 XL» — один розмір
         частки += окремі if not РОЗМІР.fullmatch(ч) and all(РОЗМІР.fullmatch(о) for о in окремі) else [ч]

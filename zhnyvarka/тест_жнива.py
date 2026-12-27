@@ -797,6 +797,79 @@ class ФормиЧоловічихКрамниць(unittest.TestCase):
         self.assertEqual(жниварка._вид_речі({"назва": "Резинка для волосся", "категорія": ""})[0], "резинка")
 
 
+class ПомилкиЧитача(unittest.TestCase):
+    """Помилки, знайдені доборами: половинні розміри й розміри словом, дані вибору поза блоком, нуль на складі,
+    чужа валюта під виглядом гривні, вибулий розмір Woo й крамниці, чий товар без блоку рецепта не читається."""
+
+    def test_половинний_розмір_і_розмір_словом(self):
+        кнопки = "<div><p>Розмір</p><div><button>Маленький</button><button>Середній</button><button>Великий</button></div></div>"
+        self.assertEqual(факти(кнопки)["розміри"], ["S", "M", "L"])
+        self.assertEqual(факти("<p>Розмір</p><ul><li>Великі вишивки</li></ul>")["розміри"], [], "слово в реченні — не розмір")
+        for значення, розміри in (("10-10,5", ["10-10,5"]), ("8,5 (середній)", ["8,5 (СЕРЕДНІЙ)"]), ("10,5", ["10,5"]),
+                                  ("9,5, 10, 10,5", ["9,5", "10", "10,5"]), ("4,5,6", ["4", "5", "6"]),
+                                  ("36,37,38", ["36", "37", "38"]), ("44, 46", ["44", "46"])):
+            with self.subTest(значення):
+                self.assertEqual(вибір_розміру.розміри_характеристики([["Розмір", значення]]), розміри)
+
+    def test_дані_варіантів_поза_блоком_товару(self):
+        """Порожні вузли даних поза блоком: розмір — атрибутом, наявність — `data-available`, а не `data-quantity="0"`."""
+        вузли = "".join(f'<div data-id="{і}" data-list-sizes="{р}" data-available="{є}" data-quantity="0"></div>'
+                        for і, (р, є) in enumerate((("S", "Y"), ("M", ""), ("L", "Y"))))
+        сторінка = f'<div class="p"><h1>Гольф</h1><button>Купити</button></div><div id="offers">{вузли}</div>'
+        ф = жниварка.факти_з_картки(сторінка, "https://x.ua/product/1", {"блок": ".p", "розміри": "#offers [data-list-sizes]"})
+        self.assertEqual((ф["розміри"], ф["розміри_в_наявності"]), (["S", "M", "L"], ["S", "L"]))
+        без = жниварка.факти_з_картки(сторінка, "https://x.ua/product/1", {"блок": ".p"})
+        self.assertEqual(без["розміри"], [], "поза блоком читається лише названий рецептом")
+
+    def test_обраний_розмір_і_нуль_на_складі(self):
+        """Обраний розмір — `span` поряд із посиланнями; його склад нуль і видно лише передзамовлення."""
+        def сторінка(склад, передзамовлення):
+            return факти('<div><div class="x__sizes-title">Розмір</div><div><span class="x__sizes-item"><span>S</span></span>'
+                         '<a class="x__sizes-item" href="/p_2"><span>M</span></a><a class="x__sizes-item" href="/p_3"><span>L</span></a>'
+                         f'</div></div><form><select name="variant" class="hidden"><option data-stock="{склад}">S</option></select>'
+                         f'<button class="fn_is_preorder {передзамовлення}" data-language="product_pre_order">Купити</button></form>')
+        ф = сторінка(0, "")
+        self.assertEqual((ф["розміри"], ф["розміри_в_наявності"], ф["наявність"]), (["S", "M", "L"], ["M", "L"], "під замовлення"))
+        ф = сторінка(3, "hidden")
+        self.assertEqual((ф["розміри_в_наявності"], ф["наявність"]), (["S", "M", "L"], "є"))
+        self.assertEqual(сторінка(3, "")["наявність"], "є", "кнопка передзамовлення без нуля на складі нічого не каже")
+
+    def test_чужа_валюта_під_виглядом_гривні(self):
+        дані = ('<script type="application/ld+json">{"@type": "Product", "name": "Кепка", "offers": '
+                '{"price": "74", "priceCurrency": "UAH"}}</script>')
+        for напис, валюта in (("<span>74 €</span>", "EUR"), ("<s>230 $</s> <span>$74</span>", "USD"), ("<span>74 грн</span>", "UAH"),
+                              ("<span>74 грн</span> <span>≈ 74 €</span>", "UAH"), ("<span>90 €</span>", "UAH"), ("", "UAH")):
+            with self.subTest(напис):
+                self.assertEqual(факти(дані + напис)["валюта"], валюта)
+
+    def test_woo_розмір_без_варіації_в_наявності(self):
+        """Без рецепта кольору розмір лишається варіацією: чи є він, каже вона, а не товар."""
+        товар = dict(id=1, type="variable", name="Джинси чорні", permalink="https://x.ua/product/j/", is_in_stock=True,
+                     prices=dict(price="199900", currency_code="UAH", currency_minor_unit=2),
+                     attributes=[dict(name="Розмір", terms=[dict(name=н, slug=с) for н, с in (("S/M", "s-m"), ("M/L", "m-l"))])],
+                     variations=[dict(id=і, attributes=[dict(name="Розмір", value=с)]) for і, с in ((11, "s-m"), (12, "m-l"))])
+        self.assertEqual(жниварка.woo_з_варіаціями([товар, dict(id=2, variations=[])]), [товар])
+        def є(**заміни):
+            ф = жниварка.факти_woo(dict(товар, **заміни), "https://x.ua/")[0]
+            return ф["розміри"], ф["розміри_в_наявності"]
+        варіації = [dict(ід=11, є=False), dict(ід=12, є=True)]
+        self.assertEqual(є(_варіації=варіації), (["S/M", "M/L"], ["M/L"]))
+        self.assertEqual(є(), (["S/M", "M/L"], ["S/M", "M/L"]), "варіації не дісталися — знаємо лише наявність товару")
+
+    def test_рядок_рецепта_дає_назву_й_розміри_з_блоку(self):
+        """k.ua, cher17 і theoriginals: без межі блоку товару читач не бачить ні назви, ні розмірів."""
+        вибір = "<p>Розмір</p><div><button>M</button><button>L</button></div>"
+        чуже = '<div class="related"><h2>Інші речі</h2><button>XXL</button></div>'
+        for домен, тіло in (
+                ("k.ua", f'<div class="product type-product"><h1>Джинси</h1>{вибір}{чуже}</div>'),
+                ("cher17.com", f'<section class="product-main"><h1>Джинси</h1>{вибір}</section>'),
+                ("theoriginals.com.ua", '<div class="product-info product-page"><h1>Джинси</h1><table class="specification">'
+                 '<tr><td>Стан</td><td>добрий</td></tr></table><ul><li>Розмір: M | L</li></ul></div>')):
+            with self.subTest(домен):
+                ф = жниварка.факти_з_картки(тіло, f"https://{домен}/product/1", жниварка.рецепт_селекторів(домен))
+                self.assertEqual((ф["назва"], ф["розміри"]), ("Джинси", ["M", "L"]))
+
+
 class КольориТовару(unittest.TestCase):
     """Колір, що продається окремо, — окрема річ зі своїм сталим ід і доказом, чий на ній кадр."""
 
