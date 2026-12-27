@@ -29,9 +29,9 @@ def _назва(рядки):
 
 class Назва(unittest.TestCase):
     def test_кожен_вид_і_кожне_місце_мають_шість_форм(self):
-        види = {в for перелік in питання_речі.ВИДИ.values() for в in перелік}
+        види = set(питання_речі.УСІ_СЛОВА["kind"]) - {"other"}
         self.assertEqual(set(назва_речі.ВИДИ), види)
-        self.assertEqual(set(назва_речі.МІСЦЯ), set(питання_речі.ВИДИ))
+        self.assertEqual(set(назва_речі.МІСЦЯ), set(питання_речі.УСІ_СЛОВА["place"]))
         for слово, (рід, *форми) in {**назва_речі.ВИДИ, **назва_речі.МІСЦЯ}.items():
             self.assertIn(рід, ("ч", "ж", "с", "мн"), слово)
             self.assertEqual((len(форми), all(форми)), (6, True), слово)
