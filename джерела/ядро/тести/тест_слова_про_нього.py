@@ -9,11 +9,13 @@ from unittest.mock import patch
 import слова_про_нього as про_нього
 import ядро
 from ядро import протокол, слова_правил
+from ядро.місце_речі import ЙОГО_СЛОТИ, НОВІ_СЛОТИ
 from ядро.тести import обвязка
 from ядро.тести.тест_н2 import _складений_каталог
 from ядро.тести.тест_н3 import _складач
 
 _ЖІНОЧЕ = re.compile(r"(?<![A-Za-z_])(?:she|hers?|herself|wom[ae]n)(?![A-Za-z_])", re.IGNORECASE)
+_ЙОГО_МІСЦЯ = {НОВІ_СЛОТИ[с] for с in ЙОГО_СЛОТИ}
 _КОД = re.compile(r"(?<![A-Za-z0-9_])[a-z0-9]*(?:_[a-z0-9]+)+(?![A-Za-z0-9_])")
 # Де слова людини, моделі чи крамниці: там «she» лишається, бо може бути про іншу людину.
 _ДАНІ = {"text", "record", "name", "description", "her_day_in_words", "his_day_in_words", "previous_answer", "words", "quote"}
@@ -132,20 +134,27 @@ class Слова(TestCase):
         self.assertEqual(непевні, set())
 
 
-def _без_шкали(запити):
-    """Запити без того, що чоловікові своє за змістом, а не займенником, — шкали розмірів: її систем у формі відповіді розмови
-    і правил читання розміру. Їх звіряє `тест_чоловічі_розміри`."""
+def без_свого(запити):
+    """Запити без того, що чоловікові своє за змістом, а не займенником: шкали розмірів (її систем у формі відповіді розмови
+    й правил читання розміру) та місць образу й видів доповнень. Їх звіряють `тест_чоловічі_розміри` і
+    `тест_місця_чоловіка`."""
     вихід = json.loads(json.dumps(list(запити)))
     for вид, модель in вихід:
-        if вид not in ("розмова", "розмір"):
+        if вид not in ("розмова", "розмір", "складання", "ремонт"):
             continue
         з, = модель["messages"]
         тіло = json.loads(з["content"])
         if вид == "розмір":
             del тіло["task"]["rules"]
-        else:
+        elif вид == "розмова":
             for договір in (модель["response_format"]["json_schema"]["schema"], тіло["task"]["answer_schema"]):
                 del договір["$defs"]["size"]["properties"]["in"]["enum"]
+        else:
+            тіло["kinds_missing"] = [м for м in тіло["kinds_missing"] if м not in _ЙОГО_МІСЦЯ]
+        if вид == "складання":
+            del тіло["addition_kinds"]
+            for договір in (модель["response_format"]["json_schema"]["schema"], тіло["answer_schema"]):
+                del договір["properties"]["outfits"]["items"]["properties"]["additions"]["items"]["properties"]["kind"]["enum"]
         з["content"] = json.dumps(тіло)
     return вихід
 
@@ -177,8 +186,8 @@ class Запити(TestCase):
                 # Різне за позначкою `кому` каже `тест_стать`; тут — що спільне про нього те саме.
                 with patch.multiple(слова_правил, **{назва: tuple(с for с in getattr(слова_правил, назва) if с.кому is None)
                                                      for назва in ("СЛОВА", "ПОЗНАЧКИ")}):
-                    self.assertEqual(_без_шкали(запити("man")),
-                                     _без_шкали((в, про_нього.запит(в, м)) for в, м in запити(None)))
+                    self.assertEqual(без_свого(запити("man")),
+                                     без_свого((в, про_нього.запит(в, м)) for в, м in запити(None)))
                 for вид, модель in чоловічі:
                     тіла = [json.loads(п["content"]) for п in модель["messages"]] + [модель.get("response_format")]
                     вказівки = (т.replace(про_нього.ВІН["en"], "") for т in _указівки(тіла))   # там і про саму стилістку
