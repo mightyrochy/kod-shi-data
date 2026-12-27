@@ -10,7 +10,7 @@ from functools import cached_property
 from hashlib import blake2s
 import json
 
-from . import питання_речі, умови_речі
+from . import умови_речі
 from .місце_речі import ДОБІР, СЛОТИ, слоти_місць
 from .поняття import НЕВІДОМО, Факт
 from .правила_речі.реєстри import ЯСНО, реєстри_запису, чужі
@@ -153,7 +153,7 @@ def названі_кольори(бажання):
 def місця_таблиці(запис):
     """Місця таблиці речі, про які каже прохання: за видом, а вида нема — названі нею."""
     види = set(запис.get("kind", ()))
-    return tuple(м for м, свої in питання_речі.ВИДИ.items() if види & set(свої)) if види else tuple(запис.get("place", ()))
+    return tuple(м for м, свої in умови_речі.види_місць(запис).items() if види & set(свої)) if види else tuple(запис.get("place", ()))
 
 
 def місця(запис):
