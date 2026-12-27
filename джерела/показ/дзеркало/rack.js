@@ -35,7 +35,7 @@
     const left=(p.unsaid||[]).filter(k=>!said[k]);
     if(left.length)p.unsaid=left;else delete p.unsaid;
   }
-  function setKind(kind){return {slot:kind||'other',slotLabel:catalogOptions[kind]||''};}
+  function setKind(kind){return {slot:kind||'other',slotLabel:заСтаттюП(catalogOptions[kind]||'')};}
   function nameFromRecord(d,p,name,place){
     const unsaid=p.unsaid||[],said={};
     if(unsaid.includes('name')&&name)said.name=name.charAt(0).toUpperCase()+name.slice(1);
@@ -515,12 +515,12 @@
   for(const kind of ['input','change'])document.addEventListener(kind,ev=>{const f=ev.target;if(f.closest?.('#rack-own-form,#rack-shop-form,#rack-edit-form,#rack-save-form'))f.setCustomValidity?.('');},true);
   function nameFields(p={}){
     return '<label>Назва<input name="name" maxlength="110" autocomplete="off" value="'+e(p.name||'')+'"'+(p.name?' required':'')+'></label><label>Вид речі<select name="slot">'+(p.slot?'':'<option value="">Визначить стилістка</option>')+
-      Object.entries(catalogOptions).map(([k,n])=>'<option value="'+k+'"'+(p.slot===k?' selected':'')+'>'+n+'</option>').join('')+'</select></label>';
+      Object.entries(catalogOptions).map(([k,n])=>'<option value="'+k+'"'+(p.slot===k?' selected':'')+'>'+заСтаттюП(n)+'</option>').join('')+'</select></label>';
   }
   function ownForm(){
     R.dialog('Своя річ','<form id="rack-own-form"><label>Фото<span class="rack-file">Обрати фото</span><input class="лише-читач" type="file" name="image" accept="image/*"></label><small>Досить фото: стилістка побачить його, опише річ і назве. Потім назву й вид можна змінити.</small>'+
       '<div class="rack-sampler" hidden><canvas aria-label="Вибрати відтінок на фото"></canvas></div>'+
-      '<details class="розкривач rack-own-words"><summary>Назвати самій</summary>'+nameFields()+'<div class="rack-fields"><label>Барва<input name="hue" maxlength="45"></label><label>Відтінок<input type="color" name="swatch" value="#796e60"><input type="hidden" name="color" value=""></label></div><small>Відтінок можна взяти дотиком до фото.</small></details>'+
+      '<details class="розкривач rack-own-words"><summary>'+заСтаттюП('Назвати самій')+'</summary>'+nameFields()+'<div class="rack-fields"><label>Барва<input name="hue" maxlength="45"></label><label>Відтінок<input type="color" name="swatch" value="#796e60"><input type="hidden" name="color" value=""></label></div><small>Відтінок можна взяти дотиком до фото.</small></details>'+
       '<button class="studio-primary" type="submit">Додати</button></form>');
   }
   function shopForm(side){
@@ -884,7 +884,7 @@
       const ctx=scope(),d=cache.get(ctx.profile),pos=d&&position(d,value);
       if(pos?.source!=='closet')return false;
       const p=pos.piece,wear=wearOf(p.slot),tick=(name,key,label,on)=>'<label><input type="checkbox" name="'+name+'" value="'+key+'"'+(on?' checked':'')+'>'+label+'</label>';
-      R.dialog('Посадка й стан','<form id="rack-state-form"><p>'+e(p.name)+'</p><div class="rack-which">'+tick('fit','no','Не сидить на мені',p.fit==='no')+'</div><small>Стилістка не пропонуватиме цю річ. Додати її до образу сама зможеш.</small>'+
+      R.dialog('Посадка й стан','<form id="rack-state-form"><p>'+e(p.name)+'</p><div class="rack-which">'+tick('fit','no','Не сидить на мені',p.fit==='no')+'</div><small>Стилістка не пропонуватиме цю річ.'+заСтаттюП(' Додати її до образу сама зможеш.')+'</small>'+
         (wear.length?'<div role="group" aria-label="Сліди носіння"><p>Сліди носіння</p><div class="rack-which">'+wear.map(k=>tick('wear',k,WEAR[k],p.wear?.includes(k))).join('')+'</div></div>':'')+
         '<button class="studio-primary" type="submit">Зберегти</button></form>');
       stateTargets.set($('rack-state-form'),{ctx,d,index:pos.index,use:picker});
