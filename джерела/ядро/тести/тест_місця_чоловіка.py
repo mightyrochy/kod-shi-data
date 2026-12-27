@@ -91,7 +91,7 @@ class Місця(TestCase):
                          dict.fromkeys(("краватка", "жилет", "хустка", "запонки", "затискач"), "day_does_not_call_for_it"))
 
     def test_його_слово_відкриває_лише_назване_місце(self):
-        for умови, місце in (({"kind": ["necktie"]}, "краватка_метелик"), ({"place": ["waistcoat"]}, "костюмний_жилет")):
+        for умови, місце in (({"kind": ["necktie"], "place": ["neckwear"]}, "краватка_метелик"), ({"place": ["waistcoat"]}, "костюмний_жилет")):
             день = _день(умови, подія="everyday")
             self.assertEqual(_місця(день), {місце})
             self.assertEqual(_пул(ЧОЛОВІК, день).вимоги[-1][0]["kind"], ЙОГО_СЛОТИ[місце])
