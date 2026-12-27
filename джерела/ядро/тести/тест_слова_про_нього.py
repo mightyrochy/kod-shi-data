@@ -154,7 +154,7 @@ def без_свого(запити):
             del тіло["task"]["rules"]
         elif вид == "розмова":
             for договір in (модель["response_format"]["json_schema"]["schema"], тіло["task"]["answer_schema"]):
-                del договір["$defs"]["size"]["properties"]["in"]["enum"], договір["$defs"]["item_record"]
+                del договір["$defs"]["size"], договір["$defs"]["item_record"]
         else:
             тіло["kinds_missing"] = [м for м in тіло["kinds_missing"] if м not in _ЙОГО_МІСЦЯ]
         if вид == "складання":
