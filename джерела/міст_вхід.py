@@ -67,7 +67,10 @@ _КК_ПЕРЕЛІК = {п: "|".join(_КК.ПЕРЕЛІКИ[п]) for п in _КК
 # Де на портреті шукати волосся: у голеного чи лисого чоловіка його колір біля обличчя несе борода.
 _ВОЛОССЯ_ПОРТРЕТА = {ЖІНКА: "Hair: the main mass near the face.",
                      ЧОЛОВІК: "Hair: the main mass near the face; on a shaved or bald head it is the beard, and with no "
-                              "beard either the hair fields are null (hidden)."}
+                              f"beard either there is no hair: the hair fields are null, reason {_КК.НЕМА_ВОЛОССЯ} "
+                              "(hidden is for hair that is there but covered)."}
+# Причину «волосся нема» бачить лише запит про чоловіка: у жіночому вона нічого не пояснює.
+_ПРИЧИНИ_ПОРТРЕТА = {ЖІНКА: _КК.ПРИЧИНИ, ЧОЛОВІК: (*_КК.ПРИЧИНИ, _КК.НЕМА_ВОЛОССЯ)}
 ЧИТАННЯ_ПОРТРЕТА = _ЗП.Оголошення(
     задача="колір_портрета",
     роль="You read a woman's visible colouring from her portrait photo.",
@@ -97,7 +100,7 @@ _ВОЛОССЯ_ПОРТРЕТА = {ЖІНКА: "Hair: the main mass near the fa
             "hair_depth": _КК_ПЕРЕЛІК["hair_depth"], "hair_tone": _КК_ПЕРЕЛІК["hair_tone"],
             "hair_grey": _КК_ПЕРЕЛІК["hair_grey"], "eye_family": "|".join(_ОЗ.КОДИ_ОЧЕЙ),
             "eye_depth": _КК_ПЕРЕЛІК["eye_depth"], "clarity": _КК_ПЕРЕЛІК["clarity"],
-            "unknown": {"<field>": "|".join(_КК.ПРИЧИНИ)}},
+            "unknown": {"<field>": "|".join(_ПРИЧИНИ_ПОРТРЕТА[ЖІНКА])}},
     поля_виходу={
         "photo": "usable / portrait_black_white (no colour in the photo) / portrait_heavy_filter (a filter replaced "
                  "the true colours) / portrait_face_small (too few pixels to make out any colour of her) / "
@@ -134,7 +137,8 @@ def промпт_кольору(стать=ЖІНКА):
     """Промпт зчитування її кольорів із портрета — рядок JSON збирача. Сталий: даних, крім
     самого фото (його показ чіпляє картинкою), у виклику нема."""
     о = _dc.replace(ЧИТАННЯ_ПОРТРЕТА, правила=tuple(
-        п.replace(_ВОЛОССЯ_ПОРТРЕТА[ЖІНКА], _ВОЛОССЯ_ПОРТРЕТА[стать]) for п in ЧИТАННЯ_ПОРТРЕТА.правила))
+        п.replace(_ВОЛОССЯ_ПОРТРЕТА[ЖІНКА], _ВОЛОССЯ_ПОРТРЕТА[стать]) for п in ЧИТАННЯ_ПОРТРЕТА.правила),
+        скелет={**ЧИТАННЯ_ПОРТРЕТА.скелет, "unknown": {"<field>": "|".join(_ПРИЧИНИ_ПОРТРЕТА[стать])}})
     запит = _ЗП.зібрати(о, {"photo_of_her": True})
     return _json.dumps(_ВІН.тіло(запит) if стать == ЧОЛОВІК else запит, ensure_ascii=False)
 

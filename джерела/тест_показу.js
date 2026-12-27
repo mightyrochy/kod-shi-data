@@ -7272,7 +7272,25 @@ async function звіритиРедакціюВидалення(){
       await w.eval("виправитиКолоритП('hair_depth', 'deep')");
       тест("волосся вибрала сама — кольори готові", w.eval("кольориЄП()") && w.eval("КОЛІР.колорит.слово.join()") === "hair_depth",
         w.eval("JSON.stringify(КОЛІР.колорит)"));
-      w.eval("КОЛІР = " + було);
+      /* 7493: голова й обличчя без волосся — відповідь, а не брак; вибір бачить чоловік */
+      const вибір = поле => d.querySelector(`#кол-колорит [data-поле=${поле}]`), є = () => !!вибір("hair_depth").querySelector("[value=none]");
+      const жінці = є();
+      w.eval("ДАНІ_ПРОФІЛЮ_П.sex = 'man'; показатиПрофіль()");
+      const чоловікові = є();
+      const лисий = await прочитати({hair_depth: null, hair_tone: null, hair_grey: null,
+        unknown: {hair_depth: "none", hair_tone: "none", hair_grey: "none"}}, /прочитала колорит/);
+      тест("7493: лисого без бороди прочитано з фото: кольори готові, про волосся не питаємо",
+        !жінці && чоловікові && лисий === 1 && w.eval("кольориЄП()") && !/Не видно/.test($("кол-стан").textContent)
+        && вибір("hair_depth").value === "none" && вибір("hair_depth").nextElementSibling.textContent === "оцінка моделі"
+        && вибір("hair_tone").closest(".кол-ознака").hidden, [жінці, чоловікові, лисий, $("кол-стан").textContent, вибір("hair_depth").value]);
+      await w.eval("виправитиКолоритП('hair_depth', 'deep')");
+      const знов = w.eval("JSON.stringify([КОЛІР.колорит.слово, КОЛІР.колорит.невідомо, !!КОЛІР.волосся])");
+      await w.eval("виправитиКолоритП('hair_depth', 'none')");
+      тест("7493: «волосся нема» вибрав сам — готово без волосся; назвав глибину — тон і сивину питаємо знов",
+        знов === '[["hair_depth"],{},true]' && w.eval("кольориЄП()") && !w.eval("КОЛІР.волосся")
+        && w.eval("КОЛІР.колорит.слово.join()") === "hair_depth,hair_tone,hair_grey"
+        && вибір("hair_depth").nextElementSibling.textContent === "твоє слово", [знов, w.eval("JSON.stringify(КОЛІР.колорит)")]);
+      w.eval("ДАНІ_ПРОФІЛЮ_П.sex = null; КОЛІР = " + було + "; показатиПрофіль()");
     }
     w.модельП = async () => '{"photo": "portrait_face_small", "skin": [], "hair": [], "eyes": null}';
     w.повідомленнямП = async () => ({тексти: {}, записи: []});
