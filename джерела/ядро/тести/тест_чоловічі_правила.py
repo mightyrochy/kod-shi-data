@@ -494,6 +494,8 @@ class Осі(TestCase):
         пальто = "place outer layer | kind coat | hem knee | closure front single-breasted | warms well"
         сорочка = "place top | kind shirt | sleeve wrist | warms slightly | neckline shape shirt collar"
         жакет = "place outer layer | kind blazer | hem widest hips | closure front single-breasted | warms slightly / moderately"
+        світшот = "place top | kind sweatshirt | sleeve wrist | warms moderately / well"
+        футболка = "place top | kind t-shirt | sleeve mid-upper arm | warms slightly"
         лофери = "place shoes | kind loafers | shoe top ends at foot | toes closed | warms moderately"
         тепла_пора, демісезон = ("spring_autumn", "summer"), ("spring_autumn",)
         пара, верхня, не_на_пору = "pair_sold_for_warmer_season", "outerwear_sold_for_warmer_season", "season_off_temperature"
@@ -505,6 +507,8 @@ class Осі(TestCase):
                 (пальто, "frost", демісезон, ((ТАК, верхня), не_на_пору)), (пальто, "frost", ("all_season",), ((ТАК, None), None)),
                 # сорочку демісезонною носять і в мороз — під светром; лише літню — ні
                 (сорочка, "frost", демісезон, ((ТАК, None), None)), (сорочка, "frost", ("summer",), ((ТАК, None), не_на_пору)),
+                (світшот, "frost", демісезон, ((ТАК, None), None)), (футболка, "frost", ("summer",), ((ТАК, None), не_на_пору)),
+                (жакет, "cold", ("summer",), ((ТАК, None), не_на_пору)),
                 # жакет — під пальтом; під лофери товстої шкарпетки не вдягти, тож поради нема
                 (жакет, "cold", тепла_пора, ((ТАК, None), None)), (лофери, "cold", тепла_пора, ((ТАК, None), не_на_пору))):
             with self.subTest(рядки=рядки[:40], смуга=смуга, сезон=сезон):
