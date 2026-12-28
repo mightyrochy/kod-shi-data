@@ -3,7 +3,7 @@ import unittest
 from types import SimpleNamespace
 
 from обхвати_крамниці import обхвати
-from сітки_крамниць import _СІТКИ, сітка
+from сітки_крамниць import паспорти, сітка
 from читання_запису import зі_збереженого
 from ядро import запит, зміна_образу, покупка, пошук_покупки, примірка, пул, під_день, ситуація
 from ядро.знання import профіль_суду
@@ -120,7 +120,7 @@ class ОбхватиКрамниці(unittest.TestCase):
         self.assertEqual({рядок[5:] for рядок in з(розміри="S, 5XL")}, {("S",)})      # 5XL у сітці нема — лишається самим розміром
         for нема in (з(), з(розміри="5XL"), з("взуття", "alot.com.ua", розміри="38"), з(магазин="feelyou.com.ua", розміри="42")):
             self.assertEqual(нема, ())
-        for крамниця in _СІТКИ:
+        for крамниця in (к for (к, стать), рядки in паспорти().items() if стать == "жіноче" and any(р.що in ("тіло", "єдина") for р in рядки)):
             self.assertEqual([од for _, од in сітка({"параметри": {"магазин": крамниця}}, "сукня")["columns"]], ["size", "cm", "cm", "cm"])
 
     def test_запис_зберігає_обхвати(self):
