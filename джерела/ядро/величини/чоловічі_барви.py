@@ -62,7 +62,8 @@ def _без_шару(д, поза_каталогом, вигляд):
         return
     верх, низ = місця["верх"][0], місця["низ"][0]
     свій = запис(верх.річ)
-    бідний = (свій["collar.type"].є("none") and свій["surface"].є("smooth") and інтерес_речі(верх.річ) == "ні"
+    # K-MEN-40 — про футболку: светр і світшот із джинсами вже повний образ (K-MEN-41, K-MEN-47).
+    бідний = (свій["kind"].є("t-shirt", "long-sleeve tee", "tank top") is True and свій["collar.type"].є("none") and свій["surface"].є("smooth") and інтерес_речі(верх.річ) == "ні"
               and not any(р["what"].є("melange") is not True for р in свій.рисунки))
     if бідний and not ("minimalism" in названі_стилі(д) or прочитати(д.ситуація).тихо or одяг_заняття(д.ситуація)):
         yield БЕЗ_ШАРУ, {}, tuple(dict.fromkeys((верх.ід, низ.ід)))
