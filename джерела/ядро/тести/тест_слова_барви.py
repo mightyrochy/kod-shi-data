@@ -15,6 +15,7 @@ from ядро.її_барви import (вирок_вікон, вирок_точк
                            світлота_проти_шкіри)
 from ядро.поняття import Етап, Факт  # noqa: E402
 from ядро.слова_правил import барви, умови  # noqa: E402
+from ядро.стать import ЧОЛОВІК  # noqa: E402
 from ядро.тести.записи_проб import барва, місце_слота, рядок_барви, річ_запису  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
 from ядро.тести.тест_взята_палітра import СЛОВА, взяла, день as з_портретом  # noqa: E402
@@ -481,6 +482,46 @@ class СловаБарв(unittest.TestCase):
         self.assertNotIn("R-CHEV-11", _коди(_день(), _записана("верх", "grayish_blue")))
         for код in ("vivid_red", "black"):
             self.assertNotIn("R-CHEV-11", _коди(_день(), _записана("верх", код, чия="моя")), код)
+
+
+class СловаЧоловіка(unittest.TestCase):
+    """K-MEN-15 (#7493): контраст і очі чоловікові — натяк, а не провідна думка."""
+
+    def _слова(self, риси, *речі, вид="складання", **поля):
+        день = replace(_день(риси=риси, **поля), стать=ЧОЛОВІК)
+        return {п["id"]: п["rule"] for п in слова_правил.для(вид, день, речі)}, день
+
+    def test_контраст_натяком(self):
+        for риси, що in ((КОНТРАСТНЕ, "white shirt"), (СВІТЛЕ, "light-blue shirt")):
+            слова, _ = self._слова(риси, _річ("верх", "white"))
+            self.assertIn(що, слова["K-CON-01"])
+            self.assertIn("only a hint", слова["K-CON-01"])
+
+    def test_вечірній_код_сам_каже_чорне_й_біле(self):
+        слова, _ = self._слова(СВІТЛЕ, _річ("верх", "white"), письмовий_код="black_tie")
+        self.assertNotIn("K-CON-01", слова)
+        self.assertIn("K-CON-01", self._слова(СВІТЛЕ, _річ("верх", "white"), письмовий_код="cocktail")[0])
+
+    def test_на_прощанні_біла_сорочка(self):
+        """K-OCC-01 просить білу сорочку й темну краватку: блакитної чи відкритого коміра поруч не радять."""
+        for вид, код in (("складання", "K-CON-01"), ("ремонт", "K-CON-01.repair")):
+            self.assertNotIn(код, self._слова(СВІТЛЕ, _річ("верх", "white"), вид=вид, подія="mourning")[0])
+            self.assertIn(код, self._слова(СВІТЛЕ, _річ("верх", "white"), вид=вид, подія="work")[0])
+        слово = self._слова(СВІТЛЕ, _річ("верх", "black"), подія="mourning")[0]["K-PAL-08"]
+        self.assertIn("white shirt", слово)
+        self.assertNotIn("neckline", слово)
+
+    def test_очі_не_провідні(self):
+        """R-COL-17: позначка річ називає так само, а слово рівняє очі з волоссям і шкірою."""
+        жінка = під_день.день(з_портретом(профіль(СВІТЛА)))
+        чоловік = replace(жінка, стать=ЧОЛОВІК)
+        for річ_, як in ((_річ("верх", "pale_blue"), "leans with"), (_річ("верх", "deep_red"), "leans away from")):
+            self.assertIn(f"{як} his eyes", слова_правил.позначки(чоловік, річ_))
+            self.assertFalse([т for т in слова_правил.позначки(чоловік, річ_) if "her eyes" in т])
+            self.assertFalse([т for т in слова_правил.позначки(жінка, річ_) if "his eyes" in т])
+            слово = _слово(чоловік, "R-COL-17", річ_)
+            self.assertIn("count alike", слово)
+            self.assertIn(f'"{як} his eyes"', слово)
 
 
 if __name__ == "__main__":

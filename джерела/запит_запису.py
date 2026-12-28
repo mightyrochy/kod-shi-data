@@ -4,8 +4,12 @@
 вона йде першою, і кеш моделі читає її вдесятеро дешевше, ніж бере наново. Свою — слова крамниці чи жінки й фото —
 після неї. Повторний запит починається тією самою сталою частиною.
 
+Для чоловічої речі стала частина своя (`Річ.стать`): до спільних розділів — чоловічі, і його таблиця питань. Речі одного
+запиту — одній людині.
+
 Запис зберігають як `{"редакція", "рядки", "доповнення"}` — слова моделі дослівно; річ із нього складає
-`читання_запису.зі_збереженого`, а речі товару з кількома кольорами — `читання_товару.за_кольорами`.
+`читання_запису.зі_збереженого`, а речі товару з кількома кольорами — `читання_товару.за_кольорами`. Річ гардероба має ще
+`просить`: якого фото чи слова бракує моделі, її словами до людини; усе видно — поля нема.
 """
 import hashlib
 import json
@@ -17,10 +21,16 @@ from читання_запису import зі_збереженого, розді�
 from читання_товару import за_кольорами
 from ядро import питання_речі as таблиця
 from ядро.річ_таблиці import ДВІ_ВІДПОВІДІ, НЕ_ПРОЧИТАНО, ПРОПУЩЕНО
+from ядро.стать import ЖІНКА, ЧОЛОВІК
 
-_ФАЙЛ_ПРАВИЛ = Path(__file__).parent / "ядро/дані/правила_запису.json"
-ЗОВНІШНІ_ВХОДИ = {"вступ": "`ядро/дані/правила_запису.json`: слова перед розділами корпусу"}
-_ПРАВИЛА = json.loads(_ФАЙЛ_ПРАВИЛ.read_text(encoding="utf-8"))
+ЗОВНІШНІ_ВХОДИ = {"вступ": "`ядро/дані/правила_запису.json`: слова перед розділами корпусу",
+                  "без": "`ядро/дані/правила_запису_чоловік.json`: спільні розділи, яких у запиті про чоловічу річ нема"}
+ФАЙЛИ_ПРАВИЛ = {ЖІНКА: "правила_запису.json", ЧОЛОВІК: "правила_запису_чоловік.json"}
+_ПРАВИЛА = {стать: json.loads((Path(__file__).parent / "ядро/дані" / файл).read_text(encoding="utf-8"))
+            for стать, файл in ФАЙЛИ_ПРАВИЛ.items()}
+# Чия річ і хто про неї питає — словами запиту.
+ЛЮДИНА = {ЖІНКА: {"person": "woman", "they": "she", "their": "her", "them": "her", "themself": "herself"},
+          ЧОЛОВІК: {"person": "man", "they": "he", "their": "his", "them": "him", "themself": "himself"}}
 _РОЗДІЛИТИ = "\n\n"
 ЩЕ_РАЗ = ("You have already recorded these items. Look at the photos once more and write only what is missing: the line `=` with "
            "the number, then just these questions, each answered with the exact word from its list. No — \"none\", cannot be "
@@ -29,22 +39,45 @@ _РОЗДІЛИТИ = "\n\n"
            "word. A photo stands in the wrong place — write in full the `photos` lines of every colour where it should and "
            "should not be, and the line `other photos`. Do not repeat the rest.")
 
-_ЇЇ_РІЧ = ("This item is from the woman's own wardrobe: there are no shop's words, she named it herself. If her photos do not "
-           "show it, say so in the `photos show` line, then write what her words say about the item or directly imply.")
+_ЇЇ_РІЧ = (
+    "This item is from the {person}'s own wardrobe: there are no shop's words, {they} named it {themself}; what {they} says"
+    " about it is true. If {their} photos do not show it, say so in the `photos show` line, then write what {their} words "
+    "say about the item or directly imply.")
 _ЇЇ_РІЧ_БЕЗ_НАЗВИ = (
-    "This item is from the woman's own wardrobe: there are no shop's words, and she gave it no name. It is the thing the "
-    "photo was taken for. If she is wearing a whole outfit, it is the garment that takes up most of the photo; record only "
+    "This item is from the {person}'s own wardrobe: there are no shop's words, and {they} gave it no name. It is the thing the "
+    "photo was taken for. If {they} is wearing a whole outfit, it is the garment that takes up most of the photo; record only "
     "that one. If the photo shows no thing to wear, say so in the `photos show` line.")
+# Світло міняє колір, а складене, обрізане й розмите ховає річ: модель спершу каже, яке фото, тоді — яка річ.
+_ДОМАШНЄ_ФОТО = (
+    "The photos are taken by hand, not by a shop's photographer: light changes colours, and the way the item lies hides a "
+    "part of it. So right after `photos show`, before everything else, comes one more line, not about the item itself: "
+    "`photo:` and up to thirty words. The light: daylight, a warm lamp or a dim room, and what tells it — a wall, bed "
+    "linen, a label, white thread; everything in the photo yellowish or brownish means a lamp, even when nothing white is "
+    "there. How the item lies: whole, folded, turned under, cut off by the edge, covered, blurred, — and which part is not "
+    "seen. The lower edge may be a fold, not the hem: a dress folded in half looks like a blouse, trousers like a skirt.\n"
+    "Then answer by that line. The colour — the one the item has by a window in daylight: a lamp turns white into cream and"
+    " grey into beige or brown, a dim room makes every colour darker and duller; unsure — both neighbouring words in the "
+    "same `c` line. The part not seen — \"?\" to every question about it; the part seen fits two kinds — both.")
+# Просить модель раз, за першим фото: на друге відповідає вже записом.
+_ПРОХАННЯ = (
+    "The last line of the item, after `more`, is `ask:` — one short request to {them} in Ukrainian, addressing {them} as "
+    "«ти», without gendered forms for {them} or yourself: what to show in one more photo and how, or what to tell in a word. Ask when this photo "
+    "could make you dress {them} wrongly: \"?\" or two kinds because of how the item lies; a lamp or a dim room, and the item"
+    " is white, beige, grey, brown, blue or nearly black — such a colour is always in doubt then; several things in the "
+    "photo fit {their} words; the item is not there. The item laid flat is enough: do not ask {them} to put it on. "
+    "Otherwise `ask: none`: the back, the composition, the size, the hardware, the texture and a neighbouring shade are no "
+    "reason to trouble {them}.")
+_ПРО_ФОТО, _ПРОСИТЬ = "photo:", "ask:"
 _БЕЗ_ФОТО = "There are no photos. Write what the words say about the item or directly imply, and \"?\" for the other questions."
 
 
 class ПравилаЗмінились(ValueError):
-    """Розділ корпусу вже не той, із яким запит перевірено: номери рядків у `правила_запису.json` треба звірити."""
+    """Розділ корпусу вже не той, із яким запит перевірено: номери рядків у `ФАЙЛИ_ПРАВИЛ` треба звірити."""
 
 
 @dataclass(frozen=True)
 class Річ:
-    """Що модель дістає про річ. `кадри` — блоки зображень виклику; `слова` — що каже крамниця, а про річ гардероба
+    """Що модель дістає про річ. `стать` — чия вона чи для кого. `кадри` — блоки зображень виклику; `слова` — що каже крамниця, а про річ гардероба
     (`її`) — жінка; назви вона може й не дати. `кольори` — товар, чиї фото всіх кольорів лежать разом: слова крамниці про кожен."""
     номер: str
     назва: str
@@ -53,22 +86,36 @@ class Річ:
     параметри: object = None
     її: bool = False
     кольори: tuple = ()
+    стать: str = ЖІНКА
 
     @property
     def звати(self):
         return f"{'Product' if self.кольори else 'Item'} {self.номер}"
 
 
-@lru_cache(maxsize=1)
-def стала_частина():
+@lru_cache(maxsize=len(ФАЙЛИ_ПРАВИЛ))
+def стала_частина(стать=ЖІНКА):
     """Правила корпусу, питання й форма — перший блок кожного запиту; межу кешу ставлять у його кінці."""
-    return _РОЗДІЛИТИ.join([_ПРАВИЛА["вступ"], *(_розділ(*р) for р in _ПРАВИЛА["розділи"]), таблиця.текст()])
+    вступ, розділи = _правила(стать)
+    return _РОЗДІЛИТИ.join([*вступ, *(_розділ(*р) for р in розділи), таблиця.текст(стать)])
 
 
-def правила_для_вантажу():
-    """`правила_запису.json` із текстом кожного розділу: тем корпусу у зібраній сторінці нема."""
-    розділи = [[*р[:4], _розділ(*р)] for р in _ПРАВИЛА["розділи"]]
-    return json.dumps({**_ПРАВИЛА, "розділи": розділи}, ensure_ascii=False).encode()
+def _правила(стать):
+    """(вступ, розділи): спільні, а для чоловіка — без жіночих і з його власними."""
+    спільні, свої = _ПРАВИЛА[ЖІНКА], _ПРАВИЛА[стать]
+    if свої is спільні:
+        return [спільні["вступ"]], спільні["розділи"]
+    без = [р[:4] for р in свої["без"]]
+    лишаються = [р for р in спільні["розділи"] if р[:4] not in без]
+    if len(лишаються) != len(спільні["розділи"]) - len(без):
+        raise ПравилаЗмінились(f"{ФАЙЛИ_ПРАВИЛ[стать]}, «без»: такого спільного розділу вже нема")
+    return [спільні["вступ"], свої["вступ"]], [*лишаються, *свої["розділи"]]
+
+
+def правила_для_вантажу(стать=ЖІНКА):
+    """Файл правил із текстом кожного розділу: тем корпусу у зібраній сторінці нема."""
+    розділи = [[*р[:4], _розділ(*р)] for р in _ПРАВИЛА[стать]["розділи"]]
+    return json.dumps({**_ПРАВИЛА[стать], "розділи": розділи}, ensure_ascii=False).encode()
 
 
 def _розділ(тема, від, до, відбиток, текст=None):
@@ -84,14 +131,14 @@ def текст(слова):
     return {"type": "text", "text": слова}
 
 
-def зі_сталою(блоки):
+def зі_сталою(блоки, стать=ЖІНКА):
     """Увесь запит: стала частина першим блоком, межа кешу — в його кінці: вона однакова для кожної речі й кожної жінки."""
-    return [{**текст(стала_частина()), "cache_control": {"type": "ephemeral", "ttl": "1h"}}, *блоки]
+    return [{**текст(стала_частина(стать)), "cache_control": {"type": "ephemeral", "ttl": "1h"}}, *блоки]
 
 
-def лише_правила():
+def лише_правила(стать=ЖІНКА):
     """Запит, що лише кладе сталу частину в кеш: далі кілька порцій водночас читають її звідти."""
-    return зі_сталою([текст("There are no items yet. Answer with one word: ready.")])
+    return зі_сталою([текст("There are no items yet. Answer with one word: ready.")], стать)
 
 
 def підписані(кадри, чиї=""):
@@ -101,9 +148,12 @@ def підписані(кадри, чиї=""):
 
 def _про_річ(річ, ще=""):
     """Слова про річ і її фото. Чого не сказано, того рядка нема."""
-    рядки = [f"{річ.звати}. {річ.назва}".rstrip(), річ.її and (_ЇЇ_РІЧ if річ.назва else _ЇЇ_РІЧ_БЕЗ_НАЗВИ),
+    чиї = ЛЮДИНА[річ.стать]
+    рядки = [f"{річ.звати}. {річ.назва}".rstrip(), річ.її and (_ЇЇ_РІЧ if річ.назва else _ЇЇ_РІЧ_БЕЗ_НАЗВИ).format(**чиї),
+             річ.її and річ.кадри and _ДОМАШНЄ_ФОТО,
+             річ.її and len(річ.кадри) == 1 and not ще and _ПРОХАННЯ.format(**чиї),
              річ.кольори and f"Colours of the product: {json.dumps(річ.кольори, ensure_ascii=False)}",
-             річ.слова and ("Her words: " if річ.її else "The shop's words: ") + річ.слова,
+             річ.слова and (f"{чиї['their'].capitalize()} words: " if річ.її else "The shop's words: ") + річ.слова,
              річ.параметри and f"Parameters: {json.dumps(річ.параметри, ensure_ascii=False)}", ще,
              not річ.кадри and _БЕЗ_ФОТО]
     return [текст("\n".join(filter(None, рядки))), *підписані(річ.кадри, річ.звати)]
@@ -118,7 +168,17 @@ def запит(речі):
 def прийняти(відповідь, речі):
     """Відповідь моделі → {номер: запис для зберігання}; речі, про яку модель змовчала, тут нема."""
     рядки = розділити(відповідь)
-    return {р.номер: {"редакція": таблиця.РЕДАКЦІЯ, "рядки": рядки[р.номер]} for р in речі if рядки.get(р.номер)}
+    return {р.номер: {"редакція": таблиця.для(р.стать).РЕДАКЦІЯ, **_без_слів_про_фото(рядки[р.номер])}
+            for р in речі if рядки.get(р.номер)}
+
+
+def _без_слів_про_фото(рядки):
+    """Рядки `photo:` і `ask:` — не про річ, тож у запис не йдуть. Прохання до людини лежить поруч, `просить`."""
+    усі = рядки.split("\n")
+    прохання = [р[len(_ПРОСИТЬ):].strip() for р in усі if р.startswith(_ПРОСИТЬ)]
+    чого = next((п for п in прохання if п and п.rstrip(".").lower() != "none"), "")
+    лишаються = "\n".join(р for р in усі if not р.startswith((_ПРО_ФОТО, _ПРОСИТЬ))).strip()
+    return {"рядки": лишаються, **({"просить": чого} if чого else {})}
 
 
 def бракує(річ, запис):
@@ -167,11 +227,13 @@ def повторний_запит(речі, записи):
 def доповнити(записи, відповідь):
     """Відповідь на повторний запит стає `доповнення` — поруч із рядками, а не замість них."""
     ще = розділити(відповідь)
-    return {номер: {**запис, "доповнення": ще[номер]} if ще.get(номер) else запис for номер, запис in записи.items()}
+    return {номер: {**запис, "доповнення": _без_слів_про_фото(ще[номер])["рядки"]} if ще.get(номер) else запис
+            for номер, запис in записи.items()}
 
 
 def записати(речі, спитати):
     """Порція речей → {номер: запис}. `спитати(стала частина, блоки) → текст` — виклик моделі; їх один або два."""
-    записи = прийняти(спитати(стала_частина(), запит(речі)), речі)
+    стать, = {р.стать for р in речі}
+    записи = прийняти(спитати(стала_частина(стать), запит(речі)), речі)
     ще = повторний_запит(речі, записи)
-    return доповнити(записи, спитати(стала_частина(), ще)) if ще else записи
+    return доповнити(записи, спитати(стала_частина(стать), ще)) if ще else записи

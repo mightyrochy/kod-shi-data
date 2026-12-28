@@ -84,14 +84,14 @@ window.createMirrorPair = function(R) {
   }
   function occasionLabel(){
     const value=полеВипадкуП('сц-нагода');
-    return ДОВІДНИК.нагоди.find(x=>x.ключ===value)?.підпис||'';
+    return знайти(ДОВІДНИК.нагоди,value)?.підпис||'';
   }
   function understood(){
     const utterances=ЧАТ_П.filter(n=>n.хто==='людина'&&n.текст&&(n.тема==='сценарій'||!n.тема));
     const card=картаСценаріюЯдраП();
     const nativeFacts=card?coreFacts(card):[];
     const selected=occasionLabel();
-    let content='<div class="pair-column-titles"><span>Ти сказала</span><span>Люстерко зрозуміло</span></div>';
+    let content='<div class="pair-column-titles"><span>'+заСтаттюП('Ти сказала')+'</span><span>Люстерко зрозуміло</span></div>';
     if(selected&&!nativeFacts.length)content+=row('<strong>'+e(selected)+'</strong>','=',b('pair-edit',selected,'','нагода','studio-text pair-confirmed'),'key');
     if(nativeFacts.length)content+=nativeFacts.join('');
     /* сказане, якого модель не читала, стоїть поруч із фактами; прочитане — лише фактами, а поки картка їх не має
@@ -100,7 +100,7 @@ window.createMirrorPair = function(R) {
     for(const note of unread)content+=row('«'+e(note.текст)+'»','·','Збережено в нагоді','unread');
     if(utterances.length&&!unread.length&&!nativeFacts.length)content+=row('«'+e(utterances.at(-1).текст)+'»','…','Очікує уточнення');
     if(!selected&&!utterances.length&&!nativeFacts.length)content+=row(action('pair-occasion','Обрати нагоду'),'?','Куди збираєшся?');
-    const more=fields.filter(([key])=>key!=='нагода').map(([key,title])=>{
+    const more=fields.filter(([key])=>key!=='нагода'&&(key!=='макіяж'||макіяжПропонуємоП())).map(([key,title])=>{
       const val=byText('зн-'+key);
       const filled=val&&!/^(—|не (обрано|вказано)|не задано|за нагодою)$/i.test(val);
       return '<button type="button" data-ux="pair-edit" data-value="'+key+'"><span>'+title+'</span><strong>'+e(filled?val:'Додати')+'</strong></button>';
@@ -283,7 +283,7 @@ window.createMirrorPair = function(R) {
     // Плитка, якої вона торкнулась, сама каже, що робота йде, а потім — чим скінчилась.
     const work=p=>testing?null:станРечіЗаміниП(i,p.id);
     const price=p=>!її(p)&&typeof p.ціна==='number'?money(p.ціна):'';
-    const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'"'+(work(p)?.іде?' data-іде':'')+' aria-label="'+e((p.назва||'Річ')+(її(p)?', твоя річ':price(p)&&', '+price(p))+(купівельна(p)&&немаЗаразП(річОбразуП(p))?', '+НЕМА_ЗАРАЗ_П:'')+(work(p)?', '+work(p).слова:''))+'">'+(безФото(p)?'':'<div>'+pieceImage(j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span>'+(її(p)?'<small>твоя річ</small>':price(p)?'<small>'+e(price(p))+'</small>':'')+(купівельна(p)?написНемаЗаразП(річОбразуП(p)):'')+(work(p)?'<small class="pair-work" role="status">'+e(work(p).слова)+'</small>':'')+(безФото(p)?деталіРечі(p,'span','підказка'):'')+'</button>');
+    const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'"'+(work(p)?.іде?' data-іде':'')+' aria-label="'+e((p.назва||'Річ')+(її(p)?', твоя річ':price(p)&&', '+price(p))+(купівельна(p)&&немаЗаразП(річОбразуП(p))?', '+НЕМА_ЗАРАЗ_П:'')+(p.розмір_нема?', '+e(словоПроРозмірП(p.розмір_нема)):'')+(work(p)?', '+work(p).слова:''))+'">'+(безФото(p)?'':'<div>'+pieceImage(j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span>'+(її(p)?'<small>твоя річ</small>':price(p)?'<small>'+e(price(p))+'</small>':'')+(купівельна(p)?написНемаЗаразП(річОбразуП(p)):'')+написРозміруНемаП(p.розмір_нема)+(work(p)?'<small class="pair-work" role="status">'+e(work(p).слова)+'</small>':'')+(безФото(p)?деталіРечі(p,'span','підказка'):'')+'</button>');
     // Знята річ лишає своє місце: дотик її повертає.
     const off=testing?[]:знятоЗОбразуП(c);
     off.forEach(({річ:p,місце},j)=>tiles.splice(місце,0,'<button type="button" class="pair-off" data-ux="pair-undo" data-value="'+i+'" aria-label="Повернути · '+e(p.назва||'Річ')+'">'+(безФото(p)?'':'<div>'+pieceImage(pieces.length+j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span><small class="pair-work">знято · повернути</small></button>'));
@@ -303,9 +303,9 @@ window.createMirrorPair = function(R) {
       const keyArt=[M.get(),key,colors,worn].join('/');
       if(target._stampKey!==keyArt){target._stampKey=keyArt;target._stamp=M.seal(colors,worn,76);}
       const meta=[group?.нагода,entry?.дата].filter(Boolean).map(t=>'<small>'+e(t)+'</small>').join('');
-      spread='<section class="pair-result-record">'+target._stamp+meta+(worn?'<strong>Вдягала</strong>':'')+action('pair-worn',worn?'Зняти позначку':'Вдягала',key)+'</section>';
+      spread='<section class="pair-result-record">'+target._stamp+meta+(worn?'<strong>'+заСтаттюП('Вдягала')+'</strong>':'')+action('pair-worn',worn?'Зняти позначку':заСтаттюП('Вдягала'),key)+'</section>';
     }
-    const stampButton=action('pair-reverse',reverseKey===key?'До образу':worn?'Вдягала':'Вдягала цей образ?',String(i));
+    const stampButton=action('pair-reverse',reverseKey===key?'До образу':заСтаттюП(worn?'Вдягала':'Вдягала цей образ?'),String(i));
     let recent='';
     const уЗаміні=[];
     const cacheKey=АКТИВНИЙ+'/'+key+'/',saved=seenGarments;
@@ -399,7 +399,7 @@ window.createMirrorPair = function(R) {
       node('mirror-heading').hidden=false;
       if(mode==='бібліотека'&&testingShelf&&!extra){
         R.heading('Сліпий перегляд',action('library','Мої образи'));host.hidden=false;
-        place(host,action('pair-occasion','Зібрати для нагоди')+' '+action('pair-future','Кабінет тестувальниці · у планах','tester'));
+        place(host,action('pair-occasion','Зібрати для нагоди')+' '+action('pair-future',заСтаттюП('Кабінет тестувальниці · у планах'),'tester'));
       }
       if(mode==='профіль'&&!extra){
         host.hidden=false;
@@ -461,12 +461,12 @@ window.createMirrorPair = function(R) {
   function tools(plansOnly=false){
     let all='';
     if(!plansOnly)all=live.map(([name,items])=>'<section class="pair-feature-group"><h2>'+name+'</h2>'+items.map(([key,title])=>action(key,title)).join('')+'</section>').join('');
-    const next='<section class="pair-feature-group planned"><h2>У планах</h2>'+planned.map(([key,name])=>b('pair-future',name,'',key,'studio-text')).join('')+'</section>';
+    const next='<section class="pair-feature-group planned"><h2>У планах</h2>'+planned.map(([key,name])=>b('pair-future',заСтаттюП(name),'',key,'studio-text')).join('')+'</section>';
     R.showExtra(plansOnly?'plans':'features',plansOnly?'Майбутні можливості':'Можливості',all+next,action('pair-home','До люстерка'));
   }
   function future(key){
     const f=planned.find(t=>t[0]===key);if(!f)return;
-    R.dialog(f[1],'<p class="pair-plan-status">У планах</p>'+relation(e(f[2]),'·',e(f[3]),'pair-plan')+'<p>'+e(f[4])+'</p>');
+    R.dialog(заСтаттюП(f[1]),'<p class="pair-plan-status">У планах</p>'+relation(e(заСтаттюП(f[2])),'·',e(f[3]),'pair-plan')+'<p>'+e(f[4])+'</p>');
   }
   function photo(){const field=node('ф-зріст')?.querySelector('input[type=file]');if(field)field.click();else{R.route('профіль',false);відкритиАркушПрофілю('ф-блок');}}
   function afterOccasion(key){if(!key)R.openDrawer(true);}

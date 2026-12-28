@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"his_day_in_words\": \"He is attending a farewell for a university classmate who has died. The farewell is on Wednesday. He wears clothing size 56. He wears shoe size 44. First there is a memorial service in a church, then the cemetery, then a lunch at a café. He gets there by trolleybus and on foot. It is minus six outdoors.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"mourning\", \"source\": \"derived\"}, \"role\": {\"value\": \"acquaintance\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"wednesday\", \"source\": \"his_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"church_service\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"his_words\", \"occasion\": \"mourning\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}, {\"place\": \"funeral\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"his_words\", \"occasion\": \"mourning\", \"stage\": 1, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}, {\"place\": \"cafe\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"his_words\", \"occasion\": \"mourning\", \"stage\": 2, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}], \"place\": \"church_service\", \"unknown\": [\"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Dark charcoal wool overcoat, straight relaxed cut, knee length, charcoal (#36393D), dense wool with a warm lining\\nSuit jacket, single-breasted, regular comfortable cut, hip length, deep charcoal (#2F3136), wool flannel\\nSuit trousers, straight cut with a comfortable rise, full length with a slight break, deep charcoal (#2F3136), wool flannel\\nShirt, classic fit, turn-down collar, long sleeves, soft white (#F1F0EC), cotton poplin\\nFine V-neck sweater, regular fit, hip length, black (#151515), merino wool, worn under the jacket\\nTie, classic width, reaching the belt, black (#111111), matte silk\\nThermal base layer bottoms, close fit, ankle length, black (#1A1A1A), merino blend, worn under the trousers\\n\\nWinter lace-up boots, plain rounded toe, ankle height, black (#121212), smooth leather with a warm lining and a grippy rubber sole\\nSocks, mid-calf, black (#141414), thick wool blend\\nScarf, long and plain, tucked inside the coat, dark grey (#45474B), wool\\nGloves, classic, wrist length, black (#161616), leather with a wool lining\\nFlat cap or plain knit beanie, close fit, black (#181818), wool, taken off in the church and at the graveside prayers\\nBelt, narrow plain buckle, black (#131313), smooth leather\\n\\nThe dark, quiet palette and matte fabrics show respect for your classmate without drawing attention to you, as suits someone paying respects among family and friends. The coat, warm layers and lined boots will keep you comfortable at the cemetery and on the way by trolleybus and on foot in the frost. In the church and at the café you can take off the coat and still look composed in the jacket, shirt and tie.\"}],\"usage\":{\"input_tokens\":2348,\"output_tokens\":621},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.973
+ }
+}

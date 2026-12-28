@@ -20,16 +20,19 @@
 import copy
 import re
 
-import slots as _СЛОТИ
-from ядро.договір_розмови import НОМЕРИ_СЛІВ as _НОМЕРИ_СЛІВ, РІЧ_З_ЇЇ_СЛІВ as _РІЧ_З_ЇЇ_СЛІВ, СЛОВА as _СЛОВА
-from ядро.пошук_покупки import НЕ_ЇЙ, ПАРАМЕТРИ as ПАРАМЕТРИ_ПОШУКУ
-from ядро.пул import СЛОТИ as _МІСЦЯ
+from ядро.договір_розмови import НАЗВА_КОЛЬОРУ as _НАЗВА_КОЛЬОРУ, НОМЕРИ_СЛІВ as _НОМЕРИ_СЛІВ, РІЧ_З_ЇЇ_СЛІВ as _РІЧ_З_ЇЇ_СЛІВ, СЛОВА as _СЛОВА
+from ядро.місце_речі import ЙОГО_СЛОТИ as _ЙОГО_СЛОТИ, місця_зміни as _місця_зміни
+from ядро.пошук_покупки import НЕ_ЇЙ, ПАРАМЕТРИ as ПАРАМЕТРИ_ПОШУКУ, ЩЕ as _ЩЕ
 from ядро.слова_правил.розмова import ТЕМИ as _ТЕМИ_ПИТАННЯ
+from ядро.стать import ЖІНКА as _ЖІНКА
 
 # Якою має бути нова річ образу: місце — коли просить іншого виду, решта — тими самими ключами, що й у пошуку.
-# лише місця, на які складання має речі (`пул.СЛОТИ`)
-_НОВЕ_МІСЦЕ = {"type": "string", "enum": [код for код, назва in _СЛОТИ.КЛЮЧІ.items() if назва in _МІСЦЯ],
+# лише місця, на які складання має речі (`місце_речі.місця_зміни`); чоловікові його місця дає `схема_виклику`
+_НОВЕ_МІСЦЕ = {"type": "string", "enum": _місця_зміни(_ЖІНКА),
                "description": "kind of the new item, only when she asks to swap to a different kind or to add one"}
+# Ще одна шукана річ того самого прохання («сукню і сумочку до неї»): ті самі ключі, описані раз — у самому пошуку.
+_ЩЕ_ШУКАНЕ = {к: {п: з for п, з in опис.items() if п != "description"} for к, опис in ПАРАМЕТРИ_ПОШУКУ.items()
+              if к not in ("made_by", "edge")}
 _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
              "description": "what she asks the new item to be: only the qualities she names that have a key, read against the old "
                             "item when she compares (warmer than moderately is well and strongly)"}
@@ -211,6 +214,10 @@ _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
         "вхід": {"type": "object", "additionalProperties": False,
                  "properties": {**ПАРАМЕТРИ_ПОШУКУ,
                                 НЕ_ЇЙ: {"type": "boolean", "const": True, "description": "it is for another person"},
+                                _ЩЕ: {"type": "array", "minItems": 1, "maxItems": 3, "items": {
+                                    "type": "object", "additionalProperties": False, "required": ["record"], "properties": _ЩЕ_ШУКАНЕ},
+                                    "description": "the other things she asks to find in the same message, one entry for each, "
+                                                   "described as above; every one of them goes with goes_with too"},
                                 "goes_with": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
                                               "description": "ids of what she has or sees and wants something to go with; the "
                                                              "app compares every item with it; record is only what she asks "
@@ -230,7 +237,7 @@ _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
             "варіанти": {"type": "array", "description": "найкращі для неї зі знайденого, картками: ід, номер, назва, урл, ціна, "
                                                           "фото"},
             "решта": {"type": "array", "description": "ід інших знайдених, тим самим порядком: екран знайденого"},
-            "без_розміру": {"type": "object", "description": "{ід з решти: її розмір, якого зараз нема} — напис на плитці"}}},
+            "без_розміру": {"type": "object", "description": "{ід з решти: про її розмір — зараз нема, під замовлення чи що звірити} — напис на плитці"}}},
         "показ": "картка під реплікою: фото, назви й ціни речей, які оцінила модель, і дотик до решти; оцінку каже відповідь моделі",
         "ядро": True,
     },
@@ -404,6 +411,8 @@ def _без_посилань(схема):
     """Схема без `$ref`: форма, що не несе `$defs` (старий мовний шар), бачить запис речі лише як об'єкт."""
     if isinstance(схема, dict) and схема.get("$ref", "").endswith("/" + _НОМЕРИ_СЛІВ):
         return _СЛОВА
+    if isinstance(схема, dict) and схема.get("$ref", "").endswith("/" + _НАЗВА_КОЛЬОРУ):
+        return {"type": "string"}
     if isinstance(схема, dict):
         if "$ref" in схема:
             return {"type": "array" if "/properties/" in схема["$ref"] else "object",
@@ -440,13 +449,18 @@ def _вхід(ім, підготувати_основи, з_записом=False
     return {**вхід, "properties": {**вхід["properties"], "prepare_base": підготовка}}
 
 
-def схема_виклику(*, підготувати_основи=False, з_записом=False, порожні=frozenset()):
+def схема_виклику(*, підготувати_основи=False, з_записом=False, порожні=frozenset(), стать=_ЖІНКА):
     """JSON Schema частини `tool` відповіді ходу: один виклик інструмента з переліку з його аргументами. `з_записом` —
     схема ядра, що несе `$defs.item_record` і посилається на нього (запис речі в аргументі `judge_item.item`)."""
     наявні = _наявні(порожні)
+    входи = {ім: copy.deepcopy(_вхід(ім, підготувати_основи, з_записом, порожні)) for ім in наявні}
+    if стать != _ЖІНКА and "change_look" in входи:
+        поля = входи["change_look"]["properties"]
+        for де in (поля, поля["also"]["items"]["properties"]):
+            де["slot"] = {**де["slot"], "enum": _місця_зміни(стать)}
     return {"type": "object", "additionalProperties": False, "required": ["name"],
             "description": "one call of a tool listed under Tools in codes, only when her new message asks the app to do it",
-            "oneOf": [{"properties": {"name": {"const": ім}, "args": copy.deepcopy(_вхід(ім, підготувати_основи, з_записом, порожні))}}
+            "oneOf": [{"properties": {"name": {"const": ім}, "args": входи[ім]}}
                       for ім in наявні],
             "properties": {"name": {"enum": наявні}, "args": {"type": "object"}}}
 
@@ -551,6 +565,8 @@ def _код(о, поле, значення):
     таблиця = (о.get("коди") or {}).get(поле)
     if not таблиця:
         return значення
+    if таблиця == "slot" and значення in _ЙОГО_СЛОТИ:
+        return _ЙОГО_СЛОТИ[значення]
     import внутрішня_мова as _ВМ
     return _ВМ.код_або_невідомо(таблиця, значення)
 
@@ -598,7 +614,7 @@ def звірити_переліки(результат, d):
     return р
 
 
-def для_ядра(d):
+def для_ядра(d, стать=_ЖІНКА):
     """Інструменти ходу для розмови ядра даними (наряд Розмова-одне-розуміння): ядро не імпортує цього модуля
     (`ядро/тести/тест_будова.py`), тож міст кладе у вхід розмови перелік для промпту, схему виклику, переліки цього
     ходу й допустимі ід кожного аргументу-посилання. Ядро звіряє виклик тим самим договором на один повтор."""
@@ -631,7 +647,7 @@ def для_ядра(d):
     порожні = frozenset(ПЕРЕЛІКИ).difference(переліки)
     return {"перелік": list(коди_для_промпту(підготувати_основи=підготувати_основи, порожні=порожні)[1:]),
             "палітра_підготовлена": підготовлено,
-            "схема": схема_виклику(підготувати_основи=підготувати_основи, з_записом=True, порожні=порожні),
+            "схема": схема_виклику(підготувати_основи=підготувати_основи, з_записом=True, порожні=порожні, стать=стать),
             "переліки": переліки, "ід": ід, "речі_екрана": речі_екрана,
             "речі_знайденого": речі_знайденого,
             # запис дня образу перед нею: у ньому, а не в новій репліці, її річ стає в образ

@@ -229,25 +229,14 @@
     "colours.family": {
      "type": "array",
      "items": {
-      "type": "string",
-      "enum": [
-       "red",
-       "pink",
-       "orange",
-       "yellow",
-       "olive",
-       "green",
-       "turquoise",
-       "blue",
-       "purple",
-       "brown",
-       "beige",
-       "grey",
-       "black",
-       "white",
-       "silver",
-       "gold"
-      ]
+      "$ref": "#/$defs/colour_families"
+     },
+     "minItems": 1
+    },
+    "colours.second": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/colour_families"
      },
      "minItems": 1
     },
@@ -1560,6 +1549,27 @@
     "floor"
    ]
   },
+  "colour_families": {
+   "type": "string",
+   "enum": [
+    "red",
+    "pink",
+    "orange",
+    "yellow",
+    "olive",
+    "green",
+    "turquoise",
+    "blue",
+    "purple",
+    "brown",
+    "beige",
+    "grey",
+    "black",
+    "white",
+    "silver",
+    "gold"
+   ]
+  },
   "her_words": {
    "type": "array",
    "items": {
@@ -1594,6 +1604,63 @@
      ]
     }
    }
+  },
+  "colour_name": {
+   "type": "string",
+   "enum": [
+    "red",
+    "burgundy",
+    "marsala",
+    "cherry",
+    "pink",
+    "powder pink",
+    "raspberry",
+    "fuchsia",
+    "coral",
+    "peach",
+    "orange",
+    "terracotta",
+    "rust",
+    "copper",
+    "yellow",
+    "lemon",
+    "mustard",
+    "olive",
+    "khaki",
+    "green",
+    "dark green",
+    "emerald",
+    "lime",
+    "mint",
+    "sage",
+    "turquoise",
+    "blue",
+    "navy",
+    "light blue",
+    "cobalt",
+    "purple",
+    "aubergine",
+    "plum",
+    "lilac",
+    "lavender",
+    "brown",
+    "chocolate",
+    "cognac",
+    "caramel",
+    "camel",
+    "beige",
+    "sand",
+    "nude",
+    "cream",
+    "off-white",
+    "grey",
+    "charcoal",
+    "black",
+    "white",
+    "silver",
+    "gold",
+    "bronze"
+   ]
   },
   "free_text": {
    "type": "object",
@@ -6227,129 +6294,21 @@
          "properties": {
           "record": {
            "type": "object",
-           "description": "the item she looks for: вид or місце when she names one, and every quality she names that has a key"
+           "description": "the item she looks for: its kind or place only when she names one, and every quality she names that has a key"
           },
           "colour_names": {
            "type": "array",
            "minItems": 1,
            "items": {
-            "type": "string",
-            "enum": [
-             "red",
-             "burgundy",
-             "marsala",
-             "cherry",
-             "pink",
-             "powder pink",
-             "raspberry",
-             "fuchsia",
-             "coral",
-             "peach",
-             "orange",
-             "terracotta",
-             "rust",
-             "copper",
-             "yellow",
-             "lemon",
-             "mustard",
-             "olive",
-             "khaki",
-             "green",
-             "dark green",
-             "emerald",
-             "lime",
-             "mint",
-             "sage",
-             "turquoise",
-             "blue",
-             "navy",
-             "light blue",
-             "cobalt",
-             "purple",
-             "aubergine",
-             "plum",
-             "lilac",
-             "lavender",
-             "brown",
-             "chocolate",
-             "cognac",
-             "caramel",
-             "camel",
-             "beige",
-             "sand",
-             "nude",
-             "cream",
-             "off-white",
-             "grey",
-             "charcoal",
-             "black",
-             "white",
-             "silver",
-             "gold",
-             "bronze"
-            ]
+            "type": "string"
            },
-           "description": "the colour she looks for: every name in the list of a shade that is exactly what her word names, not only its translation; record then has no colours.family and no colours.lightness"
+           "description": "the colour she looks for: every name in the list of a shade that is exactly what her word names, not only its translation; record then has no colours.family and no colours.lightness. Of two colours together on one item one is here, the other in colours.second"
           },
           "edge_colour_names": {
            "type": "array",
            "minItems": 1,
            "items": {
-            "type": "string",
-            "enum": [
-             "red",
-             "burgundy",
-             "marsala",
-             "cherry",
-             "pink",
-             "powder pink",
-             "raspberry",
-             "fuchsia",
-             "coral",
-             "peach",
-             "orange",
-             "terracotta",
-             "rust",
-             "copper",
-             "yellow",
-             "lemon",
-             "mustard",
-             "olive",
-             "khaki",
-             "green",
-             "dark green",
-             "emerald",
-             "lime",
-             "mint",
-             "sage",
-             "turquoise",
-             "blue",
-             "navy",
-             "light blue",
-             "cobalt",
-             "purple",
-             "aubergine",
-             "plum",
-             "lilac",
-             "lavender",
-             "brown",
-             "chocolate",
-             "cognac",
-             "caramel",
-             "camel",
-             "beige",
-             "sand",
-             "nude",
-             "cream",
-             "off-white",
-             "grey",
-             "charcoal",
-             "black",
-             "white",
-             "silver",
-             "gold",
-             "bronze"
-            ]
+            "type": "string"
            },
            "description": "names of the neighbouring shades, for edge"
           },
@@ -6384,7 +6343,7 @@
              "description": "the lists of the record where a describer would write of it; left out for the shape, cut or look of the whole item"
             }
            },
-           "description": "only when she names a thing no answer of any key says: a reader then looks for it in the describers' own words of the items that fit record"
+           "description": "only for a thing no answer of any key says: a reader looks for it in the describers' own words of the items that fit record"
           },
           "without": {
            "type": "array",
@@ -6420,6 +6379,84 @@
            "type": "boolean",
            "const": true,
            "description": "it is for another person"
+          },
+          "also": {
+           "type": "array",
+           "minItems": 1,
+           "maxItems": 3,
+           "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+             "record"
+            ],
+            "properties": {
+             "record": {
+              "type": "object"
+             },
+             "colour_names": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+               "type": "string"
+              }
+             },
+             "edge_colour_names": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+               "type": "string"
+              }
+             },
+             "beyond_record": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+               "what"
+              ],
+              "properties": {
+               "what": {
+                "type": "string",
+                "minLength": 1,
+                "description": "the item she means, in plain English, with what no answer of any key says and what it looks like"
+               },
+               "lists": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                 "type": "string",
+                 "enum": [
+                  "colours",
+                  "details",
+                  "material",
+                  "pattern"
+                 ]
+                },
+                "description": "the lists of the record where a describer would write of it; left out for the shape, cut or look of the whole item"
+               }
+              }
+             },
+             "without": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+               "type": "object"
+              }
+             },
+             "size": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+               "type": "object"
+              }
+             },
+             "max_price": {
+              "type": "integer",
+              "minimum": 1
+             }
+            }
+           },
+           "description": "the other things she asks to find in the same message, one entry for each, described as above; every one of them goes with goes_with too"
           },
           "goes_with": {
            "type": "array",
@@ -7526,7 +7563,15 @@
          },
          {
           "const": "warm_socks_and_less_time_outdoors",
-          "description": "the pair is her own choice and stays: warm socks if the pair has room for them, and less time standing outdoors"
+          "description": "the pair is her own choice and stays: less time standing outdoors, and for a long way warm socks if the pair has room for them"
+         },
+         {
+          "const": "thick_socks_and_less_time_outdoors",
+          "description": "the pair may stay: less time standing outdoors, and for a long way thick warm socks under it"
+         },
+         {
+          "const": "warm_layer_under_outerwear",
+          "description": "the outer layer may stay: a warm sweater or cardigan under it"
          },
          {
           "const": "dry_ground_and_less_time_outdoors",
@@ -7535,6 +7580,10 @@
          {
           "const": "dense_tights_or_closed_pair",
           "description": "the pair may stay: dense tights under it and less time standing outdoors, or a closed pair"
+         },
+         {
+          "const": "less_time_outdoors_or_closed_pair",
+          "description": "the pair may stay for a short time outdoors; for a long way a closed pair"
          },
          {
           "const": "waterproof_before_wet_day",
@@ -10049,8 +10098,12 @@
           "description": "in cold and frost give warmth priority over proportion when choosing outerwear length and closure. Check repair outer_changes by option before changing a layer for appearance. Each pair shows before and after: longest confirmed hem or sleeve, front state, or possible insulation degrees per layer. Null means unknown. These facts alone do not measure warmth (values: hems_meet_at — the body level where the layer's hem nearly meets the hem under it; hem_on_goal_zones — the zones she wants less attention on where the layer's hem falls; the length was chosen for warmth all the same)"
          },
          {
+          "const": "ears_open_in_frost",
+          "description": "nothing in the outfit covers the ears in frost: a warm hat over the ears, any plain one, goes on for the way outside. The outfit needs no change and no hat of its own (values: weather_band — the day's weather band code; cold_hat — the headwear here leaves the ears cold; hood — the outer layer has one; hat_off — where the hat comes off)"
+         },
+         {
           "const": "trousers_only_layer_on_legs_in_frost",
-          "description": "the trousers are the only layer on her legs in frost and their record does not prove them warm: warm tights or thermal leggings fit under them, the more so on a long walk. This does not prove that her legs will be cold (values: weather_band — the day's weather band code)"
+          "description": "the trousers are the only layer on her legs in frost and their record does not prove them warm, and she is outdoors for long: warm tights or thermal leggings fit under them. This does not prove that her legs will be cold (values: weather_band — the day's weather band code)"
          },
          {
           "const": "fill_power_without_fill_weight",
@@ -11705,8 +11758,24 @@
           "description": "by its record this pair is warm inside but low: in this frost it suits dry ground and a short time outdoors, after boots and ankle boots (values: weather_band — the day's weather band code)"
          },
          {
+          "const": "mesh_pair_in_frost",
+          "description": "the upper of this pair is mesh, so in this frost it does not warm even with fur inside (values: weather_band — the day's weather band code)"
+         },
+         {
+          "const": "pair_sold_for_warmer_season",
+          "description": "the shop sells this pair for a warmer season than this cold day (values: weather_band — the day's weather band code)"
+         },
+         {
+          "const": "outerwear_sold_for_warmer_season",
+          "description": "the shop sells this outer layer for a warmer season than this cold day (values: weather_band — the day's weather band code)"
+         },
+         {
           "const": "open_shoe_in_cold",
           "description": "by its record this pair leaves the toes or the heel open on a cold day (values: weather_band — the day's weather band code)"
+         },
+         {
+          "const": "open_shoe_in_cold_short_way",
+          "description": "by its record this pair leaves the toes or the heel open on a cold day, and socks do not go with open sandals (values: weather_band — the day's weather band code)"
          },
          {
           "const": "shoes_type_unknown",
@@ -11830,7 +11899,7 @@
          },
          {
           "const": "legs_without_own_layer",
-          "description": "the legs lack their own layer between the lower garment and the shoes on a day that needs outerwear; in frost sheer tights are not such a layer. A closed outer layer may cover the gap"
+          "description": "the legs lack their own layer between the lower garment and the shoes on a day that needs outerwear; in frost sheer tights are not such a layer unless she is outdoors for a few minutes only. A closed outer layer may cover the gap (values: outdoors — long or short, absent when she did not say)"
          },
          {
           "const": "hem_position_unknown",
@@ -11999,6 +12068,182 @@
          {
           "const": "weather_unknown",
           "description": "the record says nothing of this item's weather — no shop season, warmth or thickness — so whether it suits the day's weather band is unknown (values: weather_band — the day's weather band code)"
+         },
+         {
+          "const": "outside_written_dress_code_row",
+          "description": "this item does not belong to the dress code written on his invitation or kept at his work (values: dress_code — the code; none for the office)"
+         },
+         {
+          "const": "jacket_ends_on_belly",
+          "description": "the jacket ends at the waist or pulls in there, so its edge lies on the belly he wants to give less emphasis"
+         },
+         {
+          "const": "low_rise_under_belly",
+          "description": "the waistband of these trousers sits low, under the belly he wants to give less emphasis"
+         },
+         {
+          "const": "narrow_waist_over_belly",
+          "description": "this top is cut narrow at the waist, where the belly he wants to give less emphasis lies, so it may be tight over it (values: zones — his goal zone codes)"
+         },
+         {
+          "const": "outer_layer_narrows_shoulders",
+          "description": "this outer layer has a raglan or dropped shoulder, without a clear shoulder line, and he named his shoulders"
+         },
+         {
+          "const": "blazer_leaves_seat_uncovered",
+          "description": "the blazer ends at the hip bones and leaves his seat uncovered"
+         },
+         {
+          "const": "black_suit_by_day",
+          "description": "a black suit reads as evening wear or mourning; for work and a daytime wedding navy or grey comes first"
+         },
+         {
+          "const": "narrow_leg_under_belly",
+          "description": "the trouser legs narrow toward the hem under the belly he wants to give less emphasis, so the belly looks larger against them"
+         },
+         {
+          "const": "large_print_over_belly",
+          "description": "a large print covers the top over the belly he wants to give less emphasis"
+         },
+         {
+          "const": "ripped_jeans",
+          "description": "these jeans are ripped, and he named no style where that belongs"
+         },
+         {
+          "const": "worn_out_jeans",
+          "description": "these jeans are strongly distressed, and he named no style where that belongs"
+         },
+         {
+          "const": "skinny_jeans",
+          "description": "these jeans are tight at the hip and narrow to the ankle; a straight or slim leg suits more outfits"
+         },
+         {
+          "const": "shorts_out_of_place",
+          "description": "shorts do not fit an event or a place of his day: work, theatre, a church, a farewell or a formal event"
+         },
+         {
+          "const": "cargo_pockets_on_shorts",
+          "description": "these shorts have cargo pockets; plain shorts look tidier"
+         },
+         {
+          "const": "cargo_trousers_out_of_place",
+          "description": "cargo trousers are for everyday wear, not for work, a dinner or an event of his day"
+         },
+         {
+          "const": "joggers_out_of_place",
+          "description": "joggers do not fit an event or a place of his day: work, a dinner or an event"
+         },
+         {
+          "const": "tracksuit_not_asked_for",
+          "description": "a tracksuit is for sport and home, and his day names neither"
+         },
+         {
+          "const": "smooth_sole_in_rain",
+          "description": "the sole is smooth and slips on wet ground"
+         },
+         {
+          "const": "low_rise_under_closed_blazer",
+          "description": "the trousers sit low under the closed blazer, so a wedge of shirt shows between the button and the waistband; a higher rise closes it, and so does the blazer worn open"
+         },
+         {
+          "const": "sport_shoes_with_smooth_suit",
+          "description": "trainers or canvas shoes stand with a suit of smooth suiting; leather shoes belong to it, while a cotton, linen or textured suit takes clean trainers"
+         },
+         {
+          "const": "plain_black_oxfords_with_jeans",
+          "description": "plain black oxfords, the dressiest lace-ups, stand with jeans; loafers, derbies, chukka or chelsea boots go with them"
+         },
+         {
+          "const": "belt_with_braces",
+          "description": "a belt and braces are worn together; one of them holds the trousers"
+         },
+         {
+          "const": "belt_on_trousers_without_loops",
+          "description": "a belt is added to trousers that have no belt loops; they are worn without one"
+         },
+         {
+          "const": "camp_collar_under_jacket_or_tie",
+          "description": "a camp-collar shirt stands under a jacket or with a tie; it is worn open and loose, on its own"
+         },
+         {
+          "const": "suit_with_bow_tie_is_not_black_tie",
+          "description": "the invitation asks for a dinner suit, and an ordinary suit with a bow tie is not one; tell him so and suggest renting or his own (values: dress_code)"
+         },
+         {
+          "const": "written_dress_code_part_missing",
+          "description": "the outfit has no part that the dress code on his invitation is built of; name it and suggest renting or his own (values: dress_code, missing — the parts)"
+         },
+         {
+          "const": "noticeable_colour_outside_dress_code",
+          "description": "the dress code names a colour and the ground of this item is in it, but a noticeable print or trim is not, so the whole item does not read as that colour; take one whose every noticeable colour is in it"
+         },
+         {
+          "const": "belt_and_dress_shoes_black_against_brown",
+          "description": "the belt and the leather shoes are both in view, one black and the other brown; black goes with black and brown with brown (values: belt, shoes — the colour family of each)"
+         },
+         {
+          "const": "several_jewellery_pieces_with_suit",
+          "description": "the suit carries more than one piece of jewellery besides a watch; one is enough, and a wedding ring does not count (values: count)"
+         },
+         {
+          "const": "short_sleeve_with_tie_or_suit",
+          "description": "a short-sleeved shirt stands under a tie or a suit; a long sleeve belongs there"
+         },
+         {
+          "const": "smooth_suit_jacket_with_jeans",
+          "description": "the jacket is of smooth suiting and looks like half of a suit beside jeans; a textured or unstructured blazer goes with them"
+         },
+         {
+          "const": "necktie_with_jeans",
+          "description": "a tie stands with jeans; an open collar goes with them, or tailored trousers with the tie"
+         },
+         {
+          "const": "chunky_sneakers_with_tailored_trousers",
+          "description": "thick-soled trainers stand with tailored trousers; a plain low pair or leather shoes go with them"
+         },
+         {
+          "const": "socks_with_sandals",
+          "description": "socks show in open sandals"
+         },
+         {
+          "const": "white_socks_with_dress_shoes",
+          "description": "white socks stand with leather dress shoes; socks in the colour of the trousers continue the leg"
+         },
+         {
+          "const": "casual_jacket_over_blazer",
+          "description": "a bomber, a denim, biker or other short jacket is worn over a blazer; a coat goes over it"
+         },
+         {
+          "const": "blazer_not_covered_by_outer_layer",
+          "description": "the blazer shows below the outer layer worn over it (values: edge — hem or sleeve); his coat or jacket covers the blazer completely"
+         },
+         {
+          "const": "outer_layers_end_level",
+          "description": "the open outer layer ends level with the layer under it, which looks accidental; one of them ends clearly longer (values: level — where both hems fall)"
+         },
+         {
+          "const": "outfit_two_saturated_items",
+          "description": "two items in view have saturated colours, and he chose no palette of his own; one bright item with quiet ones around it is the usual choice"
+         },
+         {
+          "const": "outfit_three_patterned_items",
+          "description": "three or more items in view have a pattern; two at most, with the third plain, is the usual choice (values: count)"
+         },
+         {
+          "const": "outfit_plain_top_without_layer",
+          "description": "a plain collarless top and trousers stand alone on a day that is not warm; an open overshirt first, else a jacket or a light sweater, completes them"
+         },
+         {
+          "const": "item_near_face_off_eye_side_hint",
+          "description": "a coloured item near his face is on the yellow-blue side opposite to his eye colour. This was tested on women's faces only, so treat it as a hint (values: eyes — the side of his eyes)"
+         },
+         {
+          "const": "legs_need_long_warm_socks",
+          "description": "his legs are bare between the lower garment and the shoes on a day that needs outerwear; long trousers or high socks cover them, warm ones when he is outdoors for long (values: outdoors — long or short, absent when he did not say)"
+         },
+         {
+          "const": "no_thermal_layer_under_trousers_in_frost",
+          "description": "trousers are the only layer on his legs in frost; a thermal base layer and long thick socks under them keep him warm; said only when he walks or waits outdoors"
          }
         ]
        },

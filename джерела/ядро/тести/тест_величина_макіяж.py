@@ -8,6 +8,7 @@ from реєстр_константи import C
 from ядро.барви_складу import барви_запису, типова_точка
 from ядро.вимір_кольору import de00, hx
 from ядро.відтінки import ВІДТІНКИ
+from ядро.готові_палітри import блок_кольору
 from ядро import величини, запит, картка, пул, розбір, суд, під_день
 from ядро.величини import макіяж
 from ядро.поняття import Ситуація, Факт
@@ -75,17 +76,35 @@ class КолірГуб(TestCase):
         self.assertFalse(макіяж.мовчить(КОД, _записана("верх", "deep_red")))
 
     def test_без_виміру_вистачає_слова_чий_блок_містить_губи(self):
-        """т6 §3.8: без точки фото досить слова. Слова пудрової рожевої означають і `dark_purplish_pink`, а їхня середина від
-        цих губ далі за крок кольору, та ближче за півтора: сама точка слова хибить."""
-        губи = Факт({"рівень": "noticeable", "губи": "#d3859e"}, "форма")
-        день = під_день.день(Ситуація(1, {"макіяж": губи}))
+        """т6 §3.8: без точки фото досить слова. Слова пудрової рожевої означають і `dark_purplish_pink`, та вужчої назви
+        в них нема, тож збіг — лише коли їхня середина ближча до губ за крок кольору."""
         верх = _записана("верх", "dark_purplish_pink")
         барва, = барви_запису(верх)
         self.assertIsNone(барва.lab)
         self.assertGreater(len(барва.коди), 1)
-        self.assertGreater(de00(hx("#d3859e"), типова_точка(барва)), C["крок_ΔE00"])
-        заяви, _ = макіяж.причини((верх, _записана("низ", "black")), день)
-        self.assertEqual([іди for _, _, іди, _ in заяви], [[верх.ід]])
+        for губи, збіг in (("#aa7a8e", True), ("#d3859e", False)):
+            self.assertEqual(блок_кольору(губи), "dark_purplish_pink")
+            self.assertIs(de00(hx(губи), типова_точка(барва)) < C["крок_ΔE00"], збіг)
+            день = під_день.день(Ситуація(1, {"макіяж": Факт({"рівень": "noticeable", "губи": губи}, "форма")}))
+            заяви, _ = макіяж.причини((верх, _записана("низ", "black")), день)
+            self.assertEqual([іди for _, _, іди, _ in заяви], [[верх.ід]] if збіг else [])
+
+    def test_строката_річ_губ_не_повторює(self):
+        """Квіти на всю сукню, помітні іншим кольором, — це візерунок, а не барва губ; дрібка чи вишивка в одному місці — ні."""
+        день = під_день.день(Ситуація(1, {"макіяж": Факт({"рівень": "noticeable", "губи": "#cfa5b2"}, "форма")}))
+        тло = "place top\nc base, main, pink, light, muted, cool: dusty powder pink\n"
+        for назва, далі, збіг in (
+                ("гладка", "", True),
+                ("квіти", "c pattern, noticeable, green, dark, clear, cool: leaf green\n"
+                          "pattern what floral; size medium; contrast sharp; where all over", False),
+                ("дрібні квіти", "c pattern, small, green, dark, clear, cool: leaf green\n"
+                                 "pattern what floral; size small; contrast sharp; where all over", True),
+                ("одна вишивка", "c pattern, noticeable, green, dark, clear, cool: leaf green\n"
+                                 "pattern what floral; size medium; contrast sharp; where one spot", True)):
+            верх = річ_запису(тло + далі, "верх")
+            with self.subTest(назва):
+                заяви, _ = макіяж.причини((верх, _записана("низ", "black")), день)
+                self.assertEqual([іди for _, _, іди, _ in заяви], [[верх.ід]] if збіг else [])
 
     def test_без_виміру_збіг_за_назвою_й_близькою_точкою(self):
         """Вишнева сукня до вишневих губ, хоч запис зве її блоком поруч; інша назва чи далека точка слова — ні. Слова

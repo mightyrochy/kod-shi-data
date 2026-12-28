@@ -1,6 +1,9 @@
 """Довідник і вхідні ознаки портрета."""
+import dataclasses as _dc
 import json as _json
 import збирач_промптів as _ЗП
+import слова_про_нього as _ВІН
+from ядро.стать import ЖІНКА, СТАТІ, ЧОЛОВІК
 from протокол import РЕГ_ІД_ПРАВИЛА, без_ід_рядків, без_ід, без_ід_глибоко
 import face_features as _ОЗ
 import колорит_коду as _КК
@@ -61,6 +64,13 @@ def довідник(_вхід=None):
 ПРИЧИНИ_ПОРТРЕТА = ("portrait_black_white", "portrait_heavy_filter", "portrait_face_small",
                     "portrait_coloured_light", "portrait_overexposed", "portrait_too_dark", "portrait_no_face")
 _КК_ПЕРЕЛІК = {п: "|".join(_КК.ПЕРЕЛІКИ[п]) for п in _КК.ПЕРЕЛІКИ}
+# Де на портреті шукати волосся: у голеного чи лисого чоловіка його колір біля обличчя несе борода.
+_ВОЛОССЯ_ПОРТРЕТА = {ЖІНКА: "Hair: the main mass near the face.",
+                     ЧОЛОВІК: "Hair: the main mass near the face; on a shaved or bald head it is the beard, and with no "
+                              f"beard either there is no hair: the hair fields are null, reason {_КК.НЕМА_ВОЛОССЯ} "
+                              "(hidden is for hair that is there but covered)."}
+# Причину «волосся нема» бачить лише запит про чоловіка: у жіночому вона нічого не пояснює.
+_ПРИЧИНИ_ПОРТРЕТА = {ЖІНКА: _КК.ПРИЧИНИ, ЧОЛОВІК: (*_КК.ПРИЧИНИ, _КК.НЕМА_ВОЛОССЯ)}
 ЧИТАННЯ_ПОРТРЕТА = _ЗП.Оголошення(
     задача="колір_портрета",
     роль="You read a woman's visible colouring from her portrait photo.",
@@ -74,7 +84,7 @@ _КК_ПЕРЕЛІК = {п: "|".join(_КК.ПЕРЕЛІКИ[п]) for п in _КК
         "\"photo\" is usable whenever at least one field can be told. Only when not one field can be told is it the one "
         "reason that hides them all; then every field is null. A photo without a face is portrait_no_face, whatever "
         "skin or hair it shows.",
-        "Skin: an evenly lit patch of cheek, forehead or jaw. Hair: the main mass near the face. Eyes: the iris body "
+        "Skin: an evenly lit patch of cheek, forehead or jaw. " + _ВОЛОССЯ_ПОРТРЕТА[ЖІНКА] + " Eyes: the iris body "
         "(not pupil, rim or glint). Take colours from her, not from the background or clothes.",
         "Pick the closest code at a boundary between two readable steps.",
         "Every value is one code from its list, or null when it cannot be told from this frame; then put the reason "
@@ -90,7 +100,7 @@ _КК_ПЕРЕЛІК = {п: "|".join(_КК.ПЕРЕЛІКИ[п]) for п in _КК
             "hair_depth": _КК_ПЕРЕЛІК["hair_depth"], "hair_tone": _КК_ПЕРЕЛІК["hair_tone"],
             "hair_grey": _КК_ПЕРЕЛІК["hair_grey"], "eye_family": "|".join(_ОЗ.КОДИ_ОЧЕЙ),
             "eye_depth": _КК_ПЕРЕЛІК["eye_depth"], "clarity": _КК_ПЕРЕЛІК["clarity"],
-            "unknown": {"<field>": "|".join(_КК.ПРИЧИНИ)}},
+            "unknown": {"<field>": "|".join(_ПРИЧИНИ_ПОРТРЕТА[ЖІНКА])}},
     поля_виходу={
         "photo": "usable / portrait_black_white (no colour in the photo) / portrait_heavy_filter (a filter replaced "
                  "the true colours) / portrait_face_small (too few pixels to make out any colour of her) / "
@@ -123,7 +133,16 @@ _КК_ПЕРЕЛІК = {п: "|".join(_КК.ПЕРЕЛІКИ[п]) for п in _КК
 )
 
 
-def промпт_кольору():
+def промпт_кольору(стать=ЖІНКА):
     """Промпт зчитування її кольорів із портрета — рядок JSON збирача. Сталий: даних, крім
     самого фото (його показ чіпляє картинкою), у виклику нема."""
-    return _json.dumps(_ЗП.зібрати(ЧИТАННЯ_ПОРТРЕТА, {"photo_of_her": True}), ensure_ascii=False)
+    о = _dc.replace(ЧИТАННЯ_ПОРТРЕТА, правила=tuple(
+        п.replace(_ВОЛОССЯ_ПОРТРЕТА[ЖІНКА], _ВОЛОССЯ_ПОРТРЕТА[стать]) for п in ЧИТАННЯ_ПОРТРЕТА.правила),
+        скелет={**ЧИТАННЯ_ПОРТРЕТА.скелет, "unknown": {"<field>": "|".join(_ПРИЧИНИ_ПОРТРЕТА[стать])}})
+    запит = _ЗП.зібрати(о, {"photo_of_her": True})
+    return _json.dumps(_ВІН.тіло(запит) if стать == ЧОЛОВІК else запит, ensure_ascii=False)
+
+
+def промпти_кольору():
+    """Обидва сталі промпти для сторінки: стать → рядок."""
+    return {стать: промпт_кольору(стать) for стать in СТАТІ}

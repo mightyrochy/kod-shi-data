@@ -1,13 +1,16 @@
 """Правила корпусу на її питання (`слова_правил/розмова.py`): стоять у кожному запиті розмови (#7295), факти — за питанням."""
 import sys
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from ядро import готові_палітри, під_день, ситуація as ситуація_м, слова_правил, її_барви  # noqa: E402
 from ядро.відтінки import ВІДТІНКИ  # noqa: E402
+from ядро.поняття import Факт  # noqa: E402
 from ядро.слова_правил import картка, розмова  # noqa: E402
+from ядро.стать import ЖІНКА, ЧОЛОВІК  # noqa: E402
 from ядро.тести.записи_проб import збережений
 from ядро.тести import тест_готові_палітри as готові  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
@@ -38,7 +41,7 @@ class СловаРозмови(unittest.TestCase):
                               for вид in (слова_правил.РОЗМОВА, слова_правил.РОЗМОВА_З_ФАКТАМИ))
         self.assertEqual(set(з_фактів), З_ФАКТІВ)
         розмовні += з_фактів
-        self.assertEqual({с.код for с in розмова.СЛОВА}, ПОЛОЖЕННЯ)
+        self.assertEqual({с.код for с in розмова.СЛОВА if с.кому in (None, ЖІНКА)}, ПОЛОЖЕННЯ)
         self.assertEqual(set(розмовні), ПОЛОЖЕННЯ | СУСІДНІ | {с.код for с in картка.СЛОВА})
         self.assertEqual(len(розмовні), len(set(розмовні)))
         for вид in ("складання", "ремонт", "вибір", "опис", "відбір"):
@@ -168,6 +171,8 @@ class Відповідь(unittest.TestCase):
         мода = next(с.текст for с in розмова.СЛОВА if с.код == "K-REG-04")
         for слово in ("Vogue UA", "autumn-winter 2026/27", "faux fur", "white denim", "rolled-up sleeves"):
             self.assertIn(слово, мода)
+        # «Чи модні балетки?» — рядок про хутро не відповідь, а в розмові стояв щоразу.
+        self.assertIn("another thing, name none of these", мода)
 
     def test_суд_речі_несе_її_шафу_без_теми(self):
         """R-USE-06: «чи брати» каже, що з її речей із нею носитиме, — шафа йде із судом речі, темою її не просять."""
@@ -214,6 +219,35 @@ class Відповідь(unittest.TestCase):
 
         теми = ІНСТРУМЕНТИ["judge_item"]["вхід"]["properties"]["topics"]
         self.assertEqual(теми["items"]["enum"], list(розмова.ТЕМИ))
+
+
+class РозмоваЗЧоловіком(unittest.TestCase):
+    """#7493: перший хід каже йому, чого не дивуватись, як пояснити пораду й підібрати піджак;
+    з фактами шафи — з чого почати гардероб."""
+
+    @staticmethod
+    def _слова(вид, **поля):
+        день = під_день.день(ситуація("ж3"), стать=ЧОЛОВІК)
+        с = replace(день.ситуація, сказала={**день.ситуація.сказала, **поля})
+        return {п["id"]: п["rule"] for п in слова_правил.для(вид, replace(день, ситуація=с), ())}
+
+    def test_слова_першого_ходу(self):
+        слова = self._слова(слова_правил.РОЗМОВА)
+        self.assertEqual({код for код in слова if код.startswith("K-MEN")},
+                         {"K-MEN-72", "K-MEN-22", "K-MEN-09", "K-MEN-01", "K-MEN-28", "K-MEN-34"})
+        self.assertIn("no surprise or refusal", слова["K-MEN-72"])
+        self.assertIn("only for a goal he named", слова["K-MEN-09"])
+        self.assertIn("K-MEN-68.wardrobe", self._слова(слова_правил.РОЗМОВА_З_ФАКТАМИ))
+
+    def test_сукні_й_помада_лише_на_його_слово(self):
+        слова = self._слова(слова_правил.РОЗМОВА)
+        self.assertNotIn("dresses", слова["R-USE-09"])
+        self.assertNotIn("R-CHEV-18", слова)
+        self.assertIn("R-CHEV-18", self._слова(слова_правил.РОЗМОВА, макіяж=Факт({"рівень": "bold"}, "форма")))
+
+    def test_решту_чує_ту_саму(self):
+        його = set(self._слова(слова_правил.РОЗМОВА)) | set(self._слова(слова_правил.РОЗМОВА_З_ФАКТАМИ))
+        self.assertLessEqual(ПОЛОЖЕННЯ - {"R-CHEV-18"}, його)
 
 
 if __name__ == "__main__":

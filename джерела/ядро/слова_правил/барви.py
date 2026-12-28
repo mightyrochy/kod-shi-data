@@ -9,9 +9,14 @@ K-OCC-01. R-CHEV-15 і K-COND-05 називають кольори палітр�
 ремонті вітрини не видно, тож там його нема. Колір поза палітрою біля обличчя позначено в рядку речі (K-PAL-09), на її краю —
 теж (K-PAL-16), як і те, чи дуже він забарвить обличчя (R-CHEV-13). Відтінок за
 очима (R-COL-17), близькі кроки (K-CON-01) і тканина біля шиї (R-CHEV-15) у корпусі — підказки, тож і звучать підказками;
-твердо сказано лише, що очі важать більше за шкіру. K-CON-01 мовчить лише в складанні, коли ту саму міру кроків каже K-COL-03 (`колір_образу`)."""
+твердо сказано лише, що очі важать більше за шкіру. K-CON-01 мовчить лише в складанні, коли ту саму міру кроків каже K-COL-03 (`колір_образу`).
+
+Чоловікові (`кому=ЧОЛОВІК`, #7493) контраст і очі — слабші підказки (K-MEN-15): першість очей перевірено на жіночих обличчях.
+Слова про макіяж (K-MUA-01, R-MUA-04) позначки не мають: їхня умова справджується лише тоді, коли макіяж назвали самі."""
+from ..величини import колір_дрес_коду
 from ..величини.макіяж import є_річ_кольору_губ
 from ..її_барви import помітний_макіяж, чорна_біля_обличчя, чорне_тримає
+from ..стать import ЖІНКА, ЧОЛОВІК
 from . import ВИБІР, ОПИС, РЕМОНТ, СКЛАДАННЯ, Позначка, Слово
 from ..відтінки import ВІДТІНКИ
 from ..світлота import КРОК_СВІТЛОТИ
@@ -149,6 +154,21 @@ def _контраст_образу(д):
     return "Her hair, skin and eyes are close in lightness: soft, close light-dark steps usually suit her."
 
 
+def _його_контраст(д):
+    if її_контраст(д) == ["high"]:
+        return ("His hair, skin and eyes differ much in lightness: dark over a white shirt suits him; only a hint, his taste "
+                "wins.")
+    if _губи_додають_крок(д):
+        return "His hair, skin and eyes are close in lightness, but his lips today carry one stronger light-dark step."
+    return ("His hair, skin and eyes are close in lightness: middle tones, a light-blue shirt; only a hint, a beard adds "
+            "contrast.")
+
+
+# K-MEN-15, BREAKS: вечірній код сам каже чорне й біле, а прощання — темне з білою сорочкою (K-OCC-01).
+_не_сказано_інше = не(будь(жалоба, сказала("письмовий_код", "black_tie_optional", "black_tie", "creative_black_tie",
+                                           "white_tie")))
+
+
 def _чорне_не_її(д):
     """Чорне, якого просить вона чи жалоба, не її, коли його не тримає обличчя й нема в її палітрі."""
     return not чорне_тримає(_глибина_очей(д), її_контраст(д)) and "black" not in взяті_кольори(д).values()
@@ -165,6 +185,14 @@ def _не_її_колір(д):
                 "(near_face); keep the look's contrast close to her face's.")
     return ("The day calls for a colour that is not hers: keep it from her face, or break it there with her own white, metal "
             "or scarf (near_face); keep the look's contrast close to her face's.")
+
+
+def _не_його_колір(д):
+    """K-PAL-08 чоловікові: на прощанні біля обличчя вже біла сорочка з темною краваткою (K-OCC-01)."""
+    if жалоба(д, ()):
+        return "Mourning colours are not his: the white shirt keeps them from his face, and nothing else is needed for that."
+    return ("The day calls for a colour that is not his: keep it from his face, or break it there with his own white, metal "
+            "or scarf (near_face); keep the look's contrast close to his face's.")
 
 
 def _помітність(д):
@@ -292,6 +320,12 @@ def _за_очима(д, речі):
     return f"Near her face her eyes lead over her skin. {підказка}. Her stated taste wins."
 
 
+def _за_його_рисами(д, речі):
+    як = "leans with" if any(_до_очей(р, д) == "за" for р in речі) else "leans away from"
+    return (f"His eyes, hair and skin count alike near his face: a colour noted \"{як} his eyes\" is only a hint. His taste "
+            "wins.")
+
+
 def _лише_вдома(д, _речі):
     return {е.місце for е in _значення(д.ситуація.сказала["етапи"])} == {"home"}
 
@@ -305,13 +339,25 @@ _виступає_не_з_дому = усі(будь(сказала("роль", 
 _чужий_колір_дня = усі(_колорит_відомий, будь(_жалоба_не_її, _просила_чужий_колір))
 
 СЛОВА = (
+    # Її власне «хочу зелене» сюди не йде: зелена річ із білим рисунком їй годиться.
+    Слово("K-IO-04",
+          "The dress code names a colour: an item counts as in it only when all its noticeable colours do: print, trim, "
+          "contrast parts, not just the background.",
+          lambda д, _речі: bool(колір_дрес_коду.названо(д)), (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-CON-01",
-          _контраст_образу, усі(_контраст_певний, не(близькі_кроки)), (СКЛАДАННЯ,)),
+          _контраст_образу, усі(_контраст_певний, не(близькі_кроки)), (СКЛАДАННЯ,), кому=ЖІНКА),
+    Слово("K-CON-01",
+          _його_контраст, усі(_контраст_певний, не(близькі_кроки), _не_сказано_інше), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     Слово("K-CON-01.repair",
-          _контраст_образу, _контраст_певний, (РЕМОНТ,)),
+          _контраст_образу, _контраст_певний, (РЕМОНТ,), кому=ЖІНКА),
+    Слово("K-CON-01.repair",
+          _його_контраст, усі(_контраст_певний, _не_сказано_інше), (РЕМОНТ,), кому=ЧОЛОВІК),
     Слово("R-COL-17",
           _за_очима,
-          _є_за_очима, (СКЛАДАННЯ, РЕМОНТ), з_речей=True),
+          _є_за_очима, (СКЛАДАННЯ, РЕМОНТ), з_речей=True, кому=ЖІНКА),
+    Слово("R-COL-17",
+          _за_його_рисами,
+          _є_за_очима, (СКЛАДАННЯ, РЕМОНТ), з_речей=True, кому=ЧОЛОВІК),
     Слово("R-CHEV-15",
           _біля_шиї, усі(_колорит_відомий, lambda д, речі: _при_шиї(д, речі) is not None), (СКЛАДАННЯ,), з_речей=True),
     Слово("K-COND-05",
@@ -335,7 +381,9 @@ _чужий_колір_дня = усі(_колорит_відомий, будь(
           "head-to-lips monochrome is the deliberate idea.",
           є_річ_кольору_губ, (СКЛАДАННЯ, РЕМОНТ)),
     Слово("K-PAL-08",
-          _не_її_колір, _чужий_колір_дня),
+          _не_її_колір, _чужий_колір_дня, кому=ЖІНКА),
+    Слово("K-PAL-08",
+          _не_його_колір, _чужий_колір_дня, кому=ЧОЛОВІК),
     Слово("K-PAL-12",
           _помітність,
           усі(намір("statement"), _м_яка)),
@@ -387,8 +435,8 @@ def _безбарвна_біля_обличчя(проти_шкіри):
     Позначка("R-CHEV-04", "no tint, darker than her skin", _безбарвна_біля_обличчя("темніша")),
     Позначка("R-CHEV-04", "no tint, lighter than her skin", _безбарвна_біля_обличчя("світліша")),
     Позначка("R-CHEV-04", "no tint, as light as her skin", _безбарвна_біля_обличчя("близька")),
-    Позначка("R-COL-17", "leans with her eyes", lambda д, річ: _до_очей(річ, д) == "за"),
-    Позначка("R-COL-17", "leans away from her eyes", lambda д, річ: _до_очей(річ, д) == "проти"),
+    *(Позначка("R-COL-17", f"leans {куди} {чиї} eyes", lambda д, річ, бік=бік: _до_очей(річ, д) == бік, кому=кому)
+      for чиї, кому in (("her", ЖІНКА), ("his", ЧОЛОВІК)) for куди, бік in (("with", "за"), ("away from", "проти"))),
     Позначка("R-CHEV-16", "glossy, saturated: tints chin and neck", _блискуча_барва),
     Позначка("R-CHEV-13", "tints her face more", _забарвлює("дужче")),
     Позначка("R-CHEV-13", "vivid tint, partly softened", _забарвлює("пригашено")),

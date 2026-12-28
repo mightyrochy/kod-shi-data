@@ -162,7 +162,8 @@ class ЇїВідмова(unittest.TestCase):
                     self.assertEqual({з.рядок["id"] for з in (*точні, *ближчі)}, {"чиста вовна", "бавовна"})
 
     def test_назване_стилісткою_доповнення(self):
-        добір = SimpleNamespace(види_докупити=None, види_продажу=(), відмови=({"речі": [{"material.what": ["leather"]}]}, ()))
+        добір = SimpleNamespace(види_докупити=None, види_продажу=(), стать="woman",
+                                відмови=({"речі": [{"material.what": ["leather"]}]}, ()))
         for матеріал, стан, словом in (("leather", "no_pool_match", False), ("lace", "not_in_catalogue", True)):
             група, = додатки.потреби(добір, [{"kind": "gloves", "name": "рукавички", "must_match": {"material": матеріал}}])
             self.assertEqual((група.стан, група.словом), (стан, словом))

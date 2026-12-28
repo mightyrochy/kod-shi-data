@@ -15,6 +15,7 @@ on:
       - 'джерела/**'
       - '!джерела/аудит/ДОСЯЖНІСТЬ.md'
       - 'каталог_повний.xml.gz'
+      - 'каталог_записи_чоловічі_v1.jsonl.gz'
       - 'аудит/проби/**'
       - '!аудит/проби/автоживий-*/**'
       - 'index.html'
@@ -165,7 +166,7 @@ jobs:
                 аудит/проби/автоживий-*) ;;
                 аудит/проби/нічні/*)
                   if [ "${GITHUB_EVENT_NAME}" = pull_request ]; then zapysy=true; else produkt=true; fi ;;
-                джерела/*|аудит/проби/*|каталог_повний.xml.gz|index.html|build.txt|.github/workflows/zbirka.yml|.github/scripts/perevirene-derevo.sh) produkt=true ;;
+                джерела/*|аудит/проби/*|каталог_повний.xml.gz|каталог_записи_чоловічі_v1.jsonl.gz|index.html|build.txt|.github/workflows/zbirka.yml|.github/scripts/perevirene-derevo.sh) produkt=true ;;
               esac
               case "${shliakh}" in
                 *.md|джерела/прилади/журнал_і_розмір_правил.py|.github/workflows/zbirka.yml) pravyla=true ;;
@@ -194,7 +195,7 @@ jobs:
             fi
             if [[ "${SHTAMP}" =~ ^[0-9a-f]{40}$ ]] && git fetch --no-tags --filter=blob:none --depth=1 origin "${SHTAMP}" 2>/dev/null; then
               if [ -n "$(git -c core.quotepath=off diff --name-only "${SHTAMP}" "${GITHUB_SHA}" -- джерела аудит/проби \
-                         каталог_повний.xml.gz .github/workflows/zbirka.yml .github/scripts/perevirene-derevo.sh ':(exclude)джерела/аудит/ДОСЯЖНІСТЬ.md' \
+                         каталог_повний.xml.gz каталог_записи_чоловічі_v1.jsonl.gz .github/workflows/zbirka.yml .github/scripts/perevirene-derevo.sh ':(exclude)джерела/аудит/ДОСЯЖНІСТЬ.md' \
                          ':(exclude,glob)аудит/проби/автоживий-*/**')" ]; then
                 produkt=true
                 echo "джерела новіші за опублікований штамп ${SHTAMP} — повний шлях" >> "$GITHUB_STEP_SUMMARY"
@@ -255,6 +256,7 @@ jobs:
             /джерела/
             /каталог_повний.xml.gz
             /каталог_записи_v1.jsonl.gz
+            /каталог_записи_чоловічі_v1.jsonl.gz
             /каталог_записи_речей_v1.json.gz
             /каталог_звіт_v1.json
             /каталог_маніфест_кадрів.json.gz
@@ -440,6 +442,7 @@ jobs:
             /джерела/
             /каталог_повний.xml.gz
             /каталог_записи_v1.jsonl.gz
+            /каталог_записи_чоловічі_v1.jsonl.gz
             /каталог_записи_речей_v1.json.gz
             /каталог_звіт_v1.json
             /каталог_маніфест_кадрів.json.gz
@@ -509,8 +512,10 @@ jobs:
           sparse-checkout: |
             /.gitattributes
             /джерела/
+            /zhnyvarka/
             /каталог_повний.xml.gz
             /каталог_записи_v1.jsonl.gz
+            /каталог_записи_чоловічі_v1.jsonl.gz
             /каталог_записи_речей_v1.json.gz
             /каталог_звіт_v1.json
             /каталог_маніфест_кадрів.json.gz
@@ -550,7 +555,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: pokaz-povnyi-${{ inputs.pislia || github.sha }}
-          path: index.html
+          path: |
+            index.html
+            каталог_чоловіка.bin
           if-no-files-found: error
           retention-days: 7
 
@@ -573,6 +580,7 @@ jobs:
             /джерела/
             /каталог_повний.xml.gz
             /каталог_записи_v1.jsonl.gz
+            /каталог_записи_чоловічі_v1.jsonl.gz
             /каталог_записи_речей_v1.json.gz
             /каталог_звіт_v1.json
             /каталог_маніфест_кадрів.json.gz
@@ -680,8 +688,10 @@ jobs:
           sparse-checkout: |
             /.gitattributes
             /джерела/
+            /zhnyvarka/
             /каталог_повний.xml.gz
             /каталог_записи_v1.jsonl.gz
+            /каталог_записи_чоловічі_v1.jsonl.gz
             /каталог_записи_речей_v1.json.gz
             /каталог_звіт_v1.json
             /каталог_маніфест_кадрів.json.gz
@@ -751,8 +761,10 @@ jobs:
           sparse-checkout: |
             /.gitattributes
             /джерела/
+            /zhnyvarka/
             /каталог_повний.xml.gz
             /каталог_записи_v1.jsonl.gz
+            /каталог_записи_чоловічі_v1.jsonl.gz
             /каталог_записи_речей_v1.json.gz
             /каталог_звіт_v1.json
             /каталог_маніфест_кадрів.json.gz
@@ -824,6 +836,7 @@ jobs:
             /джерела/
             /каталог_повний.xml.gz
             /каталог_записи_v1.jsonl.gz
+            /каталог_записи_чоловічі_v1.jsonl.gz
             /каталог_записи_речей_v1.json.gz
             /каталог_звіт_v1.json
             /каталог_маніфест_кадрів.json.gz
@@ -969,6 +982,7 @@ jobs:
             /джерела/
             /каталог_повний.xml.gz
             /каталог_записи_v1.jsonl.gz
+            /каталог_записи_чоловічі_v1.jsonl.gz
             /каталог_записи_речей_v1.json.gz
             /каталог_звіт_v1.json
             /каталог_маніфест_кадрів.json.gz
@@ -1086,6 +1100,7 @@ jobs:
             /джерела/
             /каталог_повний.xml.gz
             /каталог_записи_v1.jsonl.gz
+            /каталог_записи_чоловічі_v1.jsonl.gz
             /каталог_записи_речей_v1.json.gz
             /каталог_звіт_v1.json
             /каталог_маніфест_кадрів.json.gz
@@ -1148,6 +1163,7 @@ jobs:
           name: publikatsiia-${{ inputs.pislia || github.sha }}
           path: |
             index.html
+            каталог_чоловіка.bin
             джерела/аудит/ДОСЯЖНІСТЬ.md
           if-no-files-found: error
           retention-days: 7
@@ -1196,6 +1212,7 @@ jobs:
             /.gitattributes
             /build.txt
             /index.html
+            /каталог_чоловіка.bin
             /джерела/аудит/ДОСЯЖНІСТЬ.md
 
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
@@ -1246,7 +1263,7 @@ jobs:
               exit 1
             fi
             mkdir -p "${ART}"
-            cp index.html "${ART}/index.html"
+            cp index.html каталог_чоловіка.bin "${ART}/"
             cp "${ZVIT}" "${ART}/zvit.md"
             MSG="збірка: ${SHTAMP}"
           fi
@@ -1286,10 +1303,10 @@ jobs:
             fi
             if [ -z "${KOMIT}" ]; then
               if [ "${PRODUKT}" != "false" ]; then
-                cp "${ART}/index.html" index.html
+                cp "${ART}/index.html" "${ART}/каталог_чоловіка.bin" .
                 cp "${ART}/zvit.md" "${ZVIT}"
                 printf '%s' "${SOURCE_SHA}" > build.txt
-                git add index.html build.txt "${ZVIT}"
+                git add index.html build.txt каталог_чоловіка.bin "${ZVIT}"
               fi
               git add -A аудит/БЕКЛОГ.md
               if [ -d аудит/дошка_архів ]; then git add -A аудит/дошка_архів; fi

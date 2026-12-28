@@ -657,11 +657,12 @@ _ПОЛЯ_КОМЕНТАРЯ = {
 }
 
 
-def схема_коментаря():
-    """Форма перекладу коментаря з вимогами за договором ядра."""
+def схема_коментаря(стать=None):
+    """Форма перекладу коментаря з вимогами за договором ядра; речі в ньому — словами таблиці цієї статі."""
     from ядро.договір_розмови import вимоги_коментаря
+    from ядро.стать import ЖІНКА
 
-    вимоги = вимоги_коментаря()
+    вимоги = вимоги_коментаря(стать or ЖІНКА)
     визначення = dict(вимоги.pop("$defs"), free_text=_СХЕМА_ВІЛЬНОГО_ТЕКСТУ)
     return {"type": "object", "additionalProperties": False,
             "properties": dict(_ПОЛЯ_КОМЕНТАРЯ, requirements=вимоги), "$defs": визначення}
@@ -671,6 +672,16 @@ def схема_коментаря():
 # тут те саме словами: «там не штани, а вершкові ботильйони, чорні — запасні». Дія — тієї самої форми, що дотик
 # (`ядро.образ_з_фото.виправити_речі`): op, item, slot, kind, color, in_outfit — коди, слів ядра нема.
 ДІЇ_ПЕРЕЛІКУ = ("remove", "set", "add")
+def виправлення_переліку(стать):
+    """Дії над переліком речей; місця — людини цієї статі."""
+    from ядро.місце_речі import коди_місць
+
+    дії = ВИПРАВЛЕННЯ_ПЕРЕЛІКУ["actions"]
+    поля = дії["items"]["properties"]
+    місце = {**поля["slot"], "enum": [*коди_місць(стать), UNKNOWN]}
+    return {"actions": {**дії, "items": {**дії["items"], "properties": {**поля, "slot": місце}}}}
+
+
 ВИПРАВЛЕННЯ_ПЕРЕЛІКУ = {
     "actions": _список({
         "type": "object", "additionalProperties": False, "required": ["op"],
@@ -1208,12 +1219,16 @@ def _опис_keep_by():
                                        "or a textile",
     # Розщеплення змішаних кодів (Е3-заміна-з-перевіркою): суддя без пулу кандидатів не називає заміни; лишається
     # порада без заміни. Змішані коди, з яких розщеплено нові (тут і нижче), — без емітента.
-    "warm_socks_and_less_time_outdoors": "the pair is her own choice and stays: warm socks if the pair has room for them, "
-                                         "and less time standing outdoors",
+    "warm_socks_and_less_time_outdoors": "the pair is her own choice and stays: less time standing outdoors, and for a long "
+                                         "way warm socks if the pair has room for them",
+    "thick_socks_and_less_time_outdoors": "the pair may stay: less time standing outdoors, and for a long way thick "
+                                          "warm socks under it",
+    "warm_layer_under_outerwear": "the outer layer may stay: a warm sweater or cardigan under it",
     "dry_ground_and_less_time_outdoors": "the pair may stay: wear it on dry ground and spend little time outdoors, or take "
                                          "a boot or an ankle boot",
     "dense_tights_or_closed_pair": "the pair may stay: dense tights under it and less time standing outdoors, or a closed "
                                    "pair",
+    "less_time_outdoors_or_closed_pair": "the pair may stay for a short time outdoors; for a long way a closed pair",
     "waterproof_before_wet_day": "not in this weather untreated: waterproof it beforehand, three times with full "
                                  "drying in between",
     "shake_off_snow_then_dry_and_brush": "the item may stay: shake dry snow off before it melts, then dry it away from "
@@ -2928,9 +2943,13 @@ def _опис_keep_by():
                                            "the hem under it; hem_on_goal_zones — the zones she wants less attention "
                                            "on where the layer's hem falls; the length was chosen for warmth all the "
                                            "same)",
+    "ears_open_in_frost": "nothing in the outfit covers the ears in frost: a warm hat over the ears, any plain one, goes "
+                          "on for the way outside. The outfit needs no change and no hat of its own (values: "
+                          "weather_band — the day's weather band code; cold_hat — the headwear here leaves the ears "
+                          "cold; hood — the outer layer has one; hat_off — where the hat comes off)",
     "trousers_only_layer_on_legs_in_frost": "the trousers are the only layer on her legs in frost and their record does "
-                                            "not prove them warm: warm tights or thermal leggings fit under them, the "
-                                            "more so on a long walk. This does not prove that her legs will be cold "
+                                            "not prove them warm, and she is outdoors for long: warm tights or thermal "
+                                            "leggings fit under them. This does not prove that her legs will be cold "
                                             "(values: weather_band — the day's weather band code)",
     "fill_power_without_fill_weight": "fill power without fill weight is no warmth measure",
     "ask_fill_weight_or_ignore_fill_power": "ask for the weight of the filling, or do not use fill power in "
@@ -3989,8 +4008,16 @@ if _спільні:
     "low_warm_pair_in_frost": "by its record this pair is warm inside but low: in this frost it suits dry ground and a "
                               "short time outdoors, after boots and ankle boots (values: weather_band — the day's "
                               "weather band code)",
+    "mesh_pair_in_frost": "the upper of this pair is mesh, so in this frost it does not warm even with fur inside "
+                          "(values: weather_band — the day's weather band code)",
+    "pair_sold_for_warmer_season": "the shop sells this pair for a warmer season than this cold day (values: "
+                                   "weather_band — the day's weather band code)",
+    "outerwear_sold_for_warmer_season": "the shop sells this outer layer for a warmer season than this cold day (values: "
+                                        "weather_band — the day's weather band code)",
     "open_shoe_in_cold": "by its record this pair leaves the toes or the heel open on a cold day (values: weather_band — "
                          "the day's weather band code)",
+    "open_shoe_in_cold_short_way": "by its record this pair leaves the toes or the heel open on a cold day, and socks do "
+                                   "not go with open sandals (values: weather_band — the day's weather band code)",
     "shoes_type_unknown": "the record does not say whether these shoes are a boot or an ankle boot, which a frost day "
                           "needs (values: weather_band — the day's weather band code)",
     "shoes_warmth_unknown": "the record does not say whether these shoes warm in this deep frost: neither insulation "
@@ -4064,8 +4091,9 @@ if _спільні:
                                   "pronounced shine and is certainly shinier than every other visible major item, so it "
                                   "pulls the eye there",
     "legs_without_own_layer": "the legs lack their own layer between the lower garment and the shoes on a day "
-                              "that needs outerwear; in frost sheer tights are not such a layer. A closed outer layer may "
-                              "cover the gap",
+                              "that needs outerwear; in frost sheer tights are not such a layer unless she is outdoors "
+                              "for a few minutes only. A closed outer layer may cover the gap (values: outdoors — long or short, "
+                              "absent when she did not say)",
     "hem_position_unknown": "the item record does not say where the hem falls relative to the widest point of the "
                             "area she wants to give less emphasis",
     "hem_near_widest_point_of_goal_zone": "the possible positions of the hem include the widest point of the "
@@ -4159,6 +4187,88 @@ if _спільні:
     "weather_unknown": "the record says nothing of this item's weather — no shop season, warmth or "
                        "thickness — so whether it suits the day's weather band is unknown (values: weather_band — the "
                        "day's weather band code)",
+    # K-KOH-05, K-MEN-10 — складник, якого чоловічий письмовий дрес-код не має (`правила_речі/дрес_код.py`).
+    "outside_written_dress_code_row": "this item does not belong to the dress code written on his invitation or kept "
+                                      "at his work (values: dress_code — the code; none for the office)",
+    # Чоловічі м'які осі добору (`правила_речі/чоловічі.py`, `постать_і_силует.py`, `верхній_одяг.py`).
+    "jacket_ends_on_belly": "the jacket ends at the waist or pulls in there, so its edge lies on the belly he wants "
+                            "to give less emphasis",
+    "low_rise_under_belly": "the waistband of these trousers sits low, under the belly he wants to give less emphasis",
+    "narrow_waist_over_belly": "this top is cut narrow at the waist, where the belly he wants to give less emphasis lies, "
+                               "so it may be tight over it (values: zones — his goal zone codes)",
+    "outer_layer_narrows_shoulders": "this outer layer has a raglan or dropped shoulder, without a clear shoulder line, and "
+                                     "he named his shoulders",
+    "blazer_leaves_seat_uncovered": "the blazer ends at the hip bones and leaves his seat uncovered",
+    "black_suit_by_day": "a black suit reads as evening wear or mourning; for work and a daytime wedding navy or grey "
+                         "comes first",
+    "narrow_leg_under_belly": "the trouser legs narrow toward the hem under the belly he wants to give less emphasis, "
+                              "so the belly looks larger against them",
+    "large_print_over_belly": "a large print covers the top over the belly he wants to give less emphasis",
+    "ripped_jeans": "these jeans are ripped, and he named no style where that belongs",
+    "worn_out_jeans": "these jeans are strongly distressed, and he named no style where that belongs",
+    "skinny_jeans": "these jeans are tight at the hip and narrow to the ankle; a straight or slim leg suits more "
+                    "outfits",
+    "shorts_out_of_place": "shorts do not fit an event or a place of his day: work, theatre, a church, a farewell or "
+                           "a formal event",
+    "cargo_pockets_on_shorts": "these shorts have cargo pockets; plain shorts look tidier",
+    "cargo_trousers_out_of_place": "cargo trousers are for everyday wear, not for work, a dinner or an event of his day",
+    "joggers_out_of_place": "joggers do not fit an event or a place of his day: work, a dinner or an event",
+    "tracksuit_not_asked_for": "a tracksuit is for sport and home, and his day names neither",
+    "smooth_sole_in_rain": "the sole is smooth and slips on wet ground",
+    # Чоловічі величини складеного образу (`величини/чоловічі_*.py`, `чоловічий_костюм.py`).
+    "low_rise_under_closed_blazer": "the trousers sit low under the closed blazer, so a wedge of shirt shows between "
+                                    "the button and the waistband; a higher rise closes it, and so does the blazer "
+                                    "worn open",
+    "sport_shoes_with_smooth_suit": "trainers or canvas shoes stand with a suit of smooth suiting; leather shoes "
+                                    "belong to it, while a cotton, linen or textured suit takes clean trainers",
+    "plain_black_oxfords_with_jeans": "plain black oxfords, the dressiest lace-ups, stand with jeans; loafers, derbies, "
+                                      "chukka or chelsea boots go with them",
+    "belt_with_braces": "a belt and braces are worn together; one of them holds the trousers",
+    "belt_on_trousers_without_loops": "a belt is added to trousers that have no belt loops; they are worn without one",
+    "camp_collar_under_jacket_or_tie": "a camp-collar shirt stands under a jacket or with a tie; it is worn open and "
+                                       "loose, on its own",
+    "suit_with_bow_tie_is_not_black_tie": "the invitation asks for a dinner suit, and an ordinary suit with a bow tie is "
+                                          "not one; tell him so and suggest renting or his own (values: dress_code)",
+    "written_dress_code_part_missing": "the outfit has no part that the dress code on his invitation is built of; name "
+                                       "it and suggest renting or his own (values: dress_code, missing — the parts)",
+    "noticeable_colour_outside_dress_code": "the dress code names a colour and the ground of this item is in it, but a "
+                                            "noticeable print or trim is not, so the whole item does not read as that "
+                                            "colour; take one whose every noticeable colour is in it",
+    "belt_and_dress_shoes_black_against_brown": "the belt and the leather shoes are both in view, one black and the "
+                                                "other brown; black goes with black and brown with brown (values: "
+                                                "belt, shoes — the colour family of each)",
+    "several_jewellery_pieces_with_suit": "the suit carries more than one piece of jewellery besides a watch; one is "
+                                          "enough, and a wedding ring does not count (values: count)",
+    "short_sleeve_with_tie_or_suit": "a short-sleeved shirt stands under a tie or a suit; a long sleeve belongs there",
+    "smooth_suit_jacket_with_jeans": "the jacket is of smooth suiting and looks like half of a suit beside jeans; a "
+                                     "textured or unstructured blazer goes with them",
+    "necktie_with_jeans": "a tie stands with jeans; an open collar goes with them, or tailored trousers with the tie",
+    "chunky_sneakers_with_tailored_trousers": "thick-soled trainers stand with tailored trousers; a plain low pair or "
+                                              "leather shoes go with them",
+    "socks_with_sandals": "socks show in open sandals",
+    "white_socks_with_dress_shoes": "white socks stand with leather dress shoes; socks in the colour of the trousers "
+                                    "continue the leg",
+    "casual_jacket_over_blazer": "a bomber, a denim, biker or other short jacket is worn over a blazer; a coat goes over "
+                                 "it",
+    "blazer_not_covered_by_outer_layer": "the blazer shows below the outer layer worn over it (values: edge — hem or "
+                                         "sleeve); his coat or jacket covers the blazer completely",
+    "outer_layers_end_level": "the open outer layer ends level with the layer under it, which looks accidental; one of "
+                              "them ends clearly longer (values: level — where both hems fall)",
+    "outfit_two_saturated_items": "two items in view have saturated colours, and he chose no palette of his own; one "
+                                  "bright item with quiet ones around it is the usual choice",
+    "outfit_three_patterned_items": "three or more items in view have a pattern; two at most, with the third plain, "
+                                    "is the usual choice (values: count)",
+    "outfit_plain_top_without_layer": "a plain collarless top and trousers stand alone on a day that is not warm; an "
+                                      "open overshirt first, else a jacket or a light sweater, completes them",
+    "item_near_face_off_eye_side_hint": "a coloured item near his face is on the yellow-blue side opposite to his "
+                                        "eye colour. This was tested on women's faces only, so treat it as a hint "
+                                        "(values: eyes — the side of his eyes)",
+    "legs_need_long_warm_socks": "his legs are bare between the lower garment and the shoes on a day that needs "
+                                 "outerwear; long trousers or high socks cover them, warm ones when he is outdoors "
+                                 "for long (values: outdoors — long or short, absent when he did not say)",
+    "no_thermal_layer_under_trousers_in_frost": "trousers are the only layer on his legs in frost; a thermal base "
+                                                "layer and long thick socks under them keep him warm; said only when he "
+                                                "walks or waits outdoors",
 })
 
 
@@ -4427,7 +4537,7 @@ _ВИД_НЕПЕРЕВІРЕНОГО = "card_unchecked"
     "lead_metal_not_her_wish", "she_asked_jewellery_none_in_outfit", "she_asked_no_jewellery",
     "she_wanted_non_metal_jewellery",
     "jewellery_metal_not_requested", "her_own_item_missing",
-    "requested_item_missing", "outfit_contains_refused_item",
+    "requested_item_missing", "outfit_contains_refused_item", "noticeable_colour_outside_dress_code",
 ))
 
 

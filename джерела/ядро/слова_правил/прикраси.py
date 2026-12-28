@@ -10,11 +10,17 @@ K-ACC-01 складання — разом із K-MEN-19 (робочий ден�
 повторюємо: його веде добір. K-JEW-01 до складання не йде: збіг країв бачить суд (`величини/край_кольє`), ремонт знімає.
 Чого тут нема: K-INT-04 — у `нагода`; K-SCL-01 і K-JEW-02 чекають масштабу рис, якого ми не питаємо й не
 оцінюємо (рішення менеджера 21.12); K-EYE-03 і K-FCE-04 — оправи з портрета, якої в профілі ще нема; K-CRA-11 уже в
-договорі картки (`запит.договір_картки`)."""
+договорі картки (`запит.договір_картки`).
+
+Чоловікові (`кому=ЧОЛОВІК`, #7493) пояс — не талія, а пара взуттю (K-ACC-01 з K-MEN-14), хустка живе під коміром (K-ACC-12,
+K-CRA-12), шапка — за пальтом (K-HAT-02 з K-MEN-63; у холод уже при виборі, K-MEN-64). Чого запис словом не зве (метелик,
+хустинка в кишені), те називає саме слово, а не умова."""
 from ..величини.схема import її_обране
 from ..придатність import ТЕПЛО_СМУГИ
+from ..стать import ЖІНКА, ЧОЛОВІК
 from . import ОПИС, РЕМОНТ, РОЗМОВА, СКЛАДАННЯ, Слово
-from .умови import будь, є, є_пункт, запис, нагода, намір, носії, погода, сказала, усі
+from .нагода import _весілля, _сам_обрав, _співбесіда
+from .умови import (будь, є, є_пункт, жалоба, запис, місце_дня, нагода, намір, не, носії, певно, погода, сказала, усі)
 
 _ПРИКРАСИ = ("прикраси", "сережки", "кольє", "браслет", "каблучка", "брошка")
 _З_МЕТАЛОМ = (*_ПРИКРАСИ, "пояс", "сумка")
@@ -72,6 +78,20 @@ def _аксесуар(д):
             f"hem; belts need a fitted or tucked line, not a short torso with no waist.{шарф}{робота}")
 
 
+def _його_аксесуар(д, речі):
+    """K-ACC-01 чоловікові: K-MEN-14 (пояс), K-MEN-64 з K-MEN-63 (холод) і K-MEN-17 (біля обличчя) — кожне лише тоді, коли така
+    річ є. Міру прикрас каже K-MEN-19, сережки — лише його слово (K-MEN-72)."""
+    є_місце = {р.слот for р in речі}.__contains__
+    холод = погода(*ТЕПЛО_СМУГИ)(д, ())
+    джинси = any(р.слот == "низ" and певно(р, "kind", "jeans") for р in речі)
+    return " ".join(частина for частина, чи in (
+        (f"Belt in his shoes' colour family{', any with jeans' if джинси else ''}.", є_місце("пояс")),
+        ("Thin dark hat with a wool coat, thick with a puffer.", холод and є_місце("головний_убір")),
+        ("Gloves brown, black with black shoes.", холод and є_місце("рукавички")),
+        ("A scarf may be the one colour when the rest is quiet.", холод and є_місце("шарф") and not жалоба(д, ())),
+        ("Near his face a collar, tie or scarf.", є_місце("шарф") and not холод)) if чи)
+
+
 def _її_акцент(д, _речі):
     """K-ACC-13: акцентний колір дня вона обрала в палітрі сама; обраний стилісткою — не її прохання."""
     return "accent" in її_обране(д.ситуація)
@@ -106,6 +126,60 @@ def _однобічне(_д, речі):
     return f"One-sided enlivens: {місця}; one bold earring."
 
 
+# Те саме чоловікові: топ, пояс і бант із хустки — лише на його прохання.
+_ЙОГО_ОДНОБІЧНІ = (
+    (_зав_язується, "small scarf under the collar, on the bag or as a bandana"),
+    (_довгий_шарф, "long scarf over one shoulder"),
+    (lambda річ: річ.слот == "брошка", "brooch on the lapel"),
+)
+
+
+def _його_однобічне(_д, речі):
+    місця = "; ".join(як for умова, як in _ЙОГО_ОДНОБІЧНІ if any(умова(р) for р in речі))
+    return f"One-sided enlivens: {місця}."
+
+
+_костюм = є("комплект", "kind", "trouser suit")
+_З_КОСТЮМОМ = будь(_костюм, є("верхній_шар", "kind", "blazer"))
+
+
+def _темний_костюм(д, речі):
+    """K-MEN-17: темний костюм із костюмної тканини. Світлий, лляний чи бавовняний живе без краватки."""
+    return any(є_пункт(н.матеріали, "wool suiting", "smooth suiting", where=("outside",))
+               and any(к["amount"].є("main") is True and к["lightness"].є("dark", "very dark") is True for к in н.кольори)
+               for р in речі if р.слот == "комплект" for н in носії(р))
+
+
+_краватка = є(None, "kind", "necktie")
+
+
+def _довга_краватка(_д, речі):
+    """K-MEN-17: ширина, кінчик і вузол — не про метелика; спільне слово виду в них одне."""
+    return any(н["kind"].є("necktie") is True and н["kind"].є("bow tie") is not True for р in речі for н in носії(р))
+
+
+# K-MEN-17: де краватка належить дню — за кодом, а без коду за нагодою.
+_день_краватки = будь(
+    жалоба, сказала("письмовий_код", "business_formal", "black_tie_optional", "cocktail", "semi_formal"),
+    усі(не(сказала("письмовий_код")), будь(_співбесіда, _весілля, місце_дня("office_corporate"))))
+# Смокінг і фрак — не темний костюм із краваткою: їх каже K-KOH-05.
+_метелик = сказала("письмовий_код", "black_tie", "creative_black_tie", "white_tie")
+
+
+def _без_краватки(д):
+    """K-MEN-17; на весіллі чорна краватка — прощальна (K-MEN-13)."""
+    if _день_краватки(д, ()):
+        яка = "a plain one, not black" if _весілля(д, ()) and not жалоба(д, ()) else "a plain dark one"
+        return f"This day asks for a tie with the dark suit: {яка}."
+    return ("A dark suit without a tie looks unfinished: a polo or fine sweater instead of the shirt, or a white linen "
+            "pocket square.")
+
+
+def _крислатий(д, речі):
+    """K-HAT-01, K-MEN-63: серед речей є крислатий капелюх, якого він не назвав і не має."""
+    return any(р.слот == "головний_убір" and певно(р, "kind", "brimmed hat") and not _сам_обрав(р, д) for р in речі)
+
+
 # K-EYE-02: одне речення і картці з окулярами, і розмові.
 _ОПРАВА = "Frame shape is her taste, echoing or contrasting her features, never advice by face shape."
 
@@ -113,14 +187,20 @@ _ОПРАВА = "Frame shape is her taste, echoing or contrasting her features, 
     # K-ACC-01 з K-ACC-08 і передумовою пояса (K-ACC-02 каже про неї повніше, коли пояс уже в образі): «навіщо цей
     # аксесуар». Масштаб проти решти деталей — K-COMP-02, `нагода`.
     Слово("K-ACC-01",
-          _аксесуар, є((*_ПРИКРАСИ, "пояс", "шарф")), (СКЛАДАННЯ,)),
+          _аксесуар, є((*_ПРИКРАСИ, "пояс", "шарф")), (СКЛАДАННЯ,), кому=ЖІНКА),
+    Слово("K-ACC-01",
+          _його_аксесуар, lambda д, речі: bool(_його_аксесуар(д, речі)), (СКЛАДАННЯ,), з_речей=True, кому=ЧОЛОВІК),
     Слово("K-CRA-07",
           _метали, _два_тони, (СКЛАДАННЯ,)),
     Слово("K-JEW-01",
           "Necklace clearly above or below the neckline edge.",
           усі(є("кольє"), є(_ПІД_КОЛЬЄ)), (РЕМОНТ,)),
     Слово("K-ACC-12",
-          _однобічне, lambda _д, речі: any(умова(р) for умова, _ in _ОДНОБІЧНІ for р in речі), (РЕМОНТ,), з_речей=True),
+          _однобічне, lambda _д, речі: any(умова(р) for умова, _ in _ОДНОБІЧНІ for р in речі), (РЕМОНТ,),
+          з_речей=True, кому=ЖІНКА),
+    Слово("K-ACC-12",
+          _його_однобічне, lambda _д, речі: any(умова(р) for умова, _ in _ЙОГО_ОДНОБІЧНІ for р in речі), (РЕМОНТ,),
+          з_речей=True, кому=ЧОЛОВІК),
     Слово("K-JEW-03",
           "Same size, a clear stone on a fine chain or band looks lighter than an opaque one.",
           _серед(_З_КАМЕНЕМ, "jewellery.stone", "clear", "opaque"), (СКЛАДАННЯ,)),
@@ -131,7 +211,11 @@ _ОПРАВА = "Frame shape is her taste, echoing or contrasting her features, 
     Слово("K-CRA-12",
           "A scarf's size decides the tie: small (70 cm) hairline, neck, wrist, bag; medium (90) wraps the head; large (100) "
           "covers shoulders. Offer options with trade-offs; one knot is quiet, two bold. Size unknown: a neck knot.",
-          _серед(("шарф",), "kind", *_ХУСТКИ), (РЕМОНТ,)),
+          _серед(("шарф",), "kind", *_ХУСТКИ), (РЕМОНТ,), кому=ЖІНКА),
+    Слово("K-CRA-12",
+          "A small scarf: at his neck under the collar or on the bag, a bandana also on the head. Other ways only if he "
+          "asks.",
+          _серед(("шарф",), "kind", *_ХУСТКИ), (РЕМОНТ,), кому=ЧОЛОВІК),
     Слово("K-ACC-09",
           "Pin a metal brooch through a seam, fold, lapel or second layer, so it does not drag thin cloth; on thin knit use a "
           "magnet.",
@@ -143,10 +227,34 @@ _ОПРАВА = "Frame shape is her taste, echoing or contrasting her features, 
     Слово("K-HAT-02",
           "A brim wider than her cheekbones is a strong horizontal by the face: check in a mirror. Stiff brims read "
           "dressier.",
-          _серед(("головний_убір",), "accessory.brim", "wide"), (РЕМОНТ,)),
+          _серед(("головний_убір",), "accessory.brim", "wide"), (РЕМОНТ,), кому=ЖІНКА),
+    Слово("K-HAT-02",
+          "Thin dark hat with a wool coat, thick with a puffer; no cap with a suit; off indoors and in church.",
+          є("головний_убір"), (РЕМОНТ,), кому=ЧОЛОВІК),
+    Слово("K-MEN-62",
+          "With a suit or classic coat a briefcase or leather bag in hand, not a backpack or belt bag; only for a heavy load "
+          "or a bike a plain dark backpack.",
+          усі(є("сумка", "kind", "backpack", "belt bag"), будь(_З_КОСТЮМОМ, є("верхній_шар", "kind", "coat"))),
+          (РЕМОНТ,), кому=ЧОЛОВІК),
+    Слово("K-MEN-17",
+          "Tie: as wide as the lapel, plain or with a small pattern, tip at the belt, small knot, collar buttoned.",
+          _довга_краватка, (РЕМОНТ, ОПИС), кому=ЧОЛОВІК),
+    # Той самий колір — K-ACC-10.
+    Слово("K-MEN-18",
+          "Pocket square: never the tie's cloth or exact colour; if unsure, white linen.",
+          усі(_краватка, є("нагрудна_хустка")), (СКЛАДАННЯ, РЕМОНТ, ОПИС), кому=ЧОЛОВІК),
+    Слово("K-MEN-17.absent",
+          _без_краватки,
+          усі(_темний_костюм, _костюм, не(_краватка), не(_метелик)), (РЕМОНТ,), кому=ЧОЛОВІК),
+    Слово("K-MEN-63",
+          "A brimmed hat only if he named one.",
+          _крислатий, (СКЛАДАННЯ, РЕМОНТ), кому=ЧОЛОВІК),
     Слово("K-MEN-19",
           "Business: spare jewellery; a watch counts as a piece, a wedding ring does not.",
-          усі(_ДІЛОВА, будь(є(_ПРИКРАСИ), _на_місці("watch"))), (РЕМОНТ,)),
+          усі(_ДІЛОВА, будь(є(_ПРИКРАСИ), _на_місці("watch"))), (РЕМОНТ,), кому=ЖІНКА),
+    Слово("K-MEN-19",
+          "With a suit or at work: a watch and one more piece at most; wedding ring, cross and keepsake do not count.",
+          усі(будь(_ДІЛОВА, _З_КОСТЮМОМ), будь(є(_ПРИКРАСИ), _на_місці("watch"))), (РЕМОНТ,), кому=ЧОЛОВІК),
     # K-EYE-01 з K-EYE-04 — що їй звірити на собі: це порада картки, а не вибір речі.
     Слово("K-EYE-01",
           "Glasses: tell her to check frame width, bridge and temple length when trying on, sunglasses also for coverage; leave "

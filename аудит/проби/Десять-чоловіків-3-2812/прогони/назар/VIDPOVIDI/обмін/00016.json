@@ -1,0 +1,106 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f1:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://legendaclass.com/wp-content/uploads/2026/04/dscf5364_80dcc0dc14_4c44601b7e.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f2:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://legendaclass.com/wp-content/uploads/2026/04/dscf9164.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f3:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://legendaclass.com/wp-content/uploads/2026/04/dscf8882_103f5f41e7_eedb0ec5ca.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f4:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://begentle.ua/wp-content/uploads/2026/08/2-1.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f5:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://vashapara.com.ua/image/catalog/product/3531_1.png"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f6:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://pobedov.com/image/cache/catalog/product/27104/10170525-e2b1-11f1-a16b-f02f749621c0-1000x1000.jpeg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f7:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://diadia.ua/image/cachewebp/catalog/2025-11/19-11/D15920005_17-1500x2000.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "{\"task\":{\"role\":\"Ти стилістка Люстерка. Він чоловік: усе, що узгоджене з ним, — у чоловічому роді («ти хотів», «готовий»); про себе кажеш у жіночому («я обрала»).\",\"rules\":[\"Пиши українською кирилицею, від першої особи, на «ти» — так, як жива стилістка каже це вголос: короткі прості речення, одна думка в реченні, слова звичайні. Одне says — одне речення. Напиши одразу, без чернеток і перевірок: форму звірить код.\",\"text — два або три речення: чому саме ці речі йому на цей день. Візьми найвагоміше: його прохання, місце, дорогу чи погоду, те, що речі роблять разом. Решту речей, їх крій, довжину й візерунок не переказуй; незручність і ризик — в advice. Перше речення почни з того, що дві речі роблять разом. Його день — f9, f10, f12: дня не переказуй, він — причина, і хоч раз стоїть в about поруч із річчю.\",\"advice — одна порада або дві: як вдягти й носити ці речі (заправити, застебнути, зав’язати, випустити поверх), щоб образ того дня краще виглядав чи служив, і що це дасть. Опора — знахідка або те, як річ зроблена чи носиться, з facts. Того, що він зробить і без тебе, та як річ доглядати, класти чи вішати, не радь. words у way_to_wear — твоя ж порада: скажи її просто, на «ти». Готова дія — f18: з неї починай.\",\"Кажи лише те, що є у facts; about — номери цих фактів, числа — лише звідти. Обставин, яких він не назвав (лід, слизько, дощ), не додавай. Не обіцяй, що йому буде тепло. Не кажи про його тіло й мірки, про каталог, крамницю, фото, інші варіанти й заміни та про те, чого ти не перевірила.\",\"Назву речі, що має forms, став знаком {номер:форма}: форма — одна з її forms дослівно, у відмінку, якого просить речення, наприклад «з {f1:темно-синьою сорочкою в горох}». Іншу річ чи факт познач номером у дужках після слова.\",\"style_rules дотримай, але не згадуй.\",\"against_refusals — номери речей складу, у яких facts чи фото показують те, від чого він відмовився; нема таких — []. Названу річ код замінить. Штучна шкіра, хутро чи замша не порушують відмови від натуральних. У text і advice не радь відмовлятися від речі цього складу чи перевіряти, з чого вона: чого крамниця не каже, картка скаже сама.\",\"Поверни один JSON-об’єкт за answer_schema.\",\"Звір надіслані фото з фактами відповідних речей. У wrong_photos назви нові невідповідності номерами їхніх фактів. Спостереження з фото до речень не додавай.\"],\"states\":[\"- his_words — що ще він сказав про себе, свій день чи образ (quote — його слова).\",\"- item — річ цього складу.\",\"- finding_action — що йому зробити з речами з items за знахідкою finding (label — сама дія): це опора поради в advice; порада називає в about річ і цей факт.\",\"- known — відомий факт його ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина.\",\"- no_thermal_layer_under_trousers_in_frost — знахідка про речі з items (без items — про весь образ); label — що саме, вже його словами: скажи це про ці речі.\"]},\"style_rules\":[{\"id\":\"K-MEN-06\",\"rule\":\"Shirt cuffs stay put fastened snugly, on sleeves a little longer than the arm.\"},{\"id\":\"K-MEN-26\",\"rule\":\"His blazer: the button at the waist is fastened when he stands, the lowest one never, all undone when he sits.\"},{\"id\":\"T6-4\",\"rule\":\"A reason says what in the piece does it and what that gives him on this day; add a condition only when it holds under no other. Say it in short plain sentences, one thought each. Name a weak point only with what he can do about it. Never cite a rule.\"},{\"id\":\"K-SIG-01\",\"rule\":\"Confidence, status, mood, looking costly, fit and staying warm cannot be known, nor fashion past a dated note given here. Do not claim or announce it: say what is visible in the piece and what it gives him. No figure or colour type; his body has no flaws.\"},{\"id\":\"R-PP-01\",\"rule\":\"Say how a look may be read only when he wants an impression: as a possibility, for the people, place and occasion he named, and as an option he can decline. If he does not, say nothing of what people will think.\"},{\"id\":\"K-OUT-18.low\",\"rule\":\"Under 60% wool by the shop: may keep warmth and shape less; do not praise its wool.\"},{\"id\":\"T9-5\",\"rule\":\"Word reasons from presence or relief alone on a tee, sweatshirt, jumper or coat as impressions.\"},{\"id\":\"K-CRA-03\",\"rule\":\"How it is worn shifts the look: tucked or buttoned is stricter; an open collar, rolled sleeves or turned-up hems easier: at most two of them, toward his occasion.\"},{\"id\":\"K-MEN-50\",\"rule\":\"Under his open collar no undershirt shows: a deep V, thin, grey or skin-toned.\"}],\"answer_schema\":{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"advice\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"left_out\":{\"type\":\"array\",\"minItems\":0,\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false}},\"wrong_photos\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"minLength\":1},\"minItems\":0},\"against_refusals\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":0}},\"required\":[\"text\",\"advice\",\"wrong_photos\",\"against_refusals\"],\"additionalProperties\":false},\"photos\":[\"f1\",\"f2\",\"f3\",\"f4\",\"f5\",\"f6\",\"f7\"],\"confirmed_wrong_photos\":[],\"facts\":{\"f1\":{\"state\":\"item\",\"slot\":\"top\",\"label\":\"темно-синя сорочка в горох\",\"forms\":{\"nominative\":\"темно-синя сорочка в горох\",\"genitive\":\"темно-синьої сорочки в горох\",\"dative\":\"темно-синій сорочці в горох\",\"accusative\":\"темно-синю сорочку в горох\",\"instrumental\":\"темно-синьою сорочкою в горох\",\"locative\":\"темно-синій сорочці в горох\"},\"color\":\"темно-синій, марсала\",\"material\":\"бавовна чи віскоза, ткана\",\"fiber\":\"бавовна, поліестер\",\"warmth\":\"трохи\"},\"f2\":{\"state\":\"item\",\"slot\":\"set\",\"label\":\"чорний костюм\",\"forms\":{\"nominative\":\"чорний костюм\",\"genitive\":\"чорного костюма\",\"dative\":\"чорному костюму\",\"accusative\":\"чорний костюм\",\"instrumental\":\"чорним костюмом\",\"locative\":\"чорному костюмі\"},\"color\":\"чорний\",\"material\":\"костюмний піджак: вовна костюмна (натуральне); штани: вовна костюмна (натуральне)\",\"warmth\":\"костюмний піджак: помірно; штани: помірно\"},\"f3\":{\"state\":\"item\",\"slot\":\"pocket square\",\"label\":\"бордова нагрудна хустка з візерунком пейслі\",\"forms\":{\"nominative\":\"бордова нагрудна хустка з візерунком пейслі\",\"genitive\":\"бордової нагрудної хустки з візерунком пейслі\",\"dative\":\"бордовій нагрудній хустці з візерунком пейслі\",\"accusative\":\"бордову нагрудну хустку з візерунком пейслі\",\"instrumental\":\"бордовою нагрудною хусткою з візерунком пейслі\",\"locative\":\"бордовій нагрудній хустці з візерунком пейслі\"},\"color\":\"бордовий, синій, чорний\",\"material\":\"атлас, шовк (штучне)\",\"fiber\":\"поліестер\",\"warmth\":\"не гріє\"},\"f4\":{\"state\":\"item\",\"slot\":\"belt\",\"label\":\"чорний ремінь\",\"forms\":{\"nominative\":\"чорний ремінь\",\"genitive\":\"чорного ременя\",\"dative\":\"чорному ременю\",\"accusative\":\"чорний ремінь\",\"instrumental\":\"чорним ременем\",\"locative\":\"чорному ремені\"},\"color\":\"чорний\",\"material\":\"шкіра (натуральне)\"},\"f5\":{\"state\":\"item\",\"slot\":\"shoes\",\"label\":\"чорні глянцеві челсі\",\"forms\":{\"nominative\":\"чорні глянцеві челсі\",\"genitive\":\"чорних глянцевих челсі\",\"dative\":\"чорним глянцевим челсі\",\"accusative\":\"чорні глянцеві челсі\",\"instrumental\":\"чорними глянцевими челсі\",\"locative\":\"чорних глянцевих челсі\"},\"color\":\"чорний\",\"heel\":\"стійкий\",\"material\":\"шкіра (натуральне)\",\"sole\":\"дрібний рельєф\",\"warmth\":\"помірно\"},\"f6\":{\"state\":\"item\",\"slot\":\"outerwear\",\"label\":\"сіре пальто\",\"forms\":{\"nominative\":\"сіре пальто\",\"genitive\":\"сірого пальта\",\"dative\":\"сірому пальту\",\"accusative\":\"сіре пальто\",\"instrumental\":\"сірим пальтом\",\"locative\":\"сірому пальті\"},\"color\":\"сірий\",\"material\":\"вовна пальтова (суміш)\",\"fiber\":\"поліестер, кашемір, вовна\",\"surface\":\"короткий ворс\",\"warmth\":\"добре\"},\"f7\":{\"state\":\"item\",\"slot\":\"scarf\",\"label\":\"чорний шарф\",\"forms\":{\"nominative\":\"чорний шарф\",\"genitive\":\"чорного шарфа\",\"dative\":\"чорному шарфу\",\"accusative\":\"чорний шарф\",\"instrumental\":\"чорним шарфом\",\"locative\":\"чорному шарфі\"},\"color\":\"чорний\",\"material\":\"светрова в'язка\",\"fiber\":\"віскоза, еластан, поліамід\",\"surface\":\"рубчик\",\"warmth\":\"помірно\"},\"f8\":{\"state\":\"item\",\"slot\":\"інше\",\"label\":\"чорні високі шкарпетки\",\"item_type\":\"шкарпетки\",\"addition\":true},\"f9\":{\"state\":\"known\",\"field\":\"подія\",\"value\":{\"значення\":\"корпоратив перед новим роком у ресторані, в запрошенні дрес-код коктейльний … о сьомій вечора\",\"джерело\":\"її_слова\",\"уривок\":\"корпоратив перед новим роком у ресторані, в запрошенні дрес-код коктейльний … о сьомій вечора\",\"з_чого\":[],\"межі\":null}},\"f10\":{\"state\":\"known\",\"field\":\"смуга_погоди\",\"value\":{\"значення\":\"надворі мінус пʼять\",\"джерело\":\"її_слова\",\"уривок\":\"надворі мінус пʼять\",\"з_чого\":[],\"межі\":null}},\"f11\":{\"state\":\"known\",\"field\":\"ошатність\",\"value\":{\"значення\":\"Ошатне\",\"джерело\":\"її_слова\",\"уривок\":\"дрес-код коктейльний\",\"з_чого\":[],\"межі\":null,\"гілка_ошатності\":\"social\"}},\"f12\":{\"state\":\"known\",\"field\":\"рух\",\"value\":{\"значення\":\"будуть конкурси й танці\",\"джерело\":\"її_слова\",\"уривок\":\"будуть конкурси й танці\",\"з_чого\":[],\"межі\":null}},\"f13\":{\"state\":\"his_words\",\"quote\":\"спортивного не можна\"},\"f14\":{\"state\":\"his_words\",\"quote\":\"мені 30\"},\"f15\":{\"state\":\"his_words\",\"quote\":\"зріст 167\"},\"f16\":{\"state\":\"his_words\",\"quote\":\"туди і назад таксі\"},\"f17\":{\"state\":\"no_thermal_layer_under_trousers_in_frost\",\"items\":[\"f2\"],\"label\":\"у такий холод на ногах тут лише штани\"},\"f18\":{\"state\":\"finding_action\",\"items\":[\"f2\"],\"label\":\"вдягни під них термобілизну й товсті довгі шкарпетки, особливо якщо довго йтимеш пішки\",\"finding\":\"f17\"},\"f19\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"cut\",\"value\":\"верх облягає / прямо, талія облягає, живіт облягає, стегна прямо; донизу рівно\"},\"f20\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"length\",\"value\":\"найширше місце стегон / середина стегна\"},\"f21\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"cut\",\"value\":\"костюмний піджак: верх облягає, талія облягає, живіт облягає / прямо, стегна прямо; донизу рівно; лінія талії на талії; штани: талія облягає / прямо, живіт прямо, стегна облягає / прямо; донизу звужується\"},\"f22\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"length\",\"value\":\"костюмний піджак: найширше місце стегон; штани: щиколотка / стопа\"},\"f23\":{\"state\":\"known\",\"items\":[\"f6\"],\"field\":\"cut\",\"value\":\"верх прямо, талія прямо, живіт прямо, стегна прямо; донизу рівно\"},\"f24\":{\"state\":\"known\",\"items\":[\"f6\"],\"field\":\"length\",\"value\":\"коліно / під коліном\"},\"f25\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"pattern\",\"value\":\"tiny wine-red diamond dots on dark navy\"},\"f26\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"details\",\"value\":\"red contrast edging along the button placket; thin red stripes on both sides just below the collar\"},\"f27\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"details\",\"value\":\"костюмний піджак: two straight flap pockets at the hips; two glossy black front buttons; штани: sharp pressed creases down the front and back of both legs\"},\"f28\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"pattern\",\"value\":\"black scrolls, pink teardrops and eyes, cream circles, blue rosettes on wine red; tiny white-and-blue lattice dots in the blue border\"},\"f29\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"details\",\"value\":\"wide blue frame border around the red patterned centre\"},\"f30\":{\"state\":\"known\",\"items\":[\"f4\"],\"field\":\"details\",\"value\":\"gold rounded D-shaped horseshoe pin buckle; two stitched black leather keepers beside the buckle\"},\"f31\":{\"state\":\"known\",\"items\":[\"f5\"],\"field\":\"toe\",\"value\":\"мигдалевий\"},\"f32\":{\"state\":\"known\",\"items\":[\"f5\"],\"field\":\"details\",\"value\":\"wide black elastic panels on both sides of the ankle; brogue punched medallion on the toe; wingtip overlay with scalloped, punched edges sweeping back along the sides; leather pull loop standing up at the back of the shaft\"},\"f33\":{\"state\":\"known\",\"items\":[\"f6\"],\"field\":\"pattern\",\"value\":\"fine light and dark grey marl\"},\"f34\":{\"state\":\"known\",\"items\":[\"f6\"],\"field\":\"details\",\"value\":\"six glossy black four-hole buttons in two columns of three, double-breasted\"},\"f35\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"way_to_wear\",\"value\":{\"print_visible\":\"yes\",\"words\":\"Заправте в штани; верхній ґудзик без краватки розстібніть.\"}},\"f36\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"way_to_wear\",\"value\":{\"words\":\"Стоячи застібніть один ґудзик; для танців і конкурсів піджак можна зняти.\"}},\"f37\":{\"state\":\"known\",\"items\":[\"f7\"],\"field\":\"way_to_wear\",\"value\":{\"near_face\":\"yes\",\"visible_under_coat\":\"yes\",\"words\":\"Під пальтом перекиньте вільно, у залі зніміть.\"}},\"f38\":{\"state\":\"known\",\"items\":[\"f1\",\"f2\",\"f6\"],\"field\":\"outfit_line\",\"value\":{\"f1\":\"талію облягає\",\"f2\":\"костюмний піджак: додає ширини: плечі; талію облягає; штани: донизу звужується\",\"f6\":\"додає ширини: плечі\"}}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet",
+   "x-images-dropped": "0"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"text\\\":[{\\\"about\\\":[\\\"f1\\\",\\\"f3\\\",\\\"f2\\\",\\\"f9\\\"],\\\"says\\\":\\\"Разом {f1:темно-синя сорочка в горох} і {f3:бордова нагрудна хустка з візерунком пейслі} додають винного кольору в {f2:чорний костюм} для твого коктейльного корпоративу.\\\"},{\\\"about\\\":[\\\"f6\\\",\\\"f10\\\",\\\"f16\\\"],\\\"says\\\":\\\"Надворі мінус п’ять, тому навіть для поїздки на таксі я обрала тобі {f6:сіре пальто}.\\\"}],\\\"advice\\\":[{\\\"about\\\":[\\\"f2\\\",\\\"f17\\\",\\\"f18\\\",\\\"f10\\\"],\\\"says\\\":\\\"Вдягни під штани {f2:чорного костюма} термобілизну й товсті довгі шкарпетки, бо в такий холод на ногах тут лише штани.\\\"},{\\\"about\\\":[\\\"f2\\\",\\\"f36\\\",\\\"f12\\\"],\\\"says\\\":\\\"На танці й конкурси зніми піджак {f2:чорного костюма}, щоб рухатися вільніше.\\\"}],\\\"wrong_photos\\\":[],\\\"against_refusals\\\":[]}\"}],\"usage\":{\"input_tokens\":23696,\"output_tokens\":1728},\"stop_reason\":\"end_turn\"}",
+  "секунд": 15.254
+ }
+}

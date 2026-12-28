@@ -2,11 +2,12 @@
 import json
 import unittest
 
-from ядро import інструменти_розмови, пошук_покупки as П, ситуація, умови_речі
+from ядро import договір_розмови, інструменти_розмови, пошук_покупки as П, ситуація, умови_речі
 from ядро.покупка import _частками
 from ядро.договір_розмови import ЗАПИС_ПОСИЛАННЯ, _частковий
 from ядро.питання_речі import РЕДАКЦІЯ, слова as слова_питання
 from ядро.річ import читати
+from ядро.стать import ЖІНКА
 from ядро.тести.записи_проб import до_кінця
 
 
@@ -36,7 +37,7 @@ class ПошукКольором(unittest.TestCase):
     def test_модель_має_лише_слова_запису(self):
         """Окремого переліку кольорів пошук не має: колір — слова того самого запису, і кожне читається з запису речі."""
         self.assertNotIn("colour", П.ПАРАМЕТРИ)
-        self.assertEqual(П.ПАРАМЕТРИ["colour_names"]["items"]["enum"], [*слова_питання("colours.plain name")])
+        self.assertEqual(договір_розмови.схема()["$defs"]["colour_name"]["enum"], [*слова_питання("colours.plain name")])
         слова = умови_речі.СЛОВНИК["colours.family"]
         self.assertEqual(len(слова), len(set(слова)))
         for слово in слова:
@@ -111,6 +112,18 @@ class ПошукЗвичноюНазвою(unittest.TestCase):
         """Ті, що мають назване цілком, і ті, що стоять після них."""
         точні, _, _ = П.знайти(речі, {"record": {"kind": ["blouse"]}, **опис})
         return [з.рядок["id"] for з in точні if з.певна], [з.рядок["id"] for з in точні if not з.певна]
+
+    def test_два_кольори_на_одній_речі(self):
+        """«Біло-синю блузу» — ні білої, ні синьої серед точних нема."""
+        смуга = "c pattern, noticeable, cobalt, blue, medium, clear, cool: cobalt"
+        біла = "c base, main, white, white, very light, muted, neutral: white"
+        речі = [річ("біла", біла), річ("синя", СИНЯ), річ("біло-синя", біла, смуга)]
+        for опис in ({"colour_names": ["white"], "record": {"colours.second": ["blue"]}},
+                     {"record": {"colours.family": ["blue"], "colours.second": ["white"]}}):
+            точні, ближчі, _ = П.знайти(речі, опис)
+            self.assertEqual([з.рядок["id"] for з in точні], ["біло-синя"])
+            self.assertTrue(точні[0].певна)
+            self.assertEqual({з.рядок["id"] for з in ближчі}, {"біла", "синя"})
 
     def test_сусідній_відтінок_після_названого(self):
         речі = [річ("кремова", self.КРЕМОВА), річ("бежева", "c base, main, beige, beige, light, muted, warm: beige"),
@@ -312,7 +325,7 @@ class ПошукЇїСловами(unittest.TestCase):
 
     def test_поля_спільні_з_розмовою(self):
         self.assertEqual(П.ПАРАМЕТРИ["record"]["$ref"], ЗАПИС_ПОСИЛАННЯ["$ref"])
-        ключі = _частковий()["properties"]
+        ключі = _частковий(ЖІНКА)["properties"]
         self.assertEqual(set(ключі), {*умови_речі.СЛОВНИК, умови_речі.СКЛАД})
         for ключ, слова in умови_речі.СЛОВНИК.items():
             self.знайти([], **{ключ: [слова[0]]})   # кожен ключ розмови пошук приймає

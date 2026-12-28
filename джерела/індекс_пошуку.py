@@ -2,6 +2,7 @@
 """Побудувати пошуковий індекс із перевіреної робочої HTML-збірки Люстерка.
 
 Виклик: python3 build_index.py /шлях/до/index.html /шлях/до/catalog.json.gz
+Чоловікова полиця: --men фід.xml каталог_чоловіка.bin — речі з цих двох файлів (`чоловічий_каталог.py`), решта та сама.
 Збірка імпортує локальні модулі з указаного довіреного HTML для відтворення
 того самого розбору фіду та готових записів рушія. Мережа під час роботи не потрібна.
 """
@@ -15,6 +16,7 @@ import importlib
 import io
 import json
 import math
+import pickle
 from pathlib import Path
 import re
 import sys
@@ -205,7 +207,17 @@ def order_rows(rows):
     return ordered
 
 
-def build(html_file, output, module=None):
+def рядки_каталогу(шлях):
+    """Рядки прочитаного каталогу (`ядро/готовий_каталог.py`): ті самі, з яких добирає стилістка."""
+    with gzip.open(шлях) as файл:
+        читач=pickle.Unpickler(файл)
+        скільки,рядки=читач.load(),[]
+        while len(рядки)<скільки:
+            рядки.extend(читач.load())
+    return рядки
+
+
+def build(html_file, output, module=None, men=None):
     with tempfile.TemporaryDirectory(prefix="mirror-index-") as tmp:
         runtime=Path(tmp)
         with load_modules(html_file) as package:
@@ -214,10 +226,13 @@ def build(html_file, output, module=None):
         try:
             parser=importlib.import_module("фід_розбір")
             table=importlib.import_module("таблиця_каталогу")
-            xml=runtime/"каталог_brief.xml"
+            xml=Path(men[0]) if men else runtime/"каталог_brief.xml"
             offers=parser.офери_фіду(xml)
-            with gzip.open(runtime/"каталог_таблиця.json.gz","rt",encoding="utf-8") as stream:
-                prepared=table.відновити(json.load(stream),offers)["каталог"]
+            if men:
+                prepared=рядки_каталогу(men[1])
+            else:
+                with gzip.open(runtime/"каталог_таблиця.json.gz","rt",encoding="utf-8") as stream:
+                    prepared=table.відновити(json.load(stream),offers)["каталог"]
             with gzip.open(runtime/"каталог_службові_кадри.json.gz","rt",encoding="utf-8") as stream:
                 blocked=json.load(stream)
             native={n["id"]:n for n in prepared}
@@ -232,7 +247,7 @@ def build(html_file, output, module=None):
     if len({r[0] for r in rows})!=len(rows):
         raise ValueError("У фіді є повторюваний ідентифікатор.")
     meta={"count":len(rows),"engineRecords":len(native),"shops":len({r[4] for r in rows}),"currency":"UAH",
-          "source":"МОДУЛІ_ПОКАЗУ/каталог_brief.xml","feedSha256":xml_sha,"buildSha256":hashlib.sha256(html_file.read_bytes()).hexdigest()}
+          "source":xml.name if men else "МОДУЛІ_ПОКАЗУ/каталог_brief.xml","feedSha256":xml_sha,"buildSha256":hashlib.sha256(html_file.read_bytes()).hexdigest()}
     stats={"withoutImage":sum(not r[9] for r in rows),"withoutPrice":sum(r[5] is None for r in rows),
            "withoutShop":sum(not r[4] for r in rows),"withoutUrl":sum(not r[8] for r in rows),"withoutSwatch":sum(not r[6] for r in rows),
            "withoutHue":sum(not r[7] for r in rows),"withoutMaterial":sum(not r[11] for r in rows),"availabilityUnknown":sum(r[12] is None for r in rows)}
@@ -257,6 +272,7 @@ if __name__=="__main__":
     args.add_argument("production_html",type=Path)
     args.add_argument("output_gzip",type=Path)
     args.add_argument("--module",type=Path,help="Оновити лічильник у пошуковому JavaScript для наступної збірки.")
+    args.add_argument("--men",nargs=2,metavar=("ФІД","КАТАЛОГ"),help="Скласти полицю чоловіка з його фіду й прочитаного каталогу.")
     parsed=args.parse_args()
     module=parsed.module or (parsed.output_gzip.parent/"search.js")
-    build(parsed.production_html.resolve(),parsed.output_gzip.resolve(),module if module.is_file() else None)
+    build(parsed.production_html.resolve(),parsed.output_gzip.resolve(),module if module.is_file() else None,parsed.men)

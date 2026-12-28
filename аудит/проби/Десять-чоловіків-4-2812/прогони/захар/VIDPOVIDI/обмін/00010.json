@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is his.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Dark olive quilted jacket, straight relaxed cut with a stand collar and front zip, hip length covering the seat, dark olive (#4A4F36), matte nylon with light padding\\nFine-gauge crew-neck sweater, regular straight fit that skims the body, hem at the upper hip, deep navy (#1F2A44), merino wool blend\\nOxford shirt with a button-down collar, relaxed straight cut, worn under the sweater with only the collar showing, pale blue (#C9D8E8), cotton\\nStraight-leg trousers with a comfortable mid-to-high waist and a little stretch, full length with a slight break at the shoe, charcoal (#3A3D42), brushed cotton twill\\nLace-up casual boots, rounded toe, ankle height, size 45, dark brown (#4B3427), leather with a grippy rubber sole\\nBelt, medium width with a simple buckle, dark brown (#4B3427), leather\\nMid-calf socks, ribbed, charcoal (#3A3D42), wool blend\\n\\nThis outfit is warm enough for a cold, dry day on foot, and the boots stay comfortable and steady while you carry the shopping. The jacket has its own pockets and a smooth surface, so it moves easily with bags in your hands. At your mother-in-law's, you can take it off and the sweater with a shirt collar looks neat and considerate at the table. The dark, calm colors work together, and the pale blue collar adds a fresh touch near your face.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"темно-оливкова стьобана куртка\\\",\\\"details\\\":\\\"прямий вільний крій, комір-стійка, блискавка спереду, довжина до стегон, що прикриває сідниці; матовий нейлон з легким утеплювачем\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#4A4F36\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-синій тонкий светр\\\",\\\"details\\\":\\\"круглий виріз, звичайний прямий крій, що злегка облягає тіло, довжина до верхньої частини стегон; суміш мериносової вовни\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"блідо-блакитна сорочка оксфорд\\\",\\\"details\\\":\\\"комір на ґудзиках, вільний прямий крій, під светром видно лише комір; бавовна\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#C9D8E8\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"графітові прямі штани\\\",\\\"details\\\":\\\"зручна середньо-висока посадка, трохи стретчу, повна довжина з легким заломом біля взуття; шліфований бавовняний твіл\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#3A3D42\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-коричневі черевики на шнурівці\\\",\\\"details\\\":\\\"повсякденні, закруглений носок, висота до щиколотки, розмір 45; шкіра з нековзною гумовою підошвою\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#4B3427\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-коричневий шкіряний ремінь\\\",\\\"details\\\":\\\"середня ширина, проста пряжка; шкіра\\\",\\\"slot\\\":\\\"belt\\\",\\\"color_hex\\\":\\\"#4B3427\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"графітові шкарпетки в рубчик\\\",\\\"details\\\":\\\"довжина до середини литки, у рубчик; суміш вовни\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#3A3D42\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2288,\"output_tokens\":637},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.501
+ }
+}

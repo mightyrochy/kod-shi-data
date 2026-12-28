@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from ядро import під_день, слова_правил  # noqa: E402
 from ядро.поняття import Факт  # noqa: E402
+from ядро.стать import ЧОЛОВІК  # noqa: E402
 from ядро.тести.записи_проб import річ_запису  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
 
@@ -18,13 +19,13 @@ def _річ(рядки):
     return річ_запису(f"place {рядки}", рядки)
 
 
-def _день(ключ="ж3", план=None, **сказала):
+def _день(ключ="ж3", план=None, стать=None, **сказала):
     с = ситуація(ключ)
     с = replace(с, сказала={**с.сказала, **{п: в if isinstance(в, tuple) else Факт(в, "форма")
                                              for п, в in сказала.items()}})
     if план is not None:
         object.__setattr__(с, "план_палітри", план)
-    return під_день.день(с)
+    return під_день.день(с, стать=стать)
 
 
 def _коди(день, *речі, вид="складання"):
@@ -196,6 +197,65 @@ class ЇїМеталПорада(unittest.TestCase):
 
     def test_без_портрета_металу_не_вигадано(self):
         self.assertIn("Metal: one or two tones", _слово(_день(), "K-CRA-07", КОЛЬЄ, СЕРЕЖКИ))
+
+
+class СловаЧоловіка(unittest.TestCase):
+    """#7493: пояс, хустка й шапка чоловікові кажуть інше, ніж жінці, а своїх слів (сумка, краватка) жінка не чує."""
+
+    def test_аксесуар_каже_лише_про_речі_які_є(self):
+        """K-ACC-01 з K-MEN-14, 17, 64: пояс — у родину взуття; про шапку — лише в холод."""
+        пояс, шапка, шарф = _річ("belt"), _річ("headwear | kind knit hat"), _річ("scarf | kind long scarf")
+        тепло, холод = (_день(смуга_погоди=смуга, стать=ЧОЛОВІК) for смуга in ("mild", "frost"))
+        self.assertEqual(_слово(тепло, "K-ACC-01", пояс), "Belt in his shoes' colour family.")
+        self.assertEqual(_слово(тепло, "K-ACC-01", пояс, _річ("bottom | kind jeans")),
+                         "Belt in his shoes' colour family, any with jeans.")
+        self.assertNotIn("K-ACC-01", _коди(тепло, шапка))
+        self.assertIn("puffer", _слово(холод, "K-ACC-01", шапка))
+        self.assertIn("near his face", _слово(тепло, "K-ACC-01", шарф).lower())
+        self.assertNotIn("waist", _слово(тепло, "K-ACC-01", пояс, шарф))
+
+    def test_хустка_під_комір(self):
+        """K-ACC-12 і K-CRA-12: ні топа, ні пояса, ні однієї великої сережки чоловікові не радять."""
+        день, хустка = _день(стать=ЧОЛОВІК), _річ("scarf | kind square scarf")
+        слова = {п["id"]: п["rule"] for п in слова_правил.для("ремонт", день, (хустка,))}
+        self.assertIn("under the collar", слова["K-ACC-12"])
+        self.assertNotIn("earring", слова["K-ACC-12"])
+        self.assertIn("only if he asks", слова["K-CRA-12"])
+        self.assertNotIn("K-ACC-12", _коди(день, СЕРЕЖКИ, вид="ремонт"))
+
+    def test_шапка_в_приміщенні(self):
+        """K-HAT-02 з K-MEN-63: чоловікові — про кожен головний убір; жінці — лише про широкі криси."""
+        шапка = _річ("headwear | kind knit hat")
+        self.assertIn("K-HAT-02", _коди(_день(стать=ЧОЛОВІК), шапка, вид="ремонт"))
+        self.assertNotIn("K-HAT-02", _коди(_день(), шапка, вид="ремонт"))
+
+    def test_краватка_й_костюм_без_неї(self):
+        """K-MEN-17 — коли краватка є; K-MEN-17.absent — коли темний вовняний костюм без неї."""
+        краватка = _річ("scarf | kind necktie")
+        темний, лляний, світлий = (
+            _річ(f"set | kind trouser suit\nmaterial {тканина}; where outside\nc base, main, grey, grey, {світлота}, ?, neutral: grey")
+            for тканина, світлота in (("wool suiting", "dark"), ("linen", "dark"), ("wool suiting", "light")))
+        for речі, є in (((темний, краватка), {"K-MEN-17"}), ((темний,), {"K-MEN-17.absent"}), ((лляний,), set()), ((світлий,), set())):
+            with self.subTest(речі=[р.ід for р in речі]):
+                self.assertEqual(_коди(_день(стать=ЧОЛОВІК), *речі, вид="ремонт") & {"K-MEN-17", "K-MEN-17.absent"}, є)
+                self.assertFalse(_коди(_день(), *речі, вид="ремонт") & {"K-MEN-17", "K-MEN-17.absent"})
+        self.assertIn("K-MEN-17", _коди(_день(стать=ЧОЛОВІК), краватка, вид="опис"))
+
+    def test_рюкзак_до_костюма(self):
+        """K-MEN-62: слово є лише там, де рюкзак зустрівся з піджаком чи пальтом."""
+        рюкзак, портфель = _річ("bag | kind backpack"), _річ("bag | kind satchel")
+        піджак, куртка = _річ("outer layer | kind blazer"), _річ("outer layer | kind puffer")
+        for речі, є in (((рюкзак, піджак), True), ((портфель, піджак), False), ((рюкзак, куртка), False)):
+            self.assertEqual("K-MEN-62" in _коди(_день(стать=ЧОЛОВІК), *речі, вид="ремонт"), є)
+        self.assertNotIn("K-MEN-62", _коди(_день(), рюкзак, піджак, вид="ремонт"))
+
+    def test_міра_прикрас_з_костюмом(self):
+        """K-MEN-19: у буденний день без піджака мовчить."""
+        піджак, верх = _річ("outer layer | kind blazer"), _річ("top | kind T-shirt")
+        буденний = _день(подія="everyday", стать=ЧОЛОВІК)
+        self.assertIn("K-MEN-19", _коди(буденний, КОЛЬЄ, піджак, вид="ремонт"))
+        self.assertNotIn("K-MEN-19", _коди(буденний, КОЛЬЄ, верх, вид="ремонт"))
+        self.assertNotIn("K-MEN-19", _коди(_день(подія="everyday"), КОЛЬЄ, піджак, вид="ремонт"))
 
 
 if __name__ == "__main__":
