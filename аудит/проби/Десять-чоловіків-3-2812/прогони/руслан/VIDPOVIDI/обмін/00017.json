@@ -1,0 +1,106 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f1:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://begentle.ua/wp-content/uploads/2024/10/begentleman0013.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f2:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://pobedov.com/image/cache/catalog/product/1226/667b3526-5ed3-11ee-a005-f02f749621c0-1000x1000.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f3:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://pobedov.com/image/cache/catalog/product/19041/70eb0011-913f-11ef-a024-f02f749621c0-1000x1000.jpeg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f4:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://stefano.com.ua/image/cache/catalog/shoes/20122112_rob_cher_O/20122112_rob_cher_O_1-679x800.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f5:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://opium.in.ua/sites/default/files/styles/2560x1600x/public/2025-02/shapki-khaki3_0.jpg.webp?itok=RmFDGYwT"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f6:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://pobedov.com/image/cache/catalog/product/26242/ef84cae2-52f1-11ed-b3c2-4c72b92402b7-1000x1000.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f7:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://img.svitavto.com/prom-catalog/838s1/0.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "{\"task\":{\"role\":\"Ти стилістка Люстерка. Він чоловік: усе, що узгоджене з ним, — у чоловічому роді («ти хотів», «готовий»); про себе кажеш у жіночому («я обрала»).\",\"rules\":[\"Пиши українською кирилицею, від першої особи, на «ти» — так, як жива стилістка каже це вголос: короткі прості речення, одна думка в реченні, слова звичайні. Одне says — одне речення. Напиши одразу, без чернеток і перевірок: форму звірить код.\",\"text — два або три речення: чому саме ці речі йому на цей день. Візьми найвагоміше: його прохання, місце, дорогу чи погоду, те, що речі роблять разом. Решту речей, їх крій, довжину й візерунок не переказуй; незручність і ризик — в advice. Перше речення почни з дороги чи погоди, а нема їх — з нагоди. Його день — f10, f11, f12, f13: дня не переказуй, він — причина, і хоч раз стоїть в about поруч із річчю.\",\"advice — одна порада або дві: як вдягти й носити ці речі (заправити, застебнути, зав’язати, випустити поверх), щоб образ того дня краще виглядав чи служив, і що це дасть. Опора — знахідка або те, як річ зроблена чи носиться, з facts. Того, що він зробить і без тебе, та як річ доглядати, класти чи вішати, не радь. words у way_to_wear — твоя ж порада: скажи її просто, на «ти».\",\"Кажи лише те, що є у facts; about — номери цих фактів, числа — лише звідти. Обставин, яких він не назвав (лід, слизько, дощ), не додавай. Не обіцяй, що йому буде тепло. Не кажи про його тіло й мірки, про каталог, крамницю, фото, інші варіанти й заміни та про те, чого ти не перевірила.\",\"Назву речі, що має forms, став знаком {номер:форма}: форма — одна з її forms дослівно, у відмінку, якого просить речення, наприклад «з {f1:темно-коричневим светром}». Іншу річ чи факт познач номером у дужках після слова.\",\"style_rules дотримай, але не згадуй.\",\"Поверни один JSON-об’єкт за answer_schema.\",\"Звір надіслані фото з фактами відповідних речей. У wrong_photos назви нові невідповідності номерами їхніх фактів. Спостереження з фото до речень не додавай.\"],\"states\":[\"- his_words — що ще він сказав про себе, свій день чи образ (quote — його слова).\",\"- item — річ цього складу.\",\"- known — відомий факт його ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина.\"]},\"style_rules\":[{\"id\":\"K-OUT-13.calm\",\"rule\":\"This high collar covers the neck: a scarf is optional.\"},{\"id\":\"K-OUT-27.synthetic\",\"rule\":\"This quilted layer's filling is synthetic, not down.\"},{\"id\":\"T6-4\",\"rule\":\"A reason says what in the piece does it and what that gives him on this day; add a condition only when it holds under no other. Say it in short plain sentences, one thought each. Name a weak point only with what he can do about it. Never cite a rule.\"},{\"id\":\"K-SIG-01\",\"rule\":\"Confidence, status, mood, looking costly, fit and staying warm cannot be known, nor fashion past a dated note given here. Do not claim or announce it: say what is visible in the piece and what it gives him. No figure or colour type; his body has no flaws.\"},{\"id\":\"R-PP-01\",\"rule\":\"Say how a look may be read only when he wants an impression: as a possibility, for the people, place and occasion he named, and as an option he can decline. If he does not, say nothing of what people will think.\"},{\"id\":\"T9-5\",\"rule\":\"Word reasons from presence or relief alone on a tee, sweatshirt, jumper or coat as impressions.\"},{\"id\":\"K-CRA-03\",\"rule\":\"How it is worn shifts the look: tucked or buttoned is stricter; an open collar, rolled sleeves or turned-up hems easier: at most two of them, toward his occasion.\"}],\"answer_schema\":{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"advice\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"left_out\":{\"type\":\"array\",\"minItems\":0,\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false}},\"wrong_photos\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"minLength\":1},\"minItems\":0}},\"required\":[\"text\",\"advice\",\"wrong_photos\"],\"additionalProperties\":false},\"photos\":[\"f1\",\"f2\",\"f3\",\"f4\",\"f5\",\"f6\",\"f7\"],\"confirmed_wrong_photos\":[],\"facts\":{\"f1\":{\"state\":\"item\",\"slot\":\"top\",\"label\":\"темно-коричневий светр\",\"forms\":{\"nominative\":\"темно-коричневий светр\",\"genitive\":\"темно-коричневого светра\",\"dative\":\"темно-коричневому светру\",\"accusative\":\"темно-коричневий светр\",\"instrumental\":\"темно-коричневим светром\",\"locative\":\"темно-коричневому светрі\"},\"color\":\"темно-коричневий\",\"material\":\"светрова в'язка\",\"fiber\":\"вовна, віскоза, поліамід\",\"surface\":\"гладка / короткий ворс\"},\"f2\":{\"state\":\"item\",\"slot\":\"bottom\",\"label\":\"штани кольору хакі\",\"forms\":{\"nominative\":\"штани кольору хакі\",\"genitive\":\"штанів кольору хакі\",\"dative\":\"штанам кольору хакі\",\"accusative\":\"штани кольору хакі\",\"instrumental\":\"штанами кольору хакі\",\"locative\":\"штанях кольору хакі\"},\"color\":\"хакі\",\"material\":\"спортивна технічна\",\"fiber\":\"поліестер\",\"insulation\":\"фліс\",\"warmth\":\"добре\"},\"f3\":{\"state\":\"item\",\"slot\":\"outerwear\",\"label\":\"чорний пуховик\",\"forms\":{\"nominative\":\"чорний пуховик\",\"genitive\":\"чорного пуховика\",\"dative\":\"чорному пуховику\",\"accusative\":\"чорний пуховик\",\"instrumental\":\"чорним пуховиком\",\"locative\":\"чорному пуховику\"},\"color\":\"чорний\",\"material\":\"плащова\",\"fiber\":\"поліестер\",\"surface\":\"стьобана великими подушками\",\"insulation\":\"синтетичний утеплювач\",\"warmth\":\"дуже\"},\"f4\":{\"state\":\"item\",\"slot\":\"shoes\",\"label\":\"чорні черевики\",\"forms\":{\"nominative\":\"чорні черевики\",\"genitive\":\"чорних черевиків\",\"dative\":\"чорним черевикам\",\"accusative\":\"чорні черевики\",\"instrumental\":\"чорними черевиками\",\"locative\":\"чорних черевиках\"},\"color\":\"чорний\",\"heel\":\"без підбора\",\"material\":\"шкіра (натуральне)\",\"surface\":\"зерниста\",\"insulation\":\"хутро\",\"sole\":\"глибокий протектор\",\"warmth\":\"дуже\"},\"f5\":{\"state\":\"item\",\"slot\":\"headwear\",\"label\":\"оливкова шапка\",\"forms\":{\"nominative\":\"оливкова шапка\",\"genitive\":\"оливкової шапки\",\"dative\":\"оливковій шапці\",\"accusative\":\"оливкову шапку\",\"instrumental\":\"оливковою шапкою\",\"locative\":\"оливковій шапці\"},\"color\":\"оливковий\",\"material\":\"светрова в'язка\",\"fiber\":\"вовна, акрил\",\"surface\":\"рубчик\",\"warmth\":\"добре\"},\"f6\":{\"state\":\"item\",\"slot\":\"scarf\",\"label\":\"світло-сірий снуд\",\"forms\":{\"nominative\":\"світло-сірий снуд\",\"genitive\":\"світло-сірого снуда\",\"dative\":\"світло-сірому снуду\",\"accusative\":\"світло-сірий снуд\",\"instrumental\":\"світло-сірим снудом\",\"locative\":\"світло-сірому снуді\"},\"color\":\"світло-сірий\",\"material\":\"футер\",\"insulation\":\"фліс\",\"warmth\":\"добре\"},\"f7\":{\"state\":\"item\",\"slot\":\"gloves\",\"label\":\"чорні рукавички\",\"forms\":{\"nominative\":\"чорні рукавички\",\"genitive\":\"чорних рукавичок\",\"dative\":\"чорним рукавичкам\",\"accusative\":\"чорні рукавички\",\"instrumental\":\"чорними рукавичками\",\"locative\":\"чорних рукавичках\"},\"color\":\"чорний\",\"material\":\"шкіра (натуральне)\",\"surface\":\"зерниста\",\"insulation\":\"хутро\"},\"f8\":{\"state\":\"item\",\"slot\":\"інше\",\"label\":\"чорна термобілизна\",\"item_type\":\"термобілизна\",\"addition\":true},\"f9\":{\"state\":\"item\",\"slot\":\"інше\",\"label\":\"чорні теплі шкарпетки\",\"item_type\":\"шкарпетки\",\"addition\":true},\"f10\":{\"state\":\"known\",\"field\":\"подія\",\"value\":{\"значення\":\"прораб і завтра цілий день на будмайданчику\",\"джерело\":\"її_слова\",\"уривок\":\"прораб і завтра цілий день на будмайданчику\",\"з_чого\":[],\"межі\":null}},\"f11\":{\"state\":\"known\",\"field\":\"етапи\",\"value\":{\"значення\":\"цілий день на будмайданчику … з сьомої ранку\",\"джерело\":\"її_слова\",\"уривок\":\"цілий день на будмайданчику … з сьомої ранку\"}},\"f12\":{\"state\":\"known\",\"field\":\"смуга_погоди\",\"value\":{\"значення\":\"мінус двадцять два\",\"джерело\":\"її_слова\",\"уривок\":\"мінус двадцять два\",\"з_чого\":[],\"межі\":null}},\"f13\":{\"state\":\"known\",\"field\":\"рух\",\"value\":{\"значення\":\"на ногах\",\"джерело\":\"її_слова\",\"уривок\":\"на ногах\",\"з_чого\":[],\"межі\":null}},\"f14\":{\"state\":\"his_words\",\"quote\":\"мені 45\"},\"f15\":{\"state\":\"his_words\",\"quote\":\"живіт є\"},\"f16\":{\"state\":\"his_words\",\"quote\":\"і вітер\"},\"f17\":{\"state\":\"his_words\",\"quote\":\"інколи заходжу у вагончик погрітись\"},\"f18\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"cut\",\"value\":\"верх просторо, талія просторо, стегна прямо; донизу рівно\"},\"f19\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"length\",\"value\":\"найширше місце стегон\"},\"f20\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"cut\",\"value\":\"талія прямо, живіт прямо, стегна прямо; донизу звужується\"},\"f21\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"length\",\"value\":\"щиколотка\"},\"f22\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"cut\",\"value\":\"верх просторо, талія прямо / просторо, живіт прямо / просторо, стегна прямо; донизу рівно\"},\"f23\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"length\",\"value\":\"коліно / під коліном\"},\"f24\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"pattern\",\"value\":\"fine lighter flecks in the brown yarn\"},\"f25\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"details\",\"value\":\"ribbed knit crew neckband; deep ribbed cuffs; ribbed hem band\"},\"f26\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"details\",\"value\":\"slanted black waterproof zip pocket on each thigh, just above the knee; raised stitched diagonal bands above and below each thigh zip; black drawstring with silver metal tips hanging at the front; wide gathered elastic waistband\"},\"f27\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"details\",\"value\":\"wide puffy baffles, horizontal below and angled V-shaped lines across chest; attached padded hood rising from a chin-high stand collar; wide full-length storm placket over the zip; two vertical zip pockets with rubberised zips and black-and-white cord pulls\"},\"f28\":{\"state\":\"known\",\"items\":[\"f4\"],\"field\":\"toe\",\"value\":\"круглий\"},\"f29\":{\"state\":\"known\",\"items\":[\"f4\"],\"field\":\"details\",\"value\":\"grey curly sheepskin lining showing along the top opening; thick black sole with deep chunky lugs; metal D-rings and lace hooks, silvery; flat black laces\"},\"f30\":{\"state\":\"known\",\"items\":[\"f5\"],\"field\":\"details\",\"value\":\"deep folded-back ribbed cuff around the whole hat\"},\"f31\":{\"state\":\"known\",\"items\":[\"f6\"],\"field\":\"pattern\",\"value\":\"fine white-and-grey heather\"},\"f32\":{\"state\":\"known\",\"items\":[\"f6\"],\"field\":\"details\",\"value\":\"thin black elastic drawcord loop sticking out of the top edge channel; small white woven Pobedov label with black mountain logo, folded over the front lower edge\"},\"f33\":{\"state\":\"known\",\"items\":[\"f7\"],\"field\":\"details\",\"value\":\"three raised wavy chain-like stitched ridges down the back of each hand\"},\"f34\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"way_to_wear\",\"value\":{\"hem_visible\":\"yes\",\"visible_under_coat\":\"yes\",\"words\":\"Затягніть шнурок помірно, щоб пояс не тиснув; низ поверх черевиків.\"}},\"f35\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"way_to_wear\",\"value\":{\"words\":\"Застебніть до підборіддя; капюшон поверх шапки, коли дме.\"}},\"f36\":{\"state\":\"known\",\"items\":[\"f6\"],\"field\":\"way_to_wear\",\"value\":{\"near_face\":\"yes\",\"visible_under_coat\":\"yes\",\"words\":\"Під комір, на морозі підтягніть на рот і ніс.\"}},\"f37\":{\"state\":\"known\",\"items\":[\"f2\",\"f3\"],\"field\":\"outfit_line\",\"value\":{\"f2\":\"донизу звужується\",\"f3\":\"додає ширини: плечі\"}}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet",
+   "x-images-dropped": "0"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"text\\\":[{\\\"about\\\":[\\\"f12\\\",\\\"f16\\\",\\\"f3\\\"],\\\"says\\\":\\\"Надворі мінус двадцять два й вітер, тому я обрала {f3:чорний пуховик} з капюшоном і високим коміром.\\\"},{\\\"about\\\":[\\\"f10\\\",\\\"f13\\\",\\\"f4\\\"],\\\"says\\\":\\\"Ти цілий день на ногах на будмайданчику, тож я взяла {f4:чорні черевики} з глибоким протектором і хутром.\\\"}],\\\"advice\\\":[{\\\"about\\\":[\\\"f3\\\",\\\"f35\\\",\\\"f5\\\",\\\"f16\\\"],\\\"says\\\":\\\"Застебни {f3:чорний пуховик} до підборіддя, а коли дме, накинь капюшон поверх {f5:оливкової шапки}, щоб краще закритися від вітру.\\\"},{\\\"about\\\":[\\\"f6\\\",\\\"f36\\\",\\\"f12\\\"],\\\"says\\\":\\\"Заправ {f6:світло-сірий снуд} під комір і на морозі підтягни на рот та ніс, щоб прикрити обличчя.\\\"}],\\\"wrong_photos\\\":[]}\"}],\"usage\":{\"input_tokens\":17816,\"output_tokens\":1391},\"stop_reason\":\"end_turn\"}",
+  "секунд": 12.916
+ }
+}
