@@ -229,25 +229,14 @@
     "colours.family": {
      "type": "array",
      "items": {
-      "type": "string",
-      "enum": [
-       "red",
-       "pink",
-       "orange",
-       "yellow",
-       "olive",
-       "green",
-       "turquoise",
-       "blue",
-       "purple",
-       "brown",
-       "beige",
-       "grey",
-       "black",
-       "white",
-       "silver",
-       "gold"
-      ]
+      "$ref": "#/$defs/colour_families"
+     },
+     "minItems": 1
+    },
+    "colours.second": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/colour_families"
      },
      "minItems": 1
     },
@@ -1558,6 +1547,27 @@
     "ankle",
     "foot",
     "floor"
+   ]
+  },
+  "colour_families": {
+   "type": "string",
+   "enum": [
+    "red",
+    "pink",
+    "orange",
+    "yellow",
+    "olive",
+    "green",
+    "turquoise",
+    "blue",
+    "purple",
+    "brown",
+    "beige",
+    "grey",
+    "black",
+    "white",
+    "silver",
+    "gold"
    ]
   },
   "her_words": {
@@ -6289,7 +6299,7 @@
              "bronze"
             ]
            },
-           "description": "the colour she looks for: every name in the list of a shade that is exactly what her word names, not only its translation; record then has no colours.family and no colours.lightness"
+           "description": "the colour she looks for: every name in the list of a shade that is exactly what her word names, not only its translation; record then has no colours.family and no colours.lightness. Of two colours together on one item one is here, the other in colours.second"
           },
           "edge_colour_names": {
            "type": "array",
@@ -6384,7 +6394,7 @@
              "description": "the lists of the record where a describer would write of it; left out for the shape, cut or look of the whole item"
             }
            },
-           "description": "only when she names a thing no answer of any key says: a reader then looks for it in the describers' own words of the items that fit record"
+           "description": "only for a thing no answer of any key says: a reader looks for it in the describers' own words of the items that fit record"
           },
           "without": {
            "type": "array",
