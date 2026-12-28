@@ -84,7 +84,7 @@ window.createMirrorPair = function(R) {
   }
   function occasionLabel(){
     const value=полеВипадкуП('сц-нагода');
-    return ДОВІДНИК.нагоди.find(x=>x.ключ===value)?.підпис||'';
+    return знайти(ДОВІДНИК.нагоди,value)?.підпис||'';
   }
   function understood(){
     const utterances=ЧАТ_П.filter(n=>n.хто==='людина'&&n.текст&&(n.тема==='сценарій'||!n.тема));
