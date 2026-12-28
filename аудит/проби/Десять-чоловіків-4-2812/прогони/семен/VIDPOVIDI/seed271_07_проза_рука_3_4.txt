@@ -1,0 +1,27 @@
+── ПРОМПТ (3006 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for his case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words", "\"goal_zones\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"his_day_in_words": "The wedding is on Saturday. He is going to a wedding. The bride or groom is his wife's sister. The dress code is pastel tones. Black is not allowed. A jacket is compulsory for men. He is 33 and 162 cm tall. He wears clothing size 46. His shoe size is 39. The marriage registration is at noon. Then there is a restaurant until the evening. There will be dancing. He goes there and back by taxi. It is zero degrees outside.", "goal": "not_said", "goal_priorities": "not_said", "goal_zones": "not_said", "intent": [], "wishes": {"value": [{"colours.lightness": ["very light", "light"]}, {"kind": ["tailored jacket", "suit jacket", "dinner jacket"]}], "source": "his_words"}, "refusals": {"value": {"речі": [{"colours.family": ["black"]}]}, "source": "his_words"}, "jewelry": "not_said", "makeup": "not_said", "palette_scheme": "not_said", "named_items": [], "day": {"occasion": {"value": "wedding_guest", "source": "his_words"}, "role": {"value": "close_family", "source": "derived"}, "month": "unknown", "weekday": {"value": "saturday", "source": "his_words"}, "weather_band": {"value": "frost", "source": "his_words"}, "wind_band": "unknown", "precipitation": "unknown", "movement": {"value": "dance", "source": "his_words"}, "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "date"}, "light": "unknown", "salt": "unknown", "dress_code": "unknown", "weather_band_range": "-8 to below 2 C", "stages": [{"place": "wedding", "outdoors": "unknown", "part_of_day": "day", "source": "his_words", "occasion": "wedding_guest", "stage": 0, "formality_range": "smart", "formality_branch": "social"}, {"place": "festive_dinner", "outdoors": "unknown", "part_of_day": "evening", "source": "his_words", "occasion": "wedding_guest", "stage": 1, "formality_range": "smart", "formality_branch": "social"}], "place": "wedding", "unknown": ["month", "wind_band", "precipitation", "walk_min", "surface", "duration_hours", "light", "salt", "dress_code"]}}}
+
+── ВІДПОВІДЬ (1732 симв., 10.6 с, HTTP 200) ──
+Suit jacket: single-breasted, two-button, softly tailored with notch lapels, length just covering the seat, pale blue-grey (#B8C6D4), wool flannel
+
+Suit trousers: flat-front, mid-to-high rise, slim-straight leg, full length with a slight break, pale blue-grey (#B8C6D4), wool flannel
+
+Shirt: slim-regular fit with a semi-spread collar, long sleeves, tucked in, soft white (#F4F2EC), cotton twill
+
+Coat: single-breasted, clean straight cut with a narrow notch collar, ending just above the knee, light oatmeal (#D8CCBA), wool and cashmere blend
+
+Shoes: plain-toe derby with a slim rubber sole, low ankle cut, light taupe (#B5A392), smooth leather
+
+Belt: narrow with a small brushed silver buckle, waist length, light taupe (#B5A392), smooth leather
+
+Tie: slim classic blade, tip reaching the belt, dusty pink (#D9A9AC), matte silk
+
+Pocket square: flat straight fold, showing a narrow edge above the pocket, pale powder pink (#EBCFD0), silk
+
+Socks: fine rib, mid-calf length, pale blue-grey (#B8C6D4), merino wool
+
+Scarf: straight with short fringe, worn hanging loose under the coat to about the waist, ivory (#EEE8DA), cashmere
+
+Gloves: close-fitting, wrist length, light taupe (#B5A392), lined leather
+
+The pale blue-grey suit with dusty pink accents meets the pastel dress code and looks festive yet composed for a close family member, from the noon registration into the evening. Matching jacket, trousers and socks create one continuous, neat line, while the soft white shirt keeps the face fresh. Wool flannel, merino and the warm coat suit the frosty weather between taxi and venue, and the jacket stays on indoors as required. For dancing, the softly tailored cut and rubber-soled derbies give you easy, comfortable movement.
