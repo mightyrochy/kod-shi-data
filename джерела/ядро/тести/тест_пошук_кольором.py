@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from ядро import інструменти_розмови, пошук_покупки as П, ситуація, умови_речі
+from ядро import договір_розмови, інструменти_розмови, пошук_покупки as П, ситуація, умови_речі
 from ядро.покупка import _частками
 from ядро.договір_розмови import ЗАПИС_ПОСИЛАННЯ, _частковий
 from ядро.питання_речі import РЕДАКЦІЯ, слова as слова_питання
@@ -37,7 +37,7 @@ class ПошукКольором(unittest.TestCase):
     def test_модель_має_лише_слова_запису(self):
         """Окремого переліку кольорів пошук не має: колір — слова того самого запису, і кожне читається з запису речі."""
         self.assertNotIn("colour", П.ПАРАМЕТРИ)
-        self.assertEqual(П.ПАРАМЕТРИ["colour_names"]["items"]["enum"], [*слова_питання("colours.plain name")])
+        self.assertEqual(договір_розмови.схема()["$defs"]["colour_name"]["enum"], [*слова_питання("colours.plain name")])
         слова = умови_речі.СЛОВНИК["colours.family"]
         self.assertEqual(len(слова), len(set(слова)))
         for слово in слова:
@@ -60,9 +60,24 @@ class ПошукКольором(unittest.TestCase):
         self.assertEqual(self.знайти({"colours.family": ["red"]}, *речі), (["бордо", "червона"], ["синя"]))
         self.assertEqual(self.знайти({"colours.family": ["blue"]}, *речі)[0], ["синя"])
 
-    def test_рядок_найближчої_речі_каже_колір_словами(self):
-        for кольори, назви in (((колір("white", "very light"), СИНЯ), ["white", "blue"]), ((ДЖИНСОВА,), ["blue"])):
-            self.assertEqual(П.рядок_речі(читати(річ("т", *кольори)).запис)["colours.family"], назви)
+    def test_рядок_знайденої_речі_несе_запис_дослівно(self):
+        """П'ята чоловіча, випадки 5 і 6 (#7601): зі слів «shearling, fleece» вийшло «з хутряною та флісовою підкладкою», а
+        з оцінки за фото — «за описом витримують дощ та сніг»."""
+        лінії = ("c base, main, black, black, very dark, -, neutral: black", "place shoes | kind flat ankle boots",
+                 "material leather", "material shearling / fleece; where inside", "rain and snow withstands | warms well",
+                 "more: lining offered as sheepskin or flannelette by choice")
+        рядок = П.рядок_речі(читати(_рядок("ч", "взуття", "\n".join(лінії))).запис)
+        for лінія in (лінії[0], "kind flat ankle boots", *лінії[2:4], "warms well", лінії[5]):
+            self.assertIn(лінія, рядок["record"].splitlines())
+        self.assertNotIn("rain", рядок["record"], "оцінка з фото — не слово крамниці")
+        self.assertNotIn("shop_water", рядок)
+
+    def test_слово_крамниці_про_матеріал_без_волокон(self):
+        """П'ята жіноча, випадок 4 (#7603): «склад не вказаний», а крамниця пише «текстиль»."""
+        сумка = {**_рядок("с", "сумка", "place bag | kind bag"), "матеріал": "текстиль"}
+        for звідки, чекаємо in ((["param склад"], "текстиль"), (["назва"], None), (None, None)):
+            рядок = {**сумка, "матеріал_за_чим": звідки}
+            self.assertEqual(П.від_крамниці(рядок, читати(рядок).запис).get("shop_material"), чекаємо, звідки)
 
 
 class СкладІзЧастками(unittest.TestCase):

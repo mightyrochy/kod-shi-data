@@ -1605,6 +1605,63 @@
     }
    }
   },
+  "colour_name": {
+   "type": "string",
+   "enum": [
+    "red",
+    "burgundy",
+    "marsala",
+    "cherry",
+    "pink",
+    "powder pink",
+    "raspberry",
+    "fuchsia",
+    "coral",
+    "peach",
+    "orange",
+    "terracotta",
+    "rust",
+    "copper",
+    "yellow",
+    "lemon",
+    "mustard",
+    "olive",
+    "khaki",
+    "green",
+    "dark green",
+    "emerald",
+    "lime",
+    "mint",
+    "sage",
+    "turquoise",
+    "blue",
+    "navy",
+    "light blue",
+    "cobalt",
+    "purple",
+    "aubergine",
+    "plum",
+    "lilac",
+    "lavender",
+    "brown",
+    "chocolate",
+    "cognac",
+    "caramel",
+    "camel",
+    "beige",
+    "sand",
+    "nude",
+    "cream",
+    "off-white",
+    "grey",
+    "charcoal",
+    "black",
+    "white",
+    "silver",
+    "gold",
+    "bronze"
+   ]
+  },
   "free_text": {
    "type": "object",
    "additionalProperties": false,
@@ -6237,67 +6294,13 @@
          "properties": {
           "record": {
            "type": "object",
-           "description": "the item she looks for: вид or місце when she names one, and every quality she names that has a key"
+           "description": "the item she looks for: its kind or place only when she names one, and every quality she names that has a key"
           },
           "colour_names": {
            "type": "array",
            "minItems": 1,
            "items": {
-            "type": "string",
-            "enum": [
-             "red",
-             "burgundy",
-             "marsala",
-             "cherry",
-             "pink",
-             "powder pink",
-             "raspberry",
-             "fuchsia",
-             "coral",
-             "peach",
-             "orange",
-             "terracotta",
-             "rust",
-             "copper",
-             "yellow",
-             "lemon",
-             "mustard",
-             "olive",
-             "khaki",
-             "green",
-             "dark green",
-             "emerald",
-             "lime",
-             "mint",
-             "sage",
-             "turquoise",
-             "blue",
-             "navy",
-             "light blue",
-             "cobalt",
-             "purple",
-             "aubergine",
-             "plum",
-             "lilac",
-             "lavender",
-             "brown",
-             "chocolate",
-             "cognac",
-             "caramel",
-             "camel",
-             "beige",
-             "sand",
-             "nude",
-             "cream",
-             "off-white",
-             "grey",
-             "charcoal",
-             "black",
-             "white",
-             "silver",
-             "gold",
-             "bronze"
-            ]
+            "type": "string"
            },
            "description": "the colour she looks for: every name in the list of a shade that is exactly what her word names, not only its translation; record then has no colours.family and no colours.lightness. Of two colours together on one item one is here, the other in colours.second"
           },
@@ -6305,61 +6308,7 @@
            "type": "array",
            "minItems": 1,
            "items": {
-            "type": "string",
-            "enum": [
-             "red",
-             "burgundy",
-             "marsala",
-             "cherry",
-             "pink",
-             "powder pink",
-             "raspberry",
-             "fuchsia",
-             "coral",
-             "peach",
-             "orange",
-             "terracotta",
-             "rust",
-             "copper",
-             "yellow",
-             "lemon",
-             "mustard",
-             "olive",
-             "khaki",
-             "green",
-             "dark green",
-             "emerald",
-             "lime",
-             "mint",
-             "sage",
-             "turquoise",
-             "blue",
-             "navy",
-             "light blue",
-             "cobalt",
-             "purple",
-             "aubergine",
-             "plum",
-             "lilac",
-             "lavender",
-             "brown",
-             "chocolate",
-             "cognac",
-             "caramel",
-             "camel",
-             "beige",
-             "sand",
-             "nude",
-             "cream",
-             "off-white",
-             "grey",
-             "charcoal",
-             "black",
-             "white",
-             "silver",
-             "gold",
-             "bronze"
-            ]
+            "type": "string"
            },
            "description": "names of the neighbouring shades, for edge"
           },
@@ -6430,6 +6379,84 @@
            "type": "boolean",
            "const": true,
            "description": "it is for another person"
+          },
+          "also": {
+           "type": "array",
+           "minItems": 1,
+           "maxItems": 3,
+           "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+             "record"
+            ],
+            "properties": {
+             "record": {
+              "type": "object"
+             },
+             "colour_names": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+               "type": "string"
+              }
+             },
+             "edge_colour_names": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+               "type": "string"
+              }
+             },
+             "beyond_record": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+               "what"
+              ],
+              "properties": {
+               "what": {
+                "type": "string",
+                "minLength": 1,
+                "description": "the item she means, in plain English, with what no answer of any key says and what it looks like"
+               },
+               "lists": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                 "type": "string",
+                 "enum": [
+                  "colours",
+                  "details",
+                  "material",
+                  "pattern"
+                 ]
+                },
+                "description": "the lists of the record where a describer would write of it; left out for the shape, cut or look of the whole item"
+               }
+              }
+             },
+             "without": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+               "type": "object"
+              }
+             },
+             "size": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+               "type": "object"
+              }
+             },
+             "max_price": {
+              "type": "integer",
+              "minimum": 1
+             }
+            }
+           },
+           "description": "the other things she asks to find in the same message, one entry for each, described as above; every one of them goes with goes_with too"
           },
           "goes_with": {
            "type": "array",
@@ -6598,7 +6625,7 @@
           },
           "record": {
            "type": "object",
-           "description": "what she asks the new item to be: only the qualities she names that have a key, read against the old item when she compares (warmer than moderately is well and strongly)"
+           "description": "what she asks the new item to be: only the qualities she names that have a key, read against the old item when she compares (warmer than moderately is well and strongly); colour in general is all families but the neutral ones"
           },
           "without": {
            "type": "array",
@@ -6662,7 +6689,7 @@
              },
              "record": {
               "type": "object",
-              "description": "what she asks the new item to be: only the qualities she names that have a key, read against the old item when she compares (warmer than moderately is well and strongly)"
+              "description": "what she asks the new item to be: only the qualities she names that have a key, read against the old item when she compares (warmer than moderately is well and strongly); colour in general is all families but the neutral ones"
              },
              "without": {
               "type": "array",
@@ -12131,6 +12158,10 @@
           "description": "a belt and braces are worn together; one of them holds the trousers"
          },
          {
+          "const": "belt_on_trousers_without_loops",
+          "description": "a belt is added to trousers that have no belt loops; they are worn without one"
+         },
+         {
           "const": "camp_collar_under_jacket_or_tie",
           "description": "a camp-collar shirt stands under a jacket or with a tie; it is worn open and loose, on its own"
          },
@@ -12180,7 +12211,7 @@
          },
          {
           "const": "casual_jacket_over_blazer",
-          "description": "a bomber, a denim jacket or a biker jacket is worn over a blazer; a coat goes over it"
+          "description": "a bomber, a denim, biker or other short jacket is worn over a blazer; a coat goes over it"
          },
          {
           "const": "blazer_not_covered_by_outer_layer",
@@ -12200,7 +12231,7 @@
          },
          {
           "const": "outfit_plain_top_without_layer",
-          "description": "a plain collarless top and trousers stand alone on a day that is not warm; an open overshirt, a jacket or a light sweater completes them"
+          "description": "a plain collarless top and trousers stand alone on a day that is not warm; an open overshirt first, else a jacket or a light sweater, completes them"
          },
          {
           "const": "item_near_face_off_eye_side_hint",

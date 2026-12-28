@@ -4224,6 +4224,7 @@ if _спільні:
     "plain_black_oxfords_with_jeans": "plain black oxfords, the dressiest lace-ups, stand with jeans; loafers, derbies, "
                                       "chukka or chelsea boots go with them",
     "belt_with_braces": "a belt and braces are worn together; one of them holds the trousers",
+    "belt_on_trousers_without_loops": "a belt is added to trousers that have no belt loops; they are worn without one",
     "camp_collar_under_jacket_or_tie": "a camp-collar shirt stands under a jacket or with a tie; it is worn open and "
                                        "loose, on its own",
     "suit_with_bow_tie_is_not_black_tie": "the invitation asks for a dinner suit, and an ordinary suit with a bow tie is "
@@ -4247,7 +4248,7 @@ if _спільні:
     "socks_with_sandals": "socks show in open sandals",
     "white_socks_with_dress_shoes": "white socks stand with leather dress shoes; socks in the colour of the trousers "
                                     "continue the leg",
-    "casual_jacket_over_blazer": "a bomber, a denim jacket or a biker jacket is worn over a blazer; a coat goes over "
+    "casual_jacket_over_blazer": "a bomber, a denim, biker or other short jacket is worn over a blazer; a coat goes over "
                                  "it",
     "blazer_not_covered_by_outer_layer": "the blazer shows below the outer layer worn over it (values: edge — hem or "
                                          "sleeve); his coat or jacket covers the blazer completely",
@@ -4258,7 +4259,7 @@ if _спільні:
     "outfit_three_patterned_items": "three or more items in view have a pattern; two at most, with the third plain, "
                                     "is the usual choice (values: count)",
     "outfit_plain_top_without_layer": "a plain collarless top and trousers stand alone on a day that is not warm; an "
-                                      "open overshirt, a jacket or a light sweater completes them",
+                                      "open overshirt first, else a jacket or a light sweater, completes them",
     "item_near_face_off_eye_side_hint": "a coloured item near his face is on the yellow-blue side opposite to his "
                                         "eye colour. This was tested on women's faces only, so treat it as a hint "
                                         "(values: eyes — the side of his eyes)",

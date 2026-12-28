@@ -25,7 +25,7 @@ class ДоРечі(unittest.TestCase):
         self.assertIsNone(збій)
         р = модель.результат
         self.assertTrue(р["done"], р)
-        self.assertEqual(р["goes_with"][0]["kind"], ["dress"])
+        self.assertIn("kind dress", р["goes_with"][0]["record"])
         self.assertEqual([в["назва"] for в in ч["результат"]["названі"]], [м["name"] for м in модель.названі])
         self.assertNotIn("варіанти", ч["результат"])
         self.assertTrue({self.слот[в["id"]] for в in ч["результат"]["названі"]} <= {"взуття", "верхній_шар", "сумка"},
@@ -148,6 +148,38 @@ class ДоРечі(unittest.TestCase):
         модель, _, збій, ч = _до({"goes_with_photos": ["ф1"], "record": {"place": ["bag"]}}, кого=lambda р: р["matches"])
         self.assertIsNone(збій)
         self.assertEqual({self.слот[в["id"]] for в in ч["результат"]["названі"]}, {"сумка"})
+
+    def test_дві_речі_одного_прохання_шукає_один_виклик(self):
+        """«Знайди сукню і сумочку до неї»: виконано обидва прохання, а карткою стає назване з кожного."""
+        друга = {"record": {"place": ["bag"]}}
+
+        def кого(р):
+            return [*р.get("matches", р.get("items"))[:1], *р["also"][0]["matches"][:1]]
+        for аргументи, картки in (({"record": {"place": ["shoes"]}, "also": [друга]}, {"сумка"}),
+                                  ({"goes_with_photos": ["ф1"], "record": {"place": ["shoes"]}, "also": [друга]}, {"взуття", "сумка"})):
+            with self.subTest(аргументи=аргументи):
+                модель, _, збій, ч = _до(аргументи, кого=кого)
+                self.assertIsNone(збій)
+                інша, = модель.результат["also"]
+                self.assertEqual(інша["asked"], друга)
+                self.assertTrue(інша["matches"])
+                названі = ч["результат"]["названі"]
+                self.assertEqual({self.слот[в["id"]] for в in названі if self.слот[в["id"]] in картки}, картки)
+                self.assertIn(модель.названі[-1]["name"], [в["назва"] for в in названі])
+
+    def test_другої_речі_нема_каже_порожній_перелік(self):
+        каталог = [р for р in _каталог_стенда() if р["слот"] != "сумка"]
+        модель, _, збій, _ = _до({"record": {"place": ["shoes"]}, "also": [{"record": {"place": ["bag"]}}]}, каталог=каталог,
+                                 кого=lambda р: [])
+        self.assertIsNone(збій)
+        self.assertEqual([інша["matches"] for інша in модель.результат["also"]], [[]])
+
+    def test_друга_річ_без_опису_модель_питають_ще_раз(self):
+        модель = Модель(_виклик("find_item", {"record": {"place": ["shoes"]}, "also": [{"record": {}}]}, need="none"))
+        _хід({"репліки": РЕПЛІКИ, "ситуація": None, "дата": "2026-12-14", "профіль": _профіль_ж3(),
+              "каталог": _каталог_стенда()}, модель)
+        self.assertIsNone(модель.результат)
+        self.assertGreater(len(модель.тіла), 1)
 
     def test_її_речі_звірено_теж_а_сама_річ_собі_не_пара(self):
         модель, *_ = _до({"goes_with": ["h1"]}, екран={"гардероб": _шафа(ШТАНИ, СОРОЧКА)},
