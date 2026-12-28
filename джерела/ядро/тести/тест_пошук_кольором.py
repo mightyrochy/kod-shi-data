@@ -113,6 +113,18 @@ class ПошукЗвичноюНазвою(unittest.TestCase):
         точні, _, _ = П.знайти(речі, {"record": {"kind": ["blouse"]}, **опис})
         return [з.рядок["id"] for з in точні if з.певна], [з.рядок["id"] for з in точні if not з.певна]
 
+    def test_два_кольори_на_одній_речі(self):
+        """«Біло-синю блузу» — ні білої, ні синьої серед точних нема."""
+        смуга = "c pattern, noticeable, cobalt, blue, medium, clear, cool: cobalt"
+        біла = "c base, main, white, white, very light, muted, neutral: white"
+        речі = [річ("біла", біла), річ("синя", СИНЯ), річ("біло-синя", біла, смуга)]
+        for опис in ({"colour_names": ["white"], "record": {"colours.second": ["blue"]}},
+                     {"record": {"colours.family": ["blue"], "colours.second": ["white"]}}):
+            точні, ближчі, _ = П.знайти(речі, опис)
+            self.assertEqual([з.рядок["id"] for з in точні], ["біло-синя"])
+            self.assertTrue(точні[0].певна)
+            self.assertEqual({з.рядок["id"] for з in ближчі}, {"біла", "синя"})
+
     def test_сусідній_відтінок_після_названого(self):
         речі = [річ("кремова", self.КРЕМОВА), річ("бежева", "c base, main, beige, beige, light, muted, warm: beige"),
                 річ("таупова", "c base, main, other: taupe, beige, medium, greyish, neutral: taupe")]
