@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"his_day_in_words\": \"His friend is getting married and he is invited as a guest. The dress code is classic. No jeans and no sneakers. Guests were asked to dress in warm tones. He is 27 years old. His height is 164. He wears size 46. His shoe size is 40. The ceremony is at two o'clock in a hall. Then there is a banquet in the same place until night. There will be dancing. He is going there by car. It is minus four degrees outside.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": {\"value\": [{\"colours.undertone\": [\"warm\"]}], \"source\": \"his_words\"}, \"refusals\": {\"value\": {\"речі\": [{\"kind\": [\"jeans\"]}, {\"kind\": [\"sneakers\"]}]}, \"source\": \"his_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"wedding_guest\", \"source\": \"his_words\"}, \"role\": {\"value\": \"guest\", \"source\": \"his_words\"}, \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": {\"value\": \"smart\", \"source\": \"derived\"}, \"movement\": {\"value\": \"dance\", \"source\": \"his_words\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"formality_range\": {\"value\": \"smart\", \"source\": \"computed\", \"from\": [\"formality\", \"dress_code\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": {\"value\": \"semi_formal\", \"source\": \"derived\"}, \"weather_band_range\": \"-8 to below 2 C\", \"formality_branch\": {\"value\": \"social\", \"source\": \"derived\"}, \"stages\": [{\"place\": \"wedding\", \"outdoors\": false, \"part_of_day\": \"day\", \"source\": \"his_words\", \"occasion\": \"wedding_guest\"}, {\"place\": \"festive_dinner\", \"outdoors\": false, \"part_of_day\": \"evening\", \"source\": \"his_words\", \"occasion\": \"wedding_guest\"}], \"place\": \"wedding\", \"unknown\": [\"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Suit jacket: single-breasted, two-button, softly tailored with natural shoulders and narrow-to-medium notch lapels; hip length, just covering the seat; chocolate brown #4A2E22; wool flannel with a little stretch.\\nSuit trousers: flat front, mid-to-high rise, gently tapered; ending at the top of the shoe with a slight break; chocolate brown #4A2E22; matching wool flannel.\\nShirt: slim but easy through the body, semi-spread collar, button cuffs; long enough to stay tucked while dancing; warm ivory #F3E9D2; cotton poplin.\\nOvercoat: single-breasted, straight tailored cut, notch lapels; ending just above the knee; camel #B08555; wool and cashmere blend.\\nShoes: plain-toe or cap-toe derbies on a slim rubber sole; ankle height below the trouser hem; dark brown #3B241A; smooth leather.\\nTie: classic, medium-narrow blade; tip reaching the belt line; deep burgundy #6E1F2C; silk.\\nPocket square: simple flat fold; a narrow edge showing above the pocket; muted terracotta #B5603C; silk.\\nBelt: slim, with a small brushed gold buckle; fitted to the waist; dark brown #3B241A; smooth leather.\\nSocks: fine rib; mid-calf; chocolate brown #4A2E22; merino wool blend.\\nScarf: straight, with short fringe; mid-torso when draped; rust #9C4A2A; wool.\\nGloves: close-fitting; wrist length; dark brown #3B241A; leather with a warm lining.\\n\\nThis is a classic suit in the warm tones your friends asked for, with chocolate, ivory and burgundy feeling festive for both the ceremony and the evening banquet. The matching jacket and trousers make one clean, continuous line, while the ivory shirt brings light to your face. The coat, scarf and gloves cover the frosty trips to and from the car, and you leave them in the cloakroom once inside. For dancing, the stretch flannel and soft shoulders let you move freely, and you can take off the jacket late in the evening and still look put together.\"}],\"usage\":{\"input_tokens\":2422,\"output_tokens\":1021},\"stop_reason\":\"end_turn\"}",
+  "секунд": 8.309
+ }
+}
