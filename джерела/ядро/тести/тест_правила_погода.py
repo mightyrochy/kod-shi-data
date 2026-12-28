@@ -1125,6 +1125,19 @@ class ТеплоШарами(unittest.TestCase):
                         self.assertTrue(all(яруси[ід] > 0 for ід in пальта))
                         self.assertEqual({яруси[ід] for ід in зріз if ід not in пальта}, {0})
 
+    def test_сукню_й_верх_під_пальтом_відсуває_лише_літня_пора(self):
+        """28.12 (#7552): демісезонні джемпер і сукня стояли в мороз під найтоншими речами, про сезон яких крамниця мовчить."""
+        джемпер, блуза = "place top | kind sweater | warms moderately / well", "place top | kind blouse | warms slightly"
+        сукня = "place dress | kind dress | hem knee | warms {}"
+        д = під_день.день(Ситуація(1, {"смуга_погоди": Факт("frost", "форма")}))
+        for рядки, сезон, нижче in (
+                (джемпер, ("spring_autumn",), False), (сукня.format("moderately"), ("spring_autumn",), False),
+                (блуза, ("spring_autumn",), False), (блуза, ("spring_autumn", "summer"), True),
+                (сукня.format("slightly"), ("spring_autumn", "summer"), True), (сукня.format("well"), ("spring_autumn", "summer"), False)):
+            with self.subTest(рядки=рядки, сезон=сезон):
+                річ = річ_запису(рядки, дані_крамниці=Крамниця(сезон=сезон))
+                self.assertEqual(("K-WEA-04-M", "не", "season_off_temperature") in під_день.судити(річ, д).осі, нижче)
+
     def test_плащ_у_мороз_не_займає_половини_пальт(self):
         """K-OUT-20: плащ без утеплення, виду дня в мороз не закриває: він у другій половині. Осінній за словом крамниці (#7552) іде
         після всіх зимових, тож серед шістдесяти речей на цю пору до пулу не доходить."""
