@@ -15,7 +15,6 @@ _ТАБЛИЦЯ = json.loads((Path(ядро.__file__).parent / "дані" / "п�
 # Носії правил класу «інакше» чи «лише жінці» без позначки: чому однаковий носій правдивий для обох.
 СПІЛЬНІ_НОСІЇ = {
     "K-KOH-07": "Рівень ошатності речі й нагоди порівнює одна драбина; хто носить, вона не питає.",
-    "K-WEA-04-M": "Щільне в спеку й низька тепла пара в мороз: погода для обох та сама.",
     "K-OUT-30": "Чи товстий светр лізе під верхній шар, судить запис обох речей, і піджак тут уже пораховано.",
     "outer_will_not_fit_over_bulky": "Місце під товстим светром міряють щаблі посадки запису, а не жіночий обхват грудей.",
     "outfit_saturated_hues_over_two": "Три яскраві барви — забагато для обох; чоловіча межа «одна» має свою заяву.",
@@ -481,6 +480,72 @@ class Осі(TestCase):
         слінгбеки, холод = "place shoes | kind pumps | heel back strap | warms slightly", {"смуга_погоди": "cold"}
         for хто, код in ((ЧОЛОВІК, "open_shoe_in_cold_short_way"), (ЖІНКА, "open_shoe_in_cold")):
             self.assertEqual(_ОСІ["K-WEA-04"](річ_запису(слінгбеки), _день(хто, **холод)), (ТАК, код))
+
+    def _погода(self, рядки, смуга, хто=ЧОЛОВІК, день=(), **крамниця):
+        """(вирок K-WEA-04, причина нижчого ярусу) речі в цей день."""
+        річ = річ_запису(рядки, дані_крамниці=Крамниця(**крамниця))
+        д = _день(хто, смуга_погоди=смуга, **dict(день))
+        return _ОСІ["K-WEA-04"](річ, д), (_ОСІ["K-WEA-04-M"](річ, д) or (None, None))[1]
+
+    def test_пора_яку_назвала_крамниця_важить_на_кожному_місці(self):
+        """28.12 (#7552): весняно-літні берці в +2 і штани «весна/літо/осінь» у −3 стали в образ без жодного слова."""
+        берці = "place shoes | kind flat ankle boots | shoe top ends at ankle | toes closed | warms moderately"
+        штани = "place bottom | kind trousers | hem foot | warms slightly / moderately"
+        пальто = "place outer layer | kind coat | hem knee | closure front single-breasted | warms {}"
+        вовняне, легше = пальто.format("well"), пальто.format("moderately / well")
+        сорочка = "place top | kind shirt | sleeve wrist | warms slightly | neckline shape shirt collar"
+        жакет = "place outer layer | kind blazer | hem widest hips | closure front single-breasted | warms slightly / moderately"
+        світшот = "place top | kind sweatshirt | sleeve wrist | warms moderately / well"
+        футболка = "place top | kind t-shirt | sleeve mid-upper arm | warms slightly"
+        лофери = "place shoes | kind loafers | shoe top ends at foot | toes closed | warms moderately"
+        тепла_пора, демісезон = ("spring_autumn", "summer"), ("spring_autumn",)
+        пара, верхня, не_на_пору = "pair_sold_for_warmer_season", "outerwear_sold_for_warmer_season", "season_off_temperature"
+        for рядки, смуга, сезон, чекаємо in (
+                (берці, "cold", тепла_пора, ((ТАК, пара), не_на_пору)), (берці, "frost", демісезон, ((ТАК, пара), не_на_пору)),
+                (берці, "cold", демісезон, ((ТАК, None), None)), (берці, "frost", (), ((ТАК, None), None)),
+                (берці, "frost", ("spring_autumn", "winter"), ((ТАК, None), None)), (берці, "cool", тепла_пора, ((ТАК, None), None)),
+                (штани, "frost", тепла_пора, ((ТАК, None), не_на_пору)), (штани, "cold", демісезон, ((ТАК, None), None)),
+                (легше, "frost", демісезон, ((ТАК, верхня), не_на_пору)), (легше, "frost", ("all_season",), ((ТАК, None), None)),
+                # до −8 вовняного пальта досить (K-MEN-52), нижче — ні
+                (вовняне, "frost", демісезон, ((ТАК, None), None)), (вовняне, "deep_frost", демісезон, ((ТАК, верхня), не_на_пору)),
+                # сорочку демісезонною носять і в мороз — під светром; лише літню — ні
+                (сорочка, "frost", демісезон, ((ТАК, None), None)), (сорочка, "frost", ("summer",), ((ТАК, None), не_на_пору)),
+                (світшот, "frost", демісезон, ((ТАК, None), None)), (футболка, "frost", ("summer",), ((ТАК, None), не_на_пору)),
+                (жакет, "cold", ("summer",), ((ТАК, None), не_на_пору)),
+                # жакет — під пальтом, та тонкий «весна-літо» холоду чужий; під лофери товстої шкарпетки не вдягти, тож поради нема
+                (жакет, "frost", демісезон, (None, None)), (жакет, "cold", тепла_пора, ((ТАК, None), не_на_пору)),
+                (світшот, "cold", тепла_пора, ((ТАК, None), None)), (лофери, "cold", тепла_пора, ((ТАК, None), не_на_пору))):
+            with self.subTest(рядки=рядки[:40], смуга=смуга, сезон=сезон):
+                self.assertEqual(self._погода(рядки, смуга, сезон=сезон), чекаємо)
+        self.assertEqual(self._погода(вовняне, "deep_frost", сезон=демісезон, наповнювач="down"), ((ТАК, None), None))   # пуховик теплий і демісезонний
+        self.assertEqual(self._погода(берці, "cold", ЖІНКА, сезон=тепла_пора), ((ТАК, None), None))              # жінці — окремою зміною
+
+    def test_пару_із_сітки_в_мороз_хутро_не_гріє(self):
+        """28.12 (#7552): «мінус двадцять, на льоду сиджу годин чотири» — і кросівки, чий верх «Текстиль - Сітка»."""
+        кросівки = "place shoes | kind sneakers | shoe top ends at {} | toes closed | warms well"
+        хутро = {"сезон": ("winter",), "наповнювач": "fur"}
+        сітка, замша_з_сіткою = ("upper mesh", "lining fur"), ("upper suede", "upper mesh", "lining fur")
+        for край, смуга, пара, чекаємо in (
+                ("ankle", "deep_frost", сітка, (НЕ, "shoes_not_warm")), ("ankle", "frost", сітка, (ТАК, "mesh_pair_in_frost")),
+                ("foot", "frost", сітка, (НЕ, "shoes_not_boots")), ("ankle", "deep_frost", замша_з_сіткою, (ТАК, None)),
+                ("ankle", "deep_frost", ("lining mesh",), (ТАК, None)), ("ankle", "cold", сітка, (ТАК, None))):
+            with self.subTest(край=край, смуга=смуга, пара=пара):
+                вирок, нижче = self._погода(кросівки.format(край), смуга, пара=пара, **хутро)
+                self.assertEqual(вирок, чекаємо)
+                if вирок[0] == ТАК:
+                    self.assertEqual(нижче, вирок[1])
+        мембрана = self._погода(кросівки.format("ankle"), "deep_frost", пара=сітка, водостійкість="waterproof", **хутро)
+        self.assertEqual(мембрана, ((ТАК, None), None))
+        лише_запис = кросівки.format("ankle") + " | material mesh; where outside"
+        self.assertEqual(self._погода(лише_запис, "deep_frost", **хутро)[0], (НЕ, "shoes_not_warm"))
+
+    def test_поради_про_пору_й_сітку_доходять_до_картки(self):
+        from внутрішня_мова import ЗАЯВИ
+        from ядро import картка
+
+        for код in ("mesh_pair_in_frost", "pair_sold_for_warmer_season", "outerwear_sold_for_warmer_season"):
+            self.assertLessEqual({код, правила_речі.УМОВИ[код]}, ЗАЯВИ.keys())
+            self.assertEqual(set(картка.слова_знахідки(код, {"weather_band": "frost"})), {"причина", "дія"})
 
     def test_чоловічі_осі_лише_відсувають(self):
         коди = {код for код, _ in правила_речі.ЧАСТИНИ["чоловічі"].ПРАВИЛА} | {"K-FIT-03-M", "K-FIT-04", "K-OUT-39", "K-KOH-05"}
