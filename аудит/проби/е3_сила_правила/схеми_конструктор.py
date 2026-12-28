@@ -15,7 +15,8 @@ from unittest.mock import patch
 sys.path.insert(0, str(КОРІНЬ / "джерела"))
 import колір_простір_перетворення as К
 import areas as А
-import реєстр_правил as Р
+import реєстр_сила
+from реєстр_константи import REGISTRY
 import палітра_схеми as С
 
 
@@ -73,14 +74,14 @@ def головна():
     старі = старі_функції(sha)
     звіт = dict(база=sha, межа=__doc__, випадки=[], стелі=[], рядки_емісії=[])
     рядки = set()
-    зн = Р.зн
+    зн = реєстр_сила.зн
     def записати(*args, **kwargs):
         """Фіксує справжні виклики конструктора без зміни їхнього результату."""
         рядки.add(sys._getframe(1).f_lineno)
         return зн(*args, **kwargs)
     for назва, ім, args, kwargs in випадки():
         до = старі[ім](*copy.deepcopy(args), **kwargs)
-        with patch.object(Р, "зн", записати):
+        with patch.object(реєстр_сила, "зн", записати):
             після = getattr(С, ім)(*copy.deepcopy(args), **kwargs)
         assert len(до) == len(після), назва
         for д, п in zip(до, після):
@@ -94,8 +95,8 @@ def головна():
     # Контроль майбутньої T3-константи під правилом: число нейтральності незмінне.
     # Це тимчасова фікстура реєстру, а не зміна тіру чи прав продукту.
     for тір, сила in (("T1", "default"), ("T3", "soft")):
-        запис = dict(Р.REGISTRY["neutral_C"], t=тір, прав=["K-COL-03"])
-        with patch.dict(Р.REGISTRY, neutral_C=запис):
+        запис = dict(REGISTRY["neutral_C"], t=тір, прав=["K-COL-03"])
+        with patch.dict(REGISTRY, neutral_C=запис):
             for назва, ім, args, kwargs in випадки():
                 for з in getattr(С, ім)(*copy.deepcopy(args), **kwargs):
                     assert з["сила"] == сила and з["регістр"] == "репліка" and not з["блокує"], з

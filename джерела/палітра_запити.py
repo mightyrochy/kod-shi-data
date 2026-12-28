@@ -21,7 +21,7 @@
 не фасад."""
 
 from колір_простір_надійність import ДЖЕРЕЛО_ФОТО_ТИПОВЕ
-from реєстр_правил import ТИПОВИЙ_НАМІР
+from реєстр_намір import ТИПОВИЙ_НАМІР
 from ядро import вимір_кольору as cs
 import колір_простір_риси
 from ядро import вимір_кольору
@@ -34,7 +34,7 @@ import face_features as _ОБ
 from палітра_схеми import (ЯКІРНІ_СЛОТИ, ВІДНОШЕННЯ_СХЕМИ, звірити_відношення,
     МЕЖА_СІМ_Ї, ВЕЛИКІ_ПОВЕРХНІ)
 from колір_річ import поріг_кольору
-import реєстр_правил as _РП
+import реєстр_сила as _РП
 import personal_palette as _PP
 import palettes as _PL
 import колір_річ as _КР_ТИП

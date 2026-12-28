@@ -45,7 +45,8 @@ from ядро.свідчення_барви import (
 from ядро.вимір_кольору import hx, lch
 from ядро.вимір_кольору import c_max
 from колір_тон import у_коло_художника
-from реєстр_правил import C, зн as _зн
+from реєстр_константи import C
+from реєстр_сила import зн as _зн
 import внутрішня_мова as _ВМ
 import колір_відношення as _КВ
 from колір_відношення import ДУГА_ВІДЛУННЯ, СЕКТОР_КОЛА, кут as _кут, розкид_дуг as _розкид_дуг
