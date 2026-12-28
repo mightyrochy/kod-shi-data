@@ -491,7 +491,8 @@ class Осі(TestCase):
         """28.12 (#7552): весняно-літні берці в +2 і штани «весна/літо/осінь» у −3 стали в образ без жодного слова."""
         берці = "place shoes | kind flat ankle boots | shoe top ends at ankle | toes closed | warms moderately"
         штани = "place bottom | kind trousers | hem foot | warms slightly / moderately"
-        пальто = "place outer layer | kind coat | hem knee | closure front single-breasted | warms well"
+        пальто = "place outer layer | kind coat | hem knee | closure front single-breasted | warms {}"
+        вовняне, легше = пальто.format("well"), пальто.format("moderately / well")
         сорочка = "place top | kind shirt | sleeve wrist | warms slightly | neckline shape shirt collar"
         жакет = "place outer layer | kind blazer | hem widest hips | closure front single-breasted | warms slightly / moderately"
         світшот = "place top | kind sweatshirt | sleeve wrist | warms moderately / well"
@@ -504,16 +505,18 @@ class Осі(TestCase):
                 (берці, "cold", демісезон, ((ТАК, None), None)), (берці, "frost", (), ((ТАК, None), None)),
                 (берці, "frost", ("spring_autumn", "winter"), ((ТАК, None), None)), (берці, "cool", тепла_пора, ((ТАК, None), None)),
                 (штани, "frost", тепла_пора, ((ТАК, None), не_на_пору)), (штани, "cold", демісезон, ((ТАК, None), None)),
-                (пальто, "frost", демісезон, ((ТАК, верхня), не_на_пору)), (пальто, "frost", ("all_season",), ((ТАК, None), None)),
+                (легше, "frost", демісезон, ((ТАК, верхня), не_на_пору)), (легше, "frost", ("all_season",), ((ТАК, None), None)),
+                # до −8 вовняного пальта досить (K-MEN-52), нижче — ні
+                (вовняне, "frost", демісезон, ((ТАК, None), None)), (вовняне, "deep_frost", демісезон, ((ТАК, верхня), не_на_пору)),
                 # сорочку демісезонною носять і в мороз — під светром; лише літню — ні
                 (сорочка, "frost", демісезон, ((ТАК, None), None)), (сорочка, "frost", ("summer",), ((ТАК, None), не_на_пору)),
                 (світшот, "frost", демісезон, ((ТАК, None), None)), (футболка, "frost", ("summer",), ((ТАК, None), не_на_пору)),
                 (жакет, "cold", ("summer",), ((ТАК, None), не_на_пору)),
-                # жакет — під пальтом; під лофери товстої шкарпетки не вдягти, тож поради нема
-                (жакет, "cold", тепла_пора, ((ТАК, None), None)), (лофери, "cold", тепла_пора, ((ТАК, None), не_на_пору))):
+                # жакет — під пальтом, та тонкий «весна-літо» холоду чужий; під лофери товстої шкарпетки не вдягти, тож поради нема
+                (жакет, "frost", демісезон, (None, None)), (жакет, "cold", тепла_пора, ((ТАК, None), не_на_пору)), (лофери, "cold", тепла_пора, ((ТАК, None), не_на_пору))):
             with self.subTest(рядки=рядки[:40], смуга=смуга, сезон=сезон):
                 self.assertEqual(self._погода(рядки, смуга, сезон=сезон), чекаємо)
-        self.assertEqual(self._погода(пальто, "frost", сезон=демісезон, наповнювач="down"), ((ТАК, None), None))   # пуховик теплий і демісезонний
+        self.assertEqual(self._погода(вовняне, "deep_frost", сезон=демісезон, наповнювач="down"), ((ТАК, None), None))   # пуховик теплий і демісезонний
         self.assertEqual(self._погода(берці, "cold", ЖІНКА, сезон=тепла_пора), ((ТАК, None), None))              # жінці — окремою зміною
 
     def test_пару_із_сітки_в_мороз_хутро_не_гріє(self):
