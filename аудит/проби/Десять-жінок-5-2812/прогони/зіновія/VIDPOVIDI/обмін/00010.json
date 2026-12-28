@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Trousers: wide-leg, high-waisted with front pleats, full length just brushing the shoe, deep plum (#5B2A4E), fluid wool-blend suiting\\nTop: fitted fine-knit turtleneck, long sleeves, tucked in, soft ivory (#EFE8DA), merino wool\\nJacket (indoor layer): cropped boxy jacket, collarless, ending at the waist, forest green (#2F4F3E), textured bouclé wool blend\\nCoat (for the street and tram): long straight wrap coat, mid-calf, warm camel (#B08559), heavy wool with insulated lining\\nShoes: ankle boots, size 39, almond toe, low block heel, non-slip rubber sole, black (#161616), leather\\nBelt: slim, with a small sculptural buckle, black (#161616), leather\\nBag: small curved shoulder bag, burnt orange (#B5562B), smooth leather\\nEarrings: bold irregular drops, antique gold (#B08D57), brass\\nScarf: long and wide, rust and plum check (#9C4A2F, #5B2A4E), brushed wool\\nGloves: short, snug, black (#161616), leather with fleece lining\\n\\nPlum trousers with a green bouclé jacket make an unexpected pairing that feels at home among exhibits, while the ivory knit gives the colors room to breathe. The sculptural earrings and burnt orange bag keep things lively when you move on to the bar. The coat, scarf, gloves and grippy boots handle the freezing walk and tram ride. Indoors, you can leave your outerwear behind and still have a complete, polished look, taking off the jacket too if the hall feels very warm.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"сливові широкі штани\\\",\\\"details\\\":\\\"широкий крій, висока посадка, защипи спереду, повна довжина, ледь торкаються взуття; струмуюча костюмна тканина з домішкою вовни\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#5B2A4E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"молочний трикотажний гольф\\\",\\\"details\\\":\\\"прилеглий крій, тонке в'язання, довгі рукави, заправлений; мериносова вовна\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#EFE8DA\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-зелений жакет букле\\\",\\\"details\\\":\\\"укорочений прямокутний крій, без коміра, довжина до талії; фактурна вовняна суміш букле\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#2F4F3E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"кемелове пальто на запах\\\",\\\"details\\\":\\\"довгий прямий крій, довжина до середини литки; щільна вовна з утепленою підкладкою\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#B08559\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорні шкіряні ботильйони\\\",\\\"details\\\":\\\"розмір 39, мигдалеподібний носок, низький стійкий каблук, нековзна гумова підошва; шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#161616\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорний тонкий ремінь\\\",\\\"details\\\":\\\"вузький, з невеликою скульптурною пряжкою; шкіра\\\",\\\"slot\\\":\\\"belt\\\",\\\"color_hex\\\":\\\"#161616\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"теракотово-помаранчева сумка на плече\\\",\\\"details\\\":\\\"невелика вигнута форма; гладка шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#B5562B\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"сережки кольору античного золота\\\",\\\"details\\\":\\\"великі асиметричні краплі; латунь\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#B08D57\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"іржаво-сливовий картатий шарф\\\",\\\"details\\\":\\\"довгий і широкий, у клітинку; начесана вовна\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#9C4A2F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорні шкіряні рукавички\\\",\\\"details\\\":\\\"короткі, щільно прилеглі; шкіра з флісовою підкладкою\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#161616\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2358,\"output_tokens\":896},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.061
+ }
+}
