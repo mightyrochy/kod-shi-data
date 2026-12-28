@@ -12,7 +12,6 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import руки_без_коду as Р  # noqa: E402
-import внутрішня_мова as ВМ  # noqa: E402
 
 ПОЛЯ = ("main_color", "person", "her_items")   # необов'язкові поля, які ядро вміє дати; `case` — завжди
 ЗНАК = "__ПОЛЕ__"
@@ -58,7 +57,6 @@ def main():
     перелік = json.loads(Р.промпт_переліку(None))
     Р.її_речі = справжні_речі
     вих["перелік_її"] = {"task": перелік["task"], "порядок": [к for к in перелік if к != "task"]}
-    вих["слоти"] = {к: Р._слот_за_назвою(к) for к in ВМ.ТАБЛИЦЯ["slot"]}
     шлях = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ядро", "дані", "руки_без_коду.json")
     with open(шлях, "w", encoding="utf-8") as ф:
         json.dump(вих, ф, ensure_ascii=False, indent=1)
