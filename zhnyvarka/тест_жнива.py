@@ -507,6 +507,30 @@ class РозміриТовару(unittest.TestCase):
         "талія й довжина": ('<div><b>Розмір</b> <div class="product__size__tile">W30 L32</div><div class="product__size__tile">W32L34</div></div>',
                             ["W30L32", "W32L34"], ["W30L32", "W32L34"]),
         "довжина устілки під розміром": ('<div><b>Розмір</b> <div class="product-size-btn">40 <small>26 см</small></div></div>', ["40"], ["40"]),
+        "підпис із назвою речі": ('<div><b>Розмір топа</b> <button>XS/L</button></div><div><b>Розмір пальто</b> <button>M</button></div>',
+                                  ["XS/L", "M"], ["XS/L", "M"]),
+        "чашка бюстгальтера": ('<div><b>Виберіть розмір:</b> <button>65B</button><button>75C</button></div>', ["65B", "75C"], ["65B", "75C"]),
+        "клас disable на обгортці варіанта": (
+            '<div><b>Розмір</b><div><div class="option disable"><input type="radio" id="a"><label for="a">44</label></div>'
+            '<div class="option"><input type="radio" id="b"><label for="b">46</label></div></div></div>', ["44", "46"], ["46"]),
+        "клас is-disabled на обгортці варіанта": (
+            '<div><b>Розмір</b><div><div class="swatch is-disabled"><input type="radio" id="a"><label for="a">36</label></div>'
+            '<div class="swatch"><input type="radio" id="b"><label for="b">37</label></div></div></div>', ["36", "37"], ["37"]),
+        "клас empty на самій плитці": (
+            '<div><b>Розмір</b><div><div class="size-row--item empty"><span>36</span></div><div class="size-row--item"><span>37</span></div></div></div>',
+            ["36", "37"], ["37"]),
+        "примітка для читача з екрана": (
+            '<div><b>Розмір</b><div><input type="radio" id="a" class="disabled"><label for="a"><span>S</span>'
+            '<span class="visually-hidden">Варіант розпродано або відсутній</span></label><input type="radio" id="b"><label for="b">'
+            '<span>M</span><span class="visually-hidden">Варіант розпродано або відсутній</span></label></div></div>', ["S", "M"], ["M"]),
+        "довжина стопи під розміром": (
+            '<div><b>Розмір</b><div><label><input type="radio">36 <div class="product-size-info"><span>довжина стопи 23,5 см</span></div>'
+            '</label></div></div>', ["36"], ["36"]),
+        "напис лише для читача з екрана": ('<div><b>Розмір</b><div><button><span class="sr-only">42</span></button></div></div>', ["42"], ["42"]),
+        "значення перед підписом": ('<div><div class="tag">EU38 | S <span>Розмір</span></div><ul><li class="size-item">145</li></ul></div>', [], []),
+        "значення рядком переліку ознак": (
+            '<div><ul><li><span>Розмір</span> <span><a href="#">EU38 | S</a></span></li><li><span>Модель</span> <span>177 см</span></li></ul>'
+            '<ul><li class="size-item">145</li></ul></div>', [], []),
     }
 
     def test_вибір_за_підписом(self):
@@ -807,6 +831,62 @@ class ФормиЧоловічихКрамниць(unittest.TestCase):
 
 
 class ПомилкиЧитача(unittest.TestCase):
+    def test_наявність_речі_з_усіх_пропозицій(self):
+        for стани, наявність in ((("OutOfStock", "InStock"), "є"), (("OutOfStock", "PreOrder"), "під замовлення"),
+                                 (("OutOfStock", "OutOfStock"), "нема")):
+            with self.subTest(стани):
+                дані = {"@type": "Product", "offers": [{"availability": с} for с in стани]}
+                self.assertEqual(факти(f'<script type="application/ld+json">{json.dumps(дані)}</script>')["наявність"], наявність)
+
+    def test_наявність_розмірів_із_даних_варіантів(self):
+        """Кнопки без позначок: чи є розмір, кажуть дані варіантів; колір — той, чий варіант називає адреса."""
+        варіанти = [{"id": і, "options": [р, к], "available": є} for і, р, к, є in (
+            (1, "S", "Чорний", True), (2, "M", "Чорний", False), (3, "S", "Білий", False), (4, "M", "Білий", True))]
+        def сторінка(дані, адреса):
+            return жниварка.факти_з_картки(
+                '<div class="p"><h1>Сукня</h1><button>Купити</button><form><input type="hidden" name="id" value="1"></form>'
+                '<b>Розмір</b><div><button>S</button><button>M</button></div>'
+                f'<script type="application/json">{json.dumps(дані)}</script></div>', адреса, {"блок": ".p"})["розміри_в_наявності"]
+        for назва, дані, адреса, є in (
+                ("колір адреси", {"variants": варіанти}, "https://x.ua/p?variant=1", ["S"]),
+                ("інший колір адреси", варіанти, "https://x.ua/p?variant=4", ["M"]),
+                ("без кольору в адресі", варіанти, "https://x.ua/p", ["S", "M"]),
+                ("варіанти іншої речі", [dict(в, id=в["id"] + 10) for в in варіанти[:1]], "https://x.ua/p", ["S", "M"])):
+            with self.subTest(назва):
+                self.assertEqual(сторінка(дані, адреса), є)
+
+    def test_залишок_розмірів_на_кольорах(self):
+        """intimo: кожна кнопка має приховану підказку «немає в наявності», а залишок лежить на кольорах."""
+        кнопка = ('<div class="chooser-sizes__item" data-size-id="{}"><span>{}</span><div class="chooser-sizes__tooltip">'
+                  'Даного розміру немає в наявності</div></div>')
+        ф = факти("<b>Виберіть розмір:</b><div>" + кнопка.format(28, "65B") + кнопка.format(29, "65C") + кнопка.format(34, "70B")
+                  + """</div><div data-stock='{"28":3}'></div><div data-stock='{"34":1}'></div>""")
+        self.assertEqual((ф["наявність"], ф["розміри_в_наявності"]), ("є", ["65B", "70B"]))
+
+    def test_кожен_розмір_розпроданий_то_речі_нема(self):
+        схема = '<script type="application/ld+json">{"@type": "Product", "offers": {"availability": "InStock"}}</script>'
+        вибір = '<b>Розмір</b><div><button class="out-stock">S</button><button class="{}">M</button></div>'
+        for назва, розмітка, наявність in (
+                ("усі позначені", вибір.format("out-stock"), "нема"),
+                ("один живий", вибір.format("size"), "є"),
+                ("шиють на замовлення", '<b>Розмір</b><div><button data-preorder="1">S</button></div>', "є")):
+            with self.subTest(назва):
+                self.assertEqual(факти(схема + розмітка)["наявність"], наявність)
+
+    def test_пошиття_в_описі_не_означає_замовлення(self):
+        схема = '<script type="application/ld+json">{"@type": "Product", "offers": {"availability": "PreOrder"}}</script>'
+        for слова, наявність in (("Тканина для пошиття повсякденного одягу", "є"), ("Якість пошиття на висоті", "є"),
+                                 ("Індивідуальне пошиття", "під замовлення"), ("Пошиття 5-7 днів", "під замовлення"),
+                                 ("Строк пошиття — два тижні", "під замовлення")):
+            with self.subTest(слова):
+                self.assertEqual(факти(f"{схема}<div>На складі: є</div><p>{слова}</p>")["наявність"], наявність)
+
+    def test_інші_товари_всередині_блока(self):
+        for клас in ("products_list", "buytogether-product-card", "fn_products_slide"):
+            with self.subTest(клас):
+                чуже = f'<div class="{клас}"><b>Розмір</b><button>XXL</button></div>'
+                self.assertEqual(факти("<b>Розмір</b> <button>S</button>" + чуже)["розміри"], ["S"])
+
     """Помилки, знайдені доборами: половинні розміри й розміри словом, дані вибору поза блоком, нуль на складі,
     чужа валюта під виглядом гривні, вибулий розмір Woo й крамниці, чий товар без блоку рецепта не читається."""
 
@@ -908,6 +988,17 @@ class ПомилкиЧитача(unittest.TestCase):
             with self.subTest(домен):
                 ф = жниварка.факти_з_картки(тіло, f"https://{домен}/product/1", жниварка.рецепт_селекторів(домен))
                 self.assertEqual((ф["назва"], ф["розміри"]), ("Джинси", ["M", "L"]))
+
+    def test_рядок_рецепта_дає_межу_там_де_розмітки_товару_нема(self):
+        """intimo, tm-beart і gepur: без селектора рецепта блок порожній або без вибору розміру."""
+        for домен, тіло in (
+                ("intimo.com.ua", '<div class="product-card intimo-module"><h1>Боді</h1><p>Розмір</p><button>M</button></div>'),
+                ("tm-beart.com", '<div class="single-product-page"><h1>Боді</h1><p>Розмір</p><button>M</button></div>'),
+                ("gepur.com", '<div class="styles_product-page__a"><div><div class="styles_sizes-container__b"><div class="styles_size__c">m'
+                              '</div></div></div><div><h1>Боді</h1></div></div>')):
+            with self.subTest(домен):
+                ф = жниварка.факти_з_картки(тіло, f"https://{домен}/product/1", жниварка.рецепт_селекторів(домен))
+                self.assertEqual((ф["назва"], ф["розміри"]), ("Боді", ["M"]))
 
     def test_розпроданий_розмір_і_вибір_у_розмітці_крамниць(self):
         плитки = "".join(f'<div class="product-size-block__row--item"><span>{р}</span></div>' for р in (36, 37))

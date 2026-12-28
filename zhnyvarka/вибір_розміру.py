@@ -289,8 +289,9 @@ def _названо_значення(підпис):
     if рядок.select_one(КЕРУВАННЯ) is not None:
         return False
     перед = " ".join(т for т in підпис.previous_siblings if isinstance(т, str)).strip()
-    if not перед and значення is not None and рядок.name == "li" and len(значення.select("a, li, label")) <= 1:
-        перед = значення.get_text(" ", strip=True) if len(рядок.parent.find_all("li", recursive=False)) > 1 else ""
+    if (not перед and значення is not None and рядок.name == "li" and len(значення.select("a, li, label")) <= 1
+            and len(рядок.parent.find_all("li", recursive=False)) > 1):
+        перед = значення.get_text(" ", strip=True)
     return bool(розміри_характеристики([("Розмір", перед)]))
 
 
