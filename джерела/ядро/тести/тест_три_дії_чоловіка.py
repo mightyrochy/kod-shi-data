@@ -128,5 +128,16 @@ class ТриДії(unittest.TestCase):
                     self.assertTrue(any("even where you would not have chosen" in п for п in запити[1]["task"]["rules"]))
 
 
+    def test_сорочка_під_светр_іде_перед_краваткою(self):
+        """Модель лишає светр і додає під нього сорочку: краватку добирають уже до неї."""
+        сорочка = {"прибрати": "top-1", "зняти": False, "до_решти": True, "слот_нової": "верх", "нове": None}
+        for рука in (1, 2, 3, 4):
+            with self.subTest(рука=рука):
+                стало, запити = _змінити(рука, _ОСНОВА, "top-1", сорочка, слот_нової="краватка_метелик", до_решти=True)
+                self.assertEqual([з["replacement"]["kind"] for з in запити], ["top", "neckwear"])
+                self.assertLessEqual({"top-1", "top-2", "bottom-1", "shoes-1"}, стало)
+                self.assertEqual(len(стало), 5)
+
+
 if __name__ == "__main__":
     unittest.main()
