@@ -314,7 +314,7 @@ _ОПИС_СКЛАДЕНОГО = frozenset((
     "outfit_visible_division_relative_to_midpoint", "scheme_colour_roles", "outfit_lone_bright_accent",
     "outfit_shine_surfaces"))
 # Порада, як носити складене («вдягни шарф і довгі рукавички»): її каже картка, а складом на неї не відповідають.
-_ПОРАДА_НОСІННЯ = frozenset(("oversize_lets_wind_in",))
+_ПОРАДА_НОСІННЯ = frozenset(("oversize_lets_wind_in", "ears_open_in_frost"))
 
 
 def відповідають_складом(з):
