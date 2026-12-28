@@ -7529,6 +7529,14 @@
           "description": "the pair is her own choice and stays: warm socks if the pair has room for them, and less time standing outdoors"
          },
          {
+          "const": "thick_socks_and_less_time_outdoors",
+          "description": "the pair may stay: thick warm socks under it and less time standing outdoors"
+         },
+         {
+          "const": "warm_layer_under_outerwear",
+          "description": "the outer layer may stay: a warm sweater or cardigan under it"
+         },
+         {
           "const": "dry_ground_and_less_time_outdoors",
           "description": "the pair may stay: wear it on dry ground and spend little time outdoors, or take a boot or an ankle boot"
          },
@@ -11707,6 +11715,18 @@
          {
           "const": "low_warm_pair_in_frost",
           "description": "by its record this pair is warm inside but low: in this frost it suits dry ground and a short time outdoors, after boots and ankle boots (values: weather_band — the day's weather band code)"
+         },
+         {
+          "const": "mesh_pair_in_frost",
+          "description": "the upper of this pair is mesh, so in this frost it does not warm even with fur inside (values: weather_band — the day's weather band code)"
+         },
+         {
+          "const": "pair_sold_for_warmer_season",
+          "description": "the shop sells this pair for a warmer season than this cold day (values: weather_band — the day's weather band code)"
+         },
+         {
+          "const": "outerwear_sold_for_warmer_season",
+          "description": "the shop sells this outer layer for a warmer season than this cold day (values: weather_band — the day's weather band code)"
          },
          {
           "const": "open_shoe_in_cold",

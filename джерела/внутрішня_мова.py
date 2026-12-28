@@ -1221,6 +1221,8 @@ def _опис_keep_by():
     # порада без заміни. Змішані коди, з яких розщеплено нові (тут і нижче), — без емітента.
     "warm_socks_and_less_time_outdoors": "the pair is her own choice and stays: warm socks if the pair has room for them, "
                                          "and less time standing outdoors",
+    "thick_socks_and_less_time_outdoors": "the pair may stay: thick warm socks under it and less time standing outdoors",
+    "warm_layer_under_outerwear": "the outer layer may stay: a warm sweater or cardigan under it",
     "dry_ground_and_less_time_outdoors": "the pair may stay: wear it on dry ground and spend little time outdoors, or take "
                                          "a boot or an ankle boot",
     "dense_tights_or_closed_pair": "the pair may stay: dense tights under it and less time standing outdoors, or a closed "
@@ -4001,6 +4003,12 @@ if _спільні:
     "low_warm_pair_in_frost": "by its record this pair is warm inside but low: in this frost it suits dry ground and a "
                               "short time outdoors, after boots and ankle boots (values: weather_band — the day's "
                               "weather band code)",
+    "mesh_pair_in_frost": "the upper of this pair is mesh, so in this frost it does not warm even with fur inside "
+                          "(values: weather_band — the day's weather band code)",
+    "pair_sold_for_warmer_season": "the shop sells this pair for a warmer season than this cold day (values: "
+                                   "weather_band — the day's weather band code)",
+    "outerwear_sold_for_warmer_season": "the shop sells this outer layer for a warmer season than this cold day (values: "
+                                        "weather_band — the day's weather band code)",
     "open_shoe_in_cold": "by its record this pair leaves the toes or the heel open on a cold day (values: weather_band — "
                          "the day's weather band code)",
     "open_shoe_in_cold_short_way": "by its record this pair leaves the toes or the heel open on a cold day, and socks do "
