@@ -92,7 +92,9 @@ import xml.etree.ElementTree as ET
 from urllib.parse import urljoin, urlparse, urlunparse, parse_qs, parse_qsl, urlencode, quote
 from ідентичність_сторінки import ідентифікатор_сторінки, ідентифікатор_запису
 from вибір_кольору import факти_вибору, переліки_кольору
-from вибір_розміру import МАКЕТ, заміри_за_розміром, розміри_варіацій, розміри_вибору, розміри_під_замовлення, розміри_набору, розміри_даних, розміри_характеристики
+from вибір_розміру import (МАКЕТ, заміри_за_розміром, розміри_варіацій, розміри_вибору, розміри_під_замовлення, розміри_набору, розміри_даних,
+                           розміри_характеристики, розміри_складу, під_замовлення_варіацій, позначені_наявними, порожній_обовʼязковий_вибір,
+                           лише_на_замовлення)
 
 try:
     import requests
@@ -106,7 +108,7 @@ try:
 except ImportError:                                              # noqa
     _curl = None
 try:
-    from bs4 import BeautifulSoup, NavigableString
+    from bs4 import BeautifulSoup, Comment, NavigableString
     import warnings
     try:
         from bs4 import XMLParsedAsHTMLWarning, MarkupResemblesLocatorWarning
@@ -1617,14 +1619,16 @@ def оригінал_фото(url):
     return re.sub(r"[-_]\d{2,4}x\d{2,4}(?:_crop_[a-z]+)?(?=\.(?:jpe?g|png|webp|avif)(?:\?|$))", "", u, flags=re.I)
 
 
-_РЯДОК_Є = re.compile(r"наявність\s*:+\s*(?:є\s+)?в наявності", re.I)
+_РЯДОК_Є = re.compile(r"наявність\s*:+\s*(?:є\s+)?в наявності|на складі\s*:+\s*є(?!\w)", re.I)
 
 
 _РЯДОК_НЕМА = re.compile(r"\W*(?:наявність\W*)?(?:нема[єе]?|нет) (?:в наявності|в наличии)\W*", re.I)
 _КЛАС_СТАНУ = re.compile(r"availab|stock|наявн|nalich", re.I)
+_ЦІЛА_РІЧ_НЕМА = re.compile(r"(?<![a-z])out[_-](?:of[_-])?product(?![a-z])", re.I)   # обгортка «нема всього товару»
 # Стан не цієї речі (картка іншої, залишки магазину, вікно) чи не всієї речі (один варіант, один розмір).
 _ЧУЖИЙ_СТАН = re.compile(r"card|related|similar|recommend|viewed|modal|popup|tooltip|balance|store|warehouse|badge|sticker|"
                          r"option|size|swatch|variant", re.I)
+_ПІД_ЗАМОВЛЕННЯ = re.compile(r"під замовлення|передзамовлення|предзаказ|под заказ|pre-?order|пошиття", re.I)
 # Шаблон повідомлення й вікно: їхні слова на сторінці стоять завжди, а стану речі не кажуть.
 _ВІКНО = re.compile(r"modal|popup|dialog|tooltip|toast|alert|notif|balance", re.I)
 
@@ -1644,7 +1648,11 @@ def сказано_що_нема(кор):
             if в is кор:
                 break
             обгортки.append(_ім_вузла(в))
-        if _КЛАС_СТАНУ.search(" ".join(обгортки[:3])) and not _ЧУЖИЙ_СТАН.search(" ".join(обгортки)):
+        ціла = _ЦІЛА_РІЧ_НЕМА.search(" ".join(обгортки[:3]))
+        шлях = " ".join(обгортки)
+        if ціла:
+            шлях = шлях.replace("variants", "")              # перелік усіх варіантів, а не один із них
+        if (ціла or _КЛАС_СТАНУ.search(" ".join(обгортки[:3]))) and not _ЧУЖИЙ_СТАН.search(шлях):
             return True
     return False
 
@@ -1664,8 +1672,11 @@ def текст_без_вікон(кор):
 
 
 # Обгортка таблиці мірок, яку крамниця дала картинкою: її називає клас, ід чи підпис кадру, а не ім'я файла.
-_СІТКА = re.compile(r"size[\s_-]*(?:chart|table|guide|grid)|розмірн\w+[\s_-]+(?:сітк|таблиц)|таблиц\w+[\s_-]+(?:розмір|размер)", re.I)
+_СІТКА = re.compile(r"sizes?[\s_-]*(?:chart|table|guide|grid|tab(?![a-z]))|розмірн\w+[\s_-]+(?:сітк|таблиц)|таблиц\w+[\s_-]+(?:розмір|размер)", re.I)
 _НЕ_СІТКА = re.compile(r"\.(?:svg|gif)(?:$|\?)|^data:|/(?:static|ui|icons?|view)/|icon", re.I)     # значки й спільне оформлення теми
+
+
+_КАРТИНКА = re.compile(r"\.(?:jpe?g|png|webp|avif)(?:$|\?)", re.I)
 
 
 def розмірна_сітка_фото(суп, база):
@@ -1676,6 +1687,11 @@ def розмірна_сітка_фото(суп, база):
             continue
         if _СІТКА.search(img.get("alt") or "") or any(_СІТКА.search(_ім_вузла(в)) for в in list(img.parents)[:5] if в.name != "body"):
             return urljoin(база, адреса)
+    for ел in суп.find_all(["a", "button", "div", "span"]):    # кнопка «Таблиця розмірів», що відкриває картинку зі своїх даних
+        картинки = [з.strip() for а, з in ел.attrs.items() if (а == "href" or а.startswith("data-")) and isinstance(з, str)
+                    and _КАРТИНКА.search(з.strip()) and not _НЕ_СІТКА.search(з.strip())]
+        if картинки and len(напис := ел.get_text(" ", strip=True)) < 60 and (_СІТКА.search(напис) or _СІТКА.search(_ім_вузла(ел))):
+            return urljoin(база, картинки[0])
     return None
 
 
@@ -1903,7 +1919,7 @@ def мета_теги(html_текст):
 # читання полів — поле картки береться лише з вузла свого товару, а не чиститься після. Слів сторінки (п.12) тут нема:
 # чужий блок — БУДОВА (перелік, чиї ≥ 2 діти — однакові плитки «посилання + ціна»), плюс токени розмітки
 # платформи (клас не міняється з локалізацією) для відгуків і «швидкого перегляду», яких будова не видає: у них нема ціни.
-_ЧУЖИЙ_КЛАС = re.compile(r"(?<![a-z])(?:related|similar|recommend(?:ed|ations?)?|upsell|cross-?sell|viewed|recent|also|reviews?|comments?|feedbacks?|"
+_ЧУЖИЙ_КЛАС = re.compile(r"(?<![a-z])(?:related|similar|recommend(?:ed|ations?)?|up-?sells?|cross-?sells?|viewed|recent|also|reviews?|comments?|feedbacks?|"
                          r"fast-?view|quick-?view|testimonial|rating-?list|(?:mobile|site|main|top|global)-?(?:header|footer))"
                          r"(?![a-z])", re.I)
 _ЗАГОЛОВКИ = ("h1", "h2", "h3", "h4", "h5")
@@ -2073,6 +2089,31 @@ def склад_woo(ф, відповідь):
         ф["available"], ф["наявність"], ф["розміри_в_наявності"] = False, "нема", []
 
 
+def _вставити_потік(суп, html_текст):
+    """React шле сторінку частинами: вміст у схованому `div id="S:…"`, на його місці — `template id="B:…"` із заглушкою
+    до `<!--/$-->`, а скрипт `$RC` міняє їх. Робимо те саме, бо інакше вибір лежить поза блоком товару."""
+    for місце, вміст in re.findall(r'\$RC\("(B:\w+)","(S:\w+)"\)', html_текст):
+        шаблон, джерело = суп.find("template", id=місце), суп.find("div", id=вміст)
+        if шаблон is None or джерело is None:
+            continue
+        глибина, сусід = 0, шаблон.next_sibling
+        while сусід is not None:
+            if isinstance(сусід, Comment):
+                if сусід == "/$" and not глибина:
+                    break
+                if сусід in ("$", "$?", "$!"):              # заглушки бувають вкладені
+                    глибина += 1
+                elif сусід == "/$":
+                    глибина -= 1
+            далі = сусід.next_sibling
+            сусід.extract()
+            сусід = далі
+        for дитина in list(джерело.contents):
+            шаблон.insert_before(дитина)
+        шаблон.decompose()
+        джерело.decompose()
+
+
 def лише_передзамовлення(кор):
     """Склад обраного варіанта — нуль (`option[data-stock]` форми купівлі), а видима кнопка — передзамовлення."""
     склади = [str(о["data-stock"]).strip() for о in кор.select("select option[data-stock]")]
@@ -2215,6 +2256,7 @@ def факти_з_картки(html_текст, url, селектори=None):
     except Exception as e:                            # noqa
         ф["dom_помилка"] = "%s: %s" % (type(e).__name__, str(e)[:80])   # П15: не мовчати, що DOM не читався
         return ф
+    _вставити_потік(суп, т)
     # `<base href>` (25union: `/image/cache/…` від кореня, не від картки — 542 хибні адреси фото, 5629)
     база_href = суп.find("base", href=True)
     url_бази = urljoin(url, база_href["href"].strip()) if база_href else url
@@ -2222,6 +2264,7 @@ def факти_з_картки(html_текст, url, селектори=None):
         з_фото["фото"] = [urljoin(url_бази, x) for x in з_фото["фото"]]
     скрипти_даних = [с.get_text() for с in суп.find_all("script", type="application/json")]
     канонічні_адреси = [с.get("href") for с in суп.find_all("link", rel="canonical")]
+    скрипти_складу = [с.get_text() for с in суп.find_all("script", string=re.compile(r'\{"variants":'))]
     for s in суп(["script", "style", "noscript", "svg"]):
         s.decompose()
     h1 = суп.find("h1")
@@ -2255,7 +2298,9 @@ def факти_з_картки(html_текст, url, селектори=None):
     # блок опису, який сторінка підписала сама: селектор рецепта, інакше `itemprop="description"` (рядок 5657). Сусідні блоки,
     # що вона підписала «схожими» чи «рекомендованими», з нього геть; будь-який інший `class*="desc"` описом не вважається.
     # видимий підписаний рядок картки «Наявність: В наявності» сильніший за схему, яку крамниця не оновлює
-    if ф["available"] is False and _РЯДОК_Є.search(кор.get_text(" ")):
+    # «PreOrder» у схемі буває типовим для платформи: коли ніде не написано «під замовлення», видимий рядок складу правий
+    if (ф["available"] is False or ф["наявність"] == "під замовлення" and not _ПІД_ЗАМОВЛЕННЯ.search(текст_без_вікон(кор))) \
+            and _РЯДОК_Є.search(кор.get_text(" ")):
         ф["available"], ф["наявність"] = True, "є"
     if сказано_що_нема(кор):                          # і навпаки: підписане «нема» сильніше за схему й за кнопки розмірів
         ф["available"], ф["наявність"] = False, "нема"
@@ -2428,14 +2473,32 @@ def факти_з_картки(html_текст, url, селектори=None):
             ф["available"], ф["наявність"] = True, "є"
         if розміри:
             ф["розміри_за_зростом"], ф["розміри_частин"] = (за_зростом, "".join(частини)) if є_щось else ("", "")
+        замовні, лише_шиють = під_замовлення_варіацій(кор, url)
+        ф["розміри_під_замовлення"] = замовні or None
+        if лише_шиють and є_щось:
+            ф["available"], ф["наявність"] = True, "під замовлення"
     if not розміри:
         розміри, в_наявн = розміри_вибору(кор, ф["available"], url, названі_розміри)
         варіації = None
         ф["розміри_під_замовлення"] = розміри_під_замовлення(кор)
+        if розміри and ф["available"] is False and not сказано_що_нема(кор):
+            if явні := [р for р in позначені_наявними(кор) if р in розміри]:
+                в_наявн = явні
+                ф["available"], ф["наявність"] = True, "є"
+        if склад := розміри_складу(кор, скрипти_складу):     # склад кожного варіанта точніший за кнопки
+            розміри, є_на_складі, ф["розміри_під_замовлення"] = склад
+            в_наявн = [] if ф["available"] is False else є_на_складі
+            if not є_на_складі and ф["розміри_під_замовлення"] and ф["available"] is not False:
+                ф["available"], ф["наявність"] = True, "під замовлення"
     джерело = "варіації" if варіації else "dom"
     if not розміри:                                       # вибір малює скрипт: варіанти — в даних самої сторінки
         розміри, в_наявн = розміри_даних(скрипти_даних, url, ф["available"])
         джерело = "дані сторінки"
+    if not розміри:
+        if порожній_обовʼязковий_вибір(кор):              # вибрати нічого: крамниця прибрала всі розпродані розміри
+            ф["available"], ф["наявність"] = False, "нема"
+        elif ф["наявність"] in (None, "є") and лише_на_замовлення(кор):
+            ф["available"], ф["наявність"] = True, "під замовлення"
     if not розміри:                                       # вибору нема: розмір єдиної речі стоїть рядком характеристик
         розміри, джерело = розміри_характеристики(ф["характеристики_сирі"]), "характеристика"
         в_наявн = [] if ф["available"] is False else розміри

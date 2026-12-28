@@ -11,10 +11,11 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 
 ПІДПИС = re.compile(r"\W*(?:(?:оберіть|виберіть|вкажіть|обрати|вибрати|выберите|select|choose)\s+)?(?:ваш\s+|свій\s+|a\s+|your\s+)?"
                     r"(?:розміри?|размеры?|sizes?)(?:\s+(?:чоловіч(?:ий|і|их|ого)|жіноч(?:ий|і|их|ого)|мужск(?:ой|ие|их|ого)|женск(?:ий|ие|их|ого)))?"
-                    r"(?:\s+(?:взуття|одягу|білизни|обуви|одежды|белья))?(?:\s*\(?(?:eu|eur|ua|int)\)?)?\s*[:*]?\s*", re.I)
+                    r"(?:\s+(?:взуття|одягу|білизни|обуви|одежды|белья|сукні|спідниці|штанів|брюк|джинсів|костюма|блузи|сорочки|футболки|куртки|пальта|"
+                    r"жакета|піджака|шортів|комбінезона|светра|худі|платья|юбки))?(?:\s*\(?(?:eu|eur|ua|int)\)?)?\s*[:*]?\s*", re.I)
 КНОПКА_РОЗМІРУ = re.compile(r"(?:size|розмір|размер)\s+(\S.*)", re.I)          # `aria-label="size xs"`: підпис на самій кнопці
 ВАРІАНТ = ("option, button, a, label, li, input, [role=radio], [role=option], [class*=size-option], [class*=size__item], "
-           "[class*=sizes-item], [class*=sizes__item], [class*=size__tile], [class*=size-btn]")
+           "[class*=sizes-item], [class*=sizes__item], [class*=size__tile], [class*=size-btn], [class*=size][class*=item]")
 # Чим крамниця дає вибрати в рядку таблиці «Розмір | …»: таблиця мірок має в клітинках лише текст.
 КЕРУВАННЯ = ("select, button, input[type=radio], input[type=checkbox], [role=radio], [role=option], [class*=swatch], "
              "[class*=variable-item], [class*=size-option], [class*=size__], [class*=size-btn]")
@@ -23,17 +24,22 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 ПІДПИС_ЧАСТИНИ = re.compile(r"(?:розмір|размер|size)\s.{2,40}", re.I)        # набір: «Розмір Топ LOUNGE» у вузлі `…sizes-title`
 КЛАС_ПІДПИСУ = re.compile(r"size[\w-]*(?:title|label|name|head)", re.I)
 КЛАС_РОЗМІРУ = re.compile(r"size|rozmir|razmer", re.I)
+КЛАС_КУПІВЛІ = re.compile(r"cart|buy", re.I)
 АТРИБУТ_Є = ("y", "yes", "true", "1")          # значення `data-available` варіанта, який крамниця продає
+АТРИБУТ_НЕМА = ("n", "no", "false", "0")
 ФІЛЬТР = re.compile(r"filter|facet|woof|sidebar|widget|fltsect", re.I)
 # Клас-налаштування макета (`no-sidebar`, `reviews-position-tabs`), колонка самої картки (`product__sidebar`) чи обгортка
 # конструктора (`elementor-widget` на кожному блоці) — не назва панелі чи чужого блока: усередині лежить сам товар.
 МАКЕТ = re.compile(r"\S*-position-\S*|\S*(?<![a-z])(?:no|without|with|has)[-_]sidebar\S*|\S*product(?:-page)?__sidebar(?![\w-])"
                    r"|elementor-widget(?![a-z])", re.I)
-НЕМА_КЛАС = re.compile(r"(?:^|[\s_-])(?:disabled|unavailable|not-?available|stock-?out|out-?of-?stock(?![-_]?low)|no-?stock|sold-?out|soldout|"
-                       r"out[-_]stock|outofstock|missing|absent)(?:$|[\s_-])", re.I)
+НЕМА_КЛАС = re.compile(r"(?:^|[\s_-])(?:disabled|is[-_]out|unavailable|not-?available|stock-?out|out-?of-?stock(?![-_]?low)|no-?stock|sold-?out|soldout|"
+                       r"out[-_]?stock|outofstock|missing|absent)(?:$|[\s_-])", re.I)
 ЗАМОВЛЕННЯ_КЛАС = re.compile(r"(?:^|[\s_-])pre-?order(?:$|[\s_-])", re.I)       # цей розмір крамниця ще шитиме
 ЗАМОВЛЕННЯ_СЛОВО = re.compile(r"під замовлення|передзамовлення|пошиття", re.I)
-СТРОК = re.compile(r"(?:(?:від|до) )?\d+(?: ?[-–—] ?\d+)? (?:робоч\w+ )?(?:дн|тижн)\w+", re.I)
+СТРОК = re.compile(r"(?:(?:від|до) )?(?:\d+(?: ?[-–—] ?\d+)?|два|три|чотири|п[’'ʼ]ять) (?:робоч\w+ )?(?:(?:дн|тижн)\w+|діб|доб[уи])", re.I)
+# Увесь напис варіанта замість розміру: крамниця шиє річ лише на замовлення.
+НА_ЗАМОВЛЕННЯ = re.compile(r"(?:індивідуальн\w+|під|под)\s+(?:замовлення|пошиття|пошив|заказ)|индивидуальн\w+\s+(?:заказ|пошив)", re.I)
+ЯВНО_Є_КЛАС = re.compile(r"(?:^|[\s_-])in[-_]?stock(?:$|[\s_-])", re.I)
 НЕМА_СЛОВО = re.compile(r"нема|нет в наличии|out of stock|sold out|відсутн|повідомити", re.I)
 ІНШИЙ_ПІДПИС = re.compile(r"\W*(?:зріст|ріст|рост|height)\s*[:*]?\s*", re.I)   # підпис іншої мірки: кнопки під ним — не розміри
 ЛІТЕРИ = r"(?:\d{1,2}\s?)?X{0,5}[SLМСM]"
@@ -109,6 +115,7 @@ def _нема(вузол):
             continue
         залишок = next((str(в[а]).strip() for а in ("data-stock", "data-option-quantity", "data-quantity", "data-qty") if в.has_attr(а)), "")
         if (в.has_attr("disabled") or в.get("aria-disabled") == "true" or в.get("data-sold-out") == "true" or залишок == "0"
+                or str(в.get("data-available", "")).strip().lower() in АТРИБУТ_НЕМА
                 or НЕМА_КЛАС.search(" ".join(в.get("class") or []))):
             return True
     if _під_замовлення(вузол):
@@ -131,6 +138,80 @@ def розміри_під_замовлення(кор):
     строк = next((м[0] for п in [свої[0][1], *свої[0][1].parents][:КРОКІВ_УГОРУ] for т in п.find_all(string=ЗАМОВЛЕННЯ_СЛОВО)
                   if (м := СТРОК.search(" ".join(т.split())))), "")
     return ", ".join(dict.fromkeys(р for р, _ in свої)) + (f": {строк}" if строк else "")
+
+
+def позначені_наявними(кор):
+    """Розміри, про які сам варіант каже «є» (`instock`), коли інший розмір тут — нема: «нема» зі схеми тоді про обраний
+    варіант, а не про всю річ."""
+    є, нема = {}, False
+    for в in кор.select(ВАРІАНТ):
+        if (р := _розмір(в)) and not _у_фільтрі(в):
+            if _нема(в):
+                нема = True
+            elif any(ЯВНО_Є_КЛАС.search(" ".join(х.get("class") or []))
+                     for х in (в, _перемикач(в), в.parent if в.parent.name == "li" else None) if х is not None):
+                є[р] = True
+    return list(є) if нема else []
+
+
+def порожній_обовʼязковий_вибір(кор):
+    """Обов'язковий `select` під підписом «Розмір», де лишилась сама підказка: розпродане крамниця з переліку прибрала."""
+    for с in кор.select("select"):
+        напис = кор.find("label", attrs={"for": с["id"]}) if с.get("id") else None
+        if (напис is None or с.has_attr("disabled") or not (с.has_attr("required") or "required" in (с.parent.get("class") or []))
+                or not ПІДПИС.fullmatch(" ".join(напис.get_text(" ").split()))):
+            continue
+        пункти = с.find_all("option")
+        if пункти and not any(str(о.get("value", о.get_text())).strip() for о in пункти):
+            return True
+    return False
+
+
+def лише_на_замовлення(кор):
+    """Єдине, що дає вибрати підпис «Розмір», — «Індивідуальне замовлення»: готових розмірів нема."""
+    for вузол, підпис in _підписи(кор):
+        if _у_фільтрі(вузол):
+            continue
+        for в in [вузол, *вузол.parents][:КРОКІВ_УГОРУ]:
+            написи = [н for х in в.select(ВАРІАНТ) if х is not підпис and х.get("value") != "" and (н := _напис(х))]
+            if написи:
+                if all(НА_ЗАМОВЛЕННЯ.fullmatch(н) for н in написи):
+                    return True
+                break
+    return False
+
+
+def розміри_складу(кор, скрипти):
+    """(усі розміри, наявні, «розміри під замовлення: строк») з переліку варіантів зі складом у скрипті сторінки:
+    `{"variants": [{"pairs": {опція: значення}, "quantity": 0}]}`, а значення називають `input[data-option-value-id]`.
+    Розмір є, коли він лежить хоч в одному кольорі. None — такого переліку нема."""
+    осі = {}
+    for і in кор.select("input[data-option-id][data-option-value-id]"):
+        напис = str(і.get("data-value-label") or "").strip()
+        if not НА_ЗАМОВЛЕННЯ.fullmatch(напис):               # «Індивідуальне пошиття» — не розмір
+            осі.setdefault(і["data-option-id"], {})[і["data-option-value-id"]] = _напис_розміру(напис)
+    розмірні = [(вісь, значення) for вісь, значення in осі.items() if all(значення.values())]
+    if len(розмірні) != 1:
+        return None
+    вісь, значення = розмірні[0]
+    for сирий in скрипти:
+        місце = сирий.find('{"variants":')
+        if місце < 0:
+            continue
+        try:
+            дані = json.JSONDecoder().raw_decode(сирий, місце)[0]
+            склад = [(str(в["pairs"][вісь]), float(в["quantity"]) > 0) for в in дані["variants"] if вісь in в["pairs"]]
+        except (ValueError, KeyError, TypeError):
+            continue
+        if not склад:
+            continue
+        є = [р for з, р in значення.items() if (з, True) in склад]
+        пошиття = str((дані.get("stockTexts") or {}).get("preorder") or "")
+        замовні = [р for з, р in значення.items() if (з, False) in склад and р not in є] if пошиття else []
+        строк = СТРОК.search(пошиття)
+        під = ", ".join(замовні) + (f": {строк[0]}" if замовні and строк else "")
+        return list(значення.values()), є, під
+    return None
 
 
 def _під_іншим_підписом(вузол, межа):
@@ -173,9 +254,14 @@ def _підписи(кор):
         слова = " ".join(рядок.split()) if len(рядок) < 400 else ""
         if слова and (ПІДПИС.fullmatch(слова) or ПІДПИС_ЧАСТИНИ.fullmatch(слова) and КЛАС_ПІДПИСУ.search(_класи(рядок.parent))):
             вихід.append((рядок.parent, рядок.parent))
-    вихід += [(в, None) for в in кор.select("[aria-label]") if ПІДПИС.fullmatch(в["aria-label"].strip())]
+    вихід += [(в, None) for а in ("aria-label", "data-title") for в in кор.select(f"[{а}]") if ПІДПИС.fullmatch(в[а].strip())]
     return вихід + [(в, None) for в in кор.select("select")
                     if АТРИБУТ_РОЗМІРУ.search(unquote(" ".join(str(в.get(а) or "") for а in ("name", "id", "data-attribute_name"))))]
+
+
+def _кнопка_купівлі(вузол):
+    """«Обрати розмір» на кнопці кошика — прохання, а не підпис: довкола неї не вибір, а весь товар."""
+    return вузол.name in ("button", "a") and bool(КЛАС_КУПІВЛІ.search(_класи(вузол)))
 
 
 def _вибір(вузол, підпис, кор):
@@ -214,8 +300,8 @@ def розміри_вибору(кор, товар_є=None, адреса=None, �
             else:
                 нема = _нема(в) or посилання and not (в.name == "a" and в.get("href"))
             знайдено[р] = знайдено.get(р, False) or нема
-    for вузол, підпис in _підписи(кор) if not знайдено else ():
-        if not _у_фільтрі(вузол):
+    for вузол, підпис in sorted(_підписи(кор), key=lambda п: _кнопка_купівлі(п[0])) if not знайдено else ():
+        if not _у_фільтрі(вузол) and not (знайдено and _кнопка_купівлі(вузол)):
             for розмір, нема in _вибір(вузол, підпис, кор).items():
                 знайдено[розмір] = знайдено.get(розмір, False) or нема
     for радіо in кор.select("input[type=radio][name]"):
@@ -409,19 +495,46 @@ def розміри_набору(кор):
     return є_щось, усі, є, _за_зростом(усі, спільні), " | ".join(f"{_ЧАСТИНИ.get(рід, рід)} = {_частина(усі, пари)}" for рід, пари in частини.items())
 
 
-def розміри_варіацій(кор, адреса):
-    """(чи є хоч одна варіація, усі розміри, наявні розміри, «розмір: зріст») із даних варіацій; None — даних нема. Зріст — той, на який
-    розмір є зараз; розміру, якого нема зовсім, — на який його шиють: тоді знаємо, що розпродано саме його розмір.
-
-    Розмірів нема чи їх не прочитати — (є, None, None, None): наявність речі дані все одно кажуть."""
+def _варіації_адреси(кор, адреса):
+    """[(атрибути, чи можна замовити, чи її ще треба шити)] з даних варіацій, звужених адресою; None — даних нема."""
     дані = _дані_варіацій(кор)
     if дані is None:
         return None
     обране = {к: з for к, з in parse_qsl(urlsplit(адреса).query) if к.startswith("attribute_")}
     дані = [в for в in дані if all(в["attributes"].get(к) in (None, "", з) for к, з in обране.items())] or дані
-    пари_даних = [(в["attributes"], bool(в.get("is_in_stock") and str(в.get("max_qty")) != "0"
-                   and в.get("is_purchasable", True) and в.get("variation_is_visible", True))) for в in дані]
-    є_щось = any(є for _, є in пари_даних)
+    return [(в["attributes"], bool(в.get("is_in_stock") and str(в.get("max_qty")) != "0"
+             and в.get("is_purchasable", True) and в.get("variation_is_visible", True)),
+             "available-on-backorder" in str(в.get("availability_html") or ""), в) for в in дані]
+
+
+def під_замовлення_варіацій(кор, адреса):
+    """(«S, M: два робочі дні», чи крамниця лише шиє) за даними варіацій; ("", False) — під замовлення нічого."""
+    варіації = _варіації_адреси(кор, адреса) or []
+    замовні = [в for _, можна, шити, в in варіації if можна and шити]
+    if not замовні:
+        return "", False
+    позначки = {к: _позначки(кор, к) for атрибути, *_ in варіації for к in атрибути}
+    прочитане = _осі_розміру([(атрибути, можна and not шити) for атрибути, можна, шити, _ in варіації], позначки)
+    шиють = _осі_розміру([(атрибути, можна and шити) for атрибути, можна, шити, _ in варіації], позначки)
+    лише = not any(можна and not шити for _, можна, шити, _ in варіації)
+    if прочитане is None or шиють is None:
+        return "", лише
+    є = {р for р, _ in прочитане[1]}
+    розміри = [р for р in шиють[0] if р not in є and any(п[0] == р for п in шиють[1])]
+    строк = next((м[0] for в in замовні if (м := СТРОК.search(" ".join(str(в.get("availability_html")).split())))), "")
+    return ", ".join(розміри) + (f": {строк}" if розміри and строк else ""), лише
+
+
+def розміри_варіацій(кор, адреса):
+    """(чи є хоч одна варіація, усі розміри, наявні розміри, «розмір: зріст») із даних варіацій; None — даних нема. Зріст — той, на який
+    розмір є зараз; розміру, якого нема зовсім, — на який його шиють: тоді знаємо, що розпродано саме його розмір.
+
+    Розмірів нема чи їх не прочитати — (є, None, None, None): наявність речі дані все одно кажуть."""
+    варіації = _варіації_адреси(кор, адреса)
+    if варіації is None:
+        return None
+    пари_даних = [(атрибути, можна and not шити) for атрибути, можна, шити, _ in варіації]
+    є_щось = any(можна for _, можна, _, _ in варіації)
     позначки = {к: _позначки(кор, к) for атрибути, _ in пари_даних for к in атрибути}
     прочитане = _осі_розміру(пари_даних, позначки)
     if прочитане is None:

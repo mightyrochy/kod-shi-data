@@ -898,6 +898,101 @@ class ПомилкиЧитача(unittest.TestCase):
                 ф = жниварка.факти_з_картки(тіло, f"https://{домен}/product/1", жниварка.рецепт_селекторів(домен))
                 self.assertEqual((ф["назва"], ф["розміри"]), ("Джинси", ["M", "L"]))
 
+    def test_розпроданий_розмір_і_вибір_у_розмітці_крамниць(self):
+        плитки = "".join(f'<div class="product-size-block__row--item"><span>{р}</span></div>' for р in (36, 37))
+        for назва, розмітка, усі, є in (
+                ("підпис у data-title, клас на пункті",
+                 '<div data-title="Оберіть розмір"><ul><li class=" disabled " data-size="30"><input type="radio" id="s0" disabled>'
+                 '<label for="s0">30</label></li><li data-size="32"><input type="radio" id="s1"><label for="s1">32</label></li></ul></div>',
+                 ["30", "32"], ["32"]),
+                ("data-available", '<b>Розмір</b><div><label class="size-label is-out" data-available="false">36</label>'
+                                   '<label class="size-label" data-available="true">38</label></div>', ["36", "38"], ["38"]),
+                ("залишки магазинів під кнопкою кошика",
+                 '<div class="info"><div class="box"><b>Розмір:</b><div><label><input type="radio"><big>30</big></label></div></div>'
+                 '<button class="product-buy button-cart">Обрати розмір</button>'
+                 '<div class="address"><span class="product-size__item"><big>30 <small>(sold out)</small></big></span></div></div>',
+                 ["30"], ["30"]),
+                ("плитки без кнопок", f'<div class="product-size-block"><span>Розмір:</span><div>{плитки}</div></div>',
+                 ["36", "37"], ["36", "37"]),
+                ("«Розмір сукні»", '<div><label>Розмір сукні</label><div><label><input type="radio" name="option-combinations[28]">'
+                                   '<span class="value-name">XS/S</span></label></div></div>', ["XS/S"], ["XS/S"]),
+                ("звичайні розміри поруч з індивідуальним",
+                 '<div><div>Розмір:</div><ul><li><input type="radio" id="a"><label for="a">36</label></li>'
+                 '<li><input type="radio" id="b"><label for="b">Індивідуальне замовлення</label></li></ul></div>', ["36"], ["36"])):
+            with self.subTest(назва):
+                ф = факти(розмітка)
+                self.assertEqual((ф["розміри"], ф["розміри_в_наявності"]), (усі, є))
+
+    def test_вибір_що_приїхав_частиною_react(self):
+        ф = факти('<!--$?--><template id="B:0"></template><div class="заглушка"></div><!--/$--></div>'
+                  '<div hidden id="S:0"><p>Розмір</p><div><button aria-pressed="true">M</button></div></div>'
+                  '<script>$RC("B:0","S:0")</script><div>')
+        self.assertEqual((ф["розміри"], ф["розміри_в_наявності"]), (["M"], ["M"]))
+
+    def test_нема_обраного_розміру_не_робить_нема_всю_річ(self):
+        схема = '<script type="application/ld+json">{"@type": "Product", "offers": {"availability": "OutOfStock"}}</script>'
+        пункт = '<li class="input-container {}"><label><input type="radio"><span>{}</span></label></li>'
+        вибір = "<div><span>Розмір</span><ul>%s</ul></div>"
+        ф = факти(схема + вибір % (пункт.format("outstock", 34) + пункт.format("instock", 36)))
+        self.assertEqual((ф["наявність"], ф["розміри_в_наявності"]), ("є", ["36"]))
+        ф = факти(схема + вибір % пункт.format("instock", 36))
+        self.assertEqual((ф["наявність"], ф["розміри_в_наявності"]), ("нема", []), "жоден розмір не позначено відсутнім")
+
+    def test_варіація_яку_ще_шитимуть(self):
+        def дані(*стани):
+            шиють = '<p class="stock available-on-backorder">Нам знадобиться два робочі дні, щоб пошити</p>'
+            варіанти = [{"attributes": {"attribute_pa_size": р}, "is_in_stock": True, "availability_html": шиють if шити else ""}
+                        for р, шити in стани]
+            return (f'<input type="hidden" class="wc-product-variations-data" value="{html.escape(json.dumps(варіанти))}">'
+                    + кнопки("attribute_pa_size", {р: р.upper() for р, _ in стани}))
+        for стани, наявність, є, шиють in ((("s", True), ("l", False)), "є", ["L"], "S: два робочі дні"), \
+                                          ((("s", True), ("l", True)), "під замовлення", [], "S, L: два робочі дні"):
+            with self.subTest(наявність):
+                ф = факти(дані(*стани))
+                self.assertEqual((ф["наявність"], ф["розміри"], ф["розміри_в_наявності"], ф["розміри_під_замовлення"]),
+                                 (наявність, ["S", "L"], є, шиють))
+
+    def test_склад_варіантів_у_скрипті_сторінки(self):
+        def сторінка(*кількості):
+            дані = {"variants": [{"pairs": {"1": в, "2": к}, "quantity": н} for в, к, н in кількості],
+                    "stockTexts": {"preorder": "Пошиття 5-7 діб"}}
+            вибір = "".join(f'<label><input type="radio" data-option-id="1" data-option-value-id="{в}" data-value-label="{р}"><span>{р}</span>'
+                            '</label>' for в, р in ((139, "XS"), (140, "S"), (9, "Індивідуальне пошиття")))
+            return факти(f'<div><span>Розмір</span><div>{вибір}</div></div><script>window.UI = {json.dumps(дані, separators=(",", ":"))};</script>')
+        ф = сторінка((139, 1, 1), (139, 2, 0), (140, 1, 0))
+        self.assertEqual((ф["розміри"], ф["розміри_в_наявності"], ф["розміри_під_замовлення"]), (["XS", "S"], ["XS"], "S: 5-7 діб"))
+        ф = сторінка((139, 1, 0), (140, 1, 0))
+        self.assertEqual((ф["наявність"], ф["розміри_в_наявності"]), ("під замовлення", []))
+
+    def test_стан_усієї_речі_зі_слів_крамниці(self):
+        схема = '<script type="application/ld+json">{"@type": "Product", "offers": {"availability": "PreOrder"}}</script>'
+        порожній = ('<div class="form-group required"><label for="o">Розмір</label><select id="o"><option value=""> --- Оберіть --- </option>'
+                    '</select></div><table><tr><th>Розмір</th><td>S | M | L</td></tr></table>')
+        for назва, розмітка, наявність in (
+                ("обгортка out_product", '<div class="fn_variants"><div class="out_product"><span>Немає в наявності</span></div></div>', "нема"),
+                ("обов'язковий вибір порожній", порожній, "нема"),
+                ("вибір ще заповнить скрипт", порожній.replace(' required"', '"'), "є"),
+                ("лише індивідуальне замовлення", '<div><div>Розмір:</div><ul><li><input type="radio" id="a"><label for="a">'
+                                                  'Індивідуальне замовлення</label></li></ul></div>', "під замовлення"),
+                ("PreOrder лише в схемі", схема + "<div>На складі: <span> є </span></div>", "є"),
+                ("PreOrder і слова крамниці", схема + "<div>На складі: є</div><p>Шиємо під замовлення</p>", "під замовлення")):
+            with self.subTest(назва):
+                self.assertEqual(факти(розмітка)["наявність"], наявність)
+
+    def test_розміри_супутніх_товарів_не_беруться(self):
+        плитка = ('<div class="product-small"><div class="variations_form" data-product_id="2"><div>Розмір</div><button>M-L</button>'
+                  '</div></div>')
+        ф = факти(f'<div class="up-sells upsells products">{плитка}</div>')
+        self.assertEqual(ф["розміри"], [])
+
+    def test_картинка_таблиці_розмірів_за_кнопкою_чи_вікном(self):
+        for розмітка in ('<div class="open-popup-size" data-size="/t.webp">Розмірна таблиця</div>',
+                         '<button class="product__sizes-table" href="/t.webp">Таблиця розмірів</button>',
+                         '<div id="sizesTableModal"><img src="/t.webp"></div>', '<div class="size-tab"><img src="/t.webp"></div>'):
+            with self.subTest(розмітка):
+                self.assertEqual(факти(розмітка)["розмірна_сітка_фото"], "https://x.ua/t.webp")
+        self.assertIsNone(факти('<div id="sizesTableModal">Скоро тут буде таблиця розмірів</div>')["розмірна_сітка_фото"])
+
 
 class КольориТовару(unittest.TestCase):
     """Колір, що продається окремо, — окрема річ зі своїм сталим ід і доказом, чий на ній кадр."""
