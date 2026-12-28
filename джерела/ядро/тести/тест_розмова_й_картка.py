@@ -133,6 +133,17 @@ class ЛініяСкладу(unittest.TestCase):
         self.assertEqual(self._межа(СУКНЯ, ПАЛЬТО, **зони)[1], [])
 
 
+class ПодіяКонцерт(unittest.TestCase):
+    def test_модель_читає_що_концерт_це_театр(self):
+        """«Йду на концерт улюбленої групи» лягало буденним днем: модель бачила самий код theatre, а форма має
+        «Театр, концерт»."""
+        from ядро import договір_розмови
+
+        текст = договір_розмови.текстом(договір_розмови.схема())["properties"]["facts"]["properties"]["occasion"]["description"]
+        self.assertIn("theatre: also a concert or show", текст)
+        self.assertIn("everyday: only when no other fits", текст)
+
+
 class ЗонаМети(unittest.TestCase):
     def test_опис_каже_куди_веде_погляд(self):
         """K-COL-08: «хочу підкреслити ноги» лягало тим самим переліком, що й «відвести від живота», без слова, котре з
