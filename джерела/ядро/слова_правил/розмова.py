@@ -6,8 +6,8 @@
 воно діє, — а правило розмови велить брати лише доречне й не повчати. Було: слова йшли за темою, яку модель мала назвати в
 `judge_item.topics`; у прогонах 23–24.12 вона не назвала жодної, а пошук і відповідь без інструмента їх не мали зовсім.
 
-Моду (K-REG-04, K-SYS-07) вона питає прямо, тож чинний датований рядок корпусу називаємо із сезоном і джерелом, а про решту
-кажемо, що датованого слова нема. Парні положення корпусу зведено в одне слово: K-LNG-04 — у T6-4.6, K-SHO-15 — у K-SHO-13,
+Моду (K-REG-04, K-SYS-07) вона питає прямо, тож чинний датований рядок корпусу називаємо із сезоном і джерелом. Питає про іншу
+річ — кажемо, що моди на неї не знаємо, і що ця річ дає їй: рядок про хутро й денім тут не відповідь. Парні положення корпусу зведено в одне слово: K-LNG-04 — у T6-4.6, K-SHO-15 — у K-SHO-13,
 R-TYP-04 і R-CHEV-12 — у T6-8, т6 §3.6c — у R-USE-06, т8 §A.1–§A.3c й §A.1d — у T8-A.1. Як казати причину й чого не обіцяти —
 `картка`, ті самі слова. Факти до слів — у `tool_result`: мірки крамниці з устілкою й `own_items` дає суд речі, `her_wardrobe` —
 список «Мої речі», `her_palette_in_wardrobe` — той самий список проти її палітри (`шафа_і_палітра`), `suiting_palettes` —
@@ -144,9 +144,9 @@ _ГУБИ = ("Lipstick: redder lips tend to make skin look lighter, darker lips 
     # Датований рядок корпусу M-09 (тема 13, частина IV): чинний до 2027. Сезон стоїть у самому реченні, тож і після строку
     # воно каже «відзначали в сезоні X», а не «зараз носять». Рядок замінили новішим — міняється й речення.
     _слово("K-REG-04", (
-        "Fashion: name once the one dated note: for autumn-winter 2026/27 Vogue UA noted faux fur, white denim, rolled-up sleeves. "
-        "Then say what would serve her and why. On any other fashion you have no dated word; call nothing current, popular, "
-        "timeless or outdated.")),
+        "In fashion: for autumn-winter 2026/27 Vogue UA noted faux fur, white denim, rolled-up sleeves. Asked about another "
+        "thing, name none of these and do not judge if it is current: say once, briefly, that you do not know, then what it "
+        "does for her and its best use.")),
     _слово("T6-8", (
         "Her colour type or figure type: keep her word and answer with what stands behind it, the lightness, warmth and contrast "
         "of her colouring or where a garment sits on her. Name no type as hers.")),
