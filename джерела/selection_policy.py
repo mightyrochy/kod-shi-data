@@ -1,5 +1,5 @@
 """Спільні обмеження, цілі та походження кандидатів відбору."""
-from реєстр_правил import ТИПОВИЙ_НАМІР
+from реєстр_намір import ТИПОВИЙ_НАМІР
 import реєстр_намір as _РН
 import json as _json
 import random as _random

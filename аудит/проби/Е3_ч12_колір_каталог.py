@@ -25,7 +25,7 @@ import колір_простір_перетворення as cs
 import колір_простір_риси
 import фід_каталог as Ф
 import колір_відношення as КВ, face_features as ОБ, bases as БС, міст_основи as МО
-from реєстр_правил import C
+from реєстр_константи import C
 
 ОЧІ = ["#5a3a1e", "#7fa8d8", "#759087", "#6b8cae", "#4a3527", "#8a7a5a", "#3b5b7a", "#6e6e60",
        "#a0886a", "#5f7f6a", "#9aa7b0", "#7a6040"]
