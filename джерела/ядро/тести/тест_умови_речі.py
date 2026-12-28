@@ -85,6 +85,16 @@ class Словник(unittest.TestCase):
         self.assertNotIn("none", слова("hem"))
 
 
+class ЗагальнеСлово(unittest.TestCase):
+    def test_сукня_це_кожна_сукня(self):
+        """«Хочу чорну сукню» розмова часом записує самим `dress`: сукня-сорочка теж сукня, а відмова діє й на неї."""
+        сорочка, спідниця = річ("place dress | kind shirt dress"), річ("place bottom | kind skirt")
+        for відмова in (False, True):
+            self.assertIs(звірити(сорочка, {"kind": ["dress"]}, відмова=відмова), ТАК)
+            self.assertIs(звірити(спідниця, {"kind": ["dress"]}, відмова=відмова), НІ)
+            self.assertIs(звірити(річ("place dress | kind dress"), {"kind": ["shirt dress"]}, відмова=відмова), НІ)
+
+
 class Прохання(unittest.TestCase):
     def test_між_названою_сходинкою_й_сусідньою(self):
         р = річ("place dress | kind dress | hem knee / below knee")
