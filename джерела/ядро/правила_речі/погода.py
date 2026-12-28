@@ -241,7 +241,7 @@ def _сезон_і_будова_чоловіка(річ, д):
         if причина == "low_warm_pair_in_frost":
             return НЕ, "shoes_not_boots"
         return (НЕ, "shoes_not_warm") if д.погода == "deep_frost" else (ТАК, "mesh_pair_in_frost")
-    if (стан, причина) == (ТАК, None) and д.є_вулиця and придатність.не_на_пору(річ, д.погода):
+    if (стан, причина) == (ТАК, None) and д.є_вулиця and придатність.не_на_пору(річ, д.погода, пальто=True):
         # Під низ термобілизну радить сам образ (K-WEA-07).
         if річ.слот == "взуття" and запис(річ)["kind"].є(*_БЕЗ_ШКАРПЕТКИ) is False:
             return ТАК, "pair_sold_for_warmer_season"
