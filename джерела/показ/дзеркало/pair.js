@@ -399,7 +399,7 @@ window.createMirrorPair = function(R) {
       node('mirror-heading').hidden=false;
       if(mode==='бібліотека'&&testingShelf&&!extra){
         R.heading('Сліпий перегляд',action('library','Мої образи'));host.hidden=false;
-        place(host,action('pair-occasion','Зібрати для нагоди')+' '+action('pair-future','Кабінет тестувальниці · у планах','tester'));
+        place(host,action('pair-occasion','Зібрати для нагоди')+' '+action('pair-future',заСтаттюП('Кабінет тестувальниці · у планах'),'tester'));
       }
     }
     if(!extra&&mode==='образи')nativeVariants();else delete document.documentElement.dataset.pairLooks;
@@ -455,12 +455,12 @@ window.createMirrorPair = function(R) {
   function tools(plansOnly=false){
     let all='';
     if(!plansOnly)all=live.map(([name,items])=>'<section class="pair-feature-group"><h2>'+name+'</h2>'+items.map(([key,title])=>action(key,title)).join('')+'</section>').join('');
-    const next='<section class="pair-feature-group planned"><h2>У планах</h2>'+planned.map(([key,name])=>b('pair-future',name,'',key,'studio-text')).join('')+'</section>';
+    const next='<section class="pair-feature-group planned"><h2>У планах</h2>'+planned.map(([key,name])=>b('pair-future',заСтаттюП(name),'',key,'studio-text')).join('')+'</section>';
     R.showExtra(plansOnly?'plans':'features',plansOnly?'Майбутні можливості':'Можливості',all+next,action('pair-home','До люстерка'));
   }
   function future(key){
     const f=planned.find(t=>t[0]===key);if(!f)return;
-    R.dialog(f[1],'<p class="pair-plan-status">У планах</p>'+relation(e(заСтаттюП(f[2])),'·',e(f[3]),'pair-plan')+'<p>'+e(f[4])+'</p>');
+    R.dialog(заСтаттюП(f[1]),'<p class="pair-plan-status">У планах</p>'+relation(e(заСтаттюП(f[2])),'·',e(f[3]),'pair-plan')+'<p>'+e(f[4])+'</p>');
   }
   function photo(){const field=node('ф-зріст')?.querySelector('input[type=file]');if(field)field.click();else{R.route('профіль',false);відкритиАркушПрофілю('ф-блок');}}
   function afterOccasion(key){if(!key)R.openDrawer(true);}
