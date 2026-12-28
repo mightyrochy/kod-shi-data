@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is his.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"own\": \"<id from his_items or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\", \"\\\"his_items\\\" — his own items; an item of the description that is one of them gets its id in \\\"own\\\"\"]}, \"description\": \"T-shirt (yours): crew neck, short sleeves, hip length, white, cotton jersey\\nSweater (to add, size M): crew neck, regular fit, hip length, burgundy #6E2A35, merino wool knit, worn over the T-shirt with a thin white edge showing at the neck\\nJeans (yours): straight cut, full length, blue, denim\\nBomber (yours): classic bomber cut with ribbed hem and cuffs, waist length, olive, worn zipped for the walk and open at the table\\nSneakers (yours, size 42): low-top, white\\nSocks (to add): ribbed, mid-calf, dark brown #4A3428, wool blend\\nScarf (to add): narrow, medium length, charcoal #3B3D40, soft wool, taken off indoors\\nUmbrella (to add): compact folding, short, dark navy #1F2A44, water-repellent polyester\\n\\nThe burgundy sweater adds warmth and makes your jeans and T-shirt look more considered for a date, while staying relaxed enough for a pizzeria. Its deep, warm shade sits well with olive and blue, and the touch of white at the neck ties in with your sneakers. The layers, wool socks and scarf suit a cold evening walk, and you can peel off the outer pieces once inside. Take the umbrella and step around puddles to keep the white sneakers clean and your feet dry.\", \"his_items\": [{\"id\": \"її-с1\", \"name\": \"сині прямі джинси\"}, {\"id\": \"її-с2\", \"name\": \"білу футболку\"}, {\"id\": \"її-с3\", \"name\": \"оливковий бомбер\"}, {\"id\": \"її-с4\", \"name\": \"білі кеди\"}]}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"біла футболка\\\",\\\"details\\\":\\\"круглий виріз, короткі рукави, довжина до стегон, бавовняний трикотаж джерсі\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":null,\\\"own\\\":\\\"її-с2\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"бордовий светр\\\",\\\"details\\\":\\\"круглий виріз, звичайний крій, довжина до стегон, трикотаж із мериносової вовни\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#6E2A35\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"сині прямі джинси\\\",\\\"details\\\":\\\"прямий крій, повна довжина, денім\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":null,\\\"own\\\":\\\"її-с1\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"оливковий бомбер\\\",\\\"details\\\":\\\"класичний крій бомбера з резинкою по низу та на манжетах, довжина до талії\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":null,\\\"own\\\":\\\"її-с3\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"білі кеди\\\",\\\"details\\\":\\\"низькі\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":null,\\\"own\\\":\\\"її-с4\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-коричневі шкарпетки\\\",\\\"details\\\":\\\"у рубчик, до середини литки, суміш із вовною\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#4A3428\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"графітовий шарф\\\",\\\"details\\\":\\\"вузький, середньої довжини, м’яка вовна\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#3B3D40\\\",\\\"own\\\":null,\\\"worn\\\":true},{\\\"name\\\":\\\"темно-синя складана парасоля\\\",\\\"details\\\":\\\"компактна складана, коротка, водовідштовхувальний поліестер\\\",\\\"slot\\\":\\\"accessory\\\",\\\"color_hex\\\":\\\"#1F2A44\\\",\\\"own\\\":null,\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2401,\"output_tokens\":715},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.419
+ }
+}
