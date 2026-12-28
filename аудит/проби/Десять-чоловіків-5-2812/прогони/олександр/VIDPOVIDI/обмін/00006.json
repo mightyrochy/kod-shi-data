@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about him from his photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"his_day_in_words\": \"He is starting a new job. He starts on Monday. The workplace is a design bureau. People there do not wear suits. Sports trousers are not worn there either. He is 36 years old. He buys shirts by collar size 42 and jeans in 34/32. His shoe size is 44. It is his first day at the job. He will be getting to know the team. He will have lunch together with them. It is warm in the office. He gets there by metro. He walks about fifteen minutes. It is minus two degrees outside. Sleet is falling.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"речі\": [{\"kind\": [\"suit\", \"shorts suit\", \"dinner suit\", \"skirt suit\"]}, {\"kind\": [\"joggers\", \"tracksuit\"]}]}, \"source\": \"his_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"his_words\"}, \"role\": {\"value\": \"worker\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"monday\", \"source\": \"his_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"sleet\", \"source\": \"his_words\"}, \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": {\"value\": 15, \"source\": \"his_words\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": {\"value\": true, \"source\": \"computed\", \"from\": [\"weather_band\", \"precipitation\"]}, \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"his_words\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}], \"place\": \"office\", \"unknown\": [\"month\", \"wind_band\", \"surface\", \"duration_hours\", \"light\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#cca296\", \"hair_hex\": \"#716051\", \"eyes_hex\": \"#705f63\", \"height_cm\": 183, \"girths_cm\": {\"shoulders\": 118, \"bust\": 108, \"waist\": 96, \"hips\": 104}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Shirt: Oxford button-down, regular tailored cut, hip length to wear tucked or neatly out, dusty blue #8FA3B5, brushed cotton\\nSweater: crew-neck, close but easy fit, ribbed hem ending at the hip, deep olive #4F5540, fine merino wool\\nJeans: straight leg, mid rise, full length with no stacking at the ankle, clean dark indigo #232F45 with no fading, sturdy cotton denim\\nParka: straight cut with a hood and two-way zip, mid-thigh length, dark navy #1F2A3A, waterproof breathable shell with insulated lining\\nBoots: plain-toe lace-ups with a grippy lug sole, ankle height, dark brown #3E2C23, waterproof leather\\nSocks: ribbed, mid-calf length, charcoal #3A3D42, merino wool blend\\nBelt: slim classic width with a simple matte buckle, standard length, dark brown #3E2C23, leather\\nScarf: plain rectangular, long enough to wrap once and tuck in, muted rust #9A5B3F, lambswool\\nBeanie: close-fitting with a turned cuff, covering the ears, charcoal #3A3D42, merino wool\\nGloves: slim fit, wrist length, dark brown #3E2C23, water-resistant leather with a wool lining\\nBackpack: clean rectangular shape, medium size, sitting above the hips, black #1E1E1E, water-resistant nylon\\n\\nThis outfit looks considered without being formal, which suits a first day in a design bureau and an easy lunch with a new team. The shirt under a fine sweater stays neat in the warm office, and if you heat up, you can take off the sweater and still look put together. The hooded waterproof parka and lug-soled leather boots will handle your walk through sleet, frost and salted pavements. Soft blue, olive and a touch of rust sit well with your colouring and give the dark base some character.\"}],\"usage\":{\"input_tokens\":2499,\"output_tokens\":1113},\"stop_reason\":\"end_turn\"}",
+  "секунд": 9
+ }
+}

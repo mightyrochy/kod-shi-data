@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about him from his photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"his_day_in_words\": \"On Saturday. He is going for a stroll around the city centre with his girlfriend. They will have coffee. They may go to the cinema. He is 163 cm tall. He wears size S. His shoe size is 40. He does not want to look like a schoolboy. He will be out from lunchtime until evening. He will be walking a lot. It will be plus four degrees. There will be no precipitation.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"date\", \"source\": \"derived\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"saturday\", \"source\": \"his_words\"}, \"weather_band\": {\"value\": \"cold\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"none\", \"source\": \"his_words\"}, \"movement\": {\"value\": \"walk_a_lot\", \"source\": \"his_words\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"daylight\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"2 to below 10 C\", \"stages\": [{\"place\": \"walk\", \"outdoors\": true, \"part_of_day\": \"day\", \"source\": \"his_words\", \"occasion\": \"date\", \"stage\": 0, \"formality_range\": \"everyday\"}, {\"place\": \"cafe\", \"outdoors\": false, \"part_of_day\": \"day\", \"source\": \"his_words\", \"occasion\": \"date\", \"stage\": 1, \"formality_range\": \"everyday\"}], \"place\": \"walk\", \"unknown\": [\"role\", \"month\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#e6bfa4\", \"hair_hex\": \"#9a8878\", \"eyes_hex\": \"#4a6b4b\", \"height_cm\": 163, \"girths_cm\": {\"shoulders\": 104, \"bust\": 92, \"waist\": 80, \"hips\": 94}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Dark olive wool-blend overshirt-style jacket replaced by a warmer layer: short car coat, straight cut with a neat collar, ending at mid-thigh, deep olive (#4B5038), dense wool blend\\nCrew-neck sweater, fitted but not tight, hip length, oatmeal (#CDBFA6), merino wool\\nOxford shirt, slim straight cut, worn under the sweater with only the collar showing, hem tucked in, pale blue (#C3D1DE), cotton\\nTrousers, straight leg with a gentle taper, mid-rise, full length with no bunching at the ankle, dark charcoal (#36383B), wool-blend flannel\\nChelsea boots, round toe, slim rubber sole with good grip, ankle height, dark brown (#4A3328), leather, size 40, already broken in\\nSocks, ribbed, mid-calf, charcoal (#3A3C3F), merino blend\\nBelt, slim with a small matte buckle, dark brown (#4A3328), leather\\nScarf, medium width, worn loosely knotted, rust brown (#8A4B32), soft wool\\nWatch, slim round case, brown leather strap (#5A3C2B), steel and leather\\n\\nThis reads as grown-up because the structured coat, flannel trousers and leather boots replace anything sporty or oversized. The olive picks up your green eyes, while the oatmeal and pale blue keep your face bright against the darker pieces. The wool layers suit a cold day outdoors, and you can take off the coat and scarf in the café or cinema and still look put together. Comfortable, grippy boots let you walk all afternoon without giving up a smart date look.\"}],\"usage\":{\"input_tokens\":2436,\"output_tokens\":554},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.229
+ }
+}
