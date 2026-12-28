@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is 46. She wears clothing size 58. Her shoe size is 40. The day is on Saturday. She is speaking at a teachers' conference. After that she will be sitting all day. She wants nothing to press or dig in anywhere. Nothing should be tight at the waist or under the arms. It is warm in the hall. She is going there in her own car. It is minus four degrees outside.\", \"goal\": \"not_said\", \"goal_priorities\": {\"value\": [\"comfort\"], \"source\": \"derived\"}, \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"речі\": [{\"fit.waist\": [\"fitted\"]}]}, \"source\": \"her_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"derived\"}, \"role\": {\"value\": \"speaker\", \"source\": \"her_words\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"saturday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"sit\", \"source\": \"her_words\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"conference\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"business\"}], \"place\": \"conference\", \"unknown\": [\"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#b58e6e\", \"hair_hex\": \"#493922\", \"eyes_hex\": \"#472911\", \"height_cm\": 166, \"girths_cm\": {\"shoulders\": 116, \"bust\": 128, \"waist\": 112, \"hips\": 134}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Blouse: relaxed straight cut with a soft V-neck, roomy dropped armholes and loose three-quarter sleeves, high-hip length, worn untucked, deep teal #1F5F63, matte viscose crepe\\nTrousers: straight wide-leg with a soft, wide, fully elasticated pull-on waist and a roomy seat, full length to the top of the foot, dark chocolate #3E2C23, stretch ponte knit\\nCardigan-jacket: open front with no fastening, collarless, loose sleeves with deep armholes, mid-thigh length, warm camel #B08A62, soft fine wool-blend knit\\nCoat: unbelted A-line with a button front and wide raglan sleeves, below-the-knee length, dark navy #1F2A44, insulated wool blend with a smooth lining\\nBoots: round-toe ankle boots with a side zip, roomy toe box, low block heel and grippy sole, ankle height, dark brown #3B2A20, soft leather with a warm lining\\nSocks: non-binding soft-top, mid-calf length, dark chocolate #3E2C23, merino blend\\nScarf: long and light, worn loosely with the coat, mid-thigh length, muted terracotta #A65A3F, wool\\nEarrings: small smooth drops, short length, warm gold #C9A24B, gold-tone metal\\nBag: structured tote with wide handles, medium size for notes and a water bottle, cognac #8A4B2A, leather\\n\\nThis outfit looks polished enough for speaking at a conference while staying soft and easy through a long day of sitting. The pull-on waist, deep armholes and untucked blouse leave your waist and underarms free of pressure. Deep teal near your face sets off your warm skin and dark eyes, while the camel and chocolate keep the look calm and cohesive. In the warm hall you can slip off the cardigan-jacket, and the insulated coat and grippy boots cover the frosty trip to and from your car.\"}],\"usage\":{\"input_tokens\":2402,\"output_tokens\":992},\"stop_reason\":\"end_turn\"}",
+  "секунд": 8.673
+ }
+}

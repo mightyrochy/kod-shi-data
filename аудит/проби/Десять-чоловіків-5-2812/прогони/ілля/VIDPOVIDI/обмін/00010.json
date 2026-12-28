@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is his.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory|neckwear|waistcoat|pocket square|cufflinks|tie clip\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Dark olive wool-blend overshirt-style jacket replaced by a warmer layer: short car coat, straight cut with a neat collar, ending at mid-thigh, deep olive (#4B5038), dense wool blend\\nCrew-neck sweater, fitted but not tight, hip length, oatmeal (#CDBFA6), merino wool\\nOxford shirt, slim straight cut, worn under the sweater with only the collar showing, hem tucked in, pale blue (#C3D1DE), cotton\\nTrousers, straight leg with a gentle taper, mid-rise, full length with no bunching at the ankle, dark charcoal (#36383B), wool-blend flannel\\nChelsea boots, round toe, slim rubber sole with good grip, ankle height, dark brown (#4A3328), leather, size 40, already broken in\\nSocks, ribbed, mid-calf, charcoal (#3A3C3F), merino blend\\nBelt, slim with a small matte buckle, dark brown (#4A3328), leather\\nScarf, medium width, worn loosely knotted, rust brown (#8A4B32), soft wool\\nWatch, slim round case, brown leather strap (#5A3C2B), steel and leather\\n\\nThis reads as grown-up because the structured coat, flannel trousers and leather boots replace anything sporty or oversized. The olive picks up your green eyes, while the oatmeal and pale blue keep your face bright against the darker pieces. The wool layers suit a cold day outdoors, and you can take off the coat and scarf in the café or cinema and still look put together. Comfortable, grippy boots let you walk all afternoon without giving up a smart date look.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"темно-оливкове коротке пальто\\\",\\\"details\\\":\\\"прямий крій, акуратний комір, до середини стегна, щільна вовняна суміш\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#4B5038\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"вівсяний светр з круглим вирізом\\\",\\\"details\\\":\\\"прилеглий, але не тісний, довжина до стегон, мериносова вовна\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#CDBFA6\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"блідо-блакитна сорочка оксфорд\\\",\\\"details\\\":\\\"вузький прямий крій, під светром видно лише комір, поділ заправлений, бавовна\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#C3D1DE\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-графітові фланелеві штани\\\",\\\"details\\\":\\\"прямі, злегка звужені, середня посадка, повна довжина без складок біля щиколотки, вовняна фланель із домішками\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#36383B\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-коричневі черевики челсі\\\",\\\"details\\\":\\\"круглий носок, тонка гумова підошва з добрим зчепленням, висота до щиколотки, шкіра, розмір 40, вже розношені\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#4A3328\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"графітові шкарпетки в рубчик\\\",\\\"details\\\":\\\"до середини литки, суміш із мериносовою вовною\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#3A3C3F\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-коричневий шкіряний ремінь\\\",\\\"details\\\":\\\"вузький, з невеликою матовою пряжкою, шкіра\\\",\\\"slot\\\":\\\"belt\\\",\\\"color_hex\\\":\\\"#4A3328\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"іржаво-коричневий вовняний шарф\\\",\\\"details\\\":\\\"середньої ширини, вільно зав'язаний вузлом, м'яка вовна\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#8A4B32\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"годинник на коричневому шкіряному ремінці\\\",\\\"details\\\":\\\"тонкий круглий корпус, сталь і шкіра\\\",\\\"slot\\\":\\\"watch\\\",\\\"color_hex\\\":\\\"#5A3C2B\\\",\\\"worn\\\":\\\"true\\\"}]}\"}],\"usage\":{\"input_tokens\":2375,\"output_tokens\":757},\"stop_reason\":\"end_turn\"}",
+  "секунд": 9.35
+ }
+}

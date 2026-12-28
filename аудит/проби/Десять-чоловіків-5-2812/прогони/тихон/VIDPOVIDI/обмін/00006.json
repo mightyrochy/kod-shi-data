@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about him from his photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"his_day_in_words\": \"He is going to the opening of his friend's exhibition at a gallery. It is on Friday. He wants a strand of pearls around his neck. He will line his eyes a little. He likes it that way. He wears size S. His shoe size is 43. It starts from seven in the evening. It is warm in the hall. He is getting there by metro and a short walk. It is zero degrees outside.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": {\"value\": {\"level\": \"nude\"}, \"source\": \"his_words\"}, \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"beads\"], \"material.what\": [\"pearls\"]}, \"name\": \"нитку перлів\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"his_words\"}], \"day\": {\"occasion\": {\"value\": \"celebration\", \"source\": \"derived\"}, \"role\": {\"value\": \"guest\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"friday\", \"source\": \"his_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"evening\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"vernissage\", \"outdoors\": false, \"part_of_day\": \"evening\", \"source\": \"his_words\", \"occasion\": \"celebration\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}], \"place\": \"vernissage\", \"unknown\": [\"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#e6bfa4\", \"hair_hex\": \"#9a8878\", \"eyes_hex\": \"#4a6b4b\", \"height_cm\": 179, \"girths_cm\": {\"shoulders\": 108, \"bust\": 94, \"waist\": 76, \"hips\": 92}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Crewneck sweater: fine-gauge, close but easy fit, hip length with a neat ribbed neckline, deep forest green (#2F4A3A), merino wool\\n\\nTrousers: straight leg with a single pleat, full length with a slight break, charcoal (#36363A), wool flannel\\n\\nOvercoat: single-breasted, straight cut, knee length, dark charcoal-navy (#252B38), heavy wool and cashmere blend\\n\\nChelsea boots: sleek rounded toe, ankle height, grippy rubber sole, black (#161616), smooth leather\\n\\nSocks: ribbed, mid-calf, charcoal (#36363A), merino wool\\n\\nPearl necklace: single strand of small to medium round pearls, short, sitting just over the sweater's neckline, warm ivory (#EFE6D5), pearls\\n\\nScarf: long and flat, worn loosely and taken off indoors, soft grey (#8C8985), cashmere\\n\\nGloves: slim, wrist length, black (#161616), leather with wool lining\\n\\nEyeliner: a thin, softly smudged line close to the upper lashes, soft brown (#4A3429), pencil\\n\\nThe deep green sweater picks up your green eyes, and the soft brown liner defines them while staying understated. It also gives the pearls a rich, plain backdrop, so they become the clear focal point for a gallery evening. Charcoal tailoring and sleek boots keep the look smart but relaxed enough for celebrating a friend. The coat, scarf and gloves handle the frosty trip from the metro, and once they come off, the fine knit stays comfortable in the warm hall.\"}],\"usage\":{\"input_tokens\":2465,\"output_tokens\":984},\"stop_reason\":\"end_turn\"}",
+  "секунд": 8.684
+ }
+}
