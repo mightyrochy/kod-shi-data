@@ -3610,8 +3610,8 @@ class Добір_УподобанняПрофілю(unittest.TestCase):
 
         каталог = [_запис(вид, "низ", запис=збережений(f"place bottom | kind {вид}"))
                    for вид in ("trousers", "shorts", "jeans")]
-        ні = {"слова": "не ношу штанів", "refusal": {"kind": "item", "record": {"kind": ["trousers"]}}}
-        так = {"слова": "люблю джинси", "wish": {"kind": ["jeans"]}}
+        ні = {"слова": "не ношу штанів", "вид": "never", "умова": {"kind": "item", "record": {"kind": ["trousers"]}}}
+        так = {"слова": "люблю джинси", "вид": "like", "умова": {"kind": "item", "record": {"kind": ["jeans"]}}}
         сьогодні = Ситуація(2, {"бажання": Факт(({"kind": ("trousers",)},), "її_слова", "сьогодні хочу штани")})
         for стать in ("woman", "man"):
             без = None
@@ -3624,11 +3624,13 @@ class Добір_УподобанняПрофілю(unittest.TestCase):
                     добір = пул.зібрати(день, 1, 3, каталог, профіль=профіль)
                     self.assertEqual([р["ід"] for р in добір.відкинуто if р["межа"] == "її_відмова"], відкинуті)
                     if перша:
-                        self.assertEqual(добір.речі[0]["ід"], перша)
+                        за_номером = {р["н"]: р for р in добір.речі}
+                        self.assertEqual(за_номером[пул.черга_слота(за_номером, list(за_номером), 3)[0]]["ід"], перша)
                     вхід = запит.запит("складання", добір, день, профіль).модель["messages"]
                     if рядки:
-                        слова = json.loads(вхід[0]["content"])["person"]["saved_preferences"]["in_their_words"]
-                        self.assertEqual(слова, [так["слова"]] if день is сьогодні else [р["слова"] for р in рядки])
+                        записане = json.loads(вхід[0]["content"])["person"]["saved_preferences"]
+                        self.assertEqual((записане.get("never"), записане["likes"]),
+                                         (None if день is сьогодні else [ні["слова"]], [так["слова"]]))
                     elif рядки is None:
                         без = вхід
                     else:
@@ -3641,7 +3643,7 @@ class Добір_УподобанняПрофілю(unittest.TestCase):
                     return питання.модель["messages"]
                 with self.subTest(рука=рука, стать=стать):
                     тіло = json.loads(запит_руки([ні])[0]["content"])
-                    self.assertEqual(тіло["person"]["saved_preferences"]["in_their_words"], [ні["слова"]])
+                    self.assertEqual(тіло["person"]["saved_preferences"]["never"], [ні["слова"]])
                     self.assertEqual(запит_руки([]), запит_руки(None))
 
     def test_підбори_лише_сьогодні(self):
@@ -3651,7 +3653,7 @@ class Добір_УподобанняПрофілю(unittest.TestCase):
         from ядро.тести.тест_н2 import _запис
 
         каталог = [_запис("шпилька", "взуття", запис=збережений("place shoes | shoe heel stiletto"))]
-        профіль = {"уподобання": [{"слова": "підборів не ношу", "refusal": {"kind": "no_heels"}}]}
+        профіль = {"уподобання": [{"слова": "підборів не ношу", "вид": "never", "умова": {"kind": "no_heels"}}]}
         хочу = Факт(({"shoe.heel": ("stiletto",)},), "її_слова", "сьогодні хочу на шпильках")
         for день, можна in ((Ситуація(1), False), (Ситуація(2, {"бажання": хочу}), True), (Ситуація(3), False)):
             добір = пул.зібрати(день, 1, 3, каталог, профіль=профіль)
@@ -3668,7 +3670,8 @@ class Добір_УподобанняПрофілю(unittest.TestCase):
         день = Ситуація(1)
         каталог = [_запис(вид, "низ", запис=збережений(f"place bottom | kind {вид}")) for вид in ("trousers", "jeans")]
         верх = _запис("сарочка", "верх", запис=збережений("place top | kind shirt"))
-        профіль = {"уподобання": [{"слова": "не ношу джинсів", "refusal": {"kind": "item", "record": {"kind": ["jeans"]}}}]}
+        профіль = {"уподобання": [{"слова": "не ношу джинсів", "вид": "never",
+                                   "умова": {"kind": "item", "record": {"kind": ["jeans"]}}}]}
         for опис, очікувані in (({"record": {"place": ["bottom"]}}, {"trousers"}),
                                 ({"record": {"kind": ["jeans"]}}, {"jeans"})):
             вхід = {"ситуація": день.в_json(), "профіль": профіль, "опис": опис}
