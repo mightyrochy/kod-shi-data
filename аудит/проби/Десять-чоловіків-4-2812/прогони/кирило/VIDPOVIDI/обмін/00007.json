@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"his_day_in_words\": \"He will be at work in the office. It is on Thursday. Management from Poland is coming to the office. He needs to look put-together. Suits are not worn at his workplace. His collar size is 40 and his jeans size is W32 L32. His shoe size is 43. He will be there from nine to six. It is warm in the office. He will give a short presentation. He is going in his own car. It is plus five degrees outside. It is drizzling outside.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"речі\": [{\"kind\": [\"suit\", \"dinner suit\", \"skirt suit\", \"shorts suit\"]}]}, \"source\": \"his_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"derived\"}, \"role\": {\"value\": \"speaker\", \"source\": \"his_words\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"thursday\", \"source\": \"his_words\"}, \"weather_band\": {\"value\": \"cold\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"rain\", \"source\": \"his_words\"}, \"movement\": {\"value\": \"sit\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": {\"value\": 9, \"source\": \"derived\"}, \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"daylight\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"2 to below 10 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": false, \"part_of_day\": \"day\", \"source\": \"his_words\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"business\"}], \"place\": \"office\", \"unknown\": [\"month\", \"wind_band\", \"walk_min\", \"surface\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-gauge crew-neck sweater, regular fit, hip length, deep navy (#1F2A44), merino wool\\nOxford shirt with a button-down collar, collar size 40, slim-regular fit, worn tucked in under the sweater, light blue (#B7CBE3), cotton\\nChinos, W32 L32, straight-slim cut, full length with a slight break, charcoal grey (#3F4246), cotton twill with a touch of stretch\\nCar coat, straight cut, mid-thigh length, dark olive (#4A4D3A), water-repellent cotton blend\\nDerby shoes, size 43, plain round toe, low ankle cut, dark brown (#4A2F22), leather with a rubber sole\\nBelt, slim with a simple square buckle, waist length to match the chinos, dark brown (#4A2F22), leather\\nSocks, ribbed, mid-calf length, charcoal grey (#3F4246), merino blend\\nWatch, round slim case, standard strap length, dark brown (#4A2F22) leather strap with a steel case\\n\\nThe navy sweater over a collared shirt looks considered and business-ready for the Polish management visit without a suit, and the light blue collar draws attention to your face while you present. The merino is comfortable through a long day in a warm office, especially when you are sitting, and you can push the sleeves down or up as needed. Charcoal chinos and dark brown leather keep the lower half calm and polished. The water-repellent coat and rubber soles handle the cold drizzle between your car and the door, then the coat comes off indoors.\"}],\"usage\":{\"input_tokens\":2312,\"output_tokens\":518},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.008
+ }
+}
