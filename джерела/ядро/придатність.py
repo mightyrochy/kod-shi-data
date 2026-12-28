@@ -245,7 +245,7 @@ def не_на_пору(річ, смуга):
     if смуга not in _ХОЛОДНІ or not сезон or {"winter", "all_season"} & сезон or річ.слот not in _МІСЦЯ_ПОРИ:
         return False
     if річ.слот in ("верх", "сукня") or середній_шар(річ):
-        return сезон == {"summer"} or "summer" in сезон and тепло is not None and тепло[1] <= 1
+        return сезон == {"summer"} or "summer" in сезон and тепло in ((0, 0), (0, 1))
     if смуга == "cold" and "summer" not in сезон:
         return False
     досить = утеплена(річ) or річ.слот == "верхній_шар" and смуга != "deep_frost"
