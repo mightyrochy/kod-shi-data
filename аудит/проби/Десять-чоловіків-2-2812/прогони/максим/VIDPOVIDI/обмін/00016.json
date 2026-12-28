@@ -1,0 +1,106 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f1:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://opium.in.ua/sites/default/files/2023-01/khudi-oversayz-pomarancheviy-unisex.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f2:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://gard.com.ua/image/cache/catalog/image/cache/catalog/shop/products/995e7927-bdf5-11ef-80d7-ba4fdc50ab5f-930x1240.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f3:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://gard.com.ua/image/cache/catalog/image/cache/catalog/shop/products/e3670337-79be-11ee-80d4-ba4fdc50ab5f-930x1240.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f4:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://airstep.com.ua/media/i/c/vsu/vm-dn-06/21_1.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f5:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://welfare.ua/image/catalog/products/176681.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f6:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://opium.in.ua/sites/default/files/styles/2560x1600x/public/2025-02/shapki-khaki3_0.jpg.webp?itok=RmFDGYwT"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f7:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://img.svitavto.com/prom-catalog/899s2/0.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "{\"task\":{\"role\":\"Ти стилістка Люстерка. Він чоловік: усе, що узгоджене з ним, — у чоловічому роді («ти хотів», «готовий»); про себе кажеш у жіночому («я обрала»).\",\"rules\":[\"Пиши українською кирилицею, від першої особи, на «ти» — так, як жива стилістка каже це вголос: короткі прості речення, одна думка в реченні, слова звичайні. Одне says — одне речення. Напиши одразу, без чернеток і перевірок: форму звірить код.\",\"text — два або три речення: чому саме ці речі йому на цей день. Візьми найвагоміше: його прохання, місце, дорогу чи погоду, те, що речі роблять разом. Решту речей, їх крій, довжину й візерунок не переказуй; незручність і ризик — в advice. Перше речення почни з того, що дві речі роблять разом. Його день — f9, f10, f11: дня не переказуй, він — причина, і хоч раз стоїть в about поруч із річчю.\",\"advice — одна порада або дві: як вдягти й носити ці речі (заправити, застебнути, зав’язати, випустити поверх), щоб образ того дня краще виглядав чи служив, і що це дасть. Опора — знахідка або те, як річ зроблена чи носиться, з facts. Того, що він зробить і без тебе, та як річ доглядати, класти чи вішати, не радь. words у way_to_wear — твоя ж порада: скажи її просто, на «ти».\",\"Кажи лише те, що є у facts; about — номери цих фактів, числа — лише звідти. Обставин, яких він не назвав (лід, слизько, дощ), не додавай. Не обіцяй, що йому буде тепло. Не кажи про його тіло й мірки, про каталог, крамницю, фото, інші варіанти й заміни та про те, чого ти не перевірила.\",\"Кольоровий акцент — лише речі з items факту f16; називаєш його — додай цей номер в about.\",\"Назву речі, що має forms, став знаком {номер:форма}: форма — одна з її forms дослівно, у відмінку, якого просить речення, наприклад «з {f1:помаранчевим худі}». Іншу річ чи факт познач номером у дужках після слова.\",\"style_rules дотримай, але не згадуй.\",\"Поверни один JSON-об’єкт за answer_schema.\",\"Звір надіслані фото з фактами відповідних речей. У wrong_photos назви нові невідповідності номерами їхніх фактів. Спостереження з фото до речень не додавай.\"],\"states\":[\"- his_words — що ще він сказав про себе, свій день чи образ (quote — його слова).\",\"- item — річ цього складу.\",\"- outfit_accent_carriers — суд підтвердив кольоровий акцент на речах з items.\",\"- known — відомий факт його ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина.\"]},\"style_rules\":[{\"id\":\"K-OUT-13.calm\",\"rule\":\"This high collar covers the neck: a scarf is optional.\"},{\"id\":\"T6-4\",\"rule\":\"A reason says what in the piece does it and what that gives him on this day; add a condition only when it holds under no other. Say it in short plain sentences, one thought each. Name a weak point only with what he can do about it. Never cite a rule.\"},{\"id\":\"K-SIG-01\",\"rule\":\"Confidence, status, mood, looking costly, fit and staying warm cannot be known, nor fashion past a dated note given here. Do not claim or announce it: say what is visible in the piece and what it gives him. No figure or colour type; his body has no flaws.\"},{\"id\":\"R-PP-01\",\"rule\":\"Say how a look may be read only when he wants an impression: as a possibility, for the people, place and occasion he named, and as an option he can decline. If he does not, say nothing of what people will think.\"},{\"id\":\"T9-5\",\"rule\":\"Word reasons from presence or relief alone on a tee, sweatshirt, jumper or coat as impressions.\"},{\"id\":\"K-CRA-03\",\"rule\":\"How it is worn shifts the look: tucked or buttoned is stricter; an open collar, rolled sleeves or turned-up hems easier: at most two of them, toward his occasion.\"}],\"answer_schema\":{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"advice\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"left_out\":{\"type\":\"array\",\"minItems\":0,\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false}},\"wrong_photos\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"minLength\":1},\"minItems\":0}},\"required\":[\"text\",\"advice\",\"wrong_photos\"],\"additionalProperties\":false},\"photos\":[\"f1\",\"f2\",\"f3\",\"f4\",\"f5\",\"f6\",\"f7\"],\"confirmed_wrong_photos\":[],\"facts\":{\"f1\":{\"state\":\"item\",\"slot\":\"top\",\"label\":\"помаранчеве худі\",\"forms\":{\"nominative\":\"помаранчеве худі\",\"genitive\":\"помаранчевого худі\",\"dative\":\"помаранчевому худі\",\"accusative\":\"помаранчеве худі\",\"instrumental\":\"помаранчевим худі\",\"locative\":\"помаранчевому худі\"},\"color\":\"помаранчевий\",\"material\":\"футер\",\"fiber\":\"бавовна, еластан\",\"insulation\":\"фліс\",\"warmth\":\"добре\"},\"f2\":{\"state\":\"item\",\"slot\":\"bottom\",\"label\":\"коричневі штани\",\"forms\":{\"nominative\":\"коричневі штани\",\"genitive\":\"коричневих штанів\",\"dative\":\"коричневим штанам\",\"accusative\":\"коричневі штани\",\"instrumental\":\"коричневими штанами\",\"locative\":\"коричневих штанях\"},\"color\":\"коричневий\",\"material\":\"спортивна технічна\",\"fiber\":\"поліестер, еластан\",\"insulation\":\"фліс\",\"warmth\":\"добре\"},\"f3\":{\"state\":\"item\",\"slot\":\"outerwear\",\"label\":\"парка кольору хакі\",\"forms\":{\"nominative\":\"парка кольору хакі\",\"genitive\":\"парки кольору хакі\",\"dative\":\"парці кольору хакі\",\"accusative\":\"парку кольору хакі\",\"instrumental\":\"паркою кольору хакі\",\"locative\":\"парці кольору хакі\"},\"color\":\"хакі\",\"material\":\"спортивна технічна\",\"insulation\":\"синтетичний утеплювач\",\"warmth\":\"дуже\"},\"f4\":{\"state\":\"item\",\"slot\":\"shoes\",\"label\":\"черевики кольору хакі\",\"forms\":{\"nominative\":\"черевики кольору хакі\",\"genitive\":\"черевиків кольору хакі\",\"dative\":\"черевикам кольору хакі\",\"accusative\":\"черевики кольору хакі\",\"instrumental\":\"черевиками кольору хакі\",\"locative\":\"черевиках кольору хакі\"},\"color\":\"хакі\",\"heel\":\"стійкий\",\"material\":\"замша; спортивна технічна\",\"surface\":\"короткий ворс / зерниста\",\"sole\":\"глибокий протектор\",\"warmth\":\"помірно\"},\"f5\":{\"state\":\"item\",\"slot\":\"bag\",\"label\":\"шоколадний рюкзак\",\"forms\":{\"nominative\":\"шоколадний рюкзак\",\"genitive\":\"шоколадного рюкзака\",\"dative\":\"шоколадному рюкзаку\",\"accusative\":\"шоколадний рюкзак\",\"instrumental\":\"шоколадним рюкзаком\",\"locative\":\"шоколадному рюкзаку\"},\"color\":\"шоколадний\",\"material\":\"шкіра (натуральне)\"},\"f6\":{\"state\":\"item\",\"slot\":\"headwear\",\"label\":\"оливкова шапка\",\"forms\":{\"nominative\":\"оливкова шапка\",\"genitive\":\"оливкової шапки\",\"dative\":\"оливковій шапці\",\"accusative\":\"оливкову шапку\",\"instrumental\":\"оливковою шапкою\",\"locative\":\"оливковій шапці\"},\"color\":\"оливковий\",\"material\":\"светрова в'язка\",\"fiber\":\"вовна, акрил\",\"surface\":\"рубчик\",\"warmth\":\"добре\"},\"f7\":{\"state\":\"item\",\"slot\":\"gloves\",\"label\":\"чорні рукавички\",\"forms\":{\"nominative\":\"чорні рукавички\",\"genitive\":\"чорних рукавичок\",\"dative\":\"чорним рукавичкам\",\"accusative\":\"чорні рукавички\",\"instrumental\":\"чорними рукавичками\",\"locative\":\"чорних рукавичках\"},\"color\":\"чорний\",\"material\":\"тонкий трикотаж\",\"insulation\":\"хутро\"},\"f8\":{\"state\":\"item\",\"slot\":\"інше\",\"label\":\"оливкові теплі шкарпетки\",\"item_type\":\"шкарпетки\",\"addition\":true},\"f9\":{\"state\":\"known\",\"field\":\"подія\",\"value\":{\"значення\":\"звичайна субота\",\"джерело\":\"її_слова\",\"уривок\":\"звичайна субота\",\"з_чого\":[],\"межі\":null}},\"f10\":{\"state\":\"known\",\"field\":\"смуга_погоди\",\"value\":{\"значення\":\"плюс два\",\"джерело\":\"її_слова\",\"уривок\":\"плюс два\",\"з_чого\":[],\"межі\":null}},\"f11\":{\"state\":\"known\",\"field\":\"рух\",\"value\":{\"значення\":\"парк, майданчик, потім по магазинах\",\"джерело\":\"вивела\",\"уривок\":\"парк, майданчик, потім по магазинах\",\"з_чого\":[],\"межі\":null}},\"f12\":{\"state\":\"his_words\",\"quote\":\"з малим\"},\"f13\":{\"state\":\"his_words\",\"quote\":\"мені 33\"},\"f14\":{\"state\":\"his_words\",\"quote\":\"трохи вітер\"},\"f15\":{\"state\":\"his_words\",\"quote\":\"машини нема\"},\"f16\":{\"state\":\"outfit_accent_carriers\",\"items\":[\"f1\"]},\"f17\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"cut\",\"value\":\"верх просторо, талія просторо, живіт просторо, стегна просторо; донизу рівно\"},\"f18\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"length\",\"value\":\"найширше місце стегон / середина стегна\"},\"f19\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"cut\",\"value\":\"талія прямо, живіт прямо, стегна прямо; донизу звужується\"},\"f20\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"length\",\"value\":\"щиколотка\"},\"f21\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"cut\",\"value\":\"верх просторо, талія прямо, живіт прямо, стегна прямо; донизу рівно\"},\"f22\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"length\",\"value\":\"середина стегна\"},\"f23\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"details\",\"value\":\"black rectangular \\\"OPIUM DRUG\\\" patch on left upper sleeve, fastened with two round silver buttons; black upright label with red-orange edge, \\\"OPIUM, Made in Ukraine\\\" and QR code, low on left side; large kangaroo pocket with two slanted openings on lower front; deep ribbed cuffs on both sleeves; wide ribbed band around the hem\"},\"f24\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"details\",\"value\":\"two large front patch pockets from waistband to upper thigh, slanted side openings; oversized round dark button at waistband; two square back patch pockets\"},\"f25\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"details\",\"value\":\"wide storm placket over the two-way front zip, velcro-fastened, running from collar to hem; two vertical black zips with black pull tabs on the chest pockets; two large bulky lower patch pockets with flaps, black velcro fastening; black velcro adjuster tabs on both cuffs\"},\"f26\":{\"state\":\"known\",\"items\":[\"f4\"],\"field\":\"toe\",\"value\":\"круглий\"},\"f27\":{\"state\":\"known\",\"items\":[\"f4\"],\"field\":\"details\",\"value\":\"thick grey-olive lugged sole with deep tread and toe bumper; long criss-cross tan-olive laces up the whole front; woven Cordura panels on the shaft and sides; dark metal D-rings and speed hooks holding the laces\"},\"f28\":{\"state\":\"known\",\"items\":[\"f5\"],\"field\":\"details\",\"value\":\"large zipped front pocket with rounded lower corners over the lower half\"},\"f29\":{\"state\":\"known\",\"items\":[\"f6\"],\"field\":\"details\",\"value\":\"deep folded-back ribbed cuff around the whole hat\"},\"f30\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"way_to_wear\",\"value\":{\"visible_under_coat\":\"yes\",\"hem_visible\":\"no\",\"words\":\"Випустіть каптур худі поверх коміра парки.\"}},\"f31\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"way_to_wear\",\"value\":{\"words\":\"На майданчику застебніть до підборіддя, у крамницях розстебніть.\"}},\"f32\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"way_to_wear\",\"value\":{\"visible_under_coat\":\"yes\",\"words\":\"Шнурки внизу злегка стягніть над черевиками.\"}},\"f33\":{\"state\":\"known\",\"items\":[\"f1\",\"f2\",\"f3\"],\"field\":\"outfit_line\",\"value\":{\"f1\":\"додає ширини: плечі\",\"f2\":\"донизу звужується\",\"f3\":\"додає ширини: плечі\"}}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet",
+   "x-images-dropped": "0"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"text\\\":[{\\\"about\\\":[\\\"f3\\\",\\\"f1\\\",\\\"f10\\\",\\\"f14\\\"],\\\"says\\\":\\\"Удвох {f3:парка кольору хакі} і {f1:помаранчеве худі} дають два утеплені шари на твої плюс два з вітром.\\\"},{\\\"about\\\":[\\\"f4\\\",\\\"f11\\\",\\\"f12\\\"],\\\"says\\\":\\\"Для парку й майданчика з малим я обрала {f4:черевики кольору хакі}, бо в них глибокий протектор і стійкий каблук.\\\"},{\\\"about\\\":[\\\"f1\\\",\\\"f16\\\",\\\"f3\\\"],\\\"says\\\":\\\"А {f1:помаранчеве худі} дає яскравий акцент поруч із хакі.\\\"}],\\\"advice\\\":[{\\\"about\\\":[\\\"f30\\\",\\\"f1\\\",\\\"f3\\\",\\\"f16\\\"],\\\"says\\\":\\\"Випусти каптур {f1:помаранчевого худі} поверх коміра {f3:парки кольору хакі}, щоб яскравий колір було видно біля обличчя.\\\"},{\\\"about\\\":[\\\"f31\\\",\\\"f3\\\",\\\"f11\\\",\\\"f14\\\"],\\\"says\\\":\\\"На майданчику застебни {f3:парку кольору хакі} до підборіддя, щоб закритися від вітру, а в крамницях розстебни, щоб було вільніше.\\\"}],\\\"wrong_photos\\\":[\\\"f23\\\"]}\"}],\"usage\":{\"input_tokens\":16588,\"output_tokens\":1300},\"stop_reason\":\"end_turn\"}",
+  "секунд": 11.571
+ }
+}
