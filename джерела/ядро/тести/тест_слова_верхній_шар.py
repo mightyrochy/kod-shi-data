@@ -329,6 +329,17 @@ class СловаВерхньогоШару(unittest.TestCase):
                    [(день, окремий, джинси), (день, костюмний, чиноси), (день, окремий, зі_шльовками),
                     (день, окремий, міська), (день, гумка), (день, курортна, джинси)], вид="ремонт")
 
+    def test_светр_і_піджак(self):
+        """K-MEN-41: грубий светр — замість піджака, тонкий гольф — замість сорочки з краваткою."""
+        піджак = _річ(відповіді=ЖАКЕТ)
+        for відповіді, слово in (({"kind": "sweater", "thickness": "thick"}, "a chunky sweater replaces it"),
+                                 ({"kind": "fine roll-neck", "thickness": "thin"}, "a fine roll-neck stands in for shirt and tie"),
+                                 ({"kind": "sweater", "thickness": "thin"}, None)):
+            with self.subTest(відповіді):
+                слова = {п["id"]: п["rule"] for п in слова_правил.для("складання", _його(_день("mild")),
+                                                                      (піджак, _річ("верх", відповіді=відповіді, ід="с")))}
+                self.assertEqual(слова.get("K-MEN-46"), слово and f"His blazer: {слово}.")
+
     def test_піджака_до_джинсів_не_радить_куди_джинсів_не_вдягають(self):
         речі = _річ(відповіді={**ЖАКЕТ, "material": "wool suiting; where outside"}), _річ("низ", відповіді={"kind": "jeans"})
         дні = [_його(_день("mild", **с)) for с in (

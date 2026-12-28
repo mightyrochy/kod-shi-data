@@ -292,15 +292,25 @@ def _буденний_низ_до_піджака(_д, речі):
 
 
 def _куртка_на_піджак(д, речі):
-    """K-MEN-20: у мороз куртку поверх костюма вдягають заради тепла."""
+    """K-MEN-20: у мороз куртку поверх костюма вдягають заради тепла. Просту куртку судить край: до стегон — коротка."""
     return (д.погода not in МОРОЗНІ_СМУГИ and bool(_піджаки(речі))
-            and any(р.слот == _ШАР and певно(р, "kind", *_КОРОТКІ_КУРТКИ) for р in речі))
+            and any(р.слот == _ШАР and (
+                певно(р, "kind", *_КОРОТКІ_КУРТКИ)
+                or певно(р, "kind", "jacket", *_КОРОТКІ_КУРТКИ) and запис(р)["hem"].до("widest hips") is True) for р in речі))
+
+
+def _светр_до_піджака(види, *товщина):
+    """K-MEN-41: чи є серед речей і піджак, і такий светр."""
+    return lambda _д, речі: bool(_піджаки(речі)) and any(
+        р.слот == "верх" and певно(р, "kind", *види) and (not товщина or певно(р, "thickness", *товщина)) for р in речі)
 
 
 _ПІДЖАК = ((усі(_костюмний_із_джинсами, не(_БЕЗ_ДЖИНСІВ)), "with jeans a textured tailored jacket, not a suit jacket"),
            (усі(_буденний_низ_до_піджака, не(назвала_стиль("streetwear", "sporty"))), "no elastic waist or cargo pockets"),
            (_літня_сорочка_під_піджаком, "under it a long-sleeved shirt, no camp collar"),
-           (_куртка_на_піджак, "over it a coat, no short jacket"))
+           (_куртка_на_піджак, "over it a coat, no short jacket"),
+           (_светр_до_піджака(("sweater",), "thick"), "a chunky sweater replaces it"),
+           (_светр_до_піджака(("fine roll-neck",)), "a fine roll-neck stands in for shirt and tie"))
 
 
 def _про_піджак(д, речі):
@@ -447,12 +457,10 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
     Слово("K-MEN-26", "His blazer: the button at the waist is fastened when he stands, the lowest one never, all undone when he "
           "sits.", _застібає_піджак, (ОПИС,), кому=ЧОЛОВІК),
     # Його репліки день ще не знає, коли складається запит розмови: чи порада до речі, вирішує модель.
-    Слово("K-MEN-01", "Buying his blazer: shoulders first, then collar, chest, length. A tailor changes sleeve, waist and hem a "
-          "little, never shoulders, blazer length or trouser rise. A first suit: plain navy "
-          "wool, single-breasted.", запити=(РОЗМОВА,), кому=ЧОЛОВІК),
-    Слово("K-MEN-28", "His blazer goes by chest, trousers by waist, so sizes may differ; S, R, L is height. A European size is half "
-          "his chest in cm, a British or US one all of it in inches: unclear, ask. Compare shop measurements with his own blazer "
-          "that fits.",
+    Слово("K-MEN-01", "Buying his blazer: shoulders first, then collar, chest, length. A tailor alters sleeve, waist, hem a "
+          "little, never shoulders, length, rise. First suit: plain navy wool, single-breasted.", запити=(РОЗМОВА,), кому=ЧОЛОВІК),
+    Слово("K-MEN-28", "His blazer goes by chest, trousers by waist; S, R, L is height. A European size is half "
+          "his chest in cm, a British or US one all of it in inches; if unclear, ask. Compare with his own blazer that fits.",
           запити=(РОЗМОВА,), кому=ЧОЛОВІК),
 )
 

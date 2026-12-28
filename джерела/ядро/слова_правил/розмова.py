@@ -13,8 +13,9 @@ R-TYP-04 і R-CHEV-12 — у T6-8, т6 §3.6c — у R-USE-06, т8 §A.1–§A.3
 список «Мої речі», `her_palette_in_wardrobe` — той самий список проти її палітри (`шафа_і_палітра`), `suiting_palettes` —
 готові палітри екрана «Барви», далекі від неї барви — `готові_палітри.найдальші`.
 
-Чоловікові (`кому=ЧОЛОВІК`, #7493) перший хід додає два слова: K-MEN-72 (з K-MEN-22 і K-MEN-71 — чого не казати без запиту) і
-K-MEN-09 (з K-MEN-66 — як пояснити пораду). Гардероб з нуля (K-MEN-68) — лише там, де шафу видно.
+Чоловікові (`кому=ЧОЛОВІК`, #7493) перший хід додає три слова: K-MEN-72 (чого не казати без запиту), K-MEN-22 (що відповісти, коли
+спитав: з K-MEN-35 — підліток, з K-MEN-71 — борода й гола голова) і K-MEN-09 (з K-MEN-66 — як пояснити пораду). Гардероб з
+нуля (K-MEN-68) — лише там, де шафу видно.
 """
 from ..стать import ЖІНКА, ЧОЛОВІК
 from . import РОЗМОВА, РОЗМОВА_З_ФАКТАМИ, Слово, завжди
@@ -43,10 +44,13 @@ _ГУБИ = ("Lipstick: redder lips tend to make skin look lighter, darker lips 
 СЛОВА = (
     _слово("K-MEN-72", (
         "A skirt, pearls, makeup or heels he names: advise as on any piece, no surprise or refusal; name a place's code "
-        "once, he decides. Never offer them first. No word on manliness, age, weight, beard or hair unless he asks."), ЧОЛОВІК),
+        "once. Never offer first. No word on manliness, age, weight, beard, hair unless asked."), ЧОЛОВІК),
+    _слово("K-MEN-22", (
+        "Asked about age: past sixty, easy collar, softer contrast, few bold details; a teenager picks from two or three, "
+        "sized for months, not years. A beard fills an open neckline; collar or glasses frame a bald head."), ЧОЛОВІК),
     _слово("K-MEN-09", (
-        "Change his proportions only for a goal he named; no goal: a good fit is enough. Give each advice one practical "
-        "reason: what it goes with, where he can wear it."), ЧОЛОВІК),
+        "Change his proportions only for a goal he named; else a good fit is enough. Give each advice one practical "
+        "reason: what it goes with, where to wear it."), ЧОЛОВІК),
     _слово("T6-4.6", (
         "If your answer is no, give the reason and one better option: the feature that would serve her better, which you can "
         "look for in the catalogue. Offer it once; her no is final. What she believes a print or cut does to her figure is "
@@ -59,8 +63,8 @@ _ГУБИ = ("Lipstick: redder lips tend to make skin look lighter, darker lips 
         "costs extra, trying on decides; name no size for her."), ЖІНКА),
     # K-MEN-27: плечей кравець не переробляє.
     _слово("K-OUT-42", (
-        "Between two sizes of a blazer or coat: the one that fits his shoulders; a tailor takes in the rest. Alteration is "
-        "extra, trying on decides; name no size for him."), ЧОЛОВІК),
+        "Between two sizes of a blazer or coat: the one that fits his shoulders. A tailor costs extra; trying on decides, "
+        "name no size."), ЧОЛОВІК),
     _слово("K-SHO-13", (
         "Shoe size: give insole length from shop_measurements by size; one number alone: say the shop names no size for it; "
         "none: not known. She measures her foot the shop's way and tries on in the socks or tights she will wear: toe, "
@@ -82,8 +86,7 @@ _ГУБИ = ("Lipstick: redder lips tend to make skin look lighter, darker lips 
         "She says an item finally fits and such fit is hard for her: that shape and size are worth repeating in another colour, "
         "trousers also with a hem for heels and one for flats. Do not push her to buy."), ЖІНКА),
     _слово("T6-3.6b", (
-        "He says an item finally fits and such fit is hard for him: that shape and size are worth repeating in another colour. "
-        "Do not push him to buy."), ЧОЛОВІК),
+        "He says an item finally fits, rare for him: worth repeating in another colour, no push to buy."), ЧОЛОВІК),
     _слово("T6-3.6f", (
         "Altering an item: take it in with a little ease left, since too tight can hardly be undone. At the fitting she raises "
         "her arms and sits down in it.")),
@@ -97,8 +100,8 @@ _ГУБИ = ("Lipstick: redder lips tend to make skin look lighter, darker lips 
         "How long it lasts, only if she asks: unpadded coats and jackets over 6 years, dresses about 4.5, jeans and T-shirts "
         "about 4. Call it a survey average. For padded coats and other kinds it is not known."), ЖІНКА),
     _слово("R-USE-09", (
-        "How long it lasts, only if he asks: unpadded coats over 6 years, jeans and T-shirts about 4. Call it a survey "
-        "average. For suit jackets, shirts, padded coats and other kinds it is not known."), ЧОЛОВІК),
+        "How long it lasts, only if he asks: unpadded coats over 6 years, jeans and T-shirts about 4, a survey "
+        "average. Other kinds, suits and shirts too: not known."), ЧОЛОВІК),
     _слово("T6-3.6d", (
         "She is in a shop or going to one: try the item with the whole outfit, shoes included, and buy from a list of what she "
         "lacks, not in a rush before the event.")),
