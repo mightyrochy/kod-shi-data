@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from ядро import інструменти_розмови, пошук_покупки as П, ситуація, умови_речі
+from ядро import договір_розмови, інструменти_розмови, пошук_покупки as П, ситуація, умови_речі
 from ядро.покупка import _частками
 from ядро.договір_розмови import ЗАПИС_ПОСИЛАННЯ, _частковий
 from ядро.питання_речі import РЕДАКЦІЯ, слова as слова_питання
@@ -37,7 +37,7 @@ class ПошукКольором(unittest.TestCase):
     def test_модель_має_лише_слова_запису(self):
         """Окремого переліку кольорів пошук не має: колір — слова того самого запису, і кожне читається з запису речі."""
         self.assertNotIn("colour", П.ПАРАМЕТРИ)
-        self.assertEqual(П.ПАРАМЕТРИ["colour_names"]["items"]["enum"], [*слова_питання("colours.plain name")])
+        self.assertEqual(договір_розмови.схема()["$defs"]["colour_name"]["enum"], [*слова_питання("colours.plain name")])
         слова = умови_речі.СЛОВНИК["colours.family"]
         self.assertEqual(len(слова), len(set(слова)))
         for слово in слова:

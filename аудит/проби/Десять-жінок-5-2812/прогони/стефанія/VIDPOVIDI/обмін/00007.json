@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"Her boyfriend is taking her to meet his parents. It is on Saturday. She wants nothing short. She wants no low neckline. She does not want to look as if she were going to a job interview. It is lunch at their home, his parents' place. They will get there by car. It is zero degrees outside. There is wet snow outside.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"зона\": [\"neckline\"], \"речі\": [{\"place\": [\"dress\", \"jumpsuit\", \"bottom\", \"set\"], \"hem\": [\"hip bones\", \"widest hips\", \"mid-thigh\", \"above knee\"]}]}, \"source\": \"her_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"everyday\", \"source\": \"derived\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"saturday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"sleet\", \"source\": \"her_words\"}, \"movement\": {\"value\": \"sit\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"daylight\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": {\"value\": true, \"source\": \"computed\", \"from\": [\"weather_band\", \"precipitation\"]}, \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"home\", \"outdoors\": false, \"part_of_day\": \"day\", \"source\": \"her_words\", \"occasion\": \"everyday\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"social\"}], \"place\": \"home\", \"unknown\": [\"role\", \"month\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-knit sweater, relaxed but neat fit with a high round neckline and long sleeves, hip length, dusty rose (#C08A86), merino wool and cashmere blend\\nMidi skirt, soft A-line with a comfortable waistband, mid-calf length, deep chocolate brown (#4E342E), wool-blend flannel\\nLong coat, straight relaxed cut with a tie belt and high collar, below-the-knee length, warm camel (#B08A62), water-repellent wool blend\\nTights, opaque, full length, deep chocolate brown (#4E342E), warm microfibre with wool\\nAnkle boots, round toe, low block heel and grippy lug sole, shaft covering the ankle, dark brown (#3E2A23), waterproof treated leather\\nScarf, long and soft, worn loosely around the neck outdoors, oatmeal (#D8CBB5), wool\\nGloves, simple and close-fitting, wrist length, dark brown (#3E2A23), lined leather\\nEarrings, small smooth hoops, gold (#C9A45C), gold-plated metal\\nShoulder bag, soft slouchy shape, medium size, cognac brown (#8A5232), leather\\n\\nThis look feels warm and put-together for meeting his parents, with soft textures and gentle colors that avoid any job-interview stiffness. The high neckline and mid-calf skirt respect your wishes and stay comfortable while you sit through lunch. The coat, warm tights and waterproof boots handle wet snow and salted pavements between the car and the door. If they ask guests to take shoes off indoors, the matching tights keep the outfit looking complete.\"}],\"usage\":{\"input_tokens\":2325,\"output_tokens\":549},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.902
+ }
+}

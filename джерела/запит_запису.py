@@ -8,7 +8,8 @@
 запиту — одній людині.
 
 Запис зберігають як `{"редакція", "рядки", "доповнення"}` — слова моделі дослівно; річ із нього складає
-`читання_запису.зі_збереженого`, а речі товару з кількома кольорами — `читання_товару.за_кольорами`.
+`читання_запису.зі_збереженого`, а речі товару з кількома кольорами — `читання_товару.за_кольорами`. Річ гардероба має ще
+`просить`: якого фото чи слова бракує моделі, її словами до людини; усе видно — поля нема.
 """
 import hashlib
 import json
@@ -28,8 +29,8 @@ from ядро.стать import ЖІНКА, ЧОЛОВІК
 _ПРАВИЛА = {стать: json.loads((Path(__file__).parent / "ядро/дані" / файл).read_text(encoding="utf-8"))
             for стать, файл in ФАЙЛИ_ПРАВИЛ.items()}
 # Чия річ і хто про неї питає — словами запиту.
-ЛЮДИНА = {ЖІНКА: {"person": "woman", "they": "she", "their": "her", "themself": "herself"},
-          ЧОЛОВІК: {"person": "man", "they": "he", "their": "his", "themself": "himself"}}
+ЛЮДИНА = {ЖІНКА: {"person": "woman", "they": "she", "their": "her", "them": "her", "themself": "herself"},
+          ЧОЛОВІК: {"person": "man", "they": "he", "their": "his", "them": "him", "themself": "himself"}}
 _РОЗДІЛИТИ = "\n\n"
 ЩЕ_РАЗ = ("You have already recorded these items. Look at the photos once more and write only what is missing: the line `=` with "
            "the number, then just these questions, each answered with the exact word from its list. No — \"none\", cannot be "
@@ -38,12 +39,35 @@ _РОЗДІЛИТИ = "\n\n"
            "word. A photo stands in the wrong place — write in full the `photos` lines of every colour where it should and "
            "should not be, and the line `other photos`. Do not repeat the rest.")
 
-_ЇЇ_РІЧ = ("This item is from the {person}'s own wardrobe: there are no shop's words, {they} named it {themself}. If {their} photos do not "
-           "show it, say so in the `photos show` line, then write what {their} words say about the item or directly imply.")
+_ЇЇ_РІЧ = (
+    "This item is from the {person}'s own wardrobe: there are no shop's words, {they} named it {themself}; what {they} says"
+    " about it is true. If {their} photos do not show it, say so in the `photos show` line, then write what {their} words "
+    "say about the item or directly imply.")
 _ЇЇ_РІЧ_БЕЗ_НАЗВИ = (
     "This item is from the {person}'s own wardrobe: there are no shop's words, and {they} gave it no name. It is the thing the "
     "photo was taken for. If {they} is wearing a whole outfit, it is the garment that takes up most of the photo; record only "
     "that one. If the photo shows no thing to wear, say so in the `photos show` line.")
+# Світло міняє колір, а складене, обрізане й розмите ховає річ: модель спершу каже, яке фото, тоді — яка річ.
+_ДОМАШНЄ_ФОТО = (
+    "The photos are taken by hand, not by a shop's photographer: light changes colours, and the way the item lies hides a "
+    "part of it. So right after `photos show`, before everything else, comes one more line, not about the item itself: "
+    "`photo:` and up to thirty words. The light: daylight, a warm lamp or a dim room, and what tells it — a wall, bed "
+    "linen, a label, white thread; everything in the photo yellowish or brownish means a lamp, even when nothing white is "
+    "there. How the item lies: whole, folded, turned under, cut off by the edge, covered, blurred, — and which part is not "
+    "seen. The lower edge may be a fold, not the hem: a dress folded in half looks like a blouse, trousers like a skirt.\n"
+    "Then answer by that line. The colour — the one the item has by a window in daylight: a lamp turns white into cream and"
+    " grey into beige or brown, a dim room makes every colour darker and duller; unsure — both neighbouring words in the "
+    "same `c` line. The part not seen — \"?\" to every question about it; the part seen fits two kinds — both.")
+# Просить модель раз, за першим фото: на друге відповідає вже записом.
+_ПРОХАННЯ = (
+    "The last line of the item, after `more`, is `ask:` — one short request to {them} in Ukrainian, addressing {them} as "
+    "«ти», without gendered forms for {them} or yourself: what to show in one more photo and how, or what to tell in a word. Ask when this photo "
+    "could make you dress {them} wrongly: \"?\" or two kinds because of how the item lies; a lamp or a dim room, and the item"
+    " is white, beige, grey, brown, blue or nearly black — such a colour is always in doubt then; several things in the "
+    "photo fit {their} words; the item is not there. The item laid flat is enough: do not ask {them} to put it on. "
+    "Otherwise `ask: none`: the back, the composition, the size, the hardware, the texture and a neighbouring shade are no "
+    "reason to trouble {them}.")
+_ПРО_ФОТО, _ПРОСИТЬ = "photo:", "ask:"
 _БЕЗ_ФОТО = "There are no photos. Write what the words say about the item or directly imply, and \"?\" for the other questions."
 
 
@@ -126,6 +150,8 @@ def _про_річ(річ, ще=""):
     """Слова про річ і її фото. Чого не сказано, того рядка нема."""
     чиї = ЛЮДИНА[річ.стать]
     рядки = [f"{річ.звати}. {річ.назва}".rstrip(), річ.її and (_ЇЇ_РІЧ if річ.назва else _ЇЇ_РІЧ_БЕЗ_НАЗВИ).format(**чиї),
+             річ.її and річ.кадри and _ДОМАШНЄ_ФОТО,
+             річ.її and len(річ.кадри) == 1 and not ще and _ПРОХАННЯ.format(**чиї),
              річ.кольори and f"Colours of the product: {json.dumps(річ.кольори, ensure_ascii=False)}",
              річ.слова and (f"{чиї['their'].capitalize()} words: " if річ.її else "The shop's words: ") + річ.слова,
              річ.параметри and f"Parameters: {json.dumps(річ.параметри, ensure_ascii=False)}", ще,
@@ -142,7 +168,17 @@ def запит(речі):
 def прийняти(відповідь, речі):
     """Відповідь моделі → {номер: запис для зберігання}; речі, про яку модель змовчала, тут нема."""
     рядки = розділити(відповідь)
-    return {р.номер: {"редакція": таблиця.для(р.стать).РЕДАКЦІЯ, "рядки": рядки[р.номер]} for р in речі if рядки.get(р.номер)}
+    return {р.номер: {"редакція": таблиця.для(р.стать).РЕДАКЦІЯ, **_без_слів_про_фото(рядки[р.номер])}
+            for р in речі if рядки.get(р.номер)}
+
+
+def _без_слів_про_фото(рядки):
+    """Рядки `photo:` і `ask:` — не про річ, тож у запис не йдуть. Прохання до людини лежить поруч, `просить`."""
+    усі = рядки.split("\n")
+    прохання = [р[len(_ПРОСИТЬ):].strip() for р in усі if р.startswith(_ПРОСИТЬ)]
+    чого = next((п for п in прохання if п and п.rstrip(".").lower() != "none"), "")
+    лишаються = "\n".join(р for р in усі if not р.startswith((_ПРО_ФОТО, _ПРОСИТЬ))).strip()
+    return {"рядки": лишаються, **({"просить": чого} if чого else {})}
 
 
 def бракує(річ, запис):
@@ -191,7 +227,8 @@ def повторний_запит(речі, записи):
 def доповнити(записи, відповідь):
     """Відповідь на повторний запит стає `доповнення` — поруч із рядками, а не замість них."""
     ще = розділити(відповідь)
-    return {номер: {**запис, "доповнення": ще[номер]} if ще.get(номер) else запис for номер, запис in записи.items()}
+    return {номер: {**запис, "доповнення": _без_слів_про_фото(ще[номер])["рядки"]} if ще.get(номер) else запис
+            for номер, запис in записи.items()}
 
 
 def записати(речі, спитати):

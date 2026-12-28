@@ -153,14 +153,21 @@ def _сорочка(запис):
     return запис["kind"].є("shirt") is True and запис["collar.type"].є("shirt") is True
 
 
+def _класична_сорочка(запис):
+    """Сорочка з коміром чи стійкою; вишиванку її крій дозволяє носити й навипуск (K-MEN-29)."""
+    return (запис["kind"].є("shirt") is True and запис["collar.type"].є("shirt", "stand") is True
+            and not any(р["what"].є("folk ornament") for р in запис.рисунки))
+
+
 def _навипуск_чи_заправити(д, речі):
     """K-MEN-29: ткана сорочка й низ, у який її заправляють; під піджаком довжини поли не питають."""
-    return _є(("верх",), _сорочка)(д, речі) and є(("низ", "комплект"))(д, речі)
+    return _є(("верх",), _класична_сорочка)(д, речі) and є(("низ", "комплект"))(д, речі)
 
 
 def _заправити(_д, речі):
     return ("Under a blazer his shirt is always tucked in." if _піджаки(речі) else
-            "His shirt hangs out only with an even hem that ends at mid-seat; a longer one or one with deep curved tails is tucked in.")
+            "His shirt hangs out when its record says \"to wear out\" and it ends at mid-seat; one \"to tuck in\", longer or with "
+            "deep tails is tucked in.")
 
 
 def _штанина_гармошкою(запис):
@@ -272,8 +279,8 @@ def _розстебнутий_комір(_д, речі):
           "jeans a wider matte one. With a waistcoat, braces or an untucked shirt leave it off.",
           є("пояс"), (РЕМОНТ,), кому=ЧОЛОВІК),
     Слово("K-MEN-34",
-          "Asked about his build: tall and slim, layers and thick cloth, not a bigger size; athletic, fit the widest place, take in "
-          "the waist; narrow shoulders, light padding; short neck, a low collar.",
+          "Asked about his build: tall and slim, layers, thick cloth, not a bigger size; athletic, fit the widest place, take in "
+          "the waist; narrow shoulders, light padding; short neck, low collar.",
           запити=(РОЗМОВА,), кому=ЧОЛОВІК),
 )
 
