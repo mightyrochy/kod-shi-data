@@ -849,6 +849,15 @@ class ПомилкиЧитача(unittest.TestCase):
         self.assertEqual((ф["розміри"], ф["розміри_в_наявності"]), (["42", "44"], ["42"]))
         self.assertEqual(ф["розміри_під_замовлення"], "44: 2–14 днів")
 
+    def test_довжина_приміткою_на_розмірі(self):
+        """Крамниця (clubshoes) пише довжину поруч із розміром; пари нижче на сторінці — інші."""
+        def вибір(*пари):
+            return '<div class="product-size-wrapper">%s</div>' % "".join(
+                f'<div class="product-size-btn"><span>{р} <small>({д}см)</small></span></div>' for р, д in пари)
+        ф = факти("<div>Розмір</div>" + вибір(("42", "28"), ("46", "30.5")) + вибір(("46", "31")))
+        self.assertEqual((ф["розміри"], ф["таблиця_мірок"]), (["42", "46"], "42 | 46 ; 28 см | 30.5 см"))
+        self.assertIsNone(факти('<div>Розмір</div><div class="s"><button>42 <small>(2 шт)</small></button></div>')["таблиця_мірок"])
+
     def test_розпродана_річ_з_живою_кнопкою(self):
         """Сторінка legendaclass не каже, що краватки нема: каже лише склад Woo, тож питаємо його за № товару."""
         сторінка = ('<body class="single single-product postid-39719"><div class="p"><h1>Краватка</h1>'
