@@ -215,6 +215,36 @@
     <div class="ініціали" id="ог-ініціали">·</div>
     <div><h1 id="ог-імʼя">Твій профіль.</h1><p class="статус" id="пф-стан"></p></div>
   </div>
+  <section class="профіль-уподобання" aria-labelledby="пр-уподобання-назва">
+    <h2 id="пр-уподобання-назва" tabindex="-1">Твої уподобання</h2>
+    <div id="пр-уподобання-огляд">
+      <p class="підказка" id="пр-уподобання-порожньо">Що ти любиш, а що не носиш? Збережені записи діють і в нових розмовах.</p>
+      <ul id="пр-уподобання-список" hidden></ul>
+      <div class="ряд">
+        <button type="button" class="мал studio-primary" id="пр-розкажи">Розкажи про себе</button>
+        <button type="button" class="текст" id="пр-уподобання-правити" hidden>Змінити записи</button>
+      </div>
+    </div>
+    <div id="пр-уподобання-ввід" hidden>
+      <label class="поле" for="пр-розповідь"><span>Напиши або скажи голосом</span></label>
+      <textarea class="коробка" id="пр-розповідь" rows="3" placeholder="Люблю лляні сорочки. Не ношу тісного взуття."></textarea>
+      <p class="підказка" id="пр-розповідь-голос-стан" aria-live="polite"></p>
+      <div class="ряд">
+        <button type="button" class="мікрофон" id="пр-розповідь-голос" aria-pressed="false" aria-label="Сказати голосом"><svg class="і" aria-hidden="true"><use href="#і-мікрофон"/></svg></button>
+        <button type="button" class="мал studio-primary" id="пр-розібрати" disabled>Підготувати записи</button>
+      </div>
+    </div>
+    <div id="пр-уподобання-правка" hidden>
+      <p class="підказка" id="пр-уподобання-перевірка" tabindex="-1">Перевір записи. Можеш змінити будь-який рядок, видалити його або додати свій.</p>
+      <div id="пр-уподобання-рядки"></div>
+      <div class="ряд">
+        <button type="button" class="тихо" id="пр-уподобання-додати">Додати рядок</button>
+        <button type="button" class="мал studio-primary" id="пр-уподобання-зберегти">Зберегти записи</button>
+      </div>
+    </div>
+    <button type="button" class="текст" id="пр-уподобання-скасувати" hidden>Скасувати</button>
+    <p class="підказка" id="пр-уподобання-стан" role="status"></p>
+  </section>
   <div class="мітка">Про тебе</div>
   <div class="список">
     <button type="button" class="рядок" id="ог-стать-рядок" data-аркуш="стать-блок" data-назва="Для кого образи" hidden><span class="н"><b>Для кого образи</b><small>розміри, речі й поради</small></span><span class="прев" id="ог-стать"></span></button>
@@ -225,7 +255,7 @@
   </div>
   <div class="мітка">Фігура</div>
   <div class="список">
-    <button type="button" class="рядок" data-аркуш="мір-блок" data-назва="Обхвати і зріст"><span class="н"><b>Обхвати</b><small>плечі · груди · талія · стегна · зріст</small></span><span class="прев число" id="ог-мірки"></span></button>
+    <button type="button" class="рядок" data-аркуш="мір-блок" data-назва="Обхвати і зріст"><span class="н"><b>Мірки й розмір</b><small>плечі · груди · талія · стегна</small></span><span class="прев" id="ог-мірки"></span></button>
     <button type="button" class="рядок" data-аркуш="мр-розширені" data-назва="Розширені виміри"><span class="н"><b>Розширені виміри</b><small>для взуття, капелюхів, посадки на нозі</small></span><span class="прев" id="ог-розширені"></span></button>
   </div>
   <div class="мітка">Налаштування</div>
