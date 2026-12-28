@@ -45,7 +45,7 @@
     saidNow(p,said);
   }
   // Порівняння й образи, збережені з кодом місця замість слова, читаються тією самою таблицею показу.
-  const kindWord=p=>{const w=СЛОТ_НАЗВ_П[p.slotLabel]||p.slotLabel||'';return w.charAt(0).toUpperCase()+w.slice(1);};
+  const kindWord=p=>{const w=назваСлотаП(p.slotLabel)||p.slotLabel||'';return w.charAt(0).toUpperCase()+w.slice(1);};
   const makeId=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
   const safeLink=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch{return '';}};
   const imageUrl=s=>typeof s==='string'&&s.startsWith('data:image/jpeg;base64,')?s:safeLink(s);
