@@ -493,6 +493,8 @@ class Осі(TestCase):
         штани = "place bottom | kind trousers | hem foot | warms slightly / moderately"
         пальто = "place outer layer | kind coat | hem knee | closure front single-breasted | warms well"
         сорочка = "place top | kind shirt | sleeve wrist | warms slightly | neckline shape shirt collar"
+        жакет = "place outer layer | kind blazer | hem widest hips | closure front single-breasted | warms slightly / moderately"
+        лофери = "place shoes | kind loafers | shoe top ends at foot | toes closed | warms moderately"
         тепла_пора, демісезон = ("spring_autumn", "summer"), ("spring_autumn",)
         пара, верхня, не_на_пору = "pair_sold_for_warmer_season", "outerwear_sold_for_warmer_season", "season_off_temperature"
         for рядки, смуга, сезон, чекаємо in (
@@ -502,7 +504,9 @@ class Осі(TestCase):
                 (штани, "frost", тепла_пора, ((ТАК, None), не_на_пору)), (штани, "cold", демісезон, ((ТАК, None), None)),
                 (пальто, "frost", демісезон, ((ТАК, верхня), не_на_пору)), (пальто, "frost", ("all_season",), ((ТАК, None), None)),
                 # сорочку демісезонною носять і в мороз — під светром; лише літню — ні
-                (сорочка, "frost", демісезон, ((ТАК, None), None)), (сорочка, "frost", ("summer",), ((ТАК, None), не_на_пору))):
+                (сорочка, "frost", демісезон, ((ТАК, None), None)), (сорочка, "frost", ("summer",), ((ТАК, None), не_на_пору)),
+                # жакет — під пальтом; під лофери товстої шкарпетки не вдягти, тож поради нема
+                (жакет, "cold", тепла_пора, ((ТАК, None), None)), (лофери, "cold", тепла_пора, ((ТАК, None), не_на_пору))):
             with self.subTest(рядки=рядки[:40], смуга=смуга, сезон=сезон):
                 self.assertEqual(self._погода(рядки, смуга, сезон=сезон), чекаємо)
         self.assertEqual(self._погода(пальто, "frost", сезон=демісезон, наповнювач="down"), ((ТАК, None), None))   # пуховик теплий і демісезонний

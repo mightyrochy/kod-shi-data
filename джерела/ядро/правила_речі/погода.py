@@ -74,6 +74,8 @@ from .основа import МОВЧИТЬ, НЕ, ТАК, замшева, запи
          "ruined_when_wet": "keep_dry_and_dry_at_once", "not_protected_from_wet": "keep_dry_and_dry_at_once"}
 # Взуття, відкрите за самим видом: прохання про вид і є проханням про відкриту пару.
 _БЕЗ_ЗАДНИКА = ("mules", "clogs", "slides")
+# Під ці види товстої шкарпетки не вдягти, тож і не радимо.
+_БЕЗ_ШКАРПЕТКИ = ("pumps", "ballet flats", "loafers", "moccasins", "espadrilles")
 _БОСОНІЖКИ = ("heeled sandals", "flat sandals")
 _ПРОСИЛА_ВІДКРИТУ = (("shoe.toes", "open"), ("shoe.heel back", "open"),
                      *(("kind", вид) for вид in (*_БОСОНІЖКИ, *_БЕЗ_ЗАДНИКА)))
@@ -241,7 +243,7 @@ def _сезон_і_будова_чоловіка(річ, д):
         return (НЕ, "shoes_not_warm") if д.погода == "deep_frost" else (ТАК, "mesh_pair_in_frost")
     if (стан, причина) == (ТАК, None) and д.є_вулиця and придатність.не_на_пору(річ, д.погода):
         # Під низ термобілизну радить сам образ (K-WEA-07).
-        if річ.слот == "взуття":
+        if річ.слот == "взуття" and запис(річ)["kind"].є(*_БЕЗ_ШКАРПЕТКИ) is False:
             return ТАК, "pair_sold_for_warmer_season"
         if річ.слот == "верхній_шар":
             return ТАК, "outerwear_sold_for_warmer_season"
