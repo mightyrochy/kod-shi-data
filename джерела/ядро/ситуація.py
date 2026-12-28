@@ -314,6 +314,9 @@ class _Записи:
                                                                          "app_action.tool.args.goes_with_item")}
             if not {"goes_with", "goes_with_photos", "goes_with_item", "like", *ПАРАМЕТРИ} & set(аргументи):
                 raise Хибне("app_action.tool.args.record", "required: what she looks for")
+            for і, шукане in enumerate(аргументи.get("also") or ()):
+                if not any(шукане.values()):
+                    raise Хибне(f"app_action.tool.args.also[{і}].record", "required: what else she looks for")
         if ім == "mark_her_thing":
             аргументи = _виправлення(аргументи, "app_action.tool.args")
         return {"name": ім, "args": аргументи}

@@ -11,7 +11,7 @@ from typing import NamedTuple
 
 from . import вирок_розміру, питання_речі, примірка, пул, розміри, рядок_запису, умови_речі
 from .вимоги import місця
-from .договір_розмови import ЗАПИС_ПОСИЛАННЯ, РОЗМІРИ_ПОСИЛАННЯ
+from .договір_розмови import ЗАПИС_ПОСИЛАННЯ, НАЗВИ_КОЛЬОРУ_ПОСИЛАННЯ as _НАЗВИ, РОЗМІРИ_ПОСИЛАННЯ
 from .поняття import НЕВІДОМО
 from .річ_таблиці import ІНШЕ, КОМПЛЕКТ, СПИСКИ
 from .стать import ЖІНКА
@@ -33,14 +33,15 @@ _ПРО_ЦЕ = ("kind", "place")
 РОЗМІР = "size"
 # Мамі чи подрузі: її власні розмір і мірки цього пошуку не стосуються (`покупка.для_кого`).
 НЕ_ЇЙ = "for_someone_else"
+# «Знайди сукню і сумочку до неї» — одне прохання про кілька речей: перша стоїть у самому пошуку, кожна інша — тут.
+ЩЕ = "also"
 # Чия річ — слово крамниці (`<vendor>`) чи сама крамниця: запис за фото цього не знає.
 ЧИЄ = "made_by"
 # Сусіднє, яке ще звуть її словом (кремове для «бежевого»), іде після названого, а не впереміш із ним.
 КРАЙ, НАЗВИ_КРАЮ = "edge", "edge_colour_names"
-_НАЗВИ = {"type": "array", "minItems": 1, "items": {"type": "string", "enum": [*питання_речі.слова(_НАЗВА)]}}
 ПАРАМЕТРИ = {
     "record": {**ЗАПИС_ПОСИЛАННЯ,
-               "description": "the item she looks for: вид or місце when she names one, and every quality she names that has a key"},
+               "description": "the item she looks for: its kind or place only when she names one, and every quality she names that has a key"},
     НАЗВИ_КОЛЬОРУ: {**_НАЗВИ,
                     "description": "the colour she looks for: every name in the list of a shade that is exactly what her word "
                                    "names, not only its translation; record then has no colours.family and no "
