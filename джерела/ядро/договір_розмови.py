@@ -155,8 +155,8 @@ def _відмови():
 # #5651): її слів про подію нема, тож запис називає картку (`from_card`) замість номерів слів; що подію справді обрала
 # її рука, звіряє `ситуація._Записи`.
 _З_КАРТКИ = {"type": "boolean", "const": True,
-            "description": "true when you understood it from the occasion she chose on the card (situation_so_far, "
-                           "source hand), not from her words; then no words and no derived (it is derived by construction)"}
+            "description": "true: from the occasion she chose on the card (situation_so_far, source hand); then no words "
+                           "and no derived"}
 
 
 def _факт(опис):
@@ -184,7 +184,7 @@ _ПОЛЯ = {
     "stages": _список(_обʼєкт({"place": _перелік(ДАНІ["етап"]["place"]), "outdoors": _БУЛЕВЕ,
                                "part_of_day": _перелік(ДАНІ["етап"]["part_of_day"]),
                                "sun": _перелік(ДАНІ["етап"]["sun"]),
-                               "occasion": _значення_факту(ДАНІ["факти"]["occasion"]),
+                               "occasion": _перелік(ДАНІ["факти"]["occasion"]["значення"]),
                                "formality": _перелік(ЩАБЛІ), "formality_branch": _перелік(ГІЛКИ), "formality_derived": _БУЛЕВЕ,
                                "restated": _список(_перелік(ПОЛЯ_ЕТАПУ_РУКОЮ)),
                                "words": _СЛОВА},
