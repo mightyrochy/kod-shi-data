@@ -2400,8 +2400,8 @@ def запит_розмови(ситуація, репліки, *, модель=
         правила = [*(задача["rules"][номер] for номер in задача["search_keep"]), *задача["search_rules"]]
     elif результат is None:
         роль = задача["role"]
-        правила = [*задача["rules"], "Use the code for the stated Celsius band and give the numbers of her words that "
-                   "state it: " + МЕЖІ_СМУГ_ДЛЯ_МОДЕЛІ]
+        правила = [*задача["rules"], "weather_band is the band of the Celsius she states; degrees, that number, "
+                   "is absent for a range: " + МЕЖІ_СМУГ_ДЛЯ_МОДЕЛІ]
     else:
         # друга відповідь ходу — звичайний текст їй, без договору й без JSON: правила стилю тексту ті самі, що в першої
         роль = задача["second_role"]
