@@ -306,6 +306,21 @@ class ПоясЩоТягнеться(unittest.TestCase):
                 self.assertIs(вирок_розміру.підходить(запис, людина(обхвати={"талія": талія, "стегна": 96})).збіг, збіг)
 
 
+class ПрямийВерх(unittest.TestCase):
+    """Прямий светр у талії такий самий широкий, як у грудях: рядок талії розміру не збільшує. Приталений і піджак — як за таблицею."""
+
+    def test_живіт_не_робить_прямий_верх_більшим(self):
+        рядки = [[н, "size", зона, від + 5 * н, від + 5 * н + 4, мітка] for н, мітка in enumerate(("L", "XL", "XXL"))
+                 for зона, від in (("bust", 102), ("waist", 88))]
+        мірки = {"груди": 104, "талія": 98}
+        for вид, збіг, інший in (("place top | kind sweater\nfit top straight; waist straight", ТАК, None),
+                                 ("place top | kind shirt\nfit top fitted; waist fitted", ТАК, {"": "XXL"}),
+                                 ("place outer layer | kind suit jacket\nfit top straight; waist straight", ТАК, {"": "XXL"})):
+            with self.subTest(вид=вид):
+                вирок = вирок_розміру.підходить(річ(вид, розміри=["L", "XL", "XXL"], обхвати=рядки), людина(ЧОЛОВІК, мірки, [{"in": "ua", "is": 52}]))
+                self.assertEqual((вирок.збіг, вирок.слово.get("take")), (збіг, інший))
+
+
 class РядкиРозпроданих(unittest.TestCase):
     """Таблиця крамниці каже й про розміри, яких зараз нема: інакше вирок не знає, що розпроданий — саме її."""
 
