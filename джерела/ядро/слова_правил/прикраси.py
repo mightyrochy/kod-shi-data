@@ -83,8 +83,9 @@ def _його_аксесуар(д, речі):
     річ є. Міру прикрас каже K-MEN-19, сережки — лише його слово (K-MEN-72)."""
     є_місце = {р.слот for р in речі}.__contains__
     холод = погода(*ТЕПЛО_СМУГИ)(д, ())
+    джинси = any(р.слот == "низ" and певно(р, "kind", "jeans") for р in речі)
     return " ".join(частина for частина, чи in (
-        ("Belt in his shoes' colour family.", є_місце("пояс")),
+        (f"Belt in his shoes' colour family{', any with jeans' if джинси else ''}.", є_місце("пояс")),
         ("Thin dark hat with a wool coat, thick with a puffer.", холод and є_місце("головний_убір")),
         ("Gloves brown, black with black shoes.", холод and є_місце("рукавички")),
         ("A scarf may be the one colour when the rest is quiet.", холод and є_місце("шарф") and not жалоба(д, ())),
