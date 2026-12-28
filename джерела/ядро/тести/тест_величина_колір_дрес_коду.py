@@ -57,6 +57,15 @@ class КолірДресКоду(TestCase):
             with self.subTest(джерело=джерело):
                 self.assertIs(збіг_прохання(_річ("s", *У_КРАПКУ), {"source": джерело, "her_wish": умови}), збіг)
 
+    def test_місце_просить_два_кольори_разом(self):
+        """«Чорно-білий верх»: обидва є, а третій помітний — уже не він."""
+        умови = {"place": ("top",), "colours.family": ("black",), "colours.second": ("white",)}
+        чорні = "c pattern, noticeable, black, black, very dark, , neutral: black dots"
+        червоний = "c collar, noticeable, red, red, medium, clear, warm: red collar"
+        for барви, збіг in (((*БІЛА, чорні), Збіг.ТАК), (БІЛА, Збіг.НІ), ((*БІЛА, чорні, червоний), Збіг.НІ)):
+            with self.subTest(барви=барви):
+                self.assertIs(умови_речі.усіма_барвами(_річ("s", *барви).запис, умови), збіг)
+
     def test_річ_без_запису(self):
         from ядро.придатність import збіг_прохання
         гола = річ.читати({"id": "g", "слот": "верх"})
