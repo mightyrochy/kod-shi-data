@@ -680,7 +680,7 @@
   }
   function shelf(items,d,source,record){return '<div class="pair-piece-shelf" aria-label="Речі образу">'+items.map((p,i)=>'<button type="button" data-ux="rack-item" data-value="'+e(pieceValue(d,source,record,i))+'" aria-label="'+e(p.name)+'">'+photo(p)+'</button>').join('')+'</div>';}
   function reverse(record,d){
-    return M.seal(record.things.map(t=>t.color),record.worn,76)+'<p><strong>'+e(record.name)+'</strong></p><small>'+e([record.occasion,record.date?new Intl.DateTimeFormat('uk-UA',{day:'numeric',month:'long',year:'numeric'}).format(record.date):''].filter(Boolean).join(' · '))+'</small><p>До придбання: '+e(receipt(record.things,d))+'</p>'+(record.worn?'<strong>Вдягала</strong>':'');
+    return M.seal(record.things.map(t=>t.color),record.worn,76)+'<p><strong>'+e(record.name)+'</strong></p><small>'+e([record.occasion,record.date?new Intl.DateTimeFormat('uk-UA',{day:'numeric',month:'long',year:'numeric'}).format(record.date):''].filter(Boolean).join(' · '))+'</small><p>До придбання: '+e(receipt(record.things,d))+'</p>'+(record.worn?'<strong>'+заСтаттюП('Вдягала')+'</strong>':'');
   }
   async function chosen(side,ctx=scope()){
     if(![0,1].includes(side))return;
@@ -841,7 +841,7 @@
     const v=d.saved.find(r=>r.id===id);if(!v)return;selectedRecord=id;picker='';
     const first=v.things.find(t=>imageUrl(t.image))||v.things[0];
     R.showExtra('saved',v.name,R.pair.relation('<div class="pair-eyebrow">Образ</div>'+(first?photo(first):''),'','<div class="pair-eyebrow">Про образ</div>'+reverse(v,d),'pair-record')+
-      shelf(v.things,d,'saved',id)+details(v.things,d,null)+toolsLine([b('rack-worn',v.worn?'Зняти позначку «Вдягала»':'Позначити «Вдягала»','так',v.id),b('rack-edit-saved','Редагувати','',v.id)]),b('library','Мої образи','назад'),['Спитати про збережений образ','Що можна змінити в образі «'+v.name+'» з речами '+v.things.map(p=>'«'+p.name+'»').join(', ')+'?']);
+      shelf(v.things,d,'saved',id)+details(v.things,d,null)+toolsLine([b('rack-worn',заСтаттюП(v.worn?'Зняти позначку «Вдягала»':'Позначити «Вдягала»'),'так',v.id),b('rack-edit-saved','Редагувати','',v.id)]),b('library','Мої образи','назад'),['Спитати про збережений образ','Що можна змінити в образі «'+v.name+'» з речами '+v.things.map(p=>'«'+p.name+'»').join(', ')+'?']);
   }
   const registrations={
     'rack-found':()=>showFound(),catalog:()=>searchPage(),anchor:()=>closet('anchor'),buy:()=>buy(),closet:()=>closet(),compose:()=>compose(),

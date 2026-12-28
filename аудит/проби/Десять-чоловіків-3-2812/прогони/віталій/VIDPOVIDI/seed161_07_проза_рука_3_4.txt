@@ -1,0 +1,25 @@
+── ПРОМПТ (2731 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for his case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words", "\"goal_zones\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"his_day_in_words": "It is on Monday. He is submitting a report. He has a meeting with partners at his company's office. He does not need a suit. People at his workplace do not dress that way. He is 34. He takes shirts by a 39 collar and jeans in W31 L34. His shoe size is 42. He is there from ten to six. It is cool in the office because of the air conditioner. He travels by minibus and walks a little. It is minus two outside. It is icy underfoot.", "goal": "not_said", "goal_priorities": "not_said", "goal_zones": "not_said", "intent": [], "wishes": "not_said", "refusals": {"value": {"речі": [{"kind": ["suit", "dinner suit"]}]}, "source": "his_words"}, "jewelry": "not_said", "makeup": "not_said", "palette_scheme": "not_said", "named_items": [], "day": {"occasion": {"value": "work", "source": "his_words"}, "role": {"value": "worker", "source": "derived"}, "month": "unknown", "weekday": {"value": "monday", "source": "his_words"}, "weather_band": {"value": "frost", "source": "his_words"}, "wind_band": "unknown", "precipitation": "unknown", "movement": {"value": "walk", "source": "derived"}, "walk_min": "unknown", "surface": {"value": "ice", "source": "his_words"}, "duration_hours": {"value": 8, "source": "derived"}, "season": {"value": "winter", "source": "date"}, "light": {"value": "daylight", "source": "computed", "from": ["stages.part_of_day"]}, "salt": "unknown", "dress_code": "unknown", "weather_band_range": "-8 to below 2 C", "stages": [{"place": "office", "outdoors": false, "part_of_day": "day", "source": "his_words", "occasion": "work", "stage": 0, "formality_range": "neat", "formality_branch": "business"}], "place": "office", "unknown": ["month", "wind_band", "precipitation", "walk_min", "salt", "dress_code"]}}}
+
+── ВІДПОВІДЬ (1477 симв., 8.2 с, HTTP 200) ──
+Shirt: regular-slim button-down collar, long sleeves, hip length to wear tucked in, light blue (#BFD3E6), cotton Oxford
+
+Sweater: fine-gauge crew neck, regular fit, ending just below the belt, deep navy (#1F2A44), merino wool
+
+Jeans: straight cut, mid-rise, full length with no stacking, plain dark indigo (#222B3D) with no fading or rips, heavyweight cotton denim
+
+Coat: straight single-breasted padded coat with a high collar, mid-thigh length, charcoal (#36393F), water-repellent wool blend with insulated lining
+
+Boots: plain round-toe lace-up ankle boots with a deep-tread winter rubber sole, dark brown (#4A3428), water-resistant leather
+
+Belt: medium width with a simple brushed-metal buckle, dark brown (#4A3428), leather
+
+Socks: mid-calf, fine rib, navy (#1F2A44), merino wool blend
+
+Scarf: medium-width, long enough for one loop, camel (#B08D62), wool
+
+Gloves: close-fitting, wrist length with a textured grip palm, dark brown (#4A3428), leather with warm lining
+
+Hat: ribbed beanie with a turned-up cuff, charcoal (#36393F), merino wool
+
+The collared shirt under a fine navy sweater looks prepared for your report and the partner meeting while staying relaxed enough for your office. Dark, clean jeans keep it natural among colleagues, and the merino layer keeps you comfortable in the air conditioning from ten to six. The insulated coat and warm accessories cover the frosty trip and can all come off indoors, while the deep tread gives you better grip on the ice.

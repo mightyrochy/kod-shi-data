@@ -2942,6 +2942,10 @@ def _опис_keep_by():
                                            "the hem under it; hem_on_goal_zones — the zones she wants less attention "
                                            "on where the layer's hem falls; the length was chosen for warmth all the "
                                            "same)",
+    "ears_open_in_frost": "nothing in the outfit covers the ears in frost: a warm hat over the ears, any plain one, goes "
+                          "on for the way outside. The outfit needs no change and no hat of its own (values: "
+                          "weather_band — the day's weather band code; cold_hat — the headwear here leaves the ears "
+                          "cold; hood — the outer layer has one; hat_off — where the hat comes off)",
     "trousers_only_layer_on_legs_in_frost": "the trousers are the only layer on her legs in frost and their record does "
                                             "not prove them warm: warm tights or thermal leggings fit under them, the "
                                             "more so on a long walk. This does not prove that her legs will be cold "

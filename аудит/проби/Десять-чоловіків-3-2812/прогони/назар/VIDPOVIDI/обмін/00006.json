@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about him from his photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"his_day_in_words\": \"He has a company party. It is before the New Year. The party is at a restaurant. The invitation sets a cocktail dress code. Sportswear is not allowed. He is 30 years old. He is 167 cm tall. He wears clothes size 44. He wears shoe size 40. The party is at seven in the evening. He goes there and back by taxi. It is minus five outside. There will be contests. There will be dancing.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"речі\": [{\"style\": [\"sporty\"]}]}, \"source\": \"his_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"celebration\", \"source\": \"his_words\"}, \"role\": \"unknown\", \"month\": {\"value\": \"december\", \"source\": \"derived\"}, \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": {\"value\": \"smart\", \"source\": \"his_words\"}, \"movement\": {\"value\": \"dance\", \"source\": \"his_words\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"computed\", \"from\": [\"month\"]}, \"formality_range\": {\"value\": \"smart\", \"source\": \"computed\", \"from\": [\"formality\", \"dress_code\"]}, \"light\": {\"value\": \"evening\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": {\"value\": \"cocktail\", \"source\": \"his_words\"}, \"weather_band_range\": \"-8 to below 2 C\", \"formality_branch\": {\"value\": \"social\", \"source\": \"his_words\"}, \"stages\": [{\"place\": \"restaurant_upscale\", \"outdoors\": false, \"part_of_day\": \"evening\", \"source\": \"his_words\", \"occasion\": \"celebration\"}], \"place\": \"restaurant_upscale\", \"unknown\": [\"role\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\"]}}, \"person\": {\"skin_hex\": \"#9d7e5c\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#472911\", \"height_cm\": 167, \"girths_cm\": {\"shoulders\": 108, \"bust\": 88, \"waist\": 76, \"hips\": 90}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Dress, deep emerald satin-back crepe shirt, slim cut with a soft spread collar, hip length, worn tucked in, color #1F4D3F, matte side of a viscose-blend crepe\\nBlazer, single-breasted with slim peak lapels, one button, shaped at the waist, ending at mid-seat, color midnight navy #1B2340, wool with a touch of stretch\\nTrousers, slim tapered with a mid-high rise and a sharp crease, full length with a slight break, color midnight navy #1B2340, matching stretch wool\\nOvercoat for the taxi, single-breasted with a notch collar, knee-length, color charcoal #36373B, wool-cashmere blend\\nShoes, plain-toe lace-up derbies with a thin leather sole and rubber half-sole for grip, ankle height, color black #141414, polished calf leather\\nSocks, fine-ribbed, mid-calf, color midnight navy #1B2340, merino wool\\nBelt, narrow with a slim rectangular buckle, waist length, color black #141414, smooth leather\\nPocket square, flat fold, small square, color champagne #D8C3A0, silk\\nScarf, long and straight, worn loose under the coat, color deep burgundy #5A1F2B, fine wool\\nWatch, slim round case with a plain dial, wrist-hugging, color silver #C0C2C4 with a black #141414 strap, steel and leather\\n\\nThe midnight navy suit with a deep emerald shirt reads festive and cocktail-ready without a tie, and both rich shades sit beautifully against your warm skin and dark hair. The matching jacket and trousers make one clean, unbroken line, while the stretch in the wool lets you move freely in contests and on the dance floor. The coat and scarf handle the frost between taxi and door, then come off so you stay comfortable inside the restaurant.\"}],\"usage\":{\"input_tokens\":2492,\"output_tokens\":621},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.575
+ }
+}

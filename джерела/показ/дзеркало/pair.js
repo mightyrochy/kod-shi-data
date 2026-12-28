@@ -84,7 +84,7 @@ window.createMirrorPair = function(R) {
   }
   function occasionLabel(){
     const value=полеВипадкуП('сц-нагода');
-    return ДОВІДНИК.нагоди.find(x=>x.ключ===value)?.підпис||'';
+    return знайти(ДОВІДНИК.нагоди,value)?.підпис||'';
   }
   function understood(){
     const utterances=ЧАТ_П.filter(n=>n.хто==='людина'&&n.текст&&(n.тема==='сценарій'||!n.тема));
@@ -283,7 +283,7 @@ window.createMirrorPair = function(R) {
     // Плитка, якої вона торкнулась, сама каже, що робота йде, а потім — чим скінчилась.
     const work=p=>testing?null:станРечіЗаміниП(i,p.id);
     const price=p=>!її(p)&&typeof p.ціна==='number'?money(p.ціна):'';
-    const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'"'+(work(p)?.іде?' data-іде':'')+' aria-label="'+e((p.назва||'Річ')+(її(p)?', твоя річ':price(p)&&', '+price(p))+(купівельна(p)&&немаЗаразП(річОбразуП(p))?', '+НЕМА_ЗАРАЗ_П:'')+(work(p)?', '+work(p).слова:''))+'">'+(безФото(p)?'':'<div>'+pieceImage(j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span>'+(її(p)?'<small>твоя річ</small>':price(p)?'<small>'+e(price(p))+'</small>':'')+(купівельна(p)?написНемаЗаразП(річОбразуП(p)):'')+(work(p)?'<small class="pair-work" role="status">'+e(work(p).слова)+'</small>':'')+(безФото(p)?деталіРечі(p,'span','підказка'):'')+'</button>');
+    const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'"'+(work(p)?.іде?' data-іде':'')+' aria-label="'+e((p.назва||'Річ')+(її(p)?', твоя річ':price(p)&&', '+price(p))+(купівельна(p)&&немаЗаразП(річОбразуП(p))?', '+НЕМА_ЗАРАЗ_П:'')+(p.розмір_нема?', твого '+e(p.розмір_нема)+' зараз нема':'')+(work(p)?', '+work(p).слова:''))+'">'+(безФото(p)?'':'<div>'+pieceImage(j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span>'+(її(p)?'<small>твоя річ</small>':price(p)?'<small>'+e(price(p))+'</small>':'')+(купівельна(p)?написНемаЗаразП(річОбразуП(p)):'')+написРозміруНемаП(p.розмір_нема)+(work(p)?'<small class="pair-work" role="status">'+e(work(p).слова)+'</small>':'')+(безФото(p)?деталіРечі(p,'span','підказка'):'')+'</button>');
     // Знята річ лишає своє місце: дотик її повертає.
     const off=testing?[]:знятоЗОбразуП(c);
     off.forEach(({річ:p,місце},j)=>tiles.splice(місце,0,'<button type="button" class="pair-off" data-ux="pair-undo" data-value="'+i+'" aria-label="Повернути · '+e(p.назва||'Річ')+'">'+(безФото(p)?'':'<div>'+pieceImage(pieces.length+j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span><small class="pair-work">знято · повернути</small></button>'));
