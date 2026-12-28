@@ -757,6 +757,18 @@ async function звіритиЧатМіжЕкранами(){
       && третій.screens.some(с=>с.id==="closet" && с.current)
       && третій.conversation.filter(р=>р.text==="А куди далі?").length===1, третій.conversation);
     тест("Довідка та навігація не змінили вимоги до образу", w.eval("словаЛюдиниП()") === "", w.eval("словаЛюдиниП()"));
+    /* слова моделі написано до дії: не вдалась — у стрічці лише те, що сталося, вдалась — і слова, і картка (#7577) */
+    for (const вдалось of [false, true]){
+      w.eval(`window.__інструментП = інструментомП;
+        інструментомП = async в => ({tool: в.name, done: ${вдалось}, as_new: true, name: 'Прогулянка'});`);
+      await сказати("Збережи це окремо", {reply:"Зберігаю окремо.", app_action:{intent:"requested",quote:"Збережи це окремо",
+        tool:{name:"save_scenario",args:{as_new:true}}}});
+      w.eval("інструментомП = window.__інструментП;");
+      const остання = [...d.querySelectorAll("#чат-стрічка .репліка.ші")].at(-1);
+      тест(вдалось ? "Дія вдалась: слова моделі й картка разом" : "Дія не вдалась: замість обіцянки — що сталося",
+        остання?.textContent.includes("Зберігаю окремо.") === вдалось
+        && !!остання.querySelector(".картка-інструмента")?.textContent.trim(), остання?.textContent);
+    }
     const невідоме = await w.eval("інструментомП({name:'open_screen',args:{id:'rack-delete-own'}}, {})");
     тест("Немає виконання довільної дії за її назвою", невідоме.done === false && w.MirrorRoom.currentExtra()==="wardrobe", невідоме);
     const переходи = {};
