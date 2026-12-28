@@ -1278,6 +1278,7 @@ class НаявністьЗаРозміром(unittest.TestCase):
                 набір = html.escape(json.dumps({"title": назва, "items": частини}))
                 ф = факти(f'<div data-config="{набір}"></div>')
                 self.assertEqual((ф["розміри"], ф["розміри_в_наявності"], ф["розміри_за_зростом"]), (["48", "50"], є, зріст))
+                self.assertIs(ф["available"], bool(є))
 
 
 def варіації(атрибути, є):
