@@ -5,7 +5,7 @@ from dataclasses import replace
 from ядро import зміна_образу, покупка, примірка, пул, під_день, розміри, ситуація
 from ядро.знання import профіль_суду
 from ядро.поняття import ОБРАНИЙ_ТОВАР, Факт
-from ядро.посадка import Вона
+from ядро.вирок_розміру import Вона
 from ядро.річ import читати
 from ядро.тести.записи_проб import барва
 from ядро.тести.тест_розміри import рядок
