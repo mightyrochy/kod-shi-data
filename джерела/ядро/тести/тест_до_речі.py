@@ -25,7 +25,7 @@ class ДоРечі(unittest.TestCase):
         self.assertIsNone(збій)
         р = модель.результат
         self.assertTrue(р["done"], р)
-        self.assertEqual(р["goes_with"][0]["kind"], ["dress"])
+        self.assertIn("kind dress", р["goes_with"][0]["record"])
         self.assertEqual([в["назва"] for в in ч["результат"]["названі"]], [м["name"] for м in модель.названі])
         self.assertNotIn("варіанти", ч["результат"])
         self.assertTrue({self.слот[в["id"]] for в in ч["результат"]["названі"]} <= {"взуття", "верхній_шар", "сумка"},

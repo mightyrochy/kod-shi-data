@@ -170,6 +170,9 @@ _ПРАВИЛО_ФІЗИЧНОГО = ("If she says the old item pinches, slips, 
 _ПРАВИЛО_ПРОСИМИХ = ("The candidates are what the whole catalogue has of the thing she asks for. Take the one that serves this "
                      "outfit best and stays closest to the old item in all she did not ask to change; null only when none of "
                      "them is what she means.")
+_ПРАВИЛО_ЇЇ_СЛІВ = ("replacement.wish is her whole request: she asks for this item herself, so describe the best one of its kind for "
+                    "this outfit even where you would not have chosen that kind. asked, when given, is what this item has to "
+                    "be; the other changes in her words are made apart from it.")
 _ПРАВИЛО_МОВЧАННЯ = ("replacement.not_recorded are the qualities she asks for that the records of the candidates do not "
                      "state: judge them from the rest of the record, and return null when none is likely to have them.")
 
@@ -402,9 +405,10 @@ def вибір(образ, пул, рядки, ситуація, профіль,
 
 
 def вигадана(образ, сід, ситуація, профіль, модель, стара, слот, слова, спроба, збій, слот_пари=None, зняті=(),
-             відмови=()):
+             відмови=(), нове=None):
     """Просить руку 3 або 4 описати одну нову річ у складі, який вона вже запропонувала, а коли без другої образ
-    неповний (`слот_пари`), — обидві. `відмови` — ((рядок знятої речі, коди причин), …)."""
+    неповний (`слот_пари`), — обидві. `відмови` — ((рядок знятої речі, коди причин), …); `нове` — що вона каже саме про цю річ: у її словах можуть
+    бути й інші зміни."""
     скільки = ("exactly one new worn item. It must not be her own." if слот_пари is None else
                "exactly two new worn items: one of replacement.kind and one of replacement.also_kind, chosen together. "
                "They must not be her own.")
@@ -419,13 +423,16 @@ def вигадана(образ, сід, ситуація, профіль, мо�
                       *(["Items in replacement.leaves_with_old go out together with the old one."] if зняті else []),
                       *_правила_причини(слова, відмови),
                       f"Return is_outfit: yes and {скільки}",
-                      "If no replacement suits her, return is_outfit: no and an empty items list."],
+                      *([_ПРАВИЛО_ЇЇ_СЛІВ] if слова else []),
+                      "If no replacement suits her, return is_outfit: no and an empty items list." if not слова else
+                      "Return is_outfit: no and an empty items list only when an item of that kind cannot be worn with the outfit."],
         }, модель),
         "case": {**запит._випадок(ситуація), "day": запит._день(ситуація)},
         "knowledge_legend": {"not_said": запит._ЛЕГЕНДА_НЕ_КАЗАЛА},
         "person": запит._особа(ситуація, профіль) if образ.рука == 3 else None,
         "outfit": [dict(р) for р in образ.речі],
         "replacement": {"old": стара, "kind": розбір.вид_без_коду(слот), "wish": слова or None,
+                        **({"asked": нове} if нове else {}),
                         **({"also_kind": розбір.вид_без_коду(слот_пари)} if слот_пари else {}),
                         **({"leaves_with_old": list(зняті)} if зняті else {}),
                         **({"refused": відмови} if відмови else {})},
