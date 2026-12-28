@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"his_day_in_words\": \"He is going to the opening of his friend's exhibition at a gallery. It is on Friday. He wants a strand of pearls around his neck. He will line his eyes a little. He likes it that way. He wears size S. His shoe size is 43. It starts from seven in the evening. It is warm in the hall. He is getting there by metro and a short walk. It is zero degrees outside.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": {\"value\": {\"level\": \"nude\"}, \"source\": \"his_words\"}, \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"beads\"], \"material.what\": [\"pearls\"]}, \"name\": \"нитку перлів\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"his_words\"}], \"day\": {\"occasion\": {\"value\": \"celebration\", \"source\": \"derived\"}, \"role\": {\"value\": \"guest\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"friday\", \"source\": \"his_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"evening\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"vernissage\", \"outdoors\": false, \"part_of_day\": \"evening\", \"source\": \"his_words\", \"occasion\": \"celebration\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}], \"place\": \"vernissage\", \"unknown\": [\"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Blazer: single-breasted, softly tailored, hip length, deep plum (#4A2338), cotton velvet\\nSweater: slim crew-neck, fine-gauge, hip length, black (#111111), merino wool\\nTrousers: straight-leg with a pressed crease, full length with a slight break, charcoal (#36383D), wool flannel\\nOvercoat: single-breasted, straight cut, knee length, dark navy (#1C2438), wool and cashmere blend\\nBoots: sleek Chelsea boots with a rounded toe and grippy rubber sole, ankle height, black (#0E0E0E), smooth leather\\nSocks: ribbed, mid-calf, charcoal (#36383D), merino wool blend\\nNecklace: single strand of small round pearls, short, resting just below the base of the neck over the sweater, soft ivory (#F0EADC), pearl\\nScarf: long with fringed ends, worn loosely draped, dark grey (#4B4D52), brushed wool\\nGloves: close-fitting, wrist length, black (#111111), leather with a wool lining\\n\\nThe plain black knit gives the pearls a clean, dark backdrop, so they stand out as the focal point near your face and sit well with a softly lined eye. The plum velvet adds a festive, gallery-evening richness while the charcoal trousers and black boots keep it composed. In the warm hall you can hand in the coat, scarf and gloves and still look complete, and on the walk from the metro the wool layers and grippy soles will help against the frost.\"}],\"usage\":{\"input_tokens\":2320,\"output_tokens\":959},\"stop_reason\":\"end_turn\"}",
+  "секунд": 8.498
+ }
+}

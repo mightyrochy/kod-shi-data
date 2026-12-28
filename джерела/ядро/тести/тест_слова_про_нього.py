@@ -31,7 +31,7 @@ _ДВОЗНАЧНІ_ПІСЛЯ = set("best better first last right warm warmer t
                        "one two".split())
 _ПРОЧИТАНО = {
     ("advise", "belt"), ("answer", "question"), ("answers", "question"), ("give", "words"),
-    ("keep", "comfort"), ("keep", "word"), ("serve", "day"), ("serve", "intent"),
+    ("keep", "comfort"), ("keep", "word"), ("serve", "day"), ("serve", "intent"), ("serves", "words"),
     ("shows", "exactly"), ("shows", "palette"), ("suit", "body"), ("suit", "day"), ("for", "longer"),
     ("suits", "hair"), ("suits", "face"), ("suit", "face"), ("suit", "contrast"), ("suits", "scale"), ("suit", "olive"),
     ("suits", "jewellery"), ("suits", "wrist"), ("answer", "new"), ("keeps", "name"), ("keeps", "word"), ("suit", "occasion"), ("keeps", "legs")}
