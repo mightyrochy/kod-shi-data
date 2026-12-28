@@ -841,6 +841,27 @@ class ПомилкиЧитача(unittest.TestCase):
         self.assertEqual((ф["розміри_в_наявності"], ф["наявність"]), (["S", "M", "L"], "є"))
         self.assertEqual(сторінка(3, "")["наявність"], "є", "кнопка передзамовлення без нуля на складі нічого не каже")
 
+    def test_розмір_під_замовлення_зараз_нема(self):
+        """Крамниця (airstep) ділить розміри на дві групи: ті, що є, і ті, які ще шитиме."""
+        ф = факти('<div class="sizes"><div>Розмір</div><div class="g"><span>В наявності</span><button data-value="42">42</button></div>'
+                  '<div class="g g--preorder"><span>Під замовлення · пошиття 2–14 днів</span>'
+                  '<button class="sp-sz sp-sz--preorder" data-preorder="1">44</button></div></div>')
+        self.assertEqual((ф["розміри"], ф["розміри_в_наявності"]), (["42", "44"], ["42"]))
+
+    def test_розпродана_річ_з_живою_кнопкою(self):
+        """Сторінка legendaclass не каже, що краватки нема: каже лише склад Woo, тож питаємо його за № товару."""
+        сторінка = ('<body class="single single-product postid-39719"><div class="p"><h1>Краватка</h1>'
+                    '<span class="price">650 грн</span><button>Додати в кошик</button></div></body>')
+        ф = жниварка.факти_з_картки(сторінка, "https://x.ua/product/a/", {"блок": ".p"})
+        self.assertTrue(ф["наявність_лише_словами"])
+        self.assertEqual(жниварка.запит_складу_woo(сторінка, "https://x.ua/product/a/"),
+                         "https://x.ua/wp-json/wc/store/v1/products/39719?_fields=id,is_in_stock")
+        self.assertIsNone(жниварка.запит_складу_woo(сторінка.replace("single-product", "archive"), "https://x.ua/"))
+        жниварка.склад_woo(ф, {"id": 39719, "is_in_stock": True})
+        self.assertEqual(ф["наявність"], "є")
+        жниварка.склад_woo(ф, {"id": 39719, "is_in_stock": False})
+        self.assertEqual((ф["available"], ф["наявність"]), (False, "нема"))
+
     def test_чужа_валюта_під_виглядом_гривні(self):
         дані = ('<script type="application/ld+json">{"@type": "Product", "name": "Кепка", "offers": '
                 '{"price": "74", "priceCurrency": "UAH"}}</script>')

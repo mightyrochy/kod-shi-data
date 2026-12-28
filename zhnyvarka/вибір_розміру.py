@@ -30,7 +30,7 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 МАКЕТ = re.compile(r"\S*-position-\S*|\S*(?<![a-z])(?:no|without|with|has)[-_]sidebar\S*|\S*product(?:-page)?__sidebar(?![\w-])"
                    r"|elementor-widget(?![a-z])", re.I)
 НЕМА_КЛАС = re.compile(r"(?:^|[\s_-])(?:disabled|unavailable|not-?available|stock-?out|out-?of-?stock(?![-_]?low)|no-?stock|sold-?out|soldout|"
-                       r"out[-_]stock|outofstock|missing|absent)(?:$|[\s_-])", re.I)
+                       r"out[-_]stock|outofstock|missing|absent|pre-?order)(?:$|[\s_-])", re.I)    # «під замовлення» — зараз нема
 НЕМА_СЛОВО = re.compile(r"нема|нет в наличии|out of stock|sold out|відсутн|повідомити", re.I)
 ІНШИЙ_ПІДПИС = re.compile(r"\W*(?:зріст|ріст|рост|height)\s*[:*]?\s*", re.I)   # підпис іншої мірки: кнопки під ним — не розміри
 ЛІТЕРИ = r"(?:\d{1,2}\s?)?X{0,5}[SLМСM]"
@@ -332,7 +332,8 @@ def _спільні(одні, другі):
             межі = (max(а[0] or 0, б[0] or 0) or None, min(а[1], б[1])) if а and б else а or б
             if межі is None or (межі[0] or 0) <= межі[1]:
                 вихід.add((р, межі))
-    return вихід
+    # «176-176» поруч із «176-182» нічого не додає
+    return {(р, м) for р, м in вихід if not м or not any(р2 == р and б and б != м and (б[0] or 0) <= (м[0] or 0) and м[1] <= б[1] for р2, б in вихід)}
 
 
 def _частина(усі, пари):
