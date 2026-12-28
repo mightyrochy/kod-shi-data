@@ -30,7 +30,10 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 МАКЕТ = re.compile(r"\S*-position-\S*|\S*(?<![a-z])(?:no|without|with|has)[-_]sidebar\S*|\S*product(?:-page)?__sidebar(?![\w-])"
                    r"|elementor-widget(?![a-z])", re.I)
 НЕМА_КЛАС = re.compile(r"(?:^|[\s_-])(?:disabled|unavailable|not-?available|stock-?out|out-?of-?stock(?![-_]?low)|no-?stock|sold-?out|soldout|"
-                       r"out[-_]stock|outofstock|missing|absent|pre-?order)(?:$|[\s_-])", re.I)    # «під замовлення» — зараз нема
+                       r"out[-_]stock|outofstock|missing|absent)(?:$|[\s_-])", re.I)
+ЗАМОВЛЕННЯ_КЛАС = re.compile(r"(?:^|[\s_-])pre-?order(?:$|[\s_-])", re.I)       # цей розмір крамниця ще шитиме
+ЗАМОВЛЕННЯ_СЛОВО = re.compile(r"під замовлення|передзамовлення|пошиття", re.I)
+СТРОК = re.compile(r"(?:(?:від|до) )?\d+(?: ?[-–—] ?\d+)? (?:робоч\w+ )?(?:дн|тижн)\w+", re.I)
 НЕМА_СЛОВО = re.compile(r"нема|нет в наличии|out of stock|sold out|відсутн|повідомити", re.I)
 ІНШИЙ_ПІДПИС = re.compile(r"\W*(?:зріст|ріст|рост|height)\s*[:*]?\s*", re.I)   # підпис іншої мірки: кнопки під ним — не розміри
 ЛІТЕРИ = r"(?:\d{1,2}\s?)?X{0,5}[SLМСM]"
@@ -108,8 +111,26 @@ def _нема(вузол):
         if (в.has_attr("disabled") or в.get("aria-disabled") == "true" or в.get("data-sold-out") == "true" or залишок == "0"
                 or НЕМА_КЛАС.search(" ".join(в.get("class") or []))):
             return True
+    if _під_замовлення(вузол):
+        return True
     підказка = " ".join(т.get_text(" ", strip=True) for т in вузол.select("small, [class*=tooltip]")) + " " + (вузол.get("title") or "")
     return bool(НЕМА_СЛОВО.search(підказка))
+
+
+def _під_замовлення(вузол):
+    """Крамниця каже, що цей розмір ще шитиме: зараз його нема, та замовити можна."""
+    return any(ЗАМОВЛЕННЯ_КЛАС.search(" ".join(в.get("class") or [])) or str(в.get("data-preorder") or "").lower() in АТРИБУТ_Є
+               or ЗАМОВЛЕННЯ_СЛОВО.search(в.get("title") or "") for в in (вузол, _перемикач(вузол)) if в is not None)
+
+
+def розміри_під_замовлення(кор):
+    """«40, 44: 2–14 днів» — розміри, які крамниця шиє на замовлення, і строк її словами; строку не названо — самі розміри."""
+    свої = [(р, в) for в in кор.select(ВАРІАНТ) if (р := _розмір(в)) and _під_замовлення(в) and not _у_фільтрі(в)]
+    if not свої:
+        return ""
+    строк = next((м[0] for п in [свої[0][1], *свої[0][1].parents][:КРОКІВ_УГОРУ] for т in п.find_all(string=ЗАМОВЛЕННЯ_СЛОВО)
+                  if (м := СТРОК.search(" ".join(т.split())))), "")
+    return ", ".join(dict.fromkeys(р for р, _ in свої)) + (f": {строк}" if строк else "")
 
 
 def _під_іншим_підписом(вузол, межа):
