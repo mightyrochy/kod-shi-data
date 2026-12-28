@@ -227,7 +227,7 @@ def лицьові_тканини(склад):
     "крій": ("slim",),
 }
 _МАТЕРІАЛИ_ПАРИ = ("leather", "suede", "shearling", "fur", "fur_unnamed", "imitation_leather", "imitation_fur", "wool",
-                   "cotton", "linen", "viscose", "polyester", "polyamide", "synthetic", "textile", "foam_or_rubber", "other")
+                   "cotton", "linen", "viscose", "polyester", "polyamide", "synthetic", "textile", "mesh", "foam_or_rubber", "other")
 # Код `Крамниця.пара` → (частина взуття, матеріал).
 КОД_ПАРИ = {f"{ч} {м}": (ч, м) for ч in ("upper", "lining", "insole") for м in _МАТЕРІАЛИ_ПАРИ}
 КОДИ_КРАМНИЦІ["пара"] = tuple(КОД_ПАРИ)
@@ -247,7 +247,7 @@ class Крамниця:
     підбор_см: float | None = None  # точна висота; 0 — підбора нема
     підбор_до_см: float | None = None  # лише верхня межа, коли точної нема: «до 4 см», «4–6 см»
     підошва: tuple = ()  # коди: крамниця може назвати кілька матеріалів
-    пара: tuple = ()  # з чого верх, підкладка й устілка взуття: «lining leather»; `textile`, `synthetic` — без назви волокна
+    пара: tuple = ()  # з чого верх, підкладка й устілка взуття: «lining leather»; `textile`, `mesh`, `synthetic` — без назви волокна
     повнота: tuple = ()  # коди: для якої стопи пара; крамниця може назвати дві
     розмірність: str | None = None  # річ маломірить, великомірить чи йде розмір у розмір
     крій: str | None = None  # крамниця сама назвала крій вузьким («Slim fit»)

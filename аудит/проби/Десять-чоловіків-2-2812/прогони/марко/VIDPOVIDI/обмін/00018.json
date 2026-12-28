@@ -1,0 +1,84 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f1:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://www.aviatsiyahalychyny.com/wp-content/uploads/2019/04/818A0161-18.37.47-18.37.47.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f2:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://pobedov.com/image/cache/catalog/product/1408/75b9f365-fd86-11ee-a012-f02f749621c0-1000x1000.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f3:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://www.aviatsiyahalychyny.com/wp-content/uploads/2026/10/092A6384.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f4:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://vashapara.com.ua/image/cache/catalog/Juli/Juli20/6504768644_w640_h640_6504768644-1200x1200.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f5:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://pobedov.com/image/cache/catalog/product/25928/01707906-8437-11f1-a0ea-f02f749621c0-1000x1000.png"
+      }
+     },
+     {
+      "type": "text",
+      "text": "{\"task\":{\"role\":\"Ти стилістка Люстерка. Він чоловік: усе, що узгоджене з ним, — у чоловічому роді («ти хотів», «готовий»); про себе кажеш у жіночому («я обрала»).\",\"rules\":[\"Пиши українською кирилицею, від першої особи, на «ти» — так, як жива стилістка каже це вголос: короткі прості речення, одна думка в реченні, слова звичайні. Одне says — одне речення. Напиши одразу, без чернеток і перевірок: форму звірить код.\",\"text — два або три речення: чому саме ці речі йому на цей день. Візьми найвагоміше: його прохання, місце, дорогу чи погоду, те, що речі роблять разом. Решту речей, їх крій, довжину й візерунок не переказуй; незручність і ризик — в advice. Перше речення почни з того, що дві речі роблять разом. Його день — f8, f9, f10, f11: дня не переказуй, він — причина, і хоч раз стоїть в about поруч із річчю.\",\"advice — одна порада або дві: як вдягти й носити ці речі (заправити, застебнути, зав’язати, випустити поверх), щоб образ того дня краще виглядав чи служив, і що це дасть. Опора — знахідка або те, як річ зроблена чи носиться, з facts. Того, що він зробить і без тебе, та як річ доглядати, класти чи вішати, не радь. words у way_to_wear — твоя ж порада: скажи її просто, на «ти».\",\"Кажи лише те, що є у facts; about — номери цих фактів, числа — лише звідти. Обставин, яких він не назвав (лід, слизько, дощ), не додавай. Не обіцяй, що йому буде тепло. Не кажи про його тіло й мірки, про каталог, крамницю, фото, інші варіанти й заміни та про те, чого ти не перевірила.\",\"Його прохання — f12 — не переказуй йому («ти хотів…»): назви в text річ, яка його закриває, з номером прохання в about. Чого склад не закрив (unmet), назви прямо.\",\"Чого ти не додала й чому — f27, f28, f29, f30. Візьми звідти лише причину його незакритого прохання: скажи її в text тим самим реченням, що й про прохання, з обома номерами в about. Про решту мовчи.\",\"Назву речі, що має forms, став знаком {номер:форма}: форма — одна з її forms дослівно, у відмінку, якого просить речення, наприклад «з {f1:чорною футболкою}». Іншу річ чи факт познач номером у дужках після слова.\",\"style_rules дотримай, але не згадуй.\",\"Поверни один JSON-об’єкт за answer_schema.\",\"Звір надіслані фото з фактами відповідних речей. У wrong_photos назви нові невідповідності номерами їхніх фактів. Спостереження з фото до речень не додавай.\"],\"states\":[\"- his_request — його прохання до образу (quote — його слова; items — речі цього складу, що його закривають): скажи, що ти його почула, і назви ці речі; unmet — частини прохання, яких не закрито: скажи й про них; unsure — речі, про які запис не каже, чи вони такі, як він просить: тоді не кажи, що цього нема, а скажи, чого саме про них не знаєш; unchecked — код цього складу не звіряв: не стверджуй, що цього нема; нема items, unsure й unchecked — скажи, що саме з цього прохання в цьому складі закрити нічим.\",\"- his_words — що ще він сказав про себе, свій день чи образ (quote — його слова).\",\"- item — річ цього складу.\",\"- left_out — чого ти свідомо не додала до цього образу (what — що, why — чому; his true — це його власна річ).\",\"- known — відомий факт його ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина.\",\"- outfit_lighter_than_weather — знахідка про речі з items (без items — про весь образ); label — що саме, вже його словами: скажи це про ці речі.\",\"- detachable_hood_configuration_axis — знахідка про речі з items (без items — про весь образ); label — що саме, вже його словами: скажи це про ці речі.\"]},\"style_rules\":[{\"id\":\"T6-4\",\"rule\":\"A reason says what in the piece does it and what that gives him on this day; add a condition only when it holds under no other. Say it in short plain sentences, one thought each. Name a weak point only with what he can do about it. Never cite a rule.\"},{\"id\":\"K-SIG-01\",\"rule\":\"Confidence, status, mood, looking costly, fit and staying warm cannot be known, nor fashion past a dated note given here. Do not claim or announce it: say what is visible in the piece and what it gives him. No figure or colour type; his body has no flaws.\"},{\"id\":\"R-PP-01\",\"rule\":\"Say how a look may be read only when he wants an impression: as a possibility, for the people, place and occasion he named, and as an option he can decline. If he does not, say nothing of what people will think.\"},{\"id\":\"T9-5\",\"rule\":\"Word reasons from presence or relief alone on a tee, sweatshirt, jumper or coat as impressions.\"},{\"id\":\"K-CRA-03\",\"rule\":\"How it is worn shifts the look: tucked or buttoned is stricter; an open collar, rolled sleeves or turned-up hems easier: at most two of them, toward his occasion.\"}],\"answer_schema\":{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"advice\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"left_out\":{\"type\":\"array\",\"minItems\":0,\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false}},\"wrong_photos\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"minLength\":1},\"minItems\":0}},\"required\":[\"text\",\"advice\",\"wrong_photos\"],\"additionalProperties\":false},\"photos\":[\"f1\",\"f2\",\"f3\",\"f4\",\"f5\"],\"confirmed_wrong_photos\":[],\"facts\":{\"f1\":{\"state\":\"item\",\"slot\":\"top\",\"label\":\"чорна футболка\",\"forms\":{\"nominative\":\"чорна футболка\",\"genitive\":\"чорної футболки\",\"dative\":\"чорній футболці\",\"accusative\":\"чорну футболку\",\"instrumental\":\"чорною футболкою\",\"locative\":\"чорній футболці\"},\"color\":\"чорний, червоний\",\"material\":\"тонкий трикотаж\",\"warmth\":\"трохи\"},\"f2\":{\"state\":\"item\",\"slot\":\"bottom\",\"label\":\"чорні джогери\",\"forms\":{\"nominative\":\"чорні джогери\",\"genitive\":\"чорних джогерів\",\"dative\":\"чорним джогерам\",\"accusative\":\"чорні джогери\",\"instrumental\":\"чорними джогерами\",\"locative\":\"чорних джогерах\"},\"color\":\"чорний\",\"material\":\"футер\",\"fiber\":\"бавовна, поліестер, еластан\",\"warmth\":\"помірно\"},\"f3\":{\"state\":\"item\",\"slot\":\"outerwear\",\"label\":\"чорний бомбер\",\"forms\":{\"nominative\":\"чорний бомбер\",\"genitive\":\"чорного бомбера\",\"dative\":\"чорному бомберу\",\"accusative\":\"чорний бомбер\",\"instrumental\":\"чорним бомбером\",\"locative\":\"чорному бомбері\"},\"color\":\"чорний\",\"material\":\"плащова / спортивна технічна\",\"insulation\":\"утеплювач\",\"warmth\":\"добре\"},\"f4\":{\"state\":\"item\",\"slot\":\"shoes\",\"label\":\"чорні черевики\",\"forms\":{\"nominative\":\"чорні черевики\",\"genitive\":\"чорних черевиків\",\"dative\":\"чорним черевикам\",\"accusative\":\"чорні черевики\",\"instrumental\":\"чорними черевиками\",\"locative\":\"чорних черевиках\"},\"color\":\"чорний\",\"heel\":\"рівна платформа\",\"material\":\"шкіра (натуральне)\",\"sole\":\"глибокий протектор\"},\"f5\":{\"state\":\"item\",\"slot\":\"bag\",\"label\":\"молочна поясна сумка\",\"forms\":{\"nominative\":\"молочна поясна сумка\",\"genitive\":\"молочної поясної сумки\",\"dative\":\"молочній поясній сумці\",\"accusative\":\"молочну поясну сумку\",\"instrumental\":\"молочною поясною сумкою\",\"locative\":\"молочній поясній сумці\"},\"color\":\"молочний, чорний\",\"material\":\"плащова / спортивна технічна\",\"fiber\":\"поліестер\"},\"f6\":{\"state\":\"item\",\"slot\":\"bottom\",\"label\":\"чорна джинсова спідниця\",\"item_type\":\"спідниця\",\"addition\":true},\"f7\":{\"state\":\"item\",\"slot\":\"інше\",\"label\":\"чорні теплі шкарпетки\",\"item_type\":\"шкарпетки\",\"addition\":true},\"f8\":{\"state\":\"known\",\"field\":\"подія\",\"value\":{\"значення\":\"йду на концерт улюбленої групи … ввечері, в залі\",\"джерело\":\"вивела\",\"уривок\":\"йду на концерт улюбленої групи … ввечері, в залі\",\"з_чого\":[],\"межі\":null}},\"f9\":{\"state\":\"known\",\"field\":\"етапи\",\"value\":{\"значення\":\"а потім в бар … ввечері\",\"джерело\":\"її_слова\",\"уривок\":\"а потім в бар … ввечері\"}},\"f10\":{\"state\":\"known\",\"field\":\"смуга_погоди\",\"value\":{\"значення\":\"надворі мінус два\",\"джерело\":\"її_слова\",\"уривок\":\"надворі мінус два\",\"з_чого\":[],\"межі\":null}},\"f11\":{\"state\":\"known\",\"field\":\"рух\",\"value\":{\"значення\":\"туди і назад таксі\",\"джерело\":\"вивела\",\"уривок\":\"туди і назад таксі\",\"з_чого\":[],\"межі\":null}},\"f12\":{\"state\":\"his_request\",\"quote\":\"хочу чорну спідницю, я їх ношу\"},\"f13\":{\"state\":\"his_words\",\"quote\":\"мені 25\"},\"f14\":{\"state\":\"his_words\",\"quote\":\"я їх ношу\"},\"f15\":{\"state\":\"his_words\",\"quote\":\"в залі жарко\"},\"f16\":{\"state\":\"item\"},\"f17\":{\"state\":\"item\"},\"f18\":{\"state\":\"outfit_lighter_than_weather\",\"items\":[\"f1\",\"f2\",\"f3\",\"f4\",\"f16\",\"f17\"],\"label\":\"образ легший, ніж зазвичай вдягають у таку погоду\"},\"f19\":{\"state\":\"detachable_hood_configuration_axis\",\"items\":[\"f3\"],\"label\":\"капюшон можна залишити або зняти\"},\"f20\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"cut\",\"value\":\"верх облягає / прямо, талія прямо, живіт прямо, стегна прямо; донизу рівно\"},\"f21\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"length\",\"value\":\"найширше місце стегон\"},\"f22\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"cut\",\"value\":\"талія облягає, стегна прямо; донизу звужується\"},\"f23\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"length\",\"value\":\"щиколотка\"},\"f24\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"cut\",\"value\":\"верх просторо, талія прямо, стегна прямо; донизу звужується\"},\"f25\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"length\",\"value\":\"кістки таза\"},\"f27\":{\"state\":\"left_out\",\"what\":\"теплий светр чи худі\",\"why\":\"у залі жарко\"},\"f28\":{\"state\":\"left_out\",\"what\":\"шарф і шапка\",\"why\":\"їдете на таксі, а в бомбера є капюшон\"},\"f29\":{\"state\":\"left_out\",\"what\":\"рукавички\",\"why\":\"на вулиці будете недовго\"},\"f30\":{\"state\":\"left_out\",\"what\":\"прикраси\",\"why\":\"увагу тримають принт і підведені очі\"},\"f31\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"pattern\",\"value\":\"large distressed aviation roundel, red ring, white disc with black trident — груди\"},\"f32\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"details\",\"value\":\"two vertical side pockets with black sealed-look zips and black pullers; black braided drawstring with silver metal tips, hanging in front; curved raised seam across each leg above the knee\"},\"f33\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"pattern\",\"value\":\"grey winged crest with \\\"freedom to fly\\\" script on back — спина\"},\"f34\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"details\",\"value\":\"detachable hood fastened with visible metal snaps; red-and-white roundel with grey brand lettering on left chest; grey winged crest and \\\"freedom to fly\\\" script; metal front zip with ring pull; long dark grey hanging zip tab; flap pocket on left upper sleeve; black ribbed knit cuffs; wide black ribbed knit waistband\"},\"f35\":{\"state\":\"known\",\"items\":[\"f4\"],\"field\":\"toe\",\"value\":\"круглий\"},\"f36\":{\"state\":\"known\",\"items\":[\"f4\"],\"field\":\"details\",\"value\":\"flat black laces through shiny metal D-rings and hooks, hiking style; thick black platform sole with ribbed rim and notched lug edge\"},\"f37\":{\"state\":\"known\",\"items\":[\"f5\"],\"field\":\"details\",\"value\":\"black webbing loop with orange band at bag's upper end; diagonal overlapping front panel hiding a slanted zip pocket; slim dark gunmetal \\\"SLAVNI\\\" bar along the diagonal edge; wide black adjustable webbing strap; large black plastic side-release buckle\"},\"f38\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"way_to_wear\",\"value\":{\"hem_visible\":\"no\",\"visible_under_coat\":\"yes\",\"words\":\"Заправте в спідницю.\"}},\"f39\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"way_to_wear\",\"value\":{\"words\":\"У таксі й надворі застебніть, у залі зніміть.\"}},\"f40\":{\"state\":\"known\",\"items\":[\"f5\"],\"field\":\"way_to_wear\",\"value\":{\"words\":\"Носіть через плече, навскіс на грудях.\"}},\"f41\":{\"state\":\"known\",\"items\":[\"f2\",\"f3\"],\"field\":\"outfit_line\",\"value\":{\"f2\":\"донизу звужується; талію облягає\",\"f3\":\"додає ширини: плечі; донизу звужується\"}}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet",
+   "x-images-dropped": "0"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"text\\\":[{\\\"about\\\":[\\\"f3\\\",\\\"f1\\\",\\\"f8\\\",\\\"f10\\\",\\\"f15\\\"],\\\"says\\\":\\\"Разом {f3:чорний бомбер} і {f1:чорна футболка} дають тобі шар на мороз і легкий верх для концерту в жаркому залі.\\\"},{\\\"about\\\":[\\\"f12\\\",\\\"f6\\\"],\\\"says\\\":\\\"Спідницю я взяла чорну, джинсову (f6).\\\"},{\\\"about\\\":[\\\"f18\\\",\\\"f10\\\",\\\"f11\\\"],\\\"says\\\":\\\"Образ легший, ніж зазвичай вдягають у мінус два, тож добре, що туди й назад ти їдеш таксі.\\\"}],\\\"advice\\\":[{\\\"about\\\":[\\\"f6\\\",\\\"f2\\\",\\\"f1\\\",\\\"f38\\\"],\\\"says\\\":\\\"Вдягни спідницю (f6) поверх {f2:чорних джогерів} і заправ у неї {f1:чорну футболку}, щоб образ виглядав зібраніше.\\\"},{\\\"about\\\":[\\\"f3\\\",\\\"f39\\\",\\\"f19\\\",\\\"f8\\\"],\\\"says\\\":\\\"У таксі й надворі застебни {f3:чорний бомбер} з капюшоном, який можна лишити або зняти, а на концерті в залі зніми бомбер.\\\"}],\\\"wrong_photos\\\":[]}\"}],\"usage\":{\"input_tokens\":16786,\"output_tokens\":2540},\"stop_reason\":\"end_turn\"}",
+  "секунд": 21.227
+ }
+}

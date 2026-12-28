@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"his_day_in_words\": \"He is going to a funeral. It is on Friday. The funeral is for his neighbour, who lived next to him for thirty years. He is 58. He says he has a big belly. He wears size 3XL. His shoe size is 43. He wants nothing tight. The day goes from the funeral home to the cemetery and then to a lunch at a canteen. He will get around on foot and by bus. It is minus three outside. There is wet snow.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"речі\": [{\"fit.top\": [\"fitted\"], \"fit.waist\": [\"fitted\"], \"fit.belly\": [\"fitted\"], \"fit.hips\": [\"fitted\"]}]}, \"source\": \"his_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"mourning\", \"source\": \"derived\"}, \"role\": {\"value\": \"acquaintance\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"friday\", \"source\": \"his_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"sleet\", \"source\": \"his_words\"}, \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": {\"value\": true, \"source\": \"computed\", \"from\": [\"weather_band\", \"precipitation\"]}, \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"funeral\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"his_words\", \"occasion\": \"mourning\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"social\"}, {\"place\": \"funeral\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"his_words\", \"occasion\": \"mourning\", \"stage\": 1, \"formality_range\": \"neat\", \"formality_branch\": \"social\"}, {\"place\": \"restaurant_casual\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"his_words\", \"occasion\": \"mourning\", \"stage\": 2, \"formality_range\": \"neat\", \"formality_branch\": \"social\"}], \"place\": \"funeral\", \"unknown\": [\"month\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Shirt: relaxed cut with a classic collar and comfortable neckband, long enough to stay tucked in, soft white (#F2F1EC), cotton flannel-backed twill\\nSweater: V-neck, easy straight cut, hip length with soft ribbing that doesn't grip, charcoal (#36393D), merino wool\\nTrousers: straight leg, comfortable mid-to-high rise with side adjusters and room through the seat and thigh, full length with a slight break, black (#161616), heavy wool blend\\nCoat: straight, roomy cut over the sweater, two-way front zip under a button placket, detachable hood, mid-thigh length, black (#141518), water-repellent insulated wool blend\\nBoots: plain lace-up ankle boots with a rounded toe and deep-tread rubber sole, black (#111111), water-resistant smooth leather\\nSocks: mid-calf with non-binding tops, black (#1A1A1A), wool blend\\nBraces: clip or button style, worn under the sweater in place of a tight belt, black (#171717), woven elastic\\nScarf: plain, medium width, tucked inside the coat, dark grey (#4A4D52), wool\\nFlat cap: simple, soft shape, charcoal (#303236), wool\\nGloves: plain, lined, black (#121212), leather\\n\\nThis is a quiet, respectful outfit in dark colours that suits saying goodbye to a neighbour of many years. The coat and boots will cope with wet snow, salty pavements, the walk to the bus and the time standing at the cemetery. At the lunch you can take off the coat and still look neat in the sweater and shirt. Nothing needs to pull or pinch, so you can sit, walk and stand comfortably all day.\"}],\"usage\":{\"input_tokens\":2495,\"output_tokens\":880},\"stop_reason\":\"end_turn\"}",
+  "секунд": 7.4
+ }
+}
