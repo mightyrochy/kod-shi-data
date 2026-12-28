@@ -364,10 +364,12 @@ class ТеплоОбразу(unittest.TestCase):
         код = "trousers_only_layer_on_legs_in_frost"
         штани = _штани(гріє="moderately / well")
 
-        def каже(*речі, погода="deep_frost"):
-            return величини._причини([_пальто(гріє="well"), *речі], _погода(погода))[0].get(код)
+        def каже(*речі, погода="deep_frost", поза_каталогом=0):
+            return величини._причини([_пальто(гріє="well"), *речі], _погода(погода), поза_каталогом)[0].get(код)
 
         self.assertEqual(каже(штани), ({"weather_band": "deep_frost"}, ("ш",)))
+        # 28.12 (#7552): «чорна парасоля» серед доповнень глушила пораду; термобілизна має свій код, тож без коду — не вона
+        self.assertEqual(каже(штани, поза_каталогом=1), каже(штани))
         self.assertIsNotNone(каже(_р("ш", "place jumpsuit | kind jumpsuit | warms moderately"), погода="frost"))
         self.assertIsNotNone(каже(штани, _р("н", "place hosiery | kind socks")))
         self.assertIsNotNone(каже(штани, _р("н", "place glasses | kind glasses")))
