@@ -1219,9 +1219,10 @@ def _опис_keep_by():
                                        "or a textile",
     # Розщеплення змішаних кодів (Е3-заміна-з-перевіркою): суддя без пулу кандидатів не називає заміни; лишається
     # порада без заміни. Змішані коди, з яких розщеплено нові (тут і нижче), — без емітента.
-    "warm_socks_and_less_time_outdoors": "the pair is her own choice and stays: warm socks if the pair has room for them, "
-                                         "and less time standing outdoors",
-    "thick_socks_and_less_time_outdoors": "the pair may stay: thick warm socks under it and less time standing outdoors",
+    "warm_socks_and_less_time_outdoors": "the pair is her own choice and stays: less time standing outdoors, and for a long "
+                                         "way warm socks if the pair has room for them",
+    "thick_socks_and_less_time_outdoors": "the pair may stay: less time standing outdoors, and for a long way thick "
+                                          "warm socks under it",
     "warm_layer_under_outerwear": "the outer layer may stay: a warm sweater or cardigan under it",
     "dry_ground_and_less_time_outdoors": "the pair may stay: wear it on dry ground and spend little time outdoors, or take "
                                          "a boot or an ankle boot",
@@ -2947,8 +2948,8 @@ def _опис_keep_by():
                           "weather_band — the day's weather band code; cold_hat — the headwear here leaves the ears "
                           "cold; hood — the outer layer has one; hat_off — where the hat comes off)",
     "trousers_only_layer_on_legs_in_frost": "the trousers are the only layer on her legs in frost and their record does "
-                                            "not prove them warm: warm tights or thermal leggings fit under them, the "
-                                            "more so on a long walk. This does not prove that her legs will be cold "
+                                            "not prove them warm, and she is outdoors for long: warm tights or thermal "
+                                            "leggings fit under them. This does not prove that her legs will be cold "
                                             "(values: weather_band — the day's weather band code)",
     "fill_power_without_fill_weight": "fill power without fill weight is no warmth measure",
     "ask_fill_weight_or_ignore_fill_power": "ask for the weight of the filling, or do not use fill power in "
@@ -4090,8 +4091,9 @@ if _спільні:
                                   "pronounced shine and is certainly shinier than every other visible major item, so it "
                                   "pulls the eye there",
     "legs_without_own_layer": "the legs lack their own layer between the lower garment and the shoes on a day "
-                              "that needs outerwear; in frost sheer tights are not such a layer. A closed outer layer may "
-                              "cover the gap",
+                              "that needs outerwear; in frost sheer tights are not such a layer unless she is outdoors "
+                              "for a few minutes only. A closed outer layer may cover the gap (values: outdoors — long or short, "
+                              "absent when she did not say)",
     "hem_position_unknown": "the item record does not say where the hem falls relative to the widest point of the "
                             "area she wants to give less emphasis",
     "hem_near_widest_point_of_goal_zone": "the possible positions of the hem include the widest point of the "
@@ -4258,10 +4260,11 @@ if _спільні:
                                         "eye colour. This was tested on women's faces only, so treat it as a hint "
                                         "(values: eyes — the side of his eyes)",
     "legs_need_long_warm_socks": "his legs are bare between the lower garment and the shoes on a day that needs "
-                                 "outerwear; long trousers or high warm socks cover them",
+                                 "outerwear; long trousers or high socks cover them, warm ones when he is outdoors "
+                                 "for long (values: outdoors — long or short, absent when he did not say)",
     "no_thermal_layer_under_trousers_in_frost": "trousers are the only layer on his legs in frost; a thermal base "
-                                                "layer and long thick socks under them keep him warm, most of all on "
-                                                "a long walk",
+                                                "layer and long thick socks under them keep him warm; said only when he "
+                                                "walks or waits outdoors",
 })
 
 

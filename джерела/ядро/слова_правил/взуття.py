@@ -17,6 +17,7 @@ from сценарій import МОРОЗНІ_СМУГИ
 
 from . import ОПИС, Позначка, РЕМОНТ, СКЛАДАННЯ, Слово
 from .. import питання_речі as таблиця
+from ..дорога import довго_надворі
 from ..стать import ЖІНКА, ЧОЛОВІК
 from ..величини import ноги
 from ..величини.ноги import ХОЛОДНО_НОГАМ
@@ -92,8 +93,9 @@ def _відкриті_ноги_в_холод(д, речі):
 
 
 def _ноги_в_холод(д, речі):
-    """K-HOS-01 і K-WEA-07: спідниця, сукня чи шорти в прохолоду або штани (і комплект) у мороз."""
-    return _відкриті_ноги_в_холод(д, речі) or усі(погода("frost", "deep_frost"), є(("низ", "комплект")))(д, речі)
+    """K-HOS-01 і K-WEA-07: спідниця, сукня чи шорти в прохолоду або штани (і комплект) у мороз, коли надворі довго."""
+    return _відкриті_ноги_в_холод(д, речі) or (
+        д.погода in МОРОЗНІ_СМУГИ and є(("низ", "комплект"))(д, речі) and довго_надворі(д.ситуація) is True)
 
 
 def _щиколотку_видно(д, речі):
@@ -160,8 +162,17 @@ def _масивні_кросівки(д, речі):
         р.слот == "взуття" and певно(р, "kind", "sneakers") and певно(р, "shoe.sole thickness", "thick") for р in речі)
 
 
-_КОЛГОТКИ = ("Additions: tights under a skirt, dress or shorts, sheer for light cloth, dense for wool, knit, leather, in "
-             "the shoe's tone to lengthen, the clothes' to calm; in frost dense, warm, also under trousers not warm by row.")
+
+
+def _колготки(д):
+    """K-HOS-01 і K-WEA-07: у приміщенні колготок не знімеш, тож теплі, і під штани теж, — лише коли надворі довго."""
+    довго = довго_надворі(д.ситуація)
+    мороз = "" if д.погода not in МОРОЗНІ_СМУГИ or довго is False else (
+        "; in frost dense, warm, also under trousers not warm by row" if довго else "; in frost dense")
+    return ("Additions: tights under a skirt, dress or shorts, sheer for light cloth, dense for wool, knit, leather, in the "
+            f"shoe's tone to lengthen, the clothes' to calm{мороз}.")
+
+
 _КРАЙ_БОТИЛЬЙОНА = "An ankle boot cuts a bare leg, but tights join the two: do not change the pair for that."
 _КРАЙ_НА_ГОЛІЙ = усі(_ботильйони_під_спідницею, не(_край_взуття(ноги.УМОВНИЙ)))
 
@@ -176,8 +187,8 @@ _КРАЙ_НА_ГОЛІЙ = усі(_ботильйони_під_спіднице
           "She asked for a longer line and the pointed toe carries it on: give that as the reason for the shoes, not as a sign of "
           "dressiness.",
           усі(_довша_лінія, _гострий_носок), (ОПИС,)),
-    Слово("K-HOS-01", _КОЛГОТКИ, _ноги_в_холод, (СКЛАДАННЯ,), кому=ЖІНКА),
-    Слово("K-HOS-01", _КОЛГОТКИ, усі(_назвав_колготки, _ноги_в_холод), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
+    Слово("K-HOS-01", _колготки, _ноги_в_холод, (СКЛАДАННЯ,), кому=ЖІНКА),
+    Слово("K-HOS-01", _колготки, усі(_назвав_колготки, _ноги_в_холод), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     Слово("K-HOS-02",
           "Cropped trousers show the socks: in the tone of the trousers or shoes.",
           _щиколотку_видно, (СКЛАДАННЯ,), кому=ЖІНКА),

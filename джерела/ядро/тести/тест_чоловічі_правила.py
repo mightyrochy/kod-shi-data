@@ -667,7 +667,7 @@ class Величини(TestCase):
         self.assertNotIn("legs_without_own_layer", _коди(д, _СОРОЧКА, "place bottom | kind shorts | hem above knee",
                                                        "place shoes | kind oxfords | shoe top ends at foot"))
         for код in ("legs_need_long_warm_socks", "no_thermal_layer_under_trousers_in_frost"):
-            self.assertNotIn("колгот", величини.СЛОВА[код]["дія"])
+            self.assertNotIn("колгот", величини.слова(код, {})["дія"])
 
     def test_яскраве_й_рисунки(self):
         яскраве, код = "\nc base, main, red, red, medium, vivid: червоний", "outfit_two_saturated_items"

@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from ядро import величини
 from ядро.величини import тепло as величина
-from ядро.поняття import НЕВІДОМО
+from ядро.поняття import НЕВІДОМО, Ситуація, Факт
 from ядро.річ_таблиці import Волокно, Крамниця
 from ядро.тести.величини_спільне import _погода, _р
 
@@ -365,7 +365,8 @@ class ТеплоОбразу(unittest.TestCase):
         штани = _штани(гріє="moderately / well")
 
         def каже(*речі, погода="deep_frost"):
-            return величини._причини([_пальто(гріє="well"), *речі], _погода(погода))[0].get(код)
+            день = replace(_погода(погода), ситуація=Ситуація(1, {"рух": Факт("walk", "форма")}))
+            return величини._причини([_пальто(гріє="well"), *речі], день)[0].get(код)
 
         self.assertEqual(каже(штани), ({"weather_band": "deep_frost"}, ("ш",)))
         self.assertIsNotNone(каже(_р("ш", "place jumpsuit | kind jumpsuit | warms moderately"), погода="frost"))
