@@ -165,12 +165,13 @@ def _серед(ознака):
 
 # K-MEN-44: куди чоловік шортів не вдягає; роботу поза офісом (`work` без місця) запис дня від офісу не відрізняє.
 _НЕ_ДЛЯ_ШОРТІВ = будь(
-    жалоба, нагода("work", "job_interview", "theatre", "church", "wedding_guest", "formal_event"),
+    жалоба, сказала("письмовий_код"),
+    нагода("work", "job_interview", "theatre", "church", "wedding_guest", "formal_event", "celebration"),
     місце_дня("office", "office_corporate", "office_creative", "theatre", "opera_premiere", "church_service", "wedding",
               "conference", "presentation"))
 # K-MEN-47: «не на роботу, не на вечерю, не на подію».
 _НЕ_ДЛЯ_ДЖОГЕРІВ = будь(
-    _НЕ_ДЛЯ_ШОРТІВ, нагода("date", "celebration"),
+    _НЕ_ДЛЯ_ШОРТІВ, нагода("date"),
     місце_дня("restaurant_casual", "restaurant_upscale", "fine_dining", "festive_dinner"))
 
 
