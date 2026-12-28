@@ -4,7 +4,8 @@ import unittest
 from ядро import питання_речі as таблиця, слова_умов
 from ядро.річ_таблиці import Волокно, Крамниця
 from ядро.тести.тест_річ_таблиці import записи
-from ядро.умови_речі import БЕЗ_ПІДБОРІВ, ДАНІ, ЗОНИ, ЗОНИ_ОБСЯГУ, СЛОВНИК, Збіг, звірити, порушує, слова, тема
+from ядро.умови_речі import (БЕЗ_ПІДБОРІВ, ДАНІ, ЗОНИ, ЗОНИ_ОБСЯГУ, СЛОВНИК, Збіг, відмовлені_відтінки, з_її_слів, звірити,
+                              порушує, слова, тема, чинні)
 from читання_запису import прочитати
 
 НІ, НЕ_ЗНАЄМО, МЕЖА, ТАК = Збіг
@@ -83,6 +84,60 @@ class Словник(unittest.TestCase):
         self.assertIn("none", слова("metal"))
         self.assertEqual(слова("pattern"), ("none", "any"))
         self.assertNotIn("none", слова("hem"))
+
+
+class ДваКольориРазом(unittest.TestCase):
+    """«Чорно-жовтий пуховик» — обидва кольори на одній речі, а не «чорний чи жовтий»."""
+    РАЗОМ = {"kind": ["puffer"], "colours.family": ["black"], "colours.second": ["yellow"]}
+    НАВПАКИ = {"kind": ["puffer"], "colours.family": ["yellow"], "colours.second": ["black"]}
+    ЧОРНИЙ, ЖОВТИЙ = колір("black", "very dark"), колір("yellow")
+
+    @staticmethod
+    def пуховик(*кольори):
+        return річ("\n".join(("place outer layer | kind puffer", *кольори)))
+
+    def test_обидва_кольори_видно_на_самій_речі(self):
+        for кольори, збіг in (((self.ЧОРНИЙ,), НІ), ((self.ЖОВТИЙ,), НІ),
+                              ((self.ЧОРНИЙ, колір("yellow", де="top part", скільки="noticeable")), ТАК),
+                              ((self.ЖОВТИЙ, колір("black", де="pattern", скільки="noticeable")), ТАК),
+                              ((self.ЧОРНИЙ, колір("yellow", де="reverse", скільки="noticeable")), НІ),
+                              ((self.ЧОРНИЙ, колір("yellow", де="trim", скільки="small")), НІ),
+                              ((колір("red"), колір("black", де="sleeves", скільки="noticeable"),
+                                колір("yellow", де="collar", скільки="noticeable")), НІ)):
+            for умови in (self.РАЗОМ, self.НАВПАКИ):
+                self.assertIs(звірити(self.пуховик(*кольори), умови), збіг, кольори)
+        або = {"kind": ["puffer"], "colours.family": ["black", "yellow"]}
+        self.assertIs(звірити(self.пуховик(self.ЧОРНИЙ), або), ТАК)
+
+    def test_відмова_від_поєднання_лишає_кожен_із_кольорів(self):
+        відмова = {к: с for к, с in self.РАЗОМ.items() if к != "kind"}
+        двоколірний = self.пуховик(self.ЧОРНИЙ, колір("yellow", де="sleeves", скільки="noticeable"))
+        self.assertIs(порушує(двоколірний, "речі", відмова), ТАК)
+        self.assertIs(порушує(self.пуховик(self.ЧОРНИЙ), "речі", відмова), НІ)
+        self.assertFalse(відмовлені_відтінки({"речі": [відмова]}))
+
+    def test_просить_двоколірну_попри_відмову_від_одного_з_кольорів(self):
+        без_жовтого = {"colours.family": ["yellow"]}
+        жовті_рукави = колір("yellow", де="sleeves", скільки="noticeable")
+        for основа, збіг in ((self.ЧОРНИЙ, НІ), (колір("red"), ТАК)):
+            self.assertIs(порушує(self.пуховик(основа, жовті_рукави), "речі", без_жовтого, просила=(self.РАЗОМ,)), збіг)
+        self.assertFalse(чинні({"речі": [без_жовтого]}, self.РАЗОМ))
+        for прохання in (self.РАЗОМ, self.НАВПАКИ):  # порядок двох кольорів палітри не міняє
+            self.assertFalse(відмовлені_відтінки({"речі": [без_жовтого]}, (прохання,)))
+
+    def test_комплект_двоколірний_своїми_речами(self):
+        костюм = {"place": ["set"], "colours.family": ["black"], "colours.second": ["white"]}
+        for низ, збіг in (("white", ТАК), ("black", НІ)):
+            запис = річ("place set | kind trouser suit\n+\nplace top | kind blazer\n" + self.ЧОРНИЙ
+                        + "\n+\nplace bottom | kind trousers\n" + колір(низ))
+            self.assertIs(звірити(запис, костюм), збіг, низ)
+
+    def test_картка_й_названа_річ_кажуть_обидва(self):
+        self.assertEqual(слова_умов.умова(self.РАЗОМ), "пуховик, чорний і жовтий разом")
+        її = з_її_слів(self.РАЗОМ)
+        for умови in (self.РАЗОМ, self.НАВПАКИ):
+            self.assertIs(звірити(її, умови), ТАК)
+        self.assertIs(звірити(її, {"colours.family": ["black"], "colours.second": ["white"]}), НІ)
 
 
 class Прохання(unittest.TestCase):
