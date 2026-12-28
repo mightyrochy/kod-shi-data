@@ -474,13 +474,13 @@ def розібрати_ld(сирий):
     з_рисками = re.sub(r'\\(["\\/bfnrt]|u[0-9a-fA-F]{4})|\\', lambda м: м[0] if м[1] else "\\\\", без_коми)
     for т in (сирий, без_коми, з_рисками):
         try:
-            return json.loads(т)
+            return json.loads(т, strict=False)          # голий перенос рядка в описі — не привід губити ціну
         except ValueError:
             pass
     if _ПРИСВОЄННЯ.match(без_коми):
         for м in re.finditer(r"[;\n]\s*(?=[\[{])", без_коми):
             try:
-                д = json.JSONDecoder().raw_decode(без_коми, м.end())[0]
+                д = json.JSONDecoder(strict=False).raw_decode(без_коми, м.end())[0]
             except ValueError:
                 continue
             if any(isinstance(x, dict) and x.keys() & {"@context", "@type", "@graph"} for x in (д if isinstance(д, list) else [д])):

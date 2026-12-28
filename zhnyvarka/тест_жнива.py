@@ -659,7 +659,9 @@ class ФормиЧоловічихКрамниць(unittest.TestCase):
     def test_json_ld_з_присвоєнням_перед_обʼєктом(self):
         обʼєкт = '{"@type": "Product", "name": "Труси", "offers": {"price": "450", "priceCurrency": "UAH"}}'
         блок = '<script type="application/ld+json">%s</script>'
-        for сирий in ('window.product_first_price = 450; ' + обʼєкт, 'window.p = {"a": 1};\n' + обʼєкт + ";"):
+        з_переносом = обʼєкт.replace('"offers"', '"description": "перший\nдругий", "offers"')
+        for сирий in ('window.product_first_price = 450; ' + обʼєкт, 'window.p = {"a": 1};\n' + обʼєкт + ";",
+                      з_переносом, 'window.p = 450; ' + з_переносом):
             with self.subTest(сирий[:30]):
                 ф = жниварка.факти_з_картки(блок % сирий, "https://x.ua/product/1", {})
                 self.assertEqual((ф["ціна"], ф["валюта"]), (450.0, "UAH"))
