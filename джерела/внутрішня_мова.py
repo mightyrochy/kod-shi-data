@@ -4230,6 +4230,9 @@ if _спільні:
                                           "not one; tell him so and suggest renting or his own (values: dress_code)",
     "written_dress_code_part_missing": "the outfit has no part that the dress code on his invitation is built of; name "
                                        "it and suggest renting or his own (values: dress_code, missing — the parts)",
+    "noticeable_colour_outside_dress_code": "the dress code names a colour and the ground of this item is in it, but a "
+                                            "noticeable print or trim is not, so the whole item does not read as that "
+                                            "colour; take one whose every noticeable colour is in it",
     "belt_and_dress_shoes_black_against_brown": "the belt and the leather shoes are both in view, one black and the "
                                                 "other brown; black goes with black and brown with brown (values: "
                                                 "belt, shoes — the colour family of each)",
@@ -4533,7 +4536,7 @@ _ВИД_НЕПЕРЕВІРЕНОГО = "card_unchecked"
     "lead_metal_not_her_wish", "she_asked_jewellery_none_in_outfit", "she_asked_no_jewellery",
     "she_wanted_non_metal_jewellery",
     "jewellery_metal_not_requested", "her_own_item_missing",
-    "requested_item_missing", "outfit_contains_refused_item",
+    "requested_item_missing", "outfit_contains_refused_item", "noticeable_colour_outside_dress_code",
 ))
 
 
