@@ -14,7 +14,7 @@ R-TYP-04 і R-CHEV-12 — у T6-8, т6 §3.6c — у R-USE-06, т8 §A.1–§A.3
 готові палітри екрана «Барви», далекі від неї барви — `готові_палітри.найдальші`.
 
 Чоловікові (`кому=ЧОЛОВІК`, #7493) перший хід додає три слова: K-MEN-72 (чого не казати без запиту), K-MEN-22 (що відповісти, коли
-спитав: з K-MEN-35 — підліток, з K-MEN-71 — гола голова) і K-MEN-09 (з K-MEN-66 — як пояснити пораду). Гардероб з
+спитав: з K-MEN-35 — підліток, з K-MEN-71 — борода й гола голова) і K-MEN-09 (з K-MEN-66 — як пояснити пораду). Гардероб з
 нуля (K-MEN-68) — лише там, де шафу видно.
 """
 from ..стать import ЖІНКА, ЧОЛОВІК
@@ -48,7 +48,7 @@ _ГУБИ = ("Lipstick: redder lips tend to make skin look lighter, darker lips 
         "Never suggest shaving, growing or dyeing facial hair."), ЧОЛОВІК),
     _слово("K-MEN-22", (
         "Asked about age: past sixty, easy collar, softer contrast, few bold details; a teenager picks from two or three, "
-        "sized for months, not years. A collar or glasses can frame a bald head."), ЧОЛОВІК),
+        "sized for months, not years. A beard fills an open neckline; collar or glasses frame a bald head."), ЧОЛОВІК),
     _слово("K-MEN-09", (
         "Change his proportions only for a goal he named; else a good fit is enough. Give each advice one practical "
         "reason: what it goes with, where to wear it."), ЧОЛОВІК),

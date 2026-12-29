@@ -58,6 +58,31 @@ class Борода(TestCase):
             self.assertNotIn("collar", слова["K-MEN-71"])
             self.assertIn("only if asked", слова["K-MEN-71"])
 
+    def test_світла_борода_при_темному_волоссі_не_розширює_розмах(self):
+        # Вхід з приймання #6704. Сива борода світліша навіть за шкіру, але близька до неї.
+        поля = dict(skin_depth="light", hair_depth="very_deep", eye_depth="deep")
+        _, без, слова = _прочитати(_профіль(**поля))
+        self.assertEqual(без, ["medium", "high"])
+        self.assertNotIn("K-CON-01", слова)
+        for форма, тон in (("full", "silver"), ("short", "golden")):
+            with self.subTest(форма=форма):
+                з = _профіль(**поля, beard=форма, beard_depth="very_light", beard_tone=тон)
+                _, класи, слова = _прочитати(з)
+                self.assertEqual(класи, ["low", *без])
+                self.assertNotIn("K-CON-01", слова)
+                self.assertFalse(any(ч["риса"] == "борода" and ч["роль"] == "світле" for п in _меню(з) for ч in п["чому"]))
+
+    def test_сива_борода_на_світлій_і_темній_шкірі(self):
+        борода = dict(beard="full", beard_depth="very_light", beard_tone="silver")
+        for шкіра, без, з in (("very_light", ["high"], ["low", "high"]), ("very_deep", ["low", "medium"], ["high"])):
+            with self.subTest(шкіра=шкіра):
+                риси = dict(skin_depth=шкіра, hair_depth="very_deep", eye_depth="deep")
+                особа, початковий, _ = _прочитати(_профіль(**риси))
+                портрет, контраст, слова = _прочитати(_профіль(**риси, **борода))
+                self.assertEqual((початковий, контраст), (без, з))
+                self.assertEqual(особа["undertone"], портрет["undertone"])
+                self.assertEqual("K-CON-01" in слова, з == ["high"])
+
     def test_борода_на_голеній_голові_не_стає_волоссям(self):
         for глибина, тон, клас in (("very_deep", "neutral", ["medium", "high"]), ("light", "silver", ["low"])):
             з = _профіль("none", beard="long", beard_depth=глибина, beard_tone=тон)

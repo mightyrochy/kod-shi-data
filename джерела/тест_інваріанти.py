@@ -5440,6 +5440,12 @@ class БарвиЗаДрапуванням(unittest.TestCase):
         self.assertIn("collar", порада["K-MEN-71"])
         self.assertIn("bow tie", порада["K-MEN-71"])
 
+        # Випадок приймання #6704. Сива борода на світлій шкірі не підказує різкий перепад.
+        класи, слова, _ = образ(hair_depth="very_deep", hair_grey="none", eye_depth="deep",
+                               beard="full", beard_depth="very_light", beard_tone="silver")
+        self.assertIn("low", класи)
+        self.assertNotIn("K-CON-01", слова)
+
     def test_одна_відповідь_змінює_підтон_але_не_відсіває_нейтралі(self):
         from вибір_дня import промпт
         from ядро.відтінки import ВІДТІНКИ

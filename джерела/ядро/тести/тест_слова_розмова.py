@@ -239,6 +239,12 @@ class РозмоваЗЧоловіком(unittest.TestCase):
         self.assertIn("only for a goal he named", слова["K-MEN-09"])
         self.assertIn("K-MEN-68.wardrobe", self._слова(слова_правил.РОЗМОВА_З_ФАКТАМИ))
 
+    def test_про_бороду_лише_якщо_спитав(self):
+        слова = self._слова(слова_правил.РОЗМОВА)
+        self.assertIn("A beard fills an open neckline", слова["K-MEN-22"])
+        self.assertIn("unless asked", слова["K-MEN-72"])
+        self.assertIn("Never suggest shaving, growing or dyeing", слова["K-MEN-72"])
+
     def test_сукні_й_помада_лише_на_його_слово(self):
         слова = self._слова(слова_правил.РОЗМОВА)
         self.assertNotIn("dresses", слова["R-USE-09"])
