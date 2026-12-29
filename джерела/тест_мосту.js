@@ -844,6 +844,95 @@ const пнг = байтів => {
       body:JSON.stringify({model:"claude-sonnet-5", messages:[]})}), env3);
   тест("без секрета провайдера → 500 і названо, якого", в.status === 500 && /ANTHROPIC_API_KEY/.test(await в.text()), в.status);
 
+  console.log("6. МІСЦЕ ВИКЛИКУ CLAUDE І ВІДМОВА В ДОСТУПІ");
+  {
+    const {ClaudeUS, default: зовні} = await import("./claude-us/worker.mjs");
+    const обєкт = new ClaudeUS({id:{jurisdiction:"us"}});
+    const модель = "claude-sonnet-5-6", тіло = {model:модель, messages:[{role:"user", content:"Вітаю"}]};
+    const запис = {error:{type:"forbidden", message:"Request not allowed"}};
+    const відхилити = () => Response.json(запис, {status:403,
+      headers:{"cf-ray":"abcd-CMH", "request-id":"req_123"}});
+    відповідач = відхилити;
+    вихідні.length = 0;
+    в = await зап(тіло);
+    const причина = await в.json();
+    тест("прямий 403 Anthropic → названо провайдера й збережено причину, одна спроба",
+         в.status === 403 && причина.error.type === "forbidden" && /Anthropic.*Request not allowed/.test(причина.error.message)
+         && причина.request_id === "req_123" && вихідні.length === 1 && в.headers.get("x-route") === "messages",
+         [в.status, причина, вихідні.length]);
+
+    let звязків = 0, регіон, відправлено = [], списано = 0;
+    const привязка = {jurisdiction(код) {
+      регіон = код;
+      return {getByName:() => ({fetch(url, параметри) {
+        звязків++;
+        return обєкт.fetch(new Request(url, параметри));
+      }})};
+    }};
+    const умови = {...env, ANTHROPIC_API_KEY:"mock", GEMINI_API_KEY:"mock", CLAUDE_US:привязка,
+      COUNTER:{get:async () => списано, put:async (_, число) => { списано = +число; }}};
+    const сторінка = await М.fetch(new Request("https://w.workers.dev/"), умови);
+    тест("на GET видно прив’язку без звернення до моделі", /Є прив’язка ClaudeUS/.test(await сторінка.text())
+         && !звязків && !списано, сторінка.status);
+    const спробувати = (дані=тіло, токен="tok-a1") => {
+      const запит = new Request("https://w.workers.dev/", {method:"POST", body:JSON.stringify(дані),
+        headers:{"Origin":env.ALLOWED_ORIGINS, "x-lyusterko-token":токен, "x-api-key":"client"}});
+      запит.cf = {colo:"VIE"};
+      return М.fetch(запит, умови);
+    };
+    globalThis.fetch = async (url, параметри) => {
+      відправлено.push(new Request(url, {...параметри, duplex:"half"}));
+      return відповідач();
+    };
+    в = await спробувати(тіло, "unknown");
+    тест("без доступу немає ані виклику ClaudeUS, ані списання",
+         в.status === 401 && !звязків && !списано && !відправлено.length, в.status);
+    в = await зап({}, {method:"HEAD", origin:"https://other.example", токен:""});
+    тест("HEAD без токена підтверджує лише відмову за походженням",
+         в.status === 403 && в.headers.get("x-bridge-error") === "origin" && !відправлено.length, в.status);
+    в = await спробувати();
+    const перший = відправлено[0], дані = await перший?.json();
+    тест("з прив'язкою лише ClaudeUS у США, один вихід на Messages без токена, редиректи вимкнено",
+         регіон === "us" && звязків === 1 && відправлено.length === 1 && перший.url === "https://api.anthropic.com/v1/messages"
+         && перший.redirect === "manual" && перший.headers.get("x-api-key") === "mock"
+         && !перший.headers.has("x-lyusterko-token") && перший.headers.has("anthropic-version")
+         && дані.model === модель && дані.messages[0].content === "Вітаю" && !("_думки" in дані),
+         [регіон, звязків, відправлено.length]);
+    тест("403 із ClaudeUS не породжує другого платного виклику, вхід і вузол API розділено",
+         в.status === 403 && списано === 1 && в.headers.get("x-attempts") === модель + ":effort=403"
+         && в.headers.get("x-provider") === "anthropic" && в.headers.get("x-route") === "messages-us"
+         && в.headers.get("x-bridge-colo") === "VIE" && в.headers.get("x-provider-colo") === "CMH"
+         && ["cf-placement","x-bridge-colo","x-provider-colo"].every(ім => в.headers.get("Access-Control-Expose-Headers").includes(ім))
+         && !(await в.text()).includes("mock"), в.status);
+    відповідач = () => Response.json({content:[{type:"text",text:"Осінь"}]});
+    в = await спробувати();
+    тест("через ClaudeUS повертається відповідь Claude", в.status === 200
+         && (await в.json()).content[0].text === "Осінь" && звязків === 2 && відправлено.length === 2, в.status);
+    відповідач = () => new Response(null, {status:307, headers:{location:"https://evil.example"}});
+    в = await спробувати();
+    тест("редирект не дістає ключа, немає повтору через інший маршрут",
+         в.status === 422 && !в.headers.has("x-provider") && відправлено.length === 3 && звязків === 3, в.status);
+    відповідач = () => Response.json({error:{message:"permission denied"}}, {status:403});
+    в = await спробувати({...тіло, model:"gemini-3.5-flash-lite"});
+    тест("Gemini оминає ClaudeUS", в.status === 403 && звязків === 3 && в.headers.get("x-provider") === "gemini", в.status);
+    const чужий = new Request("https://evil.example/", {method:"POST"});
+    let відмова = false;
+    try { await обєкт.fetch(чужий); } catch { відмова = true; }
+    тест("довільна адреса й публічний вхід не викликають модель",
+         відмова && (await зовні.fetch(чужий)).status === 404 && відправлено.length === 4, відправлено.length);
+
+    // Два збори по чотири. Не відпускаємо жодної відповіді, доки всі вісім не дійшли до API.
+    const завершити = [];
+    відповідач = () => new Promise(resolve => завершити.push(() =>
+      resolve(Response.json({content:[{type:"text",text:"Осінь"}]}))));
+    const збір = Promise.all(Array.from({length:8}, () => спробувати()));
+    for (let i = 0; i < 100 && завершити.length < 8; i++) await new Promise(r => setTimeout(r, 5));
+    тест("два збори через один об’єкт ClaudeUS не чекають попередньої відповіді", завершити.length === 8, завершити.length);
+    завершити.forEach(готово => готово());
+    тест("вісім відповідей двох зборів повернулися", (await збір).every(в => в.status === 200));
+
+  }
+
   console.log(провалів ? ("ВПАЛО " + провалів) : "МІСТ: усе зелене");
   process.exit(провалів ? 1 : 0);
 })().catch(e => { console.error("тест не запустився:", e); process.exit(2); });

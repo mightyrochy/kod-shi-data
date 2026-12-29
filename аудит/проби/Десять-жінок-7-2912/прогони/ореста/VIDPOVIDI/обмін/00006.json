@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"The day is Sunday. She is performing with her choir. The performance is at a house of culture. She is 49 years old. She wears clothing size 50. Her shoe size is 40. She needs a dark bottom. She needs something light on top. Nothing should press anywhere. They will be standing. She needs to be able to breathe freely. It is warm in the hall. Her husband is driving her there by car. It is minus two degrees outside.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": {\"value\": [{\"place\": [\"bottom\"], \"colours.lightness\": [\"dark\", \"very dark\"]}, {\"place\": [\"top\"], \"colours.lightness\": [\"very light\", \"light\"]}, {\"fit.top\": [\"straight\", \"loose\", \"voluminous\"], \"fit.waist\": [\"straight\", \"loose\", \"voluminous\"], \"fit.belly\": [\"straight\", \"loose\", \"voluminous\"], \"fit.hips\": [\"straight\", \"loose\", \"voluminous\"]}], \"source\": \"her_words\"}, \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"theatre\", \"source\": \"derived\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"sunday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"stand\", \"source\": \"her_words\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"theatre\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"theatre\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}], \"place\": \"theatre\", \"unknown\": [\"role\", \"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#e6bfa4\", \"hair_hex\": \"#875839\", \"eyes_hex\": \"#4a6b4b\", \"height_cm\": 170, \"girths_cm\": {\"shoulders\": 102, \"bust\": 104, \"waist\": 86, \"hips\": 112}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Blouse: relaxed straight cut with a soft round neckline, loose set-in sleeves to the wrist, hip length and worn untucked, ivory (#F4EFE3), matte viscose crepe that breathes.\\n\\nTrousers: straight, wide-leg cut with a flat front and soft elasticated waistband that sits without pressing, full length to the top of the foot, deep navy (#1C2440), fluid viscose-blend crepe with a little stretch.\\n\\nCoat: straight, roomy wool coat with a notch collar, below the knee, dark chocolate (#3B2A24), wool blend with a warm quilted lining, for the way to and from the car and taken off before you go on.\\n\\nShoes: closed-toe pumps with a rounded toe, roomy fit and low block heel, size 40, black (#141414), soft leather with a cushioned insole, carried in a bag to change into.\\n\\nWinter boots: ankle boots with a flat, grippy sole and side zip, size 40, black (#141414), leather with a warm lining, for the journey.\\n\\nEarrings: small drop earrings, short, warm gold (#C9A55C), polished metal.\\n\\nScarf: long soft scarf, loosely draped for outdoors only, muted forest green (#4F6B50), wool and cashmere blend.\\n\\nThe ivory blouse and navy trousers give you the light top and dark bottom a choir stage calls for, in a smart and calm way. The loose blouse, soft waistband and breathable fabrics leave you free to take full breaths and stand comfortably in a warm hall. Ivory and warm gold sit softly with your skin and auburn-brown hair, while the green scarf picks up your eyes on the way there. The warm coat and boots cover the frosty walk to the car, and the cushioned low heels keep your feet steady through the performance.\"}],\"usage\":{\"input_tokens\":2523,\"output_tokens\":595},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.152
+ }
+}

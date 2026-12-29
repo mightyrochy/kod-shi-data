@@ -65,11 +65,9 @@ _ОЦІНКИ_ВЖИВАНИХ = {"ідеальний", "дуже хороший
 _ВЖИВАНИЙ_СТАН = {"вживаний", "вживана", "вживане", "вживані", "б/в", "pre-owned"}
 
 # Параметри надходять із XML жниварки, а не створюються модулями рушія.
-# У повному каталозі 23.11.2026: свотч — 619 записів, наявність — 28 012.
 ЗОВНІШНІ_ВХОДИ = {
     "слоти_називний": "таблиця показу `прилади/експорт_показу.py` (ТАБЛИЦІ): назви місць речі, одні для сторінки й індексу",
     "свотч_hex": "param XML: магазинний свотч #rrggbb; запасний після виміряного колір_hex_фото",
-    "наявність": "param XML: значення нема виключає товар; інакше зберігається тристановий available парсера",
 }
 
 
@@ -220,14 +218,10 @@ def prepare(offer, native, blocked):
                 images.append(image)
             if len(images)==2:
                 break
-    available=offer.get("available")
-    named_status=text(params.get("наявність"))
-    if named_status=="нема":
-        available=False
     material=best_material(offer,native)
     harvested=text(params.get("знято"))
     row = [identifier,name,slot,слово_виду(native,original_slot),shop,price,swatch,hue,web_url(offer.get("url")),images,
-           tags_for(offer,native,original_slot,material), material, available, harvested,
+           tags_for(offer,native,original_slot,material), material, offer.get("available"), harvested,
            bool(native) and not native.get("без_показу")]  # `inEngine`: чи бере її добір (`протокол._каталог`)
     if стан := крамниця_вказала_стан(offer):
         row.append(стан)

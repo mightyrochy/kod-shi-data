@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is his.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory|neckwear|waistcoat|pocket square|cufflinks|tie clip\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Sweater: crew-neck, regular fit with an open neckline that sits away from the throat, hip length, muted denim blue (#4a6580), fine merino knit\\nT-shirt: crew-neck, slim-regular fit, waist to hip length, soft light grey (#b9bcc0), cotton jersey, worn under the sweater\\nTrousers: straight, slightly tapered chinos with a mid rise, ending at the ankle bone with no bunching, charcoal grey (#44474c), brushed cotton twill\\nJacket: short insulated jacket with a stand collar that can be left open, ending at the hip, clean lines, dark navy (#243047), matte water-resistant shell with light down or synthetic filling\\nBoots: round-toe lace-up ankle boots with a grippy rubber sole, size 40, dark grey (#3a3b3e), nubuck with warm lining\\nSocks: mid-calf, charcoal grey (#44474c), wool blend\\nBeanie: close-fitting with a folded edge, slate grey (#6b7078), soft wool knit\\nGloves: short and close-fitting, dark navy (#243047), knitted wool\\n\\nThe grey and blue you like run through the whole look in calm, muted shades that suit a family day out. The short jacket keeps the proportions tidy and is easy to take off in the warm circus, where the merino sweater over a T-shirt stays comfortable without a high collar. Dark trousers flowing into dark boots make a clean, continuous line. The warm layers and grippy soles cover the frosty walk and trolleybus ride, and the outfit is still relaxed enough for ice cream afterwards.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"джинсово-блакитний светр із мериносової вовни\\\",\\\"details\\\":\\\"круглий виріз, стандартна посадка з вільною горловиною, що не прилягає до шиї, довжина до стегон, тонкий трикотаж із мериносової вовни\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#4a6580\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"світло-сіра бавовняна футболка\\\",\\\"details\\\":\\\"круглий виріз, приталено-стандартна посадка, довжина від талії до стегон, бавовняний джерсі, під светром\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#b9bcc0\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"графітові штани чинос\\\",\\\"details\\\":\\\"прямі, злегка звужені, середня посадка, довжина до кісточки без складок унизу, щільна начісна бавовняна саржа\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#44474c\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-синя утеплена куртка\\\",\\\"details\\\":\\\"коротка, комір-стійка, який можна залишити розстебнутим, довжина до стегон, чіткі лінії, матова водовідштовхувальна тканина з легким пуховим або синтетичним наповнювачем\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#243047\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-сірі черевики з нубуку\\\",\\\"details\\\":\\\"круглий носок, шнурівка, висота до кісточки, гумова підошва з протектором, нубук із теплою підкладкою, розмір 40\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#3a3b3e\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"графітові вовняні шкарпетки\\\",\\\"details\\\":\\\"до середини литки, суміш вовни\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#44474c\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"сланцево-сіра вовняна шапка біні\\\",\\\"details\\\":\\\"прилягає до голови, з відворотом, м’який вовняний трикотаж\\\",\\\"slot\\\":\\\"headwear\\\",\\\"color_hex\\\":\\\"#6b7078\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-сині в’язані рукавички\\\",\\\"details\\\":\\\"короткі, щільно прилягають, в’язана вовна\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#243047\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2368,\"output_tokens\":730},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.589
+ }
+}

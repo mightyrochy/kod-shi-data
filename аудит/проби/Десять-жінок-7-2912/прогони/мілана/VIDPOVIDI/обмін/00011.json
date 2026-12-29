@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Blouse: relaxed, straight cut with a soft V-neck and long sleeves, hip length, worn untucked, deep teal (#1F5C63), matte silk-blend crepe\\nTrousers: high-rise with a flat, comfortable waistband and fluid wide straight legs, full length just clear of the ground, ink navy (#1E2638), draped wool-blend crepe\\nCoat: straight, unbelted single-breasted cut with a high collar, mid-calf length, warm camel (#A57C52), water-repellent wool blend with a warm lining\\nScarf: long rectangle, worn loose, soft cream (#EADFCB), wool and cashmere\\nAnkle boots: almond toe with a low, stable block heel and a grippy sole, ankle height, black (#161414), waterproof leather\\nEarrings: sculptural drops, short, antique gold (#B08D57), gold-plated brass\\nBag: structured top-handle bag with a shoulder strap, medium size, dark chocolate (#3B2A20), water-resistant grained leather\\nUmbrella: compact folding style, short, burgundy (#6D2232), water-repellent polyester\\n\\nThe teal blouse and gold earrings look festive against your warm coloring, while separates in matte and softly draped fabrics feel dressy for an office party without reading as wedding guest. The blouse skims past your middle and the trousers fall fluidly, so nothing clings to your belly. The lined coat, scarf, waterproof boots and umbrella see you through the metro and the drizzly walk, and once they come off indoors you are comfortable in the warm office.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"темно-бірюзова блуза\\\",\\\"details\\\":\\\"вільний прямий крій, м’який V-подібний виріз, довгі рукави, довжина до стегон, носиться навипуск, матовий креп із домішкою шовку\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#1F5C63\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорнильно-сині штани\\\",\\\"details\\\":\\\"висока посадка з пласким зручним поясом, струмливі широкі прямі штанини, повна довжина трохи вище землі, м’який драпірований креп із домішкою вовни\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#1E2638\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"тепле кемелове пальто\\\",\\\"details\\\":\\\"прямий однобортний крій без пояса, високий комір, довжина до середини литки, водовідштовхувальна вовняна суміш із теплою підкладкою\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#A57C52\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"м’який кремовий шарф\\\",\\\"details\\\":\\\"довгий прямокутний, носиться вільно, вовна та кашемір\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#EADFCB\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорні черевики\\\",\\\"details\\\":\\\"мигдалеподібний носок, низький стійкий блочний каблук, неслизька підошва, висота до щиколотки, водонепроникна шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#161414\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"сережки кольору античного золота\\\",\\\"details\\\":\\\"короткі скульптурні підвіски, позолочена латунь\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#B08D57\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-шоколадна сумка\\\",\\\"details\\\":\\\"структурована, з верхньою ручкою та плечовим ременем, середній розмір, водостійка зерниста шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#3B2A20\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"бордова складана парасолька\\\",\\\"details\\\":\\\"компактна складана, коротка, водовідштовхувальний поліестер\\\",\\\"slot\\\":\\\"accessory\\\",\\\"color_hex\\\":\\\"#6D2232\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2320,\"output_tokens\":840},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.851
+ }
+}
