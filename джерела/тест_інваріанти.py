@@ -6636,8 +6636,9 @@ class ПаспортДня(unittest.TestCase):
         двір = картка("завтра їду з братом за місто " + уривок, {},
                       [{"place": "home", "outdoors": True, "part_of_day": "day", "quote": уривок}])
         дім = картка("вечеря вдома", {}, [{"place": "home", "outdoors": False, "quote": "вечеря вдома"}])
+        виступ = картка("я виступаю", {"role": _ф("speaker", "я виступаю")}, [])
         subprocess.run(["node", "тест_показу.js", "--паспорт-дня"], cwd=ТУТ, check=True,
-                       input=json.dumps([весілля, двір, дім], ensure_ascii=False), text=True)
+                       input=json.dumps([весілля, двір, дім, виступ], ensure_ascii=False), text=True)
 
 
 class Ядро_ПоляФормиВСитуації(unittest.TestCase):
