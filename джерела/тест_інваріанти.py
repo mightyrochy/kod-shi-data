@@ -2432,6 +2432,49 @@ class Е2_МежаОдинЧитач(unittest.TestCase):
         self.assertEqual([(х["частина"], х["чому"]) for х in прийнято["відкинуто"]], [("works", "invalid_sentence")])
 
 
+class Примірка_КолірЗФото(unittest.TestCase):
+    def test_з_фото_лише_крій_край_і_дії_без_кольору_чи_рисунка(self):
+        """Піджак ж53-9479cd01ba17b519ee05@legendaclass.com і поради карток Аркадія й Панаса з прогону №7."""
+        import приміряння
+        from ядро.вигляд_для_примірки import вигляд
+        from ядро.тести.записи_проб import річ_запису
+
+        запис = річ_запису(
+            "d visible buttons at front, main: two dark brown horn-look buttons, single-breasted front\n"
+            "c base, main, camel / beige, beige, medium, muted, warm: light tan beige\n"
+            "place outer layer | kind suit jacket / tailored jacket | metal none\n"
+            "hem widest hips | sleeve wrist | closure front single-breasted; with buttons; top point under bust / waist",
+            редакція=7)
+        піджак = {"слот": "верхній_шар", "назва": "костюмний піджак кольору кемел", "для_примірки": вигляд(запис)}
+        сорочка = {"слот": "верх", "назва": "біла сорочка у смужку", "власна": True,
+                   "деталі": "pinstriped in burgundy", "hex": "#a43450"}
+        штани = {"слот": "низ", "для_примірки": {"kind": "trousers", "colors": "taupe", "ends_at": "ankle",
+                                               "looks": "rise high, metal silver. pattern: sand check. details: crimson zip"}}
+        поради = ["Заправ білу сорочку в штани й розстебни верхній ґудзик, щоб пояс виглядав охайно, а комір лежав вільніше.",
+                  "У пабі один раз підкоти манжети сорочки, і образ виглядатиме невимушено.",
+                  "Leave the camel jacket open. Roll up the pinstriped shirt sleeves.",
+                  "Шарф оберни один раз і заправ кінці під пальто, щоб вони не бовталися в дорозі й бордовий колір лишався біля обличчя."]
+        for повтор in (False, True):
+            with self.subTest(повтор=повтор):
+                текст = json.loads(приміряння.приміряння({"з_фото": [піджак, сорочка, штани], "як_носити": поради,
+                                                       "обличчя": True, "повтор": повтор, "sex": "man"}))["промпт"]
+                запит = json.loads(текст)
+                self.assertNotRegex(текст.lower(), "кемел|camel|beige|brown|білу|смуж|pinstripe|бордов|burgundy|#a43450"
+                                                    "|silver|sand|check|crimson|taupe")
+                self.assertEqual([р["photo"] for р in запит["item_photos"]], [3, 4, 5])
+                self.assertIn("suit jacket", запит["item_photos"][0]["kind"])
+                self.assertEqual(запит["item_photos"][0]["ends_at"], "widest hips")
+                self.assertTrue(запит["item_photos"][1]["his"])
+                self.assertEqual(запит["item_photos"][2]["looks"], "rise high")
+                дії = " ".join(запит["how_to_wear"]).lower()
+                for дія in ("заправ", "розстебни", "підкоти", "open", "roll up"):
+                    self.assertIn(дія, дії)
+        без = json.loads(приміряння.промпт([штани], [піджак, сорочка]))
+        self.assertIn("light tan beige", без["items_without_photo"][0]["colors"])
+        self.assertIn("dark brown", без["items_without_photo"][0]["looks"])
+        self.assertEqual(без["items_without_photo"][1]["name"], сорочка["назва"])
+
+
 class Фото_МежаОцінки(unittest.TestCase):
     def test_часткова_оцінка_і_уточнення_тієї_самої_речі(self):
         """#5917 / 17782: обміни seed3_39, 41 і 42 сцени 6б, рамки з відтворених фігур стенда."""
@@ -7840,6 +7883,7 @@ class Інтерфейс_СтанРечі(unittest.TestCase):
     Фото_МежаОцінки.test_вдале_за_подробицею_речі,
     Фото_МежаОцінки.test_одна_зміна_з_гардероба_чи_як_носити,
     Фото_МежаОцінки.test_питання_під_карткою_той_самий_договір,
+    Примірка_КолірЗФото.test_з_фото_лише_крій_край_і_дії_без_кольору_чи_рисунка,
     Фото_МежаОцінки.test_знахідка_має_слова_без_кодів_і_чисел,
     Е2_СхемаСкладання.test_хибний_образ_відкидає_лише_себе,
     Е2_СхемаСкладання.test_далі_йдуть_лише_прийняті_образи,

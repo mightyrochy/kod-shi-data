@@ -18,12 +18,16 @@
 Прозу опису образу сюди не шлють: вона писалась для жінки й конкурує з речами.
 """
 import json as _json
+import re as _re
 
 import колір_річ as _КОЛІР
 import збирач_промптів as _ЗП
 import внутрішня_мова as _ВМ
 import слова_про_нього as _ВІН
+from ядро.вигляд_для_примірки import ВИДНЕ
 from ядро.місце_речі import ЙОГО_СЛОТИ
+from ядро.назва_речі import ВИДИ, МІСЦЯ
+from ядро.питання_речі import УСІ_СЛОВА
 from ядро.стать import ЖІНКА, ЧОЛОВІК, з_профілю as _стать
 
 ЗОВНІШНІ_ВХОДИ = {
@@ -40,20 +44,91 @@ from ядро.стать import ЖІНКА, ЧОЛОВІК, з_профілю as
 }
 
 
+# Лише коди таблиці. У вигляді, що вже лежить у бібліотеці, після крою йде вільна назва матеріалу,
+# рисунка й деталей. Колір може назвати навіть ґудзик. Метал має відтінок, поверхня — рисунок.
+_ВИДИ = frozenset((*УСІ_СЛОВА["kind"], *УСІ_СЛОВА["place"]))
+_ФОРМИ = {форма for форми in (*ВИДИ.values(), *МІСЦЯ.values()) for форма in форми[1:]}
+_КРІЙ = {назва + " " + слово for назва, ключ in ВИДНЕ if ключ not in ("metal", "surface")
+         for слово in УСІ_СЛОВА[ключ]}
+
+
+def _види(текст):
+    """Вид речі без вільних уточнень моделі."""
+    return " / ".join(в for в in текст.split(" / ") if в in _ВИДИ)
+
+
+def _з_таблиці(текст, край):
+    """Край або крій з переліку відповідей таблиці. У комплекту кожна частина має свій вид."""
+    фрази = []
+    for частина in текст.split(" | "):
+        вид, _, опис = частина.rpartition(": ") if край else частина.partition(". ")[0].rpartition(": ")
+        if вид and not (вид := _види(вид)):
+            continue
+        if край:
+            слова = " / ".join(с for с in опис.split(" / ") if с in УСІ_СЛОВА["hem"])
+        else:
+            слова = ", ".join(с for с in _re.split(r", (?!cm )", опис) if с in _КРІЙ)
+        if слова:
+            фрази.append(f"{вид}: {слова}" if вид else слова)
+    return " | ".join(фрази)
+
+
+# Як носити — поради стилістки, сучасні українською й давні англійською. Дії, їхнє заперечення, предмети
+# та положення на тілі мають скінченний словник. Переліку всіх відтінків і рисунків у вільній мові немає.
+_ДІЇ = frozenset("""
+заправ заправити заправляй заправлено заправлена заправлений заправленою навипуск випусти випустити випущеною
+розстебни розстібни розстебнути розстібай розстібнуто розстебнуто розстебнутий розстебнута розстебнутим розстебнутою
+застебни застібни застебнути застібай застебнуто застебнутий застебнута застебнутим застебнутою
+підкоти підкотити підкочено підкочені підкочуй закоти закотити закочені підгорни підверни підвернути
+підніми підняти оберни обгорни обмотай склади зав'яжи зав'язати затягни накинь натягни відкритим відкритою
+open unbutton unbuttoned undone button buttoned zip zipped unzip unzipped fasten fastened unfastened closed
+tuck tucked untucked half-tucked roll rolled rolled-up pushed push fold folded cuffed tie tied knot knotted
+wrap wrapped belt belted drape draped sling slung
+""".split())
+_ЗВʼЯЗКИ = frozenset("""
+в у під за на до крізь через поверх усередину й і не його її них нього неї один два раз рази спереду лише
+частково повністю доверху трохи назовні верхній нижній верхні верхнього нижнього ґудзик ґудзики ґудзика
+рукав рукави рукавів манжети манжет комір коміра кінці ліктя ліктів талії плечі плеча вузлом
+the a it in on up to over into under around through at with and not only once twice front half fully
+partly out off leave keep top bottom buttons sleeve sleeves cuff cuffs collar elbow elbows waist shoulder don't never
+""".split()) | {с for ф in (*_ФОРМИ, *_ВИДИ) for с in ф.split()}
+
+
+def _як_носити(поради):
+    """До картинки доходять лише дії зі словника, без пояснення, навіщо так носити."""
+    for порада in поради or ():
+        for фраза in _re.split(r"[.;!?]", str(порада or "").lower().replace("’", "'").replace("ʼ", "'")):
+            дія = _re.split(r",?\s+(?:щоб|тоді|бо|because|so)\b", фраза, maxsplit=1)[0]
+            слова = _re.findall(r"[\w'-]+", дія)
+            if not _ДІЇ.isdisjoint(слова):
+                yield " ".join(с for с in слова if с in _ДІЇ or с in _ЗВʼЯЗКИ)
+
+
 def опис_речі(р, *, з_фото=False):
-    """Річ картки → що про неї знає модель картинки. Колір словами — лише речі без фото."""
+    """Річ картки → що про неї знає модель картинки. Колір і рисунок словами — лише речі без фото."""
     вид = р.get("для_примірки")
-    if isinstance(вид, dict) and вид.get("kind"):
-        о = {к: вид[к] for к in ("kind", "ends_at", "looks", "colors") if вид.get(к) and not (з_фото and к == "colors")}
+    if not isinstance(вид, dict):
+        вид = {}
+    if з_фото:
+        о = {}
+        if назва := _види(вид.get("kind") or ""):
+            о["kind"] = назва
+        elif (р.get("назва") or "").lower() in _ФОРМИ:
+            о["name"] = р["назва"]
+        for ключ in ("ends_at", "looks"):
+            if опис := _з_таблиці(вид.get(ключ) or "", ключ == "ends_at"):
+                о[ключ] = опис
+    elif вид.get("kind"):
+        о = {к: вид[к] for к in ("kind", "ends_at", "looks", "colors") if вид.get(к)}
     else:
-        # слот без коду — «unknown», не українське слово (п.12)
-        слот = р.get("слот")
-        о = {"slot": _ВМ.код("slot", слот) or ЙОГО_СЛОТИ.get(слот) or _ВМ.UNKNOWN,
-             "name": р.get("назва") or _ВМ.UNKNOWN}
+        о = {"name": р.get("назва") or _ВМ.UNKNOWN}
         if р.get("деталі"):
             о["details"] = р["деталі"]
-        if not з_фото and (колір := _КОЛІР.hex_кольору(р)):
+        if колір := _КОЛІР.hex_кольору(р):
             о["color_hex"] = колір
+    if "kind" not in о:
+        слот = р.get("слот")
+        о["slot"] = _ВМ.код("slot", слот) or ЙОГО_СЛОТИ.get(слот) or _ВМ.UNKNOWN
     if р.get("власна"):
         о["hers"] = True
     return о
@@ -85,8 +160,8 @@ _КРАЙ = ("where the lower edge of the item is on the body", "end the item ex
                     "features, brows, lips and face width"),
         _ЗП.Поле("item_photos", "the outfit items on the attached photos, with their photo numbers",
                  як="take from each photo only the item named for it: the photo may show a whole outfit on "
-                    "a model. The photo alone decides the color: keep its exact hue, undertone and depth, so that a "
-                    "near-black stays near-black and a cream stays cream. Draw the cut, length, fabric and details as "
+                    "a model. The photo alone decides the color and pattern: keep their exact hue, undertone, "
+                    "depth, motif and scale. Draw the cut, length, fabric and details as "
                     "on the photo; shoes keep their heel height, toe and sole"),
         _ЗП.Поле("items_without_photo", "the outfit items that have no photo, with all that is known about them",
                  як="she wears them too: draw them from this description"),
@@ -127,7 +202,7 @@ def промпт(з_фото=(), без_фото=(), макіяж=None, як_н�
                 item_photos=[dict({"photo": н}, **опис_речі(р, з_фото=True))
                              for н, р in enumerate(з_фото or (), 3 if обличчя else 2)],
                 items_without_photo=[опис_речі(р) for р in (без_фото or ())],
-                makeup=мк, how_to_wear=[str(х) for х in (як_носити or ()) if str(х or "").strip()],
+                makeup=мк, how_to_wear=list(_як_носити(як_носити)),
                 previous_picture=("wider than photo 1: several frames side by side" if повтор else None))
     лишається = (_ЛИШАЄТЬСЯ_З_МАКІЯЖЕМ if мк else _ЛИШАЄТЬСЯ).format(волосся=_ВОЛОССЯ[стать])
     запит = _ЗП.зібрати(_dc.replace(ПРИМІРЯННЯ, правила=(лишається,) + ПРИМІРЯННЯ.правила[1:]), дані)

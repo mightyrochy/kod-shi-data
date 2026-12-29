@@ -1006,6 +1006,8 @@ pre{background:var(--аркуш);border:1px solid var(--межа);padding:12px;
 /* ── ПЕРЕГЛЯД НА ВЕСЬ ЕКРАН ────────────────────────────────────────────── */
 .перегляд{position:fixed;inset:0;z-index:60;background:#111;display:flex;align-items:center;justify-content:center;padding:0}
 .перегляд[hidden]{display:none}
+.перегляд:has(.pair-from-words){flex-direction:column;color:white}
+.перегляд:has(.pair-from-words) img{min-height:0}
 .перегляд img{max-width:100vw;max-height:100vh;object-fit:contain;display:block}
 .перегляд button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:16px;width:44px;height:44px;padding:0;clip-path:none;
   border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.5);color:#fff;font:400 26px/1 var(--дисплей)}
@@ -2000,8 +2002,10 @@ html[data-pair-looks=product] .pair-app #картки .картка:has(>.кол
 /* кадр на весь екран (`pair-full`): вікно без полів, зверху лише назва й «закрити» */
 .studio-sheet:has(.pair-full) { width:100vw; max-width:100vw; height:100dvh; max-height:100dvh; margin:0; padding:10px 0 0; border:0; border-radius:0; box-sizing:border-box; }
 .studio-sheet:has(.pair-full) .studio-sheet-head { margin:0; padding:0 14px 8px; }
-.pair-full { display:block; width:100%; padding:0; border:0; background:none; }
-.pair-full>img { display:block; width:100%; height:calc(100dvh - 74px); object-fit:contain; }
+.studio-sheet:has(.pair-full) #mirror-sheet-content { display:grid; grid-template-rows:minmax(0,1fr) auto; height:calc(100dvh - 74px); }
+.pair-full { display:block; width:100%; height:100%; padding:0; border:0; background:none; }
+.pair-full>img { display:block; width:100%; height:100%; object-fit:contain; }
+:is(.studio-sheet,.перегляд) p.pair-from-words { max-height:30dvh; overflow:auto; overflow-wrap:anywhere; margin:10px 16px; line-height:1.4; }
 .pair-fitting-placeholder { background:var(--wash); border:1px solid var(--hair); padding:14px; text-align:center; }
 .pair-fitting-placeholder p { margin:12px 0; }
 .pair-result-record { display:flex; align-items:center; flex-wrap:wrap; gap:14px; padding:16px; background:var(--wash); }

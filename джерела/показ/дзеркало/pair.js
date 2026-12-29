@@ -494,7 +494,11 @@ window.createMirrorPair = function(R) {
     'pair-piece':value=>{const [i,j]=value.split('|').map(Number),host=node('mirror-look-sides'),p=host._pieces?.[j],html=host._itemDetails?.[j];if(П?.картки?.[i]!==host._card||!p||!html)return;R.dialog(p.назва||'Річ','<div class="pair-piece-detail">'+html+'</div>');bindPiecePhotos(node('mirror-sheet-content'),host._pieces);if(купівельна(p))catalogNotes(p.id,undefined,x=>таСамаРічКаталогуП(річОбразуП(p),x));},
     'pair-native-replace':value=>changePiece(value),
     // Картка тримає кадр не вищим за екран; тут він — на весь екран, дотик по ньому закриває.
-    'pair-full':pos=>{const url=photoURL(кадрПоказуП(П?.картки?.[Number(pos)]||{}));if(url)R.dialog('Примірка','<button type="button" class="pair-full" data-ux="close-sheet" aria-label="Закрити">'+image(url,'Приміряний образ')+'</button>');},
+    'pair-full':pos=>{
+      const card=П?.картки?.[Number(pos)],url=photoURL(кадрПоказуП(card)),words=заОписомП(card);
+      if(url)R.dialog('Примірка','<button type="button" class="pair-full" data-ux="close-sheet" aria-label="Закрити">'+
+        image(url,'Приміряний образ')+'</button>'+(words?'<p class="pair-from-words">'+e(words)+'</p>':''));
+    },
     'pair-take-off':value=>changePiece(value,{зняти:true}),
     'pair-undo':pos=>{повернутиОбразП(Number(pos)).catch(err=>збійЖінціП(null,'card_controls_failed',err));},
     'pair-own-piece':value=>{R.close();window.Rack?.substituteNative(value);},'pair-test':blind,'pair-goal':key=>{Екран.відЖінки('мета-обрати',key);R.refresh();},
