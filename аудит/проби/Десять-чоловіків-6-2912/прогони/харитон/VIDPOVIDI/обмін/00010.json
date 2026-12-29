@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is his.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory|neckwear|waistcoat|pocket square|cufflinks|tie clip\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Skirt: a straight mini skirt with a low-rise waistband, ending at mid-thigh, black (#111111), faux leather with a little stretch.\\n\\nTop: a fitted baby tee with a crew neck and short sleeves, hem just meeting the skirt's waistband, vivid cobalt blue (#1546d1), stretch cotton jersey.\\n\\nOuter layer: a boxy padded puffer jacket, hip length with a high zip collar, black (#141414), water-resistant nylon with insulated filling, for the taxi and the door, then left in the cloakroom.\\n\\nTights: opaque 40-denier tights, full length, black (#121212), stretch nylon.\\n\\nShoes: chunky lace-up combat boots with a flat lug sole, ankle height, size 42, black (#0f0f0f), leather.\\n\\nSocks: slouchy crew socks, bunched just above the boots, white (#f4f4f2), ribbed cotton.\\n\\nNecklace: a close-fitting choker, one slim band, black (#101010), stretch velvet.\\n\\nBag: a small shoulder bag with a short strap, sitting under the arm, silver (#c0c2c6), glossy faux patent.\\n\\nThe black mini, baby tee, choker and combat boots speak clearly of the 1990s and make a confident party look. Cobalt is the bright hit you wanted on top, and it stands out crisply against the black while sitting well with your fair skin and green eyes. The short sleeves and light jersey stay comfortable on a hot dance floor, and the flat boots let you move all night. The puffer and tights cover the freezing dash to and from the taxi.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"чорна міні-спідниця\\\",\\\"details\\\":\\\"пряма міні-спідниця з низькою посадкою, до середини стегна, зі штучної шкіри з легкою еластичністю\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#111111\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"кобальтово-синя футболка baby tee\\\",\\\"details\\\":\\\"приталена, з круглим вирізом і короткими рукавами, довжиною до пояса спідниці, з еластичного бавовняного джерсі\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#1546d1\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорний пуховик\\\",\\\"details\\\":\\\"об’ємний прямий стьобаний, довжиною до стегон, з високим коміром на блискавці, з водовідштовхувального нейлону з утеплювачем; для таксі та входу, потім залишається в гардеробі\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#141414\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорні щільні колготки\\\",\\\"details\\\":\\\"непрозорі, 40 den, повної довжини, з еластичного нейлону\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#121212\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорні берці\\\",\\\"details\\\":\\\"масивні, на шнурівці, з пласкою рельєфною підошвою, висотою до щиколотки, розмір 42, шкіряні\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#0f0f0f\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"білі шкарпетки\\\",\\\"details\\\":\\\"вільні, середньої висоти, зібрані складками над черевиками, з бавовни в рубчик\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#f4f4f2\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорний чокер\\\",\\\"details\\\":\\\"прилеглий, одна тонка смужка з еластичного оксамиту\\\",\\\"slot\\\":\\\"collar_necklace\\\",\\\"color_hex\\\":\\\"#101010\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"срібляста сумка на плече\\\",\\\"details\\\":\\\"маленька, з коротким ремінцем, носиться під пахвою, з глянцевої штучної лакової шкіри\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#c0c2c6\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2369,\"output_tokens\":702},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.997
+ }
+}

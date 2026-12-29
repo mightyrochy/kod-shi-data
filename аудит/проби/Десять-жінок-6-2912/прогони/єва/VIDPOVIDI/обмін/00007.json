@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"The day is Friday. She has a New Year matinee at her daughter's kindergarten. She is 34. At the matinee she will sit on a rug. She will be picking up little children there. Right afterwards she goes to work at an optics salon. At work she needs to look neat. The matinee is at nine in the morning. She goes by bus, two stops. It is minus three degrees outside. It is hot in the kindergarten.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"celebration\", \"source\": \"derived\"}, \"role\": {\"value\": \"close_family\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"friday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"sit\", \"source\": \"her_words\"}, \"walk_min\": \"unknown\", \"surface\": {\"value\": \"carpet\", \"source\": \"her_words\"}, \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"daylight\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"unknown\", \"outdoors\": false, \"part_of_day\": \"morning\", \"source\": \"her_words\", \"occasion\": \"celebration\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"social\"}, {\"place\": \"unknown\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"work\", \"stage\": 1, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}], \"unknown\": [\"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"duration_hours\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fitted crew-neck jumper in fine-gauge knit, long sleeves pushed up easily indoors, hip length, soft cranberry (#9E2A45), merino-cotton blend\\nStraight-leg trousers with a comfortable mid rise and a little stretch, ankle length, deep navy (#1F2A44), dense cotton twill with elastane\\nInsulated coat for the bus and street, straight cut, knee length, warm camel (#B08D62), wool blend with a quilted lining\\nAnkle boots with a flat, non-slip sole and side zip for quick changing, ankle height, dark chocolate (#3F2A22), leather with a warm lining\\nIndoor loafers to change into, closed, soft flat sole, round toe, dark chocolate (#3F2A22), supple leather\\nWarm socks, plain, mid-calf, deep navy (#1F2A44), merino blend\\nSmall stud earrings, smooth rounded shape, close to the ear, soft gold (#C9A86A), gold-tone metal\\nScarf for outdoors, long rectangle, mid-thigh length when hanging, oatmeal (#D8CBB5), soft wool\\nKnitted beanie, close fit, covering the ears, oatmeal (#D8CBB5), wool blend\\nGloves, fitted, wrist length, dark chocolate (#3F2A22), leather with a knit lining\\nStructured tote with a top zip, medium size, long enough handles for the shoulder, dark chocolate (#3F2A22), leather, to carry your indoor shoes\\n\\nThe light merino-cotton jumper keeps you comfortable in the hot kindergarten, while the coat and accessories handle the frost on your way there. Stretch trousers let you sit on the rug and lift little ones freely, and the close crew neck and small studs leave nothing to dangle or catch. Cranberry gives the matinee a festive New Year note, while navy and a clean, simple line look neat at the optics salon straight afterwards.\"}],\"usage\":{\"input_tokens\":2329,\"output_tokens\":657},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.455
+ }
+}
