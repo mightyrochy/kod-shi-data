@@ -92,6 +92,7 @@ import xml.etree.ElementTree as ET
 from urllib.parse import urljoin, urlparse, urlunparse, parse_qs, parse_qsl, urlencode, quote
 from ідентичність_сторінки import ідентифікатор_сторінки, ідентифікатор_запису
 from вибір_кольору import факти_вибору, переліки_кольору
+from складальник import СТАНИ_ПРОДАЖУ, наявність_варіанта
 from вибір_розміру import (МАКЕТ, довжини_на_розмірах, заміри_за_розміром, розміри_варіацій, розміри_вибору, розміри_під_замовлення,
                            розміри_набору, розміри_даних, розміри_характеристики, розміри_складу, під_замовлення_варіацій, ціна_набору,
                            позначені_наявними, порожній_обовʼязковий_вибір, лише_на_замовлення, наявність_з_даних)
@@ -1608,10 +1609,10 @@ def _стан_наявності(зн):
         return None
     if any(x in s for x in ("preorder", "pre-order", "backorder", "presale", "під замовлення", "предзаказ", "под заказ")):
         return "під замовлення"
-    if any(x in s for x in ("instock", "in_stock", "limitedavailability", "onlineonly", "в наявності", "в наличии")):
-        return "є"
     if any(x in s for x in ("outofstock", "out_of_stock", "soldout", "discontinued", "нема", "немає", "нет в наличии", "розпродано")):
         return "нема"
+    if any(x in s for x in ("instock", "in_stock", "limitedavailability", "onlineonly", "в наявності", "в наличии")):
+        return "є"
     return None
 
 
@@ -1700,17 +1701,6 @@ def розмірна_сітка_фото(суп, база):
                     and _КАРТИНКА.search(з.strip()) and not _НЕ_СІТКА.search(з.strip())]
         if картинки and len(напис := ел.get_text(" ", strip=True)) < 60 and (_СІТКА.search(напис) or _СІТКА.search(_ім_вузла(ел))):
             return urljoin(база, картинки[0])
-    return None
-
-
-def _наявність_ld(зн):
-    s = str(зн or "").lower()
-    if not s:
-        return None
-    if any(x in s for x in ("instock", "in_stock", "limitedavailability", "preorder", "onlineonly", "backorder")):
-        return True
-    if any(x in s for x in ("outofstock", "out_of_stock", "soldout", "discontinued")):
-        return False
     return None
 
 
@@ -2227,7 +2217,7 @@ def факти_з_картки(html_текст, url, селектори=None):
                        фото=_ld_картинки(в.get("image")), available=None, ціна=None)
             for о in _список(в.get("offers")):
                 if isinstance(о, dict):
-                    вар["available"] = _наявність_ld(о.get("availability"))
+                    вар["available"] = СТАНИ_ПРОДАЖУ.get(_стан_наявності(о.get("availability")))
                     вар["ціна"] = _ціна_число(о.get("price")); ф["валюта"] = ф["валюта"] or str(о.get("priceCurrency") or "").upper() or None
                     if вар["ціна"]:
                         ціни.append(вар["ціна"])
@@ -2247,12 +2237,10 @@ def факти_з_картки(html_текст, url, селектори=None):
             for о in _список(в.get("offers")):
                 if not isinstance(о, dict):
                     continue
-                н = _наявність_ld(о.get("availability"))
-                if н is not None:
-                    ф["available"] = bool(ф["available"]) or н
                 стани.append(_стан_наявності(о.get("availability")))
         # річ є, коли є хоч одна пропозиція, а не перша в переліку
-        ф["наявність"] = ф["наявність"] or next((ст for ст in ("є", "під замовлення", "нема") if ст in стани), None)
+        ф["наявність"] = next((ст for ст in СТАНИ_ПРОДАЖУ if ст in стани), None)
+        ф["available"] = СТАНИ_ПРОДАЖУ.get(ф["наявність"])
         if ціни:
             ф["ціна"] = min(ціни); ф["ціна_джерело"] = "json-ld offers"
     # ── meta / OpenGraph ───────────────────────────────────────────────────────
@@ -2266,7 +2254,8 @@ def факти_з_картки(html_текст, url, селектори=None):
         ф["ціна_джерело"] = "meta product:price" if ф["ціна"] is not None else None
         ф["валюта"] = ф["валюта"] or meta("product:price:currency") or meta("og:price:currency")
     if ф["available"] is None:
-        ф["available"] = _наявність_ld(meta("product:availability") or meta("og:availability"))
+        ф["наявність"] = _стан_наявності(meta("product:availability") or meta("og:availability"))
+        ф["available"] = СТАНИ_ПРОДАЖУ.get(ф["наявність"])
     if not ф["є_товар"]:
         ф["є_товар"] = (meta("og:type") or "").startswith("product") and not ф.get("є_список")
     if not ф["є_товар"] and _ЯВНО_КАРТКА.search(url) and not ф.get("є_список"):
@@ -3277,7 +3266,7 @@ def гейти_речі(з):
         причини.append(з.get("слот_джерело") or "слот не визначено")
     if з.get("стать") == "дитяче":
         причини.append("дитяче — не наш каталог")
-    if з.get("available") is False and not з.get("розміри_в_наявності"):
+    if наявність_речі(з) == "нема":
         причини.append("нема в наявності")
     if not з.get("url") or not з["url"].startswith("http"):
         причини.append("адреси нема")
@@ -3381,7 +3370,7 @@ def канонічний_запис(ф, маг, канал, розділи=()):
     назва, ціна_з_назви = відірвати_ціну(назва)
     if ф.get("ціна") is None and ціна_з_назви and ЦІНА_МІН <= ціна_з_назви <= ЦІНА_МАКС:
         ф = dict(ф, ціна=float(ціна_з_назви), валюта=(ф.get("валюта") or "UAH"))
-    наявн = ф.get("наявність") or (None if ф.get("available") is None else ("є" if ф.get("available") else "нема")) or "невідомо"
+    доступна, наявн, в_наявн = наявність_варіанта(ф.get("available"), ф.get("наявність"), в_наявн)
     нема = [x for x, v in (("колір", колір), ("склад", склад), ("розміри", розміри), ("опис", опис or опис_рос),
                           ("заміри", хар.get("заміри") or ф.get("таблиця_мірок")), ("свотч", свотч),
                           ("характеристики", ф.get("характеристики_сирі")), ("крихти", крихти)) if not v]
@@ -3405,14 +3394,14 @@ def канонічний_запис(ф, маг, канал, розділи=()):
         свотч_фото=(свотч or {}).get("фото"), свотч_джерело=("картка" if свотч else None),
         свотчі_всі=[[x.get("назва"), x.get("hex")] for x in свотчі if x.get("hex")][:20],
         таблиця_мірок=ф.get("таблиця_мірок"), нема_від_магазину=nema_str(нема),
-        ціна=ф.get("ціна"), ціна_стара=ф.get("ціна_стара"), валюта=ф.get("валюта"), available=ф.get("available"),
+        ціна=ф.get("ціна"), ціна_стара=ф.get("ціна_стара"), валюта=ф.get("валюта"), available=доступна,
         фото=фото, фото_джерело=ф.get("фото_джерело"), фото_перевірено=None, власник_кадру=ф.get("власник_кадру"),
         кадри_без_господаря=ф.get("кадри_без_господаря") if not фото else None,
         категорія=" / ".join(крихти[:5]), слот=слот, слот_джерело=сл_дж, стать=стать, стать_джерело=ст_дж,
         колір=колір, кольори_акценти=акценти, колір_джерело=кол_дж, склад=склад,
         склад_джерело=(склад_джерело if склад else None), склад_непевний=склад_непевний, склад_основа=склад_основа,
         склад_структура=будова,
-        розміри=list(dict.fromkeys(розміри))[:20], розміри_в_наявності=list(dict.fromkeys(в_наявн))[:20],
+        розміри=list(dict.fromkeys(розміри))[:20], розміри_в_наявності=list(dict.fromkeys(в_наявн or ()))[:20],
         розміри_джерело=ф.get("розміри_джерело") or ("варіанти" if ф.get("варіанти") else None),
         розміри_за_зростом=ф.get("розміри_за_зростом") or None, розміри_частин=ф.get("розміри_частин") or None,
         розміри_під_замовлення=ф.get("розміри_під_замовлення") or None, розмірна_сітка_фото=ф.get("розмірна_сітка_фото"),
@@ -4014,8 +4003,10 @@ def записати_каталог(записи, шлях, підпис):
     офери = ET.SubElement(shop, "offers")
     for з in записи:
         атр = {"id": з["id"]}
-        if з.get("available") is not None or з.get("розміри_в_наявності"):
-            атр["available"] = "true" if (з.get("available") or з.get("розміри_в_наявності")) else "false"
+        є, напис, наявні = наявність_варіанта(з.get("available"), з.get("наявність"), з.get("розміри_в_наявності"))
+        з = dict(з, наявність=напис, розміри_в_наявності=наявні)
+        if є is not None:
+            атр["available"] = "true" if є else "false"
         if з.get("group_id"):
             атр["group_id"] = "%s@%s" % (з["group_id"], код_магазину(з["магазин"]))
         o = ET.SubElement(офери, "offer", **атр)
@@ -4102,12 +4093,9 @@ def повнота_крамниці(діаг, прийняті, відхилен
 
 
 def наявність_речі(з):
-    """«є» / «нема» / «невідомо» за полем `наявність` прийнятої речі: «є» і «під замовлення» — є (її можна замовити), «нема» —
-    нема, усе інше (в тому числі «невідомо (…)») — невідомо. Так само читає наявність `фід_розбір.наявність_за_схемою`."""
-    н = str(з.get("наявність") or "невідомо")
-    if н.startswith(("є", "під замовлення")):
-        return "є"
-    return "нема" if н.startswith("нема") else "невідомо"
+    """У звіті про речі «під замовлення» рахується як «є»."""
+    є, _, _ = наявність_варіанта(з.get("available"), з.get("наявність"), з.get("розміри_в_наявності"))
+    return {True: "є", False: "нема", None: "невідомо"}[є]
 
 
 def ключ_групи_крамниці(прийняті):
