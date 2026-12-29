@@ -415,6 +415,28 @@ html.аркуш-відкрито{overflow:hidden}
   font:600 16px/56px var(--текст);text-align:center;letter-spacing:.06em;text-transform:uppercase}
 .профіль-шапка h1{font-size:34px;line-height:1.05}
 .профіль-шапка .статус{margin-top:4px}
+.профіль-уподобання{margin:12px 0 22px;padding:16px;border:1px solid var(--межа);background:var(--аркуш)}
+.профіль-уподобання h2{font-size:1.25rem;margin:0 0 8px}
+.профіль-уподобання .ряд{margin:12px 0 0;gap:8px 16px}
+.профіль-уподобання .підказка{margin:8px 0 0}
+.профіль-уподобання .підказка:empty{margin:0}
+.профіль-уподобання .поле{margin:8px 0 4px}
+#пр-уподобання-список{margin:4px 0 0;padding:0;list-style:none;overflow-wrap:anywhere}
+#пр-уподобання-список li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:4px 0}
+#пр-уподобання-список li+li{border-top:1px solid var(--межа)}
+.дія-запису{min-height:44px;padding:4px 0;border:0;background:none;color:var(--олівець);font:400 14px/1.3 var(--текст);
+  text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.дія-запису.ні{color:var(--чорнило);font-weight:600}
+.запис-профілю{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin-top:4px}
+.запис-профілю small{color:var(--олівець)}
+#пр-уподобання-рядки{display:grid;gap:8px;margin-top:8px}
+.профіль-рядок-запису{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:center}
+.профіль-рядок-запису textarea.коробка{grid-column:1/-1}
+.профіль-рядок-запису .дія-запису{justify-self:start}
+.профіль-рядок-запису>.текст{grid-column:2}
+.профіль-рядок-запису textarea.коробка{min-height:48px;padding:9px;font-size:16px}
+.профіль-уподобання :focus-visible{outline:2px solid var(--золото);outline-offset:2px}
+#ог-мірки>span,#ог-розширені>span{display:block}
 #е-огляд .мітка{margin:22px 0 8px}
 .список{--ск:14px;background:var(--аркуш);padding:2px 0}
 .рядок{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;
@@ -438,7 +460,9 @@ html.аркуш-відкрито{overflow:hidden}
 .рядок .прев .зразки i{display:inline-block;width:22px;height:22px;border:1px solid rgba(0,0,0,.12)}
 .рядок .прев .зразки i+i{border-left:0}
 .рядок .прев.фото{display:inline-flex;gap:4px}
-.рядок .прев.фото i{display:inline-block;width:26px;height:34px;background:var(--папір) var(--фактура);clip-path:polygon(6px 0,100% 0,100% 100%,0 100%,0 6px)}
+.рядок .прев.фото i{display:inline-block;width:34px;height:44px;background:var(--папір) var(--фактура);clip-path:polygon(6px 0,100% 0,100% 100%,0 100%,0 6px)}
+.рядок .прев.фото i:first-child:not(.є){background:var(--папір) var(--portrait-art) center/contain no-repeat}
+.рядок .прев.фото i:last-of-type:not(.є){background:var(--папір) var(--body-art) center/contain no-repeat}
 .рядок .прев.фото i.є{background:var(--папір) var(--фактура) center/cover no-repeat}
 
 /* ── РОЗШИРЕНІ НАЛАШТУВАННЯ ПРОФІЛЮ: сітка необовʼязкових вимірів ──────────── */
@@ -1545,14 +1569,12 @@ html .studio.pair-app .studio-work{display:block;height:auto;grid-row:2;grid-col
   --body-art:url("показ/дзеркало/фото/klyny-postat-cholovik.webp");
 }
 .pair-photo-add { display:grid; gap:5px; justify-items:center; color:var(--accent); font-size:.94rem; }
-.pair-photo-add .мі-ік, .pair-profile [data-ux="pair-photos"] .мі-ік { width:18px; height:18px; }
-.pair-profile [data-ux="pair-photos"]:not(:has(img))::before,
+.pair-photo-add .мі-ік { width:18px; height:18px; }
 .pair-photo-add::before,
 .слот .порожньо::before {
   content:""; display:block; width:clamp(64px,20vw,100px); height:clamp(68px,25vw,138px);
   max-width:100%; background:var(--body-art) center / contain no-repeat;
 }
-.pair-profile [data-ux="pair-photos"]:not(:has(img))::before,
 .слот.арка .порожньо::before { background-image:var(--portrait-art); }
 .pair-photo-add strong { font-weight:500; }
 .pair-person-photo:not(:has(img)) { border:1px dashed var(--hair); }
@@ -1640,8 +1662,8 @@ html[data-room=сценарій] #mirror-native,html[data-pair-looks=compare] :i
 }
 .pair-axis:empty{display:none}.pair-spread>.pair-left{grid-area:1/1}.pair-spread>.pair-right{grid-area:1/2}
 .pair-intent{display:flex;gap:7px;margin:16px 0}.pair-intent button{flex:1;border:1px solid var(--hair);border-radius:var(--radius);font-size:.88rem;min-height:44px}.pair-intent button[aria-pressed=true]{background:var(--wash);border-color:var(--accent);font-weight:650}
-.pair-replacement strong,.pair-replacement small,.pair-profile small{display:block;margin-top:8px}.pair-replacement .rack-photo,.pair-record .rack-photo,.pair-outfit .rack-photo{width:100%;height:clamp(130px,37vw,260px);margin:0 0 8px}.pair-piece-shelf button{background:white;min-width:46px;padding:0}
-.pair-outfit,.pair-record,.pair-palette,.pair-profile,.pair-progress{margin:0 0 16px}.pair-record .hand-seal{display:block;width:72px;max-width:100%}.pair-record p{margin:7px 0;font-size:.93rem}
+.pair-replacement strong,.pair-replacement small{display:block;margin-top:8px}.pair-replacement .rack-photo,.pair-record .rack-photo,.pair-outfit .rack-photo{width:100%;height:clamp(130px,37vw,260px);margin:0 0 8px}.pair-piece-shelf button{background:white;min-width:46px;padding:0}
+.pair-outfit,.pair-record,.pair-palette,.pair-progress{margin:0 0 16px}.pair-record .hand-seal{display:block;width:72px;max-width:100%}.pair-record p{margin:7px 0;font-size:.93rem}
 [data-room=палітра] #пал-стрічка{display:none}
 .pair-hand-frame .pair-color-read{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
 .pair-color-read>small,.pair-record .pair-right>small{display:block;line-height:1.45}
@@ -1873,10 +1895,6 @@ html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-heigh
 #пр-брак .сцена { aspect-ratio:auto; }
 #пр-брак .слот-портрет { position:relative; right:auto; width:min(56%,240px); margin:0 auto; }
 #пр-брак .підпис-фото { justify-content:center; }
-.pair-profile-intro > button { font-size:1.2rem; margin-bottom:16px; text-align:left; }
-.pair-profile .pair-image { width:100%; min-width:0; }
-.pair-profile .pair-image:has(img) { height:240px; aspect-ratio:auto; }
-.pair-profile .pair-image img { width:100%; max-width:100%; height:100%; object-fit:cover; object-position:center top; }
 .pair-app #е-огляд .рядок { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 16px; position:relative; }
 .pair-app #е-огляд .рядок .н { min-width:0; grid-column:1; }
 .pair-app #е-огляд .рядок .прев { justify-self:start; grid-column:1; grid-row:2; width:auto; max-width:100%; text-align:left; white-space:normal; overflow-wrap:anywhere; }
@@ -1900,12 +1918,8 @@ html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-heigh
 [data-hand=vytynanka] :is(.pair-swatches,.зразки) i { border-radius:0; clip-path:polygon(50% 0,100% 25%,85% 80%,50% 100%,0 75%,15% 20%); box-shadow:none; }
 [data-hand=klyny] :is(.pair-swatches,.зразки) i { border-radius:0; clip-path:polygon(25% 0,100% 0,75% 100%,0 100%); box-shadow:none; }
 
-.pair-app #е-огляд :is([data-аркуш="ф-блок"],[data-аркуш="проф-блок"]) { display:none; }
-.pair-app #е-огляд .рядок:has(#ог-кольори) { border-top:0; }
-.pair-app #ог-мірки small { display:block; margin:6px 0 0; }
-#ог-мірки .її-розмір::before{content:" · "}
-.pair-app #ог-мірки small:not(:empty)::before { content:"Зріст · "; }
-.pair-app #ог-мірки small:not(:empty)::after { content:" см"; }
+.pair-app .профіль-уподобання {border-color:var(--pair-line);background:var(--pair-ground);}
+.pair-app .профіль-уподобання button.studio-primary { color:var(--bg); }
 .pair-app #ог-кольори .зразки { gap:6px; }
 .pair-app #ог-кольори .зразки i { width:28px; height:30px; border:1px solid var(--ink); }
 [data-hand=kahlia] .pair-app #ог-кольори .зразки i { border-radius:48% 40% 52% 25%; box-shadow:inset 2px 2px 3px #fff5; }
@@ -1917,9 +1931,6 @@ html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-heigh
 .pair-intro-art>svg { display:block; width:100%; height:auto; max-height:60dvh; }
 .pair-intro-wordmark svg { width:180px; height:auto; }
 #mirror-intro>button { position:absolute; bottom:max(24px,env(safe-area-inset-bottom)); right:24px; min-height:44px; padding:8px 16px; border:0; background:transparent; color:var(--ink); font:inherit; text-decoration:underline; clip-path:none; }
-
-.pair-profile .pair-image { flex-direction:column; gap:10px; padding:8px; overflow-wrap:normal; font-size:.9rem; }
-.pair-profile .pair-image:has(img) { padding:0; }
 
 /* Пара очікування має власну висоту; старі рамки не є ще одним результатом. */
 .pair-app #mirror-making { height:auto; border:0; background:transparent; margin:18px 0; }

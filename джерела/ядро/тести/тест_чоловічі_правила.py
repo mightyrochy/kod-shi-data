@@ -14,6 +14,7 @@ from ядро.тести.записи_проб import день_прохання,
 _ТАБЛИЦЯ = json.loads((Path(ядро.__file__).parent / "дані" / "перемикач_статі.json").read_text(encoding="utf-8"))["правила"]
 # Носії правил класу «інакше» чи «лише жінці» без позначки: чому однаковий носій правдивий для обох.
 СПІЛЬНІ_НОСІЇ = {
+    "K-WEA-04-M": "Щільне в спеку, низька тепла пара й сітка в мороз, річ на теплішу пору: погода й крамниця для обох ті самі.",
     "K-KOH-07": "Рівень ошатності речі й нагоди порівнює одна драбина; хто носить, вона не питає.",
     "K-OUT-30": "Чи товстий светр лізе під верхній шар, судить запис обох речей, і піджак тут уже пораховано.",
     "outer_will_not_fit_over_bulky": "Місце під товстим светром міряють щаблі посадки запису, а не жіночий обхват грудей.",
@@ -537,7 +538,7 @@ class Осі(TestCase):
         футболка = "place top | kind t-shirt | sleeve mid-upper arm | warms slightly"
         лофери = "place shoes | kind loafers | shoe top ends at foot | toes closed | warms moderately"
         тепла_пора, демісезон = ("spring_autumn", "summer"), ("spring_autumn",)
-        пара, верхня, не_на_пору = "pair_sold_for_warmer_season", "outerwear_sold_for_warmer_season", "season_off_temperature"
+        пара, верхня, не_на_пору = "pair_sold_for_warmer_season", "outerwear_sold_for_half_season", "season_off_temperature"
         for рядки, смуга, сезон, чекаємо in (
                 (берці, "cold", тепла_пора, ((ТАК, пара), не_на_пору)), (берці, "frost", демісезон, ((ТАК, пара), не_на_пору)),
                 (берці, "cold", демісезон, ((ТАК, None), None)), (берці, "frost", (), ((ТАК, None), None)),
@@ -554,9 +555,13 @@ class Осі(TestCase):
                 (жакет, "frost", демісезон, (None, None)), (жакет, "cold", тепла_пора, ((ТАК, None), не_на_пору)),
                 (світшот, "cold", тепла_пора, ((ТАК, None), None)), (лофери, "cold", тепла_пора, ((ТАК, None), не_на_пору))):
             with self.subTest(рядки=рядки[:40], смуга=смуга, сезон=сезон):
-                self.assertEqual(self._погода(рядки, смуга, сезон=сезон), чекаємо)
-        self.assertEqual(self._погода(вовняне, "deep_frost", сезон=демісезон, наповнювач="down"), ((ТАК, None), None))   # пуховик теплий і демісезонний
-        self.assertEqual(self._погода(берці, "cold", ЖІНКА, сезон=тепла_пора), ((ТАК, None), None))              # жінці — окремою зміною
+                for хто in (ЧОЛОВІК, ЖІНКА):
+                    self.assertEqual(self._погода(рядки, смуга, хто, сезон=сезон), чекаємо)
+        # пуховик теплий і демісезонний: до −8 мовчимо, нижче картка зве його демісезонним
+        for смуга, чекаємо in (("frost", ((ТАК, None), None)), ("deep_frost", ((ТАК, верхня), не_на_пору))):
+            self.assertEqual(self._погода(вовняне, смуга, сезон=демісезон, наповнювач="down"), чекаємо)
+        літнє = self._погода(легше, "frost", сезон=("summer",))[0]
+        self.assertEqual(літнє, (ТАК, "outerwear_sold_for_warmer_season"))
 
     def test_пару_із_сітки_в_мороз_хутро_не_гріє(self):
         """28.12 (#7552): «мінус двадцять, на льоду сиджу годин чотири» — і кросівки, чий верх «Текстиль - Сітка»."""
@@ -568,10 +573,11 @@ class Осі(TestCase):
                 ("foot", "frost", сітка, (НЕ, "shoes_not_boots")), ("ankle", "deep_frost", замша_з_сіткою, (ТАК, None)),
                 ("ankle", "deep_frost", ("lining mesh",), (ТАК, None)), ("ankle", "cold", сітка, (ТАК, None))):
             with self.subTest(край=край, смуга=смуга, пара=пара):
-                вирок, нижче = self._погода(кросівки.format(край), смуга, пара=пара, **хутро)
-                self.assertEqual(вирок, чекаємо)
-                if вирок[0] == ТАК:
-                    self.assertEqual(нижче, вирок[1])
+                for хто in (ЧОЛОВІК, ЖІНКА):
+                    вирок, нижче = self._погода(кросівки.format(край), смуга, хто, пара=пара, **хутро)
+                    self.assertEqual(вирок, чекаємо)
+                    if вирок[0] == ТАК:
+                        self.assertEqual(нижче, вирок[1])
         мембрана = self._погода(кросівки.format("ankle"), "deep_frost", пара=сітка, водостійкість="waterproof", **хутро)
         self.assertEqual(мембрана, ((ТАК, None), None))
         лише_запис = кросівки.format("ankle") + " | material mesh; where outside"
@@ -581,7 +587,8 @@ class Осі(TestCase):
         from внутрішня_мова import ЗАЯВИ
         from ядро import картка
 
-        for код in ("mesh_pair_in_frost", "pair_sold_for_warmer_season", "outerwear_sold_for_warmer_season"):
+        for код in ("mesh_pair_in_frost", "pair_sold_for_warmer_season", "outerwear_sold_for_warmer_season",
+                    "outerwear_sold_for_half_season"):
             self.assertLessEqual({код, правила_речі.УМОВИ[код]}, ЗАЯВИ.keys())
             self.assertEqual(set(картка.слова_знахідки(код, {"weather_band": "frost"})), {"причина", "дія"})
 

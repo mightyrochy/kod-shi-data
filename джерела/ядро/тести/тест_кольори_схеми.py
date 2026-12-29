@@ -278,7 +278,7 @@ class ПорядокДобору(unittest.TestCase):
         план = к.кольори_схеми("тональна", тон("dark_blue"))
         коди = ("vivid_red", "black", "light_blue")
         кандидати = [(код, к.щабель(план, к.клас_речі(план, колір(код)))) for код in коди]
-        self.assertEqual(к.порядок_за_кольором(кандидати, коди.index), ["light_blue", "black", "vivid_red"])
+        self.assertEqual(к.порядок_за_кольором(кандидати, lambda ряд: sorted(ряд, key=коди.index)), ["light_blue", "black", "vivid_red"])
 
 
 if __name__ == "__main__":

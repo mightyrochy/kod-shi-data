@@ -202,6 +202,30 @@ class ЗаписиТаблиці(unittest.TestCase):
                 рядок, = записи_речей.вкласти([{"id": ід, "слот": "сукня", "фото": тепер}])
                 self.assertEqual((рядок["фото"], рядок.get("без_показу")), (фото, чому))
 
+    def test_знімок_переїхав_а_річ_лишилась_на_картці(self):
+        """Крамниця змінила адресу чи розмір того самого знімка: картка показує його, а не ховає річ до нового запису."""
+        далі = "https://m.ua/_next/image?url=https%3A%2F%2Fcdn.m.ua%2F"
+        for бачені, тепер, свої in (
+            (["https://strapi.space.com/medium_IMG_1_ab.JPG"], [далі + "IMG_1_ab.JPG&w=3840&q=75", далі + "IMG_2_cd.JPG&w=3840&q=75"], [0]),
+            (["https://g.ua/webp/origins/42150_1_1.webp", "https://g.ua/webp/origins/42150_2_1.webp"],
+             ["https://g.ua/simple/537/42150_1_1.jpg", "https://g.ua/simple/537/42150_2_1.jpg"], [0, 1]),
+            (["https://t.ua/27017-home/suknya-dr006.webp"], ["https://t.ua/27016-home/suknya-dr006.webp", "https://t.ua/27018-home/suknya-dr006.webp"], []),
+            (["https://t.ua/118-new_default/suknya.webp"], ["https://t.ua/118-home_default/suknya.webp", "https://t.ua/119-home_default/suknya.webp"], [0]),
+            (["https://n.ua/002/3.jpg"], ["https://n.ua/987/3.jpg"], []),
+        ):
+            with self.subTest(бачені=бачені):
+                self.assertEqual(записи_таблиці._свої(бачені, (), тепер), [тепер[н] for н in свої])
+                self.assertEqual(записи_таблиці._свої(бачені, (1,), тепер), [тепер[н] for н in свої[:1]])
+
+    def test_знімки_next_image_різні_файли_а_не_одна_спільна_картинка(self):
+        """Шлях `/_next/image` спільний для всієї крамниці: за ним фід вважав усі її фото однією картинкою й ховав речі."""
+        from фід_фото import спільні_фото, файл_фото
+
+        адреса = "https://m.ua/_next/image?url=https%3A%2F%2Fcdn.m.ua%2FIMG_{}.JPG&w=3840&q=75".format
+        self.assertEqual(файл_фото(адреса(1)), файл_фото("https://cdn.m.ua/IMG_1.JPG"))
+        лічба = спільні_фото([{"id": f"{н}@m.ua", "назва": f"Сукня {н}", "магазин": "m.ua", "фото": [адреса(н)]} for н in range(30)])
+        self.assertEqual(set(лічба["m.ua"].values()), {1})
+
     def test_доповнення_пишуть_лише_коли_воно_було(self):
         (ід, запис), *_ = _записи()
         self._файл([json.dumps([ід, {п: запис[п] for п in ("редакція", "рядки")}], ensure_ascii=False)])
