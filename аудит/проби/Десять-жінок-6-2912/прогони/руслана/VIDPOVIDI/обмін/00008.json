@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"The day is Thursday. She is defending a project before the client. After that there is a corporate dinner. She wears clothing size 48. She wears shoe size 40. She wants a skirt. She wants to look businesslike but not dull. It is warm in the office. She gets there by trolleybus and walks a little. It is minus seven outside.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"skirt\"]}, \"name\": \"спідницю\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"her_words\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"derived\"}, \"role\": {\"value\": \"speaker\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"thursday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"evening\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"presentation\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"business\"}, {\"place\": \"unknown\", \"outdoors\": \"unknown\", \"part_of_day\": \"evening\", \"source\": \"her_words\", \"occasion\": \"work\", \"stage\": 1, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}], \"place\": \"presentation\", \"unknown\": [\"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Skirt: straight pencil skirt with a back vent, midi length just below the knee, deep graphite #36383D, dense wool blend with a little stretch\\nBlouse: softly draped, stand collar, long sleeves, hip length, worn tucked in, berry #8E2F55, matte silk-feel viscose\\nBlazer: single-breasted, semi-fitted with a defined shoulder, mid-hip length, deep graphite #36383D, wool blend matching the skirt\\nCoat: straight wrap coat with a tie belt and high collar, long enough to cover the skirt, camel #B08A5E, insulated wool with a warm lining\\nTights: smooth and semi-opaque, full length, black #1C1B1D, warm microfibre\\nBoots: knee-high, close-fitting shaft, low block heel and grippy sole, black #171717, leather with warm lining\\nIndoor shoes: pointed-toe pumps with a stable mid-height block heel, ankle-low cut, black #1A1A1A, smooth leather\\nBag: structured tote that fits documents and the pumps, medium-large, dark chocolate #3F2A24, grained leather\\nScarf: long and soft, worn loosely under the coat collar, muted berry #8E4A63, wool and cashmere blend\\nHat: simple ribbed beanie, close fit, camel #A98259, soft merino wool\\nGloves: short and fitted, wrist length, dark chocolate #3F2A24, lined leather\\nEarrings: small sculpted hoops, short, warm gold #C6A15B, polished metal\\n\\nThe graphite skirt and blazer read as a confident suit for your defence, while the berry blouse keeps it from feeling dull. For dinner, take off the blazer and the draped blouse with gold earrings looks festive yet still businesslike. The long coat, warm tights and lined boots protect you on the walk and the trolleybus ride, and you can change into pumps once you are in the warm office.\"}],\"usage\":{\"input_tokens\":2349,\"output_tokens\":881},\"stop_reason\":\"end_turn\"}",
+  "секунд": 7.629
+ }
+}
