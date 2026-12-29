@@ -64,11 +64,21 @@ def довідник(_вхід=None):
 ПРИЧИНИ_ПОРТРЕТА = ("portrait_black_white", "portrait_heavy_filter", "portrait_face_small",
                     "portrait_coloured_light", "portrait_overexposed", "portrait_too_dark", "portrait_no_face")
 _КК_ПЕРЕЛІК = {п: "|".join(_КК.ПЕРЕЛІКИ[п]) for п in _КК.ПЕРЕЛІКИ}
-# Де на портреті шукати волосся: у голеного чи лисого чоловіка його колір біля обличчя несе борода.
-_ВОЛОССЯ_ПОРТРЕТА = {ЖІНКА: "Hair: the main mass near the face.",
-                     ЧОЛОВІК: "Hair: the main mass near the face; on a shaved or bald head it is the beard, and with no "
-                              f"beard either there is no hair: the hair fields are null, reason {_КК.НЕМА_ВОЛОССЯ} "
-                              "(hidden is for hair that is there but covered)."}
+# K-MEN-15. Колір біля обличчя й на голові буває різним. Обидва читаємо за однаковою шкалою.
+_ВОЛОССЯ_ПОРТРЕТА = {
+    ЖІНКА: "Hair: the main mass near the face.",
+    ЧОЛОВІК: "Hair: scalp hair only. On a shaved or bald head all hair fields are null, "
+             f"reason {_КК.НЕМА_ВОЛОССЯ}, even with a beard. Use hidden for covered hair. "
+             "Read facial hair separately, including when scalp hair is visible. If it is absent, beard is none "
+             "and beard_depth and beard_tone are null. If covered, use null with reason hidden. "
+             "Never copy the colour of one area to the other or infer skin undertone from either.",
+}
+_ПРО_БОРОДУ = {
+    "beard": "none / moustache (no beard) / short (stubble or close cut) / full (covers the chin) / "
+             "long (extends over the neck); include a moustache with any beard",
+    "beard_depth": "visible lightness of the beard or moustache alone, including grey, on the hair_depth scale",
+    "beard_tone": "its own visible tone on the hair_tone scale, or silver when predominantly grey or white",
+}
 # Причину «волосся нема» бачить лише запит про чоловіка: у жіночому вона нічого не пояснює.
 _ПРИЧИНИ_ПОРТРЕТА = {ЖІНКА: _КК.ПРИЧИНИ, ЧОЛОВІК: (*_КК.ПРИЧИНИ, _КК.НЕМА_ВОЛОССЯ)}
 ЧИТАННЯ_ПОРТРЕТА = _ЗП.Оголошення(
@@ -136,9 +146,11 @@ _ПРИЧИНИ_ПОРТРЕТА = {ЖІНКА: _КК.ПРИЧИНИ, ЧОЛОВ
 def промпт_кольору(стать=ЖІНКА):
     """Промпт зчитування її кольорів із портрета — рядок JSON збирача. Сталий: даних, крім
     самого фото (його показ чіпляє картинкою), у виклику нема."""
+    борода = _ПРО_БОРОДУ if стать == ЧОЛОВІК else {}
     о = _dc.replace(ЧИТАННЯ_ПОРТРЕТА, правила=tuple(
         п.replace(_ВОЛОССЯ_ПОРТРЕТА[ЖІНКА], _ВОЛОССЯ_ПОРТРЕТА[стать]) for п in ЧИТАННЯ_ПОРТРЕТА.правила),
-        скелет={**ЧИТАННЯ_ПОРТРЕТА.скелет, "unknown": {"<field>": "|".join(_ПРИЧИНИ_ПОРТРЕТА[стать])}})
+        поля_виходу={**ЧИТАННЯ_ПОРТРЕТА.поля_виходу, **борода},
+        скелет={**ЧИТАННЯ_ПОРТРЕТА.скелет, **{п: _КК_ПЕРЕЛІК[п] for п in борода}, "unknown": {"<field>": "|".join(_ПРИЧИНИ_ПОРТРЕТА[стать])}})
     запит = _ЗП.зібрати(о, {"photo_of_her": True})
     return _json.dumps(_ВІН.тіло(запит) if стать == ЧОЛОВІК else запит, ensure_ascii=False)
 

@@ -30,7 +30,8 @@ window.createMirrorPair = function(R) {
     return '<button type="button" class="pair-image pair-person-photo" data-ux="pair-photo" aria-label="'+(pic?'Змінити фото на повний зріст':'Додати фото на повний зріст')+'">'+(pic?image(pic,'Твоє фото'):'<span class="pair-photo-add">'+ik('камера',27)+'<strong>Додати фото</strong></span>')+'</button>';
   }
   const label=(name,value)=>'<div class="pair-eyebrow">'+e(name)+'</div>'+value;
-  const family=()=>[['шкіра','Шкіра'],['волосся','Волосся'],['очі','Очі']].map(([key,name])=>[tone(КОЛІР[key]),name]);
+  const family=()=>[['шкіра','Шкіра'],['волосся','Волосся'],['очі','Очі'],
+    ...(чоловікП()&&КОЛІР.борода?[['борода',назваБородиП(КОЛІР)]]:[])].map(([key,name])=>[tone(КОЛІР[key]),name]);
   function swatches(colors){
     return '<div class="pair-swatches">'+colors.map(([c,name])=>'<div><i'+(c?' style="background:'+c+'"':'')+'></i><span>'+e(name)+'</span></div>').join('')+'</div>';
   }

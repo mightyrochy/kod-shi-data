@@ -16,13 +16,16 @@
 ГЛИБИНА_ОЧЕЙ = ("light", "mid_lightness", "deep")      # сторони осі `value`: light / mid_lightness / deep
 ЯСНІСТЬ = ("soft", "mid_chroma", "clear")              # сторони осі `chroma`: soft / mid_chroma / clear
 ПРИЧИНИ = ("light", "filter", "makeup", "dyed", "grey", "hidden")
-# Волосся нема (голена чи лиса голова без бороди) — теж відповідь: чекати на глибину не треба. Не те саме, що «не видно».
+# Волосся нема (голена чи лиса голова) — теж відповідь: чекати на глибину не треба. Не те саме, що «не видно».
 НЕМА_ВОЛОССЯ = "none"
+БОРОДА = ("none", "moustache", "short", "full", "long")
+ПОЛЯ_БОРОДИ = ("beard", "beard_depth", "beard_tone")
 _ПОЛЯ_ВОЛОССЯ = ("hair_depth", "hair_tone", "hair_grey")
 # Сім'я очей — `face_features.КОДИ_ОЧЕЙ` (успадковано з 26.11), тут її нема: там одне визначення «сім'я ↔ код».
 
 ПЕРЕЛІКИ = {"skin_depth": ГЛИБИНА_ШКІРИ, "skin_undertone": ПІДТОН_ШКІРИ, "hair_depth": ГЛИБИНА_ВОЛОССЯ,
-            "hair_tone": ТОН_ВОЛОССЯ, "hair_grey": СИВИНА, "eye_depth": ГЛИБИНА_ОЧЕЙ, "clarity": ЯСНІСТЬ}
+            "hair_tone": ТОН_ВОЛОССЯ, "hair_grey": СИВИНА, "eye_depth": ГЛИБИНА_ОЧЕЙ, "clarity": ЯСНІСТЬ,
+            "beard": БОРОДА, "beard_depth": ГЛИБИНА_ВОЛОССЯ, "beard_tone": (*ТОН_ВОЛОССЯ, "silver")}
 ПОЛЯ = ("skin_depth", "skin_undertone", "hair_depth", "hair_tone", "hair_grey", "eye_family", "eye_depth", "clarity")
 
 # Довіра осей коду моделі — частка збігів поля із задумом на наборі з шести жінок двома проходами (запис 29.11, модель
@@ -43,13 +46,16 @@ def розібрати(сире, сім_ї_очей):
     `сім_ї_очей` — `face_features.КОДИ_ОЧЕЙ`."""
     сире = сире if isinstance(сире, dict) else {}
     поля = {}
-    for п in ПОЛЯ:
+    # Давній та жіночий портрет мають ті самі вісім полів. Без названої бороди кольору від неї нема.
+    for п in (*ПОЛЯ, *(ПОЛЯ_БОРОДИ if "beard" in сире else ())):
+        if п in ПОЛЯ_БОРОДИ[1:] and поля.get("beard") not in БОРОДА[1:]:
+            continue
         в = сире.get(п)
         в = в.strip().lower() if isinstance(в, str) else None
         поля[п] = в if в in (сім_ї_очей if п == "eye_family" else ПЕРЕЛІКИ[п]) else None
     неві = сире.get("unknown") if isinstance(сире.get("unknown"), dict) else {}
     невідомо = {}
-    for п in ПОЛЯ:
+    for п in поля:
         if поля[п] is None:
             п_ = str(неві.get(п) or "").strip().lower()
             невідомо[п] = п_ if п_ in ПРИЧИНИ or п_ == НЕМА_ВОЛОССЯ and п in _ПОЛЯ_ВОЛОССЯ else "hidden"
@@ -110,6 +116,15 @@ def lab_волосся(к):
     a, b = _ВОЛОССЯ_AB[к.get("hair_tone") or "neutral"]
     м = _ВОЛОССЯ_ХРОМА[к["hair_depth"]]
     return (L, a * м, b * м)
+
+
+def lab_бороди(к):
+    """K-MEN-15. Та сама шкала кольору, окремий запис. Сріблястий тон не визначає світлоти."""
+    if к.get("beard") not in БОРОДА[1:] or к.get("beard_depth") not in ГЛИБИНА_ВОЛОССЯ:
+        return None
+    тон = к.get("beard_tone")
+    return lab_волосся({"hair_depth": к["beard_depth"], "hair_tone": тон if тон in ТОН_ВОЛОССЯ else None,
+                        "hair_grey": "full" if тон == "silver" else "none"})
 
 
 def L_очей(к):

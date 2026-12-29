@@ -42,12 +42,14 @@ class Портрет(TestCase):
         self.assertEqual(промпти["woman"], міст_вхід.промпт_кольору())
         self.assertNotIn("beard", промпти["woman"])
 
-    def test_чоловікові_волосся_голеної_голови_це_борода(self):
+    def test_чоловікові_борода_окрема_і_на_голеній_голові(self):
         промпт = міст_вхід.промпти_кольору()["man"]
         self.assertIsNone(_ЖІНОЧЕ.search(промпт))
-        self.assertIn("on a shaved or bald head it is the beard", промпт)
+        self.assertIn("On a shaved or bald head all hair fields are null", промпт)
         жінка, чоловік = (json.loads(т)["task"]["answer_schema"] for т in (міст_вхід.промпт_кольору(), промпт))
-        self.assertEqual(list(жінка), list(чоловік))   # реєстр читає ті самі поля
+        self.assertEqual(чоловік.keys() - жінка.keys(), {"beard", "beard_depth", "beard_tone"})
+        self.assertLessEqual(жінка.keys(), чоловік.keys())
+        self.assertEqual(чоловік["hair_depth"].split(" — ")[0], чоловік["beard_depth"].split(" — ")[0])
         self.assertEqual(жінка["hair_depth"], чоловік["hair_depth"])
 
     def test_причина_волосся_нема_лише_в_запиті_про_чоловіка(self):
