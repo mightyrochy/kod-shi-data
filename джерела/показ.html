@@ -435,30 +435,39 @@
 
 <!-- ── ПАЛІТРА — окремий екран: кольорова математика підіймається лише тут. ── -->
 <section id="е-палітра" class="екран">
-  <div class="вступ">
-    <h1>Палітра образу.</h1>
-    <p id="пал-вступ">Основа — головний колір, на якому стоїть образ. Не знаєш — лиши «хай обере стилістка».</p>
+  <div id="пал-перший" hidden>
+    <div id="пал-умови"></div>
+    <div id="пал-зараз" aria-live="polite"></div>
+    <div class="пал-дії">
+      <button type="button" data-ux="palette-build" class="studio-primary">Зібрати з цими</button>
+      <button type="button" id="пал-змінити" aria-controls="пал-увесь" aria-expanded="false">Змінити</button>
+    </div>
   </div>
-  <!-- її кольори за родинами (ядро, `палітри.її_кольори`) → готові палітри → увесь вибір -->
-  <section id="пал-її" hidden></section>
-  <!-- готові палітри (ядро, `палітри.готові`; під взятою — `#пал-взята` із замінами) → увесь вибір -->
-  <div id="пал-готові" hidden>
-    <div id="пал-перелік"></div>
-    <div id="пал-брак" hidden><p class="підказка" id="пал-брак-текст"></p><button class="тихо" id="пал-брак-профіль" type="button">Додати в профілі</button></div>
-  </div>
-  <div id="mirror-my-colors"></div>
   <div id="пал-картка">
+    <p id="пал-вступ">Основа — головний колір образу. Вибери її або залиш вибір стилістці.</p>
     <div class="статус" id="пал-стан"></div>
     <div id="пал-порожньо" hidden><button class="тихо" id="пал-кольори" type="button">Додати кольори в профілі</button></div>
     <div id="пал-вибір">
-    <details id="пал-увесь" open><summary>Увесь вибір</summary>
-    <div class="розділ"><div class="поле-назва">Гама</div><div class="ряд" id="пал-гама"></div></div>
-    <div class="розділ"><div class="поле-назва">Основа</div><div class="ряд" id="пал-основа"></div></div>
-    <div class="розділ"><div class="поле-назва">Схема</div><div class="ряд" id="пал-схема"></div>
-      <div id="пал-нота" class="підказка"></div>
-      <div id="пал-рідші"></div></div>
-    <div id="пал-стрічка"></div>
-    </details>
+      <details id="пал-увесь"><summary>Змінити палітру</summary>
+        <div class="розділ"><div class="поле-назва">Схема</div><div class="ряд" id="пал-схема"></div><div id="пал-рідші"></div></div>
+        <div class="розділ">
+          <div class="пал-рядок"><div class="поле-назва" id="пал-назва-основи">Основа</div>
+            <button id="пал-всі-основи" type="button" aria-controls="пал-основа" aria-expanded="false">Усі відтінки</button></div>
+          <div class="ряд" id="пал-основа"></div>
+        </div>
+        <div class="розділ"><div class="поле-назва">Гама</div><div class="ряд" id="пал-гама"></div></div>
+        <section id="пал-її" hidden></section>
+        <div id="пал-готові" hidden>
+          <div id="пал-перелік"></div>
+          <div id="пал-брак" hidden><p class="підказка" id="пал-брак-текст"></p><button class="тихо" id="пал-брак-профіль" type="button">Додати в профілі</button></div>
+        </div>
+      </details>
+      <details id="пал-чому"><summary>Чому такі</summary>
+        <div id="пал-пояснення" class="підказка"></div>
+        <div id="пал-нота" class="підказка"></div>
+        <div id="пал-стрічка"></div>
+        <div id="mirror-my-colors"></div>
+      </details>
     </div>
   </div>
 </section>

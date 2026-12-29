@@ -277,29 +277,30 @@ def _запит_видалення(що, перелік, дія):
     # ПАЛІТРА (екран «Палітра»): ті самі входи, що чипи рядів «Гама» й «Основа» з «хай обере стилістка»; без аргументів —
     # лише показати (порахувати, коли ще нема). Ключі — з переліку ходу `palette_options`, як чипи рядів: гами завжди,
     # основи показаної гами — лише порахованої палітри; `stylist` — чип «хай обере стилістка» своєї частини. Частину
-    # ключа звіряє показ (`обратиПалітруП`). Схеми тут нема: її з розмови пише поле паспорта `palette`
-    # (`застосуватиПаспортДоЕкрана`), і другий шлях до того самого вибору дав би моделі два коди однієї дії.
+    # ключа звіряє показ (`обратиПалітруП`). Схема з дії стає тим самим фактом дня, що й `facts.palette`.
     "set_palette": {
-        "робить": "показати її палітру в розмові (порахувати, коли ще нема) і обрати гаму чи основу або лишити їх "
+        "робить": "показати її палітру в розмові (порахувати, коли ще нема) і обрати схему, гаму, основу чи акцент або лишити їх "
                   "стилістці — як дотик чипа на екрані «Палітра»",
-        "для_моделі": "shows her palette; sets picks",
+        "для_моделі": "shows her palette or sets palette_options IDs by part (stylist clears). "
+                      "For calmer try tonal. Search by colour with find_item.",
         "коли": "",
         "вхід": {"type": "object", "additionalProperties": False, "properties": {
-            "gamut": {"type": "string", "minLength": 1, "description": "from palette_options"},
-            "base": {"type": "string", "minLength": 1, "description": "from palette_options"}}},
-        "переліки": {"gamut": "palette_options", "base": "palette_options"},
-        "частини": {"gamut": "gamut", "base": "base"},
+            к: {"type": "string", "minLength": 1, "description": "from palette_options"} for к in ("scheme", "gamut", "base", "accent")}},
+        "переліки": dict.fromkeys(("scheme", "gamut", "base", "accent"), "palette_options"),
+        "частини": {к: к for к in ("scheme", "gamut", "base", "accent")},
         "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи палітру пораховано й обрано все назване"},
+            "палітра": {"type": "object", "description": "знімок кольорів та схеми на час репліки"},
             "збій": {"type": "string", "description": "чому палітри нема: кольорів профілю нема чи бракує, збій"},
-            "не_обрано": {"type": "array", "items": {"enum": ["base", "gamut"]},
+            "не_обрано": {"type": "array", "items": {"enum": ["base", "gamut", "scheme", "accent"]},
                           "description": "частини, чийого ключа вже нема в ряду"},
             "застосовано": {"type": "object", "additionalProperties": False, "properties": {
                 "base": {"type": "string", "minLength": 1},
+                "scheme": {"type": "string", "minLength": 1},
+                "accent": {"type": "string", "minLength": 1},
                 "gamut": {"type": "string", "minLength": 1}},
                 "description": "застосовані ключі названих частин; stylist передає вибір стилістці"}}},
-        "показ": "картка під реплікою: та сама стрічка обраного, що на екрані «Палітра», і гама; без кольорів профілю — "
-                 "той самий напис, що на екрані",
+        "показ": "картка під реплікою з кольорами й кнопкою «Змінити», за браку даних — той самий напис, що на екрані",
         "функція": "обратиПалітруП",
     },
     # ЗБЕРЕЖЕНІ ОБРАЗИ («Усі образи»): без ід — перелік тими самими плитками; з ід — дотик плитки.
@@ -428,7 +429,7 @@ def _запит_видалення(що, перелік, дія):
                                    "wear — the signs of wear she named)"},
             "palette_options": {"вхід": "палітра", "поля": {"id": "ід", "part": "частина", "name": "мітка",
                                                              "advised": "радимо", "chosen": "обрано"},
-                                "опис": "gamuts and available bases"}}
+                                "опис": "schemes, gamuts, available bases and accents"}}
 
 
 def _без_посилань(схема):
@@ -468,8 +469,8 @@ def _вхід(ім, підготувати_основи, з_записом=False
     if ім != "set_palette" or not підготувати_основи:
         return вхід
     підготовка = {"type": "boolean", "const": True, "description":
-                  "If she asks for a base and no bases are listed, or asks for a base in a different gamut, "
-                  "send true without base. Include gamut if she picked one. The app will list base IDs for this turn."}
+                  "If her base or accent is not listed, or she asks for a base in a different gamut, "
+                  "send true without base or accent. Include gamut if chosen. The app will list the IDs for this turn."}
     return {**вхід, "properties": {**вхід["properties"], "prepare_base": підготовка}}
 
 

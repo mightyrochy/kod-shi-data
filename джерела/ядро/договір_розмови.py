@@ -187,9 +187,8 @@ def _факт(опис):
     значення = _значення_факту(опис)
     if опис["поле"] == "схема":
         значення["description"] = (
-            "In her latest message, record the palette scheme she chooses, or "
-            f"{СХЕМУ_СТИЛІСТЦІ} if she explicitly leaves the scheme to the stylist. "
-            "Give her words and leave derived unset for delegation. Base and gamut have their own tool arguments."
+            "Scheme in latest message. For actions use set_palette alone. "
+            f"Explicit delegation requires {СХЕМУ_СТИЛІСТЦІ}, her words and no derived."
         )
     поля = {"value": значення, "words": _СЛОВА, "derived": _БУЛЕВЕ}
     if опис["вид"] == "щабель":
