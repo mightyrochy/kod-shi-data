@@ -3893,6 +3893,64 @@ async function звіритиСтатусПропозиції(){
   }finally{дом.window.close();}
 }
 
+async function звіритиСтанРечі(){
+  розділ("Стан речі з фіду видно окремим підписом у пошуку, розмові й образі");
+  const rows=JSON.parse(fs.readFileSync(0,"utf8"));
+  const {дом,w,d,помилки}=сторінка({
+    url:"https://mightyrochy.github.io/kod-shi-data/показ.html#модель_мови=нема",телефон:true
+  });
+  try{
+    await чекатиСтарт(w);
+    await w.eval("створитиПрофіль()");
+    const файл=JSON.stringify({meta:{count:rows.length},rows});
+    let віддатиКаталог;
+    w.fetch=()=>new Promise(resolve=>{віддатиКаталог=()=>resolve(new Response(файл));});
+    const товари=rows.map(([id,назва,,слот,,,,,урл,[фото]])=>({id,назва,слот,урл,фото}));
+    const пошук={tool:"find_item",done:true,варіанти:товари};
+    w.eval("ЧАТ_П").push({інструмент:пошук});
+    const уРозмові=w.карткаІнструментаП(пошук);
+    d.body.append(уРозмові);
+    w.Rack.showFound(пошук);
+    const знайдені=[...d.querySelectorAll("#rack-found .rack-tile")];
+    const рядки=[...уРозмові.querySelectorAll(".змінна-пара")];
+    тест("картки вже видно, поки індекс їде",знайдені.length===товари.length&&рядки.length===товари.length);
+    await чекатиНа(()=>віддатиКаталог, "екран попросив індекс");
+    віддатиКаталог?.();
+    await w.MirrorIndex.ready();
+
+    const напис="З дефектом — так пише крамниця";
+    const вжиток="Річ була у вжитку — так пише крамниця";
+    const вади=new Set(["ж53-60d7e1911963ba9017e0","ж53-1571fdf1ccb30d611e65","ж53-2abe0c070c6f950b067d",
+      "ж-08680","ж-10036","уцінка"]);
+    const вживані=new Set(["вжиток","ужиток"]);
+    const мітки=вузол=>[...вузол.querySelectorAll("small")].filter(x=>[напис,вжиток].includes(x.textContent));
+    const звірити=плитки=>плитки.length===товари.length&&плитки.every((п,i)=>{
+      const ід=товари[i].id.split("@")[0], рядки=мітки(п).map(x=>x.textContent);
+      const треба=вади.has(ід)?напис:вживані.has(ід)?вжиток:"";
+      return рядки.length===Number(!!треба)&&рядки.join("")===треба;
+    });
+    тест("у знайденому й під реплікою підпис має лише річ з явно названим станом",
+      звірити(знайдені)&&звірити(рядки),знайдені.map(p=>p.textContent));
+    тест("підпис під реплікою стоїть окремо від обрізаної назви",
+      мітки(рядки[0]||d.body)[0]?.parentElement===рядки[0]?.querySelector("a")?.parentElement &&
+      мітки(рядки[0]||d.body).length===1 &&
+      !рядки[0]?.querySelector("a")?.textContent.includes(напис));
+
+    w.товари7648=товари;
+    w.eval("П = {прогін:'стан-речі-7648', картки:[{рука:1, речі:window.товари7648}]}; рендер(false); MirrorRoom.route('образи');");
+    await чекатиНа(()=>d.querySelector("#mirror-look-sides [data-ux=pair-piece]"),"плитки образу");
+    const образ=[...d.querySelectorAll("#mirror-look-sides [data-ux=pair-piece]")];
+    тест("в образі ті самі окремі підписи, включно з доступним ім'ям плитки",
+      образ.length===товари.length&&звірити(образ)&&образ[0]?.getAttribute("aria-label").includes(напис),
+      образ.map(p=>p.textContent));
+    образ[0]?.click();
+    const подробиці=d.getElementById("mirror-sheet-content");
+    await чекатиНа(()=>мітки(подробиці).length===1,"підпис у подробицях рукавичок");
+    тест("у подробицях підпис один",мітки(подробиці).length===1,подробиці.textContent);
+    тест("без винятків",помилки.length===0,помилки);
+  }finally{дом.window.close();}
+}
+
 async function звіритиРядокУмовП(){
   розділ("15в. РЯДОК ПІДСУМКУ УМОВ — СЛОВАМИ ПЛИТОК, НЕ ЗНАЧЕННЯМИ ПОЛІВ (Е2-текст-жінці, п.14)");
   const {w, d, помилки} = сторінка({url: "https://mightyrochy.github.io/kod-shi-data/показ.html"});
@@ -4978,6 +5036,12 @@ async function звіритиРедакціюВидалення(){
   }
   if (process.argv.includes("--статус-пропозиції")){
     await звіритиСтатусПропозиції();
+    дійшлоДоКінця = true;
+    process.exitCode = провалів ? 1 : 0;
+    return;
+  }
+  if (process.argv.includes("--стан-речі")){
+    await звіритиСтанРечі();
     дійшлоДоКінця = true;
     process.exitCode = провалів ? 1 : 0;
     return;
@@ -6982,7 +7046,7 @@ async function звіритиРедакціюВидалення(){
     const рядокНема="рядокЗмінноїПари({id:'нема@0',назва:'Нема',ціна:100})";
     w.eval(рядокНема);
     const одразу=спроб;
-    w.eval('НАЯВНІСТЬ_ЗНОВУ_П=0;'+рядокНема);
+    w.eval('ІНДЕКС_ЗНОВУ_П=0;'+рядокНема);
     тест('каталог не прочитався — одразу вдруге не просимо, а за кілька секунд наступний показ просить знову',одразу===1&&спроб===2,[одразу,спроб]);
     тест('її розміру зараз нема — підпис стоїть на плитці образу, і назва для читача екрана його несе',
       зНаписом().join()==='4'&&плитки()[4].querySelector('.нема-зараз').textContent==='твого 42 зараз нема'

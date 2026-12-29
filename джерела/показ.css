@@ -1956,6 +1956,10 @@ html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-heigh
 small.нема-зараз ~ small.нема-зараз { display:none; }
 .rack-tile small.нема-зараз { margin:3px 0 0; }
 .змп-річ small.нема-зараз { display:block; margin-top:2px; font-size:12px; }
+.pair-app .pair-outfit-grid small.стан-речі,.rack-tile small.стан-речі,.rack-detail small.стан-речі,small.стан-речі {
+  display:block; margin:3px 0 0; color:var(--ink); font-size:.8rem; font-weight:650;
+  white-space:normal; overflow-wrap:anywhere;
+}
 .pair-app .pair-reverse-pieces { grid-template-columns:repeat(3,minmax(0,1fr)); margin-block:12px; }
 /* образ без фото речей — самі слова: у трьох вузьких стовпцях телефона вони рвуться посередині */
 @media(max-width:640px){.pair-app .pair-reverse-pieces:not(:has(button>div)) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 12px; }}
