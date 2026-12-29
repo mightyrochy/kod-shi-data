@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"his_day_in_words\": \"He is 44 years old. He wears clothes size 54. He wears shoe size 46. He has nothing to wear in winter. He needs a dark jacket with a hood. He also needs everything to wear under that jacket. The clothes are for every day around the city. He gets around on foot and by minibus. It is freezing or around zero outside.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"puffer\", \"parka\", \"biker jacket\", \"bomber\", \"denim jacket\", \"windbreaker\", \"jacket\", \"shirt jacket\"], \"collar.type\": [\"hood\"], \"colours.lightness\": [\"dark\", \"very dark\"], \"season\": [\"winter\"]}, \"name\": \"темна куртка з капюшоном\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"his_words\"}], \"day\": {\"occasion\": {\"value\": \"everyday\", \"source\": \"his_words\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"his_words\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"walk\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"his_words\", \"occasion\": \"everyday\", \"stage\": 0, \"formality_range\": \"everyday\"}], \"place\": \"walk\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Parka: straight relaxed cut with room for a sweater, mid-thigh length, insulated hood, two-way front zip, storm flap and inner rib cuffs, dark navy #1F2A3C, matte water-repellent polyester or nylon with down or thick synthetic insulation\\nSweater: regular cut, hip length, crew neck, charcoal gray #3A3D42, medium-weight wool blend\\nThermal long-sleeve top: close but not tight, long enough to tuck in, crew neck, graphite #2E3033, merino wool or merino blend\\nTrousers: straight cut with a comfortable rise, full length with a slight break over the boots, dark brown #3B2F28, dense cotton twill with a brushed or fleece lining\\nThermal long johns: close fit, ankle length, black #17181A, merino blend or brushed synthetic knit\\nBoots: round-toe lace-up with a gusseted tongue and deep-tread non-slip rubber sole, above the ankle, dark brown #33251D, waterproof leather with warm lining, roomy enough for thick socks\\nSocks: cushioned, mid-calf, dark gray #45474B, wool blend\\nBeanie: snug ribbed knit with a turn-up, covering the ears, deep burgundy #5A2630, wool blend\\nScarf: medium width, long enough to wrap once and tuck into the parka, muted gray-blue #5C6B7A, soft wool\\nGloves: fitted with a wrist cuff, black #1B1B1D, leather or windproof fabric with warm lining and touchscreen fingertips\\n\\nThis outfit is built for walking in frost: the long hooded parka holds warmth and covers your hips, while the thermals and sweater add heat without bulk. In a stuffy minibus, you can open the parka and take off the beanie and gloves to stay comfortable. Navy, charcoal and dark brown combine easily and hide everyday city grime, and the burgundy beanie adds a calm touch of color near your face. The waterproof boots with deep tread help you stay dry and steady on slush and icy pavement.\"}],\"usage\":{\"input_tokens\":2310,\"output_tokens\":919},\"stop_reason\":\"end_turn\"}",
+  "секунд": 7.962
+ }
+}

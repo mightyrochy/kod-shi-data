@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about him from his photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"his_day_in_words\": \"The outing is on Sunday. First he goes to the market with his wife to buy groceries. Then they go to his mother-in-law's for lunch. He is 48. He says his belly is big. He wears size 3XL. His shoe size is 45. He is going out during the day. He will go on foot. He will be carrying bags. It will be plus seven degrees. It will be dry.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"everyday\", \"source\": \"derived\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"sunday\", \"source\": \"his_words\"}, \"weather_band\": {\"value\": \"cold\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"none\", \"source\": \"his_words\"}, \"movement\": {\"value\": \"walk\", \"source\": \"his_words\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"daylight\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"2 to below 10 C\", \"stages\": [{\"place\": \"unknown\", \"outdoors\": \"unknown\", \"part_of_day\": \"day\", \"source\": \"his_words\", \"occasion\": \"everyday\", \"stage\": 0, \"formality_range\": \"everyday\"}, {\"place\": \"unknown\", \"outdoors\": \"unknown\", \"part_of_day\": \"day\", \"source\": \"his_words\", \"occasion\": \"everyday\", \"stage\": 1, \"formality_range\": \"neat\", \"formality_branch\": \"social\"}], \"unknown\": [\"role\", \"month\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#9d7e5c\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#472911\", \"height_cm\": 176, \"girths_cm\": {\"shoulders\": 122, \"bust\": 118, \"waist\": 118, \"hips\": 112}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Long-sleeve knit polo: straight relaxed cut, hem at mid-fly, worn untucked, warm cream #E8DEC8, fine-gauge cotton\\nZip-front cardigan: straight cut, worn open or half-zipped, hem just below the belt line, dark olive #4A4B32, mid-weight merino wool blend\\nTrousers: straight leg, mid-to-high rise that sits comfortably on the waist, full length with a slight break, dark chocolate brown #3B2A20, stretch cotton twill\\nCar coat: straight, easy cut with a concealed front closure and deep pockets, mid-thigh length, deep navy #1F2A40, water-resistant cotton blend with a light insulated lining\\nDerby-style shoes: rounded toe, cushioned grippy rubber sole, ankle-low, dark brown #35231A, smooth leather\\nBelt: plain, medium width, small matte buckle, dark brown #35231A, stretch woven leather\\nSocks: mid-calf, dark chocolate brown #3B2A20, cotton and wool blend\\nGloves: close-fitting, wrist length, dark brown #35231A, leather with a knit lining\\n\\nThis outfit is warm and practical for walking to the market, with deep pockets, grippy soles and gloves that make carrying bags more comfortable. At your mother-in-law's, you can take off the coat and still look neat in the polo and cardigan. The straight cuts skim your middle without squeezing it, and the open darker cardigan frames the front in two clean vertical lines. Cream near your face sets off your dark hair and eyes, while olive, brown and navy keep everything calm and easy to wear together.\"}],\"usage\":{\"input_tokens\":2433,\"output_tokens\":948},\"stop_reason\":\"end_turn\"}",
+  "секунд": 8.749
+ }
+}
