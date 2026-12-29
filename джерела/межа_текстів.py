@@ -583,7 +583,7 @@ class Межа:
             if not (був := з["прийменник"]):
                 return ""
             попереднє = текст[:з.start()].rstrip()
-            новий = прийменник(був.lower(), " ".join(речі[0].group(2).split()) or "к", попереднє)
+            новий = прийменник(був.lower(), " ".join(речі[0].group(2).lower().split()) or "к", попереднє)
             return (новий.capitalize() if був[0].isupper() else новий) + " "
         return текст if self.свої is None else _ТВІЙ_ПЕРЕД_РІЧЧЮ.sub(заміна, текст)
 
