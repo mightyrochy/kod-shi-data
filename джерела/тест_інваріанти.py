@@ -7255,7 +7255,8 @@ class Ядро_ГотовіПалітриЇї(unittest.TestCase):
         self.assertIn(обрана.get("ід_палітри"), {п["ід"] for п in день["готові"]})
         self.assertIn("акцент", обрана["палітра"])
         self.assertEqual({п["вибір"]["схема"] for п in палітри(він, схема="тональна")["готові"]}, {"тональна"})
-        вибір = {"база": "black", "база_hex": ВІДТІНКИ["black"]["hex"], "обрала": {"base": "her"}}
+        основа = "black"
+        вибір = {"база": основа, "база_hex": ВІДТІНКИ[основа]["hex"], "обрала": {"base": "her"}}
         свої = палітри(dict(він, палітра={"вибір_кольору": вибір}))["готові"]
         self.assertEqual({п["вибір"]["база"] for п in свої}, {"black"})
         for код in ("business_formal", "business_casual", "smart_casual", "cocktail", "casual", None):
