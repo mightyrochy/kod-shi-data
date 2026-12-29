@@ -1618,6 +1618,15 @@ class НаявністьЗаРозміром(unittest.TestCase):
         self.assertIsNone(жниварка.слот_речі([], "Лляний рушник", "")[0])
         self.assertEqual(жниварка.слот_речі([], "Сорочка з рушниковою вишивкою", "")[0], "верх")
 
+    def test_розмір_рукавичок_з_артикула(self):
+        """У welfare розмір рукавичок без вибору стоїть лише в артикулі останньої крихти."""
+        for артикул, слово, є, очікую in (("Welfare AC23 BLK-M", "Рукавички", True, (["M"], ["M"])), ("Welfare ZF-46 BLK-XL", "Рукавички", False, (["XL"], [])),
+                                          ("Welfare AC2 GREY", "Рукавички", True, ([], [])), ("Welfare T-SHIRT BLK-M", "Футболка", True, ([], []))):
+            with self.subTest(артикул):
+                з = жниварка.канонічний_запис({"назва": f"{слово} Welfare чорна", "url": "https://welfare.ua/x", "available": є, "ціна": 900.0,
+                                               "крихти": ["Аксесуари", слово, f"{слово} {артикул}"]}, {"домен": "welfare.ua"}, "картка")
+                self.assertEqual((з["розміри"], з["розміри_в_наявності"]), очікую)
+
     def test_ціна_зі_знижкою_а_не_закреслена(self):
         схема = '<script type="application/ld+json">{"@type": "Product", "name": "Сукня", "offers": {"price": "1590", "priceCurrency": "UAH"}}</script>'
         for розмітка, ціна, стара in (
