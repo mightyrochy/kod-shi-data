@@ -7,8 +7,8 @@
   const PAUSES=[1,10,60,1440].map(minutes=>minutes*60000);
   const REST=5*60000;
   // Модель недоступна взагалі: чекає вся черга, а не ця річ.
-  const UNAVAILABLE=new Set(['кредити','ліміт_доби','перевантаження','мережа','доступ']);
-  let link,running=false,again=false,resting=false,timer=0;
+  const UNAVAILABLE=new Set(['кредити','ліміт_доби','перевантаження','мережа']);
+  let link,running=false,again=false,resting=false,timer=0,waitingForAccess=false;
 
   const recorded=p=>!!p.запис?.рядки;
   const waits=p=>link.own(p)&&!recorded(p);
@@ -36,7 +36,8 @@
   async function record(profile,p){
     const data=photoOf(p).split(',')[1],words=[p.slotLabel,p.said?.colour||p.hue].filter(Boolean).join(', ');
     const thing={ід:p.id,...(nameless(p)?{}:{назва:p.name}),...(words?{слова:words}:{}),фото:data?['ф1']:[]};
-    const answer=await записатиРечіП([thing],data?{ф1:{тип:'image/jpeg',дані:data}}:{}),written=answer.записи[p.id];
+    const answer=await записатиРечіП([thing],data?{ф1:{тип:'image/jpeg',дані:data}}:{}, {}, {фоновий:true});
+    const written=answer.записи[p.id];
     if(!written?.рядки)throw Error('own_item: no record');
     const unseen=!!answer.не_видно?.includes(p.id);
     await save(profile,p.id,(it,d)=>{link.named(d,it,answer.назви?.[p.id],answer.місця?.[p.id]);it.запис=written;delete it.recordTry;if(unseen)it.photoUnseen=true;else delete it.photoUnseen;});
@@ -52,7 +53,7 @@
     while(profile===link.profile()){
       const d=await link.read(profile),queue=d.describeNotice?link.things(d).filter(waits):[];
       if(!queue.length)return;
-      if(!link.ready()){resting=true;later(REST);return;}
+      if(!link.ready()){waitingForAccess=true;return;}
       const p=queue.find(due);
       if(!p){later(Math.min(...queue.map(it=>it.recordTry.after))-Date.now());return;}
       resting=false;link.show();
@@ -60,6 +61,7 @@
       catch(err){
         const kind=видЗбоюЗПричиниП(err);
         console.warn('own record · '+p.id+' · '+(kind||'item')+' · '+(err?.message||err));
+        if(kind==='доступ'||kind==='провайдер'){waitingForAccess=true;return;}
         if(UNAVAILABLE.has(kind)){resting=true;later(REST);return;}
         const count=(p.recordTry?.count||0)+1;
         await save(profile,p.id,it=>{it.recordTry={count,after:Date.now()+PAUSES[Math.min(count,PAUSES.length)-1]};});
@@ -68,12 +70,12 @@
     }
   }
   async function wake(){
-    if(!link?.profile())return;
+    if(waitingForAccess||!link?.profile())return;
     again=true;
     if(running)return;
     running=true;clearTimeout(timer);
     try{
-      while(again){
+      while(again&&!waitingForAccess){
         again=false;
         const profile=link.profile(),d=await link.read(profile);
         if(d.describeNotice&&link.things(d).some(waits))await exclusive(profile,()=>drain(profile));
@@ -81,7 +83,13 @@
     }catch(err){console.warn('own record · queue · '+(err?.message||err));}
     finally{running=false;link.show();}
   }
-  const writing=(p,d)=>!!(waits(p)&&d.describeNotice&&!resting&&link.ready()&&due(p));
+  // Зміна вкладки чи таймер не повертають доступ. Прийнятий код або успішний запит — так.
+  function resume(){
+    if(!waitingForAccess)return;
+    waitingForAccess=false;
+    return wake();
+  }
+  const writing=(p,d)=>!!(waits(p)&&d.describeNotice&&!resting&&!waitingForAccess&&link.ready()&&due(p));
   function status(p,d){
     if(!waits(p))return p.photoUnseen&&link.own(p)?'На фото її не видно':'';
     return writing(p,d)?'Описується…':'Опису ще нема';
@@ -92,5 +100,5 @@
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});
     void wake();
   }
-  window.MirrorOwnRecord={start,wake,status,writing,recorded,known,row};
+  window.MirrorOwnRecord={start,wake,resume,status,writing,recorded,known,row};
 })();
