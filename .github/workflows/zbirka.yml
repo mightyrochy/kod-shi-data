@@ -1249,6 +1249,7 @@ jobs:
       - name: закомітити артефакт
         env:
           PRODUKT: ${{ needs.zminy.outputs.produkt }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -e
           SOURCE_SHA=$(git rev-parse HEAD)
@@ -1321,6 +1322,11 @@ jobs:
             fi
             if git push origin HEAD:refs/heads/main; then
               echo "артефакт джерел ${SOURCE_SHA} запушено зі спроби ${sproba} на main ${MAIN_SHA}" | tee -a "$GITHUB_STEP_SUMMARY"
+              # Кінець запуску, який почав `repository_dispatch` токена CI (таймер самозлиття), не дає `workflow_run`:
+              # викладку сайта кличемо тут. Інші запуски її будять самі.
+              if [ "${GITHUB_EVENT_NAME}" = repository_dispatch ]; then
+                gh api -X POST "repos/$GITHUB_REPOSITORY/dispatches" -f event_type=vyklasty-sait
+              fi
               exit 0
             fi
             echo "push відбито (спроба ${sproba}) — перед повтором звіримо SHA main"
