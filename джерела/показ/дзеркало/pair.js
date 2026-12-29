@@ -285,7 +285,7 @@ window.createMirrorPair = function(R) {
     const price=p=>!її(p)&&typeof p.ціна==='number'?money(p.ціна):'';
     const tiles=pieces.map((p,j)=>{
       const мітки=купівельна(p)?написиКрамниціП(річОбразуП(p)):міткиКрамниціП(null);
-      const стан=work(p),ціна=її(p)?'твоя річ':price(p);
+      const стан=work(p),ціна=її(p)?'твоя річ':p.без_каталогу?'Не знайшла в каталозі':price(p);
       const підпис=[p.назва||'Річ',ціна,...мітки.слова,p.розмір_нема&&словоПроРозмірП(p.розмір_нема),стан?.слова]
         .filter(Boolean).join(', ');
       return '<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'"'+(стан?.іде?' data-іде':'')+
@@ -344,14 +344,16 @@ window.createMirrorPair = function(R) {
     const carryArt=oldArt?.isConnected&&(target._card===c||node('mirror-making')?.contains(oldArt));
     const sameCard=target._card===c;
     target._itemDetails=itemRows;target._pieces=pieces;target._card=c;
-    const signature=[key,testing,M.get(),worn,reverseKey,recent,itemRows,picture,tiles.join(''),попередження,JSON.stringify([...pieces,...уЗаміні].map(p=>кадриРечі(p))),bodyPhoto(),entry?.дата,group?.нагода].join('·');
+    const бракує=(c.ядро?.поза||[]).filter(з=>з.не_дібрано).map(з=>з.що);
+    const нестача=бракує.length?'<p class="статус">Не вдалося підібрати до образу — '+e(бракує.join(', '))+'.</p>':'';
+    const signature=[key,testing,M.get(),worn,reverseKey,recent,itemRows,picture,tiles.join(''),попередження,нестача,JSON.stringify([...pieces,...уЗаміні].map(p=>кадриРечі(p))),bodyPhoto(),entry?.дата,group?.нагода].join('·');
     if(target._renderKey===signature)return;target._renderKey=signature;
     // Та сама картка перемальовується під її рукою: плитка, на яку вона дивиться, лишається на місці.
     const scroll=node('mirror-work'),tilesNow=()=>target.querySelectorAll('.pair-reverse-pieces>button'),seen=sameCard&&[...tilesNow()].findIndex(x=>{
       const r=x.getBoundingClientRect(),box=scroll.getBoundingClientRect();return r.height&&r.top>=box.top&&r.bottom<=box.bottom;});
     const tileTop=()=>tilesNow()[seen]?.getBoundingClientRect().top;
     const before=seen>=0?tileTop():null;
-    place(target,попередження+spread+stampButton+recent+'<div class="pair-outfit-grid pair-reverse-pieces" aria-label="Речі образу">'+tiles.join('')+'</div>'+
+    place(target,попередження+spread+stampButton+recent+нестача+'<div class="pair-outfit-grid pair-reverse-pieces" aria-label="Речі образу">'+tiles.join('')+'</div>'+
       (testing?action('pair-result','До мого образу'):''));
     const nextArt=target.querySelector('[data-reveal-art]');
     if(carryArt&&nextArt&&oldArt!==nextArt)nextArt.replaceWith(oldArt);
