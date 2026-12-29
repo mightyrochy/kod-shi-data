@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Dress: softly fitted knit midi dress with a high crew neck, long sleeves and a gently flared skirt that falls to mid-calf, in dusty rose (#C9929A), fine merino wool with a smooth, soft surface\\nCoat: long, relaxed wrap coat with a tie belt, falling below the dress hem, in warm taupe (#9C8677), wool and cashmere blend\\nTights: opaque, fleece-lined, in soft mocha (#8A6A5C), thermal knit\\nBoots: knee-high boots with a low block heel, rounded toe and grippy rubber sole, in cocoa brown (#6B4A3E), leather with warm lining\\nScarf: long, soft scarf, worn outdoors and taken off before holding the baby, in powder pink (#DDB4B6), cashmere\\nGloves: short, close-fitting gloves in cocoa brown (#6B4A3E), leather with wool lining\\nEarrings: small, smooth studs in rose gold tone (#B76E79), polished metal\\nBag: small structured shoulder bag in warm taupe (#9C8677), smooth leather\\n\\nDusty rose with powder pink gives you the tender feeling you wanted, and it suits a church morning and a family lunch equally well. The soft merino, roomy skirt and long sleeves let you hold your nephew comfortably, with no brooches, sequins or dangling jewelry to scratch or catch. The long coat, lined tights and warm boots with a steady sole will keep you cosy on the frosty walk. Once the coat and scarf come off, the dress looks polished and complete on its own.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"трикотажна сукня міді пудрово-трояндового кольору\\\",\\\"details\\\":\\\"м’яко прилегла, з високим круглим вирізом, довгими рукавами та злегка розкльошеною спідницею до середини литки; тонка мериносова вовна з гладкою м’якою поверхнею\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#C9929A\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"пальто на запах теплого сіро-коричневого кольору\\\",\\\"details\\\":\\\"довге вільне, з поясом, нижче подолу сукні; суміш вовни та кашеміру\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#9C8677\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"щільні колготи кольору м’якого мокко\\\",\\\"details\\\":\\\"непрозорі, утеплені флісом; термотрикотаж\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#8A6A5C\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"високі чоботи кольору какао\\\",\\\"details\\\":\\\"до коліна, на низькому блочному підборі, із заокругленим носком і неслизькою гумовою підошвою; шкіра з теплою підкладкою\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#6B4A3E\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"довгий шарф пудрово-рожевого кольору\\\",\\\"details\\\":\\\"довгий м’який, для вулиці, знімається перед тим, як брати малюка на руки; кашемір\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#DDB4B6\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"короткі шкіряні рукавички кольору какао\\\",\\\"details\\\":\\\"короткі, прилеглі; шкіра з вовняною підкладкою\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#6B4A3E\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"сережки-гвіздки кольору рожевого золота\\\",\\\"details\\\":\\\"маленькі гладкі гвіздки; полірований метал\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#B76E79\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"структурована сумка теплого сіро-коричневого кольору\\\",\\\"details\\\":\\\"невелика, на плече; гладка шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#9C8677\\\",\\\"worn\\\":\\\"true\\\"}]}\"}],\"usage\":{\"input_tokens\":2321,\"output_tokens\":733},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.188
+ }
+}
