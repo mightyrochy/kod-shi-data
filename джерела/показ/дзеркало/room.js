@@ -49,18 +49,22 @@
   sheet.addEventListener('click',ev=>{if(ev.target===sheet){const r=sheet.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)close();}});
   function say(text){node('mirror-chat-status').textContent=text;}
   /* Де стояти біля найновішої репліки: відповідь стилістки — з її початку, а коротку, що влазить у вікно, видно разом
-     із кінцем стрічки (поле вводу під нею); її репліка — кінець. Вона «тримається кінця» (`following`), поки не гортала
-     вище за це місце. */
+     із кінцем стрічки (поле вводу під нею); її репліка — кінець. Вона «тримається кінця» (`following`), поки сама не прокрутила
+     стрічку вгору чи в середину довгої відповіді. */
   function latestTop(letter){
     const end=letter.scrollHeight-letter.clientHeight;
     const last=letter.querySelector('#чат-стрічка>.репліка:last-child');
     if(!last?.classList.contains('ші'))return end;
     return Math.min(end,letter.scrollTop+last.getBoundingClientRect().top-letter.getBoundingClientRect().top-8);
   }
+  function placeLetter(top){
+    letter.scrollTop=top;
+    placedTop=letter.scrollTop;
+    placedHeight=letter.clientHeight;
+  }
   function showLatest(){
-    requestAnimationFrame(()=>{   // кадр може прийти, коли сторінки вже нема
-      const letter=node('mirror-letter');
-      if(letter?.clientHeight)letter.scrollTop=latestTop(letter);
+    requestAnimationFrame(()=>{
+      if(letter.clientHeight&&following)placeLetter(latestTop(letter));
     });
   }
   function setDrawer(open,focus=false){
@@ -69,18 +73,124 @@
     drawerOpen=!!open&&!home;const expanded=home||!mobile.matches||drawerOpen;
     document.documentElement.dataset.drawer=expanded?'open':'closed';
     node('pair-handle').setAttribute('aria-expanded',String(expanded));
-    node('pair-curtain').hidden=!(mobile.matches&&drawerOpen);
-    work.inert=mobile.matches&&drawerOpen;document.querySelector('.pair-mast').inert=work.inert;
+    node('pair-curtain').hidden=full||!(mobile.matches&&drawerOpen);
+    work.inert=full||mobile.matches&&drawerOpen;document.querySelector('.pair-mast').inert=work.inert;
     if(!wasOpen&&drawerOpen&&following)showLatest();
     if(focus)node('чат-поле').focus({preventScroll:true});
   }
+  // Переносимо лише заголовок. Стрічка, поле, вкладення й обробники відповіді лишаються на місці.
+  const chat=node('mirror-conversation'),letter=node('mirror-letter'),head=chat.querySelector('.pair-chat-head');
+  const expand=node('pair-chat-expand'),back=node('pair-chat-back');
+  let full=false,returning=false,originalTop=null,placedTop=null,placedHeight=0;
+  function sizeChat(open,typing=false){
+    const top=letter.getBoundingClientRect().top;
+    const anchor=!following&&[...letter.querySelectorAll('.репліка')].find(el=>el.getBoundingClientRect().bottom>top);
+    const rect=anchor&&anchor.getBoundingClientRect();
+    const offset=rect&&top-rect.top;
+    if(open)originalTop=letter.scrollTop;
+    full=open;
+    chat.toggleAttribute('data-full',full);
+    document.documentElement.toggleAttribute('data-full-chat',full);
+    document.querySelector('.studio-skip').inert=full;
+    if(full){
+      chat.setAttribute('role','dialog');chat.setAttribute('aria-modal','true');chat.insertBefore(head,letter);
+    }else{
+      chat.removeAttribute('role');chat.removeAttribute('aria-modal');letter.prepend(head);
+    }
+    expand.hidden=full;back.hidden=!full;
+    setDrawer(drawerOpen);
+    (typing?node('чат-поле'):full?back:expand).focus({preventScroll:true});
+    // Якщо в ширшій стрічці ціла розмова вмістилась, браузер обрізав scrollTop. Повертаємо точне місце.
+    if(following)placeLetter(latestTop(letter));
+    else if(!full&&originalTop!==null)placeLetter(originalTop);
+    else if(anchor){
+      const now=anchor.getBoundingClientRect();
+      // За іншої ширини довга репліка займає іншу кількість рядків.
+      const shift=offset>0?offset*now.height/rect.height:offset;
+      placeLetter(letter.scrollTop+now.top-letter.getBoundingClientRect().top+shift);
+    }
+  }
+  // Один запис на час розгортання, без зміни адреси моста. history.back() завершується асинхронно.
+  function markChat(){
+    if(!returning&&!history.state?.mirrorChat)history.pushState({mirrorChat:true},'');
+  }
+  function openChat(typing=false){
+    if(full)return;
+    markChat();sizeChat(true,typing);
+  }
+  function foldChat(){
+    if(!full)return;
+    sizeChat(false);
+    if(!returning&&history.state?.mirrorChat){returning=true;history.back();}
+  }
+  function closeDrawer(){foldChat();setDrawer(false);}
+  function chatHistory(){
+    if(returning){returning=false;if(full)markChat();return;}
+    if(history.state?.mirrorChat){if(!full)sizeChat(true);return;}
+    if(!full)return;
+    if(sheet.open)close();
+    else if(!node('перегляд').hidden)Екран.відЖінки('перегляд-закрити');
+    else if(Екран.стан.аркуш)закритиАркуш();
+    else {sizeChat(false);return;}
+    markChat();
+  }
+  function bindChat(){
+    let touch=null;
+    letter.addEventListener('pointerdown',ev=>{
+      touch={x:ev.clientX,y:ev.clientY,typing:document.activeElement===node('чат-поле')};
+    });
+    letter.addEventListener('pointermove',ev=>{
+      if(touch&&Math.hypot(ev.clientX-touch.x,ev.clientY-touch.y)>8)touch.moved=true;
+    });
+    letter.addEventListener('pointercancel',()=>{touch=null;});
+    letter.addEventListener('click',ev=>{
+      const tap=touch;touch=null;
+      if(full||tap?.moved||ev.defaultPrevented||window.getSelection()?.isCollapsed===false)return;
+      if(ev.target.closest('a,button,input,textarea,select,label,summary,img,video,[contenteditable],[role=button],[data-ux],.картка-інструмента,.фото-репліки'))return;
+      openChat(tap?.typing);
+    });
+    expand.addEventListener('click',()=>openChat());
+    back.addEventListener('click',foldChat);
+    window.addEventListener('popstate',chatHistory);
+    letter.addEventListener('scroll',()=>{
+      if(!letter.clientHeight||letter.scrollTop===placedTop)return;
+      // Коли з’являється клавіатура, браузер може посунути стрічку ще до ResizeObserver.
+      if(full&&following&&letter.clientHeight!==placedHeight)return;
+      placedTop=originalTop=null;
+      following=Math.abs(letter.scrollTop-latestTop(letter))<2;
+    },{passive:true});
+    function fitLetter(){
+      if(full&&following)placeLetter(latestTop(letter));
+    }
+    // Під час вимірювання багаторядкового поля висота стрічки змінюється й може
+    // повернутися до попередньої за один кадр. Тоді ResizeObserver не спрацює.
+    node('чат-поле').addEventListener('input',fitLetter);
+    if(window.ResizeObserver)new ResizeObserver(fitLetter).observe(letter);
+    document.addEventListener('keydown',ev=>{
+      if(ev.defaultPrevented||ev.isComposing||sheet.open||Екран.стан.аркуш||!node('перегляд').hidden)return;
+      if(ev.key==='Escape'&&full){ev.preventDefault();foldChat();}
+      else if(ev.key==='Escape'&&drawerOpen){setDrawer(false);node('pair-handle').focus({preventScroll:true});}
+      if(ev.key!=='Tab'||!full)return;
+      const tabs=[...chat.querySelectorAll('button,input,textarea,select,a[href],summary,[tabindex]')]
+        .filter(el=>el.tabIndex>=0&&!el.matches(':disabled')&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');
+      if(!tabs.includes(document.activeElement)||document.activeElement===(ev.shiftKey?tabs[0]:tabs.at(-1))){
+        ev.preventDefault();(ev.shiftKey?tabs.at(-1):tabs[0])?.focus();
+      }
+    });
+  }
   function keyboardSpace(){
     const view=window.visualViewport,root=document.documentElement;
-    if(view&&mobile.matches&&view.scale===1)root.style.setProperty('--pair-height',Math.round(view.height)+'px');
-    else root.style.removeProperty('--pair-height');
+    if(view&&mobile.matches&&view.scale===1){
+      root.style.setProperty('--pair-height',Math.round(view.height)+'px');
+      root.style.setProperty('--pair-top',Math.round(view.offsetTop||0)+'px');
+    }else{
+      root.style.removeProperty('--pair-height');
+      root.style.removeProperty('--pair-top');
+    }
   }
   window.visualViewport?.addEventListener('resize',keyboardSpace);
-  mobile.addEventListener('change',()=>{keyboardSpace();setDrawer(false);schedule();});
+  window.visualViewport?.addEventListener('scroll',keyboardSpace);
+  mobile.addEventListener('change',()=>{keyboardSpace();setDrawer(full&&drawerOpen);schedule();});
   function available(){return !!Екран.стан.запущено;}
   function closeExtras(){
     const was=extraKey();if(!was)return;
@@ -96,6 +206,7 @@
   function go({mode='',page='',extra=null,focus=false,top=false}={}){
     if(!available())return false;
     if(mode&&режимЕкрана()==='очікування'&&зрізЗбиранняП().зайнято){say('Триває збирання образу.');return false;}
+    foldChat();
     const was=extraKey();
     if(was==='replacement')window.Rack?.leaveReplacement();
     if(Екран.стан.аркуш)закритиАркуш();close();
@@ -215,7 +326,7 @@
     }
     const mode=режимЕкрана()||'сценарій';document.documentElement.dataset.room=mode;
     if(screenProfile!==undefined&&screenProfile!==activeProfile()){
-      close();closeExtras();setDrawer(false);say('');
+      foldChat();close();closeExtras();setDrawer(false);say('');
       node('mirror-sheet-content').replaceChildren();
       node('mirror-saved-manual').replaceChildren();
       delete node('mirror-saved-manual').dataset.revision;
@@ -232,6 +343,7 @@
     pair.render(mode,extra);
     pair.advance(mode,extra);
     const screen=екранЖінки();
+    if(lastScreen!==screen)foldChat();
     if(lastScreen!==screen||screen==='mirror')setDrawer(false);
     // Стрічка на головній нижча за шухляду: без цього остання відповідь лишалась під полем.
     if(lastScreen!==screen&&screen==='mirror')showLatest();
@@ -351,7 +463,8 @@
     if(window.ResizeObserver){
       const size=new ResizeObserver(()=>decorateChoices());size.observe(node('mirror-choices'));size.observe(node('аркуш'));size.observe(node('pair-scene'));size.observe(node('пал-картка'));
     }
-    const handle=node('pair-handle'),letter=node('mirror-letter');
+    const handle=node('pair-handle');
+    bindChat();
     node('чат-слати').addEventListener('click',()=>{following=true;askedFrom=mobile.matches&&!drawerOpen?екранЖінки():'';});
     handle.addEventListener('click',()=>{if(mobile.matches)setDrawer(!drawerOpen);});
     node('pair-curtain').addEventListener('click',()=>setDrawer(false));
@@ -360,9 +473,7 @@
     handle.addEventListener('touchend',ev=>{if(y===null)return;const delta=ev.changedTouches[0].clientY-y;y=null;
       if(Math.abs(delta)>25){lastSwipe=Date.now();setDrawer(delta<0);}},{passive:true});
     handle.addEventListener('click',ev=>{if(Date.now()-lastSwipe<400)ev.stopImmediatePropagation();},true);
-    letter.addEventListener('scroll',()=>{if(letter.clientHeight)following=letter.scrollTop>latestTop(letter)-75;},{passive:true});
     for(const id of ['ф-зріст','ф-портрет'])if(node(id))new MutationObserver(schedule).observe(node(id),{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
-    document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&drawerOpen&&!sheet.open&&!Екран.стан.аркуш){setDrawer(false);handle.focus({preventScroll:true});}});
     document.addEventListener('click',protectModel,true);
     document.addEventListener('submit',finishNote);
     document.addEventListener('keydown',e=>{if(e.target.id==='чат-поле'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&node('чат-поле').value.trim()){const b=node('чат-слати');if(!b.disabled){e.preventDefault();e.stopImmediatePropagation();b.click();}}},true);
@@ -381,11 +492,11 @@
   }
   const handlers={talk:()=>goTalk(),speak:()=>editWords(true),write:()=>editWords(),face:goFace,cases:()=>route('сценарії'),assess:()=>route('оцінка'),library:()=>pair.dailyShelf(),profile:()=>route('профіль'),access,'edit-note':editNote,'save-note':saveNote,hand:k=>{M.set(k);close();},'close-sheet':close,occasion:chooseOccasion,
     'context-question':()=>typeof contextWords==='function'?contextWords():contextWords&&startWords(contextWords),'my-colors':personalColors, collapse:()=>{setDrawer(false);node('pair-handle').focus({preventScroll:true});},
-    'collect-again':()=>{setDrawer(false);node('зб-пуск').click();},
-    'ask-review':()=>{setDrawer(false);node('оц-питання').focus();},
+    'collect-again':()=>{closeDrawer();node('зб-пуск').click();},
+    'ask-review':()=>{closeDrawer();node('оц-питання').focus();},
     themes:showThemes,'body-photo':()=>pair.handlers['pair-photo'](),'take-photo':()=>startWords('Збери образ під мою річ.',true)};
   const pair=window.createMirrorPair({chooseOccasion,startWords,guard,go,node,ik,escape,button,money,tone,dialog,close,route,showExtra,closeExtras,
-    available,currentExtra:extraKey,hasCase,heading:setHeading,refresh:schedule,closeDrawer:()=>setDrawer(false),openDrawer:focus=>setDrawer(true,focus)});
+    available,currentExtra:extraKey,hasCase,heading:setHeading,refresh:schedule,closeDrawer,openDrawer:focus=>setDrawer(true,focus)});
   for(const [k,v] of Object.entries({...handlers,...pair.handlers}))actions.set(k,v);
   function screens(){
     if(!available()||режимЕкрана()==='очікування'&&зрізЗбиранняП().зайнято)return [];
@@ -398,12 +509,12 @@
     if(!screen)return null;
     if(!screen.тут||id==='write'){
       close();закритиАркуш();
-      if(id!=='write')setDrawer(false);
+      if(id!=='write')closeDrawer();
       await actions.get(id)();
     }
     const reached=screens().find(s=>s.ід===id&&s.тут);
     if(!reached)return null;
-    if(id!=='write')setDrawer(false);
+    if(id!=='write')closeDrawer();
     return reached.назва;
   }
   window.MirrorRoom={go,guard,screens,openScreen,pair,ik,escape,modelReady,button,money,tone,dialog,close,route,showExtra,startWords,say,currentExtra:extraKey,activeProfile,available,register:(k,fn)=>actions.set(k,fn),refresh:schedule};
