@@ -1,0 +1,29 @@
+── ПРОМПТ (2938 симв.) ──
+{"task": {"role": "You are a personal stylist. Put together one outfit for his case.", "rules": ["Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.", "An outer layer only when the weather needs it; in the warm or hot band there is none.", "Last, why this outfit works, in 3–4 sentences."], "limits": ["Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.", "The answer is plain text laid out as the rules say, not JSON."], "language": "English", "answer": "OUTFIT_TEXT", "input": ["\"case\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words", "\"goal_zones\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal"]}, "case": {"his_day_in_words": "On Saturday there is a christening at his kum's. He is the godfather. After the church there is a festive lunch at a restaurant. Guests were asked to dress smartly. Nothing sporty. He is 36. He will not name his sizes and asks to use his measurements. The church service is at eleven. He will be at the restaurant until evening. He goes there and back by taxi. It is minus three outside.", "goal": "not_said", "goal_priorities": "not_said", "goal_zones": "not_said", "intent": [], "wishes": {"value": [{"dressiness": ["smart", "formal"]}], "source": "his_words"}, "refusals": {"value": {"речі": [{"style": ["sporty"]}]}, "source": "his_words"}, "jewelry": "not_said", "makeup": "not_said", "palette_scheme": "not_said", "named_items": [], "day": {"occasion": {"value": "celebration", "source": "his_words"}, "role": {"value": "close_family", "source": "derived"}, "month": "unknown", "weekday": {"value": "saturday", "source": "his_words"}, "weather_band": {"value": "frost", "source": "his_words"}, "wind_band": "unknown", "precipitation": "unknown", "movement": {"value": "sit", "source": "derived"}, "walk_min": "unknown", "surface": "unknown", "duration_hours": "unknown", "season": {"value": "winter", "source": "date"}, "light": {"value": "daylight", "source": "computed", "from": ["stages.part_of_day"]}, "salt": "unknown", "dress_code": "unknown", "weather_band_range": "-8 to below 2 C", "stages": [{"place": "church_service", "outdoors": false, "part_of_day": "morning", "source": "his_words", "occasion": "church", "stage": 0, "formality_range": "smart", "formality_branch": "social"}, {"place": "festive_dinner", "outdoors": false, "part_of_day": "day", "source": "his_words", "occasion": "celebration", "stage": 1, "formality_range": "smart", "formality_branch": "social"}], "place": "festive_dinner", "unknown": ["month", "wind_band", "precipitation", "walk_min", "surface", "duration_hours", "salt", "dress_code"]}}}
+
+── ВІДПОВІДЬ (1787 симв., 7.8 с, HTTP 200) ──
+Suit jacket: single-breasted, two-button, notch lapels, tailored with ease through the shoulders and waist for sitting, hip length, deep navy (#1F2A44), mid-weight wool flannel
+
+Waistcoat: single-breasted, V-neck, close but comfortable, ending just over the trouser waistband, deep navy (#1F2A44), matching wool flannel
+
+Suit trousers: flat-front, mid-rise, straight tapered leg, full length with a slight break, deep navy (#1F2A44), matching wool flannel
+
+Dress shirt: semi-spread collar, buttoned cuffs, neat tailored cut, long enough to stay tucked, white (#FFFFFF), cotton twill
+
+Overcoat: single-breasted, notch lapels, straight cut with room over the jacket, knee length, charcoal (#36393D), wool and cashmere blend
+
+Shoes: plain cap-toe Oxfords with a thin, grippy rubber sole, dark brown (#3B2418), polished calf leather
+
+Socks: fine ribbed, mid-calf, navy (#1F2A44), merino wool
+
+Belt: slim, with a simple silver-tone buckle, dark brown (#3B2418), smooth leather
+
+Tie: classic medium width, ending at the waistband, burgundy (#6D1F2C), textured silk
+
+Pocket square: straight fold, showing a narrow edge, white (#FFFFFF), linen
+
+Scarf: long, worn folded inside the coat lapels, silver grey (#A7A9AC), wool and cashmere
+
+Gloves: slim, wrist length, dark brown (#3B2418), leather with wool lining
+
+A navy three-piece suit is dressy and calm, which suits a godfather standing close to the family at the church service. At the restaurant you can take off the coat and scarf, and the waistcoat keeps you looking finished through the lunch and into the evening, even if you unbutton the jacket to sit. The burgundy tie and white shirt add a festive note without competing with the occasion. The wool layers, lined gloves and rubber soles handle the frost between the taxi and the door.
