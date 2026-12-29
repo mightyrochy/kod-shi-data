@@ -6091,6 +6091,57 @@
       {
        "properties": {
         "name": {
+         "const": "delete_profile"
+        },
+        "args": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "id"
+         ],
+         "properties": {
+          "id": {
+           "type": "string",
+           "minLength": 1,
+           "description": "from profiles"
+          }
+         }
+        }
+       }
+      },
+      {
+       "properties": {
+        "name": {
+         "const": "delete_look"
+        },
+        "args": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "id"
+         ],
+         "properties": {
+          "id": {
+           "type": "string",
+           "minLength": 1,
+           "description": "from saved_looks"
+          },
+          "more_ids": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "string",
+            "minLength": 1
+           },
+           "description": "other saved_looks ids only if she explicitly requests several"
+          }
+         }
+        }
+       }
+      },
+      {
+       "properties": {
+        "name": {
          "const": "delete_scenario"
         },
         "args": {
@@ -6783,6 +6834,8 @@
         "save_scenario",
         "list_scenarios",
         "open_scenario",
+        "delete_profile",
+        "delete_look",
         "delete_scenario",
         "new_scenario",
         "switch_profile",
