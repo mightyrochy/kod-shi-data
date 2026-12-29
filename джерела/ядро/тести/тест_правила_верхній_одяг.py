@@ -171,7 +171,7 @@ class ОтвориОверсайзу(unittest.TestCase):
         self.assertIsNone(self._каже("sleeve volume wide | collar type none", вид="cardigan"))
 
     def test_стягнуті_манжети_й_закрита_шия_мовчать(self):
-        for деталь in ("elastic", "tab or half-belt", "wide cuff"):
+        for деталь in ("elastic", "tab or half-belt", "strap", "wide cuff"):
             with self.subTest(деталь=деталь):
                 манжет = f"\nd {деталь} at cuff, at once: манжети"
                 self.assertIsNone(self._каже("sleeve volume wide | collar type turtleneck" + манжет))
