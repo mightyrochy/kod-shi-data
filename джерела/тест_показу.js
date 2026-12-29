@@ -822,6 +822,10 @@ async function звіритиЧатМіжЕкранами(){
           && d.querySelector("#чат-стрічка .репліка:last-child .картка-інструмента button")?.textContent.includes("Почати"),
           w.eval("ЧАТ_П.at(-1)?.інструмент"));
       }
+      await сказати(спочатку + " і покажи мої вподобання", {...прохання, profile_notes:"show"});
+      тест("Друга картка того самого ходу не скасовує запит почати наново",
+           w.eval("ЧАТ_П.at(-1)?.інструмент?.tool === 'profile_preferences'")
+           && d.querySelectorAll("#чат-стрічка button[data-new-chat]").length === 1, w.eval("ЧАТ_П.at(-1)?.інструмент"));
       const застаріла = d.querySelector("#чат-стрічка button[data-new-chat]");
       await сказати("Покажи ще", {reply:"Що хочеш побачити?"});
       застаріла?.click();
