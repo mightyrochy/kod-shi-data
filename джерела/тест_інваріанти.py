@@ -5434,17 +5434,18 @@ class БарвиЗаДрапуванням(unittest.TestCase):
         з, порада, той_самий = образ(beard="long", beard_depth="very_deep", beard_tone="neutral")
         self.assertEqual((без, з), (["low"], ["high"]))
         self.assertEqual(підтон, той_самий)
-        self.assertNotIn("beard", слова["K-CON-01"])
-        self.assertNotIn("K-MEN-71", слова)
-        self.assertNotEqual(слова["K-CON-01"], порада["K-CON-01"])
-        self.assertIn("collar", порада["K-MEN-71"])
-        self.assertIn("bow tie", порада["K-MEN-71"])
+        контраст, комір = "K-CON-01", "K-MEN-71"
+        self.assertNotIn("beard", слова[контраст])
+        self.assertNotIn(комір, слова)
+        self.assertNotEqual(слова[контраст], порада[контраст])
+        self.assertIn("collar", порада[комір])
+        self.assertIn("bow tie", порада[комір])
 
         # Випадок приймання #6704. Сива борода на світлій шкірі не підказує різкий перепад.
         класи, слова, _ = образ(hair_depth="very_deep", hair_grey="none", eye_depth="deep",
                                beard="full", beard_depth="very_light", beard_tone="silver")
         self.assertIn("low", класи)
-        self.assertNotIn("K-CON-01", слова)
+        self.assertNotIn(контраст, слова)
 
     def test_одна_відповідь_змінює_підтон_але_не_відсіває_нейтралі(self):
         from вибір_дня import промпт
