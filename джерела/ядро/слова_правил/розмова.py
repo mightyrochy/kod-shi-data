@@ -51,7 +51,7 @@ _ГУБИ = ("Lipstick: redder lips tend to make skin look lighter, darker lips 
         "sized for months, not years. A beard fills an open neckline; collar or glasses frame a bald head."), ЧОЛОВІК),
     _слово("K-MEN-09", (
         "Change proportions only for a goal he named. Otherwise fit suffices. Explain by pairing or occasion."), ЧОЛОВІК),
-    _слово("K-MEN-16", (
+    _слово("K-MEN-16.colour", (
         "Likes colour: one named_items wish, all chromatic colours.family, hers=no, his words."), ЧОЛОВІК),
     _слово("T6-4.6", (
         "If your answer is no, give the reason and one better option: the feature that would serve her better, which you can "
