@@ -140,12 +140,15 @@ def _дія_текстом(дія):
                                        for к, в in вхід.get("properties", {}).items()}}
 
     def виклик(гілка):
-        return {**гілка, "properties": {к: без_опису(в) if к == "args" else в for к, в in гілка["properties"].items()}}
+        # Усі виклики потребують name, решта вимог належать лише своїй гілці.
+        свої = [к for к in гілка["required"] if к != "name"]
+        поля = {к: без_опису(в) if к == "args" else в for к, в in гілка["properties"].items()}
+        return {"properties": поля, **({"required": свої} if свої else {})}
 
     def намір(один):
         поля = один["properties"]
         return один if "tool" not in поля else {**один, "properties": {
-            **поля, "tool": {"oneOf": [виклик(гілка) for гілка in поля["tool"]["oneOf"]]}}}
+            **поля, "tool": {"required": ["name"], "oneOf": [виклик(гілка) for гілка in поля["tool"]["oneOf"]]}}}
     return {**дія, "oneOf": [намір(один) for один in дія["oneOf"]]}
 
 
