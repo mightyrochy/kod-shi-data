@@ -248,9 +248,18 @@ class АргументБезПереліку(unittest.TestCase):
         порожньо = бачить({})
         self.assertEqual(set(conversation_tools.ІНСТРУМЕНТИ) - порожньо,
                          {"open_screen", "rack_action", "open_scenario", "delete_scenario", "switch_profile", "change_look",
-                          "mark_her_thing"})
+                          "mark_her_thing", "delete_profile", "delete_look"})
         self.assertEqual(бачить({"гардероб": [{"ід": "w1", "name": "чоботи"}]}) - порожньо, {"mark_her_thing"})
         self.assertEqual(бачить({"збережені": "saved_cases_unreadable"}) - порожньо, {"open_scenario", "delete_scenario"})
+
+
+        for назва, поле in (("delete_profile", "профілі"), ("delete_look", "образи")):
+            екран = {поле: [{"ід": "1", "назва": "Оля", "відкрито": True}]}
+            self.assertIn(назва, бачить(екран))
+            for ід in ("1", "чуже"):
+                хід = {"частини": {"tool": {"name": назва, "args": {"id": ід}}}}
+                результат = conversation_tools.звірити_переліки(хід, екран)
+                self.assertEqual("tool" in результат["частини"], ід == "1")
 
 
 if __name__ == "__main__":

@@ -37,6 +37,27 @@ _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
              "description": "what she asks the new item to be: only the qualities she names that have a key, read against the old "
                             "item when she compares (warmer than moderately is well and strongly); colour in general is all families but the neutral ones"}
 
+
+def _запит_видалення(що, перелік, дія):
+    поля = {"id": {"type": "string", "minLength": 1, "description": "from " + перелік}}
+    if перелік == "saved_looks":
+        поля["more_ids"] = {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
+                            "description": "other saved_looks ids only if she explicitly requests several"}
+    return {
+        "робить": "показати питання про видалення та його наслідки, чекати окремого дотику людини",
+        "для_моделі": "only asks to delete " + що + ". Only her tap deletes, even if called twice. "
+                      "Ask which one if ambiguous. Never guess or claim it is deleted",
+        "коли": "she explicitly asks to delete " + що,
+        "вхід": {"type": "object", "additionalProperties": False, "required": ["id"], "properties": поля},
+        "переліки": {ключ: перелік for ключ in поля},
+        "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
+            "done": {"type": "boolean"}, "чекає_підтвердження": {"type": "boolean"},
+            "скасовано": {"type": "boolean"}, "збій": {"type": "string"}}},
+        "показ": "питання з назвою, наслідками й кнопками підтвердження та скасування",
+        "функція": дія,
+    }
+
+
 ІНСТРУМЕНТИ = {
     "open_screen": {
         "робить": "відкрити доступний екран тим самим переходом, що й у меню",
@@ -104,6 +125,9 @@ _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
         "функція": "відкритиСценарій",
         "заміна_сценарію": True,
     },
+    "delete_profile": _запит_видалення("a whole profile permanently", "profiles", "видалитиПрофільП"),
+    "delete_look": _запит_видалення("one or more whole saved looks (for ‘this look’ use the open one)", "saved_looks",
+                                    "підтвердитиВидаленняОбразівП"),
     "delete_scenario": {
         # Незворотну дію з розмови підтверджує її дотик, а не модель (рішення менеджера 05.12; 15773, 15841): виклик —
         # перший дотик «видалити», другий — її дотик кнопки картки; її слів код не читає (`аудит/ПРОДУКТ.md`, п.12).

@@ -952,6 +952,16 @@ img.образ{max-width:100%;border:1px solid var(--межа);display:block}
 
 /* ── БІБЛІОТЕКА: ряд малих вікон ──────────────────────────────────────── */
 .біб-група{margin-top:22px}
+.look-entry{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.look-entry>.rack-saved-card{flex:1;width:100%}
+.look-actions,#look-selection{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.look-actions{border-bottom:1px solid var(--hair);font-size:.9rem}
+.look-check{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+.look-select{width:19px;height:19px;accent-color:var(--accent);margin:0}
+#look-selection{position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0}
+#look-selection[hidden]{display:none}
+.look-names{padding-left:1.2em;overflow-wrap:anywhere;max-height:35dvh;overflow:auto}
+.look-names li+li{margin-top:6px}
 .біб-група h2{font-size:22px;margin-bottom:8px;padding-bottom:12px;background:var(--мережка);background-position:0 100%,0 100%,0 calc(100% - 2px)}
 .біб-образ{--ск:12px;display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;width:100%;text-align:left;
   background:var(--аркуш);border:0;padding:10px 12px;margin-top:8px;color:var(--чорнило);font:400 14px/1.35 var(--текст);cursor:pointer}
@@ -2013,3 +2023,8 @@ html[data-pair-looks=product] .pair-app #картки :is(.ряд:has([id^="пр
 .hand-building .kl-ch { transform-box:fill-box; transform-origin:center; }
 
 .pair-chat-head #розмова-нова{width:auto;height:auto;margin-left:auto;margin-right:6px;min-height:42px;padding:6px 12px;font-size:.82rem;white-space:nowrap;border:1px solid var(--fine);border-radius:20px;background:none;clip-path:none}.pair-chat-head #розмова-нова::after{display:none}
+
+.питання-видалення{margin-top:12px;overflow-wrap:anywhere;line-height:1.45}
+.питання-видалення p{margin:8px 0;font-size:.94rem}
+.дії-видалення{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+html.mirror-ready .дії-видалення button{min-height:44px}
