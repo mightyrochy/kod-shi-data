@@ -31,6 +31,7 @@
   Числові пороги — фольклорні константи до калібрування на стенді.
 """
 import argparse, asyncio, csv, datetime, hashlib, json, os, re, sys, time, threading
+from html import unescape
 from urllib.parse import urlparse, urljoin, urlsplit, urlunsplit
 from pathlib import Path
 from журнал_проходу import ЖурналПроходу, відбиток_рецепта, ЗАВЕРШЕНІ
@@ -209,9 +210,11 @@ _РОЗДІЛ_ТАК = re.compile(r"sukn|platt|plat[iy]|dress|bluz|blous|sorochk
     .filter(Boolean).flatMap(s => String(s).split(',').map(x => x.trim().split(' ')[0])).filter(s => /\\.(jpe?g|webp|png)/i.test(s) && !/logo|icon|sprite|payment|visa|master|flag|banner|placeholder|pixel|1x1|sizes?\\.(jpe?g|png|webp)|size[-_]?(chart|table|guide)/i.test(s));
   const main = блок ? блок.cloneNode(true) : null;
   if (main) main.querySelectorAll('script, style, noscript, header, footer, nav').forEach(e => e.remove());
-  const sizeRe = /^(XXS|XS|S|M|L|XL|XXL|XXXL|3XL|4XL|5XL|\\d{2}([-\\/]\\d{2})?|ONE ?SIZE|UNI|універсальн\\w*|один розмір)$/i;
+  const sizeRe = /^(XXS|XS|S|M|L|XL|XXL|XXXL|[2-9]XL|\\d{2}([-\\/]\\d{2})?|W\\d{2} ?\\/? ?L\\d{2}|ONE ?SIZE|UNI|універсальн\\w*|один розмір)$/i;
   const sizes = [];
-  (блок ? блок.querySelectorAll('select option, button, label, a, span, li, div') : []).forEach(e => { if (e.children.length <= 1) { const t = T(e);
+  const примітка = n => /^(SMALL|SUP|BR)$/.test(n.nodeName);             // «40» + «26 см» устілки — розмір 40
+  const свій = e => e.querySelector('small, sup') && [...e.childNodes].filter(n => !примітка(n)).map(n => n.textContent).join(' ').replace(/\\s+/g, ' ').trim() || T(e);
+  (блок ? блок.querySelectorAll('select option, button, label, a, span, li, div') : []).forEach(e => { if ([...e.children].filter(c => !примітка(c)).length <= 1) { const t = свій(e);
     if (sizeRe.test(t)) sizes.push({р: t.toUpperCase(), нема: !!(e.disabled || /disabled|out-of-stock|outofstock|sold|nostock|unavailable|not-available|нема|немає/i.test(e.className + ' ' + (e.title || '')))}); } });
   const crumbs = [...document.querySelectorAll('[class*=breadcrumb] a, [class*=breadcrumb] span, nav[aria-label*=read] a, [itemtype*=BreadcrumbList] [itemprop=name]')].map(T).filter(Boolean);
   const opts = [...document.querySelectorAll('[class*=color] [title], [class*=colour] [title], [data-color], [class*=color] option')].map(e => e.title || e.dataset.color || T(e)).filter(Boolean);
@@ -230,10 +233,30 @@ def домен_із(url):
 
 def адреса(url):
     """Одна адреса для всіх мовних версій тієї самої сторінки; параметри варіанта лишаються, рекламні мітки — ні."""
+    from жниварка import службовий_параметр
     ч = urlsplit(url)
     шлях = re.sub(r"^/(?:ua|uk|ru|en)/", "/", ч.path).rstrip("/")
     return urlunsplit(("https", ч.netloc.lower().removeprefix("www."), шлях,
-                       "&".join(п for п in ч.query.split("&") if not п.startswith(("utm_", "sc_content="))), ""))
+                       "&".join(п for п in ч.query.split("&") if not службовий_параметр(п.split("=")[0]) and not п.startswith("sc_content=")), ""))
+
+
+def заголовок_розділу(html):
+    """Заголовок сторінки розділу: `h1`, а без нього `title`."""
+    for тег in ("h1", "title"):
+        м = re.search(r"<%s\b[^>]*>(.*?)</%s>" % (тег, тег), html or "", re.S | re.I)
+        слова = " ".join(unescape(re.sub(r"<[^>]+>", " ", м[1])).split()) if м else ""
+        if слова:
+            return слова[:200]
+    return ""
+
+
+def розділи_адрес(стан):
+    """{`адреса` речі: [(адреса розділу, заголовок)]} зі стану пошуку крамниці."""
+    вих = {}
+    for роз, д in (стан.get("розділи") or {}).items():
+        for u in dict.fromkeys(адреса(u) for u in д.get("адреси") or []):
+            вих.setdefault(u, []).append((роз, д.get("заголовок") or ""))
+    return вих
 
 
 def одна_версія(адреси, мова):
@@ -253,17 +276,12 @@ def одна_версія(адреси, мова):
 
 
 def json_ld(html):
+    from жниварка import розібрати_ld
     вих = []
     for м in re.finditer(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', html or "", re.S | re.I):
-        т = м.group(1).strip()
-        try:
-            в = json.loads(т)
-        except Exception:  # noqa
-            try:
-                в = json.loads(re.sub(r",\s*([\]}])", r"\1", т))
-            except Exception:  # noqa
-                continue
-        вих.extend(в if isinstance(в, list) else [в])
+        в = розібрати_ld(м.group(1))
+        if в is not None:
+            вих.extend(в if isinstance(в, list) else [в])
     return вих
 
 
@@ -345,7 +363,10 @@ def картка_з_dom(url, html, dom, факти=None):
         факти = ж.факти_з_картки(html, url)
     ld = ld_product(html) or {}
     o = ог(html)
-    рядки = [(м, з) for м, з in dom.get("rows") or [] if м and з and len(м) < 60 and not _ШУМ_РЯДКА.search(м) and not re.search(r"\d{1,2}:\d{2}", з)]
+    є = {str(м).strip(" :").lower() for м, _ in dom.get("rows") or []}
+    спільні = [п for п in факти.get("характеристики_сирі") or [] if п[0].lower() not in є]     # рядки `br`, `key`/`val`
+    рядки = [(м, з) for м, з in [*(dom.get("rows") or []), *спільні]
+             if м and з and len(м) < 60 and not _ШУМ_РЯДКА.search(м) and not re.search(r"\d{1,2}:\d{2}", з)]
     # дедуп рядків, зберігаючи порядок
     бач, рядки2 = set(), []
     for м, з in рядки:
@@ -362,19 +383,24 @@ def картка_з_dom(url, html, dom, факти=None):
     фото = [x for x in dict.fromkeys(розмітка) if isinstance(x, str) and x and x not in фото] + фото
     if o.get("og:image") and o["og:image"] not in фото:
         фото.insert(0, urljoin(url, o["og:image"]))
-    розміри = sorted({(s["р"] + (" нема" if s.get("нема") else "")) for s in dom.get("sizes") or []})
+    фото = [x for x in фото if not ж._НЕ_ФОТО.search(x)]
+    розміри = sorted({(s["р"] + (" нема" if s.get("нема") else "")) for s in dom.get("sizes") or []}) \
+        or sorted(р + ("" if р in (факти.get("розміри_в_наявності") or []) else " нема") for р in факти.get("розміри") or [])
     склад_блоку = (факти.get("характеристики") or {}).get("склад")
     склад = [склад_блоку] if склад_блоку else []
     ціна = f"{факти['ціна']} {факти.get('валюта') or ''}".strip() if факти.get("ціна") is not None else ""
     склад = [x for x in склад if not re.search(r"від вартості|від ціни|від суми|знижк", x, re.I)]
     for м, з in рядки2:                               # взуття/сумки: «Матеріал верху: шкіра» — це склад без відсотків
-        if re.search(r"матеріал|склад|тканин|верх|підкладк|підошв|устілк", м, re.I) and _ТКАНИНА.search(з) and len(з) < 80:
+        if re.search(r"матеріал|склад|тканин|верх|підкладк|підошв|устілк", м, re.I) and _ТКАНИНА.search(з) and len(з) < 80 \
+                and not (з == склад_блоку and [м, з] in спільні):
             склад.append(f"{м.strip(': ')}: {з.strip()}")
     склад = list(dict.fromkeys(склад))[:14]
     колір, колір_hex = _колір_із(рядки2, назва, dom.get("opts"))
     колір_джерело = "картка" if колір else ""
     if isinstance(ld.get("color"), str) and not колір:
         колір, колір_джерело = ld["color"][:60], "ld"
+    if not колір and ж.колір_зразка(факти.get("свотчі")):
+        колір, колір_джерело = ж.колір_зразка(факти.get("свотчі")), "зразок"
     if not колір:
         колір = _колір_зі_slug(url); колір_джерело = "slug" if колір else ""
     колір_сторінки = (колір, колір_hex, колір_джерело)   # колір самої сторінки: власний лише для єдиної варіації
@@ -621,7 +647,8 @@ class Виконавець:
             return
         вкладка = await контекст.new_page()
         await вкладка.route("**/*", lambda route: route.abort() if route.request.resource_type in ("image", "media", "font") else route.continue_())
-        await self._читати(прохід, л, lambda url: self._картка(вкладка, р, л, прохід, url))
+        розділи = розділи_адрес(прочитати_json(self.корінь / "сирі" / f"{р['домен']}.стан.json"))
+        await self._читати(прохід, л, lambda url: self._картка(вкладка, р, л, прохід, url, розділи.get(адреса(url), ())))
 
     async def _читати(self, прохід, л, відкрити):
         """Відкриває адреси без висновку з паузою між ними; що не відкрилось — ще раз наприкінці.
@@ -693,8 +720,8 @@ class Виконавець:
                     речі = дані.get("products") if р["сімейство"] == "shopify" and isinstance(дані, dict) else дані
                     if not isinstance(речі, list) or any(not isinstance(p, dict) for p in речі):
                         raise ValueError("хибна структура сторінки JSON API")
-                    if р["сімейство"] == "woo" and ж.woo_рецепт(р["домен"]):
-                        await self._варіації(контекст, корінь, речі)
+                    if р["сімейство"] == "woo" and (зі_складом := ж.woo_з_варіаціями(речі, ж.woo_рецепт(р["домен"]))):
+                        await self._варіації(контекст, корінь, зі_складом)
                     збережена = сторінка(прохід.тека, n, {"речі": речі, "префікс": пр})
                     await asyncio.sleep(self.a.пауза)
                     break
@@ -870,6 +897,7 @@ class Виконавець:
                     марних = 0 if було["адреси"] else марних + 1
                     continue
                 адреси_розділу, url, сторінок, html_сторінки = [], роз, 0, ""
+                заголовок = було.get("заголовок") or ""
                 if було.get("наступна"):             # обхід урвався на часі: далі від збереженої сторінки
                     адреси_розділу = list(було.get("адреси") or [])
                     url, сторінок = було["наступна"], int(було.get("сторінок") or 0)
@@ -888,6 +916,7 @@ class Виконавець:
                         html_сторінки = await сторінка.content()
                     except Exception as e:  # noqa
                         л["збій"] += 1; стан["помилки"].append(f"{url}: {str(e)[:80]}"); url = None; break
+                    заголовок = заголовок or заголовок_розділу(html_сторінки)
                     нові = 0
                     for п in пос:
                         u = п["href"].split("#")[0]
@@ -900,7 +929,7 @@ class Виконавець:
                     наст = ж.наступна_сторінка(html_сторінки, сторінка.url, сторінок, корінь, нові)[0] if нові else None
                     url = наст if наст and наст not in відвідані else None
                     стан["розділи"][роз] = {"стан": "готово" if not url else f"стор.{сторінок}", "наступна": url, "сторінок": сторінок,
-                                            "адреси": адреси_розділу}
+                                            "адреси": адреси_розділу, "заголовок": заголовок}
                     записати_json(ш_стан, стан)         # після кожної сторінки: обрив за часом не губить пройдене
                 марних = 0 if адреси_розділу else марних + 1
                 if not адреси_розділу and html_сторінки and р["домен"] in self.проходи:
@@ -930,7 +959,7 @@ class Виконавець:
         self._пиши(прохід, л, зап)
         return зап["стан"]
 
-    async def _картка(self, вкладка, р, л, прохід, url):
+    async def _картка(self, вкладка, р, л, прохід, url, розділи=()):
         """Відкриває сторінку й записує картку з висновком. → стан."""
         import жниварка as ж
         зап, html = {"url": url, "дата": datetime.date.today().isoformat()}, ""
@@ -949,25 +978,27 @@ class Виконавець:
             elif len(html) < 1500 or "Application error: a client-side exception" in html:    # Next.js стер сторінку: ще спроба
                 зап["стан"] = "збій"
             else:
-                зап.update(await self._розібрати(вкладка, р, url, html, ж))
+                зап.update(await self._розібрати(вкладка, р, url, html, ж, розділи))
         except Exception as e:  # noqa
             зап["стан"], зап["помилка"] = "збій", (str(e).splitlines() or [type(e).__name__])[0][:160]
-        if html and зап["стан"] not in ("картка", "зникла"):
+        if html and (зап["стан"] not in ("картка", "зникла") or self.a.усі_сторінки):
             зап["сторінка"] = прохід.зберегти_сторінку(url, html)
         self._пиши(прохід, л, зап)
         return зап["стан"]
 
-    async def _розібрати(self, вкладка, р, url, html, ж):
+    async def _розібрати(self, вкладка, р, url, html, ж, розділи=()):
         """Читає товар з відкритої сторінки: картка, її бал і запис для каталогу."""
         селектори = dict(ж.рецепт_селекторів(р["домен"]))
-        селектори.update({к: р[кол] for к, кол in (("опис", "селектор_опису"), ("склад", "селектор_складу"),
-                           ("характеристик", "селектор_характеристик"), ("блок", "селектор_блоку"),
-                           ("назва", "селектор_назви"), ("виключити", "селектор_виключень")) if р.get(кол)})
+        селектори.update(ж.селектори_рецепта(р))
         dom = await вкладка.evaluate(ЗЛІПОК_DOM, селектори)
         ф = ж.факти_з_картки(html, вкладка.url, селектори)
         ф["url"] = вкладка.url
         if ф.get("dom_помилка"):
             raise ValueError("PRODUCT_DOM_INVALID")
+        if ф.get("наявність_лише_словами") and (склад := ж.запит_складу_woo(html, вкладка.url)):
+            try:
+                ж.склад_woo(ф, await (await вкладка.context.request.get(склад, timeout=15_000)).json())
+            except Exception: pass  # noqa — крамниця складу не відкрила: лишається слово сторінки
         переїзд = адреса(вкладка.url) != адреса(url)
         if not ф.get("є_товар") or переїзд and not ф.get("назва"):
             # Стара адреса веде на розділ чи головну — самої сторінки речі більше нема. Розділ подекуди схожий на товар, та
@@ -975,7 +1006,7 @@ class Виконавець:
             return {"стан": "зникла" if переїзд else "розділ" if ф.get("розділ") else "не_картка"}
         к = картка_з_dom(вкладка.url, html, dom, ф)
         return {"стан": завершити(к), "хеш": hashlib.md5(html.encode("utf-8", "replace")).hexdigest()[:12], "бал": к["бал"],
-                "поля_є": к["поля_є"], "картка": к, "записи": [ж.канонічний_запис(ф, {"домен": р["домен"]}, "картка")]}
+                "поля_є": к["поля_є"], "картка": к, "записи": [ж.канонічний_запис(ф, {"домен": р["домен"], "стать_типово": р.get("стать_типово")}, "картка", розділи)]}
 
     async def _огляд(self, контекст, домен):
         """Контактний аркуш 3×2: шість карток з найвищим балом — фото + назва/колір/бал. Для очей."""
@@ -1049,6 +1080,7 @@ def main(argv=None):
     п.add_argument("--розділів", type=int, default=0, help="розділів на магазин (0 — за розміром крамниці: до 80, доки розділи дають нові адреси)")
     п.add_argument("--сторінок", type=int, default=0, help="сторінок пагінації на розділ (0 — до останньої)")
     п.add_argument("--пауза", type=float, default=0.8)
+    п.add_argument("--усі-сторінки", action="store_true", help="лишити в журналі й сторінки готових карток: нове читання — без крамниці")
     п.add_argument("--видимо", action="store_true")
     a = п.parse_args(argv)
     try:
