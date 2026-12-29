@@ -1637,7 +1637,7 @@ html[data-room=сценарій] #mirror-native,html[data-pair-looks=compare] :i
 .studio #pair-handle{display:flex;justify-content:center;align-items:center;gap:8px;min-height:40px;width:100%;padding:5px;line-height:1.2;color:var(--muted)}
 #pair-handle i{display:block;background:var(--hair);width:24px;height:3px;border-radius:8px;flex:none}
 #pair-latest{font-size:.82rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-align:left;overflow-wrap:anywhere}
-.pair-chat-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}.pair-chat-head strong{font-size:1.25rem}.pair-chat-head button{width:44px;height:44px;font-size:26px}
+.pair-chat-head{display:flex;align-items:center;justify-content:space-between;flex:none;gap:4px;margin:0 0 4px}.pair-chat-head strong{font-size:1.25rem}.pair-chat-head button{width:44px;height:44px;font-size:26px}
 .pair-chat-tools{display:flex;gap:6px;flex-wrap:wrap}.pair-chat-tools button{font-size:.82rem;min-height:42px;padding:6px 10px;border:1px solid var(--fine);border-radius:var(--radius)}
 .pair-drawer .studio-talk-scroll{padding:1px 0 10px;flex:1}.pair-drawer .studio-talk-scroll>*{max-width:none}
 .pair-drawer #mirror-input #чат-ввід{margin:0;padding:0 2px 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0;border:1px solid var(--hair);border-radius:var(--radius)}
@@ -1649,7 +1649,7 @@ html[data-room=сценарій] #mirror-native,html[data-pair-looks=compare] :i
 .pair-drawer #mirror-chat-status{margin:2px 0;text-align:start;font-size:.76rem}.pair-drawer #pair-review-chat button{min-height:41px;font-size:.85rem}
 .studio #pair-curtain{position:absolute;inset:0;z-index:7;background:#251b1945;padding:0}
 @media(max-width:999px){
- html[data-drawer=closed] #mirror-letter{display:none}
+ html[data-drawer=closed]:not([data-pair-page=mirror]) #mirror-conversation:not([data-full]) :is(#mirror-letter,.pair-chat-head){display:none}
  html[data-drawer=open] .pair-drawer{position:absolute;inset:auto 0 0;height:min(64dvh,540px);box-shadow:0 -8px 30px #271c171c}
 }
 @media(min-width:1000px){
@@ -1659,7 +1659,7 @@ html[data-room=сценарій] #mirror-native,html[data-pair-looks=compare] :i
  .studio .pair-drawer{grid-column:1;grid-row:1/3;z-index:1;padding:25px 21px 21px;border-top:0;border-right:1.5px solid var(--ink)}
  .studio #pair-handle,.pair-chat-head [data-ux=collapse],.studio #pair-curtain{display:none}
  .pair-drawer .studio-talk-scroll{padding-bottom:22px}
- .pair-chat-head{min-height:42px;padding-bottom:13px;border-bottom:1px solid var(--hair)}
+ .pair-chat-head{padding-bottom:4px;border-bottom:1px solid var(--hair)}
  .pair-topline{margin:12px 0}.pair-hand-frame .pair-image{height:clamp(190px,29vh,300px)}
 }
 @media(max-width:355px){.pair-app{--pair-pad:13px!important}.pair-mast{gap:7px}.pair-drawer #mirror-input .чат-низ :is(#чат-фото,#чат-слати,#чат-мікрофон){width:44px}.pair-shortcuts{gap:0 8px}.pair-start-actions,.pair-actions{gap:7px}:is(.pair-app,.studio-sheet) .studio-primary,.pair-app .studio-text{line-height:1.18}}
@@ -1893,7 +1893,7 @@ html[data-pair-page=mirror] .studio.pair-app { grid-template-columns:1fr; grid-t
 html[data-pair-page=mirror] .pair-app .pair-mast { grid-area:1/1; }
 html[data-pair-page=mirror] .studio.pair-app .studio-work { grid-area:3/1; max-height:38dvh; padding-bottom:12px; }
 html[data-pair-page=mirror] .studio.pair-app .pair-drawer { grid-area:2/1; position:relative; inset:auto; height:auto; min-height:240px; border:1px solid var(--ink); margin:8px var(--pair-pad); padding:12px; box-shadow:none; }
-html[data-pair-page=mirror] #mirror-letter { display:block; flex:1; min-height:100px; }
+html[data-pair-page=mirror] #mirror-letter { display:block; flex:1; }
 #pair-chat-welcome p { margin:5px 0 0; }
 html[data-pair-page=mirror] :is(#pair-handle,.pair-chat-head [data-ux=collapse],.pair-chat-tools,.pair-topline) { display:none; }
 html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-height:70px; }
@@ -2037,7 +2037,7 @@ html.mirror-ready .дії-видалення button{min-height:44px}
 .pair-chat-head :is(#pair-chat-expand,#pair-chat-back) {
   display:flex; align-items:center; gap:8px; width:auto; padding:0; flex:none;
 }
-.pair-chat-head #розмова-нова { white-space:normal; }
+.pair-chat-head #розмова-нова { white-space:normal; min-height:44px; line-height:1.15; }
 html[data-full-chat], html[data-full-chat] body { overflow:hidden; overscroll-behavior:none; }
 .studio.pair-app #mirror-conversation[data-full] {
   --chat-side:max(var(--pair-pad), (100% - 740px) / 2);
@@ -2049,7 +2049,7 @@ html[data-full-chat], html[data-full-chat] body { overflow:hidden; overscroll-be
 }
 #mirror-conversation[data-full] :is(#pair-handle,[data-ux=collapse]) { display:none; }
 #mirror-conversation[data-full] .pair-chat-head {
-  margin:0; padding:0 0 8px; gap:6px; border-bottom:1px solid var(--pair-line); flex:none;
+  margin:0; padding:0 0 4px; border-bottom:1px solid var(--pair-line);
 }
 #pair-chat-back { min-height:50px; }
 #pair-chat-back svg { width:48px; height:48px; padding:11px; border-radius:50%; background:var(--ink); color:var(--bg); }
