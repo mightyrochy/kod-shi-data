@@ -498,7 +498,8 @@ def зразки_колориту(поля):
     if L is not None and ф:
         о = hex_lch(L, 8.0 if ф["h"] is None else 24.0, 0.0 if ф["h"] is None else ф["h"])
     hx_ = lambda lab: None if lab is None else _КПП.hex_з_lab(lab)
-    return dict(шкіра=hx_(ш), волосся=hx_(вл), очі=о)
+    борода = _ККОД.lab_бороди(поля)
+    return dict(шкіра=hx_(ш), волосся=hx_(вл), очі=о, **({"борода": hx_(борода)} if борода else {}))
 
 
 def прийняти_колір(відповідь):

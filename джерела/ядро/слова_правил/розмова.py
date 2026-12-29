@@ -44,7 +44,8 @@ _ГУБИ = ("Lipstick: redder lips tend to make skin look lighter, darker lips 
 СЛОВА = (
     _слово("K-MEN-72", (
         "A skirt, pearls, makeup or heels he names: advise as on any piece, no surprise or refusal; name a place's code "
-        "once. Never offer first. No word on manliness, age, weight, beard, hair unless asked."), ЧОЛОВІК),
+        "once. Never offer first. No word on manliness, age, weight, hair or beard unless asked. "
+        "Never suggest shaving, growing or dyeing facial hair."), ЧОЛОВІК),
     _слово("K-MEN-22", (
         "Asked about age: past sixty, easy collar, softer contrast, few bold details; a teenager picks from two or three, "
         "sized for months, not years. A beard fills an open neckline; collar or glasses frame a bald head."), ЧОЛОВІК),

@@ -3971,6 +3971,40 @@ async function звіритиПрофільБезПортрета(){
          && колір.колорит.поля.eye_family === null && Object.keys(колір.колорит.невідомо).length === 0
          && !/не видно на фото/.test($("кол-колорит").textContent),
          {списків: вибори.length, ядро, колір});
+    /* #7683. Ручні поля і прочитане з портрета проходять той самий читач. */
+    мостКольорів(w);
+    const поле = код => d.querySelector(`#кол-колорит select[data-поле="${код}"]`);
+    const вибрати = async (код, значення) => {
+      обрати(поле(код), значення);
+      await w.eval("ЧЕРГА_КОЛОРИТУ_П");
+    };
+    const чоловіча = () => $("др-блок").textContent.includes("очі, волосся й борода");
+    тест("жінці ті самі вісім полів і питання про губи", !поле("beard") && $("др-блок").textContent.includes("очі, волосся, губи"));
+    await w.eval("обратиСтатьП('man').then(показатиПрофіль)");
+    тест("йому окреме питання про бороду і власні барви", чоловіча() && поле("beard")
+         && поле("beard_tone").closest("label").hidden && !($("др-блок").textContent.includes("губи")));
+    const читати = п => w.eval("застосуватиВідповідьЧатуП")(ВІДП(п));
+    await читати({beard:"full", beard_depth:"light", beard_tone:"silver"});
+    тест("видно окремі кольори волосся й бороди", поле("beard").value === "full" && поле("beard_tone").value === "silver"
+         && поле("hair_depth").value === "deep" && поле("beard_depth").value === "light"
+         && w.eval("КОЛІР.борода && КОЛІР.борода !== КОЛІР.волосся"));
+    await вибрати("beard", "moustache");
+    await вибрати("beard_tone", "copper");
+    await читати({beard:"long", beard_depth:"mid_deep", beard_tone:"ash"});
+    const збережено = (await w.читатиКв("профіль:" + w.eval("АКТИВНИЙ"))).колір;
+    тест("слово про вуса сильніше за наступну оцінку, нова глибина доповнює його",
+         збережено.колорит.поля.beard === "moustache" && збережено.колорит.поля.beard_tone === "copper"
+         && збережено.колорит.поля.beard_depth === "mid_deep" && $("кол-свотчі").textContent.includes("Вуса")
+         && поле("beard_tone").closest("label").textContent.includes("Тон вусів"));
+    await вибрати("beard", "none");
+    await читати({beard:"long", beard_depth:"very_deep", beard_tone:"neutral"});
+    тест("«нема» прибирає колір і залишається після нового фото", поле("beard").value === "none"
+         && поле("beard_depth").closest("label").hidden && w.eval("кольориЄП() && !КОЛІР.борода && !КОЛІР.колорит.поля.beard_depth"));
+    await вибрати("beard", "short");
+    await вибрати("beard_depth", "deep");
+    await w.eval("обратиСтатьП('woman').then(показатиПрофіль)");
+    тест("перемикання прибирає чоловічі поля, волосся й шкіра зберігаються",
+         !поле("beard") && !чоловіча() && w.eval("кольориЄП() && !КОЛІР.борода && !КОЛІР.колорит.поля.beard"));
   } finally { дом.window.close(); }
 }
 
@@ -7520,9 +7554,12 @@ async function звіритиРедакціюВидалення(){
          && d.querySelectorAll("#кол-свотчі .св").length === 3 && /прочитала колорит/.test($("кол-стан").textContent),
          [викликів, Object.keys(задача.answer_schema || {}), w.eval("JSON.stringify(КОЛІР)"), $("кол-стан").textContent]);
     w.eval("ДАНІ_ПРОФІЛЮ_П.sex = 'man'");
-    тест("7493: портрет чоловіка читає його запит — про нього й про бороду; жінці — той самий, що й доти",
-         /read a man's visible colouring/.test(w.eval("промптКольоруП()")) && /it is the beard/.test(w.eval("промптКольоруП()"))
-         && !/beard/.test(отримано.промпт), w.eval("промптКольоруП()").slice(0, 200));
+    const чоловічий = JSON.parse(w.eval("промптКольоруП()")).task;
+    тест("7493: чоловічий запит окремо читає бороду й вуса, жіночий лишається без цих полів",
+         /read a man's visible colouring/.test(чоловічий.role)
+         && ["beard", "beard_depth", "beard_tone"].every(поле => поле in чоловічий.answer_schema)
+         && /moustache/.test(чоловічий.answer_schema.beard)
+         && !/beard/.test(отримано.промпт), Object.keys(чоловічий.answer_schema));
     w.eval("ДАНІ_ПРОФІЛЮ_П.sex = null");
     тест("відповідь модель читає реєстр (міст `колір`), показ — ні: прогрів (null) і одне читання тексту моделі",
          w._викликівКольору.length === 2 && w._викликівКольору[0] === null && /usable/.test(w._викликівКольору[1]),

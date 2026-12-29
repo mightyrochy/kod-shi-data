@@ -154,14 +154,33 @@ def _контраст_образу(д):
     return "Her hair, skin and eyes are close in lightness: soft, close light-dark steps usually suit her."
 
 
+def _борода(д):
+    from ..палітра_дня import портрет_для_стилістки
+
+    риса = (портрет_для_стилістки(д.ситуація) or {}).get("facial_hair") or {}
+    return (риса.get("style") or {}).get("value")
+
+
+def _комір(д):
+    форма = _борода(д)
+    комір = ("A long beard may hide the neckline, tie knot or bow tie. " if форма == "long" else "")
+    if форма in ("long", "full"):
+        комір += "If a high collar rubs, try a lower or softer one. A turtleneck can contrast with his beard. "
+    return комір + "Discuss facial hair only if asked. Never suggest shaving, growing or dyeing it."
+
+
 def _його_контраст(д):
+    if _борода(д):
+        крок = ("A clear light-dark step, such as a dark jacket over a white shirt" if її_контраст(д) == ["high"]
+                else "Soft steps in middle tones, such as a light-blue shirt")
+        return крок + " can echo the contrast of his features. Only a hint, his taste wins."
+
     if її_контраст(д) == ["high"]:
         return ("His hair, skin and eyes differ much in lightness: dark over a white shirt suits him; only a hint, his taste "
                 "wins.")
     if _губи_додають_крок(д):
         return "His hair, skin and eyes are close in lightness, but his lips today carry one stronger light-dark step."
-    return ("His hair, skin and eyes are close in lightness: middle tones, a light-blue shirt; only a hint, a beard adds "
-            "contrast.")
+    return "His hair, skin and eyes are close in lightness: middle tones, a light-blue shirt; only a hint, his taste wins."
 
 
 # K-MEN-15, BREAKS: вечірній код сам каже чорне й біле, а прощання — темне з білою сорочкою (K-OCC-01).
@@ -352,6 +371,8 @@ _чужий_колір_дня = усі(_колорит_відомий, будь(
           _контраст_образу, _контраст_певний, (РЕМОНТ,), кому=ЖІНКА),
     Слово("K-CON-01.repair",
           _його_контраст, усі(_контраст_певний, _не_сказано_інше), (РЕМОНТ,), кому=ЧОЛОВІК),
+    Слово("K-MEN-71", _комір, lambda д, _речі: bool(_борода(д)),
+          (СКЛАДАННЯ, РЕМОНТ, ВИБІР, ОПИС), кому=ЧОЛОВІК),
     Слово("R-COL-17",
           _за_очима,
           _є_за_очима, (СКЛАДАННЯ, РЕМОНТ), з_речей=True, кому=ЖІНКА),
