@@ -710,9 +710,9 @@ button.як-слово{min-height:24px;background:none;border:0;padding:0;font:i
 #пал-умови:not(:empty){display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
 #пал-умови button{min-height:38px;border:1px solid var(--межа-темна);border-radius:5px;padding:5px 8px;font-size:13px}
 .пал-дії{display:grid;grid-template-columns:1.45fr 1fr;gap:10px;margin:18px 0 0}
-.пал-дії button,button.пал-до-вибору{min-height:46px;padding:7px;font-size:16px}
-button.пал-до-вибору{width:100%;margin:9px 0 0}
-#пал-змінити,button.пал-до-вибору{border:1px solid currentColor;border-radius:5px}
+.пал-дії button,.картка-інструмента button.пал-до-вибору{min-height:46px;padding:7px;font-size:16px}
+.картка-інструмента button.пал-до-вибору{width:100%;margin:9px 0 0}
+#пал-змінити,.картка-інструмента button.пал-до-вибору,#пал-її .пал-дії-барви button{border:1px solid currentColor;border-radius:5px}
 .пал-день:has(+.пал-до-вибору) h2{font-size:18px;margin-bottom:6px}
 .пал-день:has(+.пал-до-вибору) .пал-зразок{height:48px}
 #пал-перший:has(~ #пал-картка #пал-увесь[open]){display:grid;grid-template-columns:minmax(0,1fr) auto;
