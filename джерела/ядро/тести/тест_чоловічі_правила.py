@@ -728,7 +728,13 @@ class Величини(TestCase):
         верх, сумка = "place top | kind sweater", "place bag | kind tote"
         self._є(код, _день(), верх + яскраве, _ШТАНИ + _ЧОРНІ, сумка + синє)
         self._нема(код, _день(), верх + яскраве, _ШТАНИ + _ЧОРНІ, сумка + _ЧОРНІ)
-        for обрав in (_стиль(_день(), "streetwear"), _день(схема="triad")):
+        for день in (_день(письмовий_код="smart_casual"), _день(письмовий_код="business_formal"),
+                     _стиль(_день(), "rock"), _стиль(_день(), "minimalism"),
+                     _день(бажання=({"kind": ["shirt"], "colours.family": ["white"]},))):
+            self._є(код, день, верх + яскраве, _ШТАНИ + _ЧОРНІ, сумка + синє)
+        for обрав in (_стиль(_день(), "streetwear"), _день(схема="triad"),
+                      _день(бажання=({"colours.family": ["blue"]},)),
+                      день_прохання(_день(), **{"kind": ("sweater",), "colours.family": ("red",)})):
             self._нема(код, обрав, верх + яскраве, _ШТАНИ + _ЧОРНІ, сумка + синє)
         рисунок = " | pattern what check; size large; contrast sharp; where all over"
         три = [р + рисунок for р in ("place top | kind shirt", "place bottom | kind trousers", "place scarf | kind long scarf")]

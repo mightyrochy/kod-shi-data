@@ -234,7 +234,8 @@ class РозмоваЗЧоловіком(unittest.TestCase):
     def test_слова_першого_ходу(self):
         слова = self._слова(слова_правил.РОЗМОВА)
         self.assertEqual({код for код in слова if код.startswith("K-MEN")},
-                         {"K-MEN-72", "K-MEN-22", "K-MEN-09", "K-MEN-01", "K-MEN-28", "K-MEN-34"})
+                         {"K-MEN-72", "K-MEN-22", "K-MEN-09", "K-MEN-16.colour", "K-MEN-01", "K-MEN-28", "K-MEN-34"})
+        self.assertIn("all chromatic colours.family", слова["K-MEN-16.colour"])
         self.assertIn("no surprise or refusal", слова["K-MEN-72"])
         self.assertIn("only for a goal he named", слова["K-MEN-09"])
         self.assertIn("K-MEN-68.wardrobe", self._слова(слова_правил.РОЗМОВА_З_ФАКТАМИ))
