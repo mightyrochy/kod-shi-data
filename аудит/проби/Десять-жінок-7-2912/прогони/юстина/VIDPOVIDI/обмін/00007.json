@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She has a date. The date is on Saturday. First they go to a skating rink, then to a restaurant. It is minus six outside. She goes there by tram and walks a little.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"date\", \"source\": \"her_words\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"saturday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"sport\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"sport\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"date\", \"stage\": 0, \"formality_range\": \"everyday\"}, {\"place\": \"restaurant_casual\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"date\", \"stage\": 1, \"formality_range\": \"neat\", \"formality_branch\": \"social\"}], \"place\": \"sport\", \"unknown\": [\"role\", \"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Thermal top: slim fit with a crew neck, hip length, ivory (#F2EDE1), merino wool jersey\\nSweater: relaxed but not bulky with a soft mock neck, high-hip length, raspberry (#A8325A), wool and alpaca blend knit\\nTrousers: straight slim cut with a mid-to-high rise and room to bend the knees, ankle length, deep navy (#1F2A44), thick stretch twill with a brushed inner side\\nThermal tights: close fit, worn under the trousers, full length, black (#141414), merino blend\\nJacket: lightly fitted insulated jacket with a two-way zip and high collar, upper-thigh length, chocolate brown (#4A2E24), water-resistant matte shell with down filling\\nBoots: lace-up with a low flat heel and grippy rubber sole, ankle height, dark brown (#3B261C), waterproof leather with a warm lining\\nSocks: smooth, snug fit that sits well inside a skate, mid-calf length, charcoal (#3A3A3C), merino blend\\nHat: fitted beanie with a turned-up cuff, covering the ears, cream (#EFE6D2), soft wool knit\\nScarf: medium width, long enough to wrap once and tuck in, camel (#B98B5E), brushed wool\\nGloves: close-fitting with a short ribbed cuff, wrist length, chocolate brown (#4A2E24), leather with a fleece lining\\nEarrings: small hoops, close to the ear, warm gold (#C9A24B), gold-plated steel\\nBag: compact crossbody with a zip closure, sitting at the hip, dark brown (#3B261C), grained leather\\n\\nThe stretch trousers, short jacket and close layers let you move freely on the ice, while the warm base keeps you comfortable at minus six on the way there. At the restaurant, take off the jacket, hat and scarf, and the raspberry sweater with navy trousers and gold hoops looks neat and date-ready. The rich sweater color brings warmth near your face, and the browns and creams tie the outdoor pieces together. Keep the scarf tucked in and the bag strapped across you while skating so nothing swings or gets in your way.\"}],\"usage\":{\"input_tokens\":2202,\"output_tokens\":960},\"stop_reason\":\"end_turn\"}",
+  "секунд": 8.191
+ }
+}

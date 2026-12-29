@@ -2032,3 +2032,30 @@ html[data-pair-looks=product] .pair-app #картки :is(.ряд:has([id^="пр
 .питання-видалення p{margin:8px 0;font-size:.94rem}
 .дії-видалення{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
 html.mirror-ready .дії-видалення button{min-height:44px}
+
+/* У повній розмові прокручується тільки стрічка між заголовком і полем. */
+.pair-chat-head :is(#pair-chat-expand,#pair-chat-back) {
+  display:flex; align-items:center; gap:8px; width:auto; padding:0; flex:none;
+}
+.pair-chat-head #розмова-нова { white-space:normal; }
+html[data-full-chat], html[data-full-chat] body { overflow:hidden; overscroll-behavior:none; }
+.studio.pair-app #mirror-conversation[data-full] {
+  --chat-side:max(var(--pair-pad), (100% - 740px) / 2);
+  position:fixed; inset:var(--pair-top,0px) 0 auto; z-index:10;
+  height:min(100dvh,var(--pair-height,100dvh)); min-height:0;
+  margin:0; border:0; box-shadow:none; animation:none;
+  padding:max(8px,env(safe-area-inset-top)) max(var(--chat-side),env(safe-area-inset-right))
+          max(10px,env(safe-area-inset-bottom)) max(var(--chat-side),env(safe-area-inset-left));
+}
+#mirror-conversation[data-full] :is(#pair-handle,[data-ux=collapse]) { display:none; }
+#mirror-conversation[data-full] .pair-chat-head {
+  margin:0; padding:0 0 8px; gap:6px; border-bottom:1px solid var(--pair-line); flex:none;
+}
+#pair-chat-back { min-height:50px; }
+#pair-chat-back svg { width:48px; height:48px; padding:11px; border-radius:50%; background:var(--ink); color:var(--bg); }
+#mirror-conversation[data-full] #mirror-letter {
+  display:block; min-height:0; padding-block:12px; overflow-anchor:none; overscroll-behavior:contain;
+}
+#mirror-conversation[data-full] #mirror-input #чат-поле { min-height:48px; }
+#mirror-conversation[data-full] #чат-вкладення { flex-wrap:nowrap; overflow-x:auto; }
+#mirror-conversation[data-full] #чат-вкладення>* { flex:none; }

@@ -1,0 +1,95 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f1:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://25union.com.ua/image/cache/wp/gj/tovar/412-plattja-zi-spidnytseju-trapetsija-stefania/59_1-999x999.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f2:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://maxa.ua/wp-content/uploads/2026/08/09080-10.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f3:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://cultboutique.com.ua/files/resized/products/img_6584-copy_3.2400x2400w.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f4:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://images.theoriginals.com.ua/cache/webp/catalog/product_photo/87558/zelenyi-sharf-iz-shersti-1-700x500.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f5:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://welfare.ua/image/cache/catalog/products/176386-1024x768.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f6:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://img.svitavto.com/prom-catalog/796s2_8___/0.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "{\"task\":{\"role\":\"Ти стилістка Люстерка.\",\"rules\":[\"Пиши українською кирилицею, від першої особи, на «ти» — так, як жива стилістка каже це вголос: короткі прості речення, одна думка в реченні, слова звичайні. Одне says — одне речення. Напиши одразу, без чернеток і перевірок: форму звірить код.\",\"text — два або три речення: чому саме ці речі їй на цей день. Візьми найвагоміше: її прохання, місце, дорогу чи погоду, те, що речі роблять разом. Решту речей, їх крій, довжину й візерунок не переказуй; незручність і ризик — в advice. Перше речення почни з головної речі образу: що в ній таке, що пасує до цього дня. Її день — f8, f9, f10, f11, f12, f13: дня не переказуй, він — причина, і хоч раз стоїть в about поруч із річчю.\",\"advice — одна порада або дві: як вдягти й носити ці речі (заправити, застебнути, зав’язати, випустити поверх), щоб образ того дня краще виглядав чи служив, і що це дасть. Опора — знахідка або те, як річ зроблена чи носиться, з facts. Того, що вона зробить і без тебе, та як річ доглядати, класти чи вішати, не радь. words у way_to_wear — твоя ж порада: скажи її просто, на «ти». Готова дія — f21: з неї починай.\",\"Кажи лише те, що є у facts, — словами, а не кодом чи назвою поля; about — номери цих фактів, числа — лише звідти. Обставин, яких вона не назвала (лід, слизько, дощ), не додавай. Не обіцяй, що їй буде тепло. Не кажи про її тіло й мірки, про каталог, крамницю, фото, інші варіанти й заміни та про те, чого ти не перевірила.\",\"Її мету силуету — f26 — скажи в text разом із кроєм чи краєм речі, що їй служить (факт cut або length): в about — обидва номери. cut — крій, а не посадка на людині: «вільного крою», а не «простора на животі» чи «не обтягує». Інших ділянок тіла не згадуй.\",\"Назву речі, що має forms, став знаком {номер:форма}: форма — одна з її forms дослівно, у відмінку, якого просить речення, наприклад «з {f1:пудровою сукнею}». Іншу річ чи факт познач номером у дужках після слова.\",\"style_rules дотримай, але не згадуй.\",\"against_refusals — номери речей складу, у яких facts чи фото показують те, від чого вона відмовилась; нема таких — []. Названу річ код замінить. Штучна шкіра, хутро чи замша не порушують відмови від натуральних. У text і advice не радь відмовлятися від речі цього складу чи перевіряти, з чого вона: чого крамниця не каже, картка скаже сама.\",\"Поверни один JSON-об’єкт за answer_schema.\",\"Звір надіслані фото з фактами відповідних речей. У wrong_photos назви нові невідповідності номерами їхніх фактів. Спостереження з фото до речень не додавай.\"],\"states\":[\"- her_words — що ще вона сказала про себе, свій день чи образ (quote — її слова).\",\"- item — річ цього складу.\",\"- finding_action — що їй зробити з речами з items за знахідкою finding (label — сама дія): це опора поради в advice; порада називає в about річ і цей факт.\",\"- known — відомий факт її ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина.\",\"- heel_cost_on_walk — знахідка про речі з items (без items — про весь образ); label — що саме, вже її словами: скажи це про ці речі.\",\"- daytime_shine — знахідка про речі з items (без items — про весь образ); label — що саме, вже її словами: скажи це про ці речі.\",\"- ears_open_in_frost — знахідка про речі з items (без items — про весь образ); label — що саме, вже її словами: скажи це про ці речі.\"]},\"style_rules\":[{\"id\":\"T6-4\",\"rule\":\"A reason says what in the piece does it and what that gives her on this day; add a condition only when it holds under no other. Say it in short plain sentences, one thought each. Name a weak point only with what she can do about it. Never cite a rule.\"},{\"id\":\"K-SIG-01\",\"rule\":\"Confidence, status, mood, looking costly, fit and staying warm cannot be known, nor fashion past a dated note given here. Do not claim or announce it: say what is visible in the piece and what it gives her. No figure or colour type; her body has no flaws.\"},{\"id\":\"R-PP-01\",\"rule\":\"Say how a look may be read only when she wants an impression: as a possibility, for the people, place and occasion she named, and as an option she can decline. If she does not, say nothing of what people will think.\"},{\"id\":\"K-OUT-18.low\",\"rule\":\"Under 60% wool by the shop: may keep warmth and shape less; do not praise its wool.\"},{\"id\":\"T9-5\",\"rule\":\"Word reasons from presence or relief alone on a tee, sweatshirt, jumper or coat as impressions.\"},{\"id\":\"T6-3.7C\",\"rule\":\"Light clothes for an evening or a meal: in one advice sentence, suggest a stain-remover pen in this bag. Add no item to the outfit.\"}],\"answer_schema\":{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"advice\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"left_out\":{\"type\":\"array\",\"minItems\":0,\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false}},\"wrong_photos\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"minLength\":1},\"minItems\":0},\"against_refusals\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":0}},\"required\":[\"text\",\"advice\",\"wrong_photos\",\"against_refusals\"],\"additionalProperties\":false},\"photos\":[\"f1\",\"f2\",\"f3\",\"f4\",\"f5\",\"f6\"],\"confirmed_wrong_photos\":[],\"facts\":{\"f1\":{\"state\":\"item\",\"slot\":\"dress\",\"label\":\"пудрова сукня\",\"forms\":{\"nominative\":\"пудрова сукня\",\"genitive\":\"пудрової сукні\",\"dative\":\"пудровій сукні\",\"accusative\":\"пудрову сукню\",\"instrumental\":\"пудровою сукнею\",\"locative\":\"пудровій сукні\"},\"color\":\"пудровий\",\"material\":\"светрова в'язка\",\"surface\":\"рубчик\",\"warmth\":\"помірно\"},\"f2\":{\"state\":\"item\",\"slot\":\"outerwear\",\"label\":\"пудрове пальто\",\"forms\":{\"nominative\":\"пудрове пальто\",\"genitive\":\"пудрового пальта\",\"dative\":\"пудровому пальту\",\"accusative\":\"пудрове пальто\",\"instrumental\":\"пудровим пальтом\",\"locative\":\"пудровому пальті\"},\"color\":\"пудровий\",\"material\":\"вовна пальтова (суміш)\",\"fiber\":\"вовна, акрил, поліестер\",\"surface\":\"короткий ворс\"},\"f3\":{\"state\":\"item\",\"slot\":\"shoes\",\"label\":\"шоколадні чоботи\",\"forms\":{\"nominative\":\"шоколадні чоботи\",\"genitive\":\"шоколадних чобіт\",\"dative\":\"шоколадним чоботям\",\"accusative\":\"шоколадні чоботи\",\"instrumental\":\"шоколадними чоботями\",\"locative\":\"шоколадних чоботях\"},\"color\":\"шоколадний\",\"heel\":\"стійкий, 4 см\",\"material\":\"замша (натуральне)\",\"surface\":\"короткий ворс\",\"sole\":\"шкіра, гума, глибокий протектор / дрібний рельєф\"},\"f4\":{\"state\":\"item\",\"slot\":\"scarf\",\"label\":\"оливковий шарф\",\"forms\":{\"nominative\":\"оливковий шарф\",\"genitive\":\"оливкового шарфа\",\"dative\":\"оливковому шарфу\",\"accusative\":\"оливковий шарф\",\"instrumental\":\"оливковим шарфом\",\"locative\":\"оливковому шарфі\"},\"color\":\"оливковий\",\"material\":\"фланель\",\"fiber\":\"вовна\",\"surface\":\"короткий ворс\",\"warmth\":\"добре\"},\"f5\":{\"state\":\"item\",\"slot\":\"bag\",\"label\":\"шавлієва сумка\",\"forms\":{\"nominative\":\"шавлієва сумка\",\"genitive\":\"шавлієвої сумки\",\"dative\":\"шавлієвій сумці\",\"accusative\":\"шавлієву сумку\",\"instrumental\":\"шавлієвою сумкою\",\"locative\":\"шавлієвій сумці\"},\"color\":\"шавлієвий\",\"material\":\"шкіра (натуральне)\",\"surface\":\"зерниста\"},\"f6\":{\"state\":\"item\",\"slot\":\"gloves\",\"label\":\"оливкові рукавички\",\"forms\":{\"nominative\":\"оливкові рукавички\",\"genitive\":\"оливкових рукавичок\",\"dative\":\"оливковим рукавичкам\",\"accusative\":\"оливкові рукавички\",\"instrumental\":\"оливковими рукавичками\",\"locative\":\"оливкових рукавичках\"},\"color\":\"оливковий\",\"material\":\"замша (натуральне)\",\"surface\":\"короткий ворс\",\"insulation\":\"вовняний утеплювач\",\"warmth\":\"добре\"},\"f7\":{\"state\":\"item\",\"slot\":\"інше\",\"label\":\"щільні теплі бежеві колготки\",\"item_type\":\"колготки\",\"addition\":true},\"f8\":{\"state\":\"known\",\"field\":\"подія\",\"value\":{\"значення\":\"хрестини\",\"джерело\":\"вивела\",\"уривок\":\"хрестини\",\"з_чого\":[],\"межі\":null}},\"f9\":{\"state\":\"known\",\"field\":\"етапи\",\"value\":{\"значення\":\"зранку в церкві\",\"джерело\":\"її_слова\",\"уривок\":\"зранку в церкві\"}},\"f10\":{\"state\":\"known\",\"field\":\"етапи\",\"value\":{\"значення\":\"потім обід вдома в сестри\",\"джерело\":\"її_слова\",\"уривок\":\"потім обід вдома в сестри\"}},\"f11\":{\"state\":\"known\",\"field\":\"смуга_погоди\",\"value\":{\"значення\":\"надворі мінус чотири\",\"джерело\":\"її_слова\",\"уривок\":\"надворі мінус чотири\",\"з_чого\":[],\"межі\":null,\"градуси\":-4}},\"f12\":{\"state\":\"known\",\"field\":\"рух\",\"value\":{\"значення\":\"йдемо пішки\",\"джерело\":\"її_слова\",\"уривок\":\"йдемо пішки\",\"з_чого\":[],\"межі\":null}},\"f13\":{\"state\":\"known\",\"field\":\"пішки_хв\",\"value\":{\"значення\":\"йдемо пішки хвилин десять\",\"джерело\":\"її_слова\",\"уривок\":\"йдемо пішки хвилин десять\",\"з_чого\":[],\"межі\":null}},\"f14\":{\"state\":\"her_words\",\"quote\":\"мені 31\"},\"f15\":{\"state\":\"her_words\",\"quote\":\"хочу щось ніжне\"},\"f16\":{\"state\":\"her_words\",\"quote\":\"але не біле\"},\"f17\":{\"state\":\"her_words\",\"quote\":\"і щоб дитину тримати було зручно\"},\"f18\":{\"state\":\"daytime_shine\",\"items\":[\"f2\"],\"label\":\"удень такий блиск привертає увагу й додає образу вечірнього настрою\"},\"f19\":{\"state\":\"heel_cost_on_walk\",\"items\":[\"f3\"],\"label\":\"Крамниця вказує висоту підбора 4 см. Він широкий, тож стоїть стійкіше за тонкий. Зваж, чи тобі буде зручно в цій парі під час ходи, яка триватиме 10 хв.\"},\"f20\":{\"state\":\"ears_open_in_frost\",\"items\":[\"f2\"],\"label\":\"у такий холод голова й вуха тут відкриті\"},\"f21\":{\"state\":\"finding_action\",\"items\":[\"f2\"],\"label\":\"вдягни теплу шапку, що закриває вуха, або накинь каптур\",\"finding\":\"f20\"},\"f22\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"cut\",\"value\":\"верх облягає, талія облягає, стегна прямо; донизу розширюється; лінія талії на талії\"},\"f23\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"length\",\"value\":\"найширше місце литки / нижче литки\"},\"f24\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"cut\",\"value\":\"верх просторо, талія просторо, живіт просторо, стегна просторо; донизу рівно; лінія талії на талії\"},\"f25\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"length\",\"value\":\"нижче литки / щиколотка\"},\"f26\":{\"state\":\"known\",\"field\":\"silhouette_goal\",\"source\":\"її_слова\",\"value\":{\"priorities\":{\"value\":[\"comfort\"],\"quote\":\"щоб дитину тримати було зручно\",\"source\":\"her_words\"}}},\"f29\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"details\",\"value\":\"rectangular white pearly buckle with small gold accents on a matching belt; many raised vertical lines running down the flared skirt like gores; wide flat knit band framing the deep V neckline\"},\"f30\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"pattern\",\"value\":\"fine pale flecks through the powder pink cloth\"},\"f31\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"details\",\"value\":\"large one-piece hood flowing without a seam break into the wide wrap front edges; long self-fabric tie belt, medium-wide, knotted in front with two hanging ends; two large square patch pockets on the front, edged with stitching\"},\"f32\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"toe\",\"value\":\"круглий / мигдалевий\"},\"f33\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"details\",\"value\":\"two vertical suede pull-tab loops stitched flat at the sides of the shaft top, standing slightly above the edge; curved raised seam sweeping from the vamp around the ankle, riding-boot style; black lugged sole with notched tread, black welt edge and low stacked block heel\"},\"f34\":{\"state\":\"known\",\"items\":[\"f4\"],\"field\":\"details\",\"value\":\"short twisted self-colour fringe along the ends\"},\"f35\":{\"state\":\"known\",\"items\":[\"f5\"],\"field\":\"details\",\"value\":\"horizontal zip pocket across the back with a large round ring pull\"},\"f36\":{\"state\":\"known\",\"items\":[\"f6\"],\"field\":\"details\",\"value\":\"soft horizontal ruching in several folds along the long forearm part\"},\"f37\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"way_to_wear\",\"value\":{\"visible_under_coat\":\"no\",\"hem_visible\":\"no\",\"words\":\"Без пояса, вільною м'якою лінією.\"}},\"f38\":{\"state\":\"known\",\"items\":[\"f4\"],\"field\":\"way_to_wear\",\"value\":{\"near_face\":\"yes\",\"visible_under_coat\":\"yes\",\"words\":\"Надворі й у церкві на голові; перед тим як брати дитину, кінці закиньте за спину.\"}},\"f39\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"way_to_wear\",\"value\":{\"words\":\"Дорогою запахніть і зав'яжіть пояс.\"}}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet",
+   "x-images-dropped": "0"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"text\\\":[{\\\"about\\\":[\\\"f1\\\",\\\"f15\\\",\\\"f16\\\",\\\"f8\\\"],\\\"says\\\":\\\"{f1:Пудрова сукня} дає на хрестини ніжний колір, як ти хотіла, і при цьому не біла.\\\"},{\\\"about\\\":[\\\"f2\\\",\\\"f24\\\",\\\"f26\\\",\\\"f17\\\",\\\"f8\\\"],\\\"says\\\":\\\"{f2:Пудрове пальто} вільного крою, тож на хрестинах у ньому буде зручніше тримати дитину.\\\"},{\\\"about\\\":[\\\"f3\\\",\\\"f19\\\",\\\"f12\\\",\\\"f13\\\"],\\\"says\\\":\\\"Ви йдете пішки хвилин десять, а {f3:шоколадні чоботи} мають широкий підбор, стійкіший за тонкий.\\\"}],\\\"advice\\\":[{\\\"about\\\":[\\\"f21\\\",\\\"f2\\\",\\\"f4\\\",\\\"f38\\\"],\\\"says\\\":\\\"Надворі накинь каптур поверх {f4:оливкового шарфа} на голові, щоб закрити вуха, а перед тим як брати дитину, закинь кінці шарфа за спину.\\\"},{\\\"about\\\":[\\\"f5\\\",\\\"f10\\\",\\\"f1\\\"],\\\"says\\\":\\\"Поклади в {f5:шавлієву сумку} олівець від плям, щоб на обіді швидко прибрати слід зі світлої сукні.\\\"}],\\\"wrong_photos\\\":[],\\\"against_refusals\\\":[]}\"}],\"usage\":{\"input_tokens\":19973,\"output_tokens\":2482},\"stop_reason\":\"end_turn\"}",
+  "секунд": 20.375
+ }
+}
