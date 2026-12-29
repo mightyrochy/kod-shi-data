@@ -2474,6 +2474,39 @@ class Примірка_КолірЗФото(unittest.TestCase):
         self.assertIn("dark brown", без["items_without_photo"][0]["looks"])
         self.assertEqual(без["items_without_photo"][1]["name"], сорочка["назва"])
 
+    def test_дії_без_кольору_зберігають_заперечення_й_протиставлення(self):
+        """Порада #7703 не перетворюється на наказ одночасно заправити сорочку й випустити її."""
+        import приміряння
+
+        поради = [
+            "Leave the shirt untucked rather than tucked into the trousers.",
+            "Leave the camel jacket open instead of buttoned.",
+            "Don’t tuck the striped shirt in, but roll the sleeves.",
+            "Avoid tucking the blue shirt in.",
+            "You shouldn’t leave the red jacket open.",
+            "Не варто заправляти білу сорочку.",
+            "Носи білу сорочку навипуск, а не заправленою в штани.",
+            "Не заправляй смугасту сорочку, а підкоти рукави.",
+            "Замість того, щоб заправити сорочку в штани, залиш її навипуск.",
+            "Leave the jacket open as an alternative to zipped.",
+            "Leave the jacket open / buttoned.",
+            "Залиш піджак розстебнутим на противагу застебнутому.",
+        ]
+        for повтор in (False, True):
+            with self.subTest(повтор=повтор):
+                запит = json.loads(приміряння.промпт([{"слот": "верх"}], як_носити=поради, повтор=повтор))
+                self.assertEqual(запит["how_to_wear"], [
+                    "leave the shirt untucked rather than tucked into the trousers",
+                    "leave the jacket open instead of buttoned",
+                    "don't tuck the shirt in but roll the sleeves",
+                    "avoid tucking the shirt in",
+                    "shouldn't leave the jacket open",
+                    "не варто заправляти сорочку",
+                    "носи сорочку навипуск а не заправленою в штани",
+                    "не заправляй сорочку а підкоти рукави",
+                    "замість того щоб заправити сорочку в штани залиш її навипуск",
+                ])
+
 
 class Фото_МежаОцінки(unittest.TestCase):
     def test_часткова_оцінка_і_уточнення_тієї_самої_речі(self):
@@ -7884,6 +7917,7 @@ class Інтерфейс_СтанРечі(unittest.TestCase):
     Фото_МежаОцінки.test_одна_зміна_з_гардероба_чи_як_носити,
     Фото_МежаОцінки.test_питання_під_карткою_той_самий_договір,
     Примірка_КолірЗФото.test_з_фото_лише_крій_край_і_дії_без_кольору_чи_рисунка,
+    Примірка_КолірЗФото.test_дії_без_кольору_зберігають_заперечення_й_протиставлення,
     Фото_МежаОцінки.test_знахідка_має_слова_без_кодів_і_чисел,
     Е2_СхемаСкладання.test_хибний_образ_відкидає_лише_себе,
     Е2_СхемаСкладання.test_далі_йдуть_лише_прийняті_образи,

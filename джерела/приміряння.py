@@ -76,32 +76,46 @@ def _з_таблиці(текст, край):
 # Як носити — поради стилістки, сучасні українською й давні англійською. Дії, їхнє заперечення, предмети
 # та положення на тілі мають скінченний словник. Переліку всіх відтінків і рисунків у вільній мові немає.
 _ДІЇ = frozenset("""
-заправ заправити заправляй заправлено заправлена заправлений заправленою навипуск випусти випустити випущеною
-розстебни розстібни розстебнути розстібай розстібнуто розстебнуто розстебнутий розстебнута розстебнутим розстебнутою
-застебни застібни застебнути застібай застебнуто застебнутий застебнута застебнутим застебнутою
+заправ заправити заправляти заправляй заправлено заправлена заправлений заправленою навипуск випусти випустити випущеною
+розстебни розстібни розстебнути розстібай розстібнуто розстебнуто розстебнутий розстебнута розстебнутим розстебнутою розстебнутому
+застебни застібни застебнути застібай застебнуто застебнутий застебнута застебнутим застебнутою застебнутому
 підкоти підкотити підкочено підкочені підкочуй закоти закотити закочені підгорни підверни підвернути
+розстібати застібати підкочувати
 підніми підняти оберни обгорни обмотай склади зав'яжи зав'язати затягни накинь натягни відкритим відкритою
 open unbutton unbuttoned undone button buttoned zip zipped unzip unzipped fasten fastened unfastened closed
-tuck tucked untucked half-tucked roll rolled rolled-up pushed push fold folded cuffed tie tied knot knotted
-wrap wrapped belt belted drape draped sling slung
+tuck tucking tucked untucked half-tucked roll rolling rolled rolled-up pushed push fold folded cuffed tie tied knot knotted
+wrap wrapped belt belted drape draped sling slung buttoning unbuttoning zipping unzipping
+""".split())
+_МІЖ_ДІЯМИ = frozenset("""
+й і та а але проте чи або натомість замість радше ніж не ні ані ніколи без уникай
+and or but rather than instead versus not no never without avoid
+don't can't won't shouldn't couldn't wouldn't mustn't isn't aren't doesn't
 """.split())
 _ЗВʼЯЗКИ = frozenset("""
-в у під за на до крізь через поверх усередину й і не його її них нього неї один два раз рази спереду лише
+в у під за на до крізь через поверх усередину його її них нього неї один два раз рази спереду лише
+носи залиш того щоб варто треба можна
 частково повністю доверху трохи назовні верхній нижній верхні верхнього нижнього ґудзик ґудзики ґудзика
 рукав рукави рукавів манжети манжет комір коміра кінці ліктя ліктів талії плечі плеча вузлом
-the a it in on up to over into under around through at with and not only once twice front half fully
-partly out off leave keep top bottom buttons sleeve sleeves cuff cuffs collar elbow elbows waist shoulder don't never
+the a it in on up to over into under around through at with of do only once twice front half fully
+partly out off leave keep top bottom buttons sleeve sleeves cuff cuffs collar elbow elbows waist shoulder
 """.split()) | {с for ф in (*_ФОРМИ, *_ВИДИ) for с in ф.split()}
+_СЛОВА_ПОРАДИ = _ДІЇ | _МІЖ_ДІЯМИ | _ЗВʼЯЗКИ
 
 
 def _як_носити(поради):
     """До картинки доходять лише дії зі словника, без пояснення, навіщо так носити."""
     for порада in поради or ():
         for фраза in _re.split(r"[.;!?]", str(порада or "").lower().replace("’", "'").replace("ʼ", "'")):
-            дія = _re.split(r",?\s+(?:щоб|тоді|бо|because|so)\b", фраза, maxsplit=1)[0]
+            фраза = " ".join(фраза.replace(",", " ").split())
+            дія = _re.split(r"(?<!замість того) (?:щоб|тоді|бо|because|so)\b", фраза, maxsplit=1)[0]
             слова = _re.findall(r"[\w'-]+", дія)
-            if not _ДІЇ.isdisjoint(слова):
-                yield " ".join(с for с in слова if с in _ДІЇ or с in _ЗВʼЯЗКИ)
+            дії = [і for і, с in enumerate(слова) if с in _ДІЇ]
+            # Невідомий зворот між діями може заперечувати одну з них. Без зв’язки їх не склеюємо.
+            між = (слова[а + 1:б] for а, б in zip(дії, дії[1:]))
+            if not дії or any(not ч or (_МІЖ_ДІЯМИ.isdisjoint(ч) and not _СЛОВА_ПОРАДИ.issuperset(ч))
+                              for ч in між):
+                continue
+            yield " ".join(с for с in слова if с in _СЛОВА_ПОРАДИ)
 
 
 def опис_речі(р, *, з_фото=False):
