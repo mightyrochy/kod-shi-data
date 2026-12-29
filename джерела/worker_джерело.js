@@ -16,6 +16,7 @@
    ДЕ ЦЕ ЖИВЕ: Cloudflare Workers (безкоштовний тариф). Ключі — секретами:
        GEMINI_API_KEY    — секрет: ключ з aistudio.google.com (починається на AIza)
        ANTHROPIC_API_KEY — секрет: ключ API Anthropic (текст продукту — Claude, кредити з підписки)
+       CLAUDE_US         — необов'язкова приватна прив'язка Durable Object ClaudeUS (див. МІСТ.md).
        OPENAI_API_KEY    — секрет: ключ API OpenAI (зображення примірки, `gpt-image-…`; кредити з підписки)
        CLAUDE_EFFORT     — звичайна змінна, необов'язкова: `output_config.effort` для
                            `claude-` (low | medium | high | …), `as-is` — без поля. Без змінної: low.
@@ -644,7 +645,7 @@ function сигнатура_картинки(б) {
 function заголовки(п) {
   return {
     "Access-Control-Allow-Origin": п,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "POST, OPTIONS, HEAD",
     "Access-Control-Allow-Headers": "content-type, x-lyusterko-token",
     // `_межіП()` у показі читає саме ці заголовки. Через проксі пісочниці їх не
     // було взагалі, і 429 на четвертій руці лишився без причини. Anthropic їх
@@ -654,7 +655,8 @@ function заголовки(п) {
       "anthropic-ratelimit-tokens-remaining, anthropic-ratelimit-tokens-reset, " +
       "anthropic-ratelimit-input-tokens-remaining, anthropic-ratelimit-output-tokens-remaining, " +
       "retry-after, x-runs-left, x-provider, x-thinking, x-images-dropped, x-model, x-attempts, " +
-      "x-temperature, x-cached-tokens, x-route, x-cost-usd",
+      "x-temperature, x-cached-tokens, x-route, x-cost-usd, " +
+      "x-bridge-error, x-bridge-colo, cf-placement, x-provider-colo",
     "Access-Control-Max-Age": "86400",
   };
 }
@@ -665,21 +667,36 @@ const відмова = (код, чому, п) =>
 
 export default {
   async fetch(запит, env) {
+    const відповідь = await обробити(запит, env);
+    // Вузол входу. Коли діє Placement, місце виконання називає Cloudflare у cf-placement.
+    const вхід = запит.cf?.colo;
+    if (/^[A-Z]{3}$/.test(вхід)) відповідь.headers.set("x-bridge-colo", вхід);
+    return відповідь;
+  },
+};
+
+/** Перевіряє доступ, готує один виклик і повертає відповідь для сторінки. */
+async function обробити(запит, env) {
     const своє = new URL(запит.url).origin;
     // GET — сторінка-проба. Класти її нікуди не треба: досить відкрити адресу
     // воркера в браузері. Вона ж і перевіряє все, що нижче.
-    if (запит.method === "GET")
-      return new Response(ПРОБА.replace("__СТЕЛЯ_ВХОДУ_СИМВ__", String(СТЕЛЯ_ВХОДУ_СИМВ)), {status:200,
-        headers:{"content-type":"text/html; charset=utf-8"}});
+    if (запит.method === "GET") {
+      const шлях = typeof env.CLAUDE_US?.jurisdiction === "function"
+        ? "Є прив’язка ClaudeUS." : "Прив’язки ClaudeUS немає.";
+      const проба = ПРОБА.replace("__СТЕЛЯ_ВХОДУ_СИМВ__", String(СТЕЛЯ_ВХОДУ_СИМВ))
+        .replace("<!--ШЛЯХ_CLAUDE-->", шлях);
+      return new Response(проба, {headers:{"content-type":"text/html; charset=utf-8", "cache-control":"no-store"}});
+    }
     const п = запит.headers.get("Origin") || "";
-    if (п !== своє && !дозволені(env).includes(п))
-      return відмова(403, "походження не в списку: " + (п || "(порожнє)")
-                        + " · дозволені: "
-                        + (дозволені(env).join(", ") || "(ALLOWED_ORIGINS не задано)"),
-                     п || "null");
-    if (запит.method === "OPTIONS")
+    if (п !== своє && !дозволені(env).includes(п)) {
+      const заборона = відмова(403, "походження не в списку: " + (п || "(порожнє)"), п || "null");
+      заборона.headers.set("x-bridge-error", "origin");
+      return заборона;
+    }
+    // Браузер приховує відмову на OPTIONS. ПРОБА може перевірити походження простим HEAD без токена.
+    if (запит.method === "OPTIONS" || запит.method === "HEAD")
       return new Response(null, {status:204, headers:заголовки(п)});
-    if (запит.method !== "POST") return відмова(405, "лише POST або GET", п);
+    if (запит.method !== "POST") return відмова(405, "лише POST, GET, HEAD або OPTIONS", п);
 
     const токен = запит.headers.get("x-lyusterko-token") || "";
     const відомі = (env.TESTER_TOKENS || "").split(",").map(s=>s.trim()).filter(Boolean);
@@ -762,19 +779,33 @@ export default {
     const драбина = [тіло.model].concat(
       (пров.ім === "gemini" && !_картинкова ? (env.GEMINI_FALLBACK || "") : "").split(",")
         .map(s => s.trim()).filter(s => s && s !== тіло.model && s.startsWith(пров.префікс)));
+    // Розміщення вибирає власник для всього маршруту Claude. Відмова в доступі не перемикає шлях.
+    const привязка = пров.ім === "anthropic" && env.CLAUDE_US;
+    let збій_звязку;
     const стук = async (модель) => {
       const ctrl = new AbortController();
       const таймер = setTimeout(() => ctrl.abort(), стеля_с * 1000);
       try {
-        const відповідь = await fetch(пров.адреса(модель), {
+        const параметри = {
           method:"POST", headers:пров.шапка(ключ),
           body:JSON.stringify(пров.запит(Object.assign({}, тіло, {model: модель}))),
-          signal: ctrl.signal,
-        });
+          signal: ctrl.signal, redirect:пров.ім === "anthropic" ? "manual" : "follow",
+        };
+        const адреса = пров.адреса(модель);
+        const відповідь = привязка
+          ? await привязка.jurisdiction("us").getByName("messages").fetch(адреса, параметри)
+          : await fetch(адреса, параметри);
+        if (відповідь.status >= 300 && відповідь.status < 400) throw new Error("Переспрямування API");
         const тіло_байти = await відповідь.arrayBuffer();
         return new Response(тіло_байти, {status: відповідь.status,
           statusText: відповідь.statusText, headers: відповідь.headers});
       } catch (e) {
+        // Після обриву невідомо, чи провайдер прийняв платний запит. Показ не повторює 422.
+        if (привязка) {
+          збій_звязку = відмова(422, "Немає підтвердження відповіді Anthropic через ClaudeUS. "
+            + (ctrl.signal.aborted ? "Вичерпано час очікування." : "Перевір прив’язку ClaudeUS і стан мережі."), п);
+          return збій_звязку;
+        }
         // стеля часу або мережа — синтетична відповідь, щоб драбина йшла далі
         return new Response("міст: провайдер не відповів за " + стеля_с + " с (" + String(e).slice(0, 80) + ")",
                             {status: 504});
@@ -833,19 +864,27 @@ export default {
       }
     }
 
+    if (збій_звязку) {
+      збій_звязку.headers.set("x-attempts", спроби.join(" "));
+      збій_звязку.headers.set("x-runs-left", лишилось);
+      return збій_звязку;
+    }
     const вих = new Headers();
     for (const [і,з] of Object.entries(заголовки(п))) вих.set(і,з);
     відп.headers.forEach((з,і) => {
       if (/^(anthropic-ratelimit|retry-after)/i.test(і)) вих.set(і,з);
     });
     вих.set("content-type", "application/json");
+    // Лише код вузла відповіді API. Це не cf-ray браузера і не доказ міста виконання Durable Object.
+    const вузол = /-([A-Z]{3})$/.exec(відп.headers.get("cf-ray") || "");
+    if (вузол) вих.set("x-provider-colo", вузол[1]);
     вих.set("x-runs-left", лишилось);
     вих.set("x-provider", пров.ім);
     вих.set("x-thinking", думки_стан);
     вих.set("x-images-dropped", String(випало_фото));
     вих.set("x-model", модель_ок);
     /* ЯКИМ МАРШРУТОМ ПІШОВ ЗАПИТ — заголовком, щоб A/B між NB2 і 2.1 було видно на відповіді. */
-    вих.set("x-route", пров.ім === "openai" ? "images-edits" : пров.ім !== "gemini" ? "messages"
+    вих.set("x-route", привязка ? "messages-us" : пров.ім === "openai" ? "images-edits" : пров.ім !== "gemini" ? "messages"
                        : (через_interactions(модель_ок) ? "interactions" : "generateContent"));
     вих.set("x-attempts", спроби.join(" "));
     /* ASCII, як і решта значень (кирилиця в заголовку кидає TypeError ще до мережі):
@@ -854,6 +893,17 @@ export default {
                             : (пров.без_температури || температура_тіла(тіло) === null ? "n/a" : String(температура_тіла(тіло))));
 
     const сире = await відп.text();
+    if (пров.ім === "anthropic" && відп.status === 403) {
+      let дані;
+      try { дані = JSON.parse(сире); } catch { дані = null; }
+      const причина = дані?.error;
+      // У провайдера одна адреса й один дозвіл. Перенесення відхиленого запиту не дає нового дозволу.
+      const відхилено = {error:{type:причина?.type || "permission_error",
+        message:"Anthropic: " + (причина?.message || "доступ заборонено")}};
+      const номер = відп.headers.get("request-id") || дані?.request_id;
+      if (номер) відхилено.request_id = номер;
+      return new Response(JSON.stringify(відхилено), {status:403, headers:вих});
+    }
     if (відп.status === 504 || відп.status === 524)
       return відмова(504, "провайдер не відповів за " + Math.round((Date.now() - почато) / 1000)
                           + " с (стеля " + стеля_с + " с на спробу; спроби: " + спроби.join(", ") + "). "
@@ -882,8 +932,7 @@ export default {
     if (наш && typeof наш._вартість_usd === "number") вих.set("x-cost-usd", наш._вартість_usd.toFixed(4));
     вих.set("x-cached-tokens", String(((наш || {}).usage || {}).cache_read_input_tokens || 0));
     return new Response(JSON.stringify(наш), {status:200, headers:вих});
-  },
-};
+}
 
 
 /* ── ВКЛАДЕНА СТОРІНКА-ПРОБА (GET) ────────────────────────────────────────
