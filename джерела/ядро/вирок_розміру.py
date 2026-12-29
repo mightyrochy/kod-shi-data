@@ -311,7 +311,7 @@ class _Людина:
         """{"waist": мірка}, коли пояс низу на резинці за заміром вужчий за талію: сяде, лише розтягнувшись."""
         талія, є = self.вона.тіло.get("waist"), розмір.рядок.get("waist")
         вузько = талія and є and є[0] == "item" and є[2] < талія and any(
-            з.назва == "waist" and з.тягнеться and "bottom" in з.річ.місця for з in self.зони)
+            з.назва == "waist" and "bottom" in з.річ.місця and "waist" in _де_резинка(з.річ) for з in self.зони)
         return {"waist": талія} if вузько else {}
 
     def мірки(self, зони):
