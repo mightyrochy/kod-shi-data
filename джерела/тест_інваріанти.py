@@ -7258,7 +7258,15 @@ class Ядро_ГотовіПалітриЇї(unittest.TestCase):
         вибір = {"база": "black", "база_hex": ВІДТІНКИ["black"]["hex"], "обрала": {"base": "her"}}
         свої = палітри(dict(він, палітра={"вибір_кольору": вибір}))["готові"]
         self.assertEqual({п["вибір"]["база"] for п in свої}, {"black"})
-        винятки = [{"письмовий_код": "black_tie"}, {"бажання": ({"colours.family": ["red", "blue"]},)},
+        for код in ("business_formal", "business_casual", "smart_casual", "cocktail", "casual", None):
+            with self.subTest(код=код):
+                умови = {"письмовий_код": код} if код else {}
+                for річ, колір in (("shirt", "white"), ("jeans", "blue")):
+                    прохання = ({"kind": [річ], "colours.family": [колір]},)
+                    очікувані = палітри(він)["готові"] if код == "casual" else звичні
+                    self.assertEqual([п["вибір"]["база"] for п in палітри(він, подія="work", бажання=прохання, **умови)["готові"]],
+                                     [п["вибір"]["база"] for п in очікувані])
+        винятки = [{"письмовий_код": "black_tie"}, {"письмовий_код": "white_tie"}, {"бажання": ({"colours.family": ["red", "blue"]},)},
                    *({"бажання": ({"style": [стиль]},)} for стиль in ("preppy", "streetwear", "sporty", "rock", "minimalism"))]
         for сказане in винятки:
             self.assertEqual(палітри(він, **сказане)["готові"], палітри(профіль(риси), **сказане)["готові"], сказане)
