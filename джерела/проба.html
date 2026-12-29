@@ -40,20 +40,19 @@
 </head>
 <body>
 <h1>Проба мосту</h1>
-<p class="тьм">Три невідомих одразу: чи піднявся міст, чи пускає він це
-походження й токен, чи існує така модель. Кожне називається окремо.</p>
+<p class="тьм">Перевір, чи приймає міст запити з цієї сторінки і чи відповідає модель.
+<!--ШЛЯХ_CLAUDE--></p>
 <p class="тьм">Найбільший запит, який приймає цей міст: __СТЕЛЯ_ВХОДУ_СИМВ__ знаків.</p>
 
 <label>Адреса мосту</label>
 <input id="адреса" placeholder="https://lyusterko-mist.ТВІЙ.workers.dev" autocapitalize="off" spellcheck="false">
 <label>Токен (латиницею — кирилиця в заголовку HTTP не проходить)</label>
-<input id="токен" placeholder="tok-a1" autocapitalize="off" spellcheck="false">
+<input id="токен" type="password" autocomplete="off" placeholder="tok-a1" autocapitalize="off" spellcheck="false">
 <label>Ім'я моделі</label>
 <input id="модель" value="gemini-3.5-flash-lite" autocapitalize="off" spellcheck="false">
 
 <button id="пуск">Перевірити міст</button>
-<pre id="вивід">Заповніть поля або відкрийте цю сторінку з хешем:
-#міст=АДРЕСА&amp;т=ТОКЕН&amp;модель=ІМ'Я</pre>
+<pre id="вивід" aria-live="polite">Перевірка звернеться до вибраної моделі й витратить один прогін.</pre>
 
 <script>
 "use strict";
@@ -64,13 +63,34 @@ const в = $("вивід");
 (function(){
   try{
     const h = new URLSearchParams((location.hash || "").replace(/^#/, ""));
-    $("адреса").value = h.get("міст")   || localStorage.getItem("міст:адреса") || "";
+    $("адреса").value = h.get("міст")   || localStorage.getItem("міст:адреса")
+      || (location.hostname.endsWith(".workers.dev") ? location.origin : "");
     $("токен").value  = h.get("т")      || localStorage.getItem("міст:токен")  || "";
     $("модель").value = h.get("модель") || localStorage.getItem("міст:модель") || "gemini-3.5-flash-lite";
   }catch(_){}
 })();
 
-function рядок(о){ return Object.entries(о).map(([к,з])=>к+"="+з).join("\n"); }
+/** Показує місто за кодом вузла. Незнайомий код лишається видимим. */
+function місто(код) {
+  const міста = {VIE:"Відень", CMH:"Колумбус", IAD:"Ашберн", EWR:"Ньюарк", JFK:"Нью-Йорк",
+    ORD:"Чикаго", SJC:"Сан-Хосе", SFO:"Сан-Франциско", SEA:"Сіетл", DFW:"Даллас", ATL:"Атланта",
+    LAX:"Лос-Анджелес", MIA:"Маямі", WAW:"Варшава", FRA:"Франкфурт", KBP:"Київ", PRG:"Прага",
+    BUD:"Будапешт", OTP:"Бухарест", LHR:"Лондон", AMS:"Амстердам", CDG:"Париж"};
+  return міста[код] ? міста[код] + " (" + код + ")" : код;
+}
+
+/** Вхід у мережу Cloudflare, виконання Worker і вузол API можуть бути в трьох різних містах. */
+function маршрут(заг) {
+  const вхід = заг["x-bridge-colo"] || /-([A-Z]{3})$/.exec(заг["cf-ray"])?.[1];
+  const виконання = /^(?:remote|local)-([A-Z]{3})$/.exec(заг["cf-placement"])?.[1];
+  const рядки = [];
+  if (вхід) рядки.push("Вхід у Cloudflare · " + місто(вхід));
+  if (виконання) рядки.push("Виконання моста · " + місто(виконання));
+  if (заг["x-route"] === "messages-us") рядки.push("Виклик Claude · США (ClaudeUS)");
+  if (заг["x-provider-colo"]) рядки.push("Вузол API · " + місто(заг["x-provider-colo"]));
+  return рядки.length ? рядки.join("\n") + "\n\n" : "";
+}
+
 function повідомлення(клас, заголовок, текст){
   const мітка = document.createElement("span");
   мітка.className = клас;
@@ -102,7 +122,7 @@ $("пуск").onclick = async () => {
   let відп;
   try{
     відп = await fetch(адреса, {
-      method: "POST",
+      method: "POST", redirect: "error",
       headers: {"Content-Type":"application/json", "x-lyusterko-token": токен},
       /* Найдешевший можливий запит: одне слово, стеля 16 токенів. Мета —
          перевірити ШЛЯХ, а не якість моделі. Стеля 256, а не 16: Flash мислить
@@ -116,36 +136,39 @@ $("пуск").onclick = async () => {
         messages: [{role:"user", content:[{type:"text",
           text:"Відповідай одним словом українською: яка зараз пора року в Україні у вересні?"}]}]}),
     });
-  }catch(e){
-    повідомлення("зле", "✗ Не достукався взагалі.", "\n\n" + String(e) + "\n\n"
-      + "Найчастіші причини, у порядку ймовірності:\n"
-      + "· адреса з друкарською помилкою або воркер не задеплоєний\n"
-      + "· у ДОЗВОЛЕНІ_ПОХОДЖЕННЯ немає «" + location.origin + "»\n"
-      + "  (саме це походження треба вписати у worker.js і передеплоїти)\n"
-      + "· браузер зарізав змішаний вміст: сторінка http, міст https");
-    $("пуск").disabled = false; return;
+  }catch{
+    // Невдалий OPTIONS браузер приховує. HEAD перевіряє тільки походження, без коду та виклику моделі.
+    let перевірка;
+    try {
+      if (new URL(адреса).origin !== location.origin)
+        перевірка = await fetch(адреса, {method:"HEAD", redirect:"error", credentials:"omit"});
+    } catch { перевірка = null; }
+    if (перевірка?.status !== 403 || перевірка.headers.get("x-bridge-error") !== "origin") {
+      повідомлення("зле", "✗ Немає відповіді моста.", "\n\nПеревір адресу, доступ до мережі й стан моста.");
+      $("пуск").disabled = false; return;
+    }
+    відп = перевірка;
   }
 
-  const заг = {};
-  відп.headers.forEach((з,і)=>{ заг[і] = з; });
+  const заг = Object.fromEntries(відп.headers);
   const сире = await відп.text();
   const час = ((Date.now()-почато)/1000).toFixed(1);
+  let д; try{ д = JSON.parse(сире); }catch{ д = null; }
 
   if (!відп.ok){
     let підказка = "";
-    if (відп.status === 403) підказка = "Міст ЖИВИЙ, але не пускає це походження.\n"
-      + "Впиши «" + location.origin + "» у ДОЗВОЛЕНІ_ПОХОДЖЕННЯ й передеплой.";
-    else if (відп.status === 401 && /ACCESS_TOKEN_TYPE_UNSUPPORTED|invalid authentication/i.test(сире))
-      підказка = "МІСТ ПРАЦЮЄ. Відмовив САМ GOOGLE: ключ формату AQ. його\n"
-      + "Generative Language API не приймає для цього проєкту.\n"
-      + "Це відома біда переходу AIza → AQ, і вона не в твоєму коді.\n"
-      + "Що робити: натисни «Copy cURL quickstart» на сторінці ключа —\n"
-      + "там Google сам пише, як зараз кликати. Якщо там інший заголовок\n"
-      + "або інша адреса — покажи мені, і я поправлю міст за десять хвилин.";
-    else if (відп.status === 401 && /"м/.test(сире)) підказка = "Міст живий і пускає "
+    const провайдер = заг["x-provider"];
+    const назва = {anthropic:"Anthropic (Claude)", gemini:"Google (Gemini)", openai:"OpenAI"}[провайдер] || провайдер;
+    const від_моста = !провайдер && д?.error?.type === "міст";
+    if (відп.status === 403) {
+      if (назва) підказка = "Запит відхилив " + назва + ".\nПеревір доступ до моделі й умови провайдера.";
+      else if (заг["x-bridge-error"] === "origin" || (від_моста && /^походження не в списку/.test(д.error.message)))
+        підказка = "Міст не пускає цю сторінку. Якщо довіряєш їй, впиши «" + location.origin + "» у ALLOWED_ORIGINS.";
+      else підказка = "У доступі відмовлено. Причину дивись у відповіді.";
+    }
+    else if (відп.status === 401 && від_моста) підказка = "Міст живий і пускає "
       + "походження, але ТОКЕН невідомий.\nПеревір секрет TESTER_TOKENS — через кому, без пробілів.";
-    else if (відп.status === 401) підказка = "401 прийшов від провайдера, не від мосту:\n"
-      + "ключ не підійшов. Дивись тіло нижче — воно від Google.";
+    else if (відп.status === 401 && назва) підказка = "Провайдер " + назва + " не прийняв ключ.";
     else if (відп.status === 400) підказка = "Міст живий, але не впізнав модель.\n"
       + "Ім'я має починатись на gemini-, claude- або gpt-image-.";
     else if (відп.status === 404) підказка = "МОДЕЛІ З ТАКИМ ІМЕНЕМ НЕМА.\n"
@@ -168,16 +191,16 @@ $("пуск").onclick = async () => {
       "Міст живий, але секрета з ключем на ньому нема.\n"
       + "Додай GEMINI_API_KEY (або ANTHROPIC_API_KEY) у Variables and Secrets.";
     повідомлення("зле", "✗ HTTP " + відп.status, "  ·  " + час + " с\n\n"
-      + (підказка ? підказка + "\n\n" : "")
-      + "тіло відповіді:\n" + сире.slice(0, 900) + "\n\nзаголовки:\n" + рядок(заг));
+      + (підказка ? підказка + "\n\n" : "") + маршрут(заг)
+      + (заг["x-attempts"] ? "Спроби · " + заг["x-attempts"] + "\n\n" : "")
+      + сире.slice(0, 900));
     $("пуск").disabled = false; return;
   }
 
-  let д; try{ д = JSON.parse(сире); }catch{ д = null; }
   const текст = д && (д.content||[]).map(б=>б.text||"").join(" ").trim();
   const u = (д && д.usage) || {};
   повідомлення("добре", "✓ Міст працює.", "  ·  " + час + " с\n\n"
-    + "провайдер   : " + (заг["x-provider"] || "?") + "\n"
+    + маршрут(заг) + "провайдер   : " + (заг["x-provider"] || "?") + "\n"
     + "відповіла   : " + (заг["x-model"] || "?") + (заг["x-attempts"] ? "  (спроби: " + заг["x-attempts"] + ")" : "") + "\n"
     + "модель      : " + модель + "\n"
     + "відповідь   : " + (текст || "(порожньо)") + "\n"
@@ -193,10 +216,8 @@ $("пуск").onclick = async () => {
                           : !заг["x-temperature"] || заг["x-temperature"] === "n/a"
                           ? "⚠ у запит не пішла — провайдер узяв свою"
                           : заг["x-temperature"] + " — пішла в запит до провайдера") + "\n"
-    + "stop_reason : " + (д && д.stop_reason) + "\n"
-    + "прогонів    : " + (заг["x-runs-left"] || "n/a") + "\n\n"
-    + "Тепер це саме ім'я моделі можна ставити в МОДЕЛЬ_П у показі,\n"
-    + "а показ відкривати з #міст=" + адреса + "&т=" + токен);
+    + "stop_reason : " + (д?.stop_reason || "?") + "\n"
+    + "прогонів    : " + (заг["x-runs-left"] || "n/a"));
   $("пуск").disabled = false;
 };
 </script>

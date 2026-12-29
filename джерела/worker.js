@@ -16,6 +16,7 @@
    ДЕ ЦЕ ЖИВЕ: Cloudflare Workers (безкоштовний тариф). Ключі — секретами:
        GEMINI_API_KEY    — секрет: ключ з aistudio.google.com (починається на AIza)
        ANTHROPIC_API_KEY — секрет: ключ API Anthropic (текст продукту — Claude, кредити з підписки)
+       CLAUDE_US         — необов'язкова приватна прив'язка Durable Object ClaudeUS (див. МІСТ.md).
        OPENAI_API_KEY    — секрет: ключ API OpenAI (зображення примірки, `gpt-image-…`; кредити з підписки)
        CLAUDE_EFFORT     — звичайна змінна, необов'язкова: `output_config.effort` для
                            `claude-` (low | medium | high | …), `as-is` — без поля. Без змінної: low.
@@ -644,7 +645,7 @@ function сигнатура_картинки(б) {
 function заголовки(п) {
   return {
     "Access-Control-Allow-Origin": п,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "POST, OPTIONS, HEAD",
     "Access-Control-Allow-Headers": "content-type, x-lyusterko-token",
     // `_межіП()` у показі читає саме ці заголовки. Через проксі пісочниці їх не
     // було взагалі, і 429 на четвертій руці лишився без причини. Anthropic їх
@@ -654,7 +655,8 @@ function заголовки(п) {
       "anthropic-ratelimit-tokens-remaining, anthropic-ratelimit-tokens-reset, " +
       "anthropic-ratelimit-input-tokens-remaining, anthropic-ratelimit-output-tokens-remaining, " +
       "retry-after, x-runs-left, x-provider, x-thinking, x-images-dropped, x-model, x-attempts, " +
-      "x-temperature, x-cached-tokens, x-route, x-cost-usd",
+      "x-temperature, x-cached-tokens, x-route, x-cost-usd, " +
+      "x-bridge-error, x-bridge-colo, cf-placement, x-provider-colo",
     "Access-Control-Max-Age": "86400",
   };
 }
@@ -665,21 +667,36 @@ const відмова = (код, чому, п) =>
 
 export default {
   async fetch(запит, env) {
+    const відповідь = await обробити(запит, env);
+    // Вузол входу. Коли діє Placement, місце виконання називає Cloudflare у cf-placement.
+    const вхід = запит.cf?.colo;
+    if (/^[A-Z]{3}$/.test(вхід)) відповідь.headers.set("x-bridge-colo", вхід);
+    return відповідь;
+  },
+};
+
+/** Перевіряє доступ, готує один виклик і повертає відповідь для сторінки. */
+async function обробити(запит, env) {
     const своє = new URL(запит.url).origin;
     // GET — сторінка-проба. Класти її нікуди не треба: досить відкрити адресу
     // воркера в браузері. Вона ж і перевіряє все, що нижче.
-    if (запит.method === "GET")
-      return new Response(ПРОБА.replace("__СТЕЛЯ_ВХОДУ_СИМВ__", String(СТЕЛЯ_ВХОДУ_СИМВ)), {status:200,
-        headers:{"content-type":"text/html; charset=utf-8"}});
+    if (запит.method === "GET") {
+      const шлях = typeof env.CLAUDE_US?.jurisdiction === "function"
+        ? "Є прив’язка ClaudeUS." : "Прив’язки ClaudeUS немає.";
+      const проба = ПРОБА.replace("__СТЕЛЯ_ВХОДУ_СИМВ__", String(СТЕЛЯ_ВХОДУ_СИМВ))
+        .replace("<!--ШЛЯХ_CLAUDE-->", шлях);
+      return new Response(проба, {headers:{"content-type":"text/html; charset=utf-8", "cache-control":"no-store"}});
+    }
     const п = запит.headers.get("Origin") || "";
-    if (п !== своє && !дозволені(env).includes(п))
-      return відмова(403, "походження не в списку: " + (п || "(порожнє)")
-                        + " · дозволені: "
-                        + (дозволені(env).join(", ") || "(ALLOWED_ORIGINS не задано)"),
-                     п || "null");
-    if (запит.method === "OPTIONS")
+    if (п !== своє && !дозволені(env).includes(п)) {
+      const заборона = відмова(403, "походження не в списку: " + (п || "(порожнє)"), п || "null");
+      заборона.headers.set("x-bridge-error", "origin");
+      return заборона;
+    }
+    // Браузер приховує відмову на OPTIONS. ПРОБА може перевірити походження простим HEAD без токена.
+    if (запит.method === "OPTIONS" || запит.method === "HEAD")
       return new Response(null, {status:204, headers:заголовки(п)});
-    if (запит.method !== "POST") return відмова(405, "лише POST або GET", п);
+    if (запит.method !== "POST") return відмова(405, "лише POST, GET, HEAD або OPTIONS", п);
 
     const токен = запит.headers.get("x-lyusterko-token") || "";
     const відомі = (env.TESTER_TOKENS || "").split(",").map(s=>s.trim()).filter(Boolean);
@@ -762,19 +779,33 @@ export default {
     const драбина = [тіло.model].concat(
       (пров.ім === "gemini" && !_картинкова ? (env.GEMINI_FALLBACK || "") : "").split(",")
         .map(s => s.trim()).filter(s => s && s !== тіло.model && s.startsWith(пров.префікс)));
+    // Розміщення вибирає власник для всього маршруту Claude. Відмова в доступі не перемикає шлях.
+    const привязка = пров.ім === "anthropic" && env.CLAUDE_US;
+    let збій_звязку;
     const стук = async (модель) => {
       const ctrl = new AbortController();
       const таймер = setTimeout(() => ctrl.abort(), стеля_с * 1000);
       try {
-        const відповідь = await fetch(пров.адреса(модель), {
+        const параметри = {
           method:"POST", headers:пров.шапка(ключ),
           body:JSON.stringify(пров.запит(Object.assign({}, тіло, {model: модель}))),
-          signal: ctrl.signal,
-        });
+          signal: ctrl.signal, redirect:пров.ім === "anthropic" ? "manual" : "follow",
+        };
+        const адреса = пров.адреса(модель);
+        const відповідь = привязка
+          ? await привязка.jurisdiction("us").getByName("messages").fetch(адреса, параметри)
+          : await fetch(адреса, параметри);
+        if (відповідь.status >= 300 && відповідь.status < 400) throw new Error("Переспрямування API");
         const тіло_байти = await відповідь.arrayBuffer();
         return new Response(тіло_байти, {status: відповідь.status,
           statusText: відповідь.statusText, headers: відповідь.headers});
       } catch (e) {
+        // Після обриву невідомо, чи провайдер прийняв платний запит. Показ не повторює 422.
+        if (привязка) {
+          збій_звязку = відмова(422, "Немає підтвердження відповіді Anthropic через ClaudeUS. "
+            + (ctrl.signal.aborted ? "Вичерпано час очікування." : "Перевір прив’язку ClaudeUS і стан мережі."), п);
+          return збій_звязку;
+        }
         // стеля часу або мережа — синтетична відповідь, щоб драбина йшла далі
         return new Response("міст: провайдер не відповів за " + стеля_с + " с (" + String(e).slice(0, 80) + ")",
                             {status: 504});
@@ -833,19 +864,27 @@ export default {
       }
     }
 
+    if (збій_звязку) {
+      збій_звязку.headers.set("x-attempts", спроби.join(" "));
+      збій_звязку.headers.set("x-runs-left", лишилось);
+      return збій_звязку;
+    }
     const вих = new Headers();
     for (const [і,з] of Object.entries(заголовки(п))) вих.set(і,з);
     відп.headers.forEach((з,і) => {
       if (/^(anthropic-ratelimit|retry-after)/i.test(і)) вих.set(і,з);
     });
     вих.set("content-type", "application/json");
+    // Лише код вузла відповіді API. Це не cf-ray браузера і не доказ міста виконання Durable Object.
+    const вузол = /-([A-Z]{3})$/.exec(відп.headers.get("cf-ray") || "");
+    if (вузол) вих.set("x-provider-colo", вузол[1]);
     вих.set("x-runs-left", лишилось);
     вих.set("x-provider", пров.ім);
     вих.set("x-thinking", думки_стан);
     вих.set("x-images-dropped", String(випало_фото));
     вих.set("x-model", модель_ок);
     /* ЯКИМ МАРШРУТОМ ПІШОВ ЗАПИТ — заголовком, щоб A/B між NB2 і 2.1 було видно на відповіді. */
-    вих.set("x-route", пров.ім === "openai" ? "images-edits" : пров.ім !== "gemini" ? "messages"
+    вих.set("x-route", привязка ? "messages-us" : пров.ім === "openai" ? "images-edits" : пров.ім !== "gemini" ? "messages"
                        : (через_interactions(модель_ок) ? "interactions" : "generateContent"));
     вих.set("x-attempts", спроби.join(" "));
     /* ASCII, як і решта значень (кирилиця в заголовку кидає TypeError ще до мережі):
@@ -854,6 +893,17 @@ export default {
                             : (пров.без_температури || температура_тіла(тіло) === null ? "n/a" : String(температура_тіла(тіло))));
 
     const сире = await відп.text();
+    if (пров.ім === "anthropic" && відп.status === 403) {
+      let дані;
+      try { дані = JSON.parse(сире); } catch { дані = null; }
+      const причина = дані?.error;
+      // У провайдера одна адреса й один дозвіл. Перенесення відхиленого запиту не дає нового дозволу.
+      const відхилено = {error:{type:причина?.type || "permission_error",
+        message:"Anthropic: " + (причина?.message || "доступ заборонено")}};
+      const номер = відп.headers.get("request-id") || дані?.request_id;
+      if (номер) відхилено.request_id = номер;
+      return new Response(JSON.stringify(відхилено), {status:403, headers:вих});
+    }
     if (відп.status === 504 || відп.status === 524)
       return відмова(504, "провайдер не відповів за " + Math.round((Date.now() - почато) / 1000)
                           + " с (стеля " + стеля_с + " с на спробу; спроби: " + спроби.join(", ") + "). "
@@ -882,8 +932,7 @@ export default {
     if (наш && typeof наш._вартість_usd === "number") вих.set("x-cost-usd", наш._вартість_usd.toFixed(4));
     вих.set("x-cached-tokens", String(((наш || {}).usage || {}).cache_read_input_tokens || 0));
     return new Response(JSON.stringify(наш), {status:200, headers:вих});
-  },
-};
+}
 
 
 /* ── ВКЛАДЕНА СТОРІНКА-ПРОБА (GET) ────────────────────────────────────────
@@ -891,4 +940,4 @@ export default {
    перевірити ще й CORS зі СПРАВЖНЬОГО походження Pages, чого запит із
    самого воркера не перевіряє: там походження своє. */
 
-const ПРОБА = `<!doctype html>\n<html lang="uk">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Проба мосту · Люстерко</title>\n<!--\n  НАВІЩО ЦЯ СТОРІНКА, А НЕ curl.\n  curl НЕ ПЕРЕВІРЯЄ CORS. Він шле запит і читає відповідь незалежно від того,\n  що сказав «Access-Control-Allow-Origin», — бо CORS накладає БРАУЗЕР, а не\n  сервер. Тобто зелений curl нічого не доводить про те, чи запрацює показ.\n  Ця сторінка ходить тим самим шляхом, що й показ: із того самого походження,\n  тим самим заголовком токена, тим самим тілом. Що спрацювало тут — спрацює там.\n\n  ДРУГЕ: вона на телефоні. curl на Android — це Termux і півгодини; ця\n  сторінка — посилання й одна кнопка.\n\n  ТРЕТЄ: вона окремо називає ТРИ різні поломки, які інакше зливаються в одне\n  «не працює»: міст не піднявся · міст живий, але не пускає · міст пускає,\n  а провайдер відмовляє (найчастіше — невірне ім'я моделі, 404).\n-->\n<style>\n  :root { color-scheme: light dark; }\n  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 18px;\n         max-width: 720px; }\n  h1 { font-size: 20px; margin: 0 0 4px; }\n  p.тьм { color: #6b6b6b; margin: 4px 0 16px; font-size: 14px; }\n  label { display: block; font-size: 13px; color: #6b6b6b; margin: 12px 0 3px; }\n  input { width: 100%; box-sizing: border-box; padding: 10px; font-size: 15px;\n          border: 1px solid #bbb; border-radius: 8px; font-family: ui-monospace, monospace; }\n  button { margin-top: 16px; padding: 12px 18px; font-size: 16px; border: 0;\n           border-radius: 8px; background: #1a1a1a; color: #fff; width: 100%; }\n  button:disabled { opacity: .5; }\n  pre { white-space: pre-wrap; word-break: break-word; background: #f4f4f4;\n        padding: 12px; border-radius: 8px; font-size: 13px; margin-top: 16px;\n        font-family: ui-monospace, monospace; }\n  @media (prefers-color-scheme: dark) { pre { background: #1e1e1e; } }\n  .добре { color: #0a7d32; } .зле { color: #b00020; }\n</style>\n</head>\n<body>\n<h1>Проба мосту</h1>\n<p class="тьм">Три невідомих одразу: чи піднявся міст, чи пускає він це\nпоходження й токен, чи існує така модель. Кожне називається окремо.</p>\n<p class="тьм">Найбільший запит, який приймає цей міст: __СТЕЛЯ_ВХОДУ_СИМВ__ знаків.</p>\n\n<label>Адреса мосту</label>\n<input id="адреса" placeholder="https://lyusterko-mist.ТВІЙ.workers.dev" autocapitalize="off" spellcheck="false">\n<label>Токен (латиницею — кирилиця в заголовку HTTP не проходить)</label>\n<input id="токен" placeholder="tok-a1" autocapitalize="off" spellcheck="false">\n<label>Ім'я моделі</label>\n<input id="модель" value="gemini-3.5-flash-lite" autocapitalize="off" spellcheck="false">\n\n<button id="пуск">Перевірити міст</button>\n<pre id="вивід">Заповніть поля або відкрийте цю сторінку з хешем:\n#міст=АДРЕСА&amp;т=ТОКЕН&amp;модель=ІМ'Я</pre>\n\n<script>\n"use strict";\nconst $ = і => document.getElementById(і);\nconst в = $("вивід");\n\n/* Ті самі ключі, що читає показ, — щоб заповнене тут працювало і там. */\n(function(){\n  try{\n    const h = new URLSearchParams((location.hash || "").replace(/^#/, ""));\n    $("адреса").value = h.get("міст")   || localStorage.getItem("міст:адреса") || "";\n    $("токен").value  = h.get("т")      || localStorage.getItem("міст:токен")  || "";\n    $("модель").value = h.get("модель") || localStorage.getItem("міст:модель") || "gemini-3.5-flash-lite";\n  }catch(_){}\n})();\n\nfunction рядок(о){ return Object.entries(о).map(([к,з])=>к+"="+з).join("\\n"); }\nfunction повідомлення(клас, заголовок, текст){\n  const мітка = document.createElement("span");\n  мітка.className = клас;\n  мітка.textContent = заголовок;\n  в.replaceChildren(мітка, document.createTextNode(текст));\n}\n\n$("пуск").onclick = async () => {\n  const адреса = $("адреса").value.trim();\n  const токен  = $("токен").value.trim();\n  const модель = $("модель").value.trim();\n  if (!адреса || !токен){ в.textContent = "Потрібні адреса й токен."; return; }\n  /* Не-ASCII тут падає ще до мережі — краще сказати це словами, ніж дати\n     людині дивитись на TypeError у консолі, якої на телефоні нема. */\n  if (/[^\\x00-\\x7F]/.test(токен)){\n    в.textContent = "✗ Токен має не-ASCII символ. Заголовки HTTP приймають лише "\n                  + "латиницю й цифри — кириличний токен не пройде навіть до мосту.";\n    return;\n  }\n  try{\n    localStorage.setItem("міст:адреса", адреса);\n    localStorage.setItem("міст:токен", токен);\n    localStorage.setItem("міст:модель", модель);\n  }catch(_){}\n\n  $("пуск").disabled = true;\n  в.textContent = "Стукаю…\\nпоходження: " + location.origin;\n  const почато = Date.now();\n  let відп;\n  try{\n    відп = await fetch(адреса, {\n      method: "POST",\n      headers: {"Content-Type":"application/json", "x-lyusterko-token": токен},\n      /* Найдешевший можливий запит: одне слово, стеля 16 токенів. Мета —\n         перевірити ШЛЯХ, а не якість моделі. Стеля 256, а не 16: Flash мислить\n         за замовчуванням, і думки рахуються ПРОТИ неї — на 16 весь бюджет\n         з'їдали думки, текст був порожній, а виглядало це як «модель мовчить». */\n      /* \`temperature: 0\` — ЩОБ ВИДНО БУЛО, ЧИ ВОНА ДОХОДИТЬ (рядок 158, 27.09.2026).\n         Маршрут \`gemini-\` будує тіло нанову й доти губив це поле мовчки; тепер\n         проба шле його тим самим шляхом, що й показ, а рядок «температура» нижче\n         каже, що міст поклав у запит до провайдера (заголовок \`x-temperature\`). */\n      body: JSON.stringify({model: модель, max_tokens: 256, temperature: 0,\n        messages: [{role:"user", content:[{type:"text",\n          text:"Відповідай одним словом українською: яка зараз пора року в Україні у вересні?"}]}]}),\n    });\n  }catch(e){\n    повідомлення("зле", "✗ Не достукався взагалі.", "\\n\\n" + String(e) + "\\n\\n"\n      + "Найчастіші причини, у порядку ймовірності:\\n"\n      + "· адреса з друкарською помилкою або воркер не задеплоєний\\n"\n      + "· у ДОЗВОЛЕНІ_ПОХОДЖЕННЯ немає «" + location.origin + "»\\n"\n      + "  (саме це походження треба вписати у worker.js і передеплоїти)\\n"\n      + "· браузер зарізав змішаний вміст: сторінка http, міст https");\n    $("пуск").disabled = false; return;\n  }\n\n  const заг = {};\n  відп.headers.forEach((з,і)=>{ заг[і] = з; });\n  const сире = await відп.text();\n  const час = ((Date.now()-почато)/1000).toFixed(1);\n\n  if (!відп.ok){\n    let підказка = "";\n    if (відп.status === 403) підказка = "Міст ЖИВИЙ, але не пускає це походження.\\n"\n      + "Впиши «" + location.origin + "» у ДОЗВОЛЕНІ_ПОХОДЖЕННЯ й передеплой.";\n    else if (відп.status === 401 && /ACCESS_TOKEN_TYPE_UNSUPPORTED|invalid authentication/i.test(сире))\n      підказка = "МІСТ ПРАЦЮЄ. Відмовив САМ GOOGLE: ключ формату AQ. його\\n"\n      + "Generative Language API не приймає для цього проєкту.\\n"\n      + "Це відома біда переходу AIza → AQ, і вона не в твоєму коді.\\n"\n      + "Що робити: натисни «Copy cURL quickstart» на сторінці ключа —\\n"\n      + "там Google сам пише, як зараз кликати. Якщо там інший заголовок\\n"\n      + "або інша адреса — покажи мені, і я поправлю міст за десять хвилин.";\n    else if (відп.status === 401 && /"м/.test(сире)) підказка = "Міст живий і пускає "\n      + "походження, але ТОКЕН невідомий.\\nПеревір секрет TESTER_TOKENS — через кому, без пробілів.";\n    else if (відп.status === 401) підказка = "401 прийшов від провайдера, не від мосту:\\n"\n      + "ключ не підійшов. Дивись тіло нижче — воно від Google.";\n    else if (відп.status === 400) підказка = "Міст живий, але не впізнав модель.\\n"\n      + "Ім'я має починатись на gemini-, claude- або gpt-image-.";\n    else if (відп.status === 404) підказка = "МОДЕЛІ З ТАКИМ ІМЕНЕМ НЕМА.\\n"\n      + "Це найчастіша поломка: каталог Google рухається, і ім'я треба звірити\\n"\n      + "в AI Studio. Пробуй інші, міняючи лише поле «модель».";\n    else if (відп.status === 429) підказка = "Квота вичерпана або запити занадто часті.\\n"\n      + "На дармовому тарифі Gemini це 10–15 запитів на хвилину.";\n    else if (відп.status === 503) підказка =\n      "МОДЕЛЬ ПЕРЕВАНТАЖЕНА (сплеск попиту в Google, тимчасово). Міст уже спробував\\n"\n      + "двічі. Що робити: повторити за хвилину, або задати на воркері\\n"\n      + "GEMINI_FALLBACK=gemini-3.5-flash-lite — тоді міст сам перейде на неї,\\n"\n      + "а яка модель відповіла, покаже рядок «відповіла».";\n    else if (відп.status === 504 || відп.status === 524) підказка =\n      "МІСТ ПРАЦЮЄ — МОВЧИТЬ МОДЕЛЬ. Спроби й секунди — у тілі нижче.\\n"\n      + "Це латентність провайдера, не міст. Що робити: інше ім'я моделі в полі\\n"\n      + "«модель» (напр. gemini-2.5-flash-lite), змінна GEMINI_THINKING=off,\\n"\n      + "і GEMINI_FALLBACK=gemini-2.5-flash-lite,gemini-2.5-flash на воркері —\\n"\n      + "тоді міст сам перейде на наступну, коли основна мовчить.";\n    else if (відп.status === 500 && /секрета/.test(сире)) підказка =\n      "Міст живий, але секрета з ключем на ньому нема.\\n"\n      + "Додай GEMINI_API_KEY (або ANTHROPIC_API_KEY) у Variables and Secrets.";\n    повідомлення("зле", "✗ HTTP " + відп.status, "  ·  " + час + " с\\n\\n"\n      + (підказка ? підказка + "\\n\\n" : "")\n      + "тіло відповіді:\\n" + сире.slice(0, 900) + "\\n\\nзаголовки:\\n" + рядок(заг));\n    $("пуск").disabled = false; return;\n  }\n\n  let д; try{ д = JSON.parse(сире); }catch{ д = null; }\n  const текст = д && (д.content||[]).map(б=>б.text||"").join(" ").trim();\n  const u = (д && д.usage) || {};\n  повідомлення("добре", "✓ Міст працює.", "  ·  " + час + " с\\n\\n"\n    + "провайдер   : " + (заг["x-provider"] || "?") + "\\n"\n    + "відповіла   : " + (заг["x-model"] || "?") + (заг["x-attempts"] ? "  (спроби: " + заг["x-attempts"] + ")" : "") + "\\n"\n    + "модель      : " + модель + "\\n"\n    + "відповідь   : " + (текст || "(порожньо)") + "\\n"\n    + "токени      : вхід " + (u.input_tokens ?? "?") + " · вихід " + (u.output_tokens ?? "?")\n    + (u.thinking_tokens ? " (з них думок " + u.thinking_tokens + ")" : "") + "\\n"\n    + "мислення    : " + ({"thinkingLevel":"обмежене (рівень)",\n                          "thinkingBudget":"обмежене (бюджет)",\n                          "as-is":"як у моделі за замовчуванням",\n                          "dropped-after-400":"⚠ модель не приймає це поле — знято"}\n                         [заг["x-thinking"]] || заг["x-thinking"] || "?") + "\\n"\n    + "температура : " + (заг["x-temperature"] === "dropped"\n                          ? "⚠ модель не приймає це поле — міст зняв його й повторив запит"\n                          : !заг["x-temperature"] || заг["x-temperature"] === "n/a"\n                          ? "⚠ у запит не пішла — провайдер узяв свою"\n                          : заг["x-temperature"] + " — пішла в запит до провайдера") + "\\n"\n    + "stop_reason : " + (д && д.stop_reason) + "\\n"\n    + "прогонів    : " + (заг["x-runs-left"] || "n/a") + "\\n\\n"\n    + "Тепер це саме ім'я моделі можна ставити в МОДЕЛЬ_П у показі,\\n"\n    + "а показ відкривати з #міст=" + адреса + "&т=" + токен);\n  $("пуск").disabled = false;\n};\n</script>\n</body>\n</html>\n`;
+const ПРОБА = `<!doctype html>\n<html lang="uk">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Проба мосту · Люстерко</title>\n<!--\n  НАВІЩО ЦЯ СТОРІНКА, А НЕ curl.\n  curl НЕ ПЕРЕВІРЯЄ CORS. Він шле запит і читає відповідь незалежно від того,\n  що сказав «Access-Control-Allow-Origin», — бо CORS накладає БРАУЗЕР, а не\n  сервер. Тобто зелений curl нічого не доводить про те, чи запрацює показ.\n  Ця сторінка ходить тим самим шляхом, що й показ: із того самого походження,\n  тим самим заголовком токена, тим самим тілом. Що спрацювало тут — спрацює там.\n\n  ДРУГЕ: вона на телефоні. curl на Android — це Termux і півгодини; ця\n  сторінка — посилання й одна кнопка.\n\n  ТРЕТЄ: вона окремо називає ТРИ різні поломки, які інакше зливаються в одне\n  «не працює»: міст не піднявся · міст живий, але не пускає · міст пускає,\n  а провайдер відмовляє (найчастіше — невірне ім'я моделі, 404).\n-->\n<style>\n  :root { color-scheme: light dark; }\n  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 18px;\n         max-width: 720px; }\n  h1 { font-size: 20px; margin: 0 0 4px; }\n  p.тьм { color: #6b6b6b; margin: 4px 0 16px; font-size: 14px; }\n  label { display: block; font-size: 13px; color: #6b6b6b; margin: 12px 0 3px; }\n  input { width: 100%; box-sizing: border-box; padding: 10px; font-size: 15px;\n          border: 1px solid #bbb; border-radius: 8px; font-family: ui-monospace, monospace; }\n  button { margin-top: 16px; padding: 12px 18px; font-size: 16px; border: 0;\n           border-radius: 8px; background: #1a1a1a; color: #fff; width: 100%; }\n  button:disabled { opacity: .5; }\n  pre { white-space: pre-wrap; word-break: break-word; background: #f4f4f4;\n        padding: 12px; border-radius: 8px; font-size: 13px; margin-top: 16px;\n        font-family: ui-monospace, monospace; }\n  @media (prefers-color-scheme: dark) { pre { background: #1e1e1e; } }\n  .добре { color: #0a7d32; } .зле { color: #b00020; }\n</style>\n</head>\n<body>\n<h1>Проба мосту</h1>\n<p class="тьм">Перевір, чи приймає міст запити з цієї сторінки і чи відповідає модель.\n<!--ШЛЯХ_CLAUDE--></p>\n<p class="тьм">Найбільший запит, який приймає цей міст: __СТЕЛЯ_ВХОДУ_СИМВ__ знаків.</p>\n\n<label>Адреса мосту</label>\n<input id="адреса" placeholder="https://lyusterko-mist.ТВІЙ.workers.dev" autocapitalize="off" spellcheck="false">\n<label>Токен (латиницею — кирилиця в заголовку HTTP не проходить)</label>\n<input id="токен" type="password" autocomplete="off" placeholder="tok-a1" autocapitalize="off" spellcheck="false">\n<label>Ім'я моделі</label>\n<input id="модель" value="gemini-3.5-flash-lite" autocapitalize="off" spellcheck="false">\n\n<button id="пуск">Перевірити міст</button>\n<pre id="вивід" aria-live="polite">Перевірка звернеться до вибраної моделі й витратить один прогін.</pre>\n\n<script>\n"use strict";\nconst $ = і => document.getElementById(і);\nconst в = $("вивід");\n\n/* Ті самі ключі, що читає показ, — щоб заповнене тут працювало і там. */\n(function(){\n  try{\n    const h = new URLSearchParams((location.hash || "").replace(/^#/, ""));\n    $("адреса").value = h.get("міст")   || localStorage.getItem("міст:адреса")\n      || (location.hostname.endsWith(".workers.dev") ? location.origin : "");\n    $("токен").value  = h.get("т")      || localStorage.getItem("міст:токен")  || "";\n    $("модель").value = h.get("модель") || localStorage.getItem("міст:модель") || "gemini-3.5-flash-lite";\n  }catch(_){}\n})();\n\n/** Показує місто за кодом вузла. Незнайомий код лишається видимим. */\nfunction місто(код) {\n  const міста = {VIE:"Відень", CMH:"Колумбус", IAD:"Ашберн", EWR:"Ньюарк", JFK:"Нью-Йорк",\n    ORD:"Чикаго", SJC:"Сан-Хосе", SFO:"Сан-Франциско", SEA:"Сіетл", DFW:"Даллас", ATL:"Атланта",\n    LAX:"Лос-Анджелес", MIA:"Маямі", WAW:"Варшава", FRA:"Франкфурт", KBP:"Київ", PRG:"Прага",\n    BUD:"Будапешт", OTP:"Бухарест", LHR:"Лондон", AMS:"Амстердам", CDG:"Париж"};\n  return міста[код] ? міста[код] + " (" + код + ")" : код;\n}\n\n/** Вхід у мережу Cloudflare, виконання Worker і вузол API можуть бути в трьох різних містах. */\nfunction маршрут(заг) {\n  const вхід = заг["x-bridge-colo"] || /-([A-Z]{3})$/.exec(заг["cf-ray"])?.[1];\n  const виконання = /^(?:remote|local)-([A-Z]{3})$/.exec(заг["cf-placement"])?.[1];\n  const рядки = [];\n  if (вхід) рядки.push("Вхід у Cloudflare · " + місто(вхід));\n  if (виконання) рядки.push("Виконання моста · " + місто(виконання));\n  if (заг["x-route"] === "messages-us") рядки.push("Виклик Claude · США (ClaudeUS)");\n  if (заг["x-provider-colo"]) рядки.push("Вузол API · " + місто(заг["x-provider-colo"]));\n  return рядки.length ? рядки.join("\\n") + "\\n\\n" : "";\n}\n\nfunction повідомлення(клас, заголовок, текст){\n  const мітка = document.createElement("span");\n  мітка.className = клас;\n  мітка.textContent = заголовок;\n  в.replaceChildren(мітка, document.createTextNode(текст));\n}\n\n$("пуск").onclick = async () => {\n  const адреса = $("адреса").value.trim();\n  const токен  = $("токен").value.trim();\n  const модель = $("модель").value.trim();\n  if (!адреса || !токен){ в.textContent = "Потрібні адреса й токен."; return; }\n  /* Не-ASCII тут падає ще до мережі — краще сказати це словами, ніж дати\n     людині дивитись на TypeError у консолі, якої на телефоні нема. */\n  if (/[^\\x00-\\x7F]/.test(токен)){\n    в.textContent = "✗ Токен має не-ASCII символ. Заголовки HTTP приймають лише "\n                  + "латиницю й цифри — кириличний токен не пройде навіть до мосту.";\n    return;\n  }\n  try{\n    localStorage.setItem("міст:адреса", адреса);\n    localStorage.setItem("міст:токен", токен);\n    localStorage.setItem("міст:модель", модель);\n  }catch(_){}\n\n  $("пуск").disabled = true;\n  в.textContent = "Стукаю…\\nпоходження: " + location.origin;\n  const почато = Date.now();\n  let відп;\n  try{\n    відп = await fetch(адреса, {\n      method: "POST", redirect: "error",\n      headers: {"Content-Type":"application/json", "x-lyusterko-token": токен},\n      /* Найдешевший можливий запит: одне слово, стеля 16 токенів. Мета —\n         перевірити ШЛЯХ, а не якість моделі. Стеля 256, а не 16: Flash мислить\n         за замовчуванням, і думки рахуються ПРОТИ неї — на 16 весь бюджет\n         з'їдали думки, текст був порожній, а виглядало це як «модель мовчить». */\n      /* \`temperature: 0\` — ЩОБ ВИДНО БУЛО, ЧИ ВОНА ДОХОДИТЬ (рядок 158, 27.09.2026).\n         Маршрут \`gemini-\` будує тіло нанову й доти губив це поле мовчки; тепер\n         проба шле його тим самим шляхом, що й показ, а рядок «температура» нижче\n         каже, що міст поклав у запит до провайдера (заголовок \`x-temperature\`). */\n      body: JSON.stringify({model: модель, max_tokens: 256, temperature: 0,\n        messages: [{role:"user", content:[{type:"text",\n          text:"Відповідай одним словом українською: яка зараз пора року в Україні у вересні?"}]}]}),\n    });\n  }catch{\n    // Невдалий OPTIONS браузер приховує. HEAD перевіряє тільки походження, без коду та виклику моделі.\n    let перевірка;\n    try {\n      if (new URL(адреса).origin !== location.origin)\n        перевірка = await fetch(адреса, {method:"HEAD", redirect:"error", credentials:"omit"});\n    } catch { перевірка = null; }\n    if (перевірка?.status !== 403 || перевірка.headers.get("x-bridge-error") !== "origin") {\n      повідомлення("зле", "✗ Немає відповіді моста.", "\\n\\nПеревір адресу, доступ до мережі й стан моста.");\n      $("пуск").disabled = false; return;\n    }\n    відп = перевірка;\n  }\n\n  const заг = Object.fromEntries(відп.headers);\n  const сире = await відп.text();\n  const час = ((Date.now()-почато)/1000).toFixed(1);\n  let д; try{ д = JSON.parse(сире); }catch{ д = null; }\n\n  if (!відп.ok){\n    let підказка = "";\n    const провайдер = заг["x-provider"];\n    const назва = {anthropic:"Anthropic (Claude)", gemini:"Google (Gemini)", openai:"OpenAI"}[провайдер] || провайдер;\n    const від_моста = !провайдер && д?.error?.type === "міст";\n    if (відп.status === 403) {\n      if (назва) підказка = "Запит відхилив " + назва + ".\\nПеревір доступ до моделі й умови провайдера.";\n      else if (заг["x-bridge-error"] === "origin" || (від_моста && /^походження не в списку/.test(д.error.message)))\n        підказка = "Міст не пускає цю сторінку. Якщо довіряєш їй, впиши «" + location.origin + "» у ALLOWED_ORIGINS.";\n      else підказка = "У доступі відмовлено. Причину дивись у відповіді.";\n    }\n    else if (відп.status === 401 && від_моста) підказка = "Міст живий і пускає "\n      + "походження, але ТОКЕН невідомий.\\nПеревір секрет TESTER_TOKENS — через кому, без пробілів.";\n    else if (відп.status === 401 && назва) підказка = "Провайдер " + назва + " не прийняв ключ.";\n    else if (відп.status === 400) підказка = "Міст живий, але не впізнав модель.\\n"\n      + "Ім'я має починатись на gemini-, claude- або gpt-image-.";\n    else if (відп.status === 404) підказка = "МОДЕЛІ З ТАКИМ ІМЕНЕМ НЕМА.\\n"\n      + "Це найчастіша поломка: каталог Google рухається, і ім'я треба звірити\\n"\n      + "в AI Studio. Пробуй інші, міняючи лише поле «модель».";\n    else if (відп.status === 429) підказка = "Квота вичерпана або запити занадто часті.\\n"\n      + "На дармовому тарифі Gemini це 10–15 запитів на хвилину.";\n    else if (відп.status === 503) підказка =\n      "МОДЕЛЬ ПЕРЕВАНТАЖЕНА (сплеск попиту в Google, тимчасово). Міст уже спробував\\n"\n      + "двічі. Що робити: повторити за хвилину, або задати на воркері\\n"\n      + "GEMINI_FALLBACK=gemini-3.5-flash-lite — тоді міст сам перейде на неї,\\n"\n      + "а яка модель відповіла, покаже рядок «відповіла».";\n    else if (відп.status === 504 || відп.status === 524) підказка =\n      "МІСТ ПРАЦЮЄ — МОВЧИТЬ МОДЕЛЬ. Спроби й секунди — у тілі нижче.\\n"\n      + "Це латентність провайдера, не міст. Що робити: інше ім'я моделі в полі\\n"\n      + "«модель» (напр. gemini-2.5-flash-lite), змінна GEMINI_THINKING=off,\\n"\n      + "і GEMINI_FALLBACK=gemini-2.5-flash-lite,gemini-2.5-flash на воркері —\\n"\n      + "тоді міст сам перейде на наступну, коли основна мовчить.";\n    else if (відп.status === 500 && /секрета/.test(сире)) підказка =\n      "Міст живий, але секрета з ключем на ньому нема.\\n"\n      + "Додай GEMINI_API_KEY (або ANTHROPIC_API_KEY) у Variables and Secrets.";\n    повідомлення("зле", "✗ HTTP " + відп.status, "  ·  " + час + " с\\n\\n"\n      + (підказка ? підказка + "\\n\\n" : "") + маршрут(заг)\n      + (заг["x-attempts"] ? "Спроби · " + заг["x-attempts"] + "\\n\\n" : "")\n      + сире.slice(0, 900));\n    $("пуск").disabled = false; return;\n  }\n\n  const текст = д && (д.content||[]).map(б=>б.text||"").join(" ").trim();\n  const u = (д && д.usage) || {};\n  повідомлення("добре", "✓ Міст працює.", "  ·  " + час + " с\\n\\n"\n    + маршрут(заг) + "провайдер   : " + (заг["x-provider"] || "?") + "\\n"\n    + "відповіла   : " + (заг["x-model"] || "?") + (заг["x-attempts"] ? "  (спроби: " + заг["x-attempts"] + ")" : "") + "\\n"\n    + "модель      : " + модель + "\\n"\n    + "відповідь   : " + (текст || "(порожньо)") + "\\n"\n    + "токени      : вхід " + (u.input_tokens ?? "?") + " · вихід " + (u.output_tokens ?? "?")\n    + (u.thinking_tokens ? " (з них думок " + u.thinking_tokens + ")" : "") + "\\n"\n    + "мислення    : " + ({"thinkingLevel":"обмежене (рівень)",\n                          "thinkingBudget":"обмежене (бюджет)",\n                          "as-is":"як у моделі за замовчуванням",\n                          "dropped-after-400":"⚠ модель не приймає це поле — знято"}\n                         [заг["x-thinking"]] || заг["x-thinking"] || "?") + "\\n"\n    + "температура : " + (заг["x-temperature"] === "dropped"\n                          ? "⚠ модель не приймає це поле — міст зняв його й повторив запит"\n                          : !заг["x-temperature"] || заг["x-temperature"] === "n/a"\n                          ? "⚠ у запит не пішла — провайдер узяв свою"\n                          : заг["x-temperature"] + " — пішла в запит до провайдера") + "\\n"\n    + "stop_reason : " + (д?.stop_reason || "?") + "\\n"\n    + "прогонів    : " + (заг["x-runs-left"] || "n/a"));\n  $("пуск").disabled = false;\n};\n</script>\n</body>\n</html>\n`;
