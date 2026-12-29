@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Blouse: loose straight cut with a soft shallow V-neck and easy three-quarter sleeves, worn untucked, upper-hip length, ivory (#F4EFE2), matte breathable viscose\\nTrousers: wide straight leg with a roomy hip and a wide, soft, flat elastic waistband, full length, black (#161616), fluid viscose-blend crepe\\nCoat (for the trip only): relaxed straight cut with roomy sleeves, below the knee, deep navy (#1F2A44), wool blend with a warm lining\\nShoes (for the stage): closed-toe pumps with a rounded roomy toe, cushioned insole and low block heel, black (#161616), soft leather\\nBoots (for the way there and back): flat ankle boots with a roomy toe and non-slip sole, black (#161616), leather with a warm lining\\nSocks: thin knee-highs with a wide, soft, non-squeezing top, black (#161616), cotton blend\\nScarf (for outdoors): long and loosely draped, dusty blue (#7F93AD), soft wool\\nEarrings: small round studs, soft pearl white (#EDE8DF), pearl or pearl-like beads\\n\\nThe ivory blouse and black trousers give you the light top and dark bottom you need, in a neat, smart look that suits a choir on stage. Nothing grips your waist, belly or hips, and the open neckline and light fabric let you breathe and sing freely in a warm hall. The low block heel and cushioned insole keep you steady and comfortable while standing. The coat, scarf and warm boots cover the frosty walk to and from the car, and you can leave them in the cloakroom and change into your pumps before going on.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"блузка кольору слонової кістки\\\",\\\"details\\\":\\\"вільний прямий крій, м'який неглибокий V-виріз, зручні рукави три чверті, довжина до верхньої частини стегон, носиться навипуск, матова дихаюча віскоза\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#f4efe2\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"чорні широкі брюки\\\",\\\"details\\\":\\\"широка пряма штанина, вільні в стегнах, широкий м'який плаский еластичний пояс, повна довжина, струменистий креп із вмістом віскози\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#161616\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-синє пальто\\\",\\\"details\\\":\\\"вільний прямий крій, просторі рукави, довжина нижче коліна, вовняна суміш із теплою підкладкою\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#1f2a44\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"чорні туфлі на низькому каблуці\\\",\\\"details\\\":\\\"закритий носок, заокруглений вільний мис, амортизуюча устілка, низький стійкий каблук, м'яка шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#161616\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"чорні теплі черевики\\\",\\\"details\\\":\\\"плоскі черевики до щиколотки, вільний носок, неслизька підошва, шкіра з теплою підкладкою\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#161616\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"чорні тонкі гольфи\\\",\\\"details\\\":\\\"тонкі гольфи до коліна з широким м'яким верхом, що не тисне, бавовняна суміш\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#161616\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"приглушено-блакитний шарф\\\",\\\"details\\\":\\\"довгий, вільно задрапірований, м'яка вовна\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#7f93ad\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"перлинно-білі сережки-пусети\\\",\\\"details\\\":\\\"маленькі круглі пусети, перли або намистини, схожі на перли\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#ede8df\\\",\\\"worn\\\":\\\"true\\\"}]}\"}],\"usage\":{\"input_tokens\":2349,\"output_tokens\":729},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.494
+ }
+}

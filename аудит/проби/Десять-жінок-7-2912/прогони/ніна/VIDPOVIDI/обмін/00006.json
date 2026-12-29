@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"Tomorrow she has an outing. She is going to the polyclinic and then to the market. It is a fierce winter outside. She wants to be warm. She does not want to look bundled up in many layers like a cabbage. She wears clothing size 52. Her shoe size is 38. It is minus twenty degrees outside. It is windy. She will be walking on foot for about an hour. She cannot wear heels.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": {\"value\": [{\"warms\": [\"well\", \"strongly\"]}], \"source\": \"her_words\"}, \"refusals\": {\"value\": {\"речі\": [{\"place\": [\"shoes\"], \"shoe.heel\": [\"wedge\", \"block\", \"tapered\", \"stiletto\"]}]}, \"source\": \"her_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"everyday\", \"source\": \"derived\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"tomorrow\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"deep_frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"her_words\"}, \"walk_min\": {\"value\": 60, \"source\": \"her_words\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"below -8 C\", \"stages\": [{\"place\": \"hospital_visit\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"everyday\", \"stage\": 0, \"formality_range\": \"everyday\"}, {\"place\": \"walk\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"everyday\", \"stage\": 1, \"formality_range\": \"everyday\"}], \"place\": \"walk\", \"unknown\": [\"role\", \"month\", \"wind_band\", \"precipitation\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#caa38d\", \"hair_hex\": \"#b6b6b6\", \"eyes_hex\": \"#9093bd\", \"height_cm\": 160, \"girths_cm\": {\"shoulders\": 104, \"bust\": 108, \"waist\": 94, \"hips\": 114}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Thermal top: close but not tight, crew neck, long sleeves, hip length, soft white (#EDEBE6), merino wool.\\nSweater: straight relaxed cut, soft stand-up collar, upper-hip length, dusty blue (#6F7FA8), dense wool and cashmere blend.\\nTrousers: straight leg, comfortable high waist with an elastic back, ankle length, dark navy (#232C45), windproof softshell with fleece lining.\\nCoat: gently A-line down coat, two-way zip, deep hood, high collar, inner storm cuffs, mid-calf length, deep plum (#5A2E4F), windproof water-repellent shell with down fill.\\nBoots: winter boots with a completely flat, grippy sole, rounded roomy toe, side zip, mid-calf height, black (#1C1C1E), waterproof leather with sheepskin lining.\\nSocks: smooth warm socks, mid-calf length, charcoal (#3A3D42), merino wool.\\nHat: close-fitting beanie with a turn-up that covers the ears, dusty blue (#6F7FA8), wool with fleece lining.\\nScarf: medium-width long scarf, wrapped once and tucked into the collar, soft white (#EDEBE6), cashmere and wool.\\nMittens: roomy mittens with long cuffs, navy (#232C45), windproof shell with insulated lining.\\nBag: medium crossbody with a wide strap long enough to go over the coat, black (#1C1C1E), grained leather, leaving your hands free at the market.\\n\\nWhy this works: the long down coat, high collar and hood block the wind, so you stay very warm with only a thermal top and sweater underneath. At the polyclinic you can take off the coat, hat and scarf and still look neat and put together. The clean A-line shape and dark trousers keep the outfit streamlined rather than bundled, while plum, dusty blue and soft white flatter your silver hair and blue eyes. The flat, grippy boots make the hour of walking comfortable and steadier on frozen ground.\"}],\"usage\":{\"input_tokens\":2506,\"output_tokens\":1022},\"stop_reason\":\"end_turn\"}",
+  "секунд": 9.405
+ }
+}
