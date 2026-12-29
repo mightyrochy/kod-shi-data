@@ -267,7 +267,7 @@
     // change() перевіряє редакцію, на якій розв’язали цей вибір.
     return value.startsWith('piece:')?position(d,value).piece:{...p};
   }
-  function tile(p,value=p.id,closet=null){return '<button type="button" class="rack-tile" data-ux="rack-item" data-value="'+e(value)+'">'+photo(p)+'<small>'+e(p.shop||kindWord(p)||'Своя річ')+'</small><b>'+e(p.name)+'</b>'+recordLine(p,closet,closet?herWordLine(p)||'У гардеробі':cash(p))+(!closet&&catalogId(p)&&p.без_каталогу!==true?написНемаЗаразП(p)+написРозміруНемаП(p.розмір_нема):'')+'</button>';}
+  function tile(p,value=p.id,closet=null){return '<button type="button" class="rack-tile" data-ux="rack-item" data-value="'+e(value)+'">'+photo(p)+'<small>'+e(p.shop||kindWord(p)||'Своя річ')+'</small><b>'+e(p.name)+'</b>'+recordLine(p,closet,closet?herWordLine(p)||'У гардеробі':cash(p))+(!closet&&catalogId(p)?написиКрамниціП(p).розмітка+написРозміруНемаП(p.розмір_нема):'')+'</button>';}
   // Однакові назви в різних крамницях можливі. Зберігаємо порядок і номери відповіді.
   let shownSearch,foundRest=[];
   const lastSearch=()=>ЧАТ_П.findLast(r=>r.інструмент?.tool==='find_item')?.інструмент;
@@ -408,7 +408,7 @@
     const own=owned(d,p),word=herWordLine(closetItem(d,p)||{});
     const buttons=itemActions(p,d).map(([key,label,value=id],i)=>b(key,label,'',value,i?'studio-text':'studio-primary'));
     R.dialog(p.name,'<div class="rack-detail">'+photo(p)+'<div><b>'+e(own?'Своя річ':cash(p))+'</b><small>'+e(p.shop||kindWord(p))+'</small>'+(own?recordLine(p,d,''):'')+(word?'<p>'+e(word)+'</p>':'')+(hueOf(closetItem(d,p)||p)?'<p>'+e(hueOf(closetItem(d,p)||p))+'</p>':'')+(p.material?'<p>'+e(p.material)+'</p>':'')+(p.url&&p.без_каталогу!==true?'<a class="studio-link" target="_blank" rel="noopener noreferrer" href="'+e(p.url)+'">До крамниці</a>':'')+'</div></div>'+toolsLine(buttons));
-    if(!own&&catalogId(p))R.pair.stockNote(p.id,'.studio-link',x=>sameThing(p,x));
+    if(!own&&catalogId(p))R.pair.catalogNotes(p.id,'.studio-link',x=>sameThing(p,x));
   }
   const attachedOwn=p=>({id:p.id,name:p.name,slot:p.slot,hue:p.hue,...MirrorOwnRecord.row(p),...herWord(p)});
   async function attachedPhoto(p){

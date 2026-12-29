@@ -283,7 +283,17 @@ window.createMirrorPair = function(R) {
     // Плитка, якої вона торкнулась, сама каже, що робота йде, а потім — чим скінчилась.
     const work=p=>testing?null:станРечіЗаміниП(i,p.id);
     const price=p=>!її(p)&&typeof p.ціна==='number'?money(p.ціна):'';
-    const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'"'+(work(p)?.іде?' data-іде':'')+' aria-label="'+e((p.назва||'Річ')+(її(p)?', твоя річ':price(p)&&', '+price(p))+(купівельна(p)&&немаЗаразП(річОбразуП(p))?', '+НЕМА_ЗАРАЗ_П:'')+(p.розмір_нема?', '+e(словоПроРозмірП(p.розмір_нема)):'')+(work(p)?', '+work(p).слова:''))+'">'+(безФото(p)?'':'<div>'+pieceImage(j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span>'+(її(p)?'<small>твоя річ</small>':price(p)?'<small>'+e(price(p))+'</small>':'')+(купівельна(p)?написНемаЗаразП(річОбразуП(p)):'')+написРозміруНемаП(p.розмір_нема)+(work(p)?'<small class="pair-work" role="status">'+e(work(p).слова)+'</small>':'')+(безФото(p)?деталіРечі(p,'span','підказка'):'')+'</button>');
+    const tiles=pieces.map((p,j)=>{
+      const мітки=купівельна(p)?написиКрамниціП(річОбразуП(p)):міткиКрамниціП(null);
+      const стан=work(p),ціна=її(p)?'твоя річ':price(p);
+      const підпис=[p.назва||'Річ',ціна,...мітки.слова,p.розмір_нема&&словоПроРозмірП(p.розмір_нема),стан?.слова]
+        .filter(Boolean).join(', ');
+      return '<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'"'+(стан?.іде?' data-іде':'')+
+        ' aria-label="'+e(підпис)+'">'+(безФото(p)?'':'<div>'+pieceImage(j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span>'+
+        (ціна?'<small>'+e(ціна)+'</small>':'')+мітки.розмітка+написРозміруНемаП(p.розмір_нема)+
+        (стан?'<small class="pair-work" role="status">'+e(стан.слова)+'</small>':'')+
+        (безФото(p)?деталіРечі(p,'span','підказка'):'')+'</button>';
+    });
     // Знята річ лишає своє місце: дотик її повертає.
     const off=testing?[]:знятоЗОбразуП(c);
     off.forEach(({річ:p,місце},j)=>tiles.splice(місце,0,'<button type="button" class="pair-off" data-ux="pair-undo" data-value="'+i+'" aria-label="Повернути · '+e(p.назва||'Річ')+'">'+(безФото(p)?'':'<div>'+pieceImage(pieces.length+j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span><small class="pair-work">знято · повернути</small></button>'));
@@ -353,14 +363,16 @@ window.createMirrorPair = function(R) {
   /* Подробиці відкриті, а каталог відповідає згодом: рядок лягає лише в той самий вміст вікна (закрила й відкрила іншу —
      старий вузол уже не в документі). Каталог читається щоразу під час відкриття; нічого не пишеться. `same` — чи
      рядок каталогу досі той самий товар, що на екрані; `before` — вузол вікна, над яким стає рядок (нема — у кінець). */
-  function stockNote(id,before='.pair-inline',same=()=>true){
+  function catalogNotes(id,before='.pair-inline',same=()=>true){
     const detail=node('mirror-sheet-content').firstElementChild;
     MirrorIndex.get(id).then(x=>{
-      показатиНемаЗаразП();
+      показатиНаписиКрамниціП();
       // Без `id===` індекс віддав би за базовим ідом чужий варіант тієї самої пропозиції.
-      if(!detail.isConnected||x?.id!==id||x.available!==false||!same(x))return;
-      const line=document.createElement('div'),text=document.createElement('small'),place=detail.querySelector(before);
-      text.className='нема-зараз';text.textContent=НЕМА_ЗАРАЗ_П;line.append(text);
+      if(!detail.isConnected||x?.id!==id||!same(x))return;
+      const {розмітка}=міткиКрамниціП(x);
+      if(!розмітка)return;
+      const line=document.createElement('div'),place=detail.querySelector(before);
+      line.innerHTML=розмітка;
       if(place)place.before(line);else detail.append(line);
     }).catch(err=>збійЖінціП(null,'piece_stock_unknown',err));
   }
@@ -479,7 +491,7 @@ window.createMirrorPair = function(R) {
     'pair-worn':async key=>{if(window.Rack)await Rack.toggleNativeWorn(key);R.refresh();},
     'pair-reload-image':value=>{const c=П?.картки?.[Number(value)];if(c){decodedImages.delete(c);R.refresh();}},
     'pair-fit':value=>{const i=Number(value),card=П?.картки?.[i];if(card)void приміряти(i);},
-    'pair-piece':value=>{const [i,j]=value.split('|').map(Number),host=node('mirror-look-sides'),p=host._pieces?.[j],html=host._itemDetails?.[j];if(П?.картки?.[i]!==host._card||!p||!html)return;R.dialog(p.назва||'Річ','<div class="pair-piece-detail">'+html+'</div>');bindPiecePhotos(node('mirror-sheet-content'),host._pieces);if(купівельна(p))stockNote(p.id,undefined,x=>таСамаРічКаталогуП(річОбразуП(p),x));},
+    'pair-piece':value=>{const [i,j]=value.split('|').map(Number),host=node('mirror-look-sides'),p=host._pieces?.[j],html=host._itemDetails?.[j];if(П?.картки?.[i]!==host._card||!p||!html)return;R.dialog(p.назва||'Річ','<div class="pair-piece-detail">'+html+'</div>');bindPiecePhotos(node('mirror-sheet-content'),host._pieces);if(купівельна(p))catalogNotes(p.id,undefined,x=>таСамаРічКаталогуП(річОбразуП(p),x));},
     'pair-native-replace':value=>changePiece(value),
     // Картка тримає кадр не вищим за екран; тут він — на весь екран, дотик по ньому закриває.
     'pair-full':pos=>{const url=photoURL(кадрПоказуП(П?.картки?.[Number(pos)]||{}));if(url)R.dialog('Примірка','<button type="button" class="pair-full" data-ux="close-sheet" aria-label="Закрити">'+image(url,'Приміряний образ')+'</button>');},
@@ -655,5 +667,5 @@ window.createMirrorPair = function(R) {
   }
   const dailyShelf=()=>{testingShelf=false;R.route('бібліотека');};
   document.addEventListener('click',event=>{if(event.target.closest('.біб-образ'))openingBlind=testingShelf;},true);
-  return {render,screens,controls,advance,dailyShelf,blindShelf:()=>testingShelf,afterOccasion,stage,enter,handlers,person,relation,bodyPhoto,occasionLabel,swatches,tools,stockNote};
+  return {render,screens,controls,advance,dailyShelf,blindShelf:()=>testingShelf,afterOccasion,stage,enter,handlers,person,relation,bodyPhoto,occasionLabel,swatches,tools,catalogNotes};
 };

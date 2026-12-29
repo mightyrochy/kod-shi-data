@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Midi dress, softly draped wrap-effect bodice with long fitted sleeves and a gently flared skirt, mid-calf length, deep teal (#12605F), heavyweight matte jersey\\nCoat, clean single-breasted cut with a neat stand collar and detachable hood, below the knee to cover the dress, warm camel (#B8895A), water-repellent wool blend with a warm lining\\nTights, smooth and opaque, full length, black (#161616), warm microfibre\\nAnkle boots, sleek almond toe with a low block heel and grippy sole, ankle height, black (#161616), waterproof leather\\nScarf, long and narrow, worn loosely draped, hip length, soft raspberry (#A83A5B), fine wool\\nEarrings, sculptural open hoops, short drop, warm gold (#C9A24A), gold-plated metal\\nShoulder bag, structured half-moon shape with a zip top, compact size, deep burgundy (#5E1F2D), water-resistant grained leather\\nUmbrella, sturdy windproof dome with a curved handle, full size, deep burgundy (#5E1F2D), water-repellent polyester\\n\\nThe teal dress looks festive and fresh for a birthday lunch, while its long sleeves keep your arms covered and you comfortable once the coat comes off. The draped bodice, sculptural hoops and raspberry scarf give the look a modern, lively feel that is far from granny. For the rainy walk, the hooded coat, waterproof boots, warm tights and umbrella keep you warm and dry, and you will still arrive looking polished.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"глибока бірюзова сукня міді\\\",\\\"details\\\":\\\"м'яко драпірований ліф із ефектом запаху, довгі облягаючі рукави, злегка розкльошена спідниця, до середини литки, щільний матовий джерсі\\\",\\\"slot\\\":\\\"dress\\\",\\\"color_hex\\\":\\\"#12605F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"теплого кемелового кольору пальто з капюшоном\\\",\\\"details\\\":\\\"чистий однобортний крій, акуратний комір-стійка та знімний капюшон, нижче коліна, щоб закрити сукню, водовідштовхувальна вовняна суміш із теплою підкладкою\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#B8895A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорні щільні колготки\\\",\\\"details\\\":\\\"гладкі непрозорі, повної довжини, тепла мікрофібра\\\",\\\"slot\\\":\\\"tights\\\",\\\"color_hex\\\":\\\"#161616\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"чорні водонепроникні ботильйони\\\",\\\"details\\\":\\\"витончений мигдалеподібний носок, низький блочний каблук і неслизька підошва, висота до щиколотки, водонепроникна шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#161616\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"м'який малиновий шарф\\\",\\\"details\\\":\\\"довгий і вузький, носиться вільно задрапованим, довжина до стегон, тонка вовна\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#A83A5B\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"теплі золотисті сережки-кільця\\\",\\\"details\\\":\\\"скульптурні відкриті кільця, коротка підвіска, позолочений метал\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#C9A24A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"бордова сумка-півмісяць на плече\\\",\\\"details\\\":\\\"структурована форма півмісяця з блискавкою зверху, компактний розмір, водостійка зерниста шкіра\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#5E1F2D\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"бордова вітрозахисна парасоля\\\",\\\"details\\\":\\\"міцний вітрозахисний купол із вигнутою ручкою, повний розмір, водовідштовхувальний поліестер\\\",\\\"slot\\\":\\\"accessory\\\",\\\"color_hex\\\":\\\"#5E1F2D\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2322,\"output_tokens\":755},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.072
+ }
+}
