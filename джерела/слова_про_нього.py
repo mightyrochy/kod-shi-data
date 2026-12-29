@@ -43,6 +43,7 @@ _НЕ_ІМЕННИК = frozenset(
     "they this those through to today under until was were what when where whether which while who why will with without would you your "
     "yourself".split())
 _ВИСЛОВИ = (
+    "help her choose",
     "serves her better", "serve her better", "suits her best", "best for her first", "let her step", "keep her warm",
     "give her warmth", "answers her right after", "made for her last", "suits her fills", "asks her nothing", "shows her dressed")
 _УКР_ВИСЛОВИ = {
@@ -162,6 +163,23 @@ def до_нього(значення):
     return значення
 
 
+# K-MEN-09 і K-MEN-66. Питання про день: тут міняється сама порада, а не тільки займенник.
+# Коди, за якими ядро пам’ятає вже запропоноване, лишаються спільними.
+_МЕТА = "what_matters_to_her_that_day"
+_МЕЖІ = "what_she_will_not_wear"
+_ВРАЖЕННЯ = "how_he_wants_to_look"
+_ЙОГО_МЕЖІ = "what_he_will_not_wear"
+_ПРО_ВРАЖЕННЯ = ("the impression he wants: relaxed, polished or noticeable. Do not bring up his body unless he does; "
+                 "never ask what to reveal or emphasise")
+_ЗАПРОШЕННЯ = {
+    _МЕТА: (_ВРАЖЕННЯ, _ПРО_ВРАЖЕННЯ),
+    _МЕЖІ: (_ЙОГО_МЕЖІ, "items to leave out"),
+    f"{_МЕТА}_and_{_МЕЖІ}": (f"{_ВРАЖЕННЯ}_and_{_ЙОГО_МЕЖІ}", "items to leave out and " + _ПРО_ВРАЖЕННЯ),
+    "dancing": ("dancing", "shoes and room to move in trousers"),
+    "hours_on_her_feet_and_the_ground": ("hours_on_his_feet_and_the_ground", "comfortable shoes and grip"),
+}
+
+
 def тіло(значення, указівка=False, у=None):
     """Тіло запиту про нього. `у` — ключ, під яким стоїть значення. Рядок таблиці (`cols` + рядки) дістає назву колонки."""
     if isinstance(значення, str):
@@ -170,6 +188,8 @@ def тіло(значення, указівка=False, у=None):
         return [тіло(в, указівка, у) for в in значення]
     if not isinstance(значення, dict):
         return значення
+    if у == "still_unknown" and (тема := _ЗАПРОШЕННЯ.get(значення.get("topic"))):
+        значення = {**значення, "topic": тема[0], "for": тема[1]}
     колонки = значення.get("cols")
     if isinstance(колонки, list):
         return {коди(к): _рядки(в, колонки, указівка) if к in ("rows", "groups") else тіло(в, указівка)

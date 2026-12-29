@@ -69,7 +69,7 @@ _ТАБЛИЦЯ = json.loads((Path(ядро.__file__).parent / "дані" / "п�
     "K-MEN-25": "K-MEN-01", "K-MEN-27": "K-MEN-01", "K-MEN-31": "K-LEN-01", "K-MEN-32": "K-MEN-34",
     "K-MEN-33": "K-MEN-34", "K-MEN-35": "K-MEN-22", "K-MEN-40": "K-CRA-01", "K-MEN-41": "K-MEN-46",
     "K-MEN-57": "K-OCC-01", "K-MEN-64": "K-ACC-01", "K-MEN-65": "K-COL-10", "K-MEN-66": "K-MEN-09",
-    "K-MEN-69": "K-REG-01", "K-MEN-70": "K-MEN-28", "K-MEN-71": "K-MEN-22", "K-MEN-73": "K-REG-10",
+    "K-MEN-69": "K-REG-01", "K-MEN-70": "K-MEN-28", "K-MEN-73": "K-REG-10",
     "K-MEN-74": "K-REG-11", "K-MEN-75": "K-REG-12", "K-MEN-76": "K-REG-13", "K-MEN-77": "K-REG-14",
     "K-MEN-78": "K-REG-15", "K-MEN-79": "K-REG-16", "K-MEN-80": "K-REG-17", "K-MEN-81": "K-REG-18",
     "K-MEN-82": "K-REG-19", "K-MEN-83": "K-REG-20", "K-MEN-84": "K-REG-21",
@@ -728,7 +728,13 @@ class Величини(TestCase):
         верх, сумка = "place top | kind sweater", "place bag | kind tote"
         self._є(код, _день(), верх + яскраве, _ШТАНИ + _ЧОРНІ, сумка + синє)
         self._нема(код, _день(), верх + яскраве, _ШТАНИ + _ЧОРНІ, сумка + _ЧОРНІ)
-        for обрав in (_стиль(_день(), "streetwear"), _день(схема="triad")):
+        for день in (_день(письмовий_код="smart_casual"), _день(письмовий_код="business_formal"),
+                     _стиль(_день(), "rock"), _стиль(_день(), "minimalism"),
+                     _день(бажання=({"kind": ["shirt"], "colours.family": ["white"]},))):
+            self._є(код, день, верх + яскраве, _ШТАНИ + _ЧОРНІ, сумка + синє)
+        for обрав in (_стиль(_день(), "streetwear"), _день(схема="triad"),
+                      _день(бажання=({"colours.family": ["blue"]},)),
+                      день_прохання(_день(), **{"kind": ("sweater",), "colours.family": ("red",)})):
             self._нема(код, обрав, верх + яскраве, _ШТАНИ + _ЧОРНІ, сумка + синє)
         рисунок = " | pattern what check; size large; contrast sharp; where all over"
         три = [р + рисунок for р in ("place top | kind shirt", "place bottom | kind trousers", "place scarf | kind long scarf")]

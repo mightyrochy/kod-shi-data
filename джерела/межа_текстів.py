@@ -1088,6 +1088,9 @@ _ЧОМУ = {
     "works_support": "речення works з about %s не називає вдягненої речі або називає ту, якої на ній нема",
     "change_not_verified": "речення change з about %s не каже номера зміни стану verified_change і називає річ, якої на ній нема",
     "change_missing": "verdict wear_with_change потребує в change речення про одну зміну або іншого verdict",
+    "clarify_day_finding": "У попередній відповіді згадано ваду дня (%s), а висновок wear_as_is. Перепиши answer "
+                           "цілком і вкажи verdict. Якщо річ потрібно замінити, назви її в change і зміни verdict. "
+                           "Якщо залишаєш wear_as_is, поясни в answer, чому річ годиться попри цю ваду",
     "contradicts_gate": "verdict wear_as_is суперечить знахідці (%s)",
     "verdict_outside_list": "verdict — лише один із кодів answer_schema",
     "silhouette_support_missing": "її мірки чи мету (%s) кажи в реченні про крій чи край речі: додай у тому самому "

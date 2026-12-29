@@ -22,6 +22,8 @@ document.addEventListener('keydown', е => {
   const п = $('перегляд'), і = п.querySelector('img'), відкривач = ПЕРЕГЛЯД.відкривач;
   if (с.перегляд.відкрито){
     і.src = відкривач.querySelector('img').src; п.hidden = false;
+    const опис = заОписомП(П?.картки?.[відкривач.dataset.поз]);
+    if (опис) п.appendChild(ел('p', 'pair-from-words', опис));
     ПЕРЕГЛЯД.прокрутка = document.body.style.overflow; document.body.style.overflow = 'hidden';
     for (const в of document.body.children){
       if (в === п || /^(SCRIPT|STYLE)$/.test(в.tagName)) continue;
@@ -30,6 +32,7 @@ document.addEventListener('keydown', е => {
     п.querySelector('button').focus();
     return;
   }
+  п.querySelector('.pair-from-words')?.remove();
   п.hidden = true; і.removeAttribute('src'); document.body.style.overflow = ПЕРЕГЛЯД.прокрутка;
   for (const [в, було] of ПЕРЕГЛЯД.фон){
     if (було === null) в.removeAttribute('inert'); else в.setAttribute('inert', було);

@@ -38,7 +38,8 @@ def _місце(запис):
     from читання_запису import зі_збереженого
 
     try:
-        місце = місце_речі.за_записом(зі_збереженого(запис))
+        прочитане = зі_збереженого(запис)
+        місце = "шкарпетки" if "hosiery" in прочитане.місця else місце_речі.за_записом(прочитане)
     except (ValueError, TypeError, KeyError, IndexError, AttributeError):
         return None
     return None if місце == місце_речі.НЕВІДОМО else місце

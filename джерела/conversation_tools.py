@@ -159,15 +159,14 @@ _ЧАСТИНИ_ПАЛІТРИ = ("scheme", "gamut", "base", "accent")
         "функція": "видалитиСценарій",
     },
     "new_scenario": {
-        "робить": "почати новий сценарій: порожній паспорт і нова розмова",
-        "для_моделі": "starts an empty case (unsaved is lost)",
-        "коли": "",
+        "робить": "запитати підтвердження початку нової розмови",
+        "для_моделі": "asks to start over. Only her tap clears the conversation and unsaved case, even if called twice",
+        "коли": "she explicitly asks to start a new conversation or start over",
         "вхід": {"type": "object", "additionalProperties": False, "properties": {}},
         "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
-            "done": {"type": "boolean", "description": "чи почато"}}},
-        "показ": "картка в розмові нового сценарію: почато новий",
-        "функція": "новийСценарій",
-        "заміна_сценарію": True,
+            "done": {"type": "boolean"}, "чекає_підтвердження": {"type": "boolean"}}},
+        "показ": "питання про нову розмову з кнопкою підтвердження",
+        "функція": "запитНовоїРозмовиП",
     },
     "switch_profile": {
         "робить": "перемкнути активний профіль і відкрити його розмову",

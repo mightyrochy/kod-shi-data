@@ -7,11 +7,11 @@ const ВИДИ_ЗБОЮ_РУКИ_П = {hand_off_schema: 'hand_off_schema', hand_
 const ШАБЛОНИ_БРАКУ_ВИДУ_П = {shoes: 'hand_missing_shoes', bag: 'hand_missing_bag', outerwear: 'hand_missing_outerwear',
   headwear: 'hand_missing_headwear', scarf: 'hand_missing_scarf', gloves: 'hand_missing_gloves',
   tights: 'hand_missing_tights', necklace: 'hand_missing_necklace', jewelry: 'hand_missing_jewelry',
-  neckwear: 'hand_missing_neckwear', waistcoat: 'hand_missing_waistcoat', 'pocket square': 'hand_missing_pocket_square',
+  shirt: 'hand_missing_shirt', neckwear: 'hand_missing_neckwear', waistcoat: 'hand_missing_waistcoat', 'pocket square': 'hand_missing_pocket_square',
   cufflinks: 'hand_missing_cufflinks', 'tie clip': 'hand_missing_tie_clip'};
-/* Види, за яких повтор дасть те саме: гроші, добова межа, відхилений запит, доступ. Скільки разів повторює сам
+/* Види, за яких повтор дасть те саме: гроші, добова межа, відхилений запит. Скільки разів повторює сам
    планувальник (`повторів`), тут не важить: недоступна модель за хвилину відповідає. */
-const НЕ_ДЛЯ_ПОВТОРУ_П = new Set(['кредити', 'ліміт_доби', 'вхід', 'доступ']);
+const НЕ_ДЛЯ_ПОВТОРУ_П = new Set(['кредити', 'ліміт_доби', 'вхід']);
 function відмоваРукиДляЕкранаП(збій){
   const причина = збій.що || збій.чому || збій.вид;
   const бракує = збій.дані && збій.дані.бракує;
