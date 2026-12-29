@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"his_day_in_words\": \"From Monday he starts as a manager in a project office. Suits are not worn there. He was asked to look neat. He was asked to wear no sneakers and no T-shirts. His collar size is 41 and his jeans size is W33 L32. His shoe size is 43. He sits at a desk. He has two meetings with clients. He travels by metro. He walks for fifteen minutes. It is minus three degrees outside.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"речі\": [{\"kind\": [\"sneakers\", \"plimsolls\"]}, {\"kind\": [\"t-shirt\", \"long-sleeve tee\"]}]}, \"source\": \"his_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"his_words\"}, \"role\": {\"value\": \"worker\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"monday\", \"source\": \"his_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": {\"value\": 15, \"source\": \"his_words\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"his_words\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"business\"}], \"place\": \"office\", \"unknown\": [\"month\", \"wind_band\", \"precipitation\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Fine-knit merino crew-neck jumper, regular fit, hip length, deep navy (#1F2A44), extra-fine merino wool\\nOxford button-down shirt, collar size 41, regular-slim fit, tucked in, light blue (#AFC6E0), cotton oxford\\nTailored chinos, W33 L32, straight tapered leg, full length with a slight break, dark taupe (#5A5047), brushed cotton twill with a little stretch\\nSingle-breasted overcoat, straight cut, just above the knee, charcoal (#36383D), wool blend\\nLeather derby boots, size 43, round toe, ankle height, lace-up with a grippy rubber sole, dark brown (#4A2E22), smooth leather\\nLeather belt, slim, plain buckle, dark brown (#4A2E22), full-grain leather\\nMid-calf socks, ribbed, navy (#1F2A44), merino blend\\nScarf, long and narrow, worn inside the coat collar, mid grey (#7A7D82), lambswool\\nGloves, close-fitting, wrist length, dark brown (#4A2E22), leather with a knit lining\\nWork bag, slim structured backpack with a top handle, black (#1C1C1C), matte water-resistant nylon\\n\\nThis reads neat and capable without a suit, which suits a new manager in a project office. The collar under a fine jumper looks composed at your desk and in client meetings, and you can push up the sleeves if the office runs warm. The overcoat, scarf, gloves and merino socks cover the frosty walk, and the coat comes off easily on the metro. The boots keep you steady on cold pavement while still looking smart enough for clients, and the calm navy, blue, taupe and brown make the pieces easy to reuse through the week.\"}],\"usage\":{\"input_tokens\":2292,\"output_tokens\":590},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.238
+ }
+}
