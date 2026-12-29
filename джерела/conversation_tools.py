@@ -58,6 +58,9 @@ def _запит_видалення(що, перелік, дія):
     }
 
 
+_ЧАСТИНИ_ПАЛІТРИ = ("scheme", "gamut", "base", "accent")
+
+
 ІНСТРУМЕНТИ = {
     "open_screen": {
         "робить": "відкрити доступний екран тим самим переходом, що й у меню",
@@ -281,13 +284,12 @@ def _запит_видалення(що, перелік, дія):
     "set_palette": {
         "робить": "показати її палітру в розмові (порахувати, коли ще нема) і обрати схему, гаму, основу чи акцент або лишити їх "
                   "стилістці — як дотик чипа на екрані «Палітра»",
-        "для_моделі": "shows her palette or sets palette_options IDs by part (stylist clears). "
-                      "For calmer try tonal. Search by colour with find_item.",
+        "для_моделі": "shows her palette or sets parts (stylist clears, tonal calms). Search colours via find_item",
         "коли": "",
         "вхід": {"type": "object", "additionalProperties": False, "properties": {
-            к: {"type": "string", "minLength": 1, "description": "from palette_options"} for к in ("scheme", "gamut", "base", "accent")}},
-        "переліки": dict.fromkeys(("scheme", "gamut", "base", "accent"), "palette_options"),
-        "частини": {к: к for к in ("scheme", "gamut", "base", "accent")},
+            к: {"type": "string", "minLength": 1} for к in _ЧАСТИНИ_ПАЛІТРИ}},
+        "переліки": dict.fromkeys(_ЧАСТИНИ_ПАЛІТРИ, "palette_options"),
+        "частини": {к: к for к in _ЧАСТИНИ_ПАЛІТРИ},
         "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи палітру пораховано й обрано все назване"},
             "палітра": {"type": "object", "description": "знімок кольорів та схеми на час репліки"},
@@ -469,8 +471,8 @@ def _вхід(ім, підготувати_основи, з_записом=False
     if ім != "set_palette" or not підготувати_основи:
         return вхід
     підготовка = {"type": "boolean", "const": True, "description":
-                  "If her base or accent is not listed, or she asks for a base in a different gamut, "
-                  "send true without base or accent. Include gamut if chosen. The app will list the IDs for this turn."}
+                  "For unlisted base or accent or another gamut, send true and any chosen gamut, "
+                  "omitting base and accent until IDs arrive."}
     return {**вхід, "properties": {**вхід["properties"], "prepare_base": підготовка}}
 
 
@@ -504,7 +506,10 @@ def коди_для_промпту(*, підготувати_основи=False,
         # аргументи з тим самим описом поспіль — одним рядком: «gamut, base, scheme — from palette»
         групи = []
         for к, с in _вхід(ім, підготувати_основи, порожні=порожні)["properties"].items():
-            опис = None if "enum" in с else с["description"]
+            if к in о.get("частини", {}):
+                опис = "from " + о["переліки"][к]
+            else:
+                опис = None if "enum" in с else с["description"]
             if групи and опис is not None and групи[-1][1] == опис:
                 групи[-1][0].append(к)
             else:

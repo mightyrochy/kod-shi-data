@@ -480,15 +480,15 @@ window.createMirrorPair = function(R) {
     замінитиРічП(i,p.id,ask).catch(err=>збійЖінціП(null,'card_controls_failed',err));
   }
   const handlers={...profileActions,'pair-home':()=>stage('mirror'),'pair-occasion':()=>stage('occasion'),'pair-summary':()=>stage('understood'),'pair-photo':photo,'pair-edit':openEdit,'pair-save-case':()=>Екран.відЖінки('збереження-відкрити'),
+    'pair-build':()=>{if(режимЕкрана()!=='сценарій')stage('understood');Екран.відЖінки('розуміння-так');if(!R.guard('зб-зібрати'))Екран.відЖінки('зібрати');},'pair-palette':()=>R.route('палітра'),'pair-core-remove':k=>{
+      /* записи рядка прибирають з кінця: номер `бажання.<n>`/`названі_речі.<n>` зсуває лише наступні */
+      return Promise.all(k.split('\n').reverse().map(поле=>правкаЯдромП(поле,null))).then(()=>R.refresh());},
     'palette-build':async()=>{
       const п=поточнаПалітраП();
       if(п?.ід && !вибірДляПоказуП().готова) взятиГотовуП(п.ід);
       await ЧЕРГА_РОЗМОВИ_ЯДРА_П;
       if(режимЕкрана()==='палітра')handlers['pair-build']();
     },
-    'pair-build':()=>{if(режимЕкрана()!=='сценарій')stage('understood');Екран.відЖінки('розуміння-так');if(!R.guard('зб-зібрати'))Екран.відЖінки('зібрати');},'pair-palette':()=>R.route('палітра'),'pair-core-remove':k=>{
-      /* записи рядка прибирають з кінця: номер `бажання.<n>`/`названі_речі.<n>` зсуває лише наступні */
-      return Promise.all(k.split('\n').reverse().map(поле=>правкаЯдромП(поле,null))).then(()=>R.refresh());},
     'pair-correct-words':слова=>Екран.відЖінки('розуміння-поправити',слова),
     'pair-result':showProduct,'pair-retry-hand':()=>Екран.відЖінки('зібрати-ще'),
     'pair-reverse':pos=>{if(!П?.картки?.[Number(pos)])return;const key=cardKey(П,Number(pos));reverseKey=reverseKey===key?'':key;nativeVariants();},

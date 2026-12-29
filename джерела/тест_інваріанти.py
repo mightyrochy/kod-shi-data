@@ -3300,7 +3300,7 @@ class Е2_ВибірПалітриВРозмові(unittest.TestCase):
             self.assertEqual(схеми[0], схема)
             self.assertGreaterEqual(len(set(схеми)), 4)
             self.assertTrue({п["вибір"]["схема"] for п in вибір(None)["готові"]} <= set(схеми))
-            self.assertTrue(меню["підтон"]["розбіжність"])
+            self.assertEqual(меню["драпування"], {"відповіді": ["метал", "білий"], "розбіжність": True})
 
     def test_та_сама_схема_словами_і_з_картки(self):
         import conversation_tools
