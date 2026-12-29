@@ -184,6 +184,36 @@ class ЩоПродають(unittest.TestCase):
         вирок = вирок_розміру.підходить(річ(пальто, розміри=[50, 54], обхвати=без_свого), людина(ЧОЛОВІК, остап, [{"in": "ua", "is": 48}]))
         self.assertIn("найближчий до твого тут 54 — на розмір більший", рядок_картки(вирок))
 
+    def test_за_мірками_тобі_тут_лише_про_певно_свій(self):
+        """Другий повтор на чотирьох чоловіках (#7640): свій розпродано чи його в записі нема, а картка називала своїм наявний."""
+        сорочка = "place top | kind shirt | hem widest hips\nfit top fitted / straight; waist fitted; hips fitted / straight\nstretch no"
+        штани = "photos show this item\nd elastic at waist, at once: wide waistband\nplace bottom | kind joggers | trousers held by elastic or drawstring\nfit waist straight; hips straight\nstretch well"
+        сукня = "place dress | kind sheath\nfit top fitted; waist fitted; hips fitted\nstretch well"
+        спідниця = "place bottom | kind skirt\nfit waist fitted; hips straight\nstretch no"
+        def ряд(рід, зони, **є):
+            return [[н, рід, зона, *(см if isinstance(см, tuple) else (см, см)), м] for н, (м, мірки) in enumerate(є.items()) for зона, см in zip(зони, мірки)]
+        def хто(стать, груди, талія, стегна, **назвав):
+            return людина(стать, {"груди": груди, "талія": талія, "стегна": стегна}, [{"in": с, "is": р} for с, р in назвав.items()])
+        мирослав, назар, вона = хто(ЧОЛОВІК, 120, 116, 114, ua=56), хто(ЧОЛОВІК, 104, 112, 106, ua=58), хто(ЖІНКА, 96, 80, 106, letters="M")
+        біла = ряд("item", ("bust", "waist"), XXL=(122, 114), XXXL=(126, 118), XXXXL=(131, 122))
+        трикотаж = ряд("item", ("bust", "waist", "hips"), XS=(84, 64, 92), S=(88, 68, 96), M=(92, 72, 100))
+        джогери = ряд("item", ("waist", "hips"), L=(104, 110), XL=(106, 114))
+        for що, рядки, обхвати, тіло, є, картка in (
+                ("свій на пів сантиметра тісніший за припуск", сорочка, біла, мирослав, ["XXXXL"], "Твого XXXL зараз нема, є XXXXL — на розмір більший. "),
+                ("сяде, лише розтягнувшись", штани, джогери, назар, ["L", "XL"],
+                 "Звір розмір перед купівлею: річ — найближчий до твого тут XL, твоя талія 112."),
+                ("розтягнеться, а свій розпродано", сукня, трикотаж, вона, ["XS"], "Твого M зараз нема. "),
+                ("меншого крамниця не показує", спідниця, ряд("size", ("waist", "hips"), L=((80, 88), (108, 116))), вона, ["L"],
+                 "Звір розмір перед купівлею: річ — найближчий до твого тут L."),
+                ("межі саме її", спідниця, ряд("size", ("waist", "hips"), L=((78, 84), (104, 108))), вона, ["L"],
+                 "Звір розмір перед купівлею: річ — за мірками тобі тут L."),
+                ("менший видно, і він тісний", спідниця, ряд("size", ("waist", "hips"), M=((70, 74), (96, 100)), L=((80, 88), (108, 116))),
+                 хто(ЖІНКА, 96, 80, 106, ua=44), ["M", "L"], "Звір розмір перед купівлею: річ — за мірками тобі тут L.")):
+            with self.subTest(що=що):
+                нема = [м for м in dict.fromkeys(р[-1] for р in обхвати) if м not in є]
+                вирок = вирок_розміру.підходить(річ(рядки, розміри=є, розміри_нема=нема, обхвати=обхвати), тіло)
+                self.assertEqual(рядок_картки(вирок), картка)
+
     def test_пояс_на_резинці_вужчий_за_талію_просить_звірити(self):
         штани = "photos show this item\nd elastic at waist, at once: wide waistband\nplace bottom | kind joggers | trousers held by elastic or drawstring\nfit waist fitted; hips straight\nstretch no"
         for талія, збіг in ((108, ТАК), (116, НЕ_ЗНАЄМО)):
