@@ -59,16 +59,26 @@
   const unreadable=()=>Object.assign(Error('Не вдалося прочитати гардероб і ручні образи. Нічого не змінено. Спробуй відкрити розділ ще раз.'),{rackStorage:true});
   // Читаємо і значення, і наявність ключа в одній транзакції. Запис у тлі (`quiet`) редакції не міняє: показані позиції й
   // запропонована дія лишаються чинними. `edit` повернув false — писати нема чого.
-  async function storage(p,edit,quiet=false){
+  async function storage(p,edit,quiet=false,pack=null){
     const id=key(p);
     try{
       const db=await дб();
       return await new Promise((ok,no)=>{
-        const tx=db.transaction('кв',edit?'readwrite':'readonly');
+        const tx=db.transaction(pack?['кв','образи']:'кв',edit?'readwrite':'readonly');
         let state;
         tx.oncomplete=()=>ok(state);
         tx.onabort=()=>no(unreadable());
-        const store=tx.objectStore('кв'),get=store.get(id);
+        const store=tx.objectStore('кв');
+        if(edit){
+          const profiles=store.get('профілі');
+          profiles.onsuccess=()=>{if(!profiles.result?.some(item=>item.ід===p))tx.abort();};
+        }
+        // У другій вкладці могли видалити образ, поки тут ще відкрита його картка.
+        if(pack){
+          const look=tx.objectStore('образи').get(ключЗаписуОбразуП(pack));
+          look.onsuccess=()=>{if(!чиннийПрогінП(pack,look.result))tx.abort();};
+        }
+        const get=store.get(id);
         function use(value,missing){
           try{
             if(missing){
@@ -115,7 +125,7 @@
     return cache.get(p)||handles.get(p);
   }
   // Звіряємо показаний стан і змінюємо запис лише після успішного читання в транзакції.
-  async function change(edit,p,expected=cache.get(p)){
+  async function change(edit,p,expected=cache.get(p),pack=null){
     if(!p)throw Error('Профіль ще завантажується.');
     expected ||= await load(p);
     const updated=await storage(p,(state,store)=>{
@@ -123,7 +133,7 @@
       if(state.revision!==expected.revision||absent.has(state)!==absent.has(expected))
         throw Object.assign(Error('Дані змінилися. Відкрий розділ ще раз.'),{stale:true});
       edit(state,store);
-    });
+    },false,pack);
     cache.set(p,updated);
     return updated;
   }
@@ -459,9 +469,101 @@
   }
   // Один старий гардероб переноситься лише в один профіль на цьому пристрої.
   const importKey=pid=>'дзеркало:перенесено:1:'+pid;
+  const oldKey='liusterko-mirror-3';
+  function previousPhotos(){
+    return new Promise((resolve,reject)=>{
+      const req=indexedDB.open('liusterko-local-photos');
+      req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+    });
+  }
+  // Під час видалення міняємо позначку перенесення в тій самій транзакції. Джерело імпорту живе в
+  // іншій базі й localStorage. До завершення прибирання інша вкладка не зможе перенести речі знову.
+  const pending='erase', importPrefix=importKey('');
+  const importsRange=()=>IDBKeyRange.bound(importPrefix,importPrefix+'\uffff');
+  // Закрили сторінку між прибиранням у двох базах — на наступному старті завершуємо його.
+  async function resumeErase(){
+    const imports=new Set();
+    await tx(await дб(),'кв','readonly',store=>{
+      const scan=store.openCursor(importsRange());
+      scan.onsuccess=()=>{
+        const row=scan.result;
+        if(!row)return;
+        if(row.value===pending)imports.add(row.key.slice(importPrefix.length));
+        row.continue();
+      };
+    });
+    if(imports.size)await erasePrevious(imports);
+  }
+  function eraseProfile(store,p,last){
+    const imports=new Set(),rack=store.get(key(p));
+    // Старий гардероб могли й не перенести: з ідом цього профілю він її, а з останнім профілем зникає весь.
+    let old;
+    try{old=JSON.parse(localStorage.getItem(oldKey));}catch{}
+    for(const pid of [old?.pid,...(old?.closet||[]).map(it=>it.pid)])if(pid&&(last||pid===p))imports.add(pid);
+    rack.onsuccess=()=>{
+      for(const pid of rack.result?.imports||[])imports.add(pid);
+    };
+    store.delete(key(p));
+    const scan=store.openCursor(importsRange());
+    scan.onsuccess=()=>{
+      const row=scan.result;
+      if(row){
+        if(row.value===p)imports.add(row.key.slice(importPrefix.length));
+        else imports.delete(row.key.slice(importPrefix.length));
+        row.continue();
+      }else for(const pid of imports)store.put(pending,importKey(pid));
+    };
+    return async ()=>{
+      cache.delete(p);handles.delete(p);
+      for(const [id,op] of offered)if(op.ctx.profile===p)offered.delete(id);
+      if(imports.size)await erasePrevious(imports);
+    };
+  }
+  // Видалення й відновлення після переривання в усіх вкладках змінюють одну копію гардероба.
+  function erasePrevious(imports){
+    const run=()=>eraseSnapshot(imports);
+    return navigator.locks?navigator.locks.request(oldKey,run):run();
+  }
+  // Видаляємо лише перенесені речі й фото, яких не використовує інший гардероб. Тема спільна.
+  async function eraseSnapshot(imports){
+    const original=localStorage.getItem(oldKey),old=JSON.parse(original);
+    let updated=original;
+    if(old){
+      const rest=[],photos=new Set();
+      for(const item of old.closet||[]){
+        if(!imports.has(item.pid))rest.push(item);
+        else if(item.photo)photos.add(item.photo);
+      }
+      for(const item of rest)photos.delete(item.photo);
+      if(photos.size){
+        const db=await previousPhotos();
+        try{
+          if(db.objectStoreNames.contains('images'))
+            await tx(db,'images','readwrite',images=>{for(const id of photos)images.delete(id);});
+        }finally{db.close();}
+      }
+      if(imports.has(old.pid)||rest.length!==old.closet?.length){
+        if(imports.has(old.pid))delete old.pid;
+        old.closet=rest;
+        updated=JSON.stringify(old);
+      }
+    }
+    // І без Web Locks транзакції запису в «кв» ідуть по черзі. Звіряємо копію та пишемо без паузи
+    // в останньому обробнику читання. Якщо інша вкладка була першою, заново визначаємо і спільні фото.
+    let changed=false;
+    await tx(await дб(),'кв','readwrite',store=>{
+      const marks=Array.from(imports,pid=>({pid,get:store.get(importKey(pid))}));
+      marks.at(-1).get.onsuccess=()=>{
+        if(localStorage.getItem(oldKey)!==original){changed=true;return;}
+        if(updated!==original)localStorage.setItem(oldKey,updated);
+        for(const {pid,get} of marks)if(get.result===pending)store.delete(importKey(pid));
+      };
+    });
+    if(changed)await eraseSnapshot(imports);
+  }
   async function previousCloset(d,profile){
     let old;
-    try{old=JSON.parse(localStorage.getItem('liusterko-mirror-3'));}catch{return null;}
+    try{old=JSON.parse(localStorage.getItem(oldKey));}catch{return null;}
     if(!old?.pid||d.imports?.includes(old.pid))return null;
     const items=(old.closet||[]).filter(it=>it.pid===old.pid&&it.id&&!it.ref&&it.name&&(!it.photo||it.photo.startsWith('photo-')));
     if(!items.length||await читатиКв(importKey(old.pid)))return null;
@@ -473,13 +575,7 @@
     const ctx=scope(),profile=ctx.profile,old=await previousCloset(await load(profile),profile);
     if(!old||!current(ctx))return;
     const use=picker;
-    let db;
-    if(old.items.some(it=>it.photo)){
-      db=await new Promise((resolve,reject)=>{
-        const req=indexedDB.open('liusterko-local-photos');
-        req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
-      });
-    }
+    const db=old.items.some(it=>it.photo)?await previousPhotos():null;
     let items;
     try{
       items=await Promise.all(old.items.map(async it=>{
@@ -777,6 +873,9 @@
         const cards=d.saved.map(v=>'<button type="button" class="rack-saved-card" data-ux="rack-saved" data-value="'+e(v.id)+'">'+(M.seal(v.things.map(t=>t.color),v.worn,77)||photo(v.things.find(t=>imageUrl(t.image))||v.things[0]))+'<span><b>'+e(v.name)+'</b><small>'+e(v.worn?'Вдягала':receipt(v.things,d))+'</small></span></button>');
         const start=emptyShelf?'<button type="button" class="rack-first-look" data-ux="compose"><span class="rack-first-print" aria-hidden="true">'+Hand.art(M.get(),'welcome')+'</span><span>Зібрати перший образ '+ik('рух',18)+'</span></button>':toolsLine([b('compose','Зібрати вручну','плюс','','studio-primary')]);
         el.innerHTML=start+toolsLine([b('cases','Мої нагоди','зберегти')])+(cards.length?'<div class="rack-saved">'+cards.join('')+'</div>':'');
+        for(const card of el.querySelectorAll('.rack-saved-card'))
+          керуванняОбразомП(card,'manual:'+card.dataset.value,card.querySelector('b').textContent);
+        оновитиВибірОбразівП();
         el.dataset.revision=signature;
       }
       const empty=$('біб-стан');
@@ -825,6 +924,48 @@
     return d.saved.map(v=>({ід:'manual:'+v.id,назва:v.name,вдягала:!!v.worn,
       відкрито:R.currentExtra()==='saved'&&selectedRecord===v.id}));
   }
+  // Зміна ручних образів і позначок виконується в тій самій транзакції, що й видалення карток з журналом.
+  async function savedForDeletion(p,ids){
+    const d=await storage(p);
+    return {revision:d.revision,saved:d.saved.filter(v=>ids.has('manual:'+v.id))};
+  }
+  function changeLooks(d,request,restore){
+    const {вибір:ids,ручні:{saved:manual,revision:expected}}=request;
+    const selected=v=>ids.has('manual:'+v.id);
+    if(restore){
+      const before=request.rack;
+      if(!before)return null;
+      if(!d||d.revision!==before.after||d.saved.some(selected))return false;
+      // Фонове читання речей не змінює редакції. Повертаємо тільки вилучені картки на їхні місця.
+      const saved=[...d.saved];
+      for(const [index,look] of before.removed)saved.splice(index,0,look);
+      return {...d,saved,outfit:before.outfit||d.outfit,wornCards:before.wornCards,revision:makeId()};
+    }
+    if(!d)return manual.length?false:null;
+    const wornCards=(d.wornCards||[]).filter(id=>!ids.has(id));
+    if(!manual.length&&wornCards.length===(d.wornCards||[]).length)return null;
+    if(!Array.isArray(d.saved)||!d.outfit||d.version!==1)return false;
+    if(manual.length&&(d.revision!==expected||JSON.stringify(d.saved.filter(selected))!==JSON.stringify(manual)))return false;
+    const saved=d.saved.filter(v=>!selected(v)),revision=makeId();
+    let outfit=d.outfit;
+    if(outfit.id&&selected(outfit)){
+      // Якщо це ще точна копія видаленого образу, очистити тільки його бік чернетки. Нові правки лишаються.
+      const old=manual.find(v=>v.id===outfit.id),side=outfit.editSide??0,sets=[...outfit.sets];
+      if(JSON.stringify(sets[side])===JSON.stringify(old.things))sets[side]=[];
+      outfit={...outfit,id:'',name:'',sets};
+      delete outfit.editSide;
+    }
+    const removed=[...d.saved.entries()].filter(([,v])=>selected(v));
+    request.rack={removed,outfit:outfit===d.outfit?null:d.outfit,wornCards:d.wornCards,after:revision};
+    return {...d,saved,wornCards,outfit,revision};
+  }
+  function refreshLooks(profile,d){
+    cache.set(profile,d);
+    if(profile!==R.activeProfile())return;
+    if(!d.saved.some(v=>v.id===selectedRecord))selectedRecord=null;
+    editConfirmation=null;offered.clear();
+    library();
+  }
   async function openManual(id){
     const ctx=scope();
     if(!ctx.profile)return null;
@@ -841,8 +982,12 @@
     const v=d.saved.find(r=>r.id===id);if(!v)return;selectedRecord=id;picker='';
     const first=v.things.find(t=>imageUrl(t.image))||v.things[0];
     R.showExtra('saved',v.name,R.pair.relation('<div class="pair-eyebrow">Образ</div>'+(first?photo(first):''),'','<div class="pair-eyebrow">Про образ</div>'+reverse(v,d),'pair-record')+
-      shelf(v.things,d,'saved',id)+details(v.things,d,null)+toolsLine([b('rack-worn',заСтаттюП(v.worn?'Зняти позначку «Вдягала»':'Позначити «Вдягала»'),'так',v.id),b('rack-edit-saved','Редагувати','',v.id)]),b('library','Мої образи','назад'),['Спитати про збережений образ','Що можна змінити в образі «'+v.name+'» з речами '+v.things.map(p=>'«'+p.name+'»').join(', ')+'?']);
+      shelf(v.things,d,'saved',id)+details(v.things,d,null)+toolsLine([b('rack-worn',заСтаттюП(v.worn?'Зняти позначку «Вдягала»':'Позначити «Вдягала»'),'так',v.id),b('rack-edit-saved','Редагувати','',v.id),b('look-delete-card','Видалити образ','','manual:'+v.id)]),b('library','Мої образи','назад'),['Спитати про збережений образ','Що можна змінити в образі «'+v.name+'» з речами '+v.things.map(p=>'«'+p.name+'»').join(', ')+'?']);
   }
+  set('look-delete-card',id=>{
+    const target=id||(П&&адресаОбразуП(П,Екран.стан.образ.поз));
+    if(target)return запитатиВидаленняОбразівП([target]);
+  });
   const registrations={
     'rack-found':()=>showFound(),catalog:()=>searchPage(),anchor:()=>closet('anchor'),buy:()=>buy(),closet:()=>closet(),compose:()=>compose(),
     'rack-scan':()=>searchPage(picker||''),'rack-more':()=>$('rack-found')?moreFound():browseShelf(true),'rack-retry':()=>search(query),'rack-item':item,'rack-new-own':ownForm,'rack-import':importOwn,'rack-ask-look':askLook,
@@ -1051,8 +1196,8 @@
   }
   async function toggleNativeWorn(id){
     const profile=R.activeProfile();
-    if(!id||typeof П==='undefined'||!П?.картки?.some((_,i)=>ключЗаписуОбразуП(П)+'#'+i===id))return;
-    await change(d=>{const ids=new Set(d.wornCards||[]);if(ids.has(id))ids.delete(id);else ids.add(id);d.wornCards=[...ids];},profile);
+    if(!id||typeof П==='undefined'||!П?.картки?.some((_,i)=>адресаОбразуП(П,i)===id))return;
+    await change(d=>{const ids=new Set(d.wornCards||[]);if(ids.has(id))ids.delete(id);else ids.add(id);d.wornCards=[...ids];},profile,cache.get(profile),ЗБЕРЕЖЕНІ_ПРОГОНИ_П.has(П)?П:null);
   }
   // Переносимо образ стилістки в ручний комплект лише після вибору й прийняття заміни.
   async function substituteNative(value){
@@ -1243,7 +1388,7 @@
     }
     return result;
   }
-  window.Rack={found,showFound,leaveReplacement,manualLooks,openManual,purpose:()=>picker,resetScreen,ownThings,markThing,chatActions,runAction,library,repaintArtwork,wardrobe,ownImage,closetImage,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
+  window.Rack={eraseProfile,resumeErase,found,showFound,leaveReplacement,manualLooks,openManual,storageKey:key,savedForDeletion,changeLooks,refreshLooks,purpose:()=>picker,resetScreen,ownThings,markThing,chatActions,runAction,library,repaintArtwork,wardrobe,ownImage,closetImage,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
   MirrorOwnRecord.start({profile:R.activeProfile,ready:R.modelReady,own:p=>wardrobeId(p)||shopPhoto(p),things:readable,show:showRecords,named:nameFromRecord,
     read:p=>storage(p).then(d=>takeRecords(p,d)),write:(p,edit)=>storage(p,edit,true).then(d=>takeRecords(p,d))});
 

@@ -83,22 +83,32 @@ function дб(){
   );
   return відкриття;
 }
-function tx(d, ім, режим, дія){
+/* Кілька сховищ змінюємо разом. Якщо вказано профіль, перевірка власниці й запис відбуваються в одній
+   транзакції, щоб запізнілий запис з іншої вкладки не повернув дані видаленого профілю. */
+function tx(d, ім, режим, дія, профіль){
   return new Promise((рез, від)=>{
-    const журнал = ім === 'вердикти' && режим === 'readwrite';
+    const імена = Array.isArray(ім) ? [...ім] : [ім];
+    const журнал = імена.includes('вердикти') && режим === 'readwrite';
+    if ((журнал || профіль) && !імена.includes('кв')) імена.push('кв');
     if (журнал) скинутиКешЖурналуП();
     let t, s;
     try {
-      t = d.transaction(журнал ? ['вердикти', 'кв'] : ім, режим);
-      s = t.objectStore(ім);
+      t = d.transaction(імена.length === 1 ? імена[0] : імена, режим);
+      s = t.objectStore(імена[0]);
     } catch (e) { від(збійТранзакціїДбП(режим, e)); return; }
     if (журнал){
       const кв = t.objectStore('кв'), версія = кв.get(КЛЮЧ_РЕВІЗІЇ_ЖУРНАЛУ_П);
       версія.onsuccess = ()=>кв.put((версія.result || 0) + 1, КЛЮЧ_РЕВІЗІЇ_ЖУРНАЛУ_П);
     }
     let r;
-    try { r = дія(s); }
-    catch (e) { від(e instanceof DOMException ? збійТранзакціїДбП(режим, e) : e); return; }
+    if (профіль){
+      const список = t.objectStore('кв').get('профілі');
+      список.onsuccess = () => {
+        if (!список.result?.some(п => п.ід === профіль)){ t.abort(); return; }
+        r = дія(s, t, список.result);
+      };
+    }else try { r = дія(s, t); }
+    catch (e) { t.abort(); від(e instanceof DOMException ? збійТранзакціїДбП(режим, e) : e); return; }
     t.oncomplete = ()=>{ if (журнал) скинутиКешЖурналуП(); рез(r && r.result); };
     t.onerror = е=>від(збійТранзакціїДбП(режим, t.error || е.target?.error || 'error: ' + ім));
     t.onabort = ()=>{

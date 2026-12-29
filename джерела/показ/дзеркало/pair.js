@@ -36,7 +36,7 @@ window.createMirrorPair = function(R) {
   }
   const homeArt=new Map(), seenGarments=new Map();
   let reverseKey='',failureEvent='',testingShelf=false,openingBlind=false;
-  const cardKey=(pack,pos)=>ключЗаписуОбразуП(pack)+'#'+pos;
+  const cardKey=адресаОбразуП;
   const measurements=()=>[['мр-зріст','Зріст'],['мр-талія','Талія']].filter(([id])=>Number(node(id)?.value)>0).map(([id,name])=>'<small>'+name+' · '+e(node(id).value)+' см</small>').join('');
   function home(){
     return '<div class="pair-start-actions">'+action(R.hasCase()?'pair-summary':'pair-occasion','Зібрати образ','',true)+action('assess','Оцінити вбрання')+'</div>'+
