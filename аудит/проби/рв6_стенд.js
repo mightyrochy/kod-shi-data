@@ -3552,8 +3552,10 @@ function підсумокМоделі(){
     await згорнутиПару();
     if (await стор.locator('#аркуш-готово').isVisible()) await стор.click('#аркуш-готово');
     await стор.click('#mirror-person');
-    const кнопка = ід === 'проф-блок' ? '[data-ux=pair-name]' : ід === 'ф-блок' ? '[data-ux=pair-photos]' : '[data-аркуш="' + ід + '"]';
-    await стор.locator(кнопка + ':visible').click();
+    // Розділ відкриває рядок огляду; у збірках до #7612 імʼя й фото мали ще кнопки над оглядом.
+    const рядок = '[data-аркуш="' + ід + '"]:visible';
+    const кнопка = {'проф-блок': '[data-ux=pair-name]:visible', 'ф-блок': '[data-ux=pair-photos]:visible'}[ід];
+    await стор.locator(кнопка ? рядок + ', ' + кнопка : рядок).first().click();
   };
   const діяПари = async ключ => {
     await згорнутиПару();
