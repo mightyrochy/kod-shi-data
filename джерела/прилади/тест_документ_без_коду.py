@@ -1749,6 +1749,56 @@ class ПодіїОбходу(unittest.TestCase):
                       self.процес)
 
 
+class ВикладкаПісляПублікації(unittest.TestCase):
+    """#7665: кінець запуску самозлиття від `repository_dispatch` не дає `workflow_run`, тож викладку після пуша
+    публікації кличе сам крок. Крок із `zbirka.yml` ганяється на тимчасовому репозиторії, `gh` — підміна."""
+
+    @staticmethod
+    def прочитати(шлях):
+        with open(os.path.join(КОРІНЬ, шлях), encoding="utf-8") as ф:
+            return ф.read()
+
+    def опублікувати(self, подія):
+        крок = self.прочитати(".github/workflows/zbirka.yml").split("- name: закомітити артефакт\n", 1)[1]
+        сценарій = textwrap.dedent(re.search(r"        run: \|\n((?:(?: {10}[^\n]*)?\n)+)", крок).group(1))
+        with tempfile.TemporaryDirectory() as тека:
+            основа, робоча = os.path.join(тека, "origin.git"), os.path.join(тека, "work")
+            git = lambda *а, де=робоча: subprocess.run(["git", *а], cwd=де, check=True, capture_output=True)
+            git("init", "-q", "--bare", "-b", "main", основа, де=тека)
+            git("clone", "-q", основа, робоча, де=тека)
+            os.makedirs(os.path.join(робоча, "аудит"))
+            for вміст in ("було", "стало"):
+                with open(os.path.join(робоча, "аудит", "БЕКЛОГ.md"), "w", encoding="utf-8") as ф:
+                    ф.write(вміст)
+                if вміст == "було":
+                    git("add", "-A")
+                    git("-c", "user.name=т", "-c", "user.email=t@t", "commit", "-qm", "основа")
+                    git("push", "-q", "origin", "HEAD:main")
+            виклики = os.path.join(тека, "gh")
+            р = subprocess.run(
+                ["bash", "-eo", "pipefail", "-c", 'gh() { echo "$*" >> "$VYKLYKY"; }\n' + сценарій], cwd=робоча,
+                env={**os.environ, "PRODUKT": "false", "GITHUB_EVENT_NAME": подія, "GITHUB_REPOSITORY": "o/r",
+                     "GITHUB_STEP_SUMMARY": os.devnull, "RUNNER_TEMP": тека, "VYKLYKY": виклики},
+                text=True, capture_output=True, check=False)
+            self.assertEqual(р.returncode, 0, р.stdout + р.stderr)
+            self.assertIn("запушено", р.stdout)
+            if not os.path.exists(виклики):
+                return ""
+            with open(виклики, encoding="utf-8") as ф:
+                return ф.read()
+
+    def test_після_repository_dispatch_крок_кличе_викладку(self):
+        виклик = self.опублікувати("repository_dispatch")
+        self.assertEqual(виклик, "api -X POST repos/o/r/dispatches -f event_type=vyklasty-sait\n")
+        self.assertIn("  repository_dispatch:\n    types: [vyklasty-sait]\n",
+                      self.прочитати(".github/workflows/pages.yml"))
+
+    def test_інші_запуски_зайвої_викладки_не_додають(self):
+        for подія in ("workflow_run", "issue_comment", "schedule", "push"):
+            with self.subTest(подія=подія):
+                self.assertEqual(self.опублікувати(подія), "")
+
+
 class КількаPR:
     """API кількох відкритих PR із копій записаної голови #4957: кожен PR — своя `ЗаписAPIКоду`."""
 
