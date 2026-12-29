@@ -64,8 +64,11 @@ module.exports = async function перевіритиВидаленняОбраз
       !await w.відкритиОбразЗаІдП(прогін+'#0') && !!await w.відкритиОбразЗаІдП(прогін+'#1')
       && w.eval("П.картки[Екран.стан.образ.поз].опис")==='Пальто');
     await w.Rack.openManual('manual:m');
+    w.eval("ДАНІ_ПРОФІЛЮ_П.sex = 'man'");
     натиснути('#mirror-extras [data-ux="look-delete-card"]');
     await чекатиНа(()=>$('#look-confirm'), 'Запит з ручної картки');
+    тест('Чоловікові попередження каже «надіслав»', /вже надіслав власникові/.test($('#mirror-sheet').textContent));
+    w.eval('ДАНІ_ПРОФІЛЮ_П.sex = null');
     натиснути('#look-confirm');
     await чекатиНа(()=>$('#look-undo') && плиток()===1,'Прибрано ручний образ');
     w.MirrorRoom.close();

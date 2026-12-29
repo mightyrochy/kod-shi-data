@@ -152,7 +152,7 @@ async function запитатиВидаленняОбразівП(адреси){
   if (!запит) return збійВидаленняОбразівП();
   кімната.dialog(запит.назви.length === 1 ? 'Видалити образ?' : 'Видалити вибрані образи?',
     '<ul class="look-names">' + запит.назви.map(н => '<li>' + кімната.escape(н) + '</li>').join('') + '</ul>' +
-    '<p>' + ПОПЕРЕДЖЕННЯ_ОБРАЗІВ_П + '</p><div class="rack-actions">' +
+    '<p>' + заСтаттюП(ПОПЕРЕДЖЕННЯ_ОБРАЗІВ_П) + '</p><div class="rack-actions">' +
     '<button type="button" id="look-confirm" class="studio-primary">Видалити</button>' +
     кімната.button('close-sheet', 'Залишити') + '</div>');
   const кнопка = $('look-confirm');
