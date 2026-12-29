@@ -11,7 +11,7 @@ from pathlib import Path
 from внутрішня_мова import ПОТРЕБИ
 from . import питання_речі, розміри, умови_речі
 from .драбина import ДРАБИНА, ГІЛКИ, ЩАБЛІ
-from .стать import ЖІНКА
+from .стать import ЖІНКА, ЧОЛОВІК
 from .читач import ЦІЛЕ, ПОЛЯ, БезПропусків, Межа, Хибне
 
 
@@ -276,6 +276,10 @@ def вимоги_коментаря(стать=ЖІНКА):
 def схема(інструменти=None, стать=ЖІНКА):
     """Договір цього ходу; розміри в ньому — шкалою людини. Форми аргументів інструментів приходять даними з мосту."""
     поля = dict(_ПОЛЯ)
+    if стать == ЧОЛОВІК:
+        поля["named_items"] = {**поля["named_items"], "description": (
+            "When he says he likes colour in general («люблю колір»), record one colour wish with colours.family "
+            "covering all chromatic families together, hers=no and his words. Do not pick a particular colour or scheme.")}
     виклик = (інструменти or {}).get("схема") or {}
     варіанти = []
     for варіант in виклик.get("oneOf", ()):

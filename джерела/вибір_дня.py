@@ -235,7 +235,7 @@ def перелік(вхід):
 
 
 # ── КРОК 1: ПРОМПТ ──────────────────────────────────────────────────────────
-def _оголошення(є_своє=False):
+def _оголошення(є_своє=False, його_основа=False):
     """Дає стилістці факти, корпусні підказки й форму її вибору. `є_своє` — у шафі є речі на цей день."""
     import збирач_промптів as ЗП
     import спільні_вимоги as ВИМ
@@ -287,7 +287,9 @@ def _оголошення(є_своє=False):
             "Everything in bases suits her; ready_palettes are examples built from it. Weigh them against her day and her own "
             "words. When one gives this day its own mood, take it whole, not the safest one: give its id in palette, say in "
             "scheme_reasons and base_reasons why it fits, and leave scheme, base, saturation and accent null. When another "
-            "of her colours serves the day better, leave palette null and build your own.",
+            "of her colours serves the day better, leave palette null and build your own." if not його_основа else
+            "Choose a whole ready palette by id for this day. Keep its quiet base and one accent. Leave the separate "
+            "scheme, base, saturation and accent fields null.",
             *(("The looks of the day are built on her_wardrobe first. Among the palettes that suit her and this day, take the "
                "one in whose colours most of a whole look of hers already is, and order other_palettes the same way, "
                "keeping every one that suits the day. Her own words about colour come before her wardrobe.",) if є_своє else ()),
@@ -385,7 +387,7 @@ def промпт(вхід):
     if not треба_обрати(вхід):
         return {"нічого": True, "лишила": []}
     пер = перелік(вхід)
-    return {"промпт": json.dumps(ЗП.зібрати(_оголошення(bool(пер["своє"])), дані_промпта(пер)), ensure_ascii=False),
+    return {"промпт": json.dumps(ЗП.зібрати(_оголошення(bool(пер["своє"]), вхід.get("його_основа")), дані_промпта(пер)), ensure_ascii=False),
             "лишила": _що_лишила(її), "схем": len(пер["схеми"]), "основ": len(пер["основи"]) + len(пер["інші_основи"])}
 
 
@@ -575,6 +577,11 @@ def _рішення(вхід, відповідь=None, без_моделі=None,
         if not isinstance(об, dict):
             без_моделі, чому_код = "unreadable(%s)" % (чому_не or ПР.ПРИЧИНА_НЕМАЄ_JSON), "unreadable"
     готова, об = _взяти_готову(об if isinstance(об, dict) else {}, пер, відхилено)
+    if not готова and вхід.get("його_основа") and пер["готові"] and без_моделі is None:
+        # K-MEN-16: зі свідомим вибором це поле не приходить. Окремі частини не підміняють його готову пару.
+        ід = пер["готові"][0]["ід"]
+        відхилено.append(f"whole_palette_required:K-MEN-16 · taken={ід}")
+        готова, об = _взяти_готову({"palette": ід}, пер, відхилено)
     решта = _решта_готових(об, готова, пер, відхилено)
     обрала, причини = {}, {}
 

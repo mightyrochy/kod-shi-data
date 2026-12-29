@@ -444,13 +444,44 @@ def _основа(назва):
 _спека = погода("hot")
 
 
+_СТИЛІ_З_БАРВАМИ = {"streetwear", "sporty", "preppy", "rock", "minimalism"}
+
+
+def своя_палітра(д):
+    """K-MEN-16, BREAKS. Стиль несе барви сам, а «люблю колір» приходить як бажання барв без окремої речі."""
+    from ..вимоги import названі_кольори
+
+    return bool(_код_названо(д, ()) or жалоба(д, ()) or названі_стилі(д) & _СТИЛІ_З_БАРВАМИ
+                or названі_кольори(д.бажання))
+
+
+def основа_палітри(ситуація):
+    """Та сама нагода до складання образу, поки відомі тільки день і слова чоловіка."""
+    from types import SimpleNamespace
+    from ..вимоги import бажання
+
+    д = SimpleNamespace(ситуація=ситуація, бажання=бажання(ситуація))
+    if своя_палітра(д):
+        return None
+    return "буденне" if _основа("буденне")(д, ()) else "основне"
+
+
+def _слово_про_барви(д, типові):
+    """Для готової палітри важлива доза, самі відтінки в неї вже є."""
+    схема = д.вхід_схеми.схема
+    if своя_палітра(д) or схема and (схема.її_вибір or схема.її_гама):
+        return ""
+    return "one accent in the chosen palette" if взяті_кольори(д) else типові
+
+
 def _барви_основи(д):
-    """K-MEN-16: основа барв — лише поки палітри дня не взято."""
-    return "" if взяті_кольори(д) else "; navy, grey, white"
+    барви = _слово_про_барви(д, "navy, grey, white")
+    return "; " + барви if барви else ""
 
 
 def _буденна_основа(д):
-    барви = "" if взяті_кольори(д) else " Navy, grey, white, light blue, one accent."
+    барви = _слово_про_барви(д, "navy, grey, white, light blue, one accent")
+    барви = f" {барви.capitalize()}." if барви else ""
     чим = "top" if _спека(д, ()) else "layer"
     return f"No style named: easy everyday pieces; outfits differ in {чим}, trousers and shoes.{барви}"
 

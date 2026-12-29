@@ -7228,6 +7228,41 @@ class Ядро_РічУСхемі(unittest.TestCase):
 
 
 class Ядро_ГотовіПалітриЇї(unittest.TestCase):
+    def test_основа_чоловіка_й_одна_його_барва(self):
+        """K-MEN-16. Запис Аркадія з десятки #7673. Його слова, стиль і код сильніші за звичну основу."""
+        from ядро.тести.тест_готові_палітри import палітри, профіль
+        from ядро import палітра_дня
+        from ядро.поняття import Ситуація
+        import вибір_дня
+
+        from ядро.відтінки import ВІДТІНКИ
+
+        риси = dict(skin_depth="light", skin_undertone="cool", hair_depth="mid_deep", hair_tone="neutral",
+                    hair_grey="none", eye_family="grey", eye_depth="mid_lightness", clarity="soft")
+        він = dict(профіль(риси), sex="man")
+        звичні = палітри(він, подія="work")["готові"]
+        self.assertTrue(звичні)
+        основи = {"dark_blue", "dark_grayish_blue", "dark_purplish_blue", "medium_gray", "dark_gray", "light_gray",
+                  "bluish_gray", "dark_bluish_gray", "white", "bluish_white", "yellowish_white", "light_blue"}
+        свої = set(виклик("палітри", dict(він["колір"], sex="man"))["її_кольори"]["усі"])
+        for п in звичні:
+            self.assertIn(п["вибір"]["база"], основи)
+            self.assertIn(п["вибір"]["акцент"], свої)
+            self.assertTrue({к["ключ"] for к in п["кольори"]} <= свої)
+            self.assertLessEqual(len(п["кольори"]), 3)
+        день = палітра_дня.вхід_вибору({"профіль": він}, Ситуація(1))
+        обрана = вибір_дня.прийняти(день, '{"base":"black","scheme":"tonal"}')["вибір"]
+        self.assertIn(обрана.get("ід_палітри"), {п["ід"] for п in день["готові"]})
+        self.assertIn("акцент", обрана["палітра"])
+        self.assertEqual({п["вибір"]["схема"] for п in палітри(він, схема="тональна")["готові"]}, {"тональна"})
+        вибір = {"база": "black", "база_hex": ВІДТІНКИ["black"]["hex"], "обрала": {"base": "her"}}
+        свої = палітри(dict(він, палітра={"вибір_кольору": вибір}))["готові"]
+        self.assertEqual({п["вибір"]["база"] for п in свої}, {"black"})
+        винятки = [{"письмовий_код": "black_tie"}, {"бажання": ({"colours.family": ["red", "blue"]},)},
+                   *({"бажання": ({"style": [стиль]},)} for стиль in ("preppy", "streetwear", "sporty", "rock", "minimalism"))]
+        for сказане in винятки:
+            self.assertEqual(палітри(він, **сказане)["готові"], палітри(профіль(риси), **сказане)["готові"], сказане)
+
     def test_палітра_складена_лише_з_того_що_про_неї_відомо(self):
         """Річ-колір-межі, #6708. Різні риси — різні палітри; невідома риса ролі не дає й названа браком."""
         from ядро.тести.тест_готові_палітри import СВІТЛА, ТЕМНА, кольори, палітри, профіль

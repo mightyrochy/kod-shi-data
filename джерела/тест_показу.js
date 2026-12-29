@@ -9442,6 +9442,12 @@ async function звіритиРедакціюВидалення(){
            && ряди[0].querySelector("i").style.background === rgb(колір.moderate_blue.hex)
            && $("пал-її").textContent.includes(речення(мої.чому)) && $("пал-перелік").firstChild.textContent === "Готові палітри",
            $("пал-її").innerHTML);
+      w.eval("ДАНІ_ПРОФІЛЮ_П.sex = 'man'; намалюватиЇїКольориП()");
+      тест("чоловік спершу бачить основу, потім ті самі барви для яскравого",
+           [...$("пал-її").querySelectorAll("h3")].map(н => н.textContent).join() === "Основа,Для яскравого"
+           && [...$("пал-її").querySelectorAll("li")].map(н => н.textContent).join() ===
+              [...мої.нейтралі, ...мої.родини.flatMap(р => р.кольори)].map(к => к.назва).join(), $("пал-її").innerHTML);
+      w.eval("delete ДАНІ_ПРОФІЛЮ_П.sex; намалюватиЇїКольориП()");
       const її_чипи = [...$("пал-основа").querySelectorAll(".чип")].filter(ч => / · твій/.test(ч.textContent)).map(ч => ч.dataset.ключ.split(":")[1]);
       тест("«Увесь вибір» позначає її кольори й лишає решту", її_чипи.length > 0 && її_чипи.every(к => мої.усі.includes(к))
            && $("пал-основа").querySelectorAll(".чип").length > її_чипи.length + 1, її_чипи);
