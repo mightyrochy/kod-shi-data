@@ -99,6 +99,33 @@ class Теми(TestCase):
         self.assertEqual(тема(мета_важливо=("comfort",)), "what_she_will_not_wear")
         self.assertEqual(тема(відмови=Факт((), "її_слова", "без обмежень")), "what_matters_to_her_that_day")
 
+    def test_чоловіка_про_клуб_питаємо_про_враження_а_не_про_тіло(self):
+        import слова_про_нього
+        from ядро import запит
+
+        def отримати(стать, **поля):
+            с = день(етап("club"), подія="celebration", смуга_погоди="warm", **поля)
+            зап = запит.запит_розмови(с, [{"хто": "вона", "текст": "Іду в клуб"}], стать=стать)
+            модель = слова_про_нього.запит("розмова", зап.модель) if стать == "man" else зап.модель
+            тіло = json.loads(модель["messages"][0]["content"])
+            return тіло["still_unknown"], next(р for р in тіло["task"]["rules"] if "still_unknown" in р)
+
+        вона, запрошення = отримати("woman")
+        self.assertEqual(вона[0], {"topic": ВАЖЛИВЕ, "for": "what the look brings out, what is left out"})
+        self.assertIn("her latest message", запрошення)
+        він, запрошення = отримати("man")
+        self.assertEqual(він[0]["topic"], "how_he_wants_to_look_and_what_he_will_not_wear")
+        self.assertIn("relaxed, polished or noticeable", він[0]["for"])
+        self.assertIn("his latest message", запрошення)
+        self.assertIn("never ask what to reveal", він[0]["for"])
+        self.assertIn("dancing", [т["topic"] for т in він])
+        self.assertEqual(отримати("man", мета_важливо=("comfort",))[0][0]["topic"], "what_he_will_not_wear")
+        self.assertEqual(отримати("man", відмови=Факт((), "її_слова", "нічого"))[0][0]["topic"], "how_he_wants_to_look")
+        усі = json.dumps(слова_про_нього.тіло({"still_unknown": теми_поради.для_моделі(ситуація.порожня(ЛІТО))}))
+        self.assertIn("help him choose", запрошення)
+        for слово in ("_her_", "she ", "_she_", "heels", "skirt", "brings out"):
+            self.assertNotIn(слово, усі)
+
     def test_нема_питання_без_поля_відповіді(self):
         with self.assertRaises(ValueError):
             теми_поради.Тема("carrying_or_leading", "bag, free hands", ())
