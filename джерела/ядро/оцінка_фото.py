@@ -576,15 +576,15 @@ class Факти:
         """Знахідка «не під день», яку стилістка назвала або знімає перевіреною зміною."""
         if self.розмова or self.непевні or not self.не_під_день:
             return None
-        for р in поля["answer"] + поля["change"]:
-            for н in р["about"]:
-                if н in self.не_під_день:
-                    return н
         for р in поля["change"]:
             if зміна := self.зміна(р):
                 for н in self.межа.факти[зміна].get("solves", ()):
                     if н in self.не_під_день:
                         return н
+        for р in поля["change"] + поля["answer"]:
+            for н in р["about"]:
+                if н in self.не_під_день:
+                    return н
         return None
 
     def прогалини(self, прийняті, вердикт=None):
