@@ -89,8 +89,7 @@ def схема(стать=ЖІНКА):
                                           "description": "only when she gives this size to that item alone; "
                                                          "a suit jacket is an outer layer"}}
     return {"type": "object", "additionalProperties": False, "required": ["in", "is"], "properties": {
-        "in": {"type": "string", "enum": ["letters", *_ШКАЛИ[стать].межі]},
-        "is": {"type": ["string", "number"], "description": "Gloves: retain palm girth (22 cm)"}, **для}}
+        "in": {"type": "string", "enum": ["letters", *_ШКАЛИ[стать].межі]}, "is": {"type": ["string", "number"]}, **для}}
 
 
 _ОДЯГ = frozenset(("dress", "jumpsuit", "top", "bottom", "outer layer", "set", "underwear and sleepwear", "swimwear"))

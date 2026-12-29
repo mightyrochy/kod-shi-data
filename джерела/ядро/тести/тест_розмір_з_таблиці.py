@@ -4,7 +4,7 @@ from dataclasses import replace
 from pathlib import Path
 from unittest import TestCase
 
-from ядро import вирок_розміру, додатки, запит, картка, покупка, пошук_покупки, примірка, пул, розбір, розміри, ситуація, суд
+from ядро import вирок_розміру, договір_розмови, додатки, запит, картка, покупка, пошук_покупки, примірка, пул, розбір, ситуація, суд
 from ядро.записи_речей import вкласти
 from ядро.знання import профіль_суду
 from ядро.тести.тест_н2 import _відповідь, _облік
@@ -135,7 +135,11 @@ class РозмірЗаТаблицею(TestCase):
                     self.assertIn("долоні", примірка.міра(в.слово))
                 else:
                     self.assertEqual(в.розмір, розмір)
-        self.assertIn("22 cm", розміри.схема()["properties"]["is"]["description"])
+        for стать in ("woman", "man"):
+            схема = договір_розмови.схема(стать=стать)
+            опис = схема["properties"]["facts"]["properties"]["clothes_size"]["properties"]["value"]["description"]
+            self.assertIn("22 cm", опис)
+            self.assertEqual(json.dumps(схема).count("22 cm"), 1)
 
     def test_панчішне_за_взуттям_і_літерами(self):
         """Середина ряду 35–37 та обидва краї — те саме. M колготок не порівнюємо з номером взуття."""
