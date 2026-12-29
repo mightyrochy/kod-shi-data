@@ -171,6 +171,8 @@ class Відповідь(unittest.TestCase):
         мода = next(с.текст for с in розмова.СЛОВА if с.код == "K-REG-04")
         for слово in ("Vogue UA", "autumn-winter 2026/27", "faux fur", "white denim", "rolled-up sleeves"):
             self.assertIn(слово, мода)
+        # «Чи модні балетки?» — рядок про хутро не відповідь, а в розмові стояв щоразу.
+        self.assertIn("another thing, name none of these", мода)
 
     def test_суд_речі_несе_її_шафу_без_теми(self):
         """R-USE-06: «чи брати» каже, що з її речей із нею носитиме, — шафа йде із судом речі, темою її не просять."""
@@ -232,7 +234,7 @@ class РозмоваЗЧоловіком(unittest.TestCase):
     def test_слова_першого_ходу(self):
         слова = self._слова(слова_правил.РОЗМОВА)
         self.assertEqual({код for код in слова if код.startswith("K-MEN")},
-                         {"K-MEN-72", "K-MEN-09", "K-MEN-01", "K-MEN-28", "K-MEN-34"})
+                         {"K-MEN-72", "K-MEN-22", "K-MEN-09", "K-MEN-01", "K-MEN-28", "K-MEN-34"})
         self.assertIn("no surprise or refusal", слова["K-MEN-72"])
         self.assertIn("only for a goal he named", слова["K-MEN-09"])
         self.assertIn("K-MEN-68.wardrobe", self._слова(слова_правил.РОЗМОВА_З_ФАКТАМИ))

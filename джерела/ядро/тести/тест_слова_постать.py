@@ -196,6 +196,10 @@ class Чоловікові(unittest.TestCase):
         self.assertIn("mid-seat", self._слова(день, сорочка, низ, вид="ремонт")["K-MEN-29"])
         self.assertIn("always tucked in", self._слова(день, сорочка, низ, жакет, вид="ремонт")["K-MEN-29"])
         self.assertNotIn("K-MEN-29", self._слова(день, _річ("place top | kind t-shirt", "ф"), низ, вид="ремонт"))
+        стійка = "place top | kind shirt | collar type stand"
+        self.assertIn("K-MEN-29", self._слова(день, _річ(стійка, "ст"), низ, вид="ремонт"))
+        вишиванка = _річ(стійка + " | pattern what folk ornament; size medium; where one spot", "ви")
+        self.assertNotIn("K-MEN-29", self._слова(день, вишиванка, низ, жакет, вид="ремонт"))
         штани = "place bottom | kind trousers | hem {} | fit hips straight | toward hem even"
         self.assertIn("K-MEN-05", self._слова(день, _річ(штани.format("floor"), "д"), вид="опис"))
         for край in ("foot / floor", "ankle"):

@@ -45,7 +45,7 @@
     saidNow(p,said);
   }
   // Порівняння й образи, збережені з кодом місця замість слова, читаються тією самою таблицею показу.
-  const kindWord=p=>{const w=СЛОТ_НАЗВ_П[p.slotLabel]||p.slotLabel||'';return w.charAt(0).toUpperCase()+w.slice(1);};
+  const kindWord=p=>{const w=назваСлотаП(p.slotLabel)||p.slotLabel||'';return w.charAt(0).toUpperCase()+w.slice(1);};
   const makeId=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
   const safeLink=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch{return '';}};
   const imageUrl=s=>typeof s==='string'&&s.startsWith('data:image/jpeg;base64,')?s:safeLink(s);
@@ -680,7 +680,7 @@
   }
   function shelf(items,d,source,record){return '<div class="pair-piece-shelf" aria-label="Речі образу">'+items.map((p,i)=>'<button type="button" data-ux="rack-item" data-value="'+e(pieceValue(d,source,record,i))+'" aria-label="'+e(p.name)+'">'+photo(p)+'</button>').join('')+'</div>';}
   function reverse(record,d){
-    return M.seal(record.things.map(t=>t.color),record.worn,76)+'<p><strong>'+e(record.name)+'</strong></p><small>'+e([record.occasion,record.date?new Intl.DateTimeFormat('uk-UA',{day:'numeric',month:'long',year:'numeric'}).format(record.date):''].filter(Boolean).join(' · '))+'</small><p>До придбання: '+e(receipt(record.things,d))+'</p>'+(record.worn?'<strong>Вдягала</strong>':'');
+    return M.seal(record.things.map(t=>t.color),record.worn,76)+'<p><strong>'+e(record.name)+'</strong></p><small>'+e([record.occasion,record.date?new Intl.DateTimeFormat('uk-UA',{day:'numeric',month:'long',year:'numeric'}).format(record.date):''].filter(Boolean).join(' · '))+'</small><p>До придбання: '+e(receipt(record.things,d))+'</p>'+(record.worn?'<strong>'+заСтаттюП('Вдягала')+'</strong>':'');
   }
   async function chosen(side,ctx=scope()){
     if(![0,1].includes(side))return;
@@ -841,7 +841,7 @@
     const v=d.saved.find(r=>r.id===id);if(!v)return;selectedRecord=id;picker='';
     const first=v.things.find(t=>imageUrl(t.image))||v.things[0];
     R.showExtra('saved',v.name,R.pair.relation('<div class="pair-eyebrow">Образ</div>'+(first?photo(first):''),'','<div class="pair-eyebrow">Про образ</div>'+reverse(v,d),'pair-record')+
-      shelf(v.things,d,'saved',id)+details(v.things,d,null)+toolsLine([b('rack-worn',v.worn?'Зняти позначку «Вдягала»':'Позначити «Вдягала»','так',v.id),b('rack-edit-saved','Редагувати','',v.id)]),b('library','Мої образи','назад'),['Спитати про збережений образ','Що можна змінити в образі «'+v.name+'» з речами '+v.things.map(p=>'«'+p.name+'»').join(', ')+'?']);
+      shelf(v.things,d,'saved',id)+details(v.things,d,null)+toolsLine([b('rack-worn',заСтаттюП(v.worn?'Зняти позначку «Вдягала»':'Позначити «Вдягала»'),'так',v.id),b('rack-edit-saved','Редагувати','',v.id)]),b('library','Мої образи','назад'),['Спитати про збережений образ','Що можна змінити в образі «'+v.name+'» з речами '+v.things.map(p=>'«'+p.name+'»').join(', ')+'?']);
   }
   const registrations={
     'rack-found':()=>showFound(),catalog:()=>searchPage(),anchor:()=>closet('anchor'),buy:()=>buy(),closet:()=>closet(),compose:()=>compose(),

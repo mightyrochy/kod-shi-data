@@ -634,6 +634,10 @@ _мало_інтересу = усі(не(тихо), будь(намір(*_СМІ
     Слово("K-MEN-59",
           _вийти,
           усі(_на_вибір_дня, _основа("вихід")), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
+    Слово("K-MEN-45",
+          "Beach: swim shorts to mid-thigh, over them a linen shirt or a polo; for town, hotel or dinner he changes into linen "
+          "trousers or ordinary shorts.",
+          усі(_на_вибір_дня, місце_дня("beach")), (СКЛАДАННЯ,), кому=ЧОЛОВІК),
     # K-MEN-68 із барвами K-MEN-16; одну мову образу (K-MEN-69) каже спільне K-REG-01.
     Слово("K-MEN-68",
           _буденна_основа,

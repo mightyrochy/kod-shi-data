@@ -35,7 +35,7 @@ axis alone gives a known failure.» Отже:
   · олива: «For olive complexions the recommendation is muted, desaturated shades,
     because a bright carnation pink gives a bolder result than intended» — вхід
     `F["шкіра"]["undertone"] == "оливковий"` (слово самого коду, своєї межі тут нема),
-    межа гучності — `реєстр_правил.C["hi_C"]`, та сама, якою система вже зве колір
+    межа гучності — `реєстр_константи.C["hi_C"]`, та сама, якою система вже зве колір
     гучним. Застереження — про яскраву рожеву; теплу червону (цегляну, помаранчеву) той самий
     корпус радить оливковій і золотавій прямо, тож теплого боку (`bases._бік_тону`) умова не чіпає;
   · дитяча рожева: «baby pinks carry a lot of white pigment, so they belong on very
@@ -60,6 +60,7 @@ import math
 from ядро import вимір_кольору as cs
 import face_contrast as КОНТР
 import face_features as _ОБ
+import реєстр_константи as РЕЄСТР
 
 
 # ── СХОДИНКА: ДАНІ ПРОДУКТУ, ТОЧКА — HEX ВІДТІНКУ ────────────────────────
@@ -247,7 +248,6 @@ def _умови_R_MUA_03(сх, шкіра, дуже_світла):
     """(зійшлось, заява) для двох іменованих умов R-MUA-03: гучна нетепла на оливі й дитяча рожева."""
     import bases as _ОС
     import внутрішня_мова as _ВМ
-    import реєстр_правил as РЕЄСТР
     if (шкіра.get("undertone") == "оливковий"
             and (сх.get("C") or 0.0) >= float(РЕЄСТР.C["hi_C"])
             and _ОС._бік_тону(cs.lch(сх["lab"])[2]) <= 0):

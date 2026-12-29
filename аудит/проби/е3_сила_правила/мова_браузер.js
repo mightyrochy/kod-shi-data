@@ -5,7 +5,9 @@ const {chromium} = require('playwright');
 const [файл, кеш] = process.argv.slice(2);
 const html = fs.readFileSync(файл, 'utf8');
 const штамп = (html.match(/const ЗБІРКА_ПОКАЗУ\s*=\s*"([^"]+)"/) || [])[1] || '';
-const код = `import json, language_gate as м, реєстр_правил as р
+const код = `import json, language_gate as м
+from реєстр_константи import REGISTRY
+from реєстр_сила import зн
 результати = []
 for текст, поле, правило, сила in [
     (м._КЕЙСИ[0][0], 'порушення', 'R-ONB-06', 'hard'),
@@ -14,11 +16,11 @@ for текст, поле, правило, сила in [
     ('Красивое платье', 'порушення', м.ЯРУС_УКРАЇНСЬКОЇ, 'hard')]:
     for тір in [None, 'T3']:
         if тір:
-            р.REGISTRY['__проба_мови_T3'] = dict(t=тір, val=1, прав=[правило])
+            REGISTRY['__проба_мови_T3'] = dict(t=тір, val=1, прав=[правило])
         try:
             в = м._перевірити_обчислити(текст)
             з = next(з for з in в[поле] if з['правило'] == правило)
-            оч = р.зн(правило, сила, з['суть'], [], '')
+            оч = зн(правило, сила, з['суть'], [], '')
             assert з['сила'] == оч['сила']
             assert з.get('стеля_тіру') == оч.get('стеля_тіру')
             assert {'регістр', 'сила_нп', 'сила_нп_джерело', 'блокує'} <= з.keys()
@@ -26,7 +28,7 @@ for текст, поле, правило, сила in [
             результати.append(dict(правило=правило, тір=тір, знахідка=з))
         finally:
             if тір:
-                del р.REGISTRY['__проба_мови_T3']
+                del REGISTRY['__проба_мови_T3']
 json.dumps(результати, ensure_ascii=False)`;
 let сервер, браузер;
 (async () => {

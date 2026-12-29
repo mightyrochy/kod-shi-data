@@ -20,9 +20,9 @@
 import copy
 import re
 
-from ядро.договір_розмови import НОМЕРИ_СЛІВ as _НОМЕРИ_СЛІВ, РІЧ_З_ЇЇ_СЛІВ as _РІЧ_З_ЇЇ_СЛІВ, СЛОВА as _СЛОВА
+from ядро.договір_розмови import НАЗВА_КОЛЬОРУ as _НАЗВА_КОЛЬОРУ, НОМЕРИ_СЛІВ as _НОМЕРИ_СЛІВ, РІЧ_З_ЇЇ_СЛІВ as _РІЧ_З_ЇЇ_СЛІВ, СЛОВА as _СЛОВА
 from ядро.місце_речі import ЙОГО_СЛОТИ as _ЙОГО_СЛОТИ, місця_зміни as _місця_зміни
-from ядро.пошук_покупки import НЕ_ЇЙ, ПАРАМЕТРИ as ПАРАМЕТРИ_ПОШУКУ
+from ядро.пошук_покупки import НЕ_ЇЙ, ПАРАМЕТРИ as ПАРАМЕТРИ_ПОШУКУ, ЩЕ as _ЩЕ
 from ядро.слова_правил.розмова import ТЕМИ as _ТЕМИ_ПИТАННЯ
 from ядро.стать import ЖІНКА as _ЖІНКА
 
@@ -30,9 +30,12 @@ from ядро.стать import ЖІНКА as _ЖІНКА
 # лише місця, на які складання має речі (`місце_речі.місця_зміни`); чоловікові його місця дає `схема_виклику`
 _НОВЕ_МІСЦЕ = {"type": "string", "enum": _місця_зміни(_ЖІНКА),
                "description": "kind of the new item, only when she asks to swap to a different kind or to add one"}
+# Ще одна шукана річ того самого прохання («сукню і сумочку до неї»): ті самі ключі, описані раз — у самому пошуку.
+_ЩЕ_ШУКАНЕ = {к: {п: з for п, з in опис.items() if п != "description"} for к, опис in ПАРАМЕТРИ_ПОШУКУ.items()
+              if к not in ("made_by", "edge")}
 _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
              "description": "what she asks the new item to be: only the qualities she names that have a key, read against the old "
-                            "item when she compares (warmer than moderately is well and strongly)"}
+                            "item when she compares (warmer than moderately is well and strongly); colour in general is all families but the neutral ones"}
 
 ІНСТРУМЕНТИ = {
     "open_screen": {
@@ -211,6 +214,10 @@ _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
         "вхід": {"type": "object", "additionalProperties": False,
                  "properties": {**ПАРАМЕТРИ_ПОШУКУ,
                                 НЕ_ЇЙ: {"type": "boolean", "const": True, "description": "it is for another person"},
+                                _ЩЕ: {"type": "array", "minItems": 1, "maxItems": 3, "items": {
+                                    "type": "object", "additionalProperties": False, "required": ["record"], "properties": _ЩЕ_ШУКАНЕ},
+                                    "description": "the other things she asks to find in the same message, one entry for each, "
+                                                   "described as above; every one of them goes with goes_with too"},
                                 "goes_with": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
                                               "description": "ids of what she has or sees and wants something to go with; the "
                                                              "app compares every item with it; record is only what she asks "
@@ -230,7 +237,7 @@ _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
             "варіанти": {"type": "array", "description": "найкращі для неї зі знайденого, картками: ід, номер, назва, урл, ціна, "
                                                           "фото"},
             "решта": {"type": "array", "description": "ід інших знайдених, тим самим порядком: екран знайденого"},
-            "без_розміру": {"type": "object", "description": "{ід з решти: її розмір, якого зараз нема} — напис на плитці"}}},
+            "без_розміру": {"type": "object", "description": "{ід з решти: про її розмір — зараз нема, під замовлення чи що звірити} — напис на плитці"}}},
         "показ": "картка під реплікою: фото, назви й ціни речей, які оцінила модель, і дотик до решти; оцінку каже відповідь моделі",
         "ядро": True,
     },
@@ -404,6 +411,8 @@ def _без_посилань(схема):
     """Схема без `$ref`: форма, що не несе `$defs` (старий мовний шар), бачить запис речі лише як об'єкт."""
     if isinstance(схема, dict) and схема.get("$ref", "").endswith("/" + _НОМЕРИ_СЛІВ):
         return _СЛОВА
+    if isinstance(схема, dict) and схема.get("$ref", "").endswith("/" + _НАЗВА_КОЛЬОРУ):
+        return {"type": "string"}
     if isinstance(схема, dict):
         if "$ref" in схема:
             return {"type": "array" if "/properties/" in схема["$ref"] else "object",
