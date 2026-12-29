@@ -78,8 +78,8 @@
     if(!wasOpen&&drawerOpen&&following)showLatest();
     if(focus)node('чат-поле').focus({preventScroll:true});
   }
-  // Переносимо лише заголовок. Стрічка, поле, вкладення й обробники відповіді лишаються на місці.
-  const chat=node('mirror-conversation'),letter=node('mirror-letter'),head=chat.querySelector('.pair-chat-head');
+  // Шапка завжди перед стрічкою. Змінюємо лише вигляд розмови.
+  const chat=node('mirror-conversation'),letter=node('mirror-letter');
   const expand=node('pair-chat-expand'),back=node('pair-chat-back');
   let full=false,returning=false,originalTop=null,placedTop=null,placedHeight=0;
   function sizeChat(open,typing=false){
@@ -93,9 +93,9 @@
     document.documentElement.toggleAttribute('data-full-chat',full);
     document.querySelector('.studio-skip').inert=full;
     if(full){
-      chat.setAttribute('role','dialog');chat.setAttribute('aria-modal','true');chat.insertBefore(head,letter);
+      chat.setAttribute('role','dialog');chat.setAttribute('aria-modal','true');
     }else{
-      chat.removeAttribute('role');chat.removeAttribute('aria-modal');letter.prepend(head);
+      chat.removeAttribute('role');chat.removeAttribute('aria-modal');
     }
     expand.hidden=full;back.hidden=!full;
     setDrawer(drawerOpen);
@@ -155,12 +155,12 @@
     letter.addEventListener('scroll',()=>{
       if(!letter.clientHeight||letter.scrollTop===placedTop)return;
       // Коли з’являється клавіатура, браузер може посунути стрічку ще до ResizeObserver.
-      if(full&&following&&letter.clientHeight!==placedHeight)return;
+      if(placedHeight&&following&&letter.clientHeight!==placedHeight)return;
       placedTop=originalTop=null;
       following=Math.abs(letter.scrollTop-latestTop(letter))<2;
     },{passive:true});
     function fitLetter(){
-      if(full&&following)placeLetter(latestTop(letter));
+      if(following&&letter.clientHeight)placeLetter(latestTop(letter));
     }
     // Під час вимірювання багаторядкового поля висота стрічки змінюється й може
     // повернутися до попередньої за один кадр. Тоді ResizeObserver не спрацює.

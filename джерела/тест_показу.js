@@ -812,6 +812,25 @@ async function звіритиЧатМіжЕкранами(){
       const збереженоДо = JSON.stringify((await w.eval("усіСценарії()")).map(с => [с.ід, с.назва, JSON.stringify(с.поля)]));
       тест("«Нова розмова»: до дотику є стара розмова, вона названа без слів «код», «сценарій», «ші»",
            w.eval("ЧАТ_П.length") > 0 && кн.textContent === "Нова розмова" && !/код|сценарі|ші/i.test(кн.textContent), кн.textContent);
+      const спочатку = "почнімо спочатку";
+      const прохання = {app_action:{intent:"requested",quote:спочатку,tool:{name:"new_scenario",args:{}}}};
+      const перед = w.eval("ЧАТ_П.length");
+      for (let н=1; н<=2; н++){
+        await сказати(спочатку, прохання);
+        тест("Повтор словами лише питає дозволу почати наново, хід "+н,
+          w.eval("ЧАТ_П.length") > перед && w.eval("СЦ.ід") === ід
+          && d.querySelector("#чат-стрічка .репліка:last-child .картка-інструмента button")?.textContent.includes("Почати"),
+          w.eval("ЧАТ_П.at(-1)?.інструмент"));
+      }
+      await сказати(спочатку + " і покажи мої вподобання", {...прохання, profile_notes:"show"});
+      тест("Друга картка того самого ходу не скасовує запит почати наново",
+           w.eval("ЧАТ_П.at(-1)?.інструмент?.tool === 'profile_preferences'")
+           && d.querySelectorAll("#чат-стрічка button[data-new-chat]").length === 1, w.eval("ЧАТ_П.at(-1)?.інструмент"));
+      const застаріла = d.querySelector("#чат-стрічка button[data-new-chat]");
+      await сказати("Покажи ще", {reply:"Що хочеш побачити?"});
+      застаріла?.click();
+      тест("Після іншого ходу підтвердження в історії вже не діє",
+           !d.querySelector("#чат-стрічка .картка-інструмента button[data-new-chat]") && w.eval("СЦ.ід") === ід);
       кн.click();
       await new Promise(далі => setTimeout(далі, 0));
       тест("перший дотик лише називає: розмова на місці, кнопка питає",
@@ -848,6 +867,12 @@ async function звіритиЧатМіжЕкранами(){
            !d.getElementById("pair-chat-welcome").hidden && /Привіт, я Люстерко/.test(d.getElementById("pair-chat-welcome").textContent)
            && w.eval("ЧАТ_П.length") === 0, d.getElementById("pair-chat-welcome").hidden);
     }
+    await сказати("почнімо спочатку", {app_action:{intent:"requested",quote:"почнімо спочатку",tool:{name:"new_scenario",args:{}}}});
+    const згодаНаНову = d.querySelector("#чат-стрічка button[data-new-chat]");
+    згодаНаНову?.click();
+    await new Promise(далі => setTimeout(далі, 20));
+    тест("Після прохання словами тільки окремий дотик починає порожню розмову",
+         !!згодаНаНову && w.eval("ЧАТ_П.length") === 0);
     const відкрито = await w.eval("відкритиСценарій")(ід);
     const відновлено = () => w.eval("JSON.stringify(історіяДіалогуП(ЧАТ_П))");
     const стрічка = відновлено();
@@ -6420,9 +6445,12 @@ async function звіритиРедакціюВидалення(){
       відповіді.push(хідІ("new_scenario"));
       $("чат-поле").value = "почнімо новий сценарій";
       await w.eval("слатиЧатП()");
-      тест("new_scenario: новий порожній сценарій (функція кнопки «Новий»), у його розмові — лише картка",
-           w.eval("СЦ.ід") === null && w.eval("ЧАТ_П.length") === 1 && останні().інструмент.done === true
-           && /Почато нову нагоду\./.test(бульбашки()[0].textContent), w.eval("JSON.stringify(ЧАТ_П)"));
+      const початок = бульбашки().at(-1).querySelector("button[data-new-chat]");
+      тест("new_scenario: старі повідомлення лишаються до підтвердження", !!початок && w.eval("СЦ.ід") === зНазвою);
+      початок?.click();
+      await new Promise(далі => setTimeout(далі, 20));
+      тест("new_scenario: дотик до підтвердження починає порожню розмову",
+           w.eval("СЦ.ід") === null && w.eval("ЧАТ_П.length") === 0, w.eval("ЧАТ_П.length"));
       const зНема = {};
       const рН = await w.eval("інструментомП")({name: "delete_scenario", args: {id: безНазви}}, зНема);
       тест("ід, якого вже нема серед збережених (видалено між ходом і викликом), — «не знайшла», функцію не кликано",

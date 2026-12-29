@@ -77,10 +77,7 @@ async function інструментомП(виклик, запис, смугаП
       return {tool: ім, done: false, чекає_підтвердження: true, name: с.назва || '', час: с.час || null, ід: а.id,
               підтвердження};
     }
-    if (ім === 'new_scenario'){
-      const ок = новийСценарій();
-      return {tool: ім, done: ок === true, заміна: ок === true};
-    }
+    if (ім === 'new_scenario') return запитНовоїРозмовиП();
     if (ім === 'switch_profile'){
       const п = ПРОФІЛІ.find(п => п.ід === а.id);
       if (!п) return {tool: ім, done: false, збій: 'profile_not_found'};
