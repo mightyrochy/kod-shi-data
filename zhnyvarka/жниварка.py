@@ -2541,15 +2541,20 @@ def факти_з_картки(html_текст, url, селектори=None):
         галерея = кор.select_one('[class*="gallery"], [class*="product-image"], [class*="product__media"], '
                                  '[class*="swiper"], [class*="slider"], [class*="fotorama"], [class*="carousel"], '
                                  '[class*="photos"], [class*="images"], [class*="product-photo"]') or кор
-        # Галерея без обкладинки речі — блок «образ», «з цим купують» чи порожня карусель (maryline). Коли обкладинка є серед
-        # знімків, підписаних назвою речі, галерея — вони.
-        вузли, підпис = галерея.find_all(True), re.escape(" ".join((ф.get("назва") or "").split())) + r"(?:\W+(?:фото|photo))?\W*\d*"
-        підписані = [ел for ел in кор.find_all("img", alt=True)
-                     if ф.get("назва") and re.fullmatch(підпис, " ".join(ел["alt"].split()), re.I) and not _під_чужою_карткою(ел, url)]
+        # Галерея без обкладинки речі — блок «образ», «з цим купують» чи порожня карусель (maryline). Галерея речі тоді — знімки
+        # з підписом обкладинки («Спідниця Мальва — фото 2»), а без них — без підписаних назвою, що веде на іншу сторінку.
+        вузли, назва = галерея.find_all(True), " ".join((ф.get("назва") or "").split()).lower()
         кадри = lambda ели: {_кадр_і_площа(а)[0] for ел in ели for а in _адреси_картинок(ел)}
+        підпис = lambda ел: re.sub(r"\W+(?:фото|photo)?\W*\d*$", "", " ".join((ел.get("alt") or "").split()).lower())
         обкладинки = {_кадр_і_площа(а)[0] for а in ф["фото"]}
-        if обкладинки & кадри(підписані) and not обкладинки & кадри(вузли):
-            вузли = підписані
+        if назва and обкладинки and not обкладинки & кадри(вузли):
+            підписані = [ел for ел in кор.find_all("img", alt=True)
+                         if len(підпис(ел)) > 9 and назва.startswith(підпис(ел)) and not _під_чужою_карткою(ел, url)]
+            сусіди = {підпис({"alt": а.get_text(" ")}) for а in кор.find_all("a", href=True) if urljoin(url, а["href"]).split("?")[0] != url.split("?")[0]}
+            if обкладинки & кадри(підписані):
+                вузли = підписані
+            else:
+                вузли = [ел for ел in вузли if len(підпис(ел)) < 10 or підпис(ел) not in сусіди]
         картинки, чужих = [], 0
         # 21.09 (рядок 126): шукаємо по ВСІХ вузлах, а не лише по `img/source/a`, бо
         # brenda тримає мініатюри в `style="background-image:url(…)"` на `a`, а

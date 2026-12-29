@@ -334,15 +334,17 @@ class ЖниваДоКаталогу(unittest.TestCase):
                 self.assertEqual((картки, дочитано), ({}, False))
 
     def test_галерея_maryline_а_не_блок_образу(self):
-        """Кадри речі підписані її назвою; карусель «образ» показує інші речі, а та сама адреса Next.js — кожен раз інший знімок."""
-        кадр = "/_next/image?url=https%%3A%%2F%%2Fmedia.cdn.maryline.ua%%2F%s.PNG&amp;w=3840&amp;q=75"
-        img = '<img alt="%s" width="1920" src="' + кадр + '">'
-        ф = жниварка.факти_з_картки(
-            '<meta property="og:type" content="product"><meta property="og:image" content="https://media.cdn.maryline.ua/medium_A1.PNG">'
-            "<section><h1>Спідниця Мальва</h1><button>Купити</button>%s%s<div class='swiper'>%s</div></section>"
-            % (img % ("Спідниця Мальва", "A1"), img % ("Спідниця Мальва — фото 2", "A2"), img % ("Жакет чорний", "B1")),
-            "https://maryline.ua/catalog/spidnici/malva")
-        self.assertEqual([а.split("%2F")[-1].split(".")[0] for а in ф["фото"]], ["A1", "A2"])
+        """Кадри речі підписані її назвою; карусель «образ» показує інші речі. В адресі Next.js знімок названо в запиті."""
+        img = ('<img alt="%s" width="1920" src="/_next/image?url=https%%3A%%2F%%2Fmedia.cdn.maryline.ua%%2F%s.PNG&amp;w=3840&amp;q=75">')
+        образ = "<div class='swiper'>%s<a href='/catalog/zhakety/chornyi'>Жакет чорний</a></div>" % (img % ("Жакет чорний", "B1"))
+        свої = img % ("Спідниця Мальва", "A1") + img % ("Спідниця Мальва — фото 2", "A2")
+        for назва, кадри, очікує in (("Спідниця Мальва", свої, ["A1", "A2"]), ("Спідниця Мальва 01", свої, ["A1", "A2"]),
+                                     ("Спідниця Мальва", "", ["medium_A1"])):
+            with self.subTest(назва=назва, кадри=кадри):
+                ф = жниварка.факти_з_картки(
+                    '<meta property="og:type" content="product"><meta property="og:image" content="https://media.cdn.maryline.ua/medium_A1.PNG">'
+                    "<section><h1>%s</h1><button>Купити</button>%s%s</section>" % (назва, кадри, образ), "https://maryline.ua/catalog/spidnici/malva")
+                self.assertEqual([а.replace("%2F", "/").rsplit("/", 1)[-1].split(".")[0] for а in ф["фото"]], очікує)
 
     def test_кадри_й_матеріал_з_нової_сторінки_attico(self):
         """Кадр від кореня стає повною адресою, а матеріал усередині сумки — підкладкою, не складом."""
