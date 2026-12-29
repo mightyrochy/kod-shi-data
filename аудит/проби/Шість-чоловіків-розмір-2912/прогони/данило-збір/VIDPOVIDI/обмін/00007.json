@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about him from his photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"his_day_in_words\": \"He is 44 years old. He wears clothes size 54. He wears shoe size 46. He has nothing to wear in winter. He needs a dark jacket with a hood. He also needs everything to wear under that jacket. The clothes are for every day around the city. He gets around on foot and by minibus. It is freezing or around zero outside.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"puffer\", \"parka\", \"biker jacket\", \"bomber\", \"denim jacket\", \"windbreaker\", \"jacket\", \"shirt jacket\"], \"collar.type\": [\"hood\"], \"colours.lightness\": [\"dark\", \"very dark\"], \"season\": [\"winter\"]}, \"name\": \"темна куртка з капюшоном\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"his_words\"}], \"day\": {\"occasion\": {\"value\": \"everyday\", \"source\": \"his_words\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"his_words\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"walk\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"his_words\", \"occasion\": \"everyday\", \"stage\": 0, \"formality_range\": \"everyday\"}], \"place\": \"walk\", \"unknown\": [\"role\", \"month\", \"weekday\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#9d7e5c\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#472911\", \"height_cm\": 184, \"girths_cm\": {\"shoulders\": 122, \"bust\": 112, \"waist\": 102, \"hips\": 108}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Parka jacket with insulated hood, straight relaxed cut with a two-way front zip and storm flap, mid-thigh length, dark navy #1F2A3C, water-resistant matte nylon with down or thick synthetic fill\\nCrew-neck sweater, regular cut, hip length, deep burgundy #5E2430, merino wool blend\\nLong-sleeve base layer top, close but not tight cut, long enough to tuck in, charcoal #36383B, merino or thermal knit\\nTrousers, straight cut with a mid rise and room for a thermal layer, full length with a slight rest on the boot, dark graphite #2E3033, heavy brushed cotton twill\\nThermal long johns, close cut, ankle length, black #17181A, merino blend\\nLace-up winter boots, round toe with a side zip and deep-tread rubber sole, above the ankle, dark brown #3B2A20, water-resistant leather with warm lining\\nWarm socks, ribbed cut, mid-calf length, dark grey #45474A, wool blend\\nBeanie, close fit with a turned-up cuff, covering the ears, charcoal #36383B, wool knit\\nScarf, straight cut, medium length to wrap once and tuck into the jacket, muted olive #5A5B3C, soft wool\\nGloves, snug cut with a ribbed cuff, wrist length, dark brown #3B2A20, leather with fleece lining\\n\\nWhy this works: The long hooded parka keeps the cold off while you walk or wait for the minibus, and its two-way zip lets you sit comfortably. The thin warm layers underneath hold heat, and you can open the jacket when the ride gets stuffy. Dark navy and graphite make a calm, practical base for every day, while burgundy and olive add warmth near your face and sit well with your skin, dark hair and brown eyes. The boots give you grip and dryness on icy or slushy pavements.\"}],\"usage\":{\"input_tokens\":2451,\"output_tokens\":964},\"stop_reason\":\"end_turn\"}",
+  "секунд": 8.079
+ }
+}
