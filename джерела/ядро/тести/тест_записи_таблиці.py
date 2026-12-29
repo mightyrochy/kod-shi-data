@@ -210,6 +210,7 @@ class ЗаписиТаблиці(unittest.TestCase):
             (["https://g.ua/webp/origins/42150_1_1.webp", "https://g.ua/webp/origins/42150_2_1.webp"],
              ["https://g.ua/simple/537/42150_1_1.jpg", "https://g.ua/simple/537/42150_2_1.jpg"], [0, 1]),
             (["https://t.ua/27017-home/suknya-dr006.webp"], ["https://t.ua/27016-home/suknya-dr006.webp", "https://t.ua/27018-home/suknya-dr006.webp"], []),
+            (["https://t.ua/118-new_default/suknya.webp"], ["https://t.ua/118-home_default/suknya.webp", "https://t.ua/119-home_default/suknya.webp"], [0]),
             (["https://n.ua/002/3.jpg"], ["https://n.ua/987/3.jpg"], []),
         ):
             with self.subTest(бачені=бачені):
