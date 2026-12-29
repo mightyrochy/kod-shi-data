@@ -163,6 +163,11 @@ class СорочкаДоКраватки(unittest.TestCase):
         картка = self.зібрати(додаткове=потрібне)
         self.assertEqual([з["що"] for з in картка["поза"] if з.get("не_дібрано")], ["білий ремінь"])
 
+    def test_наявна_біла_сорочка_не_закриває_запит_на_чорну(self):
+        потрібне = {"kind": "shirt", "name": "чорна сорочка", "must_match": {"colour_family": "black"}}
+        картка = self.зібрати(додаткове=потрібне)
+        self.assertEqual([з["що"] for з in картка["поза"] if з.get("не_дібрано")], ["чорна сорочка"])
+
     def test_бракує_сорочки(self):
         for метелик in (False, True):
             with self.subTest(метелик=метелик):
