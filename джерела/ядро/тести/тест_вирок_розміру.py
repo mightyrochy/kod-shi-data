@@ -423,6 +423,30 @@ class СідаєІншийРозмір(unittest.TestCase):
         self.assertNotIn("тобі тут", self._рядок(["S", "M"], "M", "letters", "place top | kind hoodie\nfit top loose\nstretch no", худі)[1])
 
 
+class МіжДвомаРозмірами(unittest.TestCase):
+    """Груди рівно посередині двох чисел таблиці: В'ячеслав, 122 (#7651), і Лілія (#7653) дістали «тобі тут 60», хоч 62 до них не далі."""
+    ПАЛЬТО = "place outer layer | kind coat | hem mid-thigh\nfit top straight; waist straight; hips straight\nstretch no"
+
+    def розмір(self, рядки, груди, свій, **решта):
+        таблиця = [[н, "size", зона, см + 2 * мітка, см + 2 * мітка, мітка] for н, мітка in enumerate((58, 60, 62, 64))
+                   for зона, см in (("bust", 0), ("waist", -12))]
+        вирок = вирок_розміру.підходить(річ(рядки, розміри=[58, 60, 62, 64], обхвати=таблиця),
+                                        людина(ЧОЛОВІК, {"груди": груди, **решта}, [{"in": "ua", "is": свій}] if свій else ()))
+        self.assertIsNot(вирок.збіг, НІ)
+        return вирок.розмір
+
+    def test_посередині_більший_а_ні_то_ближчий(self):
+        for груди, свій, решта, розмір in ((122, 58, {"талія": 118, "стегна": 116}, 62), (122, None, {}, 62), (121, 58, {}, 60), (123, 58, {}, 62)):
+            with self.subTest(груди=груди, свій=свій):
+                self.assertEqual(self.розмір(self.ПАЛЬТО, груди, свій, **решта), розмір)
+
+    def test_названий_розмір_на_межі_лишається(self):
+        self.assertEqual(self.розмір(self.ПАЛЬТО, 122, 60), 60)
+
+    def test_піджак_не_більшає(self):
+        self.assertEqual(self.розмір("place outer layer | kind tailored jacket\nfit top fitted; waist fitted\nstretch no", 122, 58), 60)
+
+
 class КурткаЙПальто(unittest.TestCase):
     """Та сама перевірка: зимову куртку S із грудьми 114 дано на груди 112, а пальто, вузьке в стегнах, пройшло мовчки."""
 
