@@ -202,6 +202,20 @@ class ЗаписиТаблиці(unittest.TestCase):
                 рядок, = записи_речей.вкласти([{"id": ід, "слот": "сукня", "фото": тепер}])
                 self.assertEqual((рядок["фото"], рядок.get("без_показу")), (фото, чому))
 
+    def test_знімок_переїхав_а_річ_лишилась_на_картці(self):
+        """Крамниця змінила адресу чи розмір того самого знімка: картка показує його, а не ховає річ до нового запису."""
+        далі = "https://m.ua/_next/image?url=https%3A%2F%2Fcdn.m.ua%2F"
+        for бачені, тепер, свої in (
+            (["https://strapi.space.com/medium_IMG_1_ab.JPG"], [далі + "IMG_1_ab.JPG&w=3840&q=75", далі + "IMG_2_cd.JPG&w=3840&q=75"], [0]),
+            (["https://g.ua/webp/origins/42150_1_1.webp", "https://g.ua/webp/origins/42150_2_1.webp"],
+             ["https://g.ua/simple/537/42150_1_1.jpg", "https://g.ua/simple/537/42150_2_1.jpg"], [0, 1]),
+            (["https://t.ua/27017-home/suknya-dr006.webp"], ["https://t.ua/27016-home/suknya-dr006.webp", "https://t.ua/27018-home/suknya-dr006.webp"], []),
+            (["https://n.ua/002/3.jpg"], ["https://n.ua/987/3.jpg"], []),
+        ):
+            with self.subTest(бачені=бачені):
+                self.assertEqual(записи_таблиці._свої(бачені, (), тепер), [тепер[н] for н in свої])
+                self.assertEqual(записи_таблиці._свої(бачені, (1,), тепер), [тепер[н] for н in свої[:1]])
+
     def test_доповнення_пишуть_лише_коли_воно_було(self):
         (ід, запис), *_ = _записи()
         self._файл([json.dumps([ід, {п: запис[п] for п in ("редакція", "рядки")}], ensure_ascii=False)])
