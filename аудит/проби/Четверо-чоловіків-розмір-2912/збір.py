@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Драйвер #7619 за зразком Десять-чоловіків-5-2812/збір.py: python3 збір.py <ім-збір|ім-пошук,...|усі> [воркерів].
+Стенд на /tmp/stend (повний каталог), жива модель за підпискою; стать профілю вставляє гук.js."""
+import json, os, subprocess, sys, time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+T = Path(__file__).resolve().parent; К = T.parents[2]
+Z = json.loads((T/'запити.json').read_text(encoding='utf-8'))
+def one(z):
+    ч = z['ім']; d = T/'прогони'/ч; м = z['чоловік']
+    if (d/'результат.json').exists(): return
+    (d/'VIDPOVIDI').mkdir(parents=True, exist_ok=True); (d/'знімки').mkdir(exist_ok=True)
+    е = dict(z['env']); ходи = е.pop('ХОДИ', None) or ([z['відповідь']] if z['відповідь'] else [])
+    env = dict(os.environ, CHAT_TEXT=z['перше'], ZHINKA=str(T/'чоловіки'/f'{м}.json'), OTSINKA='0', FOTO='1', ZHYVA='sonnet',
+               ZHYVA_BIN=str(T/'claude_обгортка.py'), ZHYVA_EFFORT='low', VIDPOVIDI=str(d/'VIDPOVIDI'), ZNIMKY=str(d/'знімки'),
+               ZVIT_OUT=str(d/'вердикти.txt'), CHROMIUM='/opt/pw-browsers/chromium', NODE_PATH='/opt/node-tools/node_modules')
+    if ходи: env['ROZMOVA_HODY'] = json.dumps(ходи, ensure_ascii=False)
+    env.update(е)
+    t = time.time()
+    with open(d/'лог.txt', 'w') as l:
+        try: rc = subprocess.run(['node', '-r', str(T/'гук.js'), 'аудит/проби/рв6_стенд.js', 'http://127.0.0.1:8765', '/tmp/stend', '/tmp/pyodide', str(z['сід'])],
+                                 cwd=К, env=env, stdout=l, stderr=subprocess.STDOUT, timeout=2400).returncode
+        except subprocess.TimeoutExpired: rc = None
+    r = dict(чоловік=ч, сід=z['сід'], rc=rc, секунд=round(time.time()-t))
+    (d/'результат.json').write_text(json.dumps(r, ensure_ascii=False), encoding='utf-8')
+    print(r, flush=True)
+w = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+H = None if sys.argv[1] == 'усі' else set(sys.argv[1].split(','))
+with ThreadPoolExecutor(w) as x: list(x.map(one, [z for z in Z if H is None or z['ім'] in H]))

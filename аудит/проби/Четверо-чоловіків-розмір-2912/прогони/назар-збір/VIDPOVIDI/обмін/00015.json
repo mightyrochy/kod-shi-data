@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is his.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory|neckwear|waistcoat|pocket square|cufflinks|tie clip\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Trousers: straight cut with a mid-to-high rise that sits comfortably at the waist, flat front, full length with a slight break, dark navy (#1F2A3D), dense cotton twill with a little stretch\\nCrew-neck sweater: regular fit that skims the middle without clinging, hip length with a soft ribbed hem worn loose over the trousers, charcoal blue (#2E3A4A), fine-gauge merino wool\\nShirt under the sweater: regular cut with a button-down collar, worn tucked in with only the collar showing, pale blue (#BFD0E0), cotton oxford\\nJacket: straight car coat with a concealed zip and buttons, mid-thigh length, worn open indoors and on the tram if warm, dark navy (#202B40), water-resistant wool blend with a light insulating lining\\nShoes: rounded-toe lace-up ankle boots with a grippy low sole, ankle height, dark brown (#4A3326), smooth leather\\nSocks: ribbed, mid-calf length, navy (#1F2A3D), wool blend\\nScarf: simple long scarf, ends hanging straight and even, muted terracotta (#A65A42), soft wool\\n\\nThis outfit keeps the middle calm with close dark tones, a smooth sweater that falls straight and an open coat that draws long vertical lines. The pale collar and warm scarf lead the eye up to your face, which is where your daughter will be looking too. It is warm enough for a cloudy walk and the tram, and the layers come off easily in the circus and the cafe. Everything is relaxed and soft, so you can sit, lift her up and enjoy the day without fussing with your clothes.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"темно-сині прямі штани\\\",\\\"details\\\":\\\"прямий крій, середньо-висока посадка на талії, гладкий перед, повна довжина з легким заломом, щільний бавовняний твіл з невеликим стретчем\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#1F2A3D\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"вугільно-синій светр з круглим вирізом\\\",\\\"details\\\":\\\"звичайна посадка, що не облягає, довжина до стегон, м'який поділ у рубчик, носиться навипуск, тонка мериносова вовна\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#2E3A4A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"блідо-блакитна сорочка з коміром на ґудзиках\\\",\\\"details\\\":\\\"звичайний крій, заправлена, видно лише комір, бавовняний оксфорд\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#BFD0E0\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-синє пряме автомобільне пальто\\\",\\\"details\\\":\\\"прямий крій, потайна блискавка та ґудзики, довжина до середини стегна, водовідштовхувальна вовняна суміш з легкою утеплювальною підкладкою\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#202B40\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-коричневі черевики на шнурівці\\\",\\\"details\\\":\\\"заокруглений носок, висота до щиколотки, низька підошва зі зчепленням, гладка шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#4A3326\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-сині шкарпетки в рубчик\\\",\\\"details\\\":\\\"довжина до середини литки, вовняна суміш\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#1F2A3D\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"приглушено-теракотовий шарф\\\",\\\"details\\\":\\\"простий довгий шарф, кінці звисають рівно, м'яка вовна\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#A65A42\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2370,\"output_tokens\":657},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.723
+ }
+}
