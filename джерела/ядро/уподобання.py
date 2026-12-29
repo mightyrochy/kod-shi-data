@@ -10,12 +10,12 @@ from .стать import з_профілю
 
 НІКОЛИ, НЕ_ЛЮБИТЬ, ЛЮБИТЬ, ЗВИЧКА = ВИДИ = ("never", "dislike", "like", "habit")
 
-# Списки для моделі: вид → (ключ, що з ним робити). Пояснення їде лише про те, що записано.
-_ДЛЯ_МОДЕЛІ = {
-    НІКОЛИ: ("never", "never: offer no such thing unless it is asked for now."),
-    НЕ_ЛЮБИТЬ: ("dislikes", "dislikes: take such a thing only for a reason, and say that reason."),
-    ЛЮБИТЬ: ("likes", "likes: choose it among equals; not required, not in every look."),
-    ЗВИЧКА: ("habits", "habits: only know them."),
+# Що робити зі списком — їде моделі лише про те, що записано.
+_ДІЇ = {
+    "never": "never: offer no such thing unless it is asked for now.",
+    "dislikes": "dislikes: take such a thing only for a reason, and say that reason.",
+    "likes": "likes: choose it among equals; not required, not in every look.",
+    "habits": "habits: only know them.",
 }
 _СПІЛЬНЕ = ("What is said about this day is stronger. When the dress code or the weather goes against these words, "
             "say so.")
@@ -29,12 +29,13 @@ def рядки(профіль):
 
 def для_моделі(профіль, ситуація):
     """Чинні рядки списками за видом. Нічого не записано — запит не міняється."""
-    списки = {вид: [] for вид in ВИДИ}
+    за_видом = {вид: [] for вид in ВИДИ}
     for рядок, _ in чинні(профіль, ситуація):
-        списки[рядок["вид"]].append(рядок["слова"])
-    є = [(_ДЛЯ_МОДЕЛІ[вид], слова) for вид, слова in списки.items() if слова]
-    return {"saved_preferences": {**{ключ: слова for (ключ, _), слова in є},
-                                  "use": " ".join([*(дія for (_, дія), _ in є), _СПІЛЬНЕ])}} if є else {}
+        за_видом[рядок["вид"]].append(рядок["слова"])
+    списки = {"never": за_видом[НІКОЛИ], "dislikes": за_видом[НЕ_ЛЮБИТЬ], "likes": за_видом[ЛЮБИТЬ],
+              "habits": за_видом[ЗВИЧКА]}
+    є = {ключ: слова for ключ, слова in списки.items() if слова}
+    return {"saved_preferences": {**є, "use": " ".join([*(_ДІЇ[ключ] for ключ in є), _СПІЛЬНЕ])}} if є else {}
 
 
 def _запис(запис, словник):
