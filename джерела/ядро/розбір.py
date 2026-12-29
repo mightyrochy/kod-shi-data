@@ -12,6 +12,7 @@ from pathlib import Path
 from внутрішня_мова import КОДИ_БРАКУ_СХЕМИ
 from межа_текстів import ДІЯ_ЗНАХІДКИ, ІдУТілі, ПРЕДМЕТ, Межа as МежаТекстів
 from . import види_доповнень, додатки, зайняте, пропущене, силует, читач
+from .місце_речі import ЙОГО_СЛОТИ, НОВІ_СЛОТИ
 from .читач import ЦІЛЕ, Елементи, Межа, Хибне
 from .поняття import Образ, Збій, НЕВІДОМО
 from .стать import ЖІНКА, ЧОЛОВІК
@@ -135,14 +136,30 @@ def схема(вид, стать=ЖІНКА, види=None):
     return _СХЕМИ[_ВИДИ[вид]]
 
 
+def види_переліку(стать, *слоти):
+    """Види речей у переліку рук 3–4 для людини цієї статі; `слоти` — місця, на які просять саме цю річ."""
+    види = _СХЕМИ["перелік"]["properties"]["items"]["items"]["properties"]["slot"]["enum"]
+    ще = [*(ЙОГО_СЛОТИ.values() if стать == ЧОЛОВІК else ()), *(вид_без_коду(с) for с in слоти if с)]
+    return [*види, *(в for в in dict.fromkeys(ще) if в not in види)]
+
+
+def схема_переліку(види):
+    """Схема `перелік` із цими видами речей."""
+    договір = deepcopy(_СХЕМИ["перелік"])
+    договір["properties"]["items"]["items"]["properties"]["slot"]["enum"] = list(види)
+    return договір
+
+
 def межа(вид, стать=ЖІНКА):
-    """На вході читаємо також відомі назви доповнень із давніх відповідей."""
+    """На вході читаємо також відомі назви доповнень із давніх відповідей, а в переліку — усі види речей."""
     назва = _ВИДИ[вид]
     записи, супровідні = _ЗАПИСИ[назва]
     if вид == "складання":
         договір = _ДОГОВІР_СКЛАДАННЯ[стать][1]
     elif вид == "ремонт":
         договір = _ЧИТАННЯ_РЕМОНТУ
+    elif вид == "перелік":
+        договір = схема_переліку(_СЛОТИ_БЕЗ_КОДУ)
     else:
         договір = схема(вид)
     return Межа(назва, договір, записи, frozenset(супровідні))
@@ -575,7 +592,7 @@ _ДІЇ_ЗАВЖДИ = {код: місце for місце, код in enumerate((
     "outer_layer_soaks_in_rain", "legs_without_own_layer", "legs_need_long_warm_socks", "smooth_sole_on_ice",
     "open_shoe_in_cold", "open_shoe_in_cold_short_way",
     "her_pair_cold_in_frost", "low_warm_pair_in_frost", "mesh_pair_in_frost", "pair_sold_for_warmer_season",
-    "outerwear_sold_for_warmer_season", "trousers_only_layer_on_legs_in_frost",
+    "outerwear_sold_for_warmer_season", "outerwear_sold_for_half_season", "trousers_only_layer_on_legs_in_frost",
     "no_thermal_layer_under_trousers_in_frost", "ears_open_in_frost", "oversize_lets_wind_in",
     "pile_on_wet_road", "suede_in_dry_snow", "ruined_when_wet", "silk_scarf_in_snow"))}
 
@@ -1006,6 +1023,7 @@ def замінити_без_коду(образ, прибрати, нова, с�
 
 with Path(__file__).with_name("дані").joinpath("руки_без_коду.json").open(encoding="utf-8") as _файл:
     _СЛОТИ_БЕЗ_КОДУ = json.load(_файл)["слоти"]
+_СЛОТИ_БЕЗ_КОДУ |= {вид: слот for слот, вид in НОВІ_СЛОТИ.items()}
 _ВИДИ_БЕЗ_КОДУ = {слот: вид for вид, слот in _СЛОТИ_БЕЗ_КОДУ.items()}
 _МІТКА_ПРОЗИ = "OUTFIT_TEXT"   # код форми відповіді в чинному промпті рук 3–4 (`answer`)
 _ОБГОРТКА = " \t\r\n*#_`\"'"

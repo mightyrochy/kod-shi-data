@@ -207,6 +207,8 @@ class СловаЧоловіка(unittest.TestCase):
         пояс, шапка, шарф = _річ("belt"), _річ("headwear | kind knit hat"), _річ("scarf | kind long scarf")
         тепло, холод = (_день(смуга_погоди=смуга, стать=ЧОЛОВІК) for смуга in ("mild", "frost"))
         self.assertEqual(_слово(тепло, "K-ACC-01", пояс), "Belt in his shoes' colour family.")
+        self.assertEqual(_слово(тепло, "K-ACC-01", пояс, _річ("bottom | kind jeans")),
+                         "Belt in his shoes' colour family, any with jeans.")
         self.assertNotIn("K-ACC-01", _коди(тепло, шапка))
         self.assertIn("puffer", _слово(холод, "K-ACC-01", шапка))
         self.assertIn("near his face", _слово(тепло, "K-ACC-01", шарф).lower())

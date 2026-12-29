@@ -116,7 +116,14 @@ class СловаВзуття(unittest.TestCase):
             self.assertNotIn("K-HOS-01", _коди(тепло, низ))
         self.assertNotIn("K-HOS-01", _коди(холод, _річ(
             "place set | kind trouser suit\n+\nplace outer layer | kind blazer\n+\nplace bottom | kind trousers")))
-        self.assertIn("K-HOS-01", _коди(_день(смуга_погоди="frost"), ПОВНІ_ШТАНИ), "K-WEA-07: теплий шар під штанами в мороз")
+        # K-WEA-07: у приміщенні колготок не знімеш, тож теплі, і під штани, — лише коли надворі довго
+        for факти, штани, теплі in (({"рух": "walk"}, True, True), ({"пішки_хв": 40}, True, True), ({}, False, False),
+                                    ({"рух": "sit"}, False, False)):
+            with self.subTest(факти=факти):
+                мороз = _день(смуга_погоди="frost", **факти)
+                self.assertEqual("K-HOS-01" in _коди(мороз, ПОВНІ_ШТАНИ), штани)
+                слово = next(п["rule"] for п in слова_правил.для("складання", мороз, (СУКНЯ,)) if п["id"] == "K-HOS-01")
+                self.assertEqual("warm, also under trousers" in слово, теплі)
 
     def test_ботильйони_під_спідницею_рятують_колготки(self):
         """K-HOS-02: спершу колготки в тон пари, а вже потім інша пара."""

@@ -1,0 +1,106 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f1:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://images.theoriginals.com.ua/cache/catalog/product_photo/85572/platya-khaite-1-700x500.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f2:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://images.theoriginals.com.ua/cache/webp/catalog/product_photo/84901/sapogi-iz-kozhi-dekorirovannye-zolotistymi-detalyami-1-700x500.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f3:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://onebyone.ua/image/catalog/00000047667/import_6ca2b57364c872a109ad155ea3cc1fee_2.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f4:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://images.theoriginals.com.ua/cache/webp/catalog/product_photo/81013/ukrasheniya-chanel-1-700x500.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f5:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://images.theoriginals.com.ua/cache/webp/catalog/product_photo/87620/rezinka-s-zolotistym-elementom-1-700x500.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f6:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://images.theoriginals.com.ua/cache/webp/catalog/product_photo/89604/chernyi-klatch-dekorirovannyi-peryami-1-700x500.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f7:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://images.theoriginals.com.ua/cache/webp/catalog/product_photo/76415/ukrasheniya-guzema-fine-jewelry-1-700x500.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "{\"task\":{\"role\":\"Ти стилістка Люстерка.\",\"rules\":[\"Пиши українською кирилицею, від першої особи, на «ти» — так, як жива стилістка каже це вголос: короткі прості речення, одна думка в реченні, слова звичайні. Одне says — одне речення. Напиши одразу, без чернеток і перевірок: форму звірить код.\",\"text — два або три речення: чому саме ці речі їй на цей день. Візьми найвагоміше: її прохання, місце, дорогу чи погоду, те, що речі роблять разом. Решту речей, їх крій, довжину й візерунок не переказуй; незручність і ризик — в advice. Перше речення почни з головної речі образу: що в ній таке, що пасує до цього дня. Її день — f9, f10, f11: дня не переказуй, він — причина, і хоч раз стоїть в about поруч із річчю.\",\"advice — одна порада або дві: як вдягти й носити ці речі (заправити, застебнути, зав’язати, випустити поверх), щоб образ того дня краще виглядав чи служив, і що це дасть. Опора — знахідка або те, як річ зроблена чи носиться, з facts. Того, що вона зробить і без тебе, та як річ доглядати, класти чи вішати, не радь. words у way_to_wear — твоя ж порада: скажи її просто, на «ти». Готова дія — f20, f22: з неї починай.\",\"Кажи лише те, що є у facts, — словами, а не кодом чи назвою поля; about — номери цих фактів, числа — лише звідти. Обставин, яких вона не назвала (лід, слизько, дощ), не додавай. Не обіцяй, що їй буде тепло. Не кажи про її тіло й мірки, про каталог, крамницю, фото, інші варіанти й заміни та про те, чого ти не перевірила.\",\"Її прохання — f12 — не переказуй їй («ти хотіла…»): назви в text річ, яка його закриває, з номером прохання в about. Чого склад не закрив (unmet), назви прямо.\",\"Її мету силуету — f26 — скажи в text разом із кроєм чи краєм речі, що їй служить (факт cut або length): в about — обидва номери. Інших ділянок тіла не згадуй.\",\"Кольоровий акцент — лише речі з items факту f17; називаєш його — додай цей номер в about.\",\"Назву речі, що має forms, став знаком {номер:форма}: форма — одна з її forms дослівно, у відмінку, якого просить речення, наприклад «з {f1:чорною сукнею}». Іншу річ чи факт познач номером у дужках після слова.\",\"style_rules дотримай, але не згадуй.\",\"against_refusals — номери речей складу, у яких facts чи фото показують те, від чого вона відмовилась; нема таких — []. Названу річ код замінить. Штучна шкіра, хутро чи замша не порушують відмови від натуральних. У text і advice не радь відмовлятися від речі цього складу чи перевіряти, з чого вона: чого крамниця не каже, картка скаже сама.\",\"Поверни один JSON-об’єкт за answer_schema.\",\"Звір надіслані фото з фактами відповідних речей. У wrong_photos назви нові невідповідності номерами їхніх фактів. Спостереження з фото до речень не додавай.\"],\"states\":[\"- her_request — її прохання до образу (quote — її слова; items — речі цього складу, що його закривають): скажи, що ти її почула, і назви ці речі; unmet — частини прохання, яких не закрито: скажи й про них; unsure — речі, про які запис не каже, чи вони такі, як вона просить: тоді не кажи, що цього нема, а скажи, чого саме про них не знаєш; unchecked — код цього складу не звіряв: не стверджуй, що цього нема; нема items, unsure й unchecked — скажи, що саме з цього прохання в цьому складі закрити нічим.\",\"- her_words — що ще вона сказала про себе, свій день чи образ (quote — її слова).\",\"- item — річ цього складу.\",\"- outfit_accent_carriers — суд підтвердив кольоровий акцент на речах з items.\",\"- finding_action — що їй зробити з речами з items за знахідкою finding (label — сама дія): це опора поради в advice; порада називає в about річ і цей факт.\",\"- known — відомий факт її ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина.\",\"- heel_cost_long_day — знахідка про речі з items (без items — про весь образ); label — що саме, вже її словами: скажи це про ці речі.\",\"- ears_open_in_frost — знахідка про речі з items (без items — про весь образ); label — що саме, вже її словами: скажи це про ці речі.\",\"- oversize_lets_wind_in — знахідка про речі з items (без items — про весь образ); label — що саме, вже її словами: скажи це про ці речі.\"]},\"style_rules\":[{\"id\":\"T6-4\",\"rule\":\"A reason says what in the piece does it and what that gives her on this day; add a condition only when it holds under no other. Say it in short plain sentences, one thought each. Name a weak point only with what she can do about it. Never cite a rule.\"},{\"id\":\"K-SIG-01\",\"rule\":\"Confidence, status, mood, looking costly, fit and staying warm cannot be known, nor fashion past a dated note given here. Do not claim or announce it: say what is visible in the piece and what it gives her. No figure or colour type; her body has no flaws.\"},{\"id\":\"R-PP-01\",\"rule\":\"Say how a look may be read only when she wants an impression: as a possibility, for the people, place and occasion she named, and as an option she can decline. If she does not, say nothing of what people will think.\"},{\"id\":\"T8-E.3-CARD\",\"rule\":\"She named several aims; none outranks another unless she said so. If they clash, say what you gave up and why.\"},{\"id\":\"K-BOD-02\",\"rule\":\"Work from her measurements and stated aim, never a body-type label. For the area she named choose one route: volume or detail elsewhere, or a clean line there. Never call it a flaw.\"},{\"id\":\"K-ACC-09\",\"rule\":\"Pin a metal brooch through a seam, fold, lapel or second layer, so it does not drag thin cloth; on thin knit use a magnet.\"}],\"answer_schema\":{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"advice\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"left_out\":{\"type\":\"array\",\"minItems\":0,\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false}},\"wrong_photos\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"minLength\":1},\"minItems\":0},\"against_refusals\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":0}},\"required\":[\"text\",\"advice\",\"wrong_photos\",\"against_refusals\"],\"additionalProperties\":false},\"photos\":[\"f1\",\"f2\",\"f3\",\"f4\",\"f5\",\"f6\",\"f7\"],\"confirmed_wrong_photos\":[],\"facts\":{\"f1\":{\"state\":\"item\",\"slot\":\"dress\",\"label\":\"чорна сукня\",\"forms\":{\"nominative\":\"чорна сукня\",\"genitive\":\"чорної сукні\",\"dative\":\"чорній сукні\",\"accusative\":\"чорну сукню\",\"instrumental\":\"чорною сукнею\",\"locative\":\"чорній сукні\"},\"color\":\"чорний\",\"material\":\"атлас, шовк\"},\"f2\":{\"state\":\"item\",\"slot\":\"shoes\",\"label\":\"чорні чоботи\",\"forms\":{\"nominative\":\"чорні чоботи\",\"genitive\":\"чорних чобіт\",\"dative\":\"чорним чоботям\",\"accusative\":\"чорні чоботи\",\"instrumental\":\"чорними чоботями\",\"locative\":\"чорних чоботях\"},\"color\":\"чорний\",\"heel\":\"стійкий\",\"material\":\"шкіра (натуральне)\",\"surface\":\"зерниста\",\"sole\":\"гладка / дрібний рельєф\"},\"f3\":{\"state\":\"item\",\"slot\":\"outerwear\",\"label\":\"шоколадна шуба\",\"forms\":{\"nominative\":\"шоколадна шуба\",\"genitive\":\"шоколадної шуби\",\"dative\":\"шоколадній шубі\",\"accusative\":\"шоколадну шубу\",\"instrumental\":\"шоколадною шубою\",\"locative\":\"шоколадній шубі\"},\"color\":\"шоколадний\",\"material\":\"хутро (штучне)\",\"fiber\":\"поліестер\",\"surface\":\"пухнаста\",\"warmth\":\"добре\"},\"f4\":{\"state\":\"item\",\"slot\":\"brooch\",\"label\":\"брошка\",\"forms\":{\"nominative\":\"брошка\",\"genitive\":\"брошки\",\"dative\":\"брошці\",\"accusative\":\"брошку\",\"instrumental\":\"брошкою\",\"locative\":\"брошці\"},\"color\":\"золотистий\",\"metal\":\"золотий\",\"material\":\"метал\"},\"f5\":{\"state\":\"item\",\"slot\":\"hair\",\"label\":\"золотиста прикраса для волосся\",\"forms\":{\"nominative\":\"золотиста прикраса для волосся\",\"genitive\":\"золотистої прикраси для волосся\",\"dative\":\"золотистій прикрасі для волосся\",\"accusative\":\"золотисту прикрасу для волосся\",\"instrumental\":\"золотистою прикрасою для волосся\",\"locative\":\"золотистій прикрасі для волосся\"},\"color\":\"золотистий, чорний\",\"material\":\"метал\"},\"f6\":{\"state\":\"item\",\"slot\":\"bag\",\"label\":\"чорний клатч\",\"forms\":{\"nominative\":\"чорний клатч\",\"genitive\":\"чорного клатча\",\"dative\":\"чорному клатчу\",\"accusative\":\"чорний клатч\",\"instrumental\":\"чорним клатчем\",\"locative\":\"чорному клатчі\"},\"color\":\"чорний\",\"material\":\"хутро\"},\"f7\":{\"state\":\"item\",\"slot\":\"earrings\",\"label\":\"сережки-пусети\",\"forms\":{\"nominative\":\"сережки-пусети\",\"genitive\":\"сережок-пусетів\",\"dative\":\"сережкам-пусетам\",\"accusative\":\"сережки-пусети\",\"instrumental\":\"сережками-пусетами\",\"locative\":\"сережках-пусетах\"},\"color\":\"золотистий\",\"metal\":\"золотий\",\"material\":\"метал\"},\"f8\":{\"state\":\"item\",\"slot\":\"інше\",\"label\":\"щільні чорні колготки\",\"item_type\":\"колготки\",\"addition\":true},\"f9\":{\"state\":\"known\",\"field\":\"подія\",\"value\":{\"значення\":\"новорічний корпоратив в ресторані … увечері з сьомої\",\"джерело\":\"вивела\",\"уривок\":\"новорічний корпоратив в ресторані … увечері з сьомої\",\"з_чого\":[],\"межі\":null}},\"f10\":{\"state\":\"known\",\"field\":\"смуга_погоди\",\"value\":{\"значення\":\"надворі мінус два\",\"джерело\":\"її_слова\",\"уривок\":\"надворі мінус два\",\"з_чого\":[],\"межі\":null,\"градуси\":-2}},\"f11\":{\"state\":\"known\",\"field\":\"рух\",\"value\":{\"значення\":\"будуть танці\",\"джерело\":\"її_слова\",\"уривок\":\"будуть танці\",\"з_чого\":[],\"межі\":null}},\"f12\":{\"state\":\"her_request\",\"items\":[\"f1\",\"f2\",\"f4\",\"f5\",\"f6\",\"f7\"],\"quote\":\"дрес-код: чорний і золотий\"},\"f13\":{\"state\":\"her_words\",\"quote\":\"мені 41\"},\"f14\":{\"state\":\"her_words\",\"quote\":\"джинси не можна\"},\"f15\":{\"state\":\"her_words\",\"quote\":\"туди й назад таксі\"},\"f16\":{\"state\":\"her_words\",\"quote\":\"всередині жарко\"},\"f17\":{\"state\":\"outfit_accent_carriers\",\"items\":[\"f2\"]},\"f18\":{\"state\":\"heel_cost_long_day\",\"items\":[\"f2\"],\"label\":\"За фото підбор до 3 см. Він широкий, тож стоїть стійкіше за тонкий у танці.\"},\"f19\":{\"state\":\"oversize_lets_wind_in\",\"items\":[\"f3\"],\"label\":\"вільний крій гріє не краще за прилеглий: крізь широкі рукави задуває\"},\"f20\":{\"state\":\"finding_action\",\"items\":[\"f3\"],\"label\":\"вдягни довгі рукавички\",\"finding\":\"f19\"},\"f21\":{\"state\":\"ears_open_in_frost\",\"items\":[\"f3\"],\"label\":\"у такий холод голова й вуха тут відкриті\"},\"f22\":{\"state\":\"finding_action\",\"items\":[\"f3\"],\"label\":\"вдягни теплу шапку, що закриває вуха\",\"finding\":\"f21\"},\"f23\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"cut\",\"value\":\"верх просторо, талія просторо, живіт просторо, стегна прямо / просторо; донизу розширюється лише знизу\"},\"f24\":{\"state\":\"known\",\"items\":[\"f1\",\"f3\"],\"field\":\"length\",\"value\":\"нижче литки / щиколотка\"},\"f25\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"cut\",\"value\":\"верх просторо, талія просторо, живіт просторо, стегна просторо; донизу розширюється\"},\"f26\":{\"state\":\"known\",\"field\":\"silhouette_goal\",\"source\":\"її_слова\",\"value\":{\"goal\":{\"value\":\"conceal\",\"quote\":\"щоб живіт не випирав\",\"source\":\"her_words\"},\"zones\":{\"value\":[\"belly\"],\"quote\":\"живіт не випирав\",\"source\":\"her_words\"}}},\"f28\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"details\",\"value\":\"deep pleated flounce at the bottom, joined in a dipping, wavy line; thin cords crisscrossing over a deep narrow front V slit; deep narrow V opening from the neck down to under the bust; gathered full sleeves puffing from the shoulder; sleeve ends gathered into tight cuffs, making balloon volume\"},\"f29\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"toe\",\"value\":\"мигдалевий / круглий\"},\"f30\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"details\",\"value\":\"four round gold embossed buttons in a vertical row on the outer side of the foot; black leather panel over the instep and ankle, carrying the gold buttons\"},\"f31\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"pattern\",\"value\":\"darker and lighter brown lengthwise bands in the fur\"},\"f32\":{\"state\":\"known\",\"items\":[\"f3\"],\"field\":\"details\",\"value\":\"deep wide fur cuffs on the roomy sleeves; fur laid in long vertical bands like pelts, from shoulders to hem\"},\"f33\":{\"state\":\"known\",\"items\":[\"f4\"],\"field\":\"details\",\"value\":\"large interlocking double-C monogram with a dense swirled relief surface; thick long tassel of many fine twisted gold chains hanging below the monogram\"},\"f34\":{\"state\":\"known\",\"items\":[\"f5\"],\"field\":\"details\",\"value\":\"wide gold cuff shaped as three stacked rounded tubular ridges; thick black hair elastic looping out of the cuff\"},\"f35\":{\"state\":\"known\",\"items\":[\"f6\"],\"field\":\"details\",\"value\":\"long wispy black ostrich feathers covering the whole small bag, sticking out on all sides; very thin long gold chain shoulder strap\"},\"f36\":{\"state\":\"known\",\"items\":[\"f1\"],\"field\":\"way_to_wear\",\"value\":{\"words\":\"без пояса; шнурівку на вирізі зав’язати так, щоб вам було спокійно танцювати\"}},\"f37\":{\"state\":\"known\",\"items\":[\"f4\"],\"field\":\"way_to_wear\",\"value\":{\"near_face\":\"yes\",\"visible_under_coat\":\"no\",\"words\":\"приколоти з одного боку біля плеча, крізь шов або складку\"}},\"f38\":{\"state\":\"known\",\"items\":[\"f5\"],\"field\":\"way_to_wear\",\"value\":{\"words\":\"зібрати волосся в низький гладкий хвіст\"}},\"f39\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"way_to_wear\",\"value\":{\"hem_visible\":\"no\",\"visible_under_coat\":\"yes\"}},\"f40\":{\"state\":\"known\",\"items\":[\"f7\"],\"field\":\"way_to_wear\",\"value\":{\"near_face\":\"yes\",\"visible_under_coat\":\"yes\"}}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet",
+   "x-images-dropped": "0"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"text\\\":[{\\\"about\\\":[\\\"f1\\\",\\\"f23\\\",\\\"f26\\\",\\\"f9\\\"],\\\"says\\\":\\\"{f1:Чорна сукня} на новорічний корпоратив простора в талії й на животі, тож живіт вона не обтягує.\\\"},{\\\"about\\\":[\\\"f12\\\",\\\"f1\\\",\\\"f2\\\",\\\"f6\\\",\\\"f4\\\",\\\"f5\\\",\\\"f7\\\"],\\\"says\\\":\\\"Чорно-золотий дрес-код тут тримають {f1:чорна сукня}, {f2:чорні чоботи}, {f6:чорний клатч}, {f4:брошка}, {f5:золотиста прикраса для волосся} та {f7:сережки-пусети}.\\\"},{\\\"about\\\":[\\\"f2\\\",\\\"f18\\\",\\\"f11\\\"],\\\"says\\\":\\\"На танці взуй {f2:чорні чоботи}, бо їхній широкий підбор до 3 см стоїть стійкіше за тонкий.\\\"}],\\\"advice\\\":[{\\\"about\\\":[\\\"f3\\\",\\\"f19\\\",\\\"f20\\\",\\\"f21\\\",\\\"f22\\\",\\\"f10\\\"],\\\"says\\\":\\\"Вдягни довгі рукавички й теплу шапку, що закриває вуха, бо в мінус два в широкі рукави {f3:шоколадної шуби} задуває, а вуха відкриті.\\\"},{\\\"about\\\":[\\\"f4\\\",\\\"f37\\\",\\\"f1\\\"],\\\"says\\\":\\\"Приколи {f4:брошку} з одного боку біля плеча крізь шов або складку, щоб золото було біля обличчя й не так тягнуло тканину.\\\"}],\\\"wrong_photos\\\":[],\\\"against_refusals\\\":[]}\"}],\"usage\":{\"input_tokens\":11137,\"output_tokens\":1914},\"stop_reason\":\"end_turn\"}",
+  "секунд": 15.342
+ }
+}

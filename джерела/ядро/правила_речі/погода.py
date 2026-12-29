@@ -70,6 +70,7 @@ from .основа import МОВЧИТЬ, НЕ, ТАК, замшева, запи
          "mesh_pair_in_frost": "thick_socks_and_less_time_outdoors",
          "pair_sold_for_warmer_season": "thick_socks_and_less_time_outdoors",
          "outerwear_sold_for_warmer_season": "warm_layer_under_outerwear",
+         "outerwear_sold_for_half_season": "warm_layer_under_outerwear",
          "suede_in_dry_snow": "shake_off_snow_then_dry_and_brush",
          "ruined_when_wet": "keep_dry_and_dry_at_once", "not_protected_from_wet": "keep_dry_and_dry_at_once"}
 # Взуття, відкрите за самим видом: прохання про вид і є проханням про відкриту пару.
@@ -243,7 +244,8 @@ def _сезон_і_будова(річ, д):
         if річ.слот == "взуття" and запис(річ)["kind"].є(*_БЕЗ_ШКАРПЕТКИ) is False:
             return ТАК, "pair_sold_for_warmer_season"
         if річ.слот == "верхній_шар" and not придатність.середній_шар(річ):
-            return ТАК, "outerwear_sold_for_warmer_season"
+            літня = "summer" in запис(річ).крамниця.сезон
+            return ТАК, "outerwear_sold_for_warmer_season" if літня else "outerwear_sold_for_half_season"
     return _будова_і_тепло(річ, д)
 
 

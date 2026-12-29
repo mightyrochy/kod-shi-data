@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"his_day_in_words\": \"The outing is on Wednesday. It is a funeral: his colleague's father has died. He feels he should go to pay his respects. He is 52. He says he has a belly. He wears size 56. He is bald and has no beard. His shoe size is 43. The memorial service is in a funeral hall. Then he goes to the cemetery. He gets to the cemetery by minibus. At the cemetery he will be standing outdoors. It will be plus three degrees. It will be raining.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"mourning\", \"source\": \"his_words\"}, \"role\": {\"value\": \"acquaintance\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"wednesday\", \"source\": \"his_words\"}, \"weather_band\": {\"value\": \"cold\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"rain\", \"source\": \"his_words\"}, \"movement\": {\"value\": \"stand\", \"source\": \"his_words\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"2 to below 10 C\", \"stages\": [{\"place\": \"funeral\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"his_words\", \"occasion\": \"mourning\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}, {\"place\": \"funeral\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"his_words\", \"occasion\": \"mourning\", \"stage\": 1, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}], \"place\": \"funeral\", \"unknown\": [\"month\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Coat: single-breasted overcoat with a straight, easy cut through the front, knee length, black (#111111), dense wool with a water-repellent finish.\\nSuit jacket: single-breasted, two buttons, notch lapels, roomy enough to button comfortably, covering the seat, dark charcoal (#2B2D30), mid-weight wool.\\nTrousers: straight leg with a comfortable mid-to-high rise and side adjusters or braces, full length with a slight break, dark charcoal (#2B2D30), the same wool as the jacket.\\nSweater: fine-gauge V-neck, smooth and close without clinging, hip length, black (#141414), merino wool.\\nShirt: classic fit with a semi-spread collar, long sleeves, tucked in, white (#F5F5F2), cotton poplin.\\nTie: plain, medium width, tip reaching the belt, black (#0D0D0D), matte silk.\\nShoes: plain-toe lace-up derbies with a grippy rubber sole, ankle height, black (#0B0B0B), polished water-resistant leather.\\nSocks: mid-calf, black (#101010), merino wool blend.\\nBelt: narrow, with a small plain matte buckle, black (#0F0F0F), smooth leather; leave it off if you wear braces.\\nHat: flat cap with a short brim, close fit, black (#151515), water-resistant wool.\\nGloves: simple wrist length, black (#121212), leather with a warm lining.\\nUmbrella: large, full-length with a curved handle, black (#0A0A0A), water-repellent polyester canopy.\\n\\nThis is a quiet, respectful look that suits a colleague paying condolences, with dark, matte pieces that draw no attention. The coat, sweater and wool suit keep you warm while you stand at the cemetery, and the cap, gloves, umbrella and rubber soles deal with the rain and wet ground. The straight lines and continuous dark color look calm and comfortable, including on the minibus and while standing. In the hall you can take off the coat and cap and still be properly dressed.\"}],\"usage\":{\"input_tokens\":2332,\"output_tokens\":691},\"stop_reason\":\"end_turn\"}",
+  "секунд": 7.558
+ }
+}

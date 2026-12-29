@@ -49,27 +49,45 @@ _НЕ_БУДЕННІ = (*_З_КОМІРОМ, "dressy_casual")
 # Ділова норма без письмового коду.
 _ОФІС = "office"
 _СМОКІНГ = {"kind": ["dinner jacket", "dinner suit"]}
+# Рядок цих кодів — темний костюм; середній тон запису не судимо.
+_ТЕМНИЙ_КОСТЮМ = ("black_tie_optional", "business_formal", "cocktail", "semi_formal")
+_СВІТЛИЙ_КОСТЮМ = {"kind": ["suit", "suit jacket"], "colours.amount": ["main"], "colours.lightness": ["very light", "light"]}
+_БІЛА = {"colours.family": ["white"], "colours.amount": ["main"]}
+# Штани, про які запис вагається між джогерами й звичайними: джогери вони, коли низ зібрано чи зверху спортивна тканина
+# (K-MEN-47). Класичні з м'яким поясом лишаються штанами.
+_МОЖЕ_ДЖОГЕРИ = {"kind": ["joggers", "trousers"]}
+ЗІБРАНИЙ_НИЗ = {**_МОЖЕ_ДЖОГЕРИ, "details.what": ["elastic", "tie or cord", "gathers"], "details.where": ["bottom edge"]}
+СПОРТИВНА_ТКАНИНА = {**_МОЖЕ_ДЖОГЕРИ, "material.what": ["sweatshirt fabric", "technical sports", "raincoat fabric"],
+                     "material.where": ["outside"]}
+# «Distressed» край — лише необроблений: костюмні штани, які підшиють за зростом.
+_ВИБІЛЕНЕ = {"details.what": ["distressed"], "details.where": ["front", "hips", "back", "side", "all over"]}
 # K-MEN-10, чого чоловічий рядок коду певно не приймає: (коди, місця запису, умови запису — досить однієї, виняток).
 НЕ_З_КОДУ = (
     (_З_ПІДЖАКОМ, ("bottom",), ({"kind": ["jeans"]},), None),
-    (_НЕ_БУДЕННІ, ("bottom",), ({"kind": ["joggers", "leggings", "shorts", "bike shorts"]},
-                                {"details.what": ["ripped", "distressed"]}), None),
+    (_НЕ_БУДЕННІ, ("bottom",), ({"kind": ["joggers", "leggings", "shorts", "bike shorts", "swim shorts"]},
+                                ЗІБРАНИЙ_НИЗ, СПОРТИВНА_ТКАНИНА,
+                                {"details.what": ["ripped"]}, _ВИБІЛЕНЕ), None),
+    (("casual",), ("bottom",), ({"kind": ["shorts", "bike shorts", "swim shorts"]},), None),
     (tuple(к for к in _КОСТЮМНІ if к != "festive"), ("bottom",), ({"kind": ["chinos"]},), None),
     (_З_КОМІРОМ, ("top",), ({"kind": ["t-shirt", "long-sleeve tee", "sweatshirt", "hoodie"]},), None),
     ((*_НЕ_БУДЕННІ, _ОФІС), ("top",), ({"kind": ["tank top"]},), None),
     ((*_БАЛЬНІ, "business_formal"), ("top",), ({"kind": ["polo"]},), None),
+    (_БАЛЬНІ, ("top",), ({"kind": ["sweater", "fine roll-neck"]},), None),
+    ((*_БАЛЬНІ, "black_tie_optional"), ("top",), ({"kind": ["shirt"]},), _БІЛА),
     (_З_ПІДЖАКОМ, ("top",), ({"collar.type": ["camp"]},), None),
     (_БАЛЬНІ, ("top",), ({"collar.type": ["button-down"]},), None),
     (_ВЕЧІРНІ, ("outer layer", "set"), ({"kind": ["suit jacket", "suit"]},), None),
     (_БАЛЬНІ, ("outer layer",), ({"kind": ["tailored jacket"]},), None),
     (("business_formal", "cocktail", "semi_formal", "business_casual", "smart_casual", "dressy_casual", "casual", _ОФІС),
      ("outer layer", "set"), (_СМОКІНГ,), None),
+    (_ТЕМНИЙ_КОСТЮМ, ("outer layer", "set"), (_СВІТЛИЙ_КОСТЮМ,), None),
     (_ВЕЧІРНІ, ("scarf",), ({"kind": ["necktie"]},), {"kind": ["bow tie"]}),
     (_ВЕЧІРНІ, ("belt",), ({"kind": ["buckle belt"]},), None),
     (_З_КОМІРОМ, ("shoes",), ({"kind": ["sneakers", "plimsolls", "espadrilles"]},), None),
     ((*_НЕ_БУДЕННІ, _ОФІС), ("shoes",), ({"shoe.toes": ["open"]}, {"kind": ["slides", "flat sandals", "clogs"]}), None),
     # K-MEN-12: порядок ошатності туфель — до вечірнього коду лише гладкі, до ділового не замша й не чака.
     (_ВЕЧІРНІ, ("shoes",), ({"kind": ["monks", "chelsea boots"]}, {"details.what": ["perforation"]}), None),
+    (_БАЛЬНІ, ("shoes",), ({"colours.amount": ["main"]},), {"colours.family": ["black"], "colours.amount": ["main"]}),
     (_БАЛЬНІ, ("shoes",), ({"kind": ["loafers"]},), {"material.what": ["patent leather", "velvet"]}),
     ((*_ВЕЧІРНІ, "black_tie_optional", "business_formal"), ("shoes",),
      ({"kind": ["chukka boots"]}, {"material.what": ["suede"]}), None),

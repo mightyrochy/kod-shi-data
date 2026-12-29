@@ -283,7 +283,7 @@ window.createMirrorPair = function(R) {
     // Плитка, якої вона торкнулась, сама каже, що робота йде, а потім — чим скінчилась.
     const work=p=>testing?null:станРечіЗаміниП(i,p.id);
     const price=p=>!її(p)&&typeof p.ціна==='number'?money(p.ціна):'';
-    const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'"'+(work(p)?.іде?' data-іде':'')+' aria-label="'+e((p.назва||'Річ')+(її(p)?', твоя річ':price(p)&&', '+price(p))+(купівельна(p)&&немаЗаразП(річОбразуП(p))?', '+НЕМА_ЗАРАЗ_П:'')+(p.розмір_нема?', твого '+e(p.розмір_нема)+' зараз нема':'')+(work(p)?', '+work(p).слова:''))+'">'+(безФото(p)?'':'<div>'+pieceImage(j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span>'+(її(p)?'<small>твоя річ</small>':price(p)?'<small>'+e(price(p))+'</small>':'')+(купівельна(p)?написНемаЗаразП(річОбразуП(p)):'')+написРозміруНемаП(p.розмір_нема)+(work(p)?'<small class="pair-work" role="status">'+e(work(p).слова)+'</small>':'')+(безФото(p)?деталіРечі(p,'span','підказка'):'')+'</button>');
+    const tiles=pieces.map((p,j)=>'<button type="button" data-ux="pair-piece" data-value="'+i+'|'+j+'"'+(work(p)?.іде?' data-іде':'')+' aria-label="'+e((p.назва||'Річ')+(її(p)?', твоя річ':price(p)&&', '+price(p))+(купівельна(p)&&немаЗаразП(річОбразуП(p))?', '+НЕМА_ЗАРАЗ_П:'')+(p.розмір_нема?', '+e(словоПроРозмірП(p.розмір_нема)):'')+(work(p)?', '+work(p).слова:''))+'">'+(безФото(p)?'':'<div>'+pieceImage(j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span>'+(її(p)?'<small>твоя річ</small>':price(p)?'<small>'+e(price(p))+'</small>':'')+(купівельна(p)?написНемаЗаразП(річОбразуП(p)):'')+написРозміруНемаП(p.розмір_нема)+(work(p)?'<small class="pair-work" role="status">'+e(work(p).слова)+'</small>':'')+(безФото(p)?деталіРечі(p,'span','підказка'):'')+'</button>');
     // Знята річ лишає своє місце: дотик її повертає.
     const off=testing?[]:знятоЗОбразуП(c);
     off.forEach(({річ:p,місце},j)=>tiles.splice(місце,0,'<button type="button" class="pair-off" data-ux="pair-undo" data-value="'+i+'" aria-label="Повернути · '+e(p.назва||'Річ')+'">'+(безФото(p)?'':'<div>'+pieceImage(pieces.length+j)+'</div>')+'<span>'+e(p.назва||'Річ')+'</span><small class="pair-work">знято · повернути</small></button>'));
@@ -399,7 +399,7 @@ window.createMirrorPair = function(R) {
       node('mirror-heading').hidden=false;
       if(mode==='бібліотека'&&testingShelf&&!extra){
         R.heading('Сліпий перегляд',action('library','Мої образи'));host.hidden=false;
-        place(host,action('pair-occasion','Зібрати для нагоди')+' '+action('pair-future','Кабінет тестувальниці · у планах','tester'));
+        place(host,action('pair-occasion','Зібрати для нагоди')+' '+action('pair-future',заСтаттюП('Кабінет тестувальниці · у планах'),'tester'));
       }
       if(mode==='профіль'&&!extra){
         host.hidden=false;
@@ -461,12 +461,12 @@ window.createMirrorPair = function(R) {
   function tools(plansOnly=false){
     let all='';
     if(!plansOnly)all=live.map(([name,items])=>'<section class="pair-feature-group"><h2>'+name+'</h2>'+items.map(([key,title])=>action(key,title)).join('')+'</section>').join('');
-    const next='<section class="pair-feature-group planned"><h2>У планах</h2>'+planned.map(([key,name])=>b('pair-future',name,'',key,'studio-text')).join('')+'</section>';
+    const next='<section class="pair-feature-group planned"><h2>У планах</h2>'+planned.map(([key,name])=>b('pair-future',заСтаттюП(name),'',key,'studio-text')).join('')+'</section>';
     R.showExtra(plansOnly?'plans':'features',plansOnly?'Майбутні можливості':'Можливості',all+next,action('pair-home','До люстерка'));
   }
   function future(key){
     const f=planned.find(t=>t[0]===key);if(!f)return;
-    R.dialog(f[1],'<p class="pair-plan-status">У планах</p>'+relation(e(заСтаттюП(f[2])),'·',e(f[3]),'pair-plan')+'<p>'+e(f[4])+'</p>');
+    R.dialog(заСтаттюП(f[1]),'<p class="pair-plan-status">У планах</p>'+relation(e(заСтаттюП(f[2])),'·',e(f[3]),'pair-plan')+'<p>'+e(f[4])+'</p>');
   }
   function photo(){const field=node('ф-зріст')?.querySelector('input[type=file]');if(field)field.click();else{R.route('профіль',false);відкритиАркушПрофілю('ф-блок');}}
   function afterOccasion(key){if(!key)R.openDrawer(true);}

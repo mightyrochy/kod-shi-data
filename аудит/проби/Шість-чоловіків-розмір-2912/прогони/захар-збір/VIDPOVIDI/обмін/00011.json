@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is his.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory|neckwear|waistcoat|pocket square|cufflinks|tie clip\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Long-sleeve knit polo: straight relaxed cut, hem at mid-fly, worn untucked, warm cream #E8DEC8, fine-gauge cotton\\nZip-front cardigan: straight cut, worn open or half-zipped, hem just below the belt line, dark olive #4A4B32, mid-weight merino wool blend\\nTrousers: straight leg, mid-to-high rise that sits comfortably on the waist, full length with a slight break, dark chocolate brown #3B2A20, stretch cotton twill\\nCar coat: straight, easy cut with a concealed front closure and deep pockets, mid-thigh length, deep navy #1F2A40, water-resistant cotton blend with a light insulated lining\\nDerby-style shoes: rounded toe, cushioned grippy rubber sole, ankle-low, dark brown #35231A, smooth leather\\nBelt: plain, medium width, small matte buckle, dark brown #35231A, stretch woven leather\\nSocks: mid-calf, dark chocolate brown #3B2A20, cotton and wool blend\\nGloves: close-fitting, wrist length, dark brown #35231A, leather with a knit lining\\n\\nThis outfit is warm and practical for walking to the market, with deep pockets, grippy soles and gloves that make carrying bags more comfortable. At your mother-in-law's, you can take off the coat and still look neat in the polo and cardigan. The straight cuts skim your middle without squeezing it, and the open darker cardigan frames the front in two clean vertical lines. Cream near your face sets off your dark hair and eyes, while olive, brown and navy keep everything calm and easy to wear together.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"кремове трикотажне поло з довгим рукавом\\\",\\\"details\\\":\\\"прямий вільний крій, низ на рівні середини гульфика, носиться навипуск, тонкої в’язки бавовна\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#E8DEC8\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-оливковий кардиган на блискавці\\\",\\\"details\\\":\\\"прямий крій, носиться розстібнутим або застібнутим наполовину, низ трохи нижче лінії пояса, суміш вовни мериноса середньої щільності\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#4A4B32\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-шоколадні прямі штани\\\",\\\"details\\\":\\\"прямі штанини, середньо-висока посадка, зручно сидять на талії, повна довжина з легким заломом, еластичний бавовняний твіл\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#3B2A20\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-синє пальто car coat\\\",\\\"details\\\":\\\"прямий вільний крій, потайна застібка, глибокі кишені, довжина до середини стегна, водовідштовхувальна бавовняна суміш з легкою утепленою підкладкою\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#1F2A40\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-коричневі туфлі дербі\\\",\\\"details\\\":\\\"округлий носок, амортизуюча неслизька гумова підошва, висота до щиколотки, гладка шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#35231A\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-коричневий плетений ремінь\\\",\\\"details\\\":\\\"простий, середньої ширини, невелика матова пряжка, еластична плетена шкіра\\\",\\\"slot\\\":\\\"belt\\\",\\\"color_hex\\\":\\\"#35231A\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-шоколадні шкарпетки\\\",\\\"details\\\":\\\"довжина до середини литки, суміш бавовни та вовни\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#3B2A20\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-коричневі шкіряні рукавички\\\",\\\"details\\\":\\\"облягаючі, довжина до зап’ястя, шкіра з трикотажною підкладкою\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#35231A\\\",\\\"worn\\\":\\\"true\\\"}]}\"}],\"usage\":{\"input_tokens\":2375,\"output_tokens\":871},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.37
+ }
+}

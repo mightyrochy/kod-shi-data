@@ -7,6 +7,8 @@
 from collections import Counter
 from functools import lru_cache
 
+
+import реєстр_константи
 from . import кольори_схеми as кс
 from .вимір_кольору import de00, lch
 from .відтінки import ВІДТІНКИ, ЗВИЧНІ_НАЗВИ as НАЗВИ
@@ -43,10 +45,9 @@ def _барвні(родини):
 @lru_cache(maxsize=None)
 def _різні(а, б, кроків=2):
     """Чи око розрізнить два кольори переліку: крок світлоти K-COL-01 або стільки кроків Манселла."""
-    import реєстр_правил
 
-    return (abs(_lab(а)[0] - _lab(б)[0]) >= реєстр_правил.C["step_min"]
-            or de00(_lab(а), _lab(б)) >= кроків * реєстр_правил.C["крок_ΔE00"])
+    return (abs(_lab(а)[0] - _lab(б)[0]) >= реєстр_константи.C["step_min"]
+            or de00(_lab(а), _lab(б)) >= кроків * реєстр_константи.C["крок_ΔE00"])
 
 
 class ЇїКольори:

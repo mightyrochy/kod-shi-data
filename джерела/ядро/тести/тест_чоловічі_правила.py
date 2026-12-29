@@ -65,19 +65,17 @@ _ТАБЛИЦЯ = json.loads((Path(ядро.__file__).parent / "дані" / "п�
 }
 # Чоловічі правила без власного носія: код, що каже їхнє замість них. Чи каже все — `аудит/звіти/суд-з-корпусу/чоловік.md`.
 НЕСЕ_ІНШИЙ = {
-    "K-MEN-07": "K-FIT-06", "K-MEN-15": "K-CON-01", "K-MEN-21": "K-BOD-02", "K-MEN-22": "K-MEN-72",
+    "K-MEN-07": "K-FIT-06", "K-MEN-15": "K-CON-01", "K-MEN-21": "K-BOD-02",
     "K-MEN-25": "K-MEN-01", "K-MEN-27": "K-MEN-01", "K-MEN-31": "K-LEN-01", "K-MEN-32": "K-MEN-34",
-    "K-MEN-33": "K-MEN-34", "K-MEN-40": "K-CRA-01", "K-MEN-41": "K-MEN-54",
-    "K-MEN-45": "K-PUR-04", "K-MEN-57": "K-OCC-01", "K-MEN-64": "K-ACC-01", "K-MEN-65": "K-COL-10", "K-MEN-66": "K-MEN-09",
-    "K-MEN-69": "K-REG-01", "K-MEN-70": "K-MEN-28", "K-MEN-71": "K-MEN-72", "K-MEN-73": "K-REG-10",
+    "K-MEN-33": "K-MEN-34", "K-MEN-35": "K-MEN-22", "K-MEN-40": "K-CRA-01", "K-MEN-41": "K-MEN-46",
+    "K-MEN-57": "K-OCC-01", "K-MEN-64": "K-ACC-01", "K-MEN-65": "K-COL-10", "K-MEN-66": "K-MEN-09",
+    "K-MEN-69": "K-REG-01", "K-MEN-70": "K-MEN-28", "K-MEN-71": "K-MEN-22", "K-MEN-73": "K-REG-10",
     "K-MEN-74": "K-REG-11", "K-MEN-75": "K-REG-12", "K-MEN-76": "K-REG-13", "K-MEN-77": "K-REG-14",
     "K-MEN-78": "K-REG-15", "K-MEN-79": "K-REG-16", "K-MEN-80": "K-REG-17", "K-MEN-81": "K-REG-18",
     "K-MEN-82": "K-REG-19", "K-MEN-83": "K-REG-20", "K-MEN-84": "K-REG-21",
 }
 # Чоловічі правила, яких не несе ніщо.
-НЕ_НЕСЕ = {
-    "K-MEN-35": "Віку людини день не знає, тож коду нема звідки впізнати підлітка.",
-}
+НЕ_НЕСЕ = {}
 
 
 def _носії():
@@ -380,7 +378,18 @@ class Осі(TestCase):
                    ("place shoes | kind loafers | toes open", ні), ("place bottom | kind jeans / trousers", None))
         self._пари("K-KOH-05", _день(письмовий_код="smart_casual"),
                    ("place bottom | kind jeans", None), ("place bottom | kind shorts", ні))
-        self._пари("K-KOH-05", _день(письмовий_код="casual"), ("place shoes | kind sneakers", None))
+        self._пари("K-KOH-05", _день(письмовий_код="casual"), ("place shoes | kind sneakers", None),
+                   ("place bottom | kind shorts", ні), ("place bottom | kind jeans", None))
+        світлий, темний, середній = (f"place outer layer | kind suit jacket\nc base, main, grey, grey, {л}, greyish, neutral: сірий"
+                                     for л in ("light", "dark", "medium"))
+        for код, костюм, причина in (*((к, світлий, ні) for к in (
+                "business_formal", "cocktail", "semi_formal", "black_tie_optional")), ("festive", світлий, None),
+                ("cocktail", темний, None), ("cocktail", середній, None)):
+            with self.subTest(код=код, костюм=костюм):
+                self.assertEqual(_вісь("K-KOH-05", костюм, _день(письмовий_код=код), _його), причина)
+        self._пари("K-KOH-05", _день(письмовий_код="black_tie"),
+                   ("place shoes | kind oxfords\nc base, main, brown, brown, dark, muted, warm: коричневі", ні),
+                   ("place shoes | kind oxfords\nc base, main, black, black, very dark, greyish, neutral: чорні", None))
         назвав = день_прохання(_день(письмовий_код="cocktail"), kind=("sneakers",))
         self.assertIsNone(_вісь("K-KOH-05", "place shoes | kind sneakers", назвав))
 
@@ -395,6 +404,17 @@ class Осі(TestCase):
         self.assertIsNone(_вісь("K-OCC-01", біла, д))
         self.assertIsNotNone(_вісь("K-OCC-01", біла, _день(ЖІНКА, подія="mourning")))
         self.assertIsNotNone(_вісь("K-OCC-01", біла.replace("kind shirt", "kind t-shirt"), д))
+
+    def test_строката_біла_сорочка_не_жалобна(self):
+        """Справжні сорочки каталогу: біла в малюнках чи з синьою половиною — не біла сорочка до жалобного костюма."""
+        біла, д = "place top | kind shirt\nc base, main, white, white, very light, greyish: біла", _день(подія="mourning")
+        нитка = "\nc embroidery, noticeable, black, black, very dark, greyish: чорна вишивка"
+        for рядки, причина in ((біла + нитка, None),
+                               (біла + "\nc stripes, noticeable, blue, blue, medium, clear: сині смуги", "large_bright_or_light_area_in_mourning"),
+                               (біла.replace("shirt", "shirt | pattern what picture; size large; contrast soft; where all over"),
+                                "large_bright_or_light_area_in_mourning")):
+            with self.subTest(рядки):
+                self.assertEqual(_вісь("K-OCC-01", рядки, д), причина)
 
     def test_живіт(self):
         д = _день(мета="conceal", мета_зони=("belly",))
@@ -413,6 +433,10 @@ class Осі(TestCase):
                    ("place top | kind shirt | hem widest hips | fit belly fitted", "clings_to_goal_zone"),
                    ("place bottom | kind trousers | hem ankle | fit waist fitted; hips straight", None),
                    ("place outer layer | kind blazer | hem widest hips | fit waist fitted; belly straight", None))
+        # Приталений піджак, про живіт якого не спитано, — «не знаємо», а не «облягає».
+        піджак = "place outer layer | kind blazer | hem widest hips | fit waist "
+        self.assertEqual([(_ОСІ["K-MAT-06"](річ_запису(піджак + т), д) or (None,))[0] for т in ("fitted", "straight")],
+                         [МОВЧИТЬ, "так"])
         self.assertEqual(_ОСІ["K-MAT-06"](річ_запису(сорочка.format("fitted / straight")), д), (МОВЧИТЬ, "narrow_waist_over_belly"))
         self.assertIsNone(_вісь("K-MAT-06", сорочка.format("fitted"), _день()))
         хоче = день_прохання(д, **{"kind": ("shirt",), "fit.waist": ("fitted",)})
@@ -450,22 +474,36 @@ class Осі(TestCase):
             with self.subTest(день=д.ситуація.сказала):
                 self.assertEqual(_вісь("K-MEN-13", чорний, д), причина)
         self.assertIsNone(_вісь("K-MEN-13", чорний.replace("wool suiting", "tweed"), _день(подія="work")))
+        self.assertEqual(_вісь("K-MEN-13", чорний.replace("blazer", "dinner jacket"), _день(подія="work"), _його),
+                         "black_suit_by_day")
 
     def test_джинси_шорти_джогери(self):
         рвані = "place bottom | kind jeans\nd ripped at knee, at once: діри"
         self._пари("K-MEN-42", _день(), (рвані, "ripped_jeans"), ("place bottom | kind jeans", None))
         self.assertIsNone(_вісь("K-MEN-42", рвані, _стиль(_день(), "rock")))
+        потерті = "place bottom | kind jeans\nd distressed at knee, {}: потертість"
+        self._пари("K-MEN-42", _день(), (потерті.format("main"), "worn_out_jeans"), (потерті.format("at once"), None))
+        необроблений = "place bottom | kind trousers\nd distressed at bottom edge, at once: край без підгину"
+        self._пари("K-KOH-05", _день(письмовий_код="cocktail"), (необроблений, None),
+                   (необроблений.replace("bottom edge", "front"), "outside_written_dress_code_row"))
         карго = "place bottom | kind shorts\nd cargo pocket at thigh, at once: кишені"
         self._пари("K-MEN-44", _день(), (карго, "cargo_pockets_on_shorts"), ("place bottom | kind shorts", None))
         штани_карго = "place bottom | kind trousers\nd cargo pocket at thigh, at once: кишені"
         self._пари("K-MEN-43", _день(подія="work"), (штани_карго, "cargo_trousers_out_of_place"),
                    ("place bottom | kind trousers", None), (карго, None))
-        for вид in ("chinos", "trousers", "jeans"):
+        for вид in ("chinos", "trousers", "jeans", "joggers / trousers"):
             self.assertIsNotNone(_вісь("K-MEN-43", штани_карго.replace("trousers", вид), _день(подія="work"), _його), вид)
         for д in (_день(), _день(подія="walk"), _стиль(_день(подія="work"), "workwear"), _стиль(_день(подія="work"), "streetwear")):
             self.assertIsNone(_вісь("K-MEN-43", штани_карго, д))
         self._пари("K-MEN-44", _день(подія="theatre"), ("place bottom | kind shorts", "shorts_out_of_place"))
         self._пари("K-MEN-47", _день(подія="date"), ("place bottom | kind joggers", "joggers_out_of_place"))
+        # Запис вагається між джогерами й штанами: вирішує зібраний низ чи спортивна тканина.
+        for вид, решта, причина in (("joggers / trousers", " | material technical sports; where outside", "joggers_out_of_place"),
+                                    ("trousers / joggers", "\nd elastic at bottom edge, at once: резинка", "joggers_out_of_place"),
+                                    ("joggers / trousers", " | material wool suiting; where outside", None),
+                                    ("trousers", " | material technical sports; where outside", None)):
+            with self.subTest(вид=вид, решта=решта):
+                self.assertEqual(_вісь("K-MEN-47", f"place bottom | kind {вид}{решта}", _день(подія="date"), _його), причина)
         self._пари("K-MEN-47", _день(подія="walk"), ("place bottom | kind joggers", None),
                    ("place full outfit | kind tracksuit", "tracksuit_not_asked_for"))
         self._пари("K-MEN-47", _день(подія="theatre"), ("place full outfit | kind tracksuit", "tracksuit_not_asked_for"))
@@ -500,7 +538,7 @@ class Осі(TestCase):
         футболка = "place top | kind t-shirt | sleeve mid-upper arm | warms slightly"
         лофери = "place shoes | kind loafers | shoe top ends at foot | toes closed | warms moderately"
         тепла_пора, демісезон = ("spring_autumn", "summer"), ("spring_autumn",)
-        пара, верхня, не_на_пору = "pair_sold_for_warmer_season", "outerwear_sold_for_warmer_season", "season_off_temperature"
+        пара, верхня, не_на_пору = "pair_sold_for_warmer_season", "outerwear_sold_for_half_season", "season_off_temperature"
         for рядки, смуга, сезон, чекаємо in (
                 (берці, "cold", тепла_пора, ((ТАК, пара), не_на_пору)), (берці, "frost", демісезон, ((ТАК, пара), не_на_пору)),
                 (берці, "cold", демісезон, ((ТАК, None), None)), (берці, "frost", (), ((ТАК, None), None)),
@@ -519,7 +557,11 @@ class Осі(TestCase):
             with self.subTest(рядки=рядки[:40], смуга=смуга, сезон=сезон):
                 for хто in (ЧОЛОВІК, ЖІНКА):
                     self.assertEqual(self._погода(рядки, смуга, хто, сезон=сезон), чекаємо)
-        self.assertEqual(self._погода(вовняне, "deep_frost", сезон=демісезон, наповнювач="down"), ((ТАК, None), None))   # пуховик теплий і демісезонний
+        # пуховик теплий і демісезонний: до −8 мовчимо, нижче картка зве його демісезонним
+        for смуга, чекаємо in (("frost", ((ТАК, None), None)), ("deep_frost", ((ТАК, верхня), не_на_пору))):
+            self.assertEqual(self._погода(вовняне, смуга, сезон=демісезон, наповнювач="down"), чекаємо)
+        літнє = self._погода(легше, "frost", сезон=("summer",))[0]
+        self.assertEqual(літнє, (ТАК, "outerwear_sold_for_warmer_season"))
 
     def test_пару_із_сітки_в_мороз_хутро_не_гріє(self):
         """28.12 (#7552): «мінус двадцять, на льоду сиджу годин чотири» — і кросівки, чий верх «Текстиль - Сітка»."""
@@ -545,7 +587,8 @@ class Осі(TestCase):
         from внутрішня_мова import ЗАЯВИ
         from ядро import картка
 
-        for код in ("mesh_pair_in_frost", "pair_sold_for_warmer_season", "outerwear_sold_for_warmer_season"):
+        for код in ("mesh_pair_in_frost", "pair_sold_for_warmer_season", "outerwear_sold_for_warmer_season",
+                    "outerwear_sold_for_half_season"):
             self.assertLessEqual({код, правила_речі.УМОВИ[код]}, ЗАЯВИ.keys())
             self.assertEqual(set(картка.слова_знахідки(код, {"weather_band": "frost"})), {"причина", "дія"})
 
@@ -556,6 +599,7 @@ class Осі(TestCase):
 
 _ЧОРНІ, _БРУНАТНІ = ("\nc base, main, black, black, very dark, greyish: чорний",
                      "\nc base, main, brown, brown, dark, muted: коричневий")
+_БІЛА_БАРВА = "\nc base, main, white, white, very light, greyish: білий"
 _СОРОЧКА = "place top | kind shirt | sleeve wrist | collar type shirt | surface smooth"
 _ШТАНИ = "place bottom | kind trousers | hem foot | material wool suiting; where outside"
 _ПІДЖАК = "place outer layer | kind blazer | hem widest hips | sleeve wrist | material wool suiting; where outside"
@@ -587,6 +631,12 @@ class Величини(TestCase):
         self.assertIn("casual_jacket_over_blazer", коди)
         self.assertNotIn("blazer_not_covered_by_outer_layer", коди, "про одну пару — одна заява")
         self._нема("casual_jacket_over_blazer", _день(), _СОРОЧКА, _ШТАНИ, _ПІДЖАК, бомбер.replace("bomber", "coat"))
+        # Проста куртка й вітровка каталогу кінчаються на стегнах, як і піджак: коротка для нього й така.
+        for вид, край, погода, є in (("jacket", "hip bones", "cool", True), ("windbreaker", "widest hips", "cool", True),
+                                     ("jacket", "mid-thigh", "cool", False), ("jacket", "hip bones", "frost", False)):
+            with self.subTest(вид=вид, край=край, погода=погода):
+                коди = _коди(_день(смуга_погоди=погода), _СОРОЧКА, _ШТАНИ, _ПІДЖАК, f"place outer layer | kind {вид} | hem {край}")
+                self.assertEqual("casual_jacket_over_blazer" in коди, є)
 
     def test_краї_верхніх_шарів_врівень(self):
         код, кардиган = "outer_layers_end_level", "place outer layer | kind cardigan | hem mid-thigh | sleeve wrist"
@@ -658,7 +708,8 @@ class Величини(TestCase):
         прохолодно = _день(смуга_погоди="cool")
         self._є(код, прохолодно, футболка, _ШТАНИ, _ТУФЛІ)
         for день, верх, інше in ((_день(смуга_погоди="hot"), футболка, ()), (прохолодно, _СОРОЧКА, ()),
-                                 (прохолодно, футболка, (_ПІДЖАК,)), (_стиль(прохолодно, "minimalism"), футболка, ())):
+                                 (прохолодно, футболка, (_ПІДЖАК,)), (_стиль(прохолодно, "minimalism"), футболка, ()),
+                                 (прохолодно, "place top | kind sweatshirt | collar type none | surface smooth", ())):
             self._нема(код, день, верх, _ШТАНИ, _ТУФЛІ, *інше)
         self.assertNotIn("outfit_no_third_piece", _коди(прохолодно, _СОРОЧКА, _ШТАНИ, _ТУФЛІ))
 
@@ -669,7 +720,7 @@ class Величини(TestCase):
         self.assertNotIn("legs_without_own_layer", _коди(д, _СОРОЧКА, "place bottom | kind shorts | hem above knee",
                                                        "place shoes | kind oxfords | shoe top ends at foot"))
         for код in ("legs_need_long_warm_socks", "no_thermal_layer_under_trousers_in_frost"):
-            self.assertNotIn("колгот", величини.СЛОВА[код]["дія"])
+            self.assertNotIn("колгот", величини.слова(код, {})["дія"])
 
     def test_яскраве_й_рисунки(self):
         яскраве, код = "\nc base, main, red, red, medium, vivid: червоний", "outfit_two_saturated_items"
@@ -705,6 +756,7 @@ class ЧоловічіВиди(TestCase):
                           ("outer layer | kind dinner jacket", None), ("set | kind suit", ні), ("set | kind dinner suit", None),
                           ("neckwear | kind necktie", ні), ("neckwear | kind bow tie", None),
                           ("belt | kind buckle belt", ні), ("belt | kind braces", None), ("belt | kind cummerbund", None),
+                          ("top | kind fine roll-neck", ні), ("top | kind shirt" + _ЧОРНІ, ні), ("top | kind shirt" + _БІЛА_БАРВА, None),
                           ("top | kind shirt | collar type button-down", ні), ("top | kind shirt | collar type wing", None),
                           ("shoes | kind monks", ні), ("shoes | kind chukka boots", ні), ("shoes | kind oxfords", None),
                           ("shoes | kind oxfords\nd perforation at toe, at once: перфорація", ні),
@@ -712,6 +764,9 @@ class ЧоловічіВиди(TestCase):
                           ("shoes | kind loafers | material patent leather; where outside", None),
                           ("shoes | kind loafers", None), ("outer layer | kind coat", None)),
             "creative_black_tie": (("outer layer | kind tailored jacket", None), ("outer layer | kind suit jacket", ні)),
+            "black_tie_optional": (("top | kind shirt" + _БІЛА_БАРВА, None), ("top | kind shirt" + _ЧОРНІ, ні)),
+            "smart_casual": (("bottom | kind swim shorts", ні), ("bottom | kind joggers / trousers", None),
+                             ("bottom | kind trousers | material technical sports; where outside", ні)),
             "business_formal": (("bottom | kind chinos", ні), ("bottom | kind trousers", None), ("set | kind suit", None),
                                 ("set | kind dinner suit", ні), ("shoes | kind chukka boots", ні), ("shoes | kind derbies", None),
                                 ("shoes | kind loafers", None), ("top | kind polo", ні), ("neckwear | kind necktie", None)),
@@ -794,3 +849,10 @@ class ЧоловічіВиди(TestCase):
         ремінь, підтяжки = "place belt | kind buckle belt", "place belt | kind braces"
         self.assertIn("belt_with_braces", self._коди(_день(), ремінь, підтяжки))
         self.assertNotIn("belt_with_braces", self._коди(_день(), підтяжки))
+
+    def test_ремінь_до_штанів_без_шльовок(self):
+        код, ремінь, штани = "belt_on_trousers_without_loops", "place belt | kind buckle belt", "place bottom | kind trousers"
+        for тримає, є in ((" | trousers held by elastic or drawstring", True), (" | trousers held by side adjusters", True),
+                          (" | trousers held by belt loops / elastic or drawstring", False), ("", False)):
+            with self.subTest(тримає=тримає):
+                self.assertEqual(код in self._коди(_день(), ремінь, штани + тримає), є)

@@ -10,7 +10,7 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import палітра_схеми as ПС
 from ядро import вимір_кольору as cs
-import реєстр_правил as Р
+import реєстр_сила as Р
 
 _т = ПС.СХЕМИ["приглушена_комплементарна"]["тон"](cs.lch(cs.hx("#6e2a2c"))[2])
 сім = [dict(роль=р, дуга=list(_т[р])) for р in ("домінанта", "секундант")]

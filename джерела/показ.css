@@ -1428,7 +1428,7 @@ html.mirror-ready .паспорт::after{display:none}
 .rack-grid>div>.rack-tile{width:100%}
 #rack-results>p:first-child{margin:16px 0 0}
 .studio .rack-tile{display:flex;align-items:stretch;flex-direction:column;min-width:0;padding:0 0 8px;border-bottom:1px solid var(--hair);text-align:start;line-height:1.22;overflow-wrap:anywhere}
-.rack-tile small,.rack-detail small,.rack-mini small,.rack-saved small,.rack-pair small{display:block;color:var(--muted);font-size:.83rem}.rack-tile small{margin:8px 0 3px}.rack-tile b,.rack-mini b,.rack-saved b{font-weight:650}.rack-tile b{flex:1}.rack-tile>span:last-child{margin-top:6px;color:var(--accent);font-weight:600}
+.rack-tile small,.rack-detail small,.rack-mini small,.rack-saved small,.rack-pair small{display:block;color:var(--muted);font-size:.83rem}.rack-tile small{margin:8px 0 3px}.rack-tile b,.rack-mini b,.rack-saved b{font-weight:650}.rack-tile b{flex:1}.rack-tile>span:last-of-type{margin-top:6px;color:var(--accent);font-weight:600}
 .rack-photo,.rack-outline{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;aspect-ratio:4/5;background:var(--wash);border-radius:var(--radius);color:var(--accent)}
 .rack-photo img{position:absolute;inset:0;display:block;height:100%;width:100%;object-fit:contain;background:#fff}
 .rack-noimage{display:grid;place-items:center;gap:6px;text-align:center;padding:4px}.rack-noimage small{font-size:.77rem;font-weight:400;color:var(--muted)}.rack-photo:has(img:not([hidden])) .rack-noimage{display:none}
