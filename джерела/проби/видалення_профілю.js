@@ -94,8 +94,9 @@ module.exports = async function перевіритиВидаленняПрофі
     /* Перша база завершила запис, друга не відкрилась. Про збій видно одразу, наступний старт його усуває. */
     const позначка = 'дзеркало:перенесено:1:осінь', відкрити = w.indexedDB.open;
     await w.писатиКв(позначка, третя);
-    await w.tx(фото, 'images', 'readwrite', с => с.put('осінь','photo-3'));
-    w.localStorage.setItem('liusterko-mirror-3', JSON.stringify({pid:'осінь', closet:[{pid:'осінь', photo:'photo-3'}]}));
+    await w.tx(фото, 'images', 'readwrite', с => { с.put('осінь','photo-3'); с.put('весна','photo-4'); });
+    w.localStorage.setItem('liusterko-mirror-3', JSON.stringify({pid:'осінь', closet:[{pid:'осінь', photo:'photo-3'},
+      {pid:'не перенесена', photo:'photo-4'}]}));
     w.indexedDB.open = function(назва, ...решта){
       if (назва === 'liusterko-local-photos') throw Error('перервано');
       return відкрити.call(this, назва, ...решта);
@@ -113,6 +114,9 @@ module.exports = async function перевіритиВидаленняПрофі
       тест('Перезавантаження завершує прибирання старого гардероба', !дані.кв[позначка]
         && !знову.localStorage.getItem('liusterko-mirror-3').includes('осінь')
         && !(await знову.tx(фото,'images','readonly', с => с.get('photo-3'))));
+      тест('З останнім профілем зникає й старий гардероб, якого не переносили',
+        !знову.localStorage.getItem('liusterko-mirror-3').includes('не перенесена')
+        && !(await знову.tx(фото,'images','readonly', с => с.get('photo-4'))));
       тест('Після перезавантаження давні записи й нічиї відгуки не повернулися',
         ![перша, друга, третя, 'літо', 'зима', 'осінь', 'тезки'].some(с => JSON.stringify(дані).includes(с))
         && знову.eval('ПРОФІЛІ.length === 1 && !ФОТО_Є.портрет && !ЧАТ_П.length && !міркиПрофіляП().зріст'), дані);

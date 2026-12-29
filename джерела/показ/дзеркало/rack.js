@@ -494,8 +494,12 @@
     });
     if(imports.size)await erasePrevious(imports);
   }
-  function eraseProfile(store,p){
+  function eraseProfile(store,p,last){
     const imports=new Set(),rack=store.get(key(p));
+    // Старий гардероб могли й не перенести: з ідом цього профілю він її, а з останнім профілем зникає весь.
+    let old;
+    try{old=JSON.parse(localStorage.getItem(oldKey));}catch{}
+    for(const pid of [old?.pid,...(old?.closet||[]).map(it=>it.pid)])if(pid&&(last||pid===p))imports.add(pid);
     rack.onsuccess=()=>{
       for(const pid of rack.result?.imports||[])imports.add(pid);
     };
