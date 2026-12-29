@@ -74,8 +74,8 @@ _ГУБИ = ("Lipstick: redder lips tend to make skin look lighter, darker lips 
         "none: not known. He measures his foot the shop's way and tries on in the socks he will wear: toe, heel, upper "
         "decide. Pick no size."), ЧОЛОВІК),
     _слово("K-SIZ-01", (
-        "Hat, belt, bracelet, watch, glasses: name the size the shop gives for the item itself (head size, length, case, frame) "
-        "and what a try-on should show. Prescription lenses: an optician. Do not ask for her measurements.")),
+        "Hat, belt, bracelet, watch, glasses: give shop dimensions and try-on checks. Prescription lenses: optician. "
+        "Never ask for body measurements.")),
     _слово("K-SHO-14", (
         "Shoes tight across the width: a wider fitting, a soft upper or an open style, never a longer shoe, where the foot "
         "slides. Name a width fitting only as the shop states it in the record; if it states none, say it is not known.")),
