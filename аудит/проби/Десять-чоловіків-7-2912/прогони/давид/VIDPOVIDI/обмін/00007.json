@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"his_day_in_words\": \"It is tomorrow. He is going out of town with his brother. He will chop wood and clear snow by his parents' house. He will be outdoors all day. He is 34. He does not remember his sizes and asks to go by his measurements. He needs gloves too. His palm circumference is 22 cm. It will be 14 degrees below zero. It will be windy. He will get there by suburban train. He will walk for half an hour through snow.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"place\": [\"gloves\"]}, \"name\": \"рукавиці\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"his_words\"}], \"day\": {\"occasion\": {\"value\": \"everyday\", \"source\": \"derived\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"tomorrow\", \"source\": \"his_words\"}, \"weather_band\": {\"value\": \"deep_frost\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": {\"value\": 30, \"source\": \"his_words\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"daylight\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"below -8 C\", \"stages\": [{\"place\": \"home\", \"outdoors\": true, \"part_of_day\": \"day\", \"source\": \"his_words\", \"occasion\": \"everyday\", \"stage\": 0, \"formality_range\": \"home\"}], \"place\": \"home\", \"unknown\": [\"role\", \"month\", \"wind_band\", \"precipitation\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Base-layer top: close-fitting crew-neck long-sleeve, hip length, charcoal (#36454F), midweight merino wool\\nBase-layer bottoms: close-fitting long johns, ankle length, black (#1C1C1C), midweight merino wool\\nMid-layer: regular-fit quarter-zip pullover with a stand collar, hip length, rust (#A0522D), dense polyester fleece\\nTrousers: straight-cut insulated work trousers with reinforced knees and room to squat, full length over the boot tops, dark olive (#4B5320), windproof water-resistant nylon with synthetic insulation\\nJacket: relaxed-fit insulated work parka with a hood, two-way zip and underarm vents, upper-thigh length, deep navy (#1F2A44), windproof water-resistant ripstop nylon with synthetic insulation\\nBoots: lace-up insulated winter boots with a deep-tread sole and a protective toe, mid-calf height, dark brown (#4A2F1D), waterproof leather and rubber with a removable felt liner\\nSocks: cushioned boot socks, over-the-calf length, gray (#808080), thick wool blend, plus a dry spare pair in your bag\\nGaiters: snug wrap-around snow gaiters, knee length, black (#1C1C1C), waterproof nylon\\nHat: close-fitting beanie covering the ears, mustard (#C9A227), wool with a fleece band\\nNeck gaiter: tube cut, long enough to pull up over the nose, charcoal (#36454F), merino wool\\nWork gloves: size L, snug five-finger cut with a short knit cuff, tan (#B5854B), insulated leather with a waterproof membrane and grippy palms\\nMittens: size L, roomy cut with long cuffs over the jacket sleeves, black (#1C1C1C), windproof nylon shell with leather palms and fleece lining\\n\\nThis outfit works because thin warm layers, a fleece and a windproof shell let you stay warm on the train and the walk, then open up or take off the parka before you sweat while chopping or shoveling. The trousers, gaiters and waterproof boots keep snow out and your legs dry through a full day outside. Wear the gloves for a secure grip on the axe and shovel, and switch to the mittens for the walk and breaks. Navy, olive and brown hide wood dirt well, while the rust and mustard add some cheer against the snow.\"}],\"usage\":{\"input_tokens\":2289,\"output_tokens\":1278},\"stop_reason\":\"end_turn\"}",
+  "секунд": 10.365
+ }
+}
