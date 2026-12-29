@@ -90,8 +90,7 @@ def схема(стать=ЖІНКА):
                                                          "a suit jacket is an outer layer"}}
     return {"type": "object", "additionalProperties": False, "required": ["in", "is"], "properties": {
         "in": {"type": "string", "enum": ["letters", *_ШКАЛИ[стать].межі]},
-        "is": {"type": ["string", "number"], "description": "For gloves keep a stated palm circumference with units, "
-                                                             "e.g. 22 cm. Never convert it to a glove number or letter."}, **для}}
+        "is": {"type": ["string", "number"], "description": "Gloves: retain palm girth (22 cm)"}, **для}}
 
 
 _ОДЯГ = frozenset(("dress", "jumpsuit", "top", "bottom", "outer layer", "set", "underwear and sleepwear", "swimwear"))
