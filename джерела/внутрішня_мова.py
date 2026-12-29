@@ -4014,6 +4014,8 @@ if _спільні:
                                    "weather_band — the day's weather band code)",
     "outerwear_sold_for_warmer_season": "the shop sells this outer layer for a warmer season than this cold day (values: "
                                         "weather_band — the day's weather band code)",
+    "outerwear_sold_for_half_season": "the shop sells this outer layer for spring and autumn, not for this frost (values: "
+                                      "weather_band — the day's weather band code)",
     "open_shoe_in_cold": "by its record this pair leaves the toes or the heel open on a cold day (values: weather_band — "
                          "the day's weather band code)",
     "open_shoe_in_cold_short_way": "by its record this pair leaves the toes or the heel open on a cold day, and socks do "
