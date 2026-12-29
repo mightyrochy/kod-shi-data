@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"his_day_in_words\": \"The outing is on Sunday. First he goes to the market with his wife to buy groceries. Then they go to his mother-in-law's for lunch. He is 48. He says his belly is big. He wears size 3XL. His shoe size is 45. He is going out during the day. He will go on foot. He will be carrying bags. It will be plus seven degrees. It will be dry.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"everyday\", \"source\": \"derived\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"sunday\", \"source\": \"his_words\"}, \"weather_band\": {\"value\": \"cold\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"none\", \"source\": \"his_words\"}, \"movement\": {\"value\": \"walk\", \"source\": \"his_words\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"daylight\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"2 to below 10 C\", \"stages\": [{\"place\": \"unknown\", \"outdoors\": \"unknown\", \"part_of_day\": \"day\", \"source\": \"his_words\", \"occasion\": \"everyday\", \"stage\": 0, \"formality_range\": \"everyday\"}, {\"place\": \"unknown\", \"outdoors\": \"unknown\", \"part_of_day\": \"day\", \"source\": \"his_words\", \"occasion\": \"everyday\", \"stage\": 1, \"formality_range\": \"neat\", \"formality_branch\": \"social\"}], \"unknown\": [\"role\", \"month\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Jacket: straight cut with a front zip and stand collar, hip length, dark navy (#1F2A3C), matte water-resistant cotton blend with light insulation\\nSweater: fine-gauge crew neck, relaxed straight fit, ending just below the belt, deep petrol blue (#1F4E5A), merino wool blend\\nShirt: button-down collar, regular fit, long enough to stay tucked in, light blue (#B8CBE0), cotton oxford\\nTrousers: straight leg, mid-to-high rise with side elastic in the waistband, full length with a slight break, charcoal grey (#3A3D42), stretch cotton twill\\nShoes: lace-up ankle boots with a rounded toe and grippy rubber sole, ankle height, dark brown (#4A3226), leather\\nSocks: ribbed, mid-calf length, charcoal grey (#3A3D42), wool and cotton blend\\nBelt: plain, medium width with a simple matte buckle, waist length to fit, dark brown (#4A3226), leather\\n\\nThis outfit is warm enough for a dry, cold walk and comfortable for carrying grocery bags, with boots that stay steady underfoot. At your mother-in-law's, take off the jacket and the sweater and shirt collar look neat without seeming dressed up. The straight, easy cuts skim the middle without clinging, and the waistband gives you room at lunch. Dark outer pieces with a light collar near your face keep the look calm and fresh.\"}],\"usage\":{\"input_tokens\":2292,\"output_tokens\":873},\"stop_reason\":\"end_turn\"}",
+  "секунд": 8.092
+ }
+}

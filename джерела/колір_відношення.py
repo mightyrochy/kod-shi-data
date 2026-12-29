@@ -116,7 +116,7 @@ from ядро.вимір_кольору import lch
 from ядро.вимір_кольору import c_max
 from колір_простір_риси import spectra_by_feature, resonance
 from колір_простір_надійність import reliability, MIN_TO_EMIT, gate_conclusions, extraction_sanity
-from реєстр_правил import C
+from реєстр_константи import C
 from колір_тон import in_arc as на_дузі   # належність тону до дуги з переходом через 0° — визначення в `колір_тон`
 from колір_тон import (нормувати, різниця_на_колі, відстань_тонів, зсув_за_ходом, ширина_дуги,   # лічба кола
                       середина_дуги, дуга_в_дузі, перетин_дуг)
