@@ -8,7 +8,7 @@ from unittest import mock
 
 import conversation_tools
 from запис_покупки import Знайдена
-from ядро import (запит, зміна_образу, картка, пошук_покупки, протокол, пул, річ_гардероба, розбір, руки, ситуація,
+from ядро import (запит, зміна_образу, картка, пошук_покупки, протокол, пул, річ_гардероба, розбір, руки, ситуація, суд,
                   інструменти_розмови)
 from ядро.поняття import НазванаРіч, Ситуація, Факт
 from ядро.річ import читати
@@ -146,6 +146,25 @@ class ЗмінаОбразуРозмовою(unittest.TestCase):
                     self.assertEqual((стало.вид, стало.дані), ("заміни_нема", {"просила_таку": True, "схожі": True}))
                 else:
                     self.assertEqual(стало, основа | чекаємо)
+
+    def test_яскраве_пальто_із_зауваженням_стилістка_теж_бачить(self):
+        """#7653: червоні пальта були поза палітрою, тож до стилістки дійшли лише чисті речі іншого виду."""
+        def шар(ід, вид, колір):
+            return {**_рядок(ід, "верхній_шар", "coat"), "ціна": 1000, "запис": збережений(
+                f"place outer layer | kind {вид} | warms well\nmaterial wool coating; where outside\n" + барва(колір))}
+
+        каталог = [*(р for р in КАТАЛОГ if р["id"] != "coat-1"), шар("coat-black", "coat", "black"),
+                   шар("coat-red", "coat", "vivid_red"), шар("puffer-red", "puffer", "vivid_red")]
+        вада = суд.вада_примірки
+
+        def зі_зауваженням(до, після, *нові):
+            return "new_value_finding" if [р.ід for р in нові] == ["coat-red"] else вада(до, після, *нові)
+
+        with mock.patch.dict(globals(), КАТАЛОГ=каталог), mock.patch.object(суд, "вада_примірки", зі_зауваженням):
+            стало, (вибір,) = self._змінити(self._образ("trousers-1", "blouse-1", "shoes-1", "coat-black"), "coat-black",
+                                            нове={"record": {"colours.family": ["red"]}})
+        self.assertEqual(len(вибір["candidates"]["rows"]), 2)
+        self.assertEqual(стало, {"trousers-1", "blouse-1", "shoes-1", "coat-red"}, "пальто йде першим")
 
     def test_зняте_разом_зі_старою_вдруге_не_шукають(self):
         """«Сукню замість штанів»: верх іде разом зі штанами, і прохання зняти його вже виконано."""
