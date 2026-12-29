@@ -16,8 +16,7 @@
 - сонце — у спеку знімає темне облягле, а не весь образ (K-WEA-03);
 - танці — взуття й свобода низу (т6 §3.7a);
 - день чи вечір — блиск і вечірні речі; рівень весілля від вечора не росте (K-KOH-06);
-- скільки на ногах і по чому — підбор і вузький низ (K-END-01);
-- що нестиме чи кого веде за руку — сумка, вільні руки й взуття (K-KOH-09).
+- скільки на ногах і по чому — підбор і вузький низ (K-END-01).
 Погоду й її мету питають щодня (`щодня`), кожну раз за розмову; з решти на той самий день — лише одну."""
 from dataclasses import dataclass, field
 
@@ -26,7 +25,6 @@ from .поняття import НЕВІДОМО
 
 _СВЯТО = ("wedding_guest", "celebration")
 _НА_НОГАХ = ("work", "walk", "travel", "museum", "school", "church", "formal_event", *_СВЯТО)
-_З_НОШЕЮ = ("school", "travel", "walk", "park", "playground")
 НЕВІДОМЕ = "unknown"
 
 
@@ -38,18 +36,26 @@ class Тема:
     коли: dict = field(default_factory=dict)
     щодня: bool = False
 
+    def __post_init__(self):
+        """Без поля відповіді тема знову постане навіть після сказаного."""
+        if not self.бракує:
+            raise ValueError(f"Тема {self.код} не має поля відповіді")
+
 
 НАГОДА = "occasion"
 # Її мета (чи інший пріоритет, чи намір) і межі — одним питанням: доки бракує хоч одного, питаємо; що вже сказала, модель бачить.
 МЕТА_Й_МЕЖІ = "мета й межі"
+_ВАЖЛИВЕ = "what_matters_to_her_that_day"
+_МЕЖІ = "what_she_will_not_wear"
+_МЕТА = f"{_ВАЖЛИВЕ}_and_{_МЕЖІ}"
 ТЕМИ = (
     Тема("weather", "outerwear, shoes, layers; not when she stays at home", ("смуга_погоди",), щодня=True),
     Тема("invitation_wording_or_requested_colours", "dressiness, colours",
          ("письмовий_код",), {"occasion": ("wedding_guest", "formal_event"),
                               "role": ("guest", "close_family", "acquaintance", "speaker", НЕВІДОМЕ)}),
-    Тема("what_matters_to_her_that_day_and_what_she_will_not_wear", "what the look brings out, what is left out",
+    Тема(_МЕТА, "what the look brings out, what is left out",
          (МЕТА_Й_МЕЖІ,), щодня=True),
-    Тема("how_long_outdoors_in_the_frost", "warmth", ("тривалість",),
+    Тема("how_long_outdoors_in_the_frost", "warmth", ("тривалість", "пішки_хв"),
          {"weather_band": ("frost", "deep_frost"), "outdoors": (True,)}),
     Тема("direct_sun_or_shade", "dark tight items", ("сонце",),
          {"weather_band": ("warm", "hot"), "outdoors": (True,), "part_of_day": ("morning", "day", НЕВІДОМЕ)}),
@@ -57,10 +63,8 @@ class Тема:
          {"occasion_or_place": (*_СВЯТО, "club", "house_party", "wedding")}),
     Тема("day_or_evening", "shine", ("частина_дня",),
          {"occasion": (*_СВЯТО, "formal_event", "date")}),
-    Тема("hours_on_her_feet_and_the_ground", "heels, narrow skirt", ("рух", "тривалість"),
+    Тема("hours_on_her_feet_and_the_ground", "heels, narrow skirt", ("рух", "тривалість", "пішки_хв", "поверхня"),
          {"occasion_or_place": _НА_НОГАХ}),
-    Тема("carrying_or_leading", "bag, free hands", (),
-         {"occasion_or_place": _З_НОШЕЮ}),
 )
 _ПОЛЯ_ДНЯ = {"weather_band": "смуга_погоди", "role": "роль"}
 _ПОЛЯ_ЕТАПУ = {"outdoors": "надворі", "part_of_day": "частина_дня"}
@@ -90,14 +94,23 @@ def _без_виходу(ситуація):
     return місця == {"home"} and not any(е.надворі is True for е in _етапи(ситуація))
 
 
+def _про_мету(ситуація):
+    """Зі спільної теми в запит іде лише те, чого людина ще не сказала."""
+    from .мета_дня import мета_дня
+    мета = мета_дня(ситуація)
+    питання = []
+    if not (мета.відома or мета.важливо or чинні_факти(ситуація.сказала["намір"])):
+        питання.append(_ВАЖЛИВЕ)
+    if ситуація.сказала["відмови"].значення == НЕВІДОМО:
+        питання.append(_МЕЖІ)
+    return "_and_".join(питання)
+
+
 def _бракує(ситуація, поле):
     if поле == "смуга_погоди" and _без_виходу(ситуація):
         return False
     if поле == МЕТА_Й_МЕЖІ:
-        from .мета_дня import мета_дня
-        мета = мета_дня(ситуація)
-        є_мета = мета.відома or мета.важливо or чинні_факти(ситуація.сказала["намір"])
-        return not є_мета or ситуація.сказала["відмови"].значення == НЕВІДОМО
+        return bool(_про_мету(ситуація))
     if поле in ("сонце", "частина_дня"):
         return all(getattr(е, поле) == НЕВІДОМО for е in _етапи(ситуація))
     return ситуація.сказала[поле].значення == НЕВІДОМО
@@ -142,7 +155,7 @@ def _відкриті(ситуація):
 
 def без_нагоди(ситуація):
     """Ні нагоди, ні місця: без цього не зібрати, тож це питають, доки не дізнаються."""
-    return ситуація.сказала["подія"].значення == НЕВІДОМО and not _місця(ситуація)
+    return not (_нагоди(ситуація) or _місця(ситуація))
 
 
 def теми(ситуація):
@@ -162,7 +175,8 @@ def для_моделі(ситуація):
         if тема == НАГОДА:
             return тема
         тема = {"topic": тема} if isinstance(тема, str) else тема
-        return {"topic": тема["topic"], "for": міняє[тема["topic"]], **тема}
+        код = тема["topic"]
+        return {**тема, "topic": _про_мету(ситуація) if код == _МЕТА else код, "for": міняє[код]}
 
     return [запис(т) for т in теми(ситуація)]
 
