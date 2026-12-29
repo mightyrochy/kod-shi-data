@@ -3,7 +3,7 @@ from dataclasses import replace
 from itertools import islice
 from typing import NamedTuple
 
-from . import (величини, вирок_розміру, уподобання, зайняте, запит, пошук_покупки, під_день, придатність, річ as річ_м, розбір,
+from . import (величини, вирок_розміру, уподобання, зайняте, запит, назва_речі, пошук_покупки, під_день, придатність, річ as річ_м, розбір,
                рядок_запису, силует)
 from .барви_складу import коди_основних
 from .відтінки import ВІДТІНКИ
@@ -178,7 +178,9 @@ _ПРАВИЛО_ФІЗИЧНОГО = ("If she says the old item pinches, slips, 
                       "lack the feature that causes it; another colour of the same is no answer.")
 
 
-_ПРАВИЛО_ПРОСИМИХ = ("The candidates are what the whole catalogue has of the thing she asks for. Take the one that serves this "
+_ПРАВИЛО_ПРОСИМИХ = ("The candidates are what the whole catalogue has for this step. When given, replacement.asked is "
+                     "the item to choose now, even when replacement.wish asks for another change it serves. The other "
+                     "changes are made separately. Take the one that serves this "
                      "outfit best and stays closest to the old item in all she did not ask to change; null only when none of "
                      "them is what she means.")
 _ПРАВИЛО_ЇЇ_СЛІВ = ("replacement.wish is her whole request: she asks for this item herself, so describe the best one of its kind for "
@@ -219,10 +221,13 @@ class Просимі(NamedTuple):
     мовчать: tuple      # ознаки з її слів, про які їхній запис мовчить
     погода: str | None = None   # такі в каталозі є, та всі зашкодять їй цього дня: «cold» чи «heat» (`зле_на_погоду`)
     схожі: bool = False         # на цей день є речі сусіднього виду: у цей образ їх не ставимо, а в пошуку вона їх побачить
+    інший_колір: bool = False   # серед кольорів на вибір не повторюємо той, що картка вже показує
 
     def нема(self):
         """Дані збою, коли жодна в образ не стала. Ті, що мають усе назване, та до образу не йдуть, — теж схожі: у пошуку вона
         їх побачить."""
+        if self.інший_колір and not self.погода:
+            return {"бракує": ["colour"]}
         return {"просила_таку": True, **({"погода": self.погода} if self.погода else {}),
                 **({"схожі": True} if self.схожі or self.черга else {})}
 
@@ -251,6 +256,15 @@ def просимі(каталог, слот, нове, стара, ситуац�
     if стара is not None and "kind" not in (нове.get("record") or {}):   # виду вона не назвала: пальто міняємо на пальто
         інші = [р for р in знайдені if інша_роль(стара, записи[р["id"]])]
         знайдені, схожі = [р for р in знайдені if р not in інші], [*схожі, *інші]
+    # Зміна лише кольору з кількома родинами на вибір. У словнику navy і blue різні, але обидві сумки на картці
+    # темно-сині. Названий один колір або заміну за іншою ознакою (крій, ціна) не звужуємо.
+    інший_колір = False
+    if (стара and стара.слот == слот and умови and len(умови.get("colours.family", ())) > 1
+            and умови.keys() <= {"colours.family", "place"} and нове.keys() <= {"record", пошук_покупки.БЕЗ}
+            and all(умова.keys() <= {"colours.family"} for умова in нове.get(пошук_покупки.БЕЗ, ()))
+            and (був := назва_речі.колір(основа.запис(стара)))):
+        інший_колір = True
+        знайдені = [р for р in знайдені if (став := назва_речі.колір(основа.запис(записи[р["id"]]))) and став != був]
     зле, зле_схожим = ({р["id"]: зле_на_погоду(записи[р["id"]], ситуація, місця, день.стать) for р in ряд} for ряд in (знайдені, схожі))
     речі = [записи[ід] for ід, чим in зле.items() if чим is None]
     близькі = {} if стара is None or стара.запис is None else пошук_покупки.за_близькістю(
@@ -263,7 +277,8 @@ def просимі(каталог, слот, нове, стара, ситуац�
              for р in речі}
     місця_черги = {щабель: н for н, щабель in enumerate(sorted(set(щаблі.values())))}
     погода = None if речі or мовчать else next(iter(зле.values()), None)
-    return Просимі({ід: місця_черги[щабель] for ід, щабель in щаблі.items()}, мовчать, погода, None in зле_схожим.values())
+    return Просимі({ід: місця_черги[щабель] for ід, щабель in щаблі.items()}, мовчать, погода,
+                   None in зле_схожим.values(), інший_колір)
 
 
 def місце_пари(слоти_решти, слот):
@@ -346,7 +361,7 @@ def _запит(вид, тіло, образ, сід, ситуація, моде
 
 
 def вибір(образ, пул, рядки, ситуація, профіль, модель, стара, слот, слова, спроба, збій, відмови=(),
-          просить=None):
+          просить=None, нове=None):
     """Дає стилістці той самий день, незмінний склад і кандидати з пулу; коли нова річ потребує другої, — і другу до
     кожного кандидата, а коли знімає зайву, — каже яку."""
     за_номером = {р["н"]: р for р in пул.речі}
@@ -386,6 +401,7 @@ def вибір(образ, пул, рядки, ситуація, профіль,
         "knowledge_legend": {"not_said": запит._ЛЕГЕНДА_НЕ_КАЗАЛА},
         "person": запит._людина(ситуація, профіль, "складання"),
         "replacement": {"old": стара, "kind": СЛОТИ[слот], "wish": слова or None,
+                        **({"asked": нове} if нове and "id" not in нове else {}),
                         **({"refused": відмови} if відмови else {}),
                         **({"not_recorded": list(просить.мовчать)} if просить and просить.мовчать else {})},
         "outfit": {"cols": колонки, "rows": [рядок(н) for н in склад]},
