@@ -356,8 +356,8 @@ class Виклик(unittest.TestCase):
         def відповідь(**ліміт):
             події = ({"type": "rate_limit_event", "rate_limit_info": ліміт}, {"type": "result", "result": "= 1", "total_cost_usd": 0.1})
             return "\n".join(map(json.dumps, події))
-        тиждень = {"unifiedWindows": {"seven_day": {"utilization": 0.6}}}
-        for лічильник, ліміт in ((В.Лічильник(), {"isUsingOverage": True}), (В.Лічильник(тиждень=0.6), тиждень), (В.Лічильник(хвилин=0), {})):
+        тиждень = {"unifiedWindows": {"seven_day": {"utilization": 0.6}, "five_hour": {"utilization": 0.8}}}
+        for лічильник, ліміт in ((В.Лічильник(), {"isUsingOverage": True}), (В.Лічильник(тиждень=0.6), тиждень), (В.Лічильник(вікно=0.8), тиждень), (В.Лічильник(хвилин=0), {})):
             with mock.patch.object(В, "ЛІЧИЛЬНИК", лічильник):
                 self.assertEqual(В.відповідь_моделі(відповідь(**ліміт)), "= 1")
                 self.assertEqual((лічильник.запитів, лічильник.доларів), (1, 0.1))

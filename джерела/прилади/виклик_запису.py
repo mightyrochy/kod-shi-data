@@ -42,9 +42,11 @@ class Лічильник:
     рештою сесій. На межі `КрокСпинився` настає перед наступним запитом, тож оплачене не губиться."""
     хвилин: float | None = None
     тиждень: float | None = None
+    вікно: float | None = None                          # те саме для п'ятигодинного вікна
     запитів: int = 0
     доларів: float = 0.0
     частка: float | None = None
+    частка_вікна: float | None = None
     за_гроші: bool = False
     _початок: float = field(default_factory=time.monotonic)
     _замок: object = field(default_factory=threading.Lock)
@@ -52,11 +54,12 @@ class Лічильник:
     def минуло(self):
         return (time.monotonic() - self._початок) / 60
 
-    def додати(self, долари, частка, за_гроші):
+    def додати(self, долари, частка, за_гроші, частка_вікна=None):
         with self._замок:
             self.запитів += 1
             self.доларів += долари
             self.частка = self.частка if частка is None else частка
+            self.частка_вікна = self.частка_вікна if частка_вікна is None else частка_вікна
             self.за_гроші |= за_гроші
 
     def перевірити(self):
@@ -66,9 +69,12 @@ class Лічильник:
             raise КрокСпинився(f"минуло {self.хвилин:g} хв, відведених на запуск")
         if None not in (self.тиждень, self.частка) and self.частка >= self.тиждень:
             raise КрокСпинився(f"тижневого ліміту використано {self.частка:.0%}, межа запуску — {self.тиждень:.0%}")
+        if None not in (self.вікно, self.частка_вікна) and self.частка_вікна >= self.вікно:
+            raise КрокСпинився(f"п'ятигодинного ліміту використано {self.частка_вікна:.0%}, межа запуску — {self.вікно:.0%}")
 
     def __str__(self):
         частка = "" if self.частка is None else f"; тижневого ліміту використано {self.частка:.0%}"
+        частка += "" if self.частка_вікна is None else f", п'ятигодинного — {self.частка_вікна:.0%}"
         return f"запитів {self.запитів}, {self.доларів:.2f} $ за цінником, {self.минуло():.0f} хв{частка}"
 
 
@@ -176,17 +182,18 @@ def спитати(стала, блоки):
 
 def відповідь_моделі(потік, помилки=""):
     """Рядки `stream-json` → текст відповіді. Ліміт чи відмова входу — `КрокСпинився`, інший збій — OSError."""
-    підсумок, ліміт, частка = None, {}, None
+    підсумок, ліміт, частка, вікно = None, {}, None, None
     for рядок in потік.splitlines():
         if not рядок.startswith("{"):
             continue
         подія = json.loads(рядок)
         if подія.get("type") == "rate_limit_event":
             ліміт = подія.get("rate_limit_info") or {}
-            частка = ((ліміт.get("unifiedWindows") or {}).get("seven_day") or {}).get("utilization", частка)
+            частка, вікно = (((ліміт.get("unifiedWindows") or {}).get(ім) or {}).get("utilization", було)
+                             for ім, було in (("seven_day", частка), ("five_hour", вікно)))
         elif подія.get("type") == "result":
             підсумок = подія
-    ЛІЧИЛЬНИК.додати((підсумок or {}).get("total_cost_usd") or 0, частка, bool(ліміт.get("isUsingOverage")))
+    ЛІЧИЛЬНИК.додати((підсумок or {}).get("total_cost_usd") or 0, частка, bool(ліміт.get("isUsingOverage")), вікно)
     if підсумок is not None and not підсумок.get("is_error"):
         return підсумок["result"]
     текст = str((підсумок or {}).get("result") or помилки or потік)[-300:]
