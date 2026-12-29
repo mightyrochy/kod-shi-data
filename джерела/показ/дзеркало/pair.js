@@ -401,12 +401,6 @@ window.createMirrorPair = function(R) {
         R.heading('Сліпий перегляд',action('library','Мої образи'));host.hidden=false;
         place(host,action('pair-occasion','Зібрати для нагоди')+' '+action('pair-future',заСтаттюП('Кабінет тестувальниці · у планах'),'tester'));
       }
-      if(mode==='профіль'&&!extra){
-        host.hidden=false;
-        const name=node('пр-імʼя')?.value||'Як до тебе звертатися?';
-        const portrait=photoURL(node('ф-портрет')?.querySelector('img')?.getAttribute('src'));
-        place(host,'<div class="pair-profile-intro"><button type="button" class="studio-text" data-ux="pair-name">'+e(name)+'</button>'+relation(label('Портрет','<button type="button" class="pair-image" data-ux="pair-photos">'+(portrait?image(portrait,'Портрет'):ik('камера',27)+' Додати портрет')+'</button>'),'',label('На повний зріст',person()),'pair-profile')+'</div>');
-      }
     }
     if(!extra&&mode==='образи')nativeVariants();else delete document.documentElement.dataset.pairLooks;
     if(!extra&&mode==='палітра')nativePalette();

@@ -201,6 +201,8 @@ def _факт(опис):
 
 _ФАКТИ = {ключ: {**_факт(опис), "type": ["object", "null"]} for ключ, опис in ДАНІ["факти"].items()}
 _РІЧ = ДАНІ["річ"]
+# Її записи про себе у профілі: змінити їх чи показати (`слова_профілю`).
+НОТАТКИ = ЗМІНИТИ_НОТАТКИ, ПОКАЗАТИ_НОТАТКИ = "change", "show"
 _ПОЛЯ = {
     "reply": _рядок(maxLength=1200, description="Your Ukrainian message to her"),
     "need": _перелік(ПОТРЕБИ),
@@ -223,6 +225,12 @@ _ПОЛЯ = {
                                                                "situation_so_far.items_from_photos, found_items, "
                                                                "looks_on_screen, her_things or an item already recorded"),
                                     "words": _СЛОВА}, "words")),
+    "profile_notes": {**_перелік(НОТАТКИ), "description": (
+        "Only when her latest message asks the app to remember something about herself for good, or to change or forget it "
+        "(«запамʼятай, що я не ношу…», «більше ніколи не пропонуй…») — change; when she asks what is remembered about her "
+        "— show. Not for one day («запамʼятай, що завтра дощ»), nor when «забудь» only drops the subject. The app writes "
+        "it itself and shows it in a card under reply: put it in no refusals and no wishes, do not say in reply that it "
+        "is saved, answer the rest of her message as usual")},
     "story_ended": _список({"type": "integer", "minimum": 1}),
     "story": _список(_обʼєкт({"text": _рядок(maxLength=400, description="One short English sentence"),
                                "about": _перелік((*ПОЛЯ_ОПИСУ, "other")), "words": _СЛОВА}, "text", "about", "words")),
@@ -239,6 +247,21 @@ def _спільне(стать=ЖІНКА):
     return {ЗАПИС_РЕЧІ: _частковий(стать), _ШКАЛА_ТІЛА: _перелік(питання_речі.ШКАЛА),
             _РОДИНИ: _перелік(умови_речі.слова("colours.family")), НОМЕРИ_СЛІВ: СЛОВА, _РОЗМІР: розміри.схема(стать),
             НАЗВА_КОЛЬОРУ: _перелік(питання_речі.слова("colours.plain name"))}
+
+
+def схема_уподобань(стать, *, рядками=False, прибирає=False):
+    """Рядки профілю: що людина каже про таку річ (`act`) і яка це річ — ті самі умови, що у відмовах дня. Після ручної
+    правки рядок стоїть за номером (`рядками`), інакше складається з номерів її слів; `прибирає` — ще й номери записаних
+    рядків, які зайві."""
+    from .уподобання import ВИДИ
+
+    джерело = {"row": {"type": "integer", "minimum": 1}} if рядками else {"words": _СЛОВА}
+    спільні = {"act": _перелік(ВИДИ), **джерело}
+    варіанти = [{к: в for к, в in варіант["properties"].items() if к != "words"}
+                for варіант in _відмови()["items"]["oneOf"]] + [{"kind": {"const": "other"}}]
+    поля = {"rows": _список({"oneOf": [_обʼєкт({**спільні, **річ}, *спільні, *річ) for річ in варіанти]}),
+            **({"remove": _список({"type": "integer", "minimum": 1})} if прибирає else {})}
+    return {**_обʼєкт(поля, *поля), "$defs": _спільне(стать)}
 
 
 def вимоги_коментаря(стать=ЖІНКА):
@@ -283,7 +306,7 @@ def схема(інструменти=None, стать=ЖІНКА):
 # речення `story` і номери записаних, що більше не чинні, `story_ended`).
 ЗАПИСИ = {"reply": ЦІЛЕ, "need": ЦІЛЕ, "question": ЦІЛЕ, "facts": ПОЛЯ, "facts_ended": ЦІЛЕ, "stages": ЦІЛЕ,
           "refusals": ЦІЛЕ, "wishes": ЦІЛЕ, "named_items": ЦІЛЕ, "story_ended": ЦІЛЕ, "story": ЦІЛЕ,
-          "app_action": ЦІЛЕ}
+          "app_action": ЦІЛЕ, "profile_notes": ЦІЛЕ}
 
 
 def межа(інструменти=None, стать=ЖІНКА):
@@ -387,6 +410,20 @@ def поза(уривок, сказане):
                 шматки.append(_обрізати(уривок[шматок[0][1]:шматок[-1][2]]))
             шматок = []
     return шматки
+
+
+def лише_названі(номери, слова, поле):
+    """Рядок лише з названих її слів: суцільні слова — її шматком разом із розділовими між ними, далекі — через пропуск."""
+    if not isinstance(номери, list) or not номери or not all(type(н) is int and 1 <= н <= len(слова.межі) for н in номери):
+        raise Хибне(поле, f"give numbers of the words, 1 to {len(слова.межі)}")
+    шматки = []
+    for н in sorted(set(номери)):
+        репліка, початок, кінець = слова.межі[н - 1]
+        if шматки and шматки[-1][0] == н - 1 and шматки[-1][1] == репліка:
+            шматки[-1] = (н, репліка, шматки[-1][2], кінець)
+        else:
+            шматки.append((н, репліка, початок, кінець))
+    return " ".join(т for _, р, п, к in шматки if (т := _обрізати(слова.тексти[р][п:к])))
 
 
 def уривок(номери, слова, поле, лише_остання=False, *, дослівно=False, і_непрочитані=False):

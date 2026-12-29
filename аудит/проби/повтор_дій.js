@@ -7,8 +7,9 @@ async function знайомствоПовтору(стор, мітка){
   const відкрити = async (аркуш, селектор) => {
     if (!await стор.locator('#аркуш-тіло #' + аркуш).count()){
       await закрити();
-      if (!await стор.locator(селектор).first().isVisible()) await стор.locator('#mirror-person').click();
-      await стор.locator(селектор + ':visible').first().click();
+      const кнопка = стор.locator(селектор).filter({visible: true}).first();
+      if (!await кнопка.count()) await стор.locator('#mirror-person').click();
+      await кнопка.click();
     }
   };
   const поле = (селектор) => ({лок: стор.locator(селектор)});
@@ -27,7 +28,7 @@ async function знайомствоПовтору(стор, мітка){
       return поле(мітка.includes('Застосувати') ? '#кол-читати' : '#кол-відповідь');
     }
     if (/Ім['ʼ’]я або псевдонім|Дозволяю записати/.test(мітка)){
-      await відкрити('проф-блок', '[data-ux="pair-name"]');
+      await відкрити('проф-блок', '[data-аркуш="проф-блок"], [data-ux="pair-name"]');
       return поле(мітка.includes('Дозволяю') ? '#пр-згода' : '[id="пр-імʼя"]');
     }
     const мірки = {'Зріст': 'зріст', 'Плечі': 'плечі', 'Груди': 'груди', 'Талія': 'талія', 'Стегна': 'стегна'};
