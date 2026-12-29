@@ -559,10 +559,10 @@ def розміри_набору(кор):
     if not роди:
         return None
     верхи = {р[1] for моделі in роди.values() for ч in моделі for свої in ч["labels"].values() for напис in свої.values() if (р := _зрости(str(напис)))}
-    усі, частини, є_щось = [], {}, True
+    усі, частини = [], {}
+    є_щось = all(any(в.get("ok") for ч in моделі for в in ч["vars"]) for моделі in роди.values())
     for рід, моделі in роди.items():
         пари = set()
-        є_щось = є_щось and any(в.get("ok") for ч in моделі for в in ч["vars"])
         for ч in моделі:
             прочитане = _осі_розміру([(в.get("a") or {}, bool(в.get("ok"))) for в in ч["vars"]], ч["labels"])
             if прочитане is None:
