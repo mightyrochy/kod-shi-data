@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is his.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory|neckwear|waistcoat|pocket square|cufflinks|tie clip\", \"color_hex\": \"<#rrggbb or null>\", \"own\": \"<id from his_items or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\", \"\\\"his_items\\\" — his own items; an item of the description that is one of them gets its id in \\\"own\\\"\"]}, \"description\": \"Dark grey trousers (yours): your own cut, full length, dark grey, your own fabric; wear them with a clean front crease if they are a tailored pair.\\nWhite shirt (yours): your own cut, tucked in, white, your own fabric; top button open, collar points tidy inside the sweater's V.\\nBurgundy V-neck sweater (yours): your own cut, hip length, burgundy, your own knit; wear it over the shirt and keep it on at the table.\\nBlack coat (yours): your own cut and length, black, your own fabric; wear it for the way from the car and take it off in the cafe.\\nBlack shoes (yours): your own style, black, your own material; clean and polish them beforehand.\\nBelt (missing if you don't have one): slim, with a simple small buckle, standard length, black #1C1B1B, smooth leather to match the shoes.\\nSocks (missing if you don't have a pair): fine-ribbed, mid-calf, dark grey #3B3D40, wool blend, so no bare leg shows when you sit.\\n\\nThis outfit suits your father's 70th: it looks festive and respectful without the stiffness of a full suit. The burgundy and white bring warmth and freshness near your face, which is what people will see while you sit at the table. Dark grey trousers and black shoes make a calm base, and almost everything comes from what you already own.\", \"his_items\": [{\"id\": \"її-с1\", \"name\": \"темно-сірі штани\"}, {\"id\": \"її-с3\", \"name\": \"бордовий светр з трикутним вирізом\"}, {\"id\": \"її-с4\", \"name\": \"чорне пальто\"}, {\"id\": \"її-с5\", \"name\": \"чорні туфлі\"}]}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"темно-сірі штани\\\",\\\"details\\\":\\\"повна довжина; якщо це костюмні штани, носити з чіткою стрілкою спереду\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":null,\\\"own\\\":\\\"її-с1\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"біла сорочка\\\",\\\"details\\\":\\\"заправлена; верхній ґудзик розстібнутий, кінчики коміра акуратно всередині V-подібного вирізу светра\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":null,\\\"own\\\":null,\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"бордовий светр з V-подібним вирізом\\\",\\\"details\\\":\\\"трикотажний, довжиною до стегон; носити поверх сорочки й не знімати за столом\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":null,\\\"own\\\":\\\"її-с3\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"чорне пальто\\\",\\\"details\\\":\\\"надягнути на дорогу від машини, у кафе зняти\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":null,\\\"own\\\":\\\"її-с4\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"чорні туфлі\\\",\\\"details\\\":\\\"заздалегідь почистити й відполірувати\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":null,\\\"own\\\":\\\"її-с5\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"чорний ремінь\\\",\\\"details\\\":\\\"вузький, з простою маленькою пряжкою, стандартної довжини, з гладкої шкіри в тон туфлям\\\",\\\"slot\\\":\\\"belt\\\",\\\"color_hex\\\":\\\"#1c1b1b\\\",\\\"own\\\":null,\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-сірі шкарпетки\\\",\\\"details\\\":\\\"у дрібний рубчик, до середини литки, з вовняної суміші, щоб не було видно голої ноги, коли сидиш\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#3b3d40\\\",\\\"own\\\":null,\\\"worn\\\":\\\"true\\\"}]}\"}],\"usage\":{\"input_tokens\":2424,\"output_tokens\":770},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.734
+ }
+}

@@ -8,7 +8,7 @@ from unittest import mock
 
 import conversation_tools
 from запис_покупки import Знайдена
-from ядро import (запит, зміна_образу, картка, пошук_покупки, протокол, пул, річ_гардероба, розбір, руки, ситуація,
+from ядро import (запит, зміна_образу, картка, пошук_покупки, протокол, пул, річ_гардероба, розбір, руки, ситуація, суд,
                   інструменти_розмови)
 from ядро.поняття import НазванаРіч, Ситуація, Факт
 from ядро.річ import читати
@@ -124,6 +124,55 @@ class ЗмінаОбразуРозмовою(unittest.TestCase):
                         self.assertEqual(стало.вид, "заміни_нема")
                     else:
                         self.assertEqual(стало, основа)
+
+    def test_пальто_міняють_на_пальто_а_в_мороз_без_заміни_не_знімають(self):
+        """#7653: «прибери сіре, хочу яскравіше» в −7 — стилістці дали два блейзери й кардиган, вона не взяла нічого, і пальто
+        зникло. Пальта нема — воно лишається, а близьке їй пропонують показати."""
+        def шар(ід, вид, колір, де="outside"):
+            return {**_рядок(ід, "верхній_шар", "coat"), "ціна": 1000, "запис": збережений(
+                f"place outer layer | kind {вид} | warms {'slightly' if вид == 'blazer' else 'well'} | "
+                "closure front single-breasted; with buttons\n"
+                f"material wool coating; where {де}\n" + барва(колір))}
+
+        нове = {"without": [{"colours.family": ["black"]}], "record": {"colours.family": ["red"]}}
+        мороз, спека = (Ситуація(1, {"смуга_погоди": Факт(с, "форма")}) for с in ("frost", "warm"))
+        сіре, жакет, пальто = шар("coat-black", "coat", "black"), шар("blazer-red", "blazer", "vivid_red"), шар("coat-red", "coat", "vivid_red")
+        основа = {"trousers-1", "blouse-1", "shoes-1"}
+        for день, ще, слова, чекаємо in ((мороз, (жакет, пальто), нове, {"coat-red"}), (мороз, (жакет,), нове, None),
+                                         (спека, (жакет,), нове, set()),
+                                         (спека, (жакет,), {"record": {"kind": ["blazer"]}}, {"blazer-red"})):
+            каталог = [*(р for р in КАТАЛОГ if р["id"] != "coat-1"), сіре, *ще]
+            with self.subTest(ще=[р["id"] for р in ще], слова=слова), mock.patch.dict(globals(), КАТАЛОГ=каталог):
+                стало, _ = self._змінити(self._образ(*sorted(основа), "coat-black"), "coat-black", день, нове=слова)
+                if чекаємо is None:
+                    self.assertEqual((стало.вид, стало.дані), ("заміни_нема", {"просила_таку": True}), "холодного не радимо")
+                else:
+                    self.assertEqual(стало, основа | чекаємо)
+        каталог = [*(р for р in КАТАЛОГ if р["id"] != "coat-1"), сіре, шар("blazer-black", "blazer", "black", "inside")]
+        with mock.patch.dict(globals(), КАТАЛОГ=каталог):
+            образ = self._образ(*sorted(основа), "coat-black", "blazer-black")
+            self.assertEqual(self._змінити(образ, "blazer-black", мороз, нове=нове)[0], основа | {"coat-black"}, "жакет під пальтом")
+            стало, _ = self._змінити(образ, "coat-black", мороз, нове=нове)
+            self.assertEqual(стало.вид, "заміни_нема", "самого жакета в мороз замало")
+
+    def test_яскраве_пальто_із_зауваженням_стилістка_теж_бачить(self):
+        """#7653: червоні пальта були поза палітрою, тож до стилістки дійшли лише чисті речі іншого виду."""
+        def шар(ід, вид, колір):
+            return {**_рядок(ід, "верхній_шар", "coat"), "ціна": 1000, "запис": збережений(
+                f"place outer layer | kind {вид} | warms well\nmaterial wool coating; where outside\n" + барва(колір))}
+
+        каталог = [*(р for р in КАТАЛОГ if р["id"] != "coat-1"), шар("coat-black", "coat", "black"),
+                   шар("coat-red", "coat", "vivid_red"), шар("puffer-red", "puffer", "vivid_red")]
+        вада = суд.вада_примірки
+
+        def зі_зауваженням(до, після, *нові):
+            return "new_value_finding" if [р.ід for р in нові] == ["coat-red"] else вада(до, після, *нові)
+
+        with mock.patch.dict(globals(), КАТАЛОГ=каталог), mock.patch.object(суд, "вада_примірки", зі_зауваженням):
+            стало, (вибір,) = self._змінити(self._образ("trousers-1", "blouse-1", "shoes-1", "coat-black"), "coat-black",
+                                            нове={"record": {"colours.family": ["red"]}})
+        self.assertEqual(len(вибір["candidates"]["rows"]), 2)
+        self.assertEqual(стало, {"trousers-1", "blouse-1", "shoes-1", "coat-red"}, "пальто йде першим")
 
     def test_зняте_разом_зі_старою_вдруге_не_шукають(self):
         """«Сукню замість штанів»: верх іде разом зі штанами, і прохання зняти його вже виконано."""
