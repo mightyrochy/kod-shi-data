@@ -1,7 +1,7 @@
 """Колір у назві та фактах картки за записом з фото (#7698)."""
 from unittest import TestCase
 
-from ядро import записи_речей, назва_речі, річ, факти_речі
+from ядро import записи_речей, назва_речі, пошук_покупки, річ, факти_речі
 from ядро.тести.записи_проб import річ_запису
 
 
@@ -47,23 +47,34 @@ class НазваКольору(TestCase):
             self.assertEqual(назва_речі.назвати(костюм)["н"], f"{колір} костюм")
             self.assertEqual(з["рядки"], вхід)
 
-    def test_непевний_відтінок_дає_лише_певну_родину_незалежно_від_порядку(self):
-        for відтінки, родина, назва in (("camel / beige", "beige", "бежева сорочка"),
-                                      ("beige / camel", "beige", "бежева сорочка"),
-                                      ("chocolate / brown", "brown", "коричнева сорочка"),
-                                      ("khaki / olive", "olive / green", "сорочка"),
-                                      ("camel", "brown", "сорочка кольору кемел")):
-            with self.subTest(відтінки):
-                сорочка = річ_запису(f"place top | kind shirt\nc base, main, {відтінки}, {родина}, medium: sample")
+    def test_із_двох_відтінків_назва_бере_той_що_належить_до_родини_запису(self):
+        for відтінки, решта, назва in (("camel / beige", "beige, medium", "бежева сорочка"),
+                                       ("beige / camel", "beige, medium", "бежева сорочка"),
+                                       ("camel / beige", "brown, medium", "сорочка кольору кемел"),
+                                       ("chocolate / brown", "brown, medium", "шоколадна сорочка"),
+                                       ("burgundy / marsala", "red, dark", "бордова сорочка"),
+                                       # родина теж між двома — перше слово, а не річ без кольору
+                                       ("black / charcoal", "black / grey, very dark", "чорна сорочка"),
+                                       ("cream / off-white", "white / beige, very light", "кремова сорочка"),
+                                       ("other: taupe", "brown / grey, medium, muted", "коричнева сорочка"),
+                                       ("other: taupe", "brown / grey, medium, greyish", "сіро-коричнева сорочка"),
+                                       ("?", "?, medium", "сорочка")):
+            with self.subTest(відтінки, решта=решта):
+                сорочка = річ_запису(f"place top | kind shirt\nc base, main, {відтінки}, {решта}: sample")
                 self.assertEqual(назва_речі.назвати(сорочка)["н"], назва)
 
-    def test_друга_частина_має_те_саме_правило_зі_світлотою(self):
+    def test_пошук_за_кольором_бере_те_саме_слово_що_й_назва(self):
+        запис = річ_запису("place top | kind shirt\nc base, main, camel / beige, beige, medium: sample").запис
+        self.assertTrue(пошук_покупки._зветься(запис, {пошук_покупки._НАЗВА: ["beige"]}, {}))
+        self.assertFalse(пошук_покупки._зветься(запис, {пошук_покупки._НАЗВА: ["camel"]}, {}))
+
+    def test_друга_частина_зветься_своїм_відтінком(self):
         кепка = річ_запису("place headwear | kind cap\nc base, main, black, black: black\n"
                            "c second base, noticeable, charcoal / grey, grey, dark: dark grey")
-        self.assertEqual(назва_речі.назвати(кепка)["н"], "чорна кепка з темно-сірим")
+        self.assertEqual(назва_речі.назвати(кепка)["н"], "чорна кепка з графітовим")
 
-    def test_дві_невідомі_назви_не_роблять_різні_барви_тоном_у_тон(self):
+    def test_подвійні_відтінки_різних_барв_не_тон_у_тон(self):
         сукня = річ_запису("place dress | kind dress\npattern floral; size small; contrast quiet; where all over\n"
                            "c base, main, black / navy, black / blue, very dark: ink\n"
                            "c pattern, noticeable, red / pink, red / pink, medium: berry")
-        self.assertEqual(назва_речі.назвати(сукня)["н"], "сукня з квітковим візерунком")
+        self.assertEqual(назва_речі.назвати(сукня)["н"], "чорна сукня з квітковим візерунком")
