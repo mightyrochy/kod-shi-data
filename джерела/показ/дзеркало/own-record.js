@@ -7,7 +7,7 @@
   const PAUSES=[1,10,60,1440].map(minutes=>minutes*60000);
   const REST=5*60000;
   // Модель недоступна взагалі: чекає вся черга, а не ця річ.
-  const UNAVAILABLE=new Set(['кредити','ліміт_доби','перевантаження','мережа','доступ']);
+  const UNAVAILABLE=new Set(['кредити','ліміт_доби','перевантаження','мережа','доступ','провайдер']);
   let link,running=false,again=false,resting=false,timer=0;
 
   const recorded=p=>!!p.запис?.рядки;
@@ -52,7 +52,7 @@
     while(profile===link.profile()){
       const d=await link.read(profile),queue=d.describeNotice?link.things(d).filter(waits):[];
       if(!queue.length)return;
-      if(!link.ready()){resting=true;later(REST);return;}
+      if(!link.ready()&&(!МІСТ_П.адреса||!мостуНемаП()||!await запитатиДоступП())){resting=true;later(REST);return;}
       const p=queue.find(due);
       if(!p){later(Math.min(...queue.map(it=>it.recordTry.after))-Date.now());return;}
       resting=false;link.show();

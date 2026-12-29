@@ -259,7 +259,14 @@ function підставити(html, фід, підпис) {
   }).replaceAll("__РЕЗЕРВ_КАНАЛУ__", () => РЕЗЕРВ_КАНАЛУ_JSON);
 }
 
-function сторінка({url, фід = "каталог_brief.xml", підпис = "каталог_стенд.xml · 639 речей", телефон = false, idb = null, сховище = {}, правка = html => html} = {}) {
+/* Відповідь воркера на POST {}: код відомий, моделі в запиті немає. */
+function пробаДоступу(код){
+  return ["tok-a1", "tok-b2"].includes(код)
+    ? Response.json({error:{type:"міст", message:"невідомий провайдер для моделі «undefined»"}}, {status:400})
+    : Response.json({error:{type:"міст", message:"невідомий токен"}}, {status:401});
+}
+
+function сторінка({url, запитМоста, фід = "каталог_brief.xml", підпис = "каталог_стенд.xml · 639 речей", телефон = false, idb = null, сховище = {}, правка = html => html} = {}) {
   let html = правка(підставити(шаблон, фід, підпис))
     .replace(/<script [^>]*src="https:\/\/cdn\.jsdelivr\.net[^"]*"[^>]*><\/script>/, "<script>window.loadPyodide=null;</script>");
   const помилки = [];
@@ -271,7 +278,14 @@ function сторінка({url, фід = "каталог_brief.xml", підпи�
       w.HTMLDialogElement.prototype.showModal = function(){ this.setAttribute('open',''); };
       w.HTMLDialogElement.prototype.close = function(){ this.removeAttribute('open'); this.dispatchEvent(new w.Event('close')); };
       w.indexedDB = idb || new IDBFactory(); w.IDBKeyRange = IDBKeyRange;
-      w.fetch = () => Promise.reject(new Error("мережі в тесті нема"));
+      w.fetch = async (адреса, параметри) => {
+        if (параметри?.method === "POST"){
+          const код = new Headers(параметри.headers).get("x-lyusterko-token");
+          if (запитМоста) return запитМоста(адреса, код, параметри.body);
+          if (код && параметри.body === "{}") return пробаДоступу(код);
+        }
+        throw new Error("мережі в тесті нема");
+      };
       w.scrollTo = () => {};
       w.document.execCommand = () => true;
       w.Blob = Blob; w.Response = Response; w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder;
@@ -566,7 +580,8 @@ async function звіритиПошукПолемП(){
     const іди = [1, 2].map(н => "ч-" + н + "@fixture.invalid");
     const рядки = іди.map((ід, н) => [ід, "Черевики " + (н + 1), "shoes", "взуття", "fixture", 1500 + н, "", "чорні", адреса(н), [], "", "", true, "2026-12-01", true]);
     const файл = JSON.stringify({meta: {count: рядки.length}, rows: рядки});
-    w.fetch = async () => new Response(файл);
+    const запит = w.fetch;
+    w.fetch = async (url, параметри) => параметри?.method === 'POST' ? запит(url, параметри) : new Response(файл);
     const каталог = іди.map((ід, н) => ({id: ід, назва: "Черевики " + (н + 1), url: адреса(н), ціна: 1500 + н, фото: [],
       запис: {редакція: РЕДАКЦІЯ_ПИТАНЬ, рядки: "place shoes | kind heeled ankle boots"}}));
     const запити = [], відповіді = [];
@@ -707,10 +722,35 @@ async function звіритиПошукПолемП(){
     await чекатиНа(() => плитки().length === 2, "полиця без доступу");
     const безДоступу = запити.length;
     знайти("черевики");
+    await чекатиНа(() => d.querySelector("#міст-доступ[open] input[name=token]"), "поле доступу під час пошуку");
+    d.querySelector("#міст-доступ")?.dispatchEvent(new w.Event("cancel"));
     await чекатиНа(() => повтор(), "слова про доступ");
     тест("без доступу до стилістки — сказано, що саме, і «Спробувати ще»; модель не кличеться",
          /Нема доступу до стилістки/.test(результати().textContent) && запити.length === безДоступу
          && $("rack-query").value === "черевики", результати().innerHTML);
+    const відновити = async () => {
+      const поле = () => d.querySelector("#міст-доступ[open] input[name=token]");
+      if (!await чекатиНа(поле, "Код доступу для відновлення дії")) return;
+      ввести(поле(), "tok-b2");
+      поле().form.requestSubmit();
+    };
+    відповіді.push({reply: "Які саме черевики?"});
+    $("чат-поле").value = "Порадь сумку";
+    повтор().click();
+    await відновити();
+    await чекатиНа(() => запити.length > безДоступу, "Пошук відновився після вводу коду");
+    await вільно();
+    тест("Пошук відновлено з тими самими словами один раз, чернетка чату ціла",
+         запити.length === безДоступу + 1 && запити.at(-1).conversation.at(-1).text === "черевики"
+         && $("чат-поле").value === "Порадь сумку");
+    w.eval("МІСТ_П.токен = ''");
+    відповіді.push({reply:"До чого підбираєш?"});
+    $("чат-слати").click();
+    await відновити();
+    await чекатиНа(() => запити.length > безДоступу + 1, "Відновлений хід чату");
+    await вільно();
+    тест("Після введення коду слова з чату надіслані один раз",
+         запити.length === безДоступу + 2 && запити.at(-1).conversation.filter(р=>р.text === "Порадь сумку").length === 1);
     тест("без винятків", помилки.length === 0, помилки);
   }finally{ ядро.закрити(); дом.window.close(); }
 }
@@ -5057,6 +5097,11 @@ async function звіритиРедакціюВидалення(){
     process.exitCode = провалів ? 1 : 0;
     return;
   }
+  if (process.argv.includes("--код-доступу")){
+    await require('./проби/код_доступу.js')({сторінка, чекатиСтарт, чекатиНа, тест, пробаДоступу, мостКольорів, ВІДП});
+    дійшлоДоКінця = true;
+    process.exit(провалів ? 1 : 0);
+  }
   if (process.argv.includes("--стан-речі")){
     await звіритиСтанРечі();
     дійшлоДоКінця = true;
@@ -7225,9 +7270,11 @@ async function звіритиРедакціюВидалення(){
       {поле: 'подія', значення: 'coffee', уривок: 'кафе з подругою'}
     ]}};`);
     w.eval("зібратиОбразиП()");
-    await чекатиНа(() => /токен/.test($("зб-статус").textContent), "збирання без токена не сказало про #токен");
+    await чекатиНа(() => d.querySelector("#міст-доступ[open] input[name=token]"), "поле доступу під час збирання");
+    $("міст-доступ")?.dispatchEvent(new w.Event("cancel"));
+    await чекатиНа(() => /токен/.test($("зб-статус").textContent), "стан збирання після скасування");
     /* адреса мосту на Pages типова — бракувати може лише ТОКЕНА */
-    тест("без токена на https-походженні збирання не стартує і каже, як відкрити посилання (#токен)",
+    тест("після скасування збирання без коду не стартує і пояснює причину",
          /токен/.test($("зб-статус").textContent) && !$("зб-пуск").disabled, $("зб-статус").textContent);
     тест("жодного виклику моделі не було", помилки.length === 0, помилки);
     w.location.hash = "#міст=http://localhost:8787&т=tok-b2";
@@ -8115,10 +8162,11 @@ async function звіритиРедакціюВидалення(){
          && повт("{модель:'claude-sonnet-5-6', старт:0, кінець:10}", "час", 504, "null", "null", "{час:1}") === null
          && ["кредити", "вхід", "доступ", "ліміт_доби"].every(в => повт("{старт:0, кінець:10}", в, 400, "null", "null", "{}") === null),
          "повторЗбоюМоделіП час/вхід");
-    тест("вид збою — з відповіді моста й з тексту причини: 402, 429 доби, 429, 504, 400, 599, 401, 500; не-транспорт — null",
-         JSON.stringify([[402, ''], [429, 'добова межа'], [429, ''], [504, ''], [524, ''], [400, ''], [599, ''], [401, ''], [500, '']]
+    тест("вид збою — з відповіді моста й з тексту причини: 402, 429 доби, 429, 504, 400, 599, 401, 403, 500; не-транспорт — null",
+         JSON.stringify([[402, ''], [429, 'добова межа'], [429, ''], [504, ''], [524, ''], [400, ''], [599, ''], [401, '{"error":{"type":"міст"}}'],
+                         [403, '{"error":{"type":"міст"}}'], [401, ''], [500, '']]
            .map(([с, т]) => w.eval("видЗбоюМоделіП(" + с + ", " + JSON.stringify(т) + ")")))
-           === JSON.stringify(["кредити", "ліміт_доби", "перевантаження", "час", "час", "вхід", "мережа", "доступ", "інше"])
+           === JSON.stringify(["кредити", "ліміт_доби", "перевантаження", "час", "час", "вхід", "мережа", "доступ", "мережа", "провайдер", "інше"])
          && w.eval("видЗбоюЗПричиниП('layer_failed: model · http=402 · body={\"error\":{\"type\":\"credits_exhausted\"}}')") === "кредити"
          && w.eval("видЗбоюЗПричиниП(new TypeError('Failed to fetch'))") === "мережа"
          && w.eval("видЗбоюЗПричиниП(new Error('answer_truncated_at_output_ceiling · max_tokens=4000'))") === null,
@@ -8143,7 +8191,8 @@ async function звіритиРедакціюВидалення(){
                        "tryon_failed", "palette_failed", "colors_failed", "hand_step_failed"];
     const причиниЗбою = {кредити: "model · http=402 · body={\"error\":{\"type\":\"credits_exhausted\"}}",
                          час: "model · http=504 · body=timeout", вхід: "model · http=400 · body=bad", мережа: "model · http=599 · network · reset",
-                         перевантаження: "model · http=503 · body=busy", доступ: "model · http=401 · body=no"};
+                         перевантаження: "model · http=503 · body=busy", доступ: 'model · http=401 · body={"error":{"type":"міст"}}',
+                         провайдер: 'model · http=403 · body={"error":{"type":"permission_error"}}'};
     const таблиця = Object.fromEntries(Object.entries(причиниЗбою).map(([вид, п]) => [вид,
       [...new Set(місцяЗбою.map(м => w.eval("ключЗбоюЖінціП(" + JSON.stringify(м) + ", " + JSON.stringify(п) + ")")))]]));
     тест("вид збою × місце: на всіх дев'яти місцях той самий ключ шаблону виду (кредити — credits_exhausted, 504 — model_timeout…)",

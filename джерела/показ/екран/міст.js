@@ -46,3 +46,63 @@ function запитатиПроАдресуМоста(адреса){
     д.append(ні, так); в.append(з, п, д); document.body.appendChild(в); в.showModal();
   });
 }
+
+function внутрішняАдресаП(імʼя){
+  return !!document.getElementById(імʼя) || !!document.getElementsByName(імʼя).length;
+}
+
+/* Верхній діалог не підміняє аркуш профілю чи картку, з якої почато дію. */
+function вікноДоступуП(стан, код, перевірити){
+  return new Promise(завершити => {
+    const в = document.createElement('dialog');
+    в.id = 'міст-доступ'; в.className = 'studio-sheet';
+    в.setAttribute('aria-labelledby', 'доступ-назва');
+    в.setAttribute('aria-describedby', 'доступ-стан');
+    const провайдер = стан === 'провайдер' || стан === 'claude';
+    const пояснення = {
+      порожньо:'Введи код із посилання на Люстерко, щоб продовжити.',
+      хибний:'Код не підійшов. Перевір його або введи інший.',
+      неперевірено:'Не вдалося перевірити код. Спробуй ще раз за мить.',
+      провайдер:ШАБЛОНИ_ЗБОЮ_П.model_provider,
+      claude:'Claude не прийняв запит із цієї мережі. Причина не в коді доступу. Якщо користуєшся VPN, вимкни його й повтори спробу.',
+    };
+    в.innerHTML = '<div class="studio-sheet-head"><h2 id="доступ-назва">Стилістка</h2>'
+      + '<button type="button" aria-label="Закрити">×</button></div>'
+      + '<form><p id="доступ-стан" role="status"></p>'
+      + (провайдер ? '' : '<label>Код доступу<input type="password" name="token" autocomplete="off" required maxlength="240"></label>')
+      + '<button class="studio-primary" type="submit">' + (провайдер ? 'Повторити' : 'Застосувати') + '</button></form>';
+    const форма = в.querySelector('form'), поле = форма.querySelector('input');
+    const напис = форма.querySelector('p'), кнопка = форма.querySelector('button');
+    напис.textContent = пояснення[стан];
+    if (поле && стан === 'неперевірено') поле.value = код;
+    function закрити(згода){
+      if (!в.open) return;
+      в.close(); в.remove(); завершити(згода);
+    }
+    в.querySelector('button').onclick = ()=>закрити(false);
+    в.onkeydown = е => е.stopPropagation();
+    в.oncancel = е => { е.preventDefault(); закрити(false); };
+    форма.onsubmit = async е => {
+      е.preventDefault();
+      if (кнопка.disabled) return;
+      if (провайдер){ закрити(true); return; }
+      кнопка.disabled = поле.readOnly = true;
+      напис.textContent = 'Перевіряю код…';
+      const відповідь = await перевірити(поле.value.trim(), ()=>в.open);
+      if (відповідь === 'прийнято' || відповідь === 'скасовано'){ закрити(відповідь === 'прийнято'); return; }
+      кнопка.disabled = поле.readOnly = false;
+      напис.textContent = пояснення[відповідь];
+      поле.focus(); поле.select();
+    };
+    document.body.append(в); в.showModal(); (поле || кнопка).focus();
+  });
+}
+
+/* Уведений код не потрапляє в адресу, а старий після перезавантаження не проситься знову. */
+function прибратиКодЗПосиланняП(){
+  const у = new URL(location.href);
+  const п = new URLSearchParams(у.hash.includes('=') ? у.hash.slice(1) : '');
+  for (const ключ of ['т','t','token']) п.delete(ключ);
+  у.hash = п.toString();
+  history.replaceState(history.state, '', у);
+}
