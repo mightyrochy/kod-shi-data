@@ -13,7 +13,7 @@ R-TYP-04 і R-CHEV-12 — у T6-8, т6 §3.6c — у R-USE-06, т8 §A.1–§A.3
 список «Мої речі», `her_palette_in_wardrobe` — той самий список проти її палітри (`шафа_і_палітра`), `suiting_palettes` —
 готові палітри екрана «Барви», далекі від неї барви — `готові_палітри.найдальші`.
 
-Чоловікові (`кому=ЧОЛОВІК`, #7493) перший хід додає три слова: K-MEN-72 (чого не казати без запиту), K-MEN-22 (що відповісти, коли
+Чоловікові (`кому=ЧОЛОВІК`, #7493) перший хід додає чотири слова: K-MEN-16 (вибір барв), K-MEN-72 (чого не казати без запиту), K-MEN-22 (що відповісти, коли
 спитав: з K-MEN-35 — підліток, з K-MEN-71 — борода й гола голова) і K-MEN-09 (з K-MEN-66 — як пояснити пораду). Гардероб з
 нуля (K-MEN-68) — лише там, де шафу видно.
 """
@@ -51,6 +51,10 @@ _ГУБИ = ("Lipstick: redder lips tend to make skin look lighter, darker lips 
     _слово("K-MEN-09", (
         "Change his proportions only for a goal he named; else a good fit is enough. Give each advice one practical "
         "reason: what it goes with, where to wear it."), ЧОЛОВІК),
+    _слово("K-MEN-16", (
+        "When he says he likes colour in general («люблю колір»), record one colour wish in named_items with "
+        "colours.family covering all chromatic families together, hers=no and his words. Do not pick a particular "
+        "colour or scheme."), ЧОЛОВІК),
     _слово("T6-4.6", (
         "If your answer is no, give the reason and one better option: the feature that would serve her better, which you can "
         "look for in the catalogue. Offer it once; her no is final. What she believes a print or cut does to her figure is "
