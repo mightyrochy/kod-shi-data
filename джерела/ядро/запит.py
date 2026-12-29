@@ -476,7 +476,7 @@ def _сітка_дротом(річ):
     return {"source": "shop", "columns": стовпці, "rows": таблиця["rows"], **({"all_round": ще} if ще else {})}
 
 
-_ОБХВАТИ = {"neck": "neck", "bust": "chest", "waist": "waist", "hips": "hips"}
+_ОБХВАТИ = {"palm": "palm circumference", "neck": "neck", "bust": "chest", "waist": "waist", "hips": "hips"}
 _ОБХВАТ_СІТКИ = {"neck": "neck", **{f"{зона}{хвіст}": зона for зона, хвости in (
     ("bust", ("", " (A)")), ("waist", ("", " (B)")), ("hips", ("", " (C)", " France Italy UK US Japan"))) for хвіст in хвости}}
 
