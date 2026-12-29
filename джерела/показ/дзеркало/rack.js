@@ -515,9 +515,15 @@
       if(imports.size)await erasePrevious(imports);
     };
   }
+  // Видалення й відновлення після переривання в усіх вкладках змінюють одну копію гардероба.
+  function erasePrevious(imports){
+    const run=()=>eraseSnapshot(imports);
+    return navigator.locks?navigator.locks.request(oldKey,run):run();
+  }
   // Видаляємо лише перенесені речі й фото, яких не використовує інший гардероб. Тема спільна.
-  async function erasePrevious(imports){
-    const old=JSON.parse(localStorage.getItem(oldKey));
+  async function eraseSnapshot(imports){
+    const original=localStorage.getItem(oldKey),old=JSON.parse(original);
+    let updated=original;
     if(old){
       const rest=[],photos=new Set();
       for(const item of old.closet||[]){
@@ -535,15 +541,21 @@
       if(imports.has(old.pid)||rest.length!==old.closet?.length){
         if(imports.has(old.pid))delete old.pid;
         old.closet=rest;
-        localStorage.setItem(oldKey,JSON.stringify(old));
+        updated=JSON.stringify(old);
       }
     }
+    // І без Web Locks транзакції запису в «кв» ідуть по черзі. Звіряємо копію та пишемо без паузи
+    // в останньому обробнику читання. Якщо інша вкладка була першою, заново визначаємо і спільні фото.
+    let changed=false;
     await tx(await дб(),'кв','readwrite',store=>{
-      for(const pid of imports){
-        const get=store.get(importKey(pid));
-        get.onsuccess=()=>{if(get.result===pending)store.delete(importKey(pid));};
-      }
+      const marks=Array.from(imports,pid=>({pid,get:store.get(importKey(pid))}));
+      marks.at(-1).get.onsuccess=()=>{
+        if(localStorage.getItem(oldKey)!==original){changed=true;return;}
+        if(updated!==original)localStorage.setItem(oldKey,updated);
+        for(const {pid,get} of marks)if(get.result===pending)store.delete(importKey(pid));
+      };
     });
+    if(changed)await eraseSnapshot(imports);
   }
   async function previousCloset(d,profile){
     let old;

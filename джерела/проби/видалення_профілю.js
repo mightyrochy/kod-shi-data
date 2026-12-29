@@ -117,5 +117,45 @@ module.exports = async function перевіритиВидаленняПрофі
         ![перша, друга, третя, 'літо', 'зима', 'осінь', 'тезки'].some(с => JSON.stringify(дані).includes(с))
         && знову.eval('ПРОФІЛІ.length === 1 && !ФОТО_Є.портрет && !ЧАТ_П.length && !міркиПрофіляП().зріст'), дані);
     }finally{ знову.close(); }
+    /* Дві вкладки видаляють різні профілі. Дозволяємо обом перейти до старої бази одночасно. */
+    const а = w.eval('АКТИВНИЙ');
+    await w.створитиПрофіль();
+    const б = w.eval('АКТИВНИЙ');
+    await w.створитиПрофіль();
+    const ключ = 'liusterko-mirror-3', префікс = 'дзеркало:перенесено:1:';
+    await w.писатиКв(префікс + 'а', а);
+    await w.писатиКв(префікс + 'б', б);
+    const третяРіч = {pid:'в',photo:'photo-спільне'};
+    w.localStorage.setItem(ключ, JSON.stringify({pid:'а', hand:'klyny', closet:[
+      {pid:'а',photo:'photo-а'}, {pid:'б',photo:'photo-б'}, {pid:'а',photo:'photo-аб'},
+      {pid:'б',photo:'photo-аб'}, {pid:'б',photo:'photo-спільне'}, третяРіч]}));
+    await w.tx(фото,'images','readwrite',с => {
+      for (const ім of ['а','б','аб','спільне']) с.put(ім,'photo-'+ім);
+    });
+    const сусідня = await вкладка(), разом = Promise.withResolvers();
+    Object.defineProperty(сусідня, 'localStorage', {value:w.localStorage});
+    let готові = 0;
+    const прибрати = async (в, ід) => {
+      const було = в.Rack.eraseProfile;
+      в.Rack.eraseProfile = (...арг) => {
+        const завершити = було(...арг);
+        return async () => {
+          if (++готові === 2) разом.resolve();
+          await разом.promise;
+          return завершити();
+        };
+      };
+      try{ return await в.видалитиПрофільП(ід); }
+      finally{ в.Rack.eraseProfile = було; }
+    };
+    try{
+      const успіх = await Promise.all([прибрати(w, а), прибрати(сусідня, б)]);
+      const старе = JSON.parse(w.localStorage.getItem(ключ));
+      const решта = await w.tx(фото,'images','readonly',с => с.getAll());
+      тест('Одночасне видалення з двох вкладок зберегло лише речі й фото третього гардероба',
+        успіх.every(Boolean) && JSON.stringify(старе) === JSON.stringify({hand:'klyny',closet:[третяРіч]})
+        && JSON.stringify(решта) === '["літо","спільне"]'
+        && !await w.читатиКв(префікс+'а') && !await w.читатиКв(префікс+'б'), [старе, решта]);
+    }finally{ сусідня.close(); }
   }finally{ фото.close(); інша.close(); w.close(); }
 };
