@@ -130,7 +130,9 @@ class ЗмінаОбразуРозмовою(unittest.TestCase):
         зникло. Пальта нема — воно лишається, а близьке їй пропонують показати."""
         def шар(ід, вид, колір, де="outside"):
             return {**_рядок(ід, "верхній_шар", "coat"), "ціна": 1000, "запис": збережений(
-                f"place outer layer | kind {вид} | warms well\nmaterial wool coating; where {де}\n" + барва(колір))}
+                f"place outer layer | kind {вид} | warms {'slightly' if вид == 'blazer' else 'well'} | "
+                "closure front single-breasted; with buttons\n"
+                f"material wool coating; where {де}\n" + барва(колір))}
 
         нове = {"without": [{"colours.family": ["black"]}], "record": {"colours.family": ["red"]}}
         мороз, спека = (Ситуація(1, {"смуга_погоди": Факт(с, "форма")}) for с in ("frost", "warm"))
@@ -138,14 +140,20 @@ class ЗмінаОбразуРозмовою(unittest.TestCase):
         основа = {"trousers-1", "blouse-1", "shoes-1"}
         for день, ще, слова, чекаємо in ((мороз, (жакет, пальто), нове, {"coat-red"}), (мороз, (жакет,), нове, None),
                                          (спека, (жакет,), нове, set()),
-                                         (мороз, (жакет,), {"record": {"kind": ["blazer"]}}, {"blazer-red"})):
+                                         (спека, (жакет,), {"record": {"kind": ["blazer"]}}, {"blazer-red"})):
             каталог = [*(р for р in КАТАЛОГ if р["id"] != "coat-1"), сіре, *ще]
             with self.subTest(ще=[р["id"] for р in ще], слова=слова), mock.patch.dict(globals(), КАТАЛОГ=каталог):
                 стало, _ = self._змінити(self._образ(*sorted(основа), "coat-black"), "coat-black", день, нове=слова)
                 if чекаємо is None:
-                    self.assertEqual((стало.вид, стало.дані), ("заміни_нема", {"просила_таку": True, "схожі": True}))
+                    self.assertEqual((стало.вид, стало.дані), ("заміни_нема", {"просила_таку": True}), "холодного не радимо")
                 else:
                     self.assertEqual(стало, основа | чекаємо)
+        каталог = [*(р for р in КАТАЛОГ if р["id"] != "coat-1"), сіре, шар("blazer-black", "blazer", "black", "inside")]
+        with mock.patch.dict(globals(), КАТАЛОГ=каталог):
+            образ = self._образ(*sorted(основа), "coat-black", "blazer-black")
+            self.assertEqual(self._змінити(образ, "blazer-black", мороз, нове=нове)[0], основа | {"coat-black"}, "жакет під пальтом")
+            стало, _ = self._змінити(образ, "coat-black", мороз, нове=нове)
+            self.assertEqual(стало.вид, "заміни_нема", "самого жакета в мороз замало")
 
     def test_яскраве_пальто_із_зауваженням_стилістка_теж_бачить(self):
         """#7653: червоні пальта були поза палітрою, тож до стилістки дійшли лише чисті речі іншого виду."""
