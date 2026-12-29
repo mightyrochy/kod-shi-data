@@ -1625,6 +1625,7 @@ class НаявністьЗаРозміром(unittest.TestCase):
                  2140, 4280),
                 ('<div class="price-row"><div class="base-price">-40% 7 658 грн</div><div class="final-price">4 595 грн</div> Повернемо 230 грн</div>', 4595, 7658),
                 ('<div class="price-row"><div class="base-price">4 658 грн</div> Повернемо 230 грн</div>', 4658, None),
+                ('<div class="price-row"><div class="base-price">1990 грн</div>Повернемо 230 грн</div>', 1990, None),
                 (схема + '<div class="price-wrapper"><s>1590 грн</s> 1193 грн</div>', 1193, 1590),
                 (схема + '<div class="product__price"><span class="price-old">1590 грн</span> знижка -238 грн 1352 грн</div>', 1352, 1590),
                 (схема + '<div class="price">990 грн</div>', 1590, None)):

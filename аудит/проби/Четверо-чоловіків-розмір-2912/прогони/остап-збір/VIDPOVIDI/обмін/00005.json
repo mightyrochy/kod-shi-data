@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"his_day_in_words\": \"He has a company party. It is on Friday. The party is at a restaurant. He needs a shirt and everything to go with it. He is 38 years old. He wears size 50 with a 41 collar. His shoe size is 43.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"shirt\"]}, \"name\": \"сорочка\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"his_words\"}], \"day\": {\"occasion\": {\"value\": \"celebration\", \"source\": \"derived\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"friday\", \"source\": \"his_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"date\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": \"unknown\", \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"festive_dinner\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"his_words\", \"occasion\": \"celebration\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}], \"place\": \"festive_dinner\", \"unknown\": [\"role\", \"month\", \"wind_band\", \"precipitation\", \"movement\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Shirt: slim-straight dress shirt with a semi-spread collar and buttoned cuffs, hip length for tucking in, soft white #F4F2EC, cotton twill.\\nBlazer: single-breasted two-button jacket with natural shoulders and notch lapels, length covering the seat, dark navy #1F2A44, wool flannel.\\nTrousers: straight tailored trousers with a mid rise and pressed crease, full length with a slight break, charcoal #3A3D42, wool flannel.\\nCoat: single-breasted straight overcoat with a notch collar, knee length, dark camel #9A7650, dense wool and cashmere blend.\\nShoes: Chelsea boots with a rounded toe and grippy rubber sole, ankle height, dark brown #3E2A20, smooth waterproof leather.\\nBelt: slim belt with a simple rectangular buckle, standard width for tailored trousers, dark brown #3E2A20, smooth leather.\\nSocks: fine ribbed dress socks, mid-calf length, charcoal #3A3D42, merino wool blend.\\nScarf: plain rectangular scarf, long enough to loop once, deep burgundy #5E1F2D, wool.\\nGloves: close-fitting gloves with a warm lining, wrist length, dark brown #3E2A20, leather with cashmere lining.\\n\\nThe white shirt and navy jacket look festive and polished for a company dinner without feeling stiff, and you can leave the collar open with no tie. Charcoal flannel trousers give a clear but calm contrast to the jacket and stay comfortable through a long evening at the table. The warm coat, lined gloves and rubber-soled boots handle the frost on the way there, while the coat and scarf come off at the restaurant and leave a clean, complete outfit. Dark brown leather and a touch of burgundy add warmth and a sense of occasion to the cooler colors.\"}],\"usage\":{\"input_tokens\":2198,\"output_tokens\":920},\"stop_reason\":\"end_turn\"}",
+  "секунд": 7.141
+ }
+}

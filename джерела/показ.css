@@ -1918,7 +1918,6 @@ html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-heigh
 [data-hand=vytynanka] :is(.pair-swatches,.зразки) i { border-radius:0; clip-path:polygon(50% 0,100% 25%,85% 80%,50% 100%,0 75%,15% 20%); box-shadow:none; }
 [data-hand=klyny] :is(.pair-swatches,.зразки) i { border-radius:0; clip-path:polygon(25% 0,100% 0,75% 100%,0 100%); box-shadow:none; }
 
-.pair-app #е-огляд #ог-стать-рядок[hidden]+.рядок { border-top:0; }
 .pair-app .профіль-уподобання {border-color:var(--pair-line);background:var(--pair-ground);}
 .pair-app .профіль-уподобання button.studio-primary { color:var(--bg); }
 .pair-app #ог-кольори .зразки { gap:6px; }
@@ -1953,6 +1952,8 @@ html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-heigh
 .rack-saved-card .rack-photo { width:77px; height:77px; }
 .pair-app .pair-outfit-grid small { padding:2px 2px 0; font-size:.75rem; font-weight:400; line-height:1.25; text-align:center; color:var(--muted); }
 .pair-app .pair-outfit-grid small.нема-зараз,.rack-tile small.нема-зараз,.rack-detail small.нема-зараз,small.нема-зараз { color:var(--ink); }
+/* Речі в крамниці нема зовсім — другий підпис, про її розмір, уже нічого не додає. */
+small.нема-зараз ~ small.нема-зараз { display:none; }
 .rack-tile small.нема-зараз { margin:3px 0 0; }
 .змп-річ small.нема-зараз { display:block; margin-top:2px; font-size:12px; }
 .pair-app .pair-reverse-pieces { grid-template-columns:repeat(3,minmax(0,1fr)); margin-block:12px; }
