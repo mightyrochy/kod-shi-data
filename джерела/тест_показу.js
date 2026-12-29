@@ -7367,9 +7367,12 @@ async function звіритиРедакціюВидалення(){
          && d.querySelectorAll("#кол-свотчі .св").length === 3 && /прочитала колорит/.test($("кол-стан").textContent),
          [викликів, Object.keys(задача.answer_schema || {}), w.eval("JSON.stringify(КОЛІР)"), $("кол-стан").textContent]);
     w.eval("ДАНІ_ПРОФІЛЮ_П.sex = 'man'");
-    тест("7493: портрет чоловіка читає його запит — про нього й про бороду; жінці — той самий, що й доти",
-         /read a man's visible colouring/.test(w.eval("промптКольоруП()")) && /it is the beard/.test(w.eval("промптКольоруП()"))
-         && !/beard/.test(отримано.промпт), w.eval("промптКольоруП()").slice(0, 200));
+    const чоловічий = JSON.parse(w.eval("промптКольоруП()")).task;
+    тест("7493: чоловічий запит окремо читає бороду й вуса, жіночий лишається без цих полів",
+         /read a man's visible colouring/.test(чоловічий.role)
+         && ["beard", "beard_depth", "beard_tone"].every(поле => поле in чоловічий.answer_schema)
+         && /moustache/.test(чоловічий.answer_schema.beard)
+         && !/beard/.test(отримано.промпт), Object.keys(чоловічий.answer_schema));
     w.eval("ДАНІ_ПРОФІЛЮ_П.sex = null");
     тест("відповідь модель читає реєстр (міст `колір`), показ — ні: прогрів (null) і одне читання тексту моделі",
          w._викликівКольору.length === 2 && w._викликівКольору[0] === null && /usable/.test(w._викликівКольору[1]),
