@@ -2501,6 +2501,82 @@ class Е2_МежаОдинЧитач(unittest.TestCase):
         self.assertEqual([(х["частина"], х["чому"]) for х in прийнято["відкинуто"]], [("works", "invalid_sentence")])
 
 
+class Примірка_КолірЗФото(unittest.TestCase):
+    def test_з_фото_лише_крій_край_і_дії_без_кольору_чи_рисунка(self):
+        """Піджак ж53-9479cd01ba17b519ee05@legendaclass.com і поради карток Аркадія й Панаса з прогону №7."""
+        import приміряння
+        from ядро.вигляд_для_примірки import вигляд
+        from ядро.тести.записи_проб import річ_запису
+
+        запис = річ_запису(
+            "d visible buttons at front, main: two dark brown horn-look buttons, single-breasted front\n"
+            "c base, main, camel / beige, beige, medium, muted, warm: light tan beige\n"
+            "place outer layer | kind suit jacket / tailored jacket | metal none\n"
+            "hem widest hips | sleeve wrist | closure front single-breasted; with buttons; top point under bust / waist",
+            редакція=7)
+        піджак = {"слот": "верхній_шар", "назва": "костюмний піджак кольору кемел", "для_примірки": вигляд(запис)}
+        сорочка = {"слот": "верх", "назва": "біла сорочка у смужку", "власна": True,
+                   "деталі": "pinstriped in burgundy", "hex": "#a43450"}
+        штани = {"слот": "низ", "для_примірки": {"kind": "trousers", "colors": "taupe", "ends_at": "ankle",
+                                               "looks": "rise high, metal silver. pattern: sand check. details: crimson zip"}}
+        поради = ["Заправ білу сорочку в штани й розстебни верхній ґудзик, щоб пояс виглядав охайно, а комір лежав вільніше.",
+                  "У пабі один раз підкоти манжети сорочки, і образ виглядатиме невимушено.",
+                  "Leave the camel jacket open. Roll up the pinstriped shirt sleeves.",
+                  "Шарф оберни один раз і заправ кінці під пальто, щоб вони не бовталися в дорозі й бордовий колір лишався біля обличчя."]
+        for повтор in (False, True):
+            with self.subTest(повтор=повтор):
+                текст = json.loads(приміряння.приміряння({"з_фото": [піджак, сорочка, штани], "як_носити": поради,
+                                                       "обличчя": True, "повтор": повтор, "sex": "man"}))["промпт"]
+                запит = json.loads(текст)
+                self.assertNotRegex(текст.lower(), "кемел|camel|beige|brown|білу|смуж|pinstripe|бордов|burgundy|#a43450"
+                                                    "|silver|sand|check|crimson|taupe")
+                self.assertEqual([р["photo"] for р in запит["item_photos"]], [3, 4, 5])
+                self.assertIn("suit jacket", запит["item_photos"][0]["kind"])
+                self.assertEqual(запит["item_photos"][0]["ends_at"], "widest hips")
+                self.assertTrue(запит["item_photos"][1]["his"])
+                self.assertEqual(запит["item_photos"][2]["looks"], "rise high")
+                дії = " ".join(запит["how_to_wear"]).lower()
+                for дія in ("заправ", "розстебни", "підкоти", "open", "roll up"):
+                    self.assertIn(дія, дії)
+        без = json.loads(приміряння.промпт([штани], [піджак, сорочка]))
+        self.assertIn("light tan beige", без["items_without_photo"][0]["colors"])
+        self.assertIn("dark brown", без["items_without_photo"][0]["looks"])
+        self.assertEqual(без["items_without_photo"][1]["name"], сорочка["назва"])
+
+    def test_дії_без_кольору_зберігають_заперечення_й_протиставлення(self):
+        """Порада #7703 не перетворюється на наказ одночасно заправити сорочку й випустити її."""
+        import приміряння
+
+        поради = [
+            "Leave the shirt untucked rather than tucked into the trousers.",
+            "Leave the camel jacket open instead of buttoned.",
+            "Don’t tuck the striped shirt in, but roll the sleeves.",
+            "Avoid tucking the blue shirt in.",
+            "You shouldn’t leave the red jacket open.",
+            "Не варто заправляти білу сорочку.",
+            "Носи білу сорочку навипуск, а не заправленою в штани.",
+            "Не заправляй смугасту сорочку, а підкоти рукави.",
+            "Замість того, щоб заправити сорочку в штани, залиш її навипуск.",
+            "Leave the jacket open as an alternative to zipped.",
+            "Leave the jacket open / buttoned.",
+            "Залиш піджак розстебнутим на противагу застебнутому.",
+        ]
+        for повтор in (False, True):
+            with self.subTest(повтор=повтор):
+                запит = json.loads(приміряння.промпт([{"слот": "верх"}], як_носити=поради, повтор=повтор))
+                self.assertEqual(запит["how_to_wear"], [
+                    "leave the shirt untucked rather than tucked into the trousers",
+                    "leave the jacket open instead of buttoned",
+                    "don't tuck the shirt in but roll the sleeves",
+                    "avoid tucking the shirt in",
+                    "shouldn't leave the jacket open",
+                    "не варто заправляти сорочку",
+                    "носи сорочку навипуск а не заправленою в штани",
+                    "не заправляй сорочку а підкоти рукави",
+                    "замість того щоб заправити сорочку в штани залиш її навипуск",
+                ])
+
+
 class Фото_МежаОцінки(unittest.TestCase):
     def test_часткова_оцінка_і_уточнення_тієї_самої_речі(self):
         """#5917 / 17782: обміни seed3_39, 41 і 42 сцени 6б, рамки з відтворених фігур стенда."""
@@ -7988,6 +8064,8 @@ class Інтерфейс_СтанРечі(unittest.TestCase):
     Фото_МежаОцінки.test_вдале_за_подробицею_речі,
     Фото_МежаОцінки.test_одна_зміна_з_гардероба_чи_як_носити,
     Фото_МежаОцінки.test_питання_під_карткою_той_самий_договір,
+    Примірка_КолірЗФото.test_з_фото_лише_крій_край_і_дії_без_кольору_чи_рисунка,
+    Примірка_КолірЗФото.test_дії_без_кольору_зберігають_заперечення_й_протиставлення,
     Фото_МежаОцінки.test_знахідка_має_слова_без_кодів_і_чисел,
     СорочкаДоКраватки.test_сорочка_в_образі_й_ціні,
     СорочкаДоКраватки.test_бракує_сорочки,
