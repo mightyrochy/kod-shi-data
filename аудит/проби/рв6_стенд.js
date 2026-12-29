@@ -3203,6 +3203,13 @@ function підсумокМоделі(){
         'access-control-expose-headers': '*'}});
     }
     const тіло = route.request().postDataJSON() || {};
+    /* Порожня проба доступу не є викликом моделі й не займає номера в записі. На локальному мосту
+       приймаємо тільки код, із яким цей стенд відкриває сторінку. Справжній міст перевіряє його сам. */
+    if (!МІСТ_СПРАВЖНІЙ && route.request().method() === 'POST' && route.request().postData() === '{}'){
+      const відомий = route.request().headers()['x-lyusterko-token'] === 'tok-rv6';
+      return route.fulfill({status: відомий ? 400 : 401, json: {error: {type: 'міст',
+        message: відомий ? 'невідомий провайдер для моделі «undefined»' : 'невідомий токен'}}});
+    }
     if (ХІД_Н6){
       const закінчити = ХІД_Н6.початиОбмін(тіло), виконати = route.fulfill.bind(route);
       route.fulfill = async відповідь => { закінчити(відповідь); return виконати(відповідь); };
