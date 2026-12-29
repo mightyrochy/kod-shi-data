@@ -52,7 +52,7 @@ import блоки  # noqa: E402
 import колір_простір_перетворення as простір  # noqa: E402
 import колір_тон as КТ  # noqa: E402
 from колір_простір_перетворення import lch  # noqa: E402
-from реєстр_правил import C as РЕЄСТР  # noqa: E402
+from реєстр_константи import C as РЕЄСТР  # noqa: E402
 
 colour = блоки.бібліотека()
 ПРЯМЕ = блоки.ПЕРЕНОС.зробити_перетворення(colour)

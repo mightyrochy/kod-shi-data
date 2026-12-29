@@ -8,7 +8,7 @@
 import sys, pathlib, gzip, json, re, itertools, statistics
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import колір_річ as КР
-from реєстр_правил import C
+from реєстр_константи import C
 корінь_файлу = lambda ф: re.sub(r"[_-]?\d+$", "", re.sub(r"_[0-9a-f]{8}-[0-9a-f-]{20,}$", "",
                                                             ф.rsplit("/", 1)[-1].rsplit(".", 1)[0]))
 все, нейтр = [], []

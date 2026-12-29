@@ -297,7 +297,9 @@ class _Записи:
                                                    "with it; when she wants something else instead, need is build, with no tool")
         if ім == "change_look" and "also" in аргументи:
             for і, інша in enumerate(аргументи["also"]):
-                if образ.get(інша["item"]) != образ.get(аргументи["item"]) or інша["item"] == аргументи["item"]:
+                # додане стає до образу, тож річ при ньому може бути й та, яку це саме прохання міняє
+                та_сама = інша["item"] == аргументи["item"] and "add" not in (інша.get("action"), аргументи.get("action"))
+                if образ.get(інша["item"]) != образ.get(аргументи["item"]) or та_сама:
                     raise Хибне(f"app_action.tool.args.also[{і}].item", "also takes other items of the same look as item")
         if ім == "judge_item" and "item" in аргументи:
             # річ її словами, як її записала модель у виклику: слова — з її реплік, запис — як названа річ дня

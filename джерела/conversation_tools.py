@@ -35,7 +35,7 @@ _ЩЕ_ШУКАНЕ = {к: {п: з for п, з in опис.items() if п != "descr
               if к not in ("made_by", "edge")}
 _ЯКА_НОВА = {**ПАРАМЕТРИ_ПОШУКУ["record"],
              "description": "what she asks the new item to be: only the qualities she names that have a key, read against the old "
-                            "item when she compares (warmer than moderately is well and strongly)"}
+                            "item when she compares (warmer than moderately is well and strongly); colour in general is all families but the neutral ones"}
 
 ІНСТРУМЕНТИ = {
     "open_screen": {
