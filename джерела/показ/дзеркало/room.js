@@ -169,7 +169,12 @@
     // Під час вимірювання багаторядкового поля висота стрічки змінюється й може
     // повернутися до попередньої за один кадр. Тоді ResizeObserver не спрацює.
     node('чат-поле').addEventListener('input',fitLetter);
-    if(window.ResizeObserver)new ResizeObserver(fitLetter).observe(letter);
+    if(window.ResizeObserver){
+      const resize=new ResizeObserver(fitLetter);
+      resize.observe(letter);
+      // Смужка кольорів приходить після відповіді, коли висота самого вікна вже не змінюється.
+      resize.observe(node('mirror-thread'));
+    }
     document.addEventListener('keydown',ev=>{
       if(ev.defaultPrevented||ev.isComposing||sheet.open||Екран.стан.аркуш||!node('перегляд').hidden)return;
       if(ev.key==='Escape'&&full){ev.preventDefault();foldChat();}
