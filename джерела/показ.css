@@ -1664,7 +1664,9 @@ html[data-room=сценарій] #mirror-native,html[data-pair-looks=compare] :i
 #pair-handle i{display:block;background:var(--hair);width:24px;height:3px;border-radius:8px;flex:none}
 #pair-latest{font-size:.82rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-align:left;overflow-wrap:anywhere}
 .pair-chat-head{display:flex;align-items:center;justify-content:space-between;flex:none;gap:4px;margin:0 0 4px}.pair-chat-head strong{font-size:1.25rem}.pair-chat-head button{width:44px;height:44px;font-size:26px}
-.pair-chat-tools{display:flex;gap:6px;flex-wrap:wrap}.pair-chat-tools button{font-size:.82rem;min-height:42px;padding:6px 10px;border:1px solid var(--fine);border-radius:var(--radius)}
+.pair-chat-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 4px 41px}
+.pair-chat-tools:empty{display:none}
+.pair-chat-tools button{font-size:.92rem;min-height:44px;padding:8px 13px;border:1px solid var(--fine);border-radius:var(--radius)}
 .pair-drawer .studio-talk-scroll{padding:1px 0 10px;flex:1}.pair-drawer .studio-talk-scroll>*{max-width:none}
 .pair-drawer #mirror-input #чат-ввід{margin:0;padding:0 2px 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0;border:1px solid var(--hair);border-radius:var(--radius)}
 .pair-drawer #mirror-input #чат-поле{min-height:46px;max-height:100px;padding:11px 0;font-size:16px;line-height:1.28}
@@ -1926,8 +1928,8 @@ html[data-pair-page=mirror] .studio.pair-app .pair-drawer { grid-area:2/1; posit
   }
 }
 html[data-pair-page=mirror] #mirror-letter { display:block; flex:1; }
-#pair-chat-welcome p { margin:5px 0 0; }
-html[data-pair-page=mirror] :is(#pair-handle,.pair-chat-head [data-ux=collapse],.pair-chat-tools,.pair-topline) { display:none; }
+#pair-chat-welcome p { margin:5px 0 12px; }
+html[data-pair-page=mirror] :is(#pair-handle,.pair-chat-head [data-ux=collapse],.pair-topline) { display:none; }
 html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-height:70px; }
 .pair-app .pair-mast { grid-template-columns:minmax(110px,1fr) minmax(60px,120px) auto; }
 .pair-my { white-space:nowrap; }
