@@ -972,6 +972,12 @@ img.образ{max-width:100%;border:1px solid var(--межа);display:block}
    те, чим один образ відрізняється від сусіднього (саме голова їх не розрізняє).
    Фото речі лишається `contain`, як доти: річ мусить бути видна цілою. */
 .біб-мін img.приміряно{object-fit:cover;object-position:50% 22%}
+@media(min-width:1000px){
+  /* На ПК є місце показати примірку до взуття, не звужуючи її до смужки. */
+  .біб-образ:has(img.приміряно){grid-template-columns:86px minmax(0,1fr)}
+  .біб-мін:has(img.приміряно){width:86px;height:146px}
+  .біб-мін img.приміряно{object-fit:contain;object-position:center}
+}
 /* ── ВИБІР ВИВАНТАЖЕННЯ: ТРИ РІВНІ ОДНИМ СПИСКОМ (ділянка 6/8) ──────────────
    Не нова розкладка: той самий аркуш журналу, рядки з полем позначки під палець
    (мінімум 44 px висоти на телефоні), другий рівень — відступом, не рамкою. */
@@ -1678,6 +1684,7 @@ html[data-room=сценарій] #mirror-native,html[data-pair-looks=compare] :i
  .studio.pair-app{grid-template:minmax(88px,auto) minmax(0,1fr) / clamp(320px,29vw,400px) minmax(0,1fr)}
  .pair-app .pair-mast{grid-area:1/2;padding-inline:clamp(25px,4vw,66px);grid-template-columns:minmax(160px,1fr) 155px 55px}
  html .studio.pair-app .studio-work{grid-area:2/2}
+ .studio .pair-style{margin-block:0 -6px}
  .studio .pair-drawer{grid-column:1;grid-row:1/3;z-index:1;padding:25px 21px 21px;border-top:0;border-right:1.5px solid var(--ink)}
  .studio #pair-handle,.pair-chat-head [data-ux=collapse],.studio #pair-curtain{display:none}
  .pair-drawer .studio-talk-scroll{padding-bottom:22px}
@@ -1915,6 +1922,11 @@ html[data-pair-page=mirror] .studio.pair-app { grid-template-columns:1fr; grid-t
 html[data-pair-page=mirror] .pair-app .pair-mast { grid-area:1/1; }
 html[data-pair-page=mirror] .studio.pair-app .studio-work { grid-area:3/1; max-height:38dvh; padding-bottom:12px; }
 html[data-pair-page=mirror] .studio.pair-app .pair-drawer { grid-area:2/1; position:relative; inset:auto; height:auto; min-height:240px; border:1px solid var(--ink); margin:8px var(--pair-pad); padding:12px; box-shadow:none; }
+@media(min-width:1000px){
+  html[data-pair-page=mirror] .studio.pair-app .pair-drawer:not([data-full]) {
+    width:min(100% - 2 * var(--pair-pad),740px); margin-inline:auto;
+  }
+}
 html[data-pair-page=mirror] #mirror-letter { display:block; flex:1; }
 #pair-chat-welcome p { margin:5px 0 12px; }
 html[data-pair-page=mirror] :is(#pair-handle,.pair-chat-head [data-ux=collapse],.pair-topline) { display:none; }
