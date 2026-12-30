@@ -697,62 +697,61 @@ button.як-слово{min-height:24px;background:none;border:0;padding:0;font:i
 #пал-увесь[open]>summary::after{content:" ▴"}
 #пал-увесь[data-готові="нема"]>summary{display:none}
 /* основа — віяло вікон: зразок великий, назва під ним */
-#пал-основа,#пал-основа details>.ряд{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 0}
-#пал-основа details{grid-column:1/-1;width:100%;margin-top:6px}
-#пал-основа details>summary{font-size:14px;color:var(--чорнило);cursor:pointer;list-style:none;padding:8px 0;
-  text-decoration:underline;text-decoration-color:var(--золото);text-underline-offset:4px}
-#пал-основа details>summary::-webkit-details-marker{display:none}
-#пал-основа details>summary::after{content:" ▾";color:var(--олівець)}
-#пал-основа details[open]>summary::after{content:" ▴"}
-#пал-основа .чип:not(:has(.зразки)){grid-column:1/-1;justify-content:center;padding:12px}
-#пал-основа .чип:has(.зразки){--ск:10px;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 10px 9px;border-radius:0;border:0;
-  background:var(--аркуш);color:var(--чорнило);font-size:12.5px;line-height:1.25;text-align:left;overflow:hidden}
-#пал-основа .чип:has(.зразки) .зразки{display:flex;flex-direction:column;width:calc(100% + 20px);margin:0 -10px 8px}
-#пал-основа .чип:has(.зразки) .зразки i{display:block;width:100%;height:64px;border:0}
-#пал-основа .чип.вибр:has(.зразки){background:var(--аркуш);color:var(--чорнило);padding-left:10px;--кайма-колір:var(--чорнило)}
-#пал-основа .чип.вибр:has(.зразки)::before{left:auto;right:9px;top:9px;margin:0;z-index:2;background:var(--аркуш);box-shadow:6px 0 0 var(--аркуш)}
-/* не рекомендований розділ — тихіше не словом, а нижчим зразком: підпис
-   «не радимо, але можна» лишається той самий. Заголовків сімей тут НЕМА
-   свідомо (поправка власника 19.09): вони рвали сітку й лишали порожні
-   клітинки — сім'я стоїть купно самим порядком чипів. */
-#пал-основа details>.ряд .чип:has(.зразки) .зразки i{height:48px}
-#пал-схема{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0}
-#пал-схема .чип:not(:has(.зразки)){grid-column:1/-1;justify-content:center;padding:12px}
-#пал-схема .чип:has(.зразки){display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 10px 9px;border-radius:0;font-size:12.5px;line-height:1.25;overflow:hidden}
-#пал-схема .чип:has(.зразки) .зразки{display:flex;width:calc(100% + 20px);margin:0 -10px 8px}
-#пал-схема .чип:has(.зразки) .зразки i{flex:1;height:40px;border:0}
-#пал-схема .чип:has(.зразки) .зразки i+i{border-left:1px solid rgba(0,0,0,.1)}
-#пал-схема .орієнтир-тону{display:flex;align-items:center;gap:6px;margin:6px 0}
-#пал-схема .орієнтир-тону i{width:14px;height:14px;flex:none;border-radius:50%}
-#пал-схема .чип.вибр .орієнтир-тону{padding-right:12px}
-#пал-схема .чип.вибр:has(.зразки){background:var(--аркуш);color:var(--чорнило);border-color:var(--чорнило);box-shadow:inset 0 0 0 1px var(--чорнило);padding-left:10px}
-#пал-схема .чип.вибр:has(.зразки)::before{left:auto;right:9px;top:9px;margin:0;z-index:1;background:var(--чорнило);box-shadow:6px 0 0 var(--чорнило)}
-/* ── РІДШІ СХЕМИ: ТАКІ САМІ ПЛИТКИ, ЛИШЕ СТРИМАНІШІ (21.09.2026, рядок 117) ──
-   Слово власника: «Все можливе має бути доступне людині для вибору, можна просто
-   м'яко написати причину, чому вони менш "ходові"». Тому рідша схема — ЗВИЧАЙНИЙ
-   чип у тому самому ряду: та сама розмітка, той самий дотик, той самий вибір.
-   Стриманість тут — рівно одне: світліша рамка. Ні пунктиру, ні приглушеного
-   тексту, ні знятого дотику. КОЛІР ТУТ НЕ ЧІПАЄТЬСЯ НАВМИСНО: `.чип.вибр` ставить
-   темне тло й світлий текст, а правило з `#пал-схема` специфічніше за нього —
-   перефарбувавши текст тут, ми дали б обраній рідшій схемі темне на темному.
-   Обрана рідша має виглядати як будь-яка інша обрана. Причина стоїть рядком під
-   рядом плиток — порадою, не умовою. */
-#пал-схема .чип.рідший{border-color:var(--межа)}
-#пал-схема .чип.рідший.вибр{border-color:var(--чорнило)}
+/* Одна палітра на екрані й під реплікою. Зрізи матеріалу — лише на зразках барв. */
+.пал-день h2{margin:0 0 12px;font:500 24px/1.18 var(--дисплей)}
+.пал-день h2::first-letter{ text-transform:uppercase }
+.пал-плитки{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+.пал-плитки .пал-зразок{display:block;width:100%;height:152px}
+.пал-плитки span{display:block;margin:7px 0 0;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+[data-hand=kahlia] .пал-плитки .пал-зразок{border-radius:8px 22px 8px 14px}
+[data-hand=klyny] .пал-плитки .пал-зразок{clip-path:polygon(0 9px,9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
+[data-hand=vytynanka] .пал-плитки .пал-зразок{clip-path:polygon(50% 0,100% 8px,100% calc(100% - 8px),50% 100%,0 calc(100% - 8px),0 8px)}
+#пал-перший{padding:16px 0 8px}
+#пал-умови:not(:empty){display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+#пал-умови button{min-height:38px;border:1px solid var(--межа-темна);border-radius:5px;padding:5px 8px;font-size:13px}
+.пал-дії{display:grid;grid-template-columns:1.45fr 1fr;gap:10px;margin:18px 0 0}
+.пал-дії button,.картка-інструмента button.пал-до-вибору{min-height:46px;padding:7px;font-size:16px}
+.картка-інструмента button.пал-до-вибору{width:100%;margin:9px 0 0}
+#пал-змінити,.картка-інструмента button.пал-до-вибору,#пал-її .пал-дії-барви button{border:1px solid currentColor;border-radius:5px}
+.пал-день:has(+.пал-до-вибору) h2{font-size:18px;margin-bottom:6px}
+.пал-день:has(+.пал-до-вибору) .пал-зразок{height:48px}
+#пал-перший:has(~ #пал-картка #пал-увесь[open]){display:grid;grid-template-columns:minmax(0,1fr) auto;
+  column-gap:12px;align-items:center;padding:0 0 6px}
+#пал-перший:has(~ #пал-картка #пал-увесь[open]) #пал-умови{grid-column:1/-1}
+#пал-перший:has(~ #пал-картка #пал-увесь[open]) :is(.пал-плитки span,.studio-primary){display:none}
+#пал-перший:has(~ #пал-картка #пал-увесь[open]) .пал-зразок{height:38px}
+#пал-перший:has(~ #пал-картка #пал-увесь[open]) h2{font-size:20px;margin-bottom:6px}
+#пал-перший:has(~ #пал-картка #пал-увесь[open]) .пал-дії{display:block;margin:0}
+#пал-перший:not([hidden]) ~ #пал-картка #пал-увесь>summary{display:none}
+#пал-чому>summary{padding:14px 0;cursor:pointer}
+#пал-чому .підказка:not(:empty){margin:0 0 10px}
+#пал-увесь>.розділ{margin:0;padding:8px 0}
+#пал-увесь .поле-назва{margin:0 0 6px;font-size:17px}
+#пал-схема,#пал-основа,#пал-гама{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;align-items:stretch}
+#пал-гама{grid-template-columns:repeat(4,minmax(0,1fr))}
+.пал-рядок{display:flex;justify-content:space-between;align-items:center}
+#пал-всі-основи{min-height:40px;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+#пал-основа:not(.усі){grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 12px)/3);overflow-x:auto;scroll-snap-type:x proximity}
+#пал-основа:not(.усі) .пал-мітка{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#пал-увесь :is(#пал-схема,#пал-основа,#пал-гама) .чип{display:flex;flex-direction:column;align-items:stretch;justify-content:center;
+  padding:4px 3px;min-width:0;min-height:52px;gap:4px;line-height:1.2;font-size:12px;white-space:normal;text-align:center;
+  overflow-wrap:anywhere;border-radius:5px;clip-path:none;background:var(--аркуш);color:var(--чорнило);border:1px solid var(--межа-темна);scroll-snap-align:start}
+#пал-увесь :is(#пал-схема,#пал-основа,#пал-гама) .чип.вибр{box-shadow:inset 0 0 0 1px var(--чорнило);border-color:var(--чорнило)}
+#пал-увесь :is(#пал-схема,#пал-основа,#пал-гама) .чип.вибр::before,#пал-основа .чип:has(.зразки)::after{content:none}
+#пал-увесь :is(#пал-схема,#пал-основа,#пал-гама) .чип:has(.зразки){justify-content:flex-start}
+#пал-увесь #пал-основа .чип{min-height:66px}
+#пал-увесь .чип .зразки{display:flex;width:100%;margin:0;gap:1px}
+#пал-увесь .чип .зразки i{flex:1;min-width:0;height:24px}
+#пал-її .пал-барва{display:block;width:100%;height:100%;margin:0;padding:4px;border:1px solid var(--межа-темна)}
+#пал-її .пал-барва:is([aria-pressed=true],[aria-expanded=true]){border-color:var(--чорнило);box-shadow:inset 0 0 0 1px var(--чорнило)}
+.пал-дії-барви{display:grid;gap:4px;margin-top:6px}
+#пал-її .пал-дії-барви button{min-height:44px;margin:0}
 /* П-7: те, що обрала стилістка (схему, основу, гаму, які вона лишила їй), — чорнильне кільце без
    зсуву розкладки: внутрішня тінь, а не товща рамка. Її власний вибір (`.вибр`) його перекриває. */
 .чип.стилістка{border-color:var(--чорнило);box-shadow:inset 0 0 0 1px var(--чорнило)}
 .чип.стилістка.вибр{box-shadow:none}
 /* смуга гами, чиї основи зараз показано, коли гаму не обирав ніхто: пунктир — не її вибір і не вибір стилістки */
 .чип.показана{border-style:dashed;border-color:var(--чорнило)}
-/* плашка основи малює рамку не бордюром, а кільцем `clip-path` (`--кайма-колір`): тінь там обрізана */
-#пал-основа .чип.стилістка:has(.зразки){--кайма-колір:var(--чорнило)}
-#пал-рідші{margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
-#пал-рідші:empty{display:none}
-#пал-рідші .рідший-рядок{color:var(--олівець);font-size:13px;line-height:1.45}
-#пал-рідші .рідший-рядок b{color:var(--чорнило);font-weight:500}
-#пал-гама .ряд{gap:6px}
-
 /* ── ВИМАЛЬОВУЄТЬСЯ: чотири вікна під туманом і мережка, що затягується. ─
       Вікна стоять від початку у фінальному розмірі; туман сходить від верху,
       нерівно. Мережка внизу — лоадер: нитки основи стоять, прутики
@@ -1417,7 +1416,7 @@ html.mirror-ready .аркуш{border-radius:var(--radius) var(--radius) 0 0;bord
 .studio-assessment>.оц-поле{margin:0;border:0!important;padding:0!important}.studio-assessed-items{grid-column:2}.studio-assessment .коробка{min-height:100px}.studio-assessment #оц-фото{margin:9px 0}
 .studio-weather{margin-top:16px;border-bottom:1px solid var(--fine);padding:8px 0}.студія-усі{display:flex}
 #mirror-making{height:clamp(195px,30vw,370px);background:var(--surface);border-block:1px solid var(--hair)}#mirror-making svg{height:100%;width:100%}
-#mirror-my-colors .pair-swatches+p{margin:10px 0 4px;font-size:.85rem;line-height:1.4}#пал-спільне{margin:10px 0}#mirror-my-colors{padding:12px 0;border-block:1px solid var(--hair);margin-bottom:16px}.studio-tone-title{font-weight:650}.studio-tone-list{display:flex;gap:12px;flex-wrap:wrap}.studio-tone-list button{min-height:40px;display:flex;gap:6px;align-items:center}.studio-tone-list i{width:18px;height:18px;border:1px solid var(--hair);border-radius:50%}
+#mirror-my-colors .pair-swatches+p{margin:10px 0 4px;font-size:.85rem;line-height:1.4}#mirror-my-colors{padding:12px 0;border-block:1px solid var(--hair);margin-bottom:16px}.studio-tone-title{font-weight:650}.studio-tone-list{display:flex;gap:12px;flex-wrap:wrap}.studio-tone-list button{min-height:40px;display:flex;gap:6px;align-items:center}.studio-tone-list i{width:18px;height:18px;border:1px solid var(--hair);border-radius:50%}
 .studio-print{display:flex;align-items:center;gap:20px;padding:18px;background:var(--wash)}
 #mirror-step-actions #ніг-дії{gap:14px;align-items:center;margin-block:15px}#mirror-step-actions #н-далі{margin-inline-start:auto}
 
@@ -1453,6 +1452,24 @@ html.mirror-ready .паспорт::after{display:none}
 #mirror-input #чат-ввід .чат-низ #чат-слати.studio-note-action{width:auto;min-width:42px;border-radius:22px;gap:6px;padding:5px 11px;display:flex;align-items:center;font-size:13px;font-weight:550}
 .studio-note-action .мі-ік{width:16px!important;height:16px!important}
 .studio :is(#чат-зібрати,#чат-повторити){justify-self:start;margin:0 0 4px 41px}
+.studio #чат-барви{margin:-6px 0 12px 41px;max-width:380px}
+.studio #чат-барви[hidden],.studio .барви-вибір[hidden]{display:none}
+#чат-барви button{display:flex;align-items:center;width:100%;min-height:44px;gap:10px;padding:6px 0;
+  font:500 15px/1.25 var(--body-font);color:var(--ink);text-align:left;clip-path:none}
+#чат-барви .барви-ряд::after{content:"";width:8px;height:8px;flex:none;margin:0 6px 4px 0;
+  transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0}
+#чат-барви .барви-ряд[aria-expanded=true]::after{transform:rotate(225deg);margin-top:8px}
+.барви-плитки{display:flex;flex:1;gap:3px}
+.барви-плитки i{display:block;flex:1;height:22px;border:1px solid rgb(0 0 0/.12)}
+[data-hand=kahlia] .барви-плитки i{border-radius:3px 9px}
+[data-hand=klyny] .барви-плитки i{clip-path:polygon(0 4px,4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%)}
+[data-hand=vytynanka] .барви-плитки i{border-radius:50% / 18%}
+.барви-назва{margin:0 0 6px;font:500 15px/1.25 var(--body-font)}
+.барви-назва::first-letter{text-transform:uppercase}
+#чат-барви .барви-набір{border-top:1px solid var(--межа)}
+.барви-набір .барви-плитки{flex:0 0 37%}
+.барви-набір .барви-плитки i{height:30px}
+#чат-барви .пал-до-вибору{justify-content:center;margin-top:5px;border:1px solid currentColor;border-radius:5px}
 .studio #чат-пропозиція{margin:-10px 0 12px 41px;font:400 17px/1.45 var(--body-font)}
 .studio :is(#чат-пропозиція,#чат-зібрати,#чат-повторити)[hidden]{display:none}
 .studio-thread .studio-note-edit{display:block;font-size:13px;min-height:30px;padding:4px 0 0;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
@@ -1924,21 +1941,9 @@ html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-heigh
 .pair-app #е-огляд .рядок .н { min-width:0; grid-column:1; }
 .pair-app #е-огляд .рядок .прев { justify-self:start; grid-column:1; grid-row:2; width:auto; max-width:100%; text-align:left; white-space:normal; overflow-wrap:anywhere; }
 .pair-app #е-огляд .рядок:after { grid-column:2; grid-row:1/3; }
-/* Кахля: глазуровані зразки й округла керамічна рамка замість базового паперового зрізу. */
-[data-hand=kahlia] :is(#пал-основа,#пал-схема) .чип:has(.зразки) {
-  clip-path:none; border:1.5px solid var(--hair); border-radius:8px 23px 9px 12px;
-  padding:10px 10px 12px; overflow:hidden; background:var(--surface); color:var(--ink);
-}
-[data-hand=kahlia] #пал-основа .чип:has(.зразки)::after { content:none; }
-[data-hand=kahlia] :is(#пал-основа,#пал-схема) .чип:has(.зразки) .зразки {
-  width:100%; margin:0 0 10px; gap:5px;
-}
 [data-hand=kahlia] :is(#пал-основа,#пал-схема) .чип:has(.зразки) .зразки i {
   min-width:0; border:1.5px solid var(--ink); border-radius:48% 40% 52% 25%;
   clip-path:none; box-shadow:inset 2px 2px 3px #fff5,inset -1px -2px 2px #0002;
-}
-[data-hand=kahlia] :is(#пал-основа,#пал-схема) .чип.вибр:has(.зразки) {
-  border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink),0 0 0 3px var(--wash);
 }
 [data-hand=vytynanka] :is(.pair-swatches,.зразки) i { border-radius:0; clip-path:polygon(50% 0,100% 25%,85% 80%,50% 100%,0 75%,15% 20%); box-shadow:none; }
 [data-hand=klyny] :is(.pair-swatches,.зразки) i { border-radius:0; clip-path:polygon(25% 0,100% 0,75% 100%,0 100%); box-shadow:none; }

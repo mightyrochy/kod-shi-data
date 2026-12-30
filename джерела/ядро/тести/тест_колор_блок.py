@@ -67,8 +67,8 @@ class КолорБлок(unittest.TestCase):
     def test_екран_і_картка_називають_її_вибір(self):
         стан = опис_стану({"її": {"схема": "color_block", "автор_схеми": "conversation"}})
         self.assertEqual((стан["вибір"]["схема"], стан["вибір"]["обрала"]["scheme"]), (кс.КОЛОР_БЛОК, "conversation"))
-        self.assertEqual(картка._слова_її_вибору({"scheme": "color_block"}), "ти сама обрала колор-блок")
-        self.assertTrue(all(к in картка._СХЕМИ_ЇЇ for к in ВД._НА_ДРОТІ.values()))
+        self.assertEqual(картка._слова_її_вибору({"scheme": "color_block"}), "ти сама обрала набір «великі кольорові плями»")
+        self.assertTrue(all(к in картка.НАЗВИ_НАБОРІВ for к in ВД._НА_ДРОТІ.values()))
 
 
 if __name__ == "__main__":

@@ -333,11 +333,11 @@
   function pickerBack(){return picker==='left'||picker==='right'?'buy':picker==='set'?'compose':picker==='anchor'?'anchor':'face';}
   // Полиця — перегляд каталогу без слів: миттєво й без моделі. Слова з поля — прохання до стилістки (`search`).
   let shelfSeed,looking;
-  function searchPage(purpose=''){
+  function searchPage(purpose='',words=''){
     shelfSeed=globalThis.crypto.getRandomValues(new Uint32Array(1))[0];
     picker=purpose;query='';offset=0;shown=[];
     R.showExtra('catalog',catalogTitle(),'<form id="rack-search" class="rack-search">'+ik('пошук')+'<label for="rack-query" class="rack-sr">Пошук речі</label><input type="search" enterkeyhint="search" id="rack-query" value="" placeholder="Назва, барва, ціна"><button class="studio-primary" type="submit">Знайти</button></form><div id="rack-results" aria-live="polite"></div>',b(pickerBack(),'Назад','назад'));
-    return browseShelf(false);
+    return words?search(words):browseShelf(false);
   }
   async function browseShelf(more){
     const ticket=++seq,div=$('rack-results');if(!div)return;
@@ -1388,7 +1388,7 @@
     }
     return result;
   }
-  window.Rack={eraseProfile,resumeErase,found,showFound,leaveReplacement,manualLooks,openManual,storageKey:key,savedForDeletion,changeLooks,refreshLooks,purpose:()=>picker,resetScreen,ownThings,markThing,chatActions,runAction,library,repaintArtwork,wardrobe,ownImage,closetImage,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
+  window.Rack={searchColour:name=>searchPage('','Знайди речі цього кольору — '+name),eraseProfile,resumeErase,found,showFound,leaveReplacement,manualLooks,openManual,storageKey:key,savedForDeletion,changeLooks,refreshLooks,purpose:()=>picker,resetScreen,ownThings,markThing,chatActions,runAction,library,repaintArtwork,wardrobe,ownImage,closetImage,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
   MirrorOwnRecord.start({profile:R.activeProfile,ready:R.modelReady,own:p=>wardrobeId(p)||shopPhoto(p),things:readable,show:showRecords,named:nameFromRecord,
     read:p=>storage(p).then(d=>takeRecords(p,d)),write:(p,edit)=>storage(p,edit,true).then(d=>takeRecords(p,d))});
 
