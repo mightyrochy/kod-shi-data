@@ -599,20 +599,21 @@
  <button id="pair-curtain" type="button" aria-label="Згорнути розмову" tabindex="-1" hidden></button>
  <aside id="mirror-conversation" class="pair-drawer" aria-label="Розмова з Люстерком">
   <button type="button" id="pair-handle" aria-controls="mirror-letter" aria-expanded="false"><i aria-hidden="true"></i><span id="pair-latest">Запитай</span></button>
+  <div class="pair-chat-head">
+   <button type="button" id="pair-chat-expand" aria-label="Розгорнути розмову на весь екран"><strong>Розмова</strong><svg class="мі-ік" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+   <button type="button" id="pair-chat-back" hidden aria-label="Назад до звичайного вигляду розмови"><svg class="мі-ік" width="24" height="24" aria-hidden="true"><use href="#мі-назад"/></svg><strong>Розмова</strong></button>
+   <button type="button" id="розмова-нова">Нова розмова</button>
+   <button type="button" data-ux="collapse" aria-label="Згорнути розмову">×</button>
+  </div>
   <div id="mirror-letter" class="studio-talk-scroll">
-   <div class="pair-chat-head">
-    <button type="button" id="pair-chat-expand" aria-label="Розгорнути розмову на весь екран"><strong>Розмова</strong><svg class="мі-ік" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
-    <button type="button" id="pair-chat-back" hidden aria-label="Назад до звичайного вигляду розмови"><svg class="мі-ік" width="24" height="24" aria-hidden="true"><use href="#мі-назад"/></svg><strong>Розмова</strong></button>
-    <button type="button" id="розмова-нова">Нова розмова</button>
-    <button type="button" data-ux="collapse" aria-label="Згорнути розмову">×</button>
-   </div>
    <div class="pair-chat-tools"><button type="button" data-ux="pair-occasion">Нагода</button><button type="button" data-ux="assess">Оцінити вбрання</button><button type="button" data-ux="features">Усі дії</button></div>
    <div id="pair-chat-context" hidden><button type="button" data-ux="context-question"></button></div>
    <div id="mirror-thread" class="studio-thread">
     <div id="pair-chat-welcome" class="репліка ші" hidden><strong>Привіт, я Люстерко.</strong><p>Розкажи про свій день — і я складу образи з українських крамниць.</p></div>
     <div id="чат-стрічка"></div>
     <button type="button" class="studio-primary" id="чат-повторити" hidden>Повторити</button>
-    <button type="button" class="studio-primary" id="чат-зібрати" data-ux="collect-again" hidden>Зібрати ще раз</button>
+    <p id="чат-пропозиція" hidden></p>
+    <button type="button" class="studio-primary" id="чат-зібрати" hidden></button>
    </div>
   </div>
   <div id="mirror-input">

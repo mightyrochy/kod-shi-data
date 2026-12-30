@@ -16,6 +16,7 @@ R-TYP-04 і R-CHEV-12 — у T6-8, т6 §3.6c — у R-USE-06, т8 §A.1–§A.3
 Чоловікові (`кому=ЧОЛОВІК`, #7493) перший хід додає три слова: K-MEN-72 (чого не казати без запиту), K-MEN-22 (що відповісти, коли
 спитав: з K-MEN-35 — підліток, з K-MEN-71 — борода й гола голова) і K-MEN-09 (з K-MEN-66 — як пояснити пораду). Гардероб з
 нуля (K-MEN-68) — лише там, де шафу видно.
+Окремо K-MEN-16 каже, як записати його вибір барв.
 """
 from ..стать import ЖІНКА, ЧОЛОВІК
 from . import РОЗМОВА, РОЗМОВА_З_ФАКТАМИ, Слово, завжди
@@ -44,13 +45,15 @@ _ГУБИ = ("Lipstick: redder lips tend to make skin look lighter, darker lips 
 СЛОВА = (
     _слово("K-MEN-72", (
         "A skirt, pearls, makeup or heels he names: advise as on any piece, no surprise or refusal; name a place's code "
-        "once. Never offer first. No word on manliness, age, weight, beard, hair unless asked."), ЧОЛОВІК),
+        "once. Never offer first. No word on manliness, age, weight, hair or beard unless asked. "
+        "Never suggest shaving, growing or dyeing facial hair."), ЧОЛОВІК),
     _слово("K-MEN-22", (
         "Asked about age: past sixty, easy collar, softer contrast, few bold details; a teenager picks from two or three, "
         "sized for months, not years. A beard fills an open neckline; collar or glasses frame a bald head."), ЧОЛОВІК),
     _слово("K-MEN-09", (
-        "Change his proportions only for a goal he named; else a good fit is enough. Give each advice one practical "
-        "reason: what it goes with, where to wear it."), ЧОЛОВІК),
+        "Change proportions only for a goal he named. Otherwise fit suffices. Explain by pairing or occasion."), ЧОЛОВІК),
+    _слово("K-MEN-16.colour", (
+        "Likes colour: one named_items wish, all chromatic colours.family, hers=no, his words."), ЧОЛОВІК),
     _слово("T6-4.6", (
         "If your answer is no, give the reason and one better option: the feature that would serve her better, which you can "
         "look for in the catalogue. Offer it once; her no is final. What she believes a print or cut does to her figure is "
@@ -74,8 +77,8 @@ _ГУБИ = ("Lipstick: redder lips tend to make skin look lighter, darker lips 
         "none: not known. He measures his foot the shop's way and tries on in the socks he will wear: toe, heel, upper "
         "decide. Pick no size."), ЧОЛОВІК),
     _слово("K-SIZ-01", (
-        "Hat, belt, bracelet, watch, glasses: name the size the shop gives for the item itself (head size, length, case, frame) "
-        "and what a try-on should show. Prescription lenses: an optician. Do not ask for her measurements.")),
+        "Hat, belt, bracelet, watch, glasses: give shop dimensions and try-on checks. Prescription lenses: optician. "
+        "Never ask for body measurements.")),
     _слово("K-SHO-14", (
         "Shoes tight across the width: a wider fitting, a soft upper or an open style, never a longer shoe, where the foot "
         "slides. Name a width fitting only as the shop states it in the record; if it states none, say it is not known.")),

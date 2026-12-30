@@ -9,7 +9,7 @@ from .правила_речі.основа import запис as запис_ре�
 from .річ_таблиці import ІНШЕ, СКАЗАНО
 
 # Відповіді одним рядком: назва в промпті → ключ відповіді запису. Звичного запис не каже — тож не каже його й рядок.
-_ВИДНЕ = (("sleeves", "sleeve"), ("sleeve volume", "sleeve volume"), ("neckline", "neckline.shape"),
+ВИДНЕ = (("sleeves", "sleeve"), ("sleeve volume", "sleeve volume"), ("neckline", "neckline.shape"),
           ("neckline down to", "neckline.lowest"), ("back", "back"), ("rise", "rise"), ("waistline", "waistline"),
           ("top fit", "fit.top"), ("waist fit", "fit.waist"), ("hips fit", "fit.hips"), ("toward the hem", "toward hem"),
           ("shoulder", "shoulder"), ("collar", "collar.type"), ("front", "closure.front"),
@@ -51,7 +51,7 @@ def _рисунки(запис, тон):
 
 
 def _вигляд(запис):
-    відповіді = [f"{назва} {с}" for назва, ключ in _ВИДНЕ if (с := _слова(запис[ключ]))]
+    відповіді = [f"{назва} {с}" for назва, ключ in ВИДНЕ if (с := _слова(запис[ключ]))]
     деталі = "; ".join(д.назва for д in запис.деталі if д["seen"].є("main", "at once") and д.назва)
     return ". ".join(filter(None, (
         ", ".join(відповіді),
