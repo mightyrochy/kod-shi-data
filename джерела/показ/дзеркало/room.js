@@ -280,7 +280,7 @@
     const selectedKey=полеВипадкуП('сц-нагода');
     if(selectedKey)other=false;
     const own=node('mirror-choices').querySelectorAll('button');
-    const options=[...own,...document.querySelectorAll('#аркуш .плитка,#пал-картка button[aria-pressed],.pair-intent button,.pair-fact .pair-confirmed')];
+    const options=[...own,...document.querySelectorAll('#аркуш .плитка,.pair-intent button,.pair-fact .pair-confirmed')];
     for(const option of options){
       let selected;
       if(option.dataset.ux==='occasion'){

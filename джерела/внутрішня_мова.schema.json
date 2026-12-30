@@ -6580,15 +6580,21 @@
          "type": "object",
          "additionalProperties": false,
          "properties": {
+          "scheme": {
+           "type": "string",
+           "minLength": 1
+          },
           "gamut": {
            "type": "string",
-           "minLength": 1,
-           "description": "from palette_options"
+           "minLength": 1
           },
           "base": {
            "type": "string",
-           "minLength": 1,
-           "description": "from palette_options"
+           "minLength": 1
+          },
+          "accent": {
+           "type": "string",
+           "minLength": 1
           }
          }
         }
