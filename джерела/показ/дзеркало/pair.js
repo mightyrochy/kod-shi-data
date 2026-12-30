@@ -477,12 +477,57 @@ window.createMirrorPair = function(R) {
   }
   function photo(){const field=node('ф-зріст')?.querySelector('input[type=file]');if(field)field.click();else{R.route('профіль',false);відкритиАркушПрофілю('ф-блок');}}
   function afterOccasion(key){if(!key)R.openDrawer(true);}
+  function chatLook(add){
+    const i=Екран.стан.образ.поз,c=П?.картки?.[i];
+    if(testing||openingBlind||!c?.речі?.length||c.збій)return;
+    if(!показПриміркиП(i).іде)add('chat-fit','Приміряти',i);
+    if(!чиннаДіяП(c)&&речіДляПоказуП(c).some(замінюванаРічП))add('chat-replace','Замінити річ',i);
+    add('chat-colours','Інші кольори');
+  }
+  function choosePiece(value){
+    const i=Number(value),card=П?.картки?.[i];
+    if(testing||!card||чиннаДіяП(card)||i!==Екран.стан.образ.поз)return;
+    const pieces=речіДляПоказуП(card).filter(замінюванаРічП);
+    if(!pieces.length)return;
+    R.closeDrawer();
+    R.dialog('Яку річ замінити?', '<div class="pair-actions"></div>');
+    const list=node('mirror-sheet-content').firstElementChild;
+    for(const p of pieces){
+      const button=елЖінціП('button','studio-text',p.назва||'Річ');
+      button.type='button';
+      button.onclick=()=>{
+        R.close();
+        if(П?.картки?.[i]===card&&i===Екран.стан.образ.поз&&card.речі.some(x=>x.id===p.id))replacePiece(i,p);
+      };
+      list.append(button);
+    }
+  }
   function changePiece(value,ask){
     R.close();const [i,j]=value.split('|').map(Number),host=node('mirror-look-sides'),p=host._pieces?.[j];
     if(!p||П?.картки?.[i]!==host._card)return;
+    replacePiece(i,p,ask);
+  }
+  function replacePiece(i,p,ask){
     замінитиРічП(i,p.id,ask).catch(err=>збійЖінціП(null,'card_controls_failed',err));
   }
   const handlers={...profileActions,'pair-home':()=>stage('mirror'),'pair-occasion':()=>stage('occasion'),'pair-summary':()=>stage('understood'),'pair-photo':photo,'pair-edit':openEdit,'pair-save-case':()=>Екран.відЖінки('збереження-відкрити'),
+    'chat-about':()=>{R.route('профіль');Екран.відЖінки('уподобання-ввід');},
+    'chat-fit':value=>{
+      const i=Number(value);
+      if(testing||i!==Екран.стан.образ.поз||показПриміркиП(i).іде)return;
+      R.closeDrawer();
+      handlers[діяПриміркиП(i,false).ux](value);
+    },
+    'chat-replace':choosePiece,
+    'chat-colours':відкритиВибірБарвП,
+    'chat-assess':async()=>{
+      const {фото,репліка}=фотоХодуП();
+      if(!фото.length||СТАН_РОЗМОВИ_П.хід||ОЦ.іде||читаютьсяФотоОцінкиП()||R.guard('chat-assess'))return;
+      if(фото.length===1)R.closeDrawer();
+      const дія=почитиДіюП('чат','чат');
+      дія.обіцянка=провестиХідП(репліка,фото,{},true);
+      try{await дія.обіцянка;}finally{дія.завершити();}
+    },
     'pair-chat-build':()=>зібратиЗРозмови(),
     'pair-build':()=>{if(режимЕкрана()!=='сценарій')stage('understood');Екран.відЖінки('розуміння-так');if(!R.guard('зб-зібрати'))Екран.відЖінки('зібрати');},'pair-palette':()=>R.route('палітра'),'pair-core-remove':k=>{
       /* записи рядка прибирають з кінця: номер `бажання.<n>`/`названі_речі.<n>` зсуває лише наступні */
@@ -679,5 +724,5 @@ window.createMirrorPair = function(R) {
   }
   const dailyShelf=()=>{testingShelf=false;R.route('бібліотека');};
   document.addEventListener('click',event=>{if(event.target.closest('.біб-образ'))openingBlind=testingShelf;},true);
-  return {render,screens,controls,advance,dailyShelf,blindShelf:()=>testingShelf,afterOccasion,stage,enter,handlers,person,relation,bodyPhoto,occasionLabel,swatches,tools,catalogNotes};
+  return {render,chatLook,screens,controls,advance,dailyShelf,blindShelf:()=>testingShelf,afterOccasion,stage,enter,handlers,person,relation,bodyPhoto,occasionLabel,swatches,tools,catalogNotes};
 };

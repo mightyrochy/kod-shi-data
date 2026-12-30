@@ -638,9 +638,37 @@
   document.addEventListener('input',ev=>{
     if(ev.target.matches('#rack-own-form [name=swatch]'))ev.target.form.elements.color.value=ev.target.value;
   });
-  document.addEventListener('change',async ev=>{
+  const chatFiles=new WeakMap();
+  function ownFromChat(){
+    const {фото:photos}=фотоХодуП();
+    if(!photos.length)return;
+    function open(photo){
+      const bytes=Uint8Array.from(atob(photo.дані),c=>c.charCodeAt(0));
+      const file=new File([bytes],'photo.jpg',{type:photo.тип||'image/jpeg'});
+      picker='';
+      ownForm();
+      const form=$('rack-own-form');
+      chatFiles.set(form,file);
+      preview(form.elements.image);
+    }
+    if(photos.length===1)return open(photos[0]);
+    R.dialog('Яке фото додати?', '<div class="rack-actions"></div>');
+    const line=$('mirror-sheet-content').firstElementChild;
+    photos.forEach((photo,i)=>{
+      const button=document.createElement('button'),img=знакВкладенняП(photo);
+      img.alt='Фото '+(i+1);img.width=92;
+      button.type='button';button.append(img);button.onclick=()=>open(photo);
+      line.append(button);
+    });
+  }
+  document.addEventListener('change',ev=>{
     const input=ev.target;if(!input.matches('#rack-own-form [name=image],#rack-shop-form [name=image]'))return;
-    const box=input.form.querySelector('.rack-sampler'),file=input.files[0];box.hidden=true;
+    chatFiles.delete(input.form);
+    preview(input);
+  });
+  const chosenPhoto=input=>chatFiles.get(input.form)||input.files[0];
+  async function preview(input){
+    const box=input.form.querySelector('.rack-sampler'),file=chosenPhoto(input);box.hidden=true;
     input.closest('label').querySelector('.rack-file').textContent=file?'Обрати інше фото':'Обрати фото';
     if(!file)return;
     if(!file.type.startsWith('image/')||file.size>18*1024*1024){
@@ -648,17 +676,17 @@
     }
     const url=URL.createObjectURL(file);
     try{
-      const img=new Image();img.src=url;await img.decode();if(input.files[0]!==file||!box.isConnected)return;
+      const img=new Image();img.src=url;await img.decode();if(chosenPhoto(input)!==file||!box.isConnected)return;
       const c=box.querySelector('canvas'),scale=Math.min(1,650/Math.max(img.width,img.height));
       c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));
       c.getContext('2d',{willReadFrequently:true}).drawImage(img,0,0,c.width,c.height);box.hidden=false;
      }catch(err){
-      if(input.files[0]!==file||!box.isConnected)return;
+      if(chosenPhoto(input)!==file||!box.isConnected)return;
       box.hidden=true;
       console.warn('Фото гардероба не прочиталося',err);
       formError(input,'Фото не прочиталось. Спробуй інше.');
     }finally{URL.revokeObjectURL(url);}
-  });
+  }
   document.addEventListener('click',ev=>{
     const c=ev.target;if(!c.matches('#rack-own-form .rack-sampler canvas'))return;
     const rect=c.getBoundingClientRect(),x=Math.min(c.width-1,Math.max(0,Math.floor((ev.clientX-rect.left)*c.width/rect.width)));
@@ -989,6 +1017,7 @@
     if(target)return запитатиВидаленняОбразівП([target]);
   });
   const registrations={
+    'chat-own':ownFromChat,
     'rack-found':()=>showFound(),catalog:()=>searchPage(),anchor:()=>closet('anchor'),buy:()=>buy(),closet:()=>closet(),compose:()=>compose(),
     'rack-scan':()=>searchPage(picker||''),'rack-more':()=>$('rack-found')?moreFound():browseShelf(true),'rack-retry':()=>search(query),'rack-item':item,'rack-new-own':ownForm,'rack-import':importOwn,'rack-ask-look':askLook,
     'rack-use':id=>compareUse(id,picker==='right'?'right':'left',scope()),
@@ -1139,6 +1168,7 @@
   });
   document.addEventListener('submit',ev=>{
     if(!['rack-own-form','rack-save-form'].includes(ev.target.id))return;ev.preventDefault();const form=ev.target,fd=new FormData(form),ctx=scope(),pid=ctx.profile,use=picker,occasion=R.pair.occasionLabel();
+    if(chatFiles.has(form))fd.set('image',chatFiles.get(form));
     const name=String(fd.get('name')).trim();
     if(!name&&form.id==='rack-save-form'){formError(form.elements.namedItem('name'),'Введи назву.');return;}
     if(!name&&!fd.get('image')?.size){formError(form.elements.image,'Додай фото або назви річ.');return;}
