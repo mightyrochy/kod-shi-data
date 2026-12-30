@@ -352,9 +352,10 @@
     pair.render(mode,extra);
     pair.advance(mode,extra);
     const screen=екранЖінки();
-    // Схована стрічка втрачає прокрутку, і браузер шле про це подію після повернення: це не її рука.
-    if(lastScreen!==screen){foldChat();placedHeight=-1;}
+    if(lastScreen!==screen)foldChat();
     if(lastScreen!==screen||screen==='mirror')setDrawer(false);
+    // Схована (без висоти) стрічка втрачає прокрутку, і браузер шле про це подію після повернення: це не її рука.
+    if(!letter.clientHeight&&placedHeight)placedHeight=-1;
     // Стрічка на головній нижча за шухляду: без цього остання відповідь лишалась під полем.
     if(lastScreen!==screen&&screen==='mirror')showLatest();
     lastScreen=screen;

@@ -6981,11 +6981,19 @@ async function звіритиРедакціюВидалення(){
         /* Схована стрічка втрачає прокрутку, і після повернення браузер шле про це подію. Це не її рука (#7711). */
         лист.scrollTop = 1192; лист.dispatchEvent(new w.Event("scroll"));
         const екран = w.eval("екранЖінки()");
+        Object.defineProperty(лист, "clientHeight", {configurable: true, get: () => w.eval("екранЖінки()") === "understood" ? 0 : 300});
         w.eval("MirrorRoom.pair.stage('understood')"); await пауза(100);
         w.eval("MirrorRoom.pair.stage('mirror')"); await Promise.resolve(); await Promise.resolve();
         лист.scrollTop = 0; лист.dispatchEvent(new w.Event("scroll")); await пауза(100);
         тест("повернулась з іншого екрана до розмови, якої не гортала, — стрічка знову біля відповіді",
              лист.scrollTop === 1192, {було: екран, стало: лист.scrollTop});
+        /* Інший екран, а стрічка видна й тієї самої висоти (широкий): події ResizeObserver нема, а гортання — її. */
+        Object.defineProperty(лист, "clientHeight", {configurable: true, value: 300});
+        w.eval("MirrorRoom.pair.stage('understood')"); await пауза(100);
+        лист.scrollTop = 100; лист.dispatchEvent(new w.Event("scroll"));
+        const післяЕкрана = await репліка("ші", 1200);
+        тест("стрічка видна на іншому екрані, вона гортала вгору — відповідь не тягне вниз",
+             післяЕкрана === 100, {післяЕкрана});
         w.eval("MirrorRoom.pair.stage('looks')"); await пауза(100);
         чатС.length = довжина; w.Element.prototype.getBoundingClientRect = рамка;
         for (const ім of ["clientHeight", "scrollHeight", "scrollTop"]) delete лист[ім];
