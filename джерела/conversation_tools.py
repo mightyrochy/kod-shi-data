@@ -283,7 +283,8 @@ _ЧАСТИНИ_ПАЛІТРИ = ("scheme", "gamut", "base", "accent")
     "set_palette": {
         "робить": "показати її палітру в розмові (порахувати, коли ще нема) і обрати схему, гаму, основу чи акцент або лишити їх "
                   "стилістці — як дотик чипа на екрані «Палітра»",
-        "для_моделі": "shows her palette or sets parts (stylist clears, tonal calms). Search colours via find_item",
+        "для_моделі": "shows her palette for colour advice or sets parts (calmer: tonal, green: green base, stylist clears). "
+                      "Use plain set names in replies, no jargon or commands. Item search: find_item",
         "коли": "",
         "вхід": {"type": "object", "additionalProperties": False, "properties": {
             к: {"type": "string", "minLength": 1} for к in _ЧАСТИНИ_ПАЛІТРИ}},

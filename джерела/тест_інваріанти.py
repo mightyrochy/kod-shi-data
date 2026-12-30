@@ -3654,6 +3654,19 @@ for (const файл of ['мовний_шар.js', 'оцінка.js', 'екран
 
 
 class Е2_ВибірПалітриВРозмові(unittest.TestCase):
+    def test_під_пропозицією_є_ще_три_набори(self):
+        """#7690. Аркадій і Божена. Один набір уже на смужці, дотик відкриває інші."""
+        from ядро.тести.тест_готові_палітри import профіль
+
+        for стать, волосся, сивина, очі, глибина in (("man", "mid_deep", "none", "grey", "mid_lightness"),
+                                                      ("woman", "light", "full", "blue", "light")):
+            поля = dict(skin_depth="light", skin_undertone="cool", hair_depth=волосся, hair_tone="neutral",
+                        hair_grey=сивина, eye_family=очі, eye_depth=глибина, clarity="soft")
+            меню = виклик("палітри", {**профіль(поля)["колір"], "sex": стать, "для_чату": True})
+            self.assertGreaterEqual(len({п["ід"] for п in меню["готові"]}), 4, стать)
+            if стать == "man":
+                self.assertTrue(меню["його_основа"])
+
     def test_сакура_з_вибраною_схемою_не_ховає_інші(self):
         """#7690. Божена, #7680. Вибрану схему видно першою, а в основи лишаються інші схеми."""
         from ядро.відтінки import ВІДТІНКИ

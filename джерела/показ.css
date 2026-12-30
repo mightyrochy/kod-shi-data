@@ -1446,6 +1446,24 @@ html.mirror-ready .паспорт::after{display:none}
 #mirror-input #чат-ввід .чат-низ #чат-слати.studio-note-action{width:auto;min-width:42px;border-radius:22px;gap:6px;padding:5px 11px;display:flex;align-items:center;font-size:13px;font-weight:550}
 .studio-note-action .мі-ік{width:16px!important;height:16px!important}
 .studio :is(#чат-зібрати,#чат-повторити){justify-self:start;margin:0 0 4px 41px}
+.studio #чат-барви{margin:-6px 0 12px 41px;max-width:380px}
+.studio #чат-барви[hidden],.studio .барви-вибір[hidden]{display:none}
+#чат-барви button{display:flex;align-items:center;width:100%;min-height:44px;gap:10px;padding:6px 0;
+  font:500 15px/1.25 var(--body-font);color:var(--ink);text-align:left;clip-path:none}
+#чат-барви .барви-ряд::after{content:"";width:8px;height:8px;flex:none;margin:0 6px 4px 0;
+  transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0}
+#чат-барви .барви-ряд[aria-expanded=true]::after{transform:rotate(225deg);margin-top:8px}
+.барви-плитки{display:flex;flex:1;gap:3px}
+.барви-плитки i{display:block;flex:1;height:22px;border:1px solid rgb(0 0 0/.12)}
+[data-hand=kahlia] .барви-плитки i{border-radius:3px 9px}
+[data-hand=klyny] .барви-плитки i{clip-path:polygon(0 4px,4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%)}
+[data-hand=vytynanka] .барви-плитки i{border-radius:50% / 18%}
+.барви-назва{margin:0 0 6px;font:500 15px/1.25 var(--body-font)}
+.барви-назва::first-letter{text-transform:uppercase}
+#чат-барви .барви-набір{border-top:1px solid var(--межа)}
+.барви-набір .барви-плитки{flex:0 0 37%}
+.барви-набір .барви-плитки i{height:30px}
+#чат-барви .пал-до-вибору{justify-content:center;margin-top:5px;border:1px solid currentColor;border-radius:5px}
 .studio #чат-пропозиція{margin:-10px 0 12px 41px;font:400 17px/1.45 var(--body-font)}
 .studio :is(#чат-пропозиція,#чат-зібрати,#чат-повторити)[hidden]{display:none}
 .studio-thread .studio-note-edit{display:block;font-size:13px;min-height:30px;padding:4px 0 0;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
