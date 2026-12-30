@@ -242,6 +242,10 @@ _ЛИШЕ_ПЕРЕЛІЧЕНЕ = ("She wears every listed item, and the clothes,
 # під ним не видно половину образу»).
 _ВИДНО_ВСЕ = ("An outer layer over other listed clothes is always open on the picture, its fronts apart and the "
               "clothes under it seen, even where \"how_to_wear\" says to fasten, belt or wrap it; a hood is down.")
+# Поради писано для дня («шарф зніми», «візьми парасолю», «натягни снуд на ніс»), а кадр показує одну мить образу (#7715).
+_ОДНА_МИТЬ = ("The picture is a single moment: every listed item stays on her, nothing unlisted appears and her face stays "
+              "uncovered, even where \"how_to_wear\" says to take something off, change shoes, bring or add something, or "
+              "pull something over her face.")
 _ЇЇ_РІЧ = "draw exactly this one"
 _КРАЙ = ("where the lower edge of the item is on the body", "end the item exactly there on her")
 ПРИМІРЯННЯ = _ЗП.Оголошення(
@@ -271,6 +275,7 @@ _КРАЙ = ("where the lower edge of the item is on the body", "end the item ex
         _ЛИШАЄТЬСЯ.format(волосся=_ВОЛОССЯ[ЖІНКА]),
         _ЛИШЕ_ПЕРЕЛІЧЕНЕ,
         _ВИДНО_ВСЕ,
+        _ОДНА_МИТЬ,
         "One image with one frame: the same single woman filling the frame, in the proportions of photo 1.",
     ),
     вихід="TRY_ON_IMAGE",

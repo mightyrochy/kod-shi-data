@@ -2615,6 +2615,12 @@ class Примірка_КолірЗФото(unittest.TestCase):
                 запит = json.loads(json.loads(приміряння.приміряння(вхід))["промпт"])
                 self.assertEqual(запит["how_to_wear"], [дія.replace("{f1:коричневу парку}", "парку"),
                                                         інша.replace("{f1:accusative}", "парку")])
+                # поради писано для дня, а кадр — одна мить: речі на людині, чужих нема, обличчя відкрите
+                чия, на_кому = ("his", "him") if стать == "man" else ("her", "her")
+                правила = json.dumps(запит, ensure_ascii=False)
+                self.assertIn(f"every listed item stays on {на_кому}, nothing unlisted appears and {чия} face stays "
+                              "uncovered", правила)
+                self.assertIn(f"pull something over {чия} face", правила)
                 вхід["поради_примірки"] = []
                 self.assertFalse(json.loads(json.loads(приміряння.приміряння(вхід))["промпт"]).get("how_to_wear"))
 
