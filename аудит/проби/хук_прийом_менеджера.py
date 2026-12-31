@@ -48,7 +48,7 @@ def main():
     випадки = [
         ("сповіщення на вході", {"hook_event_name": "UserPromptSubmit", "prompt": СПОВІЩЕННЯ}, {}, "нагадує"),
         ("лист у результаті ReadNotifications", вхід_листа, {}, "нагадує"),
-        ("рядок обгортки на вході", {"hook_event_name": "UserPromptSubmit", "prompt": "ЗАПУСКАЧ: ГОТОВО x"}, {},
+        ("рядок обгортки на вході", {"hook_event_name": "UserPromptSubmit", "prompt": "GEMINI ОБГОРТКА: ГОТОВО x"}, {},
          "нагадує"),
         ("слово власника", {"hook_event_name": "UserPromptSubmit", "prompt": "Що робиш?"}, {}, "мовчить"),
         ("ReadNotifications без листа", {"hook_event_name": "PostToolUse", "tool_name": "ReadNotifications",
