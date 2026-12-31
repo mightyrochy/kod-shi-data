@@ -1,0 +1,45 @@
+exec(open('/tmp/ch/kol.py').read())
+D={d[0]:d for d in json.load(open('/tmp/zh/dali.json'))}
+усі={}; 
+for ч,r in рядки_():
+    з=r.get('запис')
+    if not з or not r.get('фото'): continue
+    о=основа(з['рядки'])
+    if len(о)!=1: continue
+    усі[r['id']]=(ч,r,о[0])
+print(len(усі)); r=next(iter(усі.values()))[1]; print({k:(str(v)[:80]) for k,v in r.items()})
+random.seed(100)
+def слово(o): return [x.replace(' ','_') for x in o[0]]
+def тег(r,o):
+    т=[]
+    if (r.get('візерунок') or 'solid')!='solid': т.append('рисунок')
+    w=set(' '.join(слово(o)).split('_'))|set(слово(o))
+    if w&{'black','navy','charcoal','dark','burgundy','espresso','brown'}: т.append('темна')
+    if w&{'white','off-white','ivory','cream','beige','light'}: т.append('світла')
+    return т
+S=[];
+def дод(i,чому):
+    if i in усі and i not in {s[0] for s in S}:
+        ч,r,o=усі[i]; S.append((i,ч,r['магазин'],r['місце'],r['назва'][:50],слово(o),o[3],тег(r,o),чому,(r.get('колір_вимір') or {}).get('hex') if (r.get('колір_вимір') or {}).get('придатний') else None,r['фото'][0]))
+for i in ('ж53-9479cd01ba17b519ee05','ж53-a64a1fca2e7889511f29','ж53-de4af545f977a625872f'):
+    дод(i+'@legendaclass.com.ua','названа') ; [дод(k,'названа') for k in усі if k.startswith(i)]
+[дод(k,'названа') for k in усі if k.startswith('ж53-489853e45658c22bfd67')]
+# половина: придатний старий вимір далі ніж 6 від слова
+P=[i for i in D if i in усі and (усі[i][1].get('колір_вимір') or {}).get('придатний')]
+print('придатні далекі',len(P)); random.shuffle(P)
+кр=collections.Counter()
+for i in P:
+    if sum(s[8]=='розходяться' for s in S)>=50: break
+    м=усі[i][1]['магазин']
+    if кр[м]<5: кр[м]+=1; дод(i,'розходяться')
+# друга половина: без жодного виміру, рівно за верствами
+N=[i for i,(ч,r,o) in усі.items() if not (r.get('колір_вимір') or {}).get('придатний')]; random.shuffle(N)
+for умова,скільки in ((lambda r,o,ч:ч=='ч',16),(lambda r,o,ч:'темна' in тег(r,o),8),(lambda r,o,ч:'світла' in тег(r,o),8),(lambda r,o,ч:'рисунок' in тег(r,o),7),(lambda r,o,ч:True,99)):
+    n=0
+    for i in N:
+        if len(S)>=100 or n>=скільки: break
+        ч,r,o=усі[i]
+        if умова(r,o,ч) and i not in {s[0] for s in S} and кр[r['магазин']]<5: кр[r['магазин']]+=1; дод(i,'без виміру'); n+=1
+print(len(S),collections.Counter(s[8] for s in S),collections.Counter(s[1] for s in S),collections.Counter(s[3] for s in S),collections.Counter(t for s in S for t in s[7]))
+json.dump(S,open('/tmp/zh/s100.json','w'),ensure_ascii=False,indent=0)
+for s in S[:6]: print(s)

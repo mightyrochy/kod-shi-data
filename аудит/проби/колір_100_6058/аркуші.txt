@@ -1,0 +1,24 @@
+exec(open('/tmp/ch/kol.py').read())
+from ядро import барви_складу as Б
+from ядро.вимір_кольору import de00,hex_з_lab
+from читання_запису import зі_збереженого
+from PIL import Image,ImageDraw
+S=json.load(open('/tmp/zh/s100.json')); R={r['i']:r for r in json.load(open('/tmp/zh/r100.json'))}; ід={s[0]:k for k,s in enumerate(S)}
+рр={r['id']:r for _,r in рядки_() if r['id'] in ід}
+random.seed(77); К=[]
+for k,s in enumerate(S):
+    m=R[k]
+    if not m.get('прид'): continue
+    з=зі_збереженого(рр[s[0]]['запис']); б=[x for x in Б.барви_слів(з) if x.основна][0]; с=Б.типова_точка(б); п=Б.позначка(з)
+    if с is None: print('без точки',k,s[5]); continue
+    в=tuple(m['lab']); між=Б._у_межах_слова(б,Б._міряна(в))
+    К.append(dict(i=k,слово=hex_з_lab(п or с),вимір=m['hex'],de=round(de00(tuple(с),в),1),у_межах=bool(між),А=random.choice(['вимір','слово'])))
+json.dump(К,open('/tmp/zh/key.json','w'),ensure_ascii=False); print(len(К),collections.Counter(x['у_межах'] for x in К))
+B=20
+for c in range(0,len(К),B):
+    W=Image.new('RGB',(5*300,4*330),(128,128,128)); d=ImageDraw.Draw(W)
+    for j,x in enumerate(К[c:c+B]):
+        X,Y=j%5*300,j//5*330; im=Image.open(f"/tmp/zh/f100/{x['i']}.jpg"); im.thumbnail((196,300)); W.paste(im,(X,Y))
+        а,б=(x['вимір'],x['слово']) if x['А']=='вимір' else (x['слово'],x['вимір'])
+        d.rectangle([X+200,Y+5,X+292,Y+140],fill=а); d.rectangle([X+200,Y+150,X+292,Y+285],fill=б); d.text((X+4,Y+305),f"{x['i']} {S[x['i']][3] or ''}".encode('ascii','ignore').decode()+'   A up / B down',fill='white')
+    W.save(f'/tmp/zh/sl{c//B}.png')
