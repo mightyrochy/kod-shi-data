@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about him from his photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"his_day_in_words\": \"He has moved to an IT company as an analyst. He goes to the office every day. Nobody wears a suit there. He does not want to wear a hoodie either. He is 42 years old. His collar size is 42 and his jeans are W36 L32. His shoe size is 44. He spends the whole day at the computer. At lunchtime he goes out to eat. He commutes by trolleybus. It is zero degrees outside. Wet snow is falling.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"речі\": [{\"kind\": [\"hoodie\"]}]}, \"source\": \"his_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"his_words\"}, \"role\": {\"value\": \"worker\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": \"unknown\", \"weather_band\": {\"value\": \"frost\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"sleet\", \"source\": \"his_words\"}, \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"daylight\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": {\"value\": true, \"source\": \"computed\", \"from\": [\"weather_band\", \"precipitation\"]}, \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"office\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"his_words\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}, {\"place\": \"cafe\", \"outdoors\": \"unknown\", \"part_of_day\": \"day\", \"source\": \"his_words\"}], \"place\": \"office\", \"unknown\": [\"month\", \"weekday\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#cca296\", \"hair_hex\": \"#716051\", \"eyes_hex\": \"#705f63\", \"height_cm\": 183, \"girths_cm\": {\"shoulders\": 122, \"bust\": 110, \"waist\": 96, \"hips\": 107}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Oxford shirt with a button-down collar, regular cut, hip length, worn tucked in, pale blue #B8C7D6, cotton\\nCrew-neck sweater, regular cut, hip length, heathered teal #2F5D62, merino wool\\nChinos, straight cut with a mid rise, full length with a slight break, dark navy #232C3D, heavyweight cotton twill with a little stretch\\nHooded parka, straight relaxed cut, mid-thigh length, dark olive #3F4434, waterproof breathable fabric with a light insulated lining\\n\\nLace-up boots, round toe, ankle height, lugged non-slip sole, dark brown #3B2A22, waterproof leather\\nCrew socks, ribbed, mid-calf length, charcoal #36383B, wool blend\\nBelt, medium width with a simple matte buckle, dark brown #3B2A22, leather\\nScarf, plain, medium length, warm grey #7D7771, wool\\nBeanie, ribbed with a turned-up cuff, covering the ears, charcoal #36383B, merino wool\\nGloves, close fit, wrist length, dark brown #3B2A22, water-resistant leather with a knit lining\\nBackpack, slim structured shape with a padded laptop sleeve, black #1E1E1F, water-repellent nylon\\n\\nThe shirt and fine sweater look neat and settled for an IT office and lunch out, without drifting toward a suit or a hoodie, and they stay comfortable through a long day at the computer. The parka, lugged waterproof boots and warm accessories handle wet snow, slush, salt and the wait for the trolleybus, and the outer layers come off easily indoors. Pale blue and teal bring freshness near your face and sit well with your warm skin and brown hair, while the navy, olive and brown keep the rest calm and easy to repeat on other workdays.\"}],\"usage\":{\"input_tokens\":2486,\"output_tokens\":940},\"stop_reason\":\"end_turn\"}",
+  "секунд": 8.072
+ }
+}
