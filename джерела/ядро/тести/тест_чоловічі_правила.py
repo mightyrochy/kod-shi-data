@@ -658,7 +658,9 @@ class Величини(TestCase):
         self._нема("casual_jacket_over_blazer", _день(), _СОРОЧКА, _ШТАНИ, _ПІДЖАК, бомбер.replace("bomber", "coat"))
         # Проста куртка й вітровка каталогу кінчаються на стегнах, як і піджак: коротка для нього й така.
         for вид, край, погода, є in (("jacket", "hip bones", "cool", True), ("windbreaker", "widest hips", "cool", True),
-                                     ("jacket", "mid-thigh", "cool", False), ("jacket", "hip bones", "frost", False)):
+                                     ("jacket", "mid-thigh", "cool", False), ("jacket", "hip bones", "frost", False),
+                                     ("puffer", "hip bones", "cold", True), ("parka", "widest hips", "cool", True),
+                                     ("puffer", "hip bones", "frost", False), ("parka", "knee", "cold", False)):
             with self.subTest(вид=вид, край=край, погода=погода):
                 коди = _коди(_день(смуга_погоди=погода), _СОРОЧКА, _ШТАНИ, _ПІДЖАК, f"place outer layer | kind {вид} | hem {край}")
                 self.assertEqual("casual_jacket_over_blazer" in коди, є)

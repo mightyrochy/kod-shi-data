@@ -535,7 +535,7 @@ window.createMirrorPair = function(R) {
       return Promise.all(k.split('\n').reverse().map(поле=>правкаЯдромП(поле,null))).then(()=>R.refresh());},
     'palette-build':async()=>{
       const п=поточнаПалітраП();
-      if(п?.ід && !вибірДляПоказуП().готова) взятиГотовуП(п.ід);
+      if(п?.ід)запамʼятатиСмужкуП(п,ПАЛІТРА);
       await ЧЕРГА_РОЗМОВИ_ЯДРА_П;
       if(режимЕкрана()==='палітра')handlers['pair-build']();
     },
