@@ -17,7 +17,7 @@ from .мета_дня import ДЖЕРЕЛО_ДРОТОМ, сказане_нею
 from .намір import чинні_факти as чинні_наміри
 from . import (виразність, відмови, відомі_пари, додатки, докупити, задуми, знання, придатність, пропущене, розбір, силует,
                слова_правил)
-from . import назва_речі, про_неї, розміри, рядок_запису, сказане_на_картці, уподобання, факти_речі
+from . import назва_речі, про_неї, розміри, рядок_запису, сказане_на_картці, своє_з_дому, уподобання, факти_речі
 from .драбина import ДРАБИНА, один_щабель, щабель_смуги
 from .умови_речі import БЕЗ_ПІДБОРІВ, Збіг
 from .поняття import Факт, Запит, Збій, НЕВІДОМО, НЕ_КАЗАЛА, НЕ_ПЕВНИЙ
@@ -63,6 +63,8 @@ _ЇЇ_РЕЧІ_СКЛАД = " Nothing else takes their places: build each outfit
 _ЇЇ_ПРОХАННЯ = ("She asked for the entries in her_wishes. For an entry with item, use that exact row in every outfit; "
                 "for a request by kind, use a row of that kind that matches the record. The matching rows carry "
                 "reason her_wish. A different row does not fulfill a named request in needed.")
+_ПОРАДИЛА = ("While you talked, you advised her the entries in you_advised. Where an outfit fills that place, prefer a row "
+             "that matches the entry. Her words, the day and her figure come first, and the place may stay empty.")
 _ЗІСТАВЛЕННЯ_ПАР = (
     "Use pair_context as styling evidence for the listed item numbers. Read the lightness step (value_step) and the "
     "range of the absolute C* difference (chroma_gap) before hue. Order gaps only when one range is entirely below the other. "
@@ -875,13 +877,14 @@ def межа_картки(картка, ситуація, *, записи=None, 
                         and isinstance(з.get("для_неї"), dict) for і in з["речі"]}
     # засолену замшу вдома не чистять (K-OUT-45): догляд після снігу про неї мовчить
     під_сіллю = {і for з in картка.заяви_картки if з["код"] == "suede_under_salt_no_home_cleaning" for і in з["речі"]}
+    з_дому = своє_з_дому.слова(картка.заяви_картки)
     for з in картка.заяви_картки:
         if з["код"] == "smooth_sole_on_ice" and not лід_пішки:
             continue
         if з["ід"] in межа.сказані_разом:
             continue
         # знахідка суду — лише її словами (`картка.СЛОВА_ЗНАХІДОК`); без них у картку не йде (Е2-текст-жінці, п.13)
-        if слова := з.get("для_неї"):
+        if слова := з_дому.get(з["ід"]) or з.get("для_неї"):
             речі = з["речі"]
             # про колір цієї речі вже сказано фактом про її очі
             if з["код"] == виразність.КОЛІР_НА_НЕЙТРАЛІ and про_очі.intersection(речі):
@@ -1894,6 +1897,8 @@ def запит(вид, пул, ситуація, профіль, *, образи
         тіло["task"]["rules"].append(силует.ПРАВИЛО_МІРОК)
     if повний_пул and пул.бажані:
         тіло["task"]["rules"].append(_ЇЇ_ПРОХАННЯ)
+    if повний_пул and пул.порада:
+        тіло["task"]["rules"].append(_ПОРАДИЛА)
     if вид in ("опис", "ремонт", "вибір") and any(
         пул.записи[н].поля["мірки_крамниці"].джерело
         or (isinstance(довжина := пул.записи[н].поля["довжина_виробу"].значення, dict)
@@ -2076,6 +2081,8 @@ def запит(вид, пул, ситуація, профіль, *, образи
             if повний_пул and пул.бажані:
                 адреси = {пул.записи[н].ід: н for н in видимі}
                 результат["her_wishes"] = [_прохання(п, адреси.get(п.get("item_id"))) for п in пул.бажані]
+            if повний_пул and пул.порада:
+                результат["you_advised"] = [{ключ: list(названі) for ключ, названі in запис.items()} for запис in пул.порада]
         if вид == "складання":
             пари = підказки_складання(видимі)
             if пари:
