@@ -580,6 +580,10 @@ def фото_речей():
                 # Р-1: на фото її речі стоять і чужі — знімок крамниці на моделі, вбрання, у якому
                 # сфотографовано її спідницю. Свідком «річ її» для коду є саме `owner` (`чи_її`), тож модель має право
                 # сказати «не знаю, чия»; без її слів «mine» не читається зовсім (`речі_з_відповіді_фото`).
+                _ЗП.Поле("outfit_description", "the person's own words about the outfit",
+                         як="When they name what they plan to wear, include those items in the outfit even if shown "
+                            "separately or beside them. The model wearing the garment may wear different accessories. "
+                            "Do not add items absent from the photos. Respect alternatives and explicit exclusions."),
                 _ЗП.Поле("her_items_in_words", "her own items as she described them in words",
                          як="an item on a photo that is one of those with status \"has\" has owner \"mine\"; any other "
                             "item on her photos — a shop photo on a model, the outfit she wore for the shot — is not "
@@ -691,7 +695,7 @@ def підписи_фото(фото):
 #     бордову спідницю ф1 записано на ф2 3 рази з 5 (картка: «штани»), бо кадри йшли поспіль без підпису.
 
 
-def промпт_речей(фото, стать=ЖІНКА):
+def промпт_речей(фото, стать=ЖІНКА, слова=None):
     """Промпт речей на фото оцінки рядком — спільна задача «речі з фото» (`фото_речей`) з полем «outfit»: фото — ід і
     розмір (самі зображення їдуть блоками, кожне під підписом `підписи_фото`)."""
     import json as _json
@@ -699,7 +703,7 @@ def промпт_речей(фото, стать=ЖІНКА):
     ф = [dict(id=str(х.get("ід")), width=х.get("ширина"), height=х.get("висота"))
          for х in (фото or []) if isinstance(х, dict) and х.get("ід")]
     коди = коди_полів(стать)
-    дані = {"photos": ф, "outfit": True, "codes": {к: коди[к] for к in ("slot", "item_type")}}
+    дані = {"photos": ф, "outfit": True, "outfit_description": слова or None, "codes": {к: коди[к] for к in ("slot", "item_type")}}
     return _json.dumps(_ЗП.зібрати(фото_речей(), дані), ensure_ascii=False)
 
 
@@ -716,6 +720,21 @@ def _чистий_запис(о):
     if "description" in о:
         з["description"] = (о["description"] or "").strip() or None
     return з
+
+
+def уривки_дороги(сценарій, слова):
+    """До дня оцінки передаємо лише цитати про дорогу з поточного питання."""
+    from паспорт_поля import цитата_тримає
+    цитати = (сценарій or {}).get("quotes") or {}
+    return {код: ц for код in ("movement", "weather_band")
+            if isinstance(ц := цитати.get(код), str) and цитата_тримає(ц, слова)}
+
+
+def названі_речі(сценарій, слова):
+    """Лише власні речі, про які є уривок цього питання."""
+    from паспорт_поля import цитата_тримає
+    return [р for р in (сценарій or {}).get("own_items") or () if isinstance(р, dict) and р.get("status") == "has"
+            and р.get("quote") and слова and цитата_тримає(р["quote"], слова)]
 
 
 def речі_образу_з_відповіді(відповідь, фото):

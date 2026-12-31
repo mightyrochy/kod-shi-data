@@ -1234,8 +1234,10 @@ def _тісні_зони(осі, річ):
 
 
 def _тісно(день, річ):
-    зони = _тісні_зони(день.виконання.осі, річ) if день.виконання is not None else ()
-    return [f"may be tight for her at the {' and '.join(зони)}: the shop's measurements leave no room"] if зони else []
+    осі = день.виконання.осі if день.виконання is not None else {}
+    зони, вісь = _тісні_зони(осі, річ), осі.get(річ.ід, {}).get("її_розмір")
+    тісно = [f"may be tight for her at the {' and '.join(зони)}: the shop's measurements leave no room"] if зони else []
+    return [*тісно, "the jacket fits the chest but may not close at the waist: worn open"] if вісь and "waist_open" in вісь[2] else тісно
 
 
 def _рядок(н, річ, кандидат, день=None):
@@ -2650,7 +2652,10 @@ def запит_слова(репліки, результат, ситуація, 
     """Короткий запит після дії, наслідок якої відомий лише по ній (`слово_після`): кінець розмови, факти й той самий
     голос, що в розмові. Дня, речей і договору він не несе, тож відповідь іде за секунди."""
     задача, голос = _ЗАДАЧІ["слово"], _ЗАДАЧІ["розмова"]["rules"]
-    тіло = {"task": {"role": задача["role"], "rules": [*(голос[н] for н in задача["keep"]), *задача["rules"]]},
+    правила = [*(голос[н] for н in задача["keep"]), *задача["rules"]]
+    if результат.get("checked"):
+        правила.append(задача["checked_rule"])
+    тіло = {"task": {"role": задача["role"], "rules": правила},
             "conversation": [{"who": "her" if р.get("хто") == "вона" else "stylist", "text": р.get("текст", "")}
                              for р in репліки],
             "result": результат,
