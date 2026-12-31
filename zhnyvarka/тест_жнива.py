@@ -1566,10 +1566,10 @@ class ПередКомітом(unittest.TestCase):
             self.assertIsNone(параметр(нема, "розміри_в_наявності"))
 
     def test_чоловічі_сторінки_перечитують_щотижня(self):
-        """Свіжа ціна доходить; 404 — речі нема; відмова, пересилання на іншу річ і масове зникнення запису не міняють."""
-        def сторінка(ціна, назва="Куртка Basic"):
-            товар = {"@context": "https://schema.org", "@type": "Product", "name": назва, "image": "https://x.com.ua/1.jpg", "offers": {
-                "@type": "Offer", "price": ціна, "priceCurrency": "UAH", "availability": "https://schema.org/InStock"}}
+        """Свіжа ціна доходить і без слова про наявність; 404 — речі нема; відмова, пересилання на іншу річ і масове зникнення запису не міняють."""
+        def сторінка(ціна, назва="Куртка Basic", **наявність):
+            товар = {"@context": "https://schema.org", "@type": "Product", "name": назва, "image": "https://x.com.ua/1.jpg",
+                     "offers": {"@type": "Offer", "price": ціна, "priceCurrency": "UAH", "availability": "https://schema.org/InStock", **наявність}}
             return '<html><body><h1>%s</h1><script type="application/ld+json">%s</script></body></html>' % (назва, json.dumps(товар))
         def речі(домен, слаги):
             for слаг in слаги:
@@ -1581,13 +1581,13 @@ class ПередКомітом(unittest.TestCase):
         мережа = {x + "a/": (200, сторінка("400"), x + "a/"), x + "b/": (404, "", x + "b/"), x + "c/": (403, "", x + "c/"),
                   x + "d/": (200, сторінка("1", "Інша річ"), x + "insha/"), x + "e/": (200, сторінка("500"), x + "e/"),
                   x + "f/": (200, "<title>Just a moment...</title>", x + "f/"), x + "g/": (200, сторінка("500"), x + "g/"),
-                  x + "h/": (200, сторінка("500"), x + "h/"), y + "a/": (404, "", y + "a/"), y + "b/": (404, "", y + "b/")}
+                  x + "h/": (200, сторінка("300", availability=""), x + "h/"), y + "a/": (404, "", y + "a/"), y + "b/": (404, "", y + "b/")}
         with tempfile.TemporaryDirectory() as тека:
             файл = str(Path(тека) / "чоловічі.jsonl.gz")
             складальник.писати_записи({"схема": "v1", **ШАПКА}, [*речі("x.com.ua", "abcdefgh"), *речі("y.com.ua", "ab")], файл)
             записи, лічба = чоловічі_записи.перечитати(60, файл, мережа.__getitem__, 0)
             self.assertEqual([(р["ціна"], р["доступність"]) for р in записи],
-                             [("400", "true"), ("500", "false")] + [("500", "true")] * 8)
+                             [("400", "true"), ("500", "false")] + [("500", "true")] * 5 + [("300", "true")] + [("500", "true")] * 2)
             self.assertEqual({ч: n for ч, n in лічба.items() if ч.startswith("не прочитано")}, {
                 "не прочитано: не відкрилась": 2, "не прочитано: про річ нічого не каже": 1, "не прочитано: зникло понад чверть": 2})
             байти = Path(файл).read_bytes()
