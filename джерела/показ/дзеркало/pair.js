@@ -401,7 +401,7 @@ window.createMirrorPair = function(R) {
     const here=page();
     document.documentElement.dataset.pairPage=екранЖінки();
     choices.hidden=!inCase||here!=='occasion';host.hidden=!inCase;
-    node('pair-chat-welcome').hidden=!inCase||here!=='mirror'||ЧАТ_П.length>0;
+    node('pair-chat-welcome').hidden=ЧАТ_П.length>0;
     if(inCase){
       const title=here==='understood'?'Моя нагода':here==='occasion'?'Куди збираємось?':'';
       node('mirror-heading').hidden=!title;

@@ -909,6 +909,21 @@ async function звіритиЧатМіжЕкранами(){
       тест("після «Нової розмови» на головному екрані видно вітання «Привіт, я Люстерко», як на першому вході",
            !d.getElementById("pair-chat-welcome").hidden && /Привіт, я Люстерко/.test(d.getElementById("pair-chat-welcome").textContent)
            && w.eval("ЧАТ_П.length") === 0, d.getElementById("pair-chat-welcome").hidden);
+      /* на комп'ютері розмова стоїть збоку кожного екрана: порожня вона вітає всюди, з першою реплікою вітання йде */
+      w.eval("режим('бібліотека')");
+      await чекатиНа(() => d.documentElement.dataset.pairPage === "бібліотека", "«Мої образи» не відкрились");
+      const вітає = !d.getElementById("pair-chat-welcome").hidden;
+      w.eval("ЧАТ_П.push({хто: 'людина', текст: 'Старе.'}); показатиРозмову()");
+      await чекатиНа(() => d.getElementById("pair-chat-welcome").hidden, "вітання лишилось при розмові на «Моїх образах»");
+      тест("порожня розмова вітає і збоку іншого екрана", вітає);
+      w.eval("ЧАТ_П.length = 0; показатиРозмову()");
+      /* вікно ноутбука нижче за вітання з кольорами й кнопкою: порожня розмова стоїть на початку, не на кінці */
+      const лист = d.getElementById("mirror-letter");
+      for (const [ім, значення] of [["clientHeight", 100], ["scrollHeight", 193], ["scrollTop", 93]])
+        Object.defineProperty(лист, ім, {configurable: true, writable: true, value: значення});
+      w.eval("режим('сценарій'); показатиРозмову()"); await пауза(100);
+      тест("нова розмова у низькому вікні показує початок вітання", лист.scrollTop === 0, лист.scrollTop);
+      for (const ім of ["clientHeight", "scrollHeight", "scrollTop"]) delete лист[ім];
     }
     await сказати("почнімо спочатку", {app_action:{intent:"requested",quote:"почнімо спочатку",tool:{name:"new_scenario",args:{}}}});
     const згодаНаНову = d.querySelector("#чат-стрічка button[data-new-chat]");
@@ -7509,6 +7524,7 @@ async function звіритиЛюдинуПісляОбразуП(){
       const с={і,кінець:0,просив:()=>просив};підставитиКадр(і,{фото:'https://example.com/c.jpg'},()=>с.кінець++);return с;})()`);
     одне.і.dispatchEvent(new w.Event('error'));
     тест('одне фото, крамниця відмовила — одразу не просимо й «недоступне» не пишемо',одне.просив()===1&&!одне.кінець,одне.просив());
+    тест('…і значка зламаного знімка до другої спроби не видно',одне.і.style.visibility==='hidden');
     await чекатиНа(()=>одне.просив()===2,'фото вдруге не попросили');
     одне.і.dispatchEvent(new w.Event('error'));
     тест('…вдруге просимо після перерви, і лише тоді фото нема',одне.кінець===1&&одне.просив()===2,[одне.кінець,одне.просив()]);
