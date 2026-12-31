@@ -1,0 +1,61 @@
+/* #7811 має шлях від знайомства до заміни. Той самий набір входів для запису й точного повтору. */
+const fs = require('node:fs');
+const path = require('node:path');
+const {spawnSync} = require('node:child_process');
+const {середовищеСцени, запуститиСтенд} = require('../приймання_записів.js');
+
+function json(файл){ return JSON.parse(fs.readFileSync(файл, 'utf8')); }
+
+function вхід(тека, особа){
+  const день = json(path.join(тека, особа.ід, 'день.json'));
+  const змінні = {
+    ZHINKA: path.join(тека, особа.ід, день.знайомство), CHAT_TEXT: день.розмова[0],
+    ROZMOVA_HODY: JSON.stringify(день.розмова.slice(1)), ZAMINA_RUK: '1', OTSINKA: '0'
+  };
+  if (особа.портрет) змінні.PORTRET = path.join(__dirname, особа.портрет);
+  if (особа.повний_зріст) змінні.FOTO_ZRIST_PROFIL = path.join(__dirname, особа.повний_зріст);
+  return змінні;
+}
+
+function прогін(режим, тека, збірка, кеш, вихід, записи){
+  if (!['запис', 'повтор'].includes(режим) || !вихід || (режим === 'повтор' && !записи))
+    throw Error('прогін.js запис|повтор <підготовлені дні> <сайт> <Pyodide> <нова тека результату> [тека запису]');
+  const план = json(path.join(тека, 'план.json'));
+  if (fs.existsSync(вихід)) throw Error('Тека результату вже існує');
+  if (!fs.existsSync(path.join(збірка, 'index.html')) || !fs.statSync(кеш).isDirectory())
+    throw Error('Перевір збірку і теку Pyodide');
+  let збоїв = 0;
+  for (const особа of план){
+    const шлях = path.join(вихід, особа.ід), змінні = вхід(тека, особа);
+    const обмін = записи && path.join(записи, особа.ід, 'VIDPOVIDI', 'обмін');
+    if (режим === 'повтор' && !fs.existsSync(обмін)){
+      console.error(особа.ід, 'немає точного обміну', обмін);
+      збоїв++;
+      continue;
+    }
+    fs.mkdirSync(шлях, {recursive: true});
+    const env = середовищеСцени({змінні, обмін}, шлях);
+    let результат;
+    if (режим === 'повтор'){
+      env.REPLAY_DATE = json(path.join(записи, особа.ід, 'початок.json')).дата;
+      результат = запуститиСтенд(збірка, кеш, особа.сід, env, шлях);
+    } else {
+      delete env.REPLAY_RECORDINGS;
+      Object.assign(env, {ZHYVA: 'sonnet', ZHYVA_EFFORT: 'low', VIDPOVIDI: path.join(шлях, 'VIDPOVIDI')});
+      fs.writeFileSync(path.join(шлях, 'початок.json'), JSON.stringify({дата: new Date().toISOString()}));
+      const лог = fs.openSync(path.join(шлях, 'лог.txt'), 'wx');
+      try {
+        результат = spawnSync(process.execPath, ['аудит/проби/рв6_стенд.js', 'http://127.0.0.1:8765',
+          збірка, кеш, String(особа.сід)], {cwd: path.resolve(__dirname, '../../..'), env,
+          stdio: ['ignore', лог, лог], timeout: 3600000});
+      } finally { fs.closeSync(лог); }
+    }
+    if (результат.status !== 0) збоїв++;
+    console.log(особа.ід, 'стенд до заміни', результат.error?.message || результат.status);
+  }
+  return збоїв ? 1 : 0;
+}
+
+if (require.main === module)
+  process.exitCode = прогін(process.argv[2], ...process.argv.slice(3).map(п => path.resolve(п)));
+module.exports = {вхід};
