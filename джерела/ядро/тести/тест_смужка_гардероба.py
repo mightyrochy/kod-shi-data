@@ -123,3 +123,32 @@ class Смужка(unittest.TestCase):
             риси, план = знання.портрет_і_палітра(вхід, ТЕАТР)
             пул, _ = _пул([своя], день=ситуація.з_профілем(ТЕАТР, план, риси))
             self.assertEqual(_її(пул), {"own-1"})
+
+    def test_нейтралі_в_кожному_наборі(self):
+        шафа = [dict(річ("shirt", "top", "white"), id="own-1"),
+                dict(річ("coat", "outerwear", "black"), id="own-2"),
+                dict(річ("shirt", "top", "vivid_yellow"), id="own-3")]
+        for стать in ("woman", "man"):
+            for набір in смужка(стать, []):
+                день = з_вибором(стать, набір["вибір"])
+                пул, _ = _пул(шафа, день=день)
+                self.assertEqual(_її(пул), {"own-1", "own-2"})
+                self.assertIsNone(пул.гардероб_поза_палітрою)
+                чужа, _ = _пул(шафа[-1:], день=день)
+                self.assertTrue(чужа.гардероб_поза_палітрою)
+
+    def test_після_сорочки_добирає_решту(self):
+        п = dict(профіль(dict(skin_depth="light", hair_depth="very_light", eye_family="olive")), sex="man")
+        ряд = гп.для_неї(п, ТЕАТР, для_чату=True, своє=[("верх", ("deep_red",))])["готові"]
+        self.assertEqual(ряд[0]["вибір"]["акцент"], "deep_red")
+        self.assertGreaterEqual(len(ряд), 4)
+
+    def test_схожа_на_першу_замінюється_іншою_з_очима(self):
+        from ядро import її_барви
+
+        п = профіль(dict(ТЕМНА, skin_depth="mid_deep", hair_depth="light", eye_family="green"))
+        портрет = її_барви.прочитати(п, ТЕАТР)
+        вона = гп._Вона(портрет.риси, портрет.самозвіт)
+        ряд = гп.для_неї(п, ТЕАТР, для_чату=True, своє=[("верх", ("light_blue",))])["готові"]
+        self.assertEqual(ряд[0]["вибір"]["акцент"], "light_blue")
+        self.assertTrue(any(вона.як_очі(г["вибір"][р]) for г in ряд for р in ("база", "акцент") if г["вибір"].get(р)))
