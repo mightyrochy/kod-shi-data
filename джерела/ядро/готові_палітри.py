@@ -760,10 +760,9 @@ class _Складання:
     def _сіра_очей(self):
         """K-ECHO-01: сірі очі повторює сіра нейтраль, а не акцент."""
         в = self.вона
-        сірі = [к for к in _СІРІ if к in self.блоки and к != self.помада] if в.очі_сірі and в.очі_L is not None else []
-        if сірі:
-            yield (min(сірі, key=lambda к: abs(_L(к) - в.очі_L)),
-                   _Чому("palette_base_echoes_eyes", "основа", "очі", в.очі_джерело))
+        сіра = кс.сіра_очей(в.очі_L, set(self.блоки) - {self.помада}) if в.очі_сірі and в.очі_L is not None else None
+        if сіра:
+            yield сіра, _Чому("palette_base_echoes_eyes", "основа", "очі", в.очі_джерело)
 
     # акценти
     def _за_очима(self, підстави, L, гама):

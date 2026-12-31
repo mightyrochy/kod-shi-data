@@ -415,8 +415,8 @@ def _очі(ч, обране, пер):
     назва, сім_ї = її_риси(пер["особа"]).get("eyes") or (None, frozenset())
     коди = [к for к in (обране.get("id"), обране.get("accent")) if к]
     сім_я = None if обране.get("accent") else обране.get("accent_family")
-    так = bool(сім_ї) and (any(кс.повторює_рису(к, назва, сім_ї) for к in коди)
-                           or сім_я is not None and (сім_я == назва if назва else сім_я in сім_ї))
+    так = any(кс.повторює_рису(к, назва, сім_ї) for к in коди) or сім_я is not None and (
+        сім_я == назва if назва else сім_я in сім_ї)
     return так, "%s_colours=%s · eyes=%s" % (ч, ",".join([*коди, *([сім_я] if сім_я else [])]) or "none",
                                             назва or ",".join(sorted(сім_ї)) or "none")
 

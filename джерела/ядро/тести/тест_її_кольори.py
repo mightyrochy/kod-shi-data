@@ -91,7 +91,7 @@ class ПерелікЇїКольорів(unittest.TestCase):
         for (хто, очі, слово), (вона, перелік) in self.усіх_очей.items():
             with self.subTest(хто, очі=очі, слово=слово):
                 показані = {к["ключ"] for к in перелік["нейтралі"]} if очі == "grey" else барвні(перелік)
-                свої = {к for к in показані if (к in її_к._СІРІ_ОЧЕЙ if очі == "grey" else вона.вона.як_очі(к))}
+                свої = {к for к in показані if (к in кс.СІРІ_ОЧЕЙ if очі == "grey" else вона.вона.як_очі(к))}
                 self.assertTrue(свої)
                 self.assertLessEqual(свої, set(перелік["усі"]))
                 self.assertLessEqual(len(перелік["нейтралі"]), 8)

@@ -208,6 +208,13 @@ class ВидимоРізні(unittest.TestCase):
             self.assertIn(("основа", "palette_base_echoes_eyes", "очі"), підстави)
             self.assertNotIn("palette_accent_echoes_eyes", {код for _, код, _ in підстави})
 
+    def test_темно_сірі_очі_повторює_сіра_а_не_чорна(self):
+        """K-ECHO-01: чорна основа найтемнішим сірим очам ближча за світлотою, та їхнього кольору не повторює."""
+        for волосся in ("light", "deep", "very_deep"):
+            готові = self.готові({**self.КАРООКА, "eye_family": "grey", "eye_depth": "deep", "hair_depth": волосся})
+            від_очей = [кольори(г)["основа"] for г in готові if any(ч["код"] == "palette_base_echoes_eyes" for ч in г["чому"])]
+            self.assertEqual(set(від_очей), {"dark_gray"}, волосся)
+
     def test_K_PAL_09_палітра_й_позначка_речі_судять_одним_вироком(self):
         """Барва палітри не буває тією, що її позначка на речі назве чужою; виняток — акцент, про який це сказано."""
         from ядро.її_барви import вирок_точки, вікна, прочитати as портрет_профілю
