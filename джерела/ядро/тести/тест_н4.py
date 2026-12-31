@@ -369,9 +369,8 @@ class Н4(unittest.TestCase):
                 self.assertTrue(any(п.startswith("need is what the app does after your reply: none — you answered "
                                                  "yourself, she only talked, or she only asks for an app action from "
                                                  "tools (the action answers her);") for п in правила))
-                self.assertTrue(any(п.startswith("When her latest message only asks for an app action, reply only "
-                                                 "says what the app does, as its button would, with no question and "
-                                                 "no invitation.") for п in правила))
+                self.assertTrue(any(п.startswith("When her latest message only asks for an app action, reply is a "
+                                                 "short remark that goes with it, no question.") for п in правила))
                 try:
                     г.send({"текст": хід["відповідь"]})
                 except StopIteration as кінець:
