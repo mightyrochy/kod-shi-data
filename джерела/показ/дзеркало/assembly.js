@@ -3,9 +3,13 @@
 // Одна послідовність для збору й запису. Відлік і анімації не перемикають етапів.
 window.MirrorAssembly = (() => {
   const reasons = new Map([
+    ['not_in_her_size','Не твій розмір'], ['size_now_out','Твій розмір розкупили'],
+    ['not_protected_from_wet','Промокне'], ['warmth_off_temperature','Не для цієї температури'],
+    ['smooth_sole_on_ice','Слизька підошва'], ['mesh_pair_in_frost','Сітка на морозі'],
+    ['low_warm_pair_in_frost','Закоротке для морозу'], ['pile_on_wet_road','Ворс на мокрій дорозі'],
     ['її_розмір','Розмір'], ['її_відмова','Твої обмеження'],
-    ['K-OCC-01','Нагода'], ['K-OCC-01-M','Нагода'], ['K-WEA-01','Утеплення'],
-    ['K-WEA-04','Температура'], ['K-WEA-04-M','Температура'], ['K-WEA-05','Погода'],
+    ['K-OCC-01','Нагода'], ['K-WEA-01','Утеплення'],
+    ['K-WEA-04','Температура'], ['K-WEA-05','Погода'],
     ['K-WEA-06','Погода'], ['K-WEA-08','Погода'], ['K-OUT-20','Погода']
   ]);
   const element = (tag, cls, text) => {
@@ -48,16 +52,21 @@ window.MirrorAssembly = (() => {
     if (event.крок === 'відсів') {
       const number = n => n.toLocaleString('uk-UA');
       const counts = element('div','assembly-counts');
-      for (const [label,n] of [['У каталозі',event.каталог],['До розгляду',event.залишено]]) {
+      for (const [label,n] of [['У каталозі',event.каталог],['Підходить сьогодні',event.залишено],['Дивиться стилістка',event.розглядає]]) {
+        if (!Number.isFinite(n)) continue;
         const cell = element('div','',label);
         cell.append(element('strong','',number(n)));
         counts.append(cell);
       }
       stage.append(counts);
       const samples = element('div','assembly-rejected');
+      const captions = new Set();
       for (const item of event.приклади) {
+        const label = reasons.get(item.причина) || reasons.get(item.межа);
+        if (!label || captions.has(label)) continue;
+        captions.add(label);
         const tile = element('figure','');
-        tile.append(picture(item.фото,item.назва),element('figcaption','',reasons.get(item.межа)));
+        tile.append(picture(item.фото,item.назва),element('figcaption','',label));
         samples.append(tile);
       }
       if (samples.childElementCount) stage.append(element('h3','','Відсіяно'),samples);

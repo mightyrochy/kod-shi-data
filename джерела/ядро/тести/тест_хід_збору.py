@@ -2,7 +2,8 @@
 import json
 from unittest import TestCase
 
-from ядро import протокол
+from ядро import протокол, руки
+from ядро.тести.тест_н2 import _запис
 from ядро.тести import обвязка
 from ядро.тести.тест_н3 import _складач, _турнірний_каталог
 
@@ -15,6 +16,11 @@ class ХідЗбору(TestCase):
         def прогін(показ):
             в = json.loads(протокол.виклик({"дія": "почати", "показ": показ, "вхід": вхід}))
             кінець, журнал = обвязка.довезти(протокол, в, _складач)
+            if показ:
+                збір = next(з for з in журнал["запити"] if з["вид"] == "складання" and з["рука"] == 1)
+                рядки = json.loads(збір["модель"]["messages"][0]["content"])["pool"]["rows"]
+                подія = next(п for х in журнал["відповіді"] for п in х.get("хід_збору", []) if "розглядає" in п)
+                self.assertEqual(подія["розглядає"], len(рядки))
             return (кінець["картки"], [з["модель"] for з in журнал["запити"]],
                     [п for х in журнал["відповіді"] for п in х.get("хід_збору", [])])
 
@@ -25,3 +31,17 @@ class ХідЗбору(TestCase):
         self.assertEqual(події[0]["каталог"], len(каталог))
         self.assertEqual(len(події[1]["образи"]), 1)
         self.assertTrue(події[2]["образ"]["речі"])
+
+    def test_приклади_за_жеребом(self):
+        рядки = {str(і): _запис(str(і), "верх" if і < 10 else "низ", фото=[f"https://example.org/{і}"])
+                 for і in range(20)}
+        відкинуто = [{"ід": ід, "межа": "її_розмір", "причина": "not_in_her_size" if int(ід) < 10 else "size_now_out"}
+                     for ід in рядки]
+        відкинуто.extend({"ід": "1", "межа": м, "причина": м} for м in ("K-WEA-04-M", "K-OCC-01-M"))
+
+        def показ(сід):
+            return руки._приклади_відсіву(рядки, відкинуто, сід)
+
+        self.assertEqual(показ(7), показ(7))
+        self.assertNotEqual(показ(7), показ(19))
+        self.assertEqual([р["причина"] for р in показ(7)], ["not_in_her_size", "size_now_out"])

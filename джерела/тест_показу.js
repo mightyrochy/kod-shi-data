@@ -3487,7 +3487,7 @@ async function звіритиМалюнокЗбору(){
         if (дані.дія !== 'відповідь') return null;
         const [рука, вид] = дані.ключ.split('-');
         if (ДАЛІ[вид]) return {сесія: 's', запити: [запит(+рука, ДАЛІ[вид])], картки: [],
-          хід_збору: +рука === 1 ? [{крок:'відсів', каталог:132, залишено:7, приклади:[]}] : []};
+          хід_збору: +рука === 1 ? [{крок:'відсів', каталог:132, залишено:7, розглядає:3, приклади:[]}] : []};
         return {сесія: 's', запити: [], картки: [картка(+рука)], відмови: [], ...(++готові === 4 ? {кінець: true, звіт: []} : {})};
       };`);
     const малюнок = () => d.querySelector("#mirror-making [data-reveal-art] svg");
@@ -3507,7 +3507,7 @@ async function звіритиМалюнокЗбору(){
       стадії.push(стадія());
       await чекатиНа(() => d.querySelector('#mirror-making .assembly-counts'), збір + ': не показано відсів');
       const екран = d.querySelector('#mirror-making .assembly');
-      тест(збір + " збір: показано числа з ядра", екран?.querySelector('.assembly-counts strong')?.textContent === '132');
+      тест(збір + " збір: показано числа з ядра", [...екран.querySelectorAll('.assembly-counts strong')].map(е => е.textContent).join() === '132,7,3');
       екран.querySelector('button').click();
       тест(збір + " збір: згортання не зупинило збору", екран.querySelector('.assembly-body').hidden);
       await відповісти(2);
