@@ -193,6 +193,10 @@ class НазваБарви(unittest.TestCase):
         self.assertIsNotNone(міряна.lab)
         self.assertIs(кольори_схеми.барва_несе("dark_olive_green", міряна), True)
 
+    def test_відтінку_без_назви_в_словнику_назва_не_заперечує(self):
+        барва, = б.барви_запису(річ("c base, main, grey, grey, light, muted, cool: колір\nplace top | kind t-shirt"))
+        self.assertIs(кольори_схеми.барва_несе("light_bluish_gray", барва), True)
+
     def test_лічба_розрізняє_назви_за_тих_самих_решти_слів(self):
         речі = [Річ(н, "верх", запис=прочитати(self.запис(н), 3)) for н in ("khaki", "mint")]
         for порядок in (речі, reversed(речі)):
