@@ -103,10 +103,10 @@ def _частковий(стать):
 # тричі, він ріс би запит розмови на кожне нове поле запису. Посилання розгортає лише читач (`читач._розгорнути`).
 ЗАПИС_РЕЧІ = "item_record"
 ЗАПИС_ПОСИЛАННЯ = _ЗАПИС = {"$ref": "#/$defs/" + ЗАПИС_РЕЧІ}
-_ЗАПИС_ТЕКСТОМ = "Optional keys. Each value is a nonempty array of listed words."
+_ЗАПИС_ТЕКСТОМ = "Each key is optional. The value of a key is an array of one or more of the words listed for it."
 _ЛИШЕ_НАЗВАНЕ = "Every object has only the keys listed in its properties."
-_ФАКТ_ТЕКСТОМ = ("All keys required. Each is null or an object with value (as listed), words (her_words), "
-                 "optional derived (boolean) and optional keys listed in with.")
+_ФАКТ_ТЕКСТОМ = ("Give every key. Each is null or an object: value (one that the key allows, described below), words (her_words) "
+                 "and, optional, derived (boolean); with lists what else the object of that key may have.")
 
 
 def _порожнє(вузол):
@@ -209,7 +209,6 @@ _РІЧ = ДАНІ["річ"]
 # Її записи про себе у профілі: змінити їх чи показати (`слова_профілю`).
 НОТАТКИ = ЗМІНИТИ_НОТАТКИ, ПОКАЗАТИ_НОТАТКИ = "change", "show"
 _ПОЛЯ = {
-    "reply": _рядок(maxLength=1200, description="Your Ukrainian message to her"),
     "need": _перелік(ПОТРЕБИ),
     "question": {"type": "string"},
     "facts": _обʼєкт(_ФАКТИ, *_ФАКТИ),
@@ -231,14 +230,13 @@ _ПОЛЯ = {
                                                                "looks_on_screen, her_things or an item already recorded"),
                                     "words": _СЛОВА}, "words")),
     "advised": {**_список(_ЗАПИС),
-                "description": ("Whenever reply firmly advises something for the looks: the item as you mean it, and for a thing she "
+                "description": ("Whenever said_to_her firmly advises something for the looks: the item as you mean it, and for a thing she "
                                 "named, its place too")},
     "profile_notes": {**_перелік(НОТАТКИ), "description": (
         "Only when her latest message asks the app to remember something about herself for good, or to change or forget it "
         "(«запамʼятай, що я не ношу…», «більше ніколи не пропонуй…») — change; when she asks what is remembered about her "
         "— show. Not for one day («запамʼятай, що завтра дощ»), nor when «забудь» only drops the subject. The app writes "
-        "it itself and shows it in a card under reply: put it in no refusals and no wishes, do not say in reply that it "
-        "is saved, answer the rest of her message as usual")},
+        "it itself and shows it in a card: put it in no refusals and no wishes")},
     "story_ended": _список({"type": "integer", "minimum": 1}),
     "story": _список(_обʼєкт({"text": _рядок(maxLength=400, description="One short English sentence"),
                                "about": _перелік((*ПОЛЯ_ОПИСУ, *ПОЗА_ПОЛЯМИ)), "words": _СЛОВА}, "text", "about", "words")),
@@ -303,20 +301,19 @@ def схема(інструменти=None, стать=ЖІНКА):
             "words": {**_НОМЕРИ, "description": "Numbers of her words asking for this action, from her latest message"},
             "tool": {"oneOf": варіанти},
         }, "intent", "words", "tool"))
-    # Перші три поля кажуть, чи репліку вже можна показати, поки модель пише решту (`ситуація.готова_репліка`); порада —
-    # одразу за ними, доки репліка перед очима
-    поля = {"reply": поля.pop("reply"), "need": поля.pop("need"), "app_action": {"oneOf": наміри},
-            "advised": поля.pop("advised"), **поля}
-    поля["hint"] = _рядок(maxLength=72, description="Last: short Ukrainian reply as user, match gender. Prefix name, size, health, money examples with ~. No invented facts.")
+    поля = {"need": поля.pop("need"), "app_action": {"oneOf": наміри}, **поля}
     if інструменти and інструменти.get(ЛИШЕ_ПОШУК):
-        return {**_обʼєкт({к: поля[к] for к in ("reply", "app_action", "hint")}, "reply", "app_action"), "$defs": _спільне(стать)}
-    return {**_обʼєкт(поля, "reply", "facts", "app_action"), "$defs": _спільне(стать)}
+        return {**_обʼєкт({"app_action": поля["app_action"]}, "app_action"), "$defs": _спільне(стать)}
+    поля["hint"] = _рядок(maxLength=72, description=(
+        "Optional short Ukrainian answer she or he could type in response to said_to_her. Match gender. "
+        "No invented personal facts. Prefix examples of names, sizes, health or money with ~. Omit for tool results."))
+    return {**_обʼєкт(поля, "facts", "app_action"), "$defs": _спільне(стать)}
 
 
 # Записи відповіді розмови для читача: кожен факт — свій запис, решта полів — цілим (перелік етапів, меж, речей — увесь
 # чинний перелік цього ходу; факт, узятий назад без нового значення, — `facts_ended`; опис дня — лише зміна: нові
 # речення `story` і номери записаних, що більше не чинні, `story_ended`).
-ЗАПИСИ = {"reply": ЦІЛЕ, "need": ЦІЛЕ, "question": ЦІЛЕ, "facts": ПОЛЯ, "facts_ended": ЦІЛЕ, "stages": ЦІЛЕ,
+ЗАПИСИ = {"need": ЦІЛЕ, "question": ЦІЛЕ, "facts": ПОЛЯ, "facts_ended": ЦІЛЕ, "stages": ЦІЛЕ,
           "refusals": ЦІЛЕ, "wishes": ЦІЛЕ, "named_items": ЦІЛЕ, "story_ended": ЦІЛЕ, "story": ЦІЛЕ,
           "app_action": ЦІЛЕ, "advised": ЦІЛЕ, "profile_notes": ЦІЛЕ, "hint": ЦІЛЕ}
 

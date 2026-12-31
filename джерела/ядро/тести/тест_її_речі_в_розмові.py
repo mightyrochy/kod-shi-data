@@ -5,7 +5,7 @@ import unittest
 import conversation_tools
 from запис_покупки import прийняти
 
-from ядро import знання, ситуація
+from ядро import запит, знання, ситуація
 from ядро.поняття import НЕВІДОМО
 from ядро.тести.записи_проб import збережений  # noqa: E402
 from ядро.тести.записи_проб import звичайна
@@ -61,16 +61,13 @@ class ЇїРечіВРозмові(unittest.TestCase):
     def test_назва_її_речі_в_реченні_стоїть_у_його_відмінку(self):
         """«Одягни Біла сорочка»: назву, яку дав застосунок, модель кличе відмінком, слово ставить код; шести форм на
         кожну річ перелік не несе — вікно місцевої моделі їх не вміщає. Назва від неї лишається, як вона її пише."""
-        відповідь = json.loads(_виклик("judge_item", {}))
-        відповідь.update(need="none", app_action={"intent": "not_requested"},
-                         reply="Вдягни {f2:accusative}, а до неї — {f1:к}.")
-        модель = Модель(json.dumps(відповідь, ensure_ascii=False))
         мої = {**ШТАНИ, "name": "Мої щасливі"}
-        _, збій, частини = _хід(_вхід("Що мені вдягти"), модель, {"гардероб": _шафа(мої, {**СОРОЧКА, "name": "Темно-синя сорочка"})})
-        self.assertIsNone(збій)
-        self.assertEqual(частини["reply"], "Вдягни темно-синю сорочку, а до неї — Мої щасливі.")
-        self.assertEqual([(р.get("cases"), "forms" in р) for р in модель.тіла[0]["her_things"]],
-                         [(None, False), (True, False)])
+        інструменти = conversation_tools.для_ядра({"гардероб": _шафа(мої, {**СОРОЧКА, "name": "Темно-синя сорочка"})})
+        хід = ситуація.хід({**_вхід("Що мені вдягти"), "інструменти": інструменти})
+        речі = json.loads(next(хід).модель["messages"][0]["content"])["her_things"]
+        self.assertEqual([(р.get("cases"), "forms" in р) for р in речі], [(None, False), (True, False)])
+        запис_дня = хід.send({"текст": "Вдягни {f2:accusative}, а до неї — {f1:к}."})
+        self.assertEqual(запис_дня.сказано, "Вдягни темно-синю сорочку, а до неї — Мої щасливі.")
 
     def test_річ_каталогу_яку_вона_має_теж_її(self):
         from ядро.тести.тест_н2 import _запис as каталожна
@@ -201,9 +198,13 @@ class ЇїРечіВРозмові(unittest.TestCase):
                                  "«Ще речі»" if поле else "«Відкрити знайдені речі»")
                 # дня хід пошуку не записує, тож читає лише пошук: ні договору дня, ні інших інструментів
                 перше = модель.тіла[0]
-                self.assertEqual(set(перше["task"]["answer_schema"]["properties"]) == {"reply", "app_action"}, поле)
+                self.assertEqual(set(перше["task"]["answer_schema"]["properties"]) == {"app_action"}, поле)
                 self.assertEqual([р for р in перше["tools"] if not р.startswith("- find_item:")] == [], поле)
-                self.assertEqual("still_unknown" not in перше, поле)
+                голос = json.loads(запит.запит_голосу(
+                    ситуація.порожня("2026-12-22"), _вхід("спідниця")["репліки"],
+                    інструменти=conversation_tools.для_ядра({"поле_пошуку": поле})).модель["messages"][0]["content"])
+                self.assertEqual("still_unknown" not in голос, поле)
+                self.assertEqual("typed_into" in голос["conversation"][-1], поле)
 
     def test_репліку_без_відповіді_хід_пошуку_читає_цілою(self):
         """Непрочитане про день не губиться, коли далі вона шукає річ: такий хід записує день, як звичайний."""

@@ -51,7 +51,7 @@ def запис(номер, рядки=ЗАПИС_СУКНІ, **заміни):
 
 
 def _виклик(інструмент, args, need="item", слова=(1,)):
-    return json.dumps({"reply": "Дивлюсь.", "need": need, "question": "Чи пасує мені сукня?",
+    return json.dumps({"need": need, "question": "Чи пасує мені сукня?",
                        "facts": {к: None for к in ФАКТИ},
                        "app_action": {"intent": "requested", "words": list(слова),
                                       "tool": {"name": інструмент, "args": args}}}, ensure_ascii=False)
@@ -79,7 +79,7 @@ class Модель:
 def _хід(вхід, модель, екран=None):
     import conversation_tools
 
-    г = ситуація.хід({**вхід, "інструменти": conversation_tools.для_ядра(екран or {})})
+    г = ситуація.хід({"сказано": "Дивлюсь.", **вхід, "інструменти": conversation_tools.для_ядра(екран or {})})
     з = next(г)
     try:
         while True:

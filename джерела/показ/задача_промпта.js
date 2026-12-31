@@ -38,6 +38,7 @@ function задачаПромптаП(об){
   if (зс) return зс[1];
   const зд = ЗАДАЧІ_ЗА_ДАНИМИ_П.find(([к]) => к in об);
   if (зд) return зд[1];
+  if (!договір && Array.isArray(об.conversation) && Array.isArray(об.task.rules)) return 'СЛОВО_ЇЙ'; // текст їй у розмові
   const зр = ЗАДАЧІ_ЗА_РОЛЛЮ_П.find(([р]) => р.test(String(об.task.role || '')));
   return зр ? зр[1] : null;
 }
