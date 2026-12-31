@@ -573,6 +573,21 @@ class Осі(TestCase):
         літнє = self._погода(легше, "frost", сезон=("summer",))[0]
         self.assertEqual(літнє, (ТАК, "outerwear_sold_for_warmer_season"))
 
+    def test_осінню_пару_на_зиму_робить_лише_хутро(self):
+        """31.12 (#7808, п. 2): −19, шість годин стояти — черевики «Весна, Осінь» на флісі, бо «добре гріють» із фото."""
+        черевики = "place shoes | kind flat ankle boots | shoe top ends at ankle | toes closed | warms well"
+        підкладка = "\nmaterial {}; where inside"
+        чужа, мовчить = ((ТАК, "pair_sold_for_warmer_season"), "season_off_temperature"), ((ТАК, None), None)
+        for запис, наповнювач, чекаємо in (
+                (черевики, "fleece", чужа), (черевики, "flannel", чужа), (черевики, None, чужа), (черевики, "fur", мовчить),
+                (черевики + підкладка.format("fleece"), None, чужа), (черевики + підкладка.format("fur"), None, мовчить),
+                (черевики + підкладка.format("fur"), "flannel", чужа)):
+            for смуга in ("frost", "deep_frost"):
+                with self.subTest(запис=запис, наповнювач=наповнювач, смуга=смуга):
+                    for хто in (ЧОЛОВІК, ЖІНКА):
+                        self.assertEqual(self._погода(запис, смуга, хто, сезон=("spring_autumn",), наповнювач=наповнювач), чекаємо)
+        self.assertEqual(self._погода(черевики, "frost", сезон=("winter",), наповнювач="fleece"), мовчить)
+
     def test_пару_із_сітки_в_мороз_хутро_не_гріє(self):
         """28.12 (#7552): «мінус двадцять, на льоду сиджу годин чотири» — і кросівки, чий верх «Текстиль - Сітка»."""
         кросівки = "place shoes | kind sneakers | shoe top ends at {} | toes closed | warms well"
