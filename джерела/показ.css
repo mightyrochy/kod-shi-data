@@ -1934,6 +1934,8 @@ html[data-pair-page=mirror] .studio.pair-app .pair-drawer { grid-area:2/1; posit
     width:min(100% - 2 * var(--pair-pad),740px); margin-inline:auto;
   }
 }
+/* Місце в стрічці веде `room.js`: власне підсування браузера він прийняв би за її прокрутку й не підвів би до відповіді. */
+#mirror-letter { overflow-anchor:none; }
 html[data-pair-page=mirror] #mirror-letter { display:block; flex:1; }
 #pair-chat-welcome p { margin:5px 0 12px; }
 html[data-pair-page=mirror] :is(#pair-handle,.pair-chat-head [data-ux=collapse],.pair-topline) { display:none; }
@@ -2098,7 +2100,7 @@ html[data-full-chat], html[data-full-chat] body { overflow:hidden; overscroll-be
 #pair-chat-back { min-height:50px; }
 #pair-chat-back svg { width:48px; height:48px; padding:11px; border-radius:50%; background:var(--ink); color:var(--bg); }
 #mirror-conversation[data-full] #mirror-letter {
-  display:block; min-height:0; padding-block:12px; overflow-anchor:none; overscroll-behavior:contain;
+  display:block; min-height:0; padding-block:12px; overscroll-behavior:contain;
 }
 #mirror-conversation[data-full] #mirror-input #чат-поле { min-height:48px; }
 #mirror-conversation[data-full] #чат-вкладення { flex-wrap:nowrap; overflow-x:auto; }

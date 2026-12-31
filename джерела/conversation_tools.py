@@ -687,5 +687,7 @@ def для_ядра(d, стать=_ЖІНКА):
             "гардероб": d.get("гардероб") if isinstance(d, dict) else None,
             **({"без_кольорів": True} if без_кольорів else {}),
             # репліку написано в полі пошуку крамниць («Знайти річ»), а не в чаті
-            **({"поле_пошуку": True} if isinstance(d, dict) and d.get("поле_пошуку") is True else {})}
+            **({"поле_пошуку": True} if isinstance(d, dict) and d.get("поле_пошуку") is True else {}),
+            # перший із двох ходів цієї репліки вже прочитав, що записати про неї
+            **({"нотатки_прочитано": True} if isinstance(d, dict) and d.get("нотатки_прочитано") is True else {})}
 
