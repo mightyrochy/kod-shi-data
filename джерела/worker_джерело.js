@@ -16,7 +16,6 @@
    ДЕ ЦЕ ЖИВЕ: Cloudflare Workers (безкоштовний тариф). Ключі — секретами:
        GEMINI_API_KEY    — секрет: ключ з aistudio.google.com (починається на AIza)
        ANTHROPIC_API_KEY — секрет: ключ API Anthropic (текст продукту — Claude, кредити з підписки)
-       CLAUDE_US         — необов'язкова приватна прив'язка Durable Object ClaudeUS (див. МІСТ.md).
        OPENAI_API_KEY    — секрет: ключ API OpenAI (зображення примірки, `gpt-image-…`; кредити з підписки)
        CLAUDE_EFFORT     — звичайна змінна, необов'язкова: `output_config.effort` для
                            `claude-` (low | medium | high | …), `as-is` — без поля. Без змінної: low.
@@ -681,10 +680,7 @@ async function обробити(запит, env) {
     // GET — сторінка-проба. Класти її нікуди не треба: досить відкрити адресу
     // воркера в браузері. Вона ж і перевіряє все, що нижче.
     if (запит.method === "GET") {
-      const шлях = typeof env.CLAUDE_US?.jurisdiction === "function"
-        ? "Є прив’язка ClaudeUS." : "Прив’язки ClaudeUS немає.";
-      const проба = ПРОБА.replace("__СТЕЛЯ_ВХОДУ_СИМВ__", String(СТЕЛЯ_ВХОДУ_СИМВ))
-        .replace("<!--ШЛЯХ_CLAUDE-->", шлях);
+      const проба = ПРОБА.replace("__СТЕЛЯ_ВХОДУ_СИМВ__", String(СТЕЛЯ_ВХОДУ_СИМВ));
       return new Response(проба, {headers:{"content-type":"text/html; charset=utf-8", "cache-control":"no-store"}});
     }
     const п = запит.headers.get("Origin") || "";
@@ -779,33 +775,20 @@ async function обробити(запит, env) {
     const драбина = [тіло.model].concat(
       (пров.ім === "gemini" && !_картинкова ? (env.GEMINI_FALLBACK || "") : "").split(",")
         .map(s => s.trim()).filter(s => s && s !== тіло.model && s.startsWith(пров.префікс)));
-    // Розміщення вибирає власник для всього маршруту Claude. Відмова в доступі не перемикає шлях.
-    const привязка = пров.ім === "anthropic" && env.CLAUDE_US;
-    let збій_звязку;
     const стук = async (модель) => {
       const ctrl = new AbortController();
       const таймер = setTimeout(() => ctrl.abort(), стеля_с * 1000);
       try {
-        const параметри = {
+        const відповідь = await fetch(пров.адреса(модель), {
           method:"POST", headers:пров.шапка(ключ),
           body:JSON.stringify(пров.запит(Object.assign({}, тіло, {model: модель}))),
           signal: ctrl.signal, redirect:пров.ім === "anthropic" ? "manual" : "follow",
-        };
-        const адреса = пров.адреса(модель);
-        const відповідь = привязка
-          ? await привязка.jurisdiction("us").getByName("messages").fetch(адреса, параметри)
-          : await fetch(адреса, параметри);
+        });
         if (відповідь.status >= 300 && відповідь.status < 400) throw new Error("Переспрямування API");
         const тіло_байти = await відповідь.arrayBuffer();
         return new Response(тіло_байти, {status: відповідь.status,
           statusText: відповідь.statusText, headers: відповідь.headers});
       } catch (e) {
-        // Після обриву невідомо, чи провайдер прийняв платний запит. Показ не повторює 422.
-        if (привязка) {
-          збій_звязку = відмова(422, "Немає підтвердження відповіді Anthropic через ClaudeUS. "
-            + (ctrl.signal.aborted ? "Вичерпано час очікування." : "Перевір прив’язку ClaudeUS і стан мережі."), п);
-          return збій_звязку;
-        }
         // стеля часу або мережа — синтетична відповідь, щоб драбина йшла далі
         return new Response("міст: провайдер не відповів за " + стеля_с + " с (" + String(e).slice(0, 80) + ")",
                             {status: 504});
@@ -864,18 +847,13 @@ async function обробити(запит, env) {
       }
     }
 
-    if (збій_звязку) {
-      збій_звязку.headers.set("x-attempts", спроби.join(" "));
-      збій_звязку.headers.set("x-runs-left", лишилось);
-      return збій_звязку;
-    }
     const вих = new Headers();
     for (const [і,з] of Object.entries(заголовки(п))) вих.set(і,з);
     відп.headers.forEach((з,і) => {
       if (/^(anthropic-ratelimit|retry-after)/i.test(і)) вих.set(і,з);
     });
     вих.set("content-type", "application/json");
-    // Лише код вузла відповіді API. Це не cf-ray браузера і не доказ міста виконання Durable Object.
+    // Лише код вузла відповіді API. Це не cf-ray браузера і не доказ міста виконання моста.
     const вузол = /-([A-Z]{3})$/.exec(відп.headers.get("cf-ray") || "");
     if (вузол) вих.set("x-provider-colo", вузол[1]);
     вих.set("x-runs-left", лишилось);
@@ -884,7 +862,7 @@ async function обробити(запит, env) {
     вих.set("x-images-dropped", String(випало_фото));
     вих.set("x-model", модель_ок);
     /* ЯКИМ МАРШРУТОМ ПІШОВ ЗАПИТ — заголовком, щоб A/B між NB2 і 2.1 було видно на відповіді. */
-    вих.set("x-route", привязка ? "messages-us" : пров.ім === "openai" ? "images-edits" : пров.ім !== "gemini" ? "messages"
+    вих.set("x-route", пров.ім === "openai" ? "images-edits" : пров.ім !== "gemini" ? "messages"
                        : (через_interactions(модель_ок) ? "interactions" : "generateContent"));
     вих.set("x-attempts", спроби.join(" "));
     /* ASCII, як і решта значень (кирилиця в заголовку кидає TypeError ще до мережі):

@@ -139,12 +139,15 @@ def _де_дме(річ):
     """Що в шару певно відкрите: "sleeves", "neck", "sleeves_and_neck"; None — нічого або запис не каже."""
     з = запис(річ)
     обсяг = з["sleeve volume"]
+    відворот = any(д["what"].є("turn-up") is True and д["where"].є("cuff") is True for д in з.деталі)
     відкритий = обсяг.є("flared to wrist") is True or (
-        обсяг.є(*_ШИРОКИЙ_РУКАВ) is True and (з["kind"].є(*_МАНЖЕТ_ЗВИЧНИЙ) is False or any(
-            д["what"].є("turn-up", "fur") is True and д["where"].є("cuff") is True for д in з.деталі)))
+        обсяг.є(*_ШИРОКИЙ_РУКАВ) is True and (відворот or з["kind"].є(*_МАНЖЕТ_ЗВИЧНИЙ) is False or any(
+            д["what"].є("fur") is True and д["where"].є("cuff") is True for д in з.деталі)))
+    # хлястик над відворотом тримає підкочений рукав, а не стягує зап'ясток
     рукави = відкритий and not any(
         д["what"].є(*_СТЯГУЄ) is not False and д["where"].є("cuff") is not False
-        or д["what"].є(*_СТЯГУЄ_РУКАВ) is True and д["where"].є("sleeve") is True for д in з.деталі)
+        or д["what"].є(*_СТЯГУЄ_РУКАВ) is True and д["where"].є("sleeve") is True
+        and not (відворот and д["what"].є("tab or half-belt") is True) for д in з.деталі)
     комір = з["collar.type"]
     шия = комір.знаємо and set(комір.слова) <= set(_НЕ_ЗАКРИВАЄ_ШИЇ) and з["collar.height"].є("to chin") is not True
     return "_and_".join(["sleeves"] * рукави + ["neck"] * шия) or None
@@ -184,11 +187,16 @@ def _є_що_вмістити(річ, факти, речі):
     return факти if len(під) > 1 or товста or тісне and светр else None
 
 
+def _закриває_шию(з):
+    """Гольф або стійка, про яку запис не каже певно, що вона низька."""
+    return з["collar.type"].є("turtleneck") or з["collar.type"].є("stand") and з["collar.height"].до("low") is not True
+
+
 def _ще_відкрите(річ, факти, речі):
     """K-OUT-38: що лишається відкритим, коли шию закриває шарф чи високий комір під пальтом, а зап'ястки — рукавички
     чи довгий вузький рукав."""
     місця, під = {р.слот for р in речі}, _під_верхнім(річ, речі)
-    закрито = {"neck": "шарф" in місця or any(з["collar.type"].є(*_ГЛУХИЙ_КОМІР) for з in під),
+    закрито = {"neck": "шарф" in місця or any(_закриває_шию(з) for з in під),
                "sleeves": "рукавички" in місця or any(
                    з["sleeve"].від("wrist") and з["sleeve volume"].є("narrow") for з in під)}
     відкрито = [де for де in ("sleeves", "neck") if де in факти["open"] and not закрито[де]]
