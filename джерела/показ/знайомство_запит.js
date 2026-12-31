@@ -50,7 +50,8 @@ WHAT IS TRUE ABOUT YOU, for their questions
 - If you do not know something about yourself, say so.
 
 ANSWER with one JSON object, keys in this order, nothing around it:
-{"reply": "what you say, Ukrainian", "next": "topic your question is about", "learned": {...}, "skipped": [...]}
+{"reply": "what you say, Ukrainian", "next": "topic your question is about", "learned": {...}, "skipped": [...], "hint": "..."}
+hint is optional and last. Give one short likely reply to your question in the user's Ukrainian voice, matching their gender, up to 72 characters. Never invent personal details. For name, measurements, health or money use only a format example prefixed with ~. Omit for handover.
 next — one of: name, sex, portrait, colours, contrast, full_body, taste, size, finish, handover. It decides what appears under your words, so it must match your question. After you answered their question, next is the topic you returned to.
 handover — only when your last turn was finish and their last words say where they are going, what outfit they want, or simply agree («так», «давай»): then reply is "" and the stylist takes over from their words.
 learned — only what their LAST words tell you, several things at once if they said several; omit what they did not say, never guess:
@@ -97,6 +98,6 @@ function прочитатиХідЗнайомстваП(сирий){
   if (!о || typeof о.reply !== 'string') return null;
   const тема = [...ТЕМИ_ЗНАЙОМСТВА_П, ПЕРЕДАТИ_РОЗМОВІ_П].includes(о.next) ? о.next : null;
   if (!тема || !о.reply.trim() && тема !== ПЕРЕДАТИ_РОЗМОВІ_П) return null;
-  return {слова: о.reply.trim(), тема, дізналась: о.learned && typeof о.learned === 'object' && !Array.isArray(о.learned) ? о.learned : {},
+  return {слова: о.reply.trim(), тема, ...(о.hint ? {hint: о.hint} : {}), дізналась: о.learned && typeof о.learned === 'object' && !Array.isArray(о.learned) ? о.learned : {},
           пропущено: (Array.isArray(о.skipped) ? о.skipped : []).filter(т => ТЕМИ_ЗНАЙОМСТВА_П.includes(т))};
 }
