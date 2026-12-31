@@ -92,7 +92,7 @@ _ШКІРА = ("leather", "patent leather", "shearling")
 
 _РУХЛИВІ = frozenset({"walk_a_lot", "dance", "kneel", "sport"})
 # K-OUT-38: рукав, широкий до самого краю; що збирає його біля зап'ястка; види, чий рукав звично зібраний усередині або
-# знизу, тож мовчання запису про манжет — «не знаю»; комір, який шиї не закриває.
+# знизу, тож без відвороту чи хутра на манжеті він — «не знаю»; комір, який шиї не закриває.
 _ШИРОКИЙ_РУКАВ = ("wide", "flared to wrist")
 _СТЯГУЄ = ("elastic", "tab or half-belt", "strap", "tie or cord", "visible buttons", "buckle", "wide cuff", "gathers")
 _СТЯГУЄ_РУКАВ = ("elastic", "tab or half-belt")
@@ -140,12 +140,13 @@ def _де_дме(річ):
     з = запис(річ)
     обсяг = з["sleeve volume"]
     відкритий = обсяг.є("flared to wrist") is True or (
-        обсяг.є(*_ШИРОКИЙ_РУКАВ) is True and з["kind"].є(*_МАНЖЕТ_ЗВИЧНИЙ) is False)
+        обсяг.є(*_ШИРОКИЙ_РУКАВ) is True and (з["kind"].є(*_МАНЖЕТ_ЗВИЧНИЙ) is False or any(
+            д["what"].є("turn-up", "fur") is True and д["where"].є("cuff") is True for д in з.деталі)))
     рукави = відкритий and not any(
         д["what"].є(*_СТЯГУЄ) is not False and д["where"].є("cuff") is not False
         or д["what"].є(*_СТЯГУЄ_РУКАВ) is True and д["where"].є("sleeve") is True for д in з.деталі)
     комір = з["collar.type"]
-    шия = комір.знаємо and set(комір.слова) <= set(_НЕ_ЗАКРИВАЄ_ШИЇ)
+    шия = комір.знаємо and set(комір.слова) <= set(_НЕ_ЗАКРИВАЄ_ШИЇ) and з["collar.height"].є("to chin") is not True
     return "_and_".join(["sleeves"] * рукави + ["neck"] * шия) or None
 
 

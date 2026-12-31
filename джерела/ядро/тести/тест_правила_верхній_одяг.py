@@ -183,6 +183,8 @@ class ОтвориОверсайзу(unittest.TestCase):
             with self.subTest(вид=вид):
                 self.assertIsNone(self._каже("sleeve volume wide | collar type stand", вид))
                 self.assertIsNotNone(self._каже("sleeve volume flared to wrist | collar type stand", вид))
+                self.assertIsNotNone(self._каже("sleeve volume wide | collar type stand\nd turn-up at cuff, at once: відворот", вид))
+        self.assertIsNone(self._каже("sleeve volume straight | collar type shawl; height to chin"))
         self.assertIsNone(self._каже("sleeve volume wide | collar type stand\nd tab or half-belt at sleeve, at once: ремінець"))
         self.assertIsNotNone(self._каже("sleeve volume wide | collar type stand\nd wide cuff at sleeve, at once: край"))
 

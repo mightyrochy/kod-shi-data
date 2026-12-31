@@ -306,7 +306,7 @@ class СловаВерхньогоШару(unittest.TestCase):
         for хто in (день, _його(день)):
             for вид in ("ремонт", "вибір", "опис"):
                 self._лише("K-MEN-02", [(хто, жакет("hip bones")), (хто, жакет("widest hips")), (хто, жакет("?"))],
-                           [(хто, жакет("mid-thigh")), (хто, жакет("widest hips / mid-thigh")), (хто, жакет("waist")), (хто, жакет("hip bones", None)),
+                           [(хто, жакет("mid-thigh")), (хто, жакет("widest hips / mid-thigh")), (хто, жакет("waist")), (хто, жакет("hip bones / waist")), (хто, жакет("hip bones", None)),
                             (хто, _річ(чия="її", відповіді={"kind": "bomber", "hem": "hip bones"}))], вид=вид)
         тканина = {"holds shape": "holds", "shoulder": "padded"}
         вельвет, фланель = ({**тканина, "material": f"{т}; where outside"} for т in ("corduroy", "flannel"))
@@ -327,12 +327,21 @@ class СловаВерхньогоШару(unittest.TestCase):
             self._лише("K-MEN-06",
                        [(хто, сорочка(**ще)) for ще in (
                            {}, {"collar": "type button-down"}, {"collar": "type stand"}, {"kind": "shirt / shirt jacket"},
-                           {"fit_top": "loose", "shirt_hem": "to tuck in"})],
+                           {"fit_top": "loose"}, {"shoulder": "dropped"})],
                        [(хто, сорочка(**ще)) for ще in (
-                           {"collar": "type camp"}, {"shirt_cuff": "for cufflinks"}, {"fit_top": "loose"},
-                           {"closure": "front does not open"}, {"shoulder": "dropped"}, {"sleeve": "elbow"})])
-        слова = {п["id"]: п["rule"] for п in слова_правил.для("опис", день, (сорочка(),))}
-        self.assertIn("two fingers", слова["K-MEN-06"])
+                           {"collar": "type camp"}, {"shirt_cuff": "for cufflinks"}, {"fit_top": "loose", "shirt_hem": "to wear out"},
+                           {"closure": "front does not open"}, {"sleeve": "elbow"})])
+        вільна, навипуск = сорочка(fit_top="loose"), сорочка(fit_top="loose", shirt_hem="to wear out")
+        for річ, край, є in ((вільна, "yes", False), (вільна, "no", True), (навипуск, "no", True), (навипуск, None, False)):
+            образ = replace(день, вдягнено={річ.ід: {"hem_visible": край}})
+            with self.subTest(край=край, крій=річ.ід):
+                self.assertEqual("K-MEN-06" in _коди(образ, річ), є)
+        for річ, шов, стегна in ((сорочка(), True, False), (сорочка(shoulder="dropped"), False, False),
+                                 (сорочка(fit_top="fitted"), True, True)):
+            слово, = (п["rule"] for п in слова_правил.для("опис", день, (річ,)) if п["id"] == "K-MEN-06")
+            self.assertIn("two fingers", слово)
+            self.assertEqual(("shoulder edge" in слово, "at the hips" in слово), (шов, стегна))
+            self.assertLessEqual(len(слово), 260)
 
     def test_комір_на_ґудзиках_без_краватки(self):
         """K-MEN-06: під піджаком без краватки він не падає під лацкани."""
