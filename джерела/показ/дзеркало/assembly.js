@@ -13,6 +13,7 @@ window.MirrorAssembly = (() => {
     ['K-WEA-04','Не для цієї температури'], ['K-WEA-05','Зіпсується від вологи'],
     ['K-WEA-06','Слизька підошва'], ['K-WEA-08','Зіпсується від вологи'], ['K-OUT-20','Не гріє']
   ]);
+  const reasonFor = item => reasons.get(item.причина) || reasons.get(item.межа);
   const element = (tag, cls, text) => {
     const el = document.createElement(tag);
     el.className = cls;
@@ -66,6 +67,79 @@ window.MirrorAssembly = (() => {
     grid.classList.add('assembly-open');
     cascade(grid,2050,now - state.start);
   }
+  // Той самий виклик для збору й запису. Міст дістає запит раніше за «почати»,
+  // але відповідь голосу ніколи не входить до черги рук.
+  async function speak(steps, facts, receive, signal, access = {}) {
+    const alive = () => !signal.aborted;
+    const lines = text => {
+      if (!alive() || typeof text !== 'string') return;
+      text.split(/\r?\n/).slice(0,steps.length).forEach((line,i) => {
+        if (line.trim()) receive(steps[i],line.trim());
+      });
+    };
+    try {
+      if (!alive()) return;
+      const input = {кроки:steps,факти:facts,модель:модельЯдраП(модельРозмовиЯдраП()),...статьПрофіляП()};
+      let result = await містП('ядро',{дія:'слово_збирання',вхід:input});
+      while (alive() && !result.кінець && result.запити?.length) {
+        const request = result.запити[0];
+        const reply = await відповідьМоделіЯдруП(request,{живий:alive,доступ:access,наПочаток:lines,сигнал:signal});
+        if (!reply || !alive()) return;
+        result = await містП('ядро',{дія:'відповідь',сесія:request.сесія,ключ:request.ключ,відповідь:reply});
+      }
+      if (result.збій) {
+        console.warn('core · assembly voice ·',result.збій.вид);
+        return;
+      }
+      lines(result.слово);
+    } catch (error) {
+      if (alive()) console.warn('core · assembly voice ·',error.message);
+    }
+  }
+  const voices = new WeakMap();
+  const names = {colours:'кольори',sieve:'відсів',sketches:'начерки'};
+  function silence(run) {
+    voices.get(run)?.controller.abort();
+    voices.delete(run);
+  }
+  function voice(run, colors, access) {
+    silence(run);
+    const controller = new AbortController();
+    const pending = new Map();
+    voices.set(run,{controller,pending});
+    const receive = (key,text) => {
+      const step = names[key];
+      if (shows.has(run)) say(run,step,text);
+      else pending.set(step,text);
+    };
+    const day = run.умови?.map(x=>x.текст).filter(Boolean).join(' · ');
+    const facts = {};
+    if (day) facts.day = day;
+    if (colors.length) facts.colours = colors;
+    void speak(['colours'],facts,receive,controller.signal,access);
+    let sent = false;
+    return events => {
+      if (sent || controller.signal.aborted) return;
+      const sieve = events.find(x=>x.крок === 'відсів');
+      if (!sieve) return;
+      sent = true;
+      const counts = {};
+      if (Number.isFinite(sieve.каталог)) counts.catalogue = sieve.каталог;
+      if (Number.isFinite(sieve.залишено)) counts.fits = sieve.залишено;
+      if (Number.isFinite(sieve.розглядає)) counts.seen_by_stylist = sieve.розглядає;
+      const left_out = [];
+      for (const row of sieve.причини || []) {
+        const reason = reasonFor(row);
+        if (reason) left_out.push({reason,count:row.кількість,...(row.приклад ? {example:row.приклад} : {})});
+      }
+      const looks = events.find(x=>x.крок === 'начерки')?.образи;
+      const next = {...facts};
+      if (Object.keys(counts).length) next.counts = counts;
+      if (left_out.length) next.left_out = left_out;
+      if (looks) next.sketches = {count:looks.length};
+      void speak(['sieve','sketches'],next,receive,controller.signal,access);
+    };
+  }
   const shows = new WeakMap();
   function say(run, step, text) {
     shows.get(run)?.say(step,text);
@@ -73,6 +147,7 @@ window.MirrorAssembly = (() => {
   function stop(host) {
     const run = host?._assembly;
     if (!run) return;
+    silence(run);
     shows.get(run)?.stop();
     shows.delete(run);
     delete host._assembly;
@@ -109,7 +184,7 @@ window.MirrorAssembly = (() => {
     const portrait = info.portrait && photo({фото:info.portrait,назва:'Портрет'});
     face.append(tones,palette);
     stage.append(face);
-    const phrases = new Map();
+    const phrases = voices.get(run)?.pending || new Map();
     function change(step, label) {
       root.dataset.step = step;
       live.textContent = label;
@@ -164,7 +239,6 @@ window.MirrorAssembly = (() => {
         if (!drafts) count(event);
         return;
       }
-      if (event.текст && !phrases.has('відсів')) phrases.set('відсів',event.текст);
       change('відсів','Відсів');
       const number = element('strong','assembly-count');
       const label = element('div','assembly-label');
@@ -172,7 +246,7 @@ window.MirrorAssembly = (() => {
       stage.replaceChildren(number,label,slot);
       const items = [];
       for (const item of event.приклади) {
-        const reason = reasons.get(item.причина) || reasons.get(item.межа);
+        const reason = reasonFor(item);
         if (reason) items.push(Object.assign(photo(item),{reason}));
       }
       filter = {number,label,slot,items};
@@ -277,5 +351,5 @@ window.MirrorAssembly = (() => {
     if (host._assembly !== run || !host.querySelector('.assembly')) mount(host,{...info,colors:run.кольори},run);
     shows.get(run).update();
   }
-  return {mount,render,say,stop,open};
+  return {mount,render,say,speak,voice,silence,stop,open};
 })();
