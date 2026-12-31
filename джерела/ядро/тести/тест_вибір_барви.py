@@ -86,3 +86,70 @@ class БарваДня(unittest.TestCase):
     def test_не_застосовано(self):
         for стать in ("woman", "man"):
             self.перевірити(self.словами(стать), True)
+
+
+class ДваЗапитиОдногоХоду(unittest.TestCase):
+    """Перший запит лише готує перелік кольорів, роль кольорові дає другий: так іде кожне «яскравим хочу малиновий»."""
+    МАЛИНОВИЙ, КАВОВИЙ = "strong_purplish_red", "dark_brown"
+
+    def запит(self, стать, текст, відповідь, попередня, підготовлено):
+        кольори = [{"ід": к, "частина": "hue"} for к in (self.МАЛИНОВИЙ, self.КАВОВИЙ)]
+        екран = {"палітра": кольори if підготовлено else [{"ід": "середні", "частина": "gamut"}],
+                 **({"палітра_підготовлена": True} if підготовлено else {})}
+        г = ситуація.хід({"ситуація": попередня.в_json() if попередня else None, "профіль": {"sex": стать},
+                          "дата": "2026-12-31", "інструменти": conversation_tools.для_ядра(екран, стать),
+                          "репліки": [{"хто": "вона", "текст": текст}]})
+        запит_моделі = json.dumps(next(г).в_json(), ensure_ascii=False)
+        self.assertEqual("recorded but not set yet" in запит_моделі, підготовлено)
+        with self.assertRaises(StopIteration) as кінець:
+            г.send({"текст": json.dumps(повна_відповідь({"reply": "Гаразд.", "need": "case", **відповідь}))})
+        день, збій, _ = кінець.exception.value
+        self.assertIsNone(збій)
+        return ситуація.з_json(json.loads(json.dumps(день.в_json())))
+
+    def хід(self, стать, текст, речі, опис, слова, аргументи):
+        дія = {"intent": "requested", "words": слова}
+        своя = "his" if стать == "man" else "hers"
+        перша = self.запит(стать, текст, {
+            "app_action": {**дія, "tool": {"name": "set_palette", "args": {"prepare_base": True}}},
+            "named_items": [{"record": з, "words": н, своя: "no"} for з, н in речі] or None,
+            "story": [{"text": т, "about": про, "words": н} for т, про, н in опис]}, None, False)
+        return self.запит(стать, текст, {"app_action": {**дія, "tool": {"name": "set_palette", "args": аргументи}}}, перша, True)
+
+    def назвали(self, день):
+        речі = день.сказала["названі_речі"]
+        return (() if речі == ситуація.НЕВІДОМО else tuple(р.уривок for р in речі),
+                tuple(р["уривок"] for р in ситуація._речення(день.сказала["опис_дня"])))
+
+    def test_один_колір(self):
+        for стать in ("woman", "man"):
+            день = self.хід(стать, "яскравим хочу малиновий", [({"colours.family": ["pink"]}, [1, 2, 3])],
+                            [("Raspberry is the bright colour.", "named_items", [1, 2, 3])], [2, 3], {"accent": self.МАЛИНОВИЙ})
+            self.assertEqual(self.назвали(день), (("яскравим хочу малиновий",),) * 2)
+            for вибір, є in (({"base": "dark_gray"}, True), ({"accent": self.МАЛИНОВИЙ}, True), ({"accent": "grayish_red"}, False)):
+                після = ситуація.правка(день, "барви_набору", вибір, None)
+                self.assertEqual(self.назвали(після) != ((), ()), є, (стать, вибір))
+
+    def test_основа_і_яскравий(self):
+        for стать in ("woman", "man"):
+            день = self.хід(стать, "основою хочу кавовий, а яскравим малиновий",
+                            [({"colours.family": ["brown"]}, [1, 2, 3]), ({"colours.family": ["pink"]}, [2, 5, 6])],
+                            [("Coffee is the base.", "named_items", [1, 2, 3]), ("Raspberry is the bright one.", "named_items", [2, 5, 6])],
+                            [1, 2, 3, 4, 5, 6], {"base": self.КАВОВИЙ, "accent": self.МАЛИНОВИЙ})
+            після = ситуація.правка(день, "барви_набору", {"accent": "grayish_red"}, None)
+            self.assertEqual(self.назвали(після), (("основою хочу кавовий",),) * 2)
+
+    def test_лише_реченням(self):
+        for стать in ("woman", "man"):
+            день = self.хід(стать, "яскравим хочу малиновий", [], [("Raspberry is the bright colour.", "palette", [1, 2, 3])],
+                            [1, 2, 3], {"accent": self.МАЛИНОВИЙ})
+            self.assertEqual(self.назвали(ситуація.правка(день, "барви_набору", {"accent": "grayish_red"}, None)), ((), ()))
+
+    def test_річ_поруч_із_барвою(self):
+        for стать in ("woman", "man"):
+            день = self.хід(стать, "хочу малинову сумку, а яскравим малиновий",
+                            [({"place": ["bag"], "colours.family": ["pink"]}, [1, 2, 3]), ({"colours.family": ["pink"]}, [1, 5, 6])],
+                            [("A raspberry bag.", "named_items", [1, 2, 3]), ("Raspberry is the bright one.", "named_items", [5, 6])],
+                            [1, 5, 6], {"accent": self.МАЛИНОВИЙ})
+            після = ситуація.правка(день, "барви_набору", {"accent": "grayish_red"}, None)
+            self.assertEqual(self.назвали(після), (("хочу малинову сумку",),) * 2)
