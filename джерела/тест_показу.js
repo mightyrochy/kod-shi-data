@@ -8195,6 +8195,25 @@ async function звіритиЛюдинуПісляОбразуП(){
       await w.eval("виправитиКолоритП('hair_depth', 'deep')");
       тест("волосся вибрала сама — кольори готові", w.eval("кольориЄП()") && w.eval("КОЛІР.колорит.слово.join()") === "hair_depth",
         w.eval("JSON.stringify(КОЛІР.колорит)"));
+      /* 7802: фарбоване волосся має свою назву в профілі, а решта його кольорів лишається в записі */
+      const тон = () => d.querySelector("#кол-колорит [data-поле=hair_tone]"), сріблясте = {depth: "light", tone: "silver", place: "near_face"};
+      const кінці = {depth: "light", tone: "blue", place: "ends"};
+      await прочитати({hair_tone: "pink", hair_more: [сріблясте, кінці]}, /прочитала колорит/);
+      const рожеве = [тон().value, тон().selectedOptions[0]?.textContent, w.eval("КОЛІР.колорит.поля.hair_grey"),
+        w.eval("JSON.stringify(КОЛІР.колорит.поля.hair_more)")];
+      тест("7802: рожеве волосся в «Профілі» має вибраний пункт, інші кольори записано, сріблясті пасма — часткова сивина",
+        рожеве.join("|") === ["pink", "рожевий", "partial", JSON.stringify([сріблясте, кінці])].join("|"), рожеве);
+      await w.eval("виправитиКолоритП('hair_grey', 'none')");
+      тест("7802: її «сивини нема» прибирає сріблясті пасма, а сині кінці лишає",
+        w.eval("КОЛІР.колорит.поля.hair_grey") === "none"
+        && w.eval("JSON.stringify(КОЛІР.колорит.поля.hair_more)") === JSON.stringify([кінці]), w.eval("JSON.stringify(КОЛІР.колорит)"));
+      w.модельП = async () => ВІДП({hair_tone: "pink", hair_grey: "partial", hair_more: [сріблясте, кінці]});
+      const доЧитання = w.eval("КОЛІР.колорит");
+      $("кол-зчитати").click();
+      await чекатиНа(() => w.eval("КОЛІР.колорит") !== доЧитання && !$("кол-зчитати").disabled, "портрет удруге не прочитано");
+      тест("7802: нове читання фото її «сивини нема» не скасовує",
+        w.eval("КОЛІР.колорит.поля.hair_grey") === "none" && w.eval("КОЛІР.колорит.слово.join()") === "hair_grey"
+        && w.eval("JSON.stringify(КОЛІР.колорит.поля.hair_more)") === JSON.stringify([кінці]), w.eval("JSON.stringify(КОЛІР.колорит)"));
       /* 7493: голова й обличчя без волосся — відповідь, а не брак; вибір бачить чоловік */
       const вибір = поле => d.querySelector(`#кол-колорит [data-поле=${поле}]`), є = () => !!вибір("hair_depth").querySelector("[value=none]");
       const жінці = є();

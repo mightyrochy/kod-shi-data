@@ -11,7 +11,10 @@
 ГЛИБИНА_ШКІРИ = ("very_light", "light", "mid_light", "mid_deep", "deep", "very_deep")
 ПІДТОН_ШКІРИ = ("warm", "neutral", "cool", "olive")
 ГЛИБИНА_ВОЛОССЯ = ("very_light", "light", "mid_light", "mid_deep", "deep", "very_deep")
-ТОН_ВОЛОССЯ = ("ash", "neutral", "golden", "copper")
+ПРИРОДНИЙ_ТОН = ("ash", "neutral", "golden", "copper")
+ЯСКРАВИЙ_ТОН = ("red", "pink", "purple", "blue", "green")    # фарбоване волосся: такого кольору в природного нема
+ТОН_ВОЛОССЯ = (*ПРИРОДНИЙ_ТОН, *ЯСКРАВИЙ_ТОН)
+СРІБНИЙ = "silver"
 СИВИНА = ("none", "partial", "full")
 ГЛИБИНА_ОЧЕЙ = ("light", "mid_lightness", "deep")      # сторони осі `value`: light / mid_lightness / deep
 ЯСНІСТЬ = ("soft", "mid_chroma", "clear")              # сторони осі `chroma`: soft / mid_chroma / clear
@@ -21,11 +24,18 @@
 БОРОДА = ("none", "moustache", "short", "full", "long")
 ПОЛЯ_БОРОДИ = ("beard", "beard_depth", "beard_tone")
 _ПОЛЯ_ВОЛОССЯ = ("hair_depth", "hair_tone", "hair_grey")
+# Волосся буває кількох кольорів (#7802). `hair_depth` і `hair_tone` — головний: його на голові найбільше. Інші справді
+# видимі — записи списку `hair_more`: щабель, тон і місце. Рівне волосся — порожній список; у давньому профілі поля нема.
+ІНШІ_КОЛЬОРИ = "hair_more"
+БІЛЯ_ОБЛИЧЧЯ = "near_face"
+МІСЦЕ_КОЛЬОРУ = (БІЛЯ_ОБЛИЧЧЯ, "strands", "ends", "roots")
+ТОН_ЧАСТИНИ = (*ТОН_ВОЛОССЯ, СРІБНИЙ)
+_ІНШИХ_ЩОНАЙБІЛЬШЕ = 2
 # Сім'я очей — `face_features.КОДИ_ОЧЕЙ` (успадковано з 26.11), тут її нема: там одне визначення «сім'я ↔ код».
 
 ПЕРЕЛІКИ = {"skin_depth": ГЛИБИНА_ШКІРИ, "skin_undertone": ПІДТОН_ШКІРИ, "hair_depth": ГЛИБИНА_ВОЛОССЯ,
             "hair_tone": ТОН_ВОЛОССЯ, "hair_grey": СИВИНА, "eye_depth": ГЛИБИНА_ОЧЕЙ, "clarity": ЯСНІСТЬ,
-            "beard": БОРОДА, "beard_depth": ГЛИБИНА_ВОЛОССЯ, "beard_tone": (*ТОН_ВОЛОССЯ, "silver")}
+            "beard": БОРОДА, "beard_depth": ГЛИБИНА_ВОЛОССЯ, "beard_tone": (*ПРИРОДНИЙ_ТОН, СРІБНИЙ)}
 ПОЛЯ = ("skin_depth", "skin_undertone", "hair_depth", "hair_tone", "hair_grey", "eye_family", "eye_depth", "clarity")
 
 # Довіра осей коду моделі — частка збігів поля із задумом на наборі з шести жінок двома проходами (запис 29.11, модель
@@ -36,6 +46,35 @@ _ПОЛЯ_ВОЛОССЯ = ("hair_depth", "hair_tone", "hair_grey")
 # (шість жінок), тож повна частка обмежена 0,9: її слово (1.0) лишається сильнішим за код моделі (`face_features.ознаки`).
 ДОВІРА_ОСЕЙ = dict(value=0.9, contrast=0.9, chroma=0.9, hue=0.3, undertone=0.3)
 ДЖЕРЕЛО = "model_code"
+
+
+def _код(значення, перелік):
+    """Значення з закритого переліку або None."""
+    код = значення.strip().lower() if isinstance(значення, str) else None
+    return код if код in перелік else None
+
+
+def _вигоріли(depth, tone, place, головна):
+    """Довжина сама від сонця світлішає: кінці природного тону за один щабель від головного — не другий колір."""
+    щаблів = abs(ГЛИБИНА_ВОЛОССЯ.index(depth) - ГЛИБИНА_ВОЛОССЯ.index(головна))
+    return place == "ends" and tone in (None, *ПРИРОДНИЙ_ТОН) and щаблів < 2
+
+
+def _інші_кольори(сире, поля):
+    """Інші кольори волосся зі списку відповіді. Запис без щабля чи місця, вигорілі кінці й той самий колір, що вже є, не
+    беремо: одного кольору двічі не буває."""
+    if not поля.get("hair_depth") or not isinstance(сире, list):
+        return []
+    головний = СРІБНИЙ if поля.get("hair_grey") == "full" else поля.get("hair_tone")
+    є, вихід = {(поля["hair_depth"], головний)}, []
+    for з in сире:
+        з = з if isinstance(з, dict) else {}
+        depth, tone, place = (_код(з.get("depth"), ГЛИБИНА_ВОЛОССЯ), _код(з.get("tone"), ТОН_ЧАСТИНИ),
+                              _код(з.get("place"), МІСЦЕ_КОЛЬОРУ))
+        if depth and place and (depth, tone) not in є and not _вигоріли(depth, tone, place, поля["hair_depth"]):
+            є.add((depth, tone))
+            вихід.append({"depth": depth, "tone": tone, "place": place})
+    return вихід[:_ІНШИХ_ЩОНАЙБІЛЬШЕ]
 
 
 def розібрати(сире, сім_ї_очей):
@@ -50,15 +89,19 @@ def розібрати(сире, сім_ї_очей):
     for п in (*ПОЛЯ, *(ПОЛЯ_БОРОДИ if "beard" in сире else ())):
         if п in ПОЛЯ_БОРОДИ[1:] and поля.get("beard") not in БОРОДА[1:]:
             continue
-        в = сире.get(п)
-        в = в.strip().lower() if isinstance(в, str) else None
-        поля[п] = в if в in (сім_ї_очей if п == "eye_family" else ПЕРЕЛІКИ[п]) else None
+        поля[п] = _код(сире.get(п), сім_ї_очей if п == "eye_family" else ПЕРЕЛІКИ[п])
     неві = сире.get("unknown") if isinstance(сире.get("unknown"), dict) else {}
     невідомо = {}
     for п in поля:
         if поля[п] is None:
             п_ = str(неві.get(п) or "").strip().lower()
             невідомо[п] = п_ if п_ in ПРИЧИНИ or п_ == НЕМА_ВОЛОССЯ and п in _ПОЛЯ_ВОЛОССЯ else "hidden"
+    if ІНШІ_КОЛЬОРИ in сире:
+        поля[ІНШІ_КОЛЬОРИ] = _інші_кольори(сире[ІНШІ_КОЛЬОРИ], поля)
+        # Сріблясті пасма — це вже часткова сивина: два поля про одне не розходяться (K-TIME-01).
+        if поля["hair_grey"] != "full" and any(з["tone"] == СРІБНИЙ for з in поля[ІНШІ_КОЛЬОРИ]):
+            поля["hair_grey"] = "partial"
+            невідомо.pop("hair_grey", None)
     return dict(поля=поля, невідомо=невідомо)
 
 
@@ -95,7 +138,9 @@ _a_ШКІРИ = 11.0
 # Волосся: світлота щабля й множник хроми (чорне й дуже світле волосся майже безбарвні); тон → (a*, b*) на множнику 1
 _ВОЛОССЯ_L = {"very_light": 85.0, "light": 74.0, "mid_light": 58.0, "mid_deep": 42.0, "deep": 25.0, "very_deep": 12.0}
 _ВОЛОССЯ_ХРОМА = {"very_light": 0.6, "light": 0.9, "mid_light": 1.0, "mid_deep": 1.0, "deep": 0.7, "very_deep": 0.25}
-_ВОЛОССЯ_AB = {"ash": (1.0, 7.0), "neutral": (4.0, 11.0), "golden": (5.0, 24.0), "copper": (16.0, 26.0)}
+_ВОЛОССЯ_AB = {"ash": (1.0, 7.0), "neutral": (4.0, 11.0), "golden": (5.0, 24.0), "copper": (16.0, 26.0),
+               "red": (52.0, 24.0), "pink": (56.0, -6.0), "purple": (38.0, -40.0), "blue": (4.0, -46.0),
+               "green": (-42.0, 20.0)}
 # Світлота тіла райдужки; ясність → ціль rel_C осі `chroma` (`palettes._СЕРЕД_C` 0.45 ± `_ПІВ_C` 0.25)
 _ОЧІ_L = {"light": 62.0, "mid_lightness": 42.0, "deep": 20.0}
 _ЯСНІСТЬ_REL_C = {"soft": 0.25, "mid_chroma": 0.45, "clear": 0.65}
@@ -118,13 +163,20 @@ def lab_волосся(к):
     return (L, a * м, b * м)
 
 
+def lab_частин(к):
+    """Lab усіх кольорів волосся, головний перший; запису інших кольорів нема — лише головний."""
+    return [lab_волосся(к)] + [
+        lab_волосся({"hair_depth": з["depth"], "hair_tone": None if з["tone"] == СРІБНИЙ else з["tone"],
+                     "hair_grey": "full" if з["tone"] == СРІБНИЙ else "none"}) for з in к.get(ІНШІ_КОЛЬОРИ) or ()]
+
+
 def lab_бороди(к):
     """K-MEN-15. Та сама шкала кольору, окремий запис. Сріблястий тон не визначає світлоти."""
     if к.get("beard") not in БОРОДА[1:] or к.get("beard_depth") not in ГЛИБИНА_ВОЛОССЯ:
         return None
     тон = к.get("beard_tone")
-    return lab_волосся({"hair_depth": к["beard_depth"], "hair_tone": тон if тон in ТОН_ВОЛОССЯ else None,
-                        "hair_grey": "full" if тон == "silver" else "none"})
+    return lab_волосся({"hair_depth": к["beard_depth"], "hair_tone": тон if тон in ПРИРОДНИЙ_ТОН else None,
+                        "hair_grey": "full" if тон == СРІБНИЙ else "none"})
 
 
 def L_очей(к):
