@@ -277,19 +277,8 @@ class СловаВерхньогоШару(unittest.TestCase):
                    [(день, _річ(відповіді=ПАЛЬТО), сорочка), (день, жакет, верх(collar="type none")), (день, жакет, короткий)])
         self._лише("K-MEN-08", [(день, жакет, _річ("низ", відповіді={"rise": "low"}))],
                    [(день, жакет, _річ("низ", відповіді={"rise": в})) for в in ("high", "?", "low / mid")])
-        def на_край(край, чия=None):
-            return _річ(чия=чия, відповіді={**ЖАКЕТ, "hem": край})
-        for вид in ("ремонт", "вибір", "опис"):
-            self._лише("K-MEN-02", [(день, _річ(чия="її", відповіді=ЖАКЕТ)), (день, на_край("hip bones"))],
-                       [(день, жакет), (день, на_край("widest hips")), (день, _річ(чия="її", відповіді=ПАЛЬТО)),
-                        (день, на_край("waist")), (день, на_край("waist", чия="її"))], вид=вид)   # до талії — задуманий крій
-        def з_тканини(тканина, форма="holds"):
-            return _річ(відповіді={**ЖАКЕТ, "material": тканина, "holds shape": форма})
-        self._лише("K-MEN-02.casual", [(день, з_тканини("corduroy; where outside"))],
-                   [(день, з_тканини("wool suiting; where outside")), (день, з_тканини("corduroy; where trim")),
-                    (день, з_тканини("corduroy; where outside", "drapes"))], вид="ремонт")
         # K-MEN-06: манжет важить і тоді, коли сорочка — верхній шар; трикотаж корпус виймає
-        self._лише("K-MEN-06", [(день, сорочка), (день, жакет, сорочка)],
+        self._лише("K-MEN-06", [(день, верх(closure="front single-breasted")), (день, жакет, верх(closure="front single-breasted"))],
                    [(день, верх(material="fine jersey; where outside")), (день, верх(kind="polo")), (день, короткий)])
 
     def test_його_піджак(self):
@@ -309,19 +298,52 @@ class СловаВерхньогоШару(unittest.TestCase):
                    [(тепло, жакет, сорочка), (_його(тепло), жакет, _річ("верх", відповіді={"kind": "t-shirt"})),
                     (_його(тепло), жакет, сорочка, _річ("низ", відповіді={"rise": "low"}))])
 
-    def test_короткий_піджак_і_посадка_сорочки_обом(self):
-        """K-MEN-02, K-MEN-06: правила спільні, тож слова ті самі. Курортного коміра під шию не застібають."""
-        свій = _річ(чия="її", відповіді=ЖАКЕТ)
-        комір = {к: _річ("верх", відповіді={"kind": "shirt", "collar": f"type {к}", "sleeve": "wrist"}, ід=к,
-                         редакція=ЧОЛОВІЧА.РЕДАКЦІЯ) for к in ("button-down", "camp")}
+    def test_короткий_піджак_обом(self):
+        """K-MEN-02: куцим буває власний піджак; крамниця шиє короткий таким за задумом."""
+        def жакет(край, чия="її", **ще):
+            return _річ(чия=чия, відповіді={**ЖАКЕТ, "hem": край, **ще})
         день = _день("mild")
         for хто in (день, _його(день)):
             for вид in ("ремонт", "вибір", "опис"):
-                self._лише("K-MEN-02", [(хто, свій)], [(хто, _річ(відповіді={"kind": "bomber"}))], вид=вид)
-            self._лише("K-MEN-06", [(хто, комір["button-down"])], [(хто, комір["camp"])])
-        слова = {п["id"]: п["rule"] for п in слова_правил.для("опис", день, (свій, комір["button-down"]))}
-        self.assertIn("longer length size", слова["K-MEN-02"])
+                self._лише("K-MEN-02", [(хто, жакет("hip bones")), (хто, жакет("widest hips")), (хто, жакет("?"))],
+                           [(хто, жакет("mid-thigh")), (хто, жакет("widest hips / mid-thigh")), (хто, жакет("waist")), (хто, жакет("hip bones", None)),
+                            (хто, _річ(чия="її", відповіді={"kind": "bomber", "hem": "hip bones"}))], вид=вид)
+        тканина = {"holds shape": "holds", "shoulder": "padded"}
+        вельвет, фланель = ({**тканина, "material": f"{т}; where outside"} for т in ("corduroy", "flannel"))
+        self._лише("K-MEN-02.casual", [(день, жакет("widest hips", None, **вельвет))],
+                   [(день, жакет("widest hips", None, **фланель)),
+                    (день, жакет("widest hips", None, **{**вельвет, "shoulder": "dropped"})),
+                    (день, жакет("widest hips", None, **{**вельвет, "holds shape": "between"})),
+                    (день, жакет("widest hips", None, **{**вельвет, "material": "corduroy; where trim"}))], вид="вибір")
+
+    def test_посадка_сорочки_обом(self):
+        """K-MEN-06: правило спільне. Курортний комір, запонки, вільна навипуск і глуха спереду — поза ним."""
+        def сорочка(**ще):
+            return _річ("верх", ід=str(ще), редакція=ЧОЛОВІЧА.РЕДАКЦІЯ, відповіді={
+                "kind": "shirt", "collar": "type shirt", "sleeve": "wrist", "fit top": "straight", "shoulder": "natural",
+                "closure": "front single-breasted; with buttons; top point neck", **{к.replace("_", " "): з for к, з in ще.items()}})
+        день = _день("mild")
+        for хто in (день, _його(день)):
+            self._лише("K-MEN-06",
+                       [(хто, сорочка(**ще)) for ще in (
+                           {}, {"collar": "type button-down"}, {"collar": "type stand"}, {"kind": "shirt / shirt jacket"},
+                           {"fit_top": "loose", "shirt_hem": "to tuck in"})],
+                       [(хто, сорочка(**ще)) for ще in (
+                           {"collar": "type camp"}, {"shirt_cuff": "for cufflinks"}, {"fit_top": "loose"},
+                           {"closure": "front does not open"}, {"shoulder": "dropped"}, {"sleeve": "elbow"})])
+        слова = {п["id"]: п["rule"] for п in слова_правил.для("опис", день, (сорочка(),))}
         self.assertIn("two fingers", слова["K-MEN-06"])
+
+    def test_комір_на_ґудзиках_без_краватки(self):
+        """K-MEN-06: під піджаком без краватки він не падає під лацкани."""
+        піджак = _річ(відповіді=ЖАКЕТ)
+        комір, звичайний = (_річ("верх", відповіді={"kind": "shirt", "collar": f"type {к}", "sleeve": "wrist"}, ід=к,
+                                 редакція=ЧОЛОВІЧА.РЕДАКЦІЯ) for к in ("button-down", "shirt"))
+        for день, сорочка, є in ((_день("mild"), комір, True), (_день("mild"), звичайний, False),
+                                 (_день("mild", письмовий_код="business_formal"), комір, False),
+                                 (_день("mild", подія="job_interview"), комір, False)):
+            каже = " ".join(п["rule"] for п in слова_правил.для("складання", _його(день), (піджак, сорочка)))
+            self.assertEqual("button-down collar" in каже, є)
 
     def test_його_піджак_за_видом_чоловічої_таблиці(self):
         """Вид каже певніше за тканину: гладкий окремий піджак до джинсів іде, піджак від костюма — ні."""
@@ -335,7 +357,7 @@ class СловаВерхньогоШару(unittest.TestCase):
         чиноси = його("низ", kind="chinos")
         гумка, зі_шльовками = (його("низ", kind="trousers", **{"trousers held by": т})
                                for т in ("elastic or drawstring", "belt loops / elastic or drawstring"))
-        міська, курортна = (його("верх", kind="shirt", collar=f"type {к}", sleeve="wrist") for к in ("button-down", "camp"))
+        міська, курортна = (його("верх", kind="shirt", collar=f"type {к}", sleeve="wrist") for к in ("shirt", "camp"))
         карго = _річ("низ", відповіді={"kind": "trousers\nd cargo pocket at hips, noticeable: кишені"}, ід="карго",
                      редакція=ЧОЛОВІЧА.РЕДАКЦІЯ)
         self._лише("K-MEN-46", [(день, костюмний, джинси), (день, смокінг, джинси), (день, окремий, карго),
