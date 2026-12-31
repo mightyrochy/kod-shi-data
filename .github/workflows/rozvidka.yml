@@ -4,7 +4,7 @@
 # Важке (HTML gzip, скриншоти, тіла JSON-відповідей) — в артефакті запуску І в гілці rozvidka-data (перезаписується
 # щоразу): звідти сесія Claude читає через raw.githubusercontent.com — артефакти з її пісочниці недосяжні.
 # Дата-центр GitHub частина магазинів блокує (skripka, md-fashion, theoriginals — вимір 27.08/06.09): для них
-# той самий скрипт запускається з ноутбука: python3 розвідка.py --магазини skripka.com.ua,md-fashion.ua,theoriginals.com.ua
+# той самий скрипт запускається з домашньої мережі: python3 розвідка.py --магазини skripka.com.ua,md-fashion.ua,theoriginals.com.ua
 name: розвідка
 
 on:
