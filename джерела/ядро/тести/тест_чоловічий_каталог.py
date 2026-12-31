@@ -113,6 +113,11 @@ class PythonЧоловіка(unittest.TestCase):
                 self.assertIsNone(кольори_каталогу.наявність())
                 with patch.object(готовий_каталог, "_ЛИШЕ_З_ФАЙЛА", False):
                     self.assertEqual(кольори_каталогу.наявність(), {"червоний": (3, 2, 1)})
+                кольори_каталогу._з_вантажу.cache_clear()
+                файл.with_name("каталог_кольори_чоловіка.json").write_text(json.dumps({"синій": [9, 7, 5]}))
+                self.assertEqual(кольори_каталогу.наявність(), {"синій": (9, 7, 5)})
+                with patch.object(готовий_каталог, "_ЛИШЕ_З_ФАЙЛА", False):
+                    self.assertEqual(кольори_каталогу.наявність(), {"червоний": (3, 2, 1)})
 
 
 if __name__ == "__main__":
