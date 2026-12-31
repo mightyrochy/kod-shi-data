@@ -1408,6 +1408,9 @@ html.mirror-ready .паспорт{margin:0;background:var(--surface);border:1px 
 .mirror-ready .пс-шапка{display:none}.mirror-ready .ряд-паспорта{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:14px;align-items:center;border-color:var(--fine);min-height:49px}
 .mirror-ready .ряд-паспорта span,.mirror-ready .ряд-паспорта b{font-family:"Hand Geologica",sans-serif;overflow-wrap:anywhere}
 html.mirror-ready :is(.далі,.головна){background:var(--accent);color:#fffaf0;border:1px solid var(--accent);padding:11px 17px;border-radius:var(--radius);clip-path:none;font:600 1rem/1.25 "Hand Geologica",sans-serif;min-height:44px}
+/* Обводка заповненої кнопки — зовні: всередині вона того самого кольору, що й тло, і фокуса не видно. */
+html.mirror-ready :is(.далі,.головна):focus-visible,#аркуш :is(.далі,.головна):focus-visible{outline-offset:2px}
+#нова-версія-кн:focus-visible{outline-color:var(--полотно)}
 html.mirror-ready :is(.дії-образів,.ряд) button,html.mirror-ready button.текст,html.mirror-ready button.тихо{min-height:42px;color:var(--accent);font-family:"Hand Geologica",sans-serif}
 html.mirror-ready .ряд-запису>button.studio-primary{color:var(--bg)}
 html.mirror-ready .аркуш{border-radius:var(--radius) var(--radius) 0 0;border:1px solid var(--hair);background:var(--surface);padding-bottom:max(17px,env(safe-area-inset-bottom));clip-path:none}
