@@ -38,6 +38,10 @@ window.MirrorAssembly = (() => {
     for (const item of look.речі) group.append(picture(item.фото,item.назва));
     return group;
   }
+  function cascade(row, duration) {
+    if (!row) return;
+    Array.from(row.children).forEach((tile,i) => tile.style.setProperty('--arrive',duration*i/Math.max(1,row.childElementCount-1)+'ms'));
+  }
   function phase(event) {
     const stage = element('div','assembly-stage');
     stage.dataset.phase = event.крок;
@@ -67,6 +71,9 @@ window.MirrorAssembly = (() => {
     if (event.крок === 'вибір') stage.append(element('h3','','Вибір стилістки'),outfit(event.образ));
     if (event.крок === 'збій') stage.append(element('strong','',event.текст));
     else if (event.текст) stage.append(element('p','assembly-words',event.текст));
+    cascade(stage.querySelector('.assembly-rejected'),1250);
+    cascade(stage.querySelector('.assembly-drafts'),1100);
+    cascade(stage.querySelector(':scope > .assembly-look'),2050);
     return stage;
   }
   function mount(host, info) {
@@ -107,8 +114,14 @@ window.MirrorAssembly = (() => {
       host._next = mount(host,info);
       host._read = 0;
     }
+    const title = host.querySelector('.assembly-day');
+    if (run.умови?.length && !title.dataset.ready) {
+      title.dataset.ready = '1';
+      title.replaceChildren(run.умови[0].текст);
+      if (run.умови.length>1) title.append(element('small','',run.умови.slice(1).map(x=>x.текст).join(' · ')));
+    }
     const events = run.хід_збору || [];
     while (host._read < events.length) host._next(events[host._read++]);
   }
-  return {mount,render};
+  return {mount,render,cascade};
 })();

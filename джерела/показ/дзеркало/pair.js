@@ -170,6 +170,15 @@ window.createMirrorPair = function(R) {
   function waitView(){
     const s=зрізЗбиранняП(),failed=s.готово&&!s.успіх;
     const target=node('mirror-making');if(!target)return;
+    if(!failed && ЗБ?.хід_збору){
+      if(target.querySelector('.assembly-host')?._assembly!==ЗБ) {
+        target.innerHTML='<div class="assembly-host"></div><div class="pair-making-art" data-reveal-art aria-hidden="true"></div>';
+      }
+      const host=target.querySelector('.assembly-host');
+      MirrorAssembly.render(host,ЗБ,{day:occasionLabel(),portrait:photoURL(node('ф-портрет')?.querySelector('img')?.src),
+        tones:family().map(([color])=>color)});
+      return;
+    }
     place(target,failed?'<div class="pair-making-art">'+M.error()+'</div>':'<div class="pair-making-art" data-reveal-art aria-label="Збираю образ"></div>');
   }
   // Сама приміряється лише відкрита картка, кожен її склад — один раз: зі свіжого збору або змінена. Збережений запис, якого
@@ -226,7 +235,7 @@ window.createMirrorPair = function(R) {
     }
     if(fitted&&(!track||frame==='ready')){
       buildingCards.delete(card);
-      return '<button type="button" class="pair-image pair-fitted" data-ux="pair-full" data-value="'+index+'" aria-label="Приміряний образ, на весь екран">'+image(fitted,'Приміряний образ')+'</button>'+(testing?'':underFrame(card,index));
+      return '<button type="button" class="pair-image pair-fitted'+(track?' assembly-fitting':'')+'" data-ux="pair-full" data-value="'+index+'" aria-label="Приміряний образ, на весь екран">'+image(fitted,'Приміряний образ')+'</button>'+(testing?'':underFrame(card,index));
     }
     const next=діяПриміркиП(index,false);
     const retry=frame==='error'?action('pair-reload-image','Спробувати ще раз',String(index),true):
@@ -356,6 +365,11 @@ window.createMirrorPair = function(R) {
     const before=seen>=0?tileTop():null;
     place(target,попередження+spread+stampButton+recent+нестача+'<div class="pair-outfit-grid pair-reverse-pieces" aria-label="Речі образу">'+tiles.join('')+'</div>'+
       (testing?action('pair-result','До мого образу'):''));
+    if(!sameCard&&freshLooks()&&ЗБ?.хід_збору?.length){
+      const grid=target.querySelector('.pair-reverse-pieces');
+      grid?.classList.add('assembly-open');
+      MirrorAssembly.cascade(grid,2050);
+    }
     const nextArt=target.querySelector('[data-reveal-art]');
     if(carryArt&&nextArt&&oldArt!==nextArt)nextArt.replaceWith(oldArt);
     if(before!=null&&tileTop()!=null)scroll.scrollTop+=tileTop()-before;

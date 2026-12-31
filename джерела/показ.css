@@ -2197,3 +2197,6 @@ html[data-знайомство] #проф-блок :is(.згода,.підказ
 .знай-відповідь .рядок .прев:not(.фото)>span:not(.зразки) { display:block; }
 .знай-відповідь .записи-уподобань li { grid-template-columns:minmax(0,1fr) auto auto; }
 .знай-геть { min-width:44px; min-height:44px; font-size:22px; }
+.pair-app #mirror-making:has(.assembly-host) .pair-making-art { height:90px }
+.pair-app #mirror-making:has(.assembly[data-step],.assembly-body[hidden]) .pair-making-art,
+.pair-app #е-очікування:has(.assembly) :is(.вступ,#оч-мета) { display:none }
