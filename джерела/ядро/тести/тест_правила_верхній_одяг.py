@@ -177,6 +177,17 @@ class ОтвориОверсайзу(unittest.TestCase):
                 self.assertIsNone(self._каже("sleeve volume wide | collar type turtleneck" + манжет))
                 self.assertIsNone(self._каже("sleeve volume wide | collar type lapels / hood" + манжет))
 
+    def test_манжет_якого_запис_не_каже(self):
+        """Пуховик, бомбер і вітрівка звично зібрані на зап'ястку: мовчання запису — не відкритий рукав."""
+        for вид in ("puffer", "bomber", "windbreaker", "parka", "jacket / puffer"):
+            with self.subTest(вид=вид):
+                self.assertIsNone(self._каже("sleeve volume wide | collar type stand", вид))
+                self.assertIsNotNone(self._каже("sleeve volume flared to wrist | collar type stand", вид))
+                self.assertIsNotNone(self._каже("sleeve volume wide | collar type stand\nd turn-up at cuff, at once: відворот", вид))
+        self.assertIsNone(self._каже("sleeve volume straight | collar type shawl; height to chin"))
+        self.assertIsNone(self._каже("sleeve volume wide | collar type stand\nd tab or half-belt at sleeve, at once: ремінець"))
+        self.assertIsNotNone(self._каже("sleeve volume wide | collar type stand\nd wide cuff at sleeve, at once: край"))
+
     def test_запис_без_рукава_й_коміра_не_знає(self):
         self.assertIsNone(self._каже("sleeve volume ? | collar type ?"))
         self.assertIsNone(ПРАВИЛА["K-OUT-38"](Річ(ід="о", слот="верхній_шар"), _день("ж8_зима")))
