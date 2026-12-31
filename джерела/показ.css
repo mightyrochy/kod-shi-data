@@ -2148,6 +2148,10 @@ html[data-знайомство] #проф-блок :is(.згода,.підказ
 .знай-частина[aria-expanded=true]::after { content:''; position:absolute; inset:-10px 3px auto; height:3px; border-radius:2px; background:var(--ink); }
 .знай-сусідні { display:flex; flex-wrap:wrap; gap:8px; padding:5px; margin:-5px; }
 :is(.studio,#кол-свотчі) .знай-сусідні .знай-коло { width:43px; height:43px; }
+:is(.studio,#кол-свотчі) .знай-коло.додати { border-style:solid; font-size:22px; line-height:1; color:var(--ink); }
+.знай-коло.додати::before { content:'+'; }
+.знай-місця { display:flex; flex-wrap:wrap; gap:0 12px; }
+.знай-місця button.текст[aria-pressed=true] { font-weight:600; text-decoration-color:currentColor; text-decoration-thickness:2px; }
 .знай-риса { font-weight:600; }
 .знай-підписане { display:grid; justify-items:center; gap:6px; min-width:62px; font-size:.84rem; line-height:1.2; }
 .знай-кола:has(.знай-підписане:nth-of-type(4)) :is(img,.знай-підписане) { min-width:0; width:56px; }
