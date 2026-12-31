@@ -45,6 +45,8 @@ function карткаІнструментаП(р){
   if (ІНСТРУМЕНТИ_ЯДРА_П.includes(р.tool) && !знайдене && !р.названі?.length) return null;
   if (р.сказано && !ІНСТРУМЕНТИ_ЯДРА_П.includes(р.tool)
       && !(р.done && КАРТКА_ЗІ_СЛОВАМИ_П.includes(р.tool) && р.кількість !== 0 && !р.відкрито)) return null;
+  /* кольорів у профілі нема зовсім: про це вона вже сказала сама (`голос.no_colours`) */
+  if (р.tool === 'set_palette' && р.збій === 'порожня') return null;
   const к = ел('div', 'картка-інструмента');
   const назва = {назва: р.name || підписБезНазвиП(р.час)};
   if (р.tool === 'delete_profile' || р.tool === 'delete_look'){ к.appendChild(карткаВидаленняП(р)); return к; }
@@ -144,7 +146,7 @@ function карткаІнструментаП(р){
       збійЖінціП(к.appendChild(ел('div')), 'palette_choice_gone', 'tool_failed: set_palette ' + р.не_обрано.join(','));
     карткаПалітриП(к, null, р.палітра);
   }
-  else if (р.tool === 'set_palette' && (р.збій === 'порожня' || р.збій === 'бракує'))
+  else if (р.tool === 'set_palette' && р.збій === 'бракує')
     карткаПалітриП(к, р.збій);
   else if (р.tool === 'looks' && р.done && !р.відкрито){
     текстЖінціП(к.appendChild(ел('div')), р.кількість ? 'Збережені образи — ' + р.кількість + ':' : 'Збережених образів ще нема.', 'tool_looks_failed');
