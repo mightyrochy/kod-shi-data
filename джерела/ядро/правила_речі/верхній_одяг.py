@@ -93,7 +93,7 @@ _ШКІРА = ("leather", "patent leather", "shearling")
 _РУХЛИВІ = frozenset({"walk_a_lot", "dance", "kneel", "sport"})
 # K-OUT-38: рукав, широкий до самого краю; що збирає його біля зап'ястка; комір, який шиї не закриває.
 _ШИРОКИЙ_РУКАВ = ("wide", "flared to wrist")
-_СТЯГУЄ = ("elastic", "tab or half-belt", "strap", "tie or cord", "visible buttons", "buckle", "wide cuff", "gathers")
+_СТЯГУЄ = ("elastic", "tab or half-belt", "tie or cord", "visible buttons", "buckle", "wide cuff", "gathers")
 _ЛАЦКАНИ = ("lapels", "peak lapels", "shawl")
 _НЕ_ЗАКРИВАЄ_ШИЇ = ("none", *_ЛАЦКАНИ)
 _ГЛУХИЙ_КОМІР = ("stand", "turtleneck")
