@@ -30,7 +30,7 @@ _ДВОЗНАЧНІ_ДО = set("give gives let lets make makes keep keeps help h
 _ДВОЗНАЧНІ_ПІСЛЯ = set("best better first last right warm warmer taller slimmer longer lower higher more less most all "
                        "one two".split())
 _ПРОЧИТАНО = {
-    ("advise", "belt"), ("answer", "question"), ("answers", "question"), ("give", "words"),
+    ("advise", "belt"), ("answer", "latest"), ("answer", "question"), ("answers", "question"), ("give", "words"),
     ("keep", "comfort"), ("keep", "word"), ("serve", "day"), ("serve", "intent"), ("serves", "words"),
     ("shows", "exactly"), ("shows", "palette"), ("suit", "body"), ("suit", "day"), ("for", "longer"),
     ("suits", "hair"), ("suits", "face"), ("suit", "face"), ("suit", "contrast"), ("suits", "scale"), ("suit", "olive"),
@@ -179,9 +179,11 @@ class Запити(TestCase):
         return [(з["вид"], з["модель"]) for з in журнал["запити"]]
 
     def _розмова(self, хто):
-        з, = протокол.розмова({"репліки": [{"хто": "вона", "текст": "завтра йдемо з дружиною, вона буде в сукні"}],
-                               "дата": "2026-12-27", "ситуація": None, "профіль": {"мірки": {"зріст": 170}, **({"sex": хто} if хто else {})}})["запити"]
-        return [(з["вид"], з["модель"])]
+        голос, запис = (протокол.розмова({"репліки": [{"хто": "вона", "текст": "завтра йдемо з дружиною, вона буде в сукні"}],
+                                         "дата": "2026-12-27", "ситуація": None, "сказано": сказано,
+                                         "профіль": {"мірки": {"зріст": 170}, **({"sex": хто} if хто else {})}})["запити"][0]
+                       for сказано in (None, "Гарний план."))
+        return [("голос", голос["модель"]), (запис["вид"], запис["модель"])]
 
     def _розмір(self, хто):
         з, = протокол.розмір({"слова": "M, взуття 43", **({"sex": хто} if хто else {})})["запити"]
@@ -197,7 +199,7 @@ class Запити(TestCase):
                 with patch.multiple(слова_правил, **{назва: tuple(с for с in getattr(слова_правил, назва) if с.кому is None)
                                                      for назва in ("СЛОВА", "ПОЗНАЧКИ")}):
                     self.assertEqual(без_свого(запити("man")),
-                                     без_свого((в, про_нього.запит(в, м)) for в, м in запити(None)))
+                                     без_свого((в, про_нього.запит("розмова" if в == "голос" else в, м)) for в, м in запити(None)))
                 for вид, модель in чоловічі:
                     тіла = [json.loads(п["content"]) for п in модель["messages"]] + [модель.get("response_format")]
                     вказівки = (т.replace(про_нього.ВІН["en"], "") for т in _указівки(тіла))   # там і про саму стилістку
@@ -208,7 +210,7 @@ class Запити(TestCase):
         for вид, модель in (*self._збір("man"), *self._розмова("man")):
             роль = json.loads(модель["messages"][0]["content"])["task"].get("role", "")
             with self.subTest(вид=вид):
-                self.assertEqual("«готовий»" in роль, вид in ("розмова", "опис", "текст_картки"))
+                self.assertEqual("«готовий»" in роль, вид in ("голос", "розмова", "опис", "текст_картки"))
 
     def test_відповідь_про_нього_ядро_читає_як_свою(self):
         """Ті самі образи з тих самих відповідей: коди повернулись, склад не змінився."""
