@@ -382,7 +382,7 @@
       askedFrom='';
     }
     // Показана до кінця ходу відповідь дістає свої кнопки пізніше: вони теж мають бути видні.
-    if((last!==lastTurn||lastWriting&&!last?.пишеться)&&last&&following&&(!mobile.matches||drawerOpen||екранЖінки()==='mirror')){
+    if((last!==lastTurn||last?.тече||lastWriting&&!last?.пишеться)&&last&&following&&(!mobile.matches||drawerOpen||екранЖінки()==='mirror')){
       showLatest();
     }
     lastTurn=last;lastWriting=!!last?.пишеться;decorateChoices();renderPerson();
