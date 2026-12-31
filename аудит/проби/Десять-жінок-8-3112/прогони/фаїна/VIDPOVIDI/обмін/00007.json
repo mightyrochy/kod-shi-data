@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She works as a postwoman. The day in question is tomorrow. She will be on her feet all day. She will be by turns outdoors and in the post office branch. She wants trousers. She wants not to be cold. It is minus eighteen degrees outside. It is windy. She will be walking for about five hours.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": {\"value\": [{\"warms\": [\"well\", \"strongly\"]}], \"source\": \"her_words\"}, \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"trousers\", \"jeans\", \"joggers\", \"culottes\"]}, \"name\": \"штани\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"her_words\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"her_words\"}, \"role\": {\"value\": \"worker\", \"source\": \"her_words\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"tomorrow\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"deep_frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk_a_lot\", \"source\": \"derived\"}, \"walk_min\": {\"value\": 300, \"source\": \"her_words\"}, \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"below -8 C\", \"stages\": [{\"place\": \"unknown\", \"outdoors\": true, \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}, {\"place\": \"office\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"work\", \"stage\": 1, \"formality_range\": \"neat\", \"formality_branch\": \"business\"}], \"unknown\": [\"month\", \"wind_band\", \"precipitation\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Thermal top: close-fitting crew neck with long sleeves, hip length, charcoal (#36454F), merino wool\\nThermal leggings: close-fitting, ankle length, black (#1C1C1C), merino wool\\nSweater: relaxed-straight turtleneck, hip length, deep teal (#1F5C63), thick wool\\nTrousers: straight insulated trousers with room for the base layer, full length to cover the boot tops, dark navy (#1F2A44), windproof softshell with fleece lining\\nParka: straight hooded parka with two-way zip, storm flap, adjustable cuffs and deep pockets, mid-thigh length, dark navy (#1F2A44), windproof and water-resistant shell with down filling\\nSocks: cushioned hiking socks, mid-calf length, charcoal (#36454F), merino wool blend\\nBoots: lace-up insulated winter boots with a roomy toe and deep-tread cold-grip soles, above the ankle, black (#1C1C1C), waterproof leather with warm lining\\nHat: snug beanie with a fold that covers the ears, deep teal (#1F5C63), wool with fleece band\\nNeck warmer: close tube that pulls up over the chin and nose, short length, charcoal (#36454F), merino fleece\\nMittens: convertible mittens with fold-back tops over finger gloves, long cuff, black (#1C1C1C), windproof shell with wool lining\\n\\nThis outfit layers merino, thick wool and down to keep you very warm through hours of walking in hard frost, while the windproof parka and trousers block the wind. At the branch, you can take off the parka, hat and neck warmer and still look neat in the turtleneck and dark trousers. The convertible mittens free your fingers for sorting and handing over mail, and the grippy boots help you stay steady on snow and ice. Navy, charcoal and black make a calm work base, with deep teal adding color near your face.\"}],\"usage\":{\"input_tokens\":2354,\"output_tokens\":808},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.928
+ }
+}
