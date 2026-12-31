@@ -17,6 +17,7 @@ from ядро.кольори_схеми import кольори_схеми, нес
 from ядро.поняття import Факт  # noqa: E402
 from ядро.слова_правил import колір_образу, умови  # noqa: E402
 from ядро.стать import ЖІНКА, ЧОЛОВІК  # noqa: E402
+from ядро.величини.схема import ВхідСхеми, Схема  # noqa: E402
 from ядро.тести.записи_проб import рядок_запису  # noqa: E402
 from ядро.тести.ситуації import ситуація  # noqa: E402
 from ядро.тести.тест_слова_барви import М_ЯКЕ, СВІТЛЕ, _річ  # noqa: E402
@@ -163,6 +164,11 @@ class СловаКольоруОбразу(unittest.TestCase):
             слова = {п["id"]: п["rule"] for п in слова_правил.для("складання", під_день.день(день.ситуація, стать=стать), речі)}
             with self.subTest(стать=стать):
                 self.assertIn("one vivid item at most", слова["K-COL-02"])
+                for схема in (Схема("triad", автор="her"), Схема("tonal", автор="her"),
+                              Схема("analogous", автор="her", кольори={"гама": "насичені"}, автор_гами="her")):
+                    її = під_день.день(день.ситуація, стать=стать)
+                    її.__dict__["вхід_схеми"] = ВхідСхеми(схема)
+                    self.assertNotIn("K-COL-02", _коди(її, *речі), "задум її власний")
                 self.assertIn("vivid hair is the accent", слова["K-COMP-03"])
                 self.assertNotIn("in every outfit accent", слова["K-COMP-03"])
                 self.assertLessEqual(len(слова["K-COMP-03"]), слова_правил.НАЙДОВШЕ)
