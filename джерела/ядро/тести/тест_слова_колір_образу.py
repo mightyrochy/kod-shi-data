@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import портрет_вхід  # noqa: E402
+from face_features import ПОЛЕ_КОЛОРИТУ  # noqa: E402
 from ядро import під_день, річ, ситуація as ситуація_м, слова_правил  # noqa: E402
 from ядро.барви_складу import коди_основних  # noqa: E402
 from ядро.відтінки import ВІДТІНКИ  # noqa: E402
@@ -150,6 +151,21 @@ class СловаКольоруОбразу(unittest.TestCase):
         self.assertIn("optional and only away from her face", текст(день, (*речі, _річ("взуття", "moderate_green"))))
         при_обличчі = [р for р in речі if р.слот in ("верх", "верхній_шар")]
         self.assertNotIn("optional", текст(день, при_обличчі), "далекої речі цієї барви нема")
+
+    def test_яскраве_волосся_вже_акцент(self):
+        """K-COL-02: слово каже про волосся лише тоді, коли воно справді яскраве; акценту палітри день тоді не вимагає."""
+        день, речі = _записаний("ж1_робота")
+        self.assertNotIn("K-COL-02", _коди(день, *речі))
+        for стать in (ЖІНКА, ЧОЛОВІК):
+            день, речі = _записаний("ж1_робота")
+            день.ситуація.риси_портрета[ПОЛЕ_КОЛОРИТУ] = {
+                "поля": {"hair_depth": "mid_light", "hair_tone": "blue", "hair_grey": "none"}, "невідомо": {}, "слово": []}
+            слова = {п["id"]: п["rule"] for п in слова_правил.для("складання", під_день.день(день.ситуація, стать=стать), речі)}
+            with self.subTest(стать=стать):
+                self.assertIn("one vivid item at most", слова["K-COL-02"])
+                self.assertIn("vivid hair is the accent", слова["K-COMP-03"])
+                self.assertNotIn("in every outfit accent", слова["K-COMP-03"])
+                self.assertLessEqual(len(слова["K-COMP-03"]), слова_правил.НАЙДОВШЕ)
 
     def test_одна_насиченість_коли_речі_різні(self):
         """K-COMP-04: слово лише тоді, коли серед речей є і насичені, і приглушені; у схемі, де одну з двох барв
