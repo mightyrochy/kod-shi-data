@@ -623,18 +623,22 @@ button.як-слово{min-height:24px;background:none;border:0;padding:0;font:i
 .ан input::-webkit-inner-spin-button{appearance:none}
 .ан b{font:400 11px var(--текст);color:var(--олівець)}
 
-/* ── ДИПТИХ ДРАПІРОВКИ: обличчя у вікні між двома полями. ─────────────── */
-.диптих{display:flex;overflow:hidden;border:1px solid var(--межа);margin-top:10px}
-.стулка{flex:1;position:relative;cursor:pointer;padding:0;background:none;border:0;border-radius:0;display:block;color:inherit;clip-path:none}
-.стулка .поле-тло{height:200px;display:flex;align-items:center;justify-content:center}
-.стулка .вікно{width:132px;height:150px;overflow:hidden;display:block;
-  clip-path:polygon(18% 0,82% 0,100% 16%,100% 100%,0 100%,0 16%)}
-.стулка .вікно img{width:100%;height:100%;object-fit:cover;display:block}
-.стулка .назва{display:block;text-align:center;padding:11px 6px;font:500 14px/1.3 var(--текст);
-  color:var(--чорнило);background:var(--аркуш);border-top:1px solid var(--межа)}
-.стулка[aria-pressed="true"] .назва{background:var(--чорнило);color:var(--полотно)}
-.диптих .стулка+.стулка{border-left:1px solid var(--межа)}
-.однаково{display:block;width:100%;text-align:center;margin-top:2px}
+/* ── КОЛІР БІЛЯ ОБЛИЧЧЯ: два знімки поряд, вирізане обличчя просто на кольорі, назва на знімку. ── */
+.диптих{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:10px}
+.стулка{position:relative;display:block;min-width:0;padding:0;border:0;border-radius:0;clip-path:none;aspect-ratio:3/5;overflow:hidden;cursor:pointer;color:inherit;
+  background:linear-gradient(100deg,#0000 30%,#0000000d 44%,#ffffff1f 52%,#0000 66%),linear-gradient(#0000 62%,#00000014),var(--тканина)}
+/* метал має полиск, а не рівну фарбу */
+.стулка[data-метал=золото]{background:linear-gradient(104deg,#b98a1f,#d9b142 20%,#f3dc8c 33%,#d3a634 46%,#b98b22 62%,#e6c668 80%,#c0932a)}
+.стулка[data-метал=срібло]{background:linear-gradient(104deg,#9aa0a7,#c0c5ca 20%,#f0f3f5 33%,#bcc2c8 46%,#9ea5ac 62%,#dadee2 80%,#a7adb4)}
+.стулка img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.стулка img:not([src]){visibility:hidden}
+.стулка .назва{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:6px 14px;font:560 15px/1.25 var(--body-font,var(--текст));white-space:nowrap;
+  color:var(--ink,var(--чорнило));background:var(--bg,var(--аркуш));border-radius:var(--radius,0)}
+.стулка[aria-pressed="true"]{outline:3px solid var(--ink,var(--чорнило));outline-offset:-3px}
+.стулка[aria-pressed="true"] .назва{background:var(--ink,var(--чорнило));color:var(--bg,var(--полотно))}
+.стулка:focus-visible{outline:3px solid var(--accent,var(--чорнило));outline-offset:-3px}
+.диптих-тихі{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.диптих-тихі button{min-height:46px;text-align:center}
 .кадр{display:flex;gap:12px;align-items:center;margin:8px 0}
 .кадр span{font-size:12.5px;color:var(--олівець);min-width:78px}
 .кадр input[type=range]{flex:1;accent-color:var(--чорнило);height:40px;border:0}
@@ -1007,7 +1011,6 @@ pre{background:var(--аркуш);border:1px solid var(--межа);padding:12px;
 @media (hover:hover){
   .плитка:hover:not(.вибр){background:var(--папір)}
   .чип:hover:not(.вибр){border-color:var(--чорнило)}
-  .стулка:hover .назва{background:var(--папір)}
   button.тихо:hover{--кайма-колір:var(--чорнило)}
   button:not(.тихо):not(.текст):not(.далі):hover{opacity:1}
   /* лише не позначена: залита кнопка під курсором (і ПІСЛЯ дотику на телефоні, де наведення липне) лишає світлий напис —
@@ -2106,10 +2109,12 @@ html[data-знайомство] #проф-блок :is(.згода,.підказ
 #знай-стрічка>* { transition:opacity .4s ease; }
 #знай-стрічка>.минуле { opacity:.5; }
 #знай-стрічка>.минуле:is(:hover,:focus-within) { opacity:1; }
-#знай-стрічка .репліка.вона { justify-self:end; margin:0 0 0 41px; }
 #знай-стрічка .репліка.вона .фото-репліки { margin:0; }
-#знай-стрічка .фото-репліки.постать img { width:76px; height:128px; object-position:top; }
+:is(#знай-стрічка,#чат-знайомство) .фото-репліки.постать img { width:76px; height:128px; object-position:top; }
 .знай-слова { white-space:pre-line; }
+/* знайомство, що щойно скінчилось, лишається над розмовою: стрічка та сама */
+#чат-знайомство:empty { display:none; }
+#чат-знайомство { display:grid; gap:18px; margin-bottom:10px; }
 .studio .знай-тиха { min-height:44px; padding:0; border:0; background:none; font:inherit; color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
 .знай-стать { margin:4px 0 0; font-size:.88rem; color:var(--muted); }
 .знай-роздивляюся { margin-right:10px; color:var(--muted); }
@@ -2131,10 +2136,12 @@ html[data-знайомство] #проф-блок :is(.згода,.підказ
 .studio label.знай-фото { position:relative; display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:10px 24px; background:var(--ink); color:var(--bg); border:1px solid var(--ink); border-radius:var(--radius); font:560 1rem/1.2 var(--body-font); cursor:pointer; }
 .знай-фото input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
 .знай-фото:focus-within { outline:2px solid var(--accent); outline-offset:3px; }
-.знай-відповідь .стулка .поле-тло { height:190px; }
-.знай-відповідь .стулка .вікно { width:min(116px,84%); }
-.знай-кола { display:flex; align-items:center; gap:14px; }
-.знай-кола img { width:96px; height:96px; object-fit:cover; object-position:50% 25%; border-radius:50%; }
+/* пара бере всю ширину екрана, разом із місцем під знаком Люстерка; у низькому вікні — стільки, щоб видно було цілу */
+#знай-лист { margin-inline:calc(-1 * var(--pair-pad)); padding-inline:var(--pair-pad); }
+.знай-відповідь:has(.диптих) { margin-inline:calc(-1 * var(--pair-pad)); gap:4px; justify-items:center; }
+.знай-відповідь :is(.диптих,.диптих-тихі) { width:min(100%,520px,max(240px,(var(--pair-height,100dvh) - 330px) * 1.2)); }
+.знай-кола { display:flex; align-items:center; gap:4px; }
+.знай-кола img { width:88px; height:88px; margin-right:6px; object-fit:cover; object-position:50% 25%; border-radius:50%; }
 .studio .знай-коло { display:block; flex:none; box-sizing:border-box; width:46px; height:46px; min-height:0; padding:0; border:1px solid var(--hair); border-radius:50%; }
 .знай-коло.нема { background:linear-gradient(135deg,transparent 48%,var(--muted) 48% 52%,transparent 52%); }
 .studio button.знай-коло[aria-expanded] { box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--accent); }
@@ -2142,6 +2149,9 @@ html[data-знайомство] #проф-блок :is(.згода,.підказ
 .знай-сусідні { display:flex; flex-wrap:wrap; gap:8px; padding:5px; margin:-5px; }
 .studio .знай-сусідні .знай-коло { width:43px; height:43px; }
 .знай-риса { font-weight:600; }
+.знай-підписане { display:grid; justify-items:center; gap:6px; min-width:62px; font-size:.84rem; line-height:1.2; }
+.знай-кола:has(.знай-підписане:nth-of-type(4)) :is(img,.знай-підписане) { min-width:0; width:56px; }
+.знай-кола:has(.знай-підписане:nth-of-type(4)) img { height:56px; margin-right:0; }
 .знай-форма { display:grid; grid-template-columns:1fr 1fr; gap:16px; justify-items:start; }
 .знай-форма .поле { margin:0; width:100%; }
 .знай-форма :is(p,.pair-chat-tools,.studio-primary) { grid-column:1/-1; }

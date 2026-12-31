@@ -547,6 +547,6 @@
     if(id!=='write')closeDrawer();
     return reached.назва;
   }
-  window.MirrorRoom={go,guard,screens,openScreen,pair,ik,escape,modelReady,button,money,tone,dialog,close,route,showExtra,startWords,say,currentExtra:extraKey,activeProfile,available,register:(k,fn)=>actions.set(k,fn),refresh:schedule};
+  window.MirrorRoom={go,guard,openChat,screens,openScreen,pair,ik,escape,modelReady,button,money,tone,dialog,close,route,showExtra,startWords,say,currentExtra:extraKey,activeProfile,available,register:(k,fn)=>actions.set(k,fn),refresh:schedule};
   start();
 })();
