@@ -321,6 +321,8 @@ class Ситуація(_Поняття):
     # Речі, які твердо порадила їй стилістка в розмові, — умовами таблиці речі (`умови_речі`), по одній на місце. Це слово
     # стилістки, а не її: у `сказала` його нема, картка дня й розмова його не показують. Читає `вимоги.порада`.
     порада: tuple | None = field(default=None, metadata={"пропустити_none": True})
+    # Які уривки дня називали барву набору. Сам вибір набуває чинності лише після успіху на екрані.
+    слова_барв: tuple | None = field(default=None, metadata={"пропустити_none": True})
 
     @classmethod
     def з_json(кл, д):
@@ -368,6 +370,14 @@ class Ситуація(_Поняття):
             object.__setattr__(self, "не_прийнято", MappingProxyType({
                 ключ: tuple(уривки) for ключ, уривки in self.не_прийнято.items()
             }) if self.не_прийнято else None)
+        if self.слова_барв is not None:
+            if not isinstance(self.слова_барв, (list, tuple)) or any(
+                not isinstance(з, (list, tuple)) or len(з) != 4 or з[0] not in ("base", "accent")
+                or з[2] not in ("названі_речі", "бажання", "опис_дня") or not all(isinstance(ч, str) for ч in з)
+                for з in self.слова_барв
+            ):
+                raise ХибнеЗначення("Ситуація.слова_барв: роль, барва, поле й уривок")
+            object.__setattr__(self, "слова_барв", tuple(map(tuple, self.слова_барв)) or None)
         if self.запропоновано is not None:
             if not isinstance(self.запропоновано, (list, tuple)) or any(not isinstance(т, str) for т in self.запропоновано):
                 raise ХибнеЗначення("Ситуація.запропоновано: перелік тем")
