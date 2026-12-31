@@ -482,8 +482,11 @@ async function ходЯдромП(текст, фото, репліка, живи
     }
     return слово.текст;
   };
+  const {чекають} = СТАН_РОЗМОВИ_П;
   const інструмент = ч.результат || підготовка
     || (ч.tool && !ІНСТРУМЕНТИ_ЯДРА_П.includes(ч.tool.name) ? await інструментомП(ч.tool, запис, смугаПалітри, екран, сказати) : null);
+  /* нагоду чи профіль змінила сама дія: сказане під час ходу не зникає. Почала нову розмову вона — зникає, як і решта */
+  if (інструмент?.заміна && чекають !== СТАН_РОЗМОВИ_П.чекають) повернутиВВідП(чекають);
   const наслідок = ч.результат ? null
     : безОснови ? {action: 'set_palette', done: false, why: 'the colour asked for could not be set for the looks'}
     : запис.підготовка_палітри && !ч.tool ? {action: 'set_palette', done: false, why: 'no colour was chosen for her: she can name one or leave it to you'}
