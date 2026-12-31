@@ -56,13 +56,17 @@ class Смужка(unittest.TestCase):
 
     def test_назване_старше_за_шафу(self):
         for стать, вид in (("woman", "dress"), ("man", "suit")):
-            названа = НазванаРіч("темно-синю сукню" if стать == "woman" else "темно-синій костюм",
-                                {"place" if вид == "dress" else "kind": [вид], "colours.family": ["blue"], "colours.lightness": ["dark"]})
-            день = replace(ТЕАТР, сказала={**ТЕАТР.сказала, "названі_речі": (названа,)})
-            for шафа in ([], [річ("shirt", "top")]):
-                в = смужка(стать, шафа, день)[0]["вибір"]
-                self.assertIn("blue", в["база"])
-                self.assertIn("dark", в["база"])
+            for слова, родина, світлота, код in (
+                    ("темно-синє", "blue", "dark", "dark_blue"),
+                    ("світло-рожеве", "pink", "light", "light_pink"),
+                    ("темно-зелене", "green", "dark", "dark_green"),
+                    ("світло-блакитне", "blue", "light", "light_blue")):
+                названа = НазванаРіч(слова, {"place" if вид == "dress" else "kind": [вид],
+                                           "colours.family": [родина], "colours.lightness": [світлота]})
+                день = replace(ТЕАТР, сказала={**ТЕАТР.сказала, "названі_речі": (названа,)})
+                for шафа in ([], [річ("shirt", "top")]):
+                    with self.subTest(стать=стать, шафа=bool(шафа), колір=код):
+                        self.assertEqual(смужка(стать, шафа, день)[0]["вибір"]["база"], код)
 
     def test_вибір_відсіює_лише_свої(self):
         for стать, своя in (("woman", річ()), ("man", річ("shirt", "top"))):
@@ -158,7 +162,9 @@ class Смужка(unittest.TestCase):
         for стать, вид in (("woman", "dress"), ("man", "suit")):
             названа = НазванаРіч("світло-рожеве", {"kind": [вид], "colours.family": ["pink"], "colours.lightness": ["light"]})
             день = replace(ТЕАТР, сказала={**ТЕАТР.сказала, "названі_речі": (названа,)})
-            (слот, коди), = гп._названі_речі(день)
+            групи = list(гп._названі_речі(день))
+            слот = групи[0][0]
+            коди = {к for _, відтінки in групи for к in відтінки}
             for шафа in ([], [річ("shirt", "top")]):
                 with self.subTest(стать=стать, шафа=bool(шафа)):
                     код = смужка(стать, шафа, день)[0]["вибір"]["база"]
