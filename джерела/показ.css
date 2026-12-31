@@ -2115,12 +2115,12 @@ html[data-знайомство] #проф-блок :is(.згода,.підказ
 .знай-крапки i:nth-child(3) { animation-delay:.32s; }
 @keyframes знай-слухає { 0%,70%,100% { opacity:.25; } 35% { opacity:1; } }
 @media (prefers-reduced-motion:reduce) { .знай-крапки i { animation:none; opacity:.6; } #знай-стрічка>* { transition:none; } }
-.знай-відповідь .ряд .знай-тиха { margin-left:4px; }
 .знай-відповідь { display:grid; gap:14px; justify-items:start; min-width:0; margin-left:41px; }
 .знай-відповідь:empty { display:none; }
 .знай-відповідь p { margin:0; font-size:.94rem; line-height:1.45; }
 .знай-відповідь :is(.pair-chat-tools,.ряд,.диптих,.мітка) { margin:0; }
 .знай-відповідь .pair-chat-tools button { font-size:1rem; padding:8px 18px; }
+.знай-відповідь .pair-chat-tools .знай-тиха { padding:0; }
 .знай-відповідь :is(.диптих,.список,.записи-уподобань,.знай-форма) { width:100%; }
 .знай-стовп { display:grid; gap:8px; justify-items:start; }
 .знай-стовп small { font-size:.84rem; color:var(--muted); }
