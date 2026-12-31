@@ -978,7 +978,7 @@ def _опис_keep_by():
                                        "colour of a palette may be loud",
     "palette_saturation_from_clarity": "the accent is as saturated as the colours of her own features",
     "palette_saturation_her_word": "she named the saturation herself",
-    "palette_saturation_from_her_base": "the accent is as saturated as the base she named",
+    "palette_saturation_from_her_base": "the accent is as saturated as the colour she named",
     "palette_dark_from_face": "the dark colour is about as dark as the darkest of her features (values.feature: hair, "
                               "eyes or skin)",
     "palette_light_from_face": "the light colour is about as light as the lightest of her features (values.feature: "
@@ -1521,8 +1521,9 @@ def _опис_keep_by():
     "stylist_will_choose": "until she chooses, the stylist picks the scheme and base for her occasion",
     "stylist_chose_scheme": "the stylist chose the scheme for this outing: items are picked for it and the "
                             "accent is checked against it (values: scheme — the scheme's name)",
-    "stylist_chose_base": "the stylist chose the base, the outfit's main colour (values: base — the colour's "
-                          "name; shade — light or dark if known)",
+    "stylist_chose_base": "the stylist chose the base, the main colour of today's palette, before putting outfits "
+                          "together: she looks for large pieces in it (values: base — the colour's name; shade — light "
+                          "or dark if known). Speak of the palette, not of a finished outfit",
     "stylist_chose_saturation": "the stylist chose the outfit's colour saturation (values: saturation — "
                                 "muted, medium, vivid)",
     "stylist_accent_place": "the stylist says where the look's accent is (values: accent_in — jewellery: the accent "
@@ -4099,9 +4100,9 @@ if _спільні:
                                  "the longer line she asked for",
     "outfit_leg_line_low_vamp": "the low-cut shoe carries the visible line of the leg towards the toes",
     "outfit_boot_shaft_at_widest_calf": "the visible top edge of the boot shaft sits at the widest part of the calf",
-    "palette_base_missing_on_big_items": "the base colour chosen for the outfit is certainly on none of its visible major "
-                                         "items. Unless she picked it herself, it is a starting point, not a test: keep "
-                                         "the outfit if it works for her day",
+    "palette_base_missing_on_big_items": "the base of today's palette, which she was told is its main colour, is certainly "
+                                         "on none of this outfit's visible major items (values: base — the colour). Her day "
+                                         "comes first: an outfit that serves it better may depart, but then she is told why",
     "lightest_item_on_goal_zone": "the visible item covering the zone she wants to draw attention away from is certainly "
                                   "lighter, by a step of lightness, than every other visible major item, so it pulls "
                                   "the eye there",

@@ -25,10 +25,10 @@ from .картка import ДОГЛЯД_ПІСЛЯ, ЇЇ_ВИБІР, ПОЛЯ_Д�
 from .вимоги import Звірка, бажання as _бажання_дня, збіг_кольору, лише_колір, місця
 from .пул import ДОБІР, СЛОТИ, номерами, черга_слота
 from .розмір_частин import МіраЧастин
-from .величини import ПРО_ВИБІР, _вдягнено
+from .величини import ПРО_ВИБІР, СЛОВА_ВІДСТУПУ, _вдягнено
 from .величини.метали import ТОН_ЇЇ_МЕТАЛУ, тони_металу
 from .величини.силует import у_тон_низові
-from .величини.схема import ЇЇ_АВТОРИ, її_обране
+from .величини.схема import ЇЇ_АВТОРИ, стилістчине, її_обране
 from .стать import ЖІНКА, з_профілю
 
 НАРЯД = None
@@ -115,8 +115,8 @@ def _ключі_пулу(колонки, з_гардеробом=False):
                           "neutral — a neutral background colour, which may have a hue; other — a known colour outside the scheme, offered with this "
                           "mark; unknown or an empty cell — its colour is not known"),
         ("palette_colour", "which colours of the palette chosen for today (person.palette, palette_colours and base) this "
-                           "item carries; the outfit is meant to be built from them, and an item without this mark, an "
-                           "empty cell, is still allowed"),
+                           "item carries; the outfit is built from them, and an item without this mark, an empty cell, "
+                           "only completes them"),
     )
     return {к: опис for к, опис in ключі if к in колонки}
 
@@ -325,6 +325,13 @@ def _палітра(ситуація, вид):
     if дані.get("scheme"):
         дані["scheme_colours"] = _кольори_дротом(план.get("кольори"))
     return {**підсумок, "value": дані}
+
+
+def _палітру_названо(палітра):
+    """Чи є в палітрі запиту основа, яку людина обрала чи почула від стилістки: від неї образ не відступає мовчки."""
+    значення = палітра.get("value") if isinstance(палітра, dict) else None
+    основа = значення.get("base") if isinstance(значення, dict) else None
+    return isinstance(основа, dict) and основа.get("chosen_by") in (*ЇЇ_АВТОРИ, "stylist")
 
 
 def _кольори_дротом(кольори):
@@ -1012,8 +1019,9 @@ def межа_картки(картка, ситуація, *, записи=None, 
     if поля is None:   # відповідь під її фото — не пояснення складу
         межа.початок = _початок(картка, ситуація)
         # заперечення стилістки судові («вищий, ніж у попередньої пари») і невідоме — не зміст пояснення: перше лишається
-        # між ними, друге за кнопкою «Чого я не знаю» каже код
-        межа.поза_запитом |= {н for н, ф in межа.факти.items() if ф["state"] == ХІД_СТИЛІСТКИ}
+        # між ними, друге за кнопкою «Чого я не знаю» каже код. Чому образ відступив від палітри, вона має почути (#7736)
+        межа.поза_запитом |= {н for н, ф in межа.факти.items() if ф["state"] == ХІД_СТИЛІСТКИ
+                              and межа.факти[ф["finding"]]["state"] not in СЛОВА_ВІДСТУПУ}
         _лінія_складу(межа, прочитані)
         _сліди_носіння(межа, прочитані)
     невідоме = list(картка.невідоме)
@@ -1991,7 +1999,7 @@ def запит(вид, пул, ситуація, профіль, *, образи
         тіло["needed"] = _потреби_запиту(пул)
     коди = []
     if образи:
-        обране = її_обране(ситуація)
+        обране = {**стилістчине(ситуація), **її_обране(ситуація)}
         тіло["verdict"] = [_образ(о, вироки[о.ід], опис=вид == "опис", обране=обране) for о in образи]
         передано = {з["id"] for о in тіло["verdict"] for з in (*о["findings"], *о.get("supports", ()))}
         коди.extend(код for о in образи for з in вироки[о.ід].заяви if з.ід in передано
@@ -2012,6 +2020,8 @@ def запит(вид, пул, ситуація, профіль, *, образи
     if вид in ("складання", "ремонт", "вибір") and пул.тиждень:
         тіло["week"] = пул.тиждень
         тіло["task"]["rules"].insert(1, _ЗАДАЧІ["тиждень"]["складання" if вид == "складання" else "вибір"])
+    if вид in _ЗАДАЧІ["палітра"] and _палітру_названо(тіло["person"]["palette"]):
+        тіло["task"]["rules"].insert(1, _ЗАДАЧІ["палітра"][вид])
     if вид in ("складання", "ремонт", "вибір"):
         тіло["selection_policy"] = {"priority": ["her occasion, day and intent", "distinct outfit idea"],
                                     "findings_are_scores": False}
