@@ -84,11 +84,38 @@ const ПЕРЕХОДИ = {'пал-кнопка': 'палітра', 'обр-зм�
   'заслона': 'аркуш-закрити'},
   Object.fromEntries(Object.keys(ПЕРЕХОДИ).map(і => [і, 'перехід']))));
 [...$('нитка').children].forEach(б => б.addEventListener('click', п => Екран.відЖінки('крок', п, б)));
-/* Клавіатура в аркуші: Escape закриває, Tab ходить колом по його полях. */
+/* КЛАВІАТУРА. Одне визначення «на цьому можна стояти фокусом» — для аркуша й для загубленого фокуса. */
+const ФОКУСНІ = 'button, input, select, textarea, a[href], summary, [tabindex]';
+function придатнийФокус(в){
+  return !!в && в.isConnected && в.tabIndex >= 0 && !в.matches(':disabled') && !в.closest('[inert]')
+    && !!в.getClientRects().length && getComputedStyle(в).visibility === 'visible';
+}
+/* Кнопка, натиснута з клавіатури, зникла чи погасла (пейджер на краю, «Приміряти образ», інший екран) — фокус стає
+   на найближче придатне поруч із нею, а не на `body`, де його не видно. Мишу й дотик (`detail > 0`) не чіпає. */
+let відкладенийФокус = [];
+/* Нова дія людини скасовує заплановане: інакше фокус перескочив би вже після неї. */
+for (const подія of ['pointerdown', 'keydown', 'click'])
+  document.addEventListener(подія, () => { відкладенийФокус.forEach(clearTimeout); відкладенийФокус = []; }, true);
+document.addEventListener('click', е => {
+  const кн = document.activeElement;
+  if (е.detail !== 0 || !кн || кн === document.body || !кн.contains(е.target)) return;
+  const предки = [];
+  for (let в = кн.parentElement; в && в !== document.body; в = в.parentElement) предки.push(в);
+  const повернути = () => {
+    const тут = document.activeElement;
+    if (тут && тут !== document.body && (тут !== кн || придатнийФокус(кн))) return;
+    if (придатнийФокус(кн)){ кн.focus(); return; }
+    for (const предок of предки){
+      const поруч = предок.isConnected && [...предок.querySelectorAll(ФОКУСНІ)].find(придатнийФокус);
+      if (поруч){ поруч.focus(); return; }
+    }
+  };
+  /* двічі: екран малюється одразу, а плитки й фото — трохи згодом */
+  відкладенийФокус = [300, 1500].map(мс => setTimeout(повернути, мс));
+}, true);
+/* В аркуші: Escape закриває, Tab ходить колом по його полях. */
 function фокусиАркуша(){
-  return [...$('аркуш').querySelectorAll('button, input, select, textarea, a[href], summary, [tabindex]')]
-    .filter(в => в.tabIndex >= 0 && !в.matches(':disabled') && !в.closest('[inert]')
-      && в.getClientRects().length && getComputedStyle(в).visibility !== 'hidden');
+  return [...$('аркуш').querySelectorAll(ФОКУСНІ)].filter(придатнийФокус);
 }
 document.addEventListener('keydown', е => {
   if (!Екран.стан.аркуш) return;
@@ -120,9 +147,7 @@ function знятиАркуш(){
   /* Збій того, хто домальовує після аркуша, не ковтається: фокус повертається, а виняток іде далі. */
   try { if (аркуш.після) аркуш.після(); }
   finally {
-    const ф = [аркуш.відкривач, аркуш.повернення && аркуш.повернення()].find(в => в && в.isConnected && в.tabIndex >= 0
-      && !в.matches(':disabled') && !в.closest('[inert]') && в.getClientRects().length
-      && getComputedStyle(в).visibility === 'visible');
+    const ф = [аркуш.відкривач, аркуш.повернення && аркуш.повернення()].find(придатнийФокус);
     if (ф) ф.focus({preventScroll: true});
   }
 }
