@@ -1,0 +1,73 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f5:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://nvbrand.ua/image/cache/catalog/11.22/muzhskoj-ryukzak-ruchnoj-raboty-iz-naturalnoj-polumatovoj-kozhi-konyachnogo-cveta-600x700.JPG"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f6:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://img.svitavto.com/prom-catalog/937s1/0.jpg"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f7:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://diadia.ua/image/cachewebp/catalog/2025-11/19-11/D16998006-1500x2000.webp"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Catalogue photo for item f8:"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "url",
+       "url": "https://opium.in.ua/sites/default/files/styles/2560x1600x/public/2023-09/shapka-opium-sira_0.jpg.webp?itok=scc5UHvG"
+      }
+     },
+     {
+      "type": "text",
+      "text": "{\"task\":{\"role\":\"Ти стилістка Люстерка. Він чоловік: усе, що узгоджене з ним, — у чоловічому роді («ти хотів», «готовий»); про себе кажеш у жіночому («я обрала»).\",\"rules\":[\"Пиши українською кирилицею, від першої особи, на «ти» — так, як жива стилістка каже це вголос: короткі прості речення, одна думка в реченні, слова звичайні. Одне says — одне речення. Напиши одразу, без чернеток і перевірок: форму звірить код.\",\"text — два або три речення: чому саме ці речі йому на цей день. Візьми найвагоміше: його прохання, місце, дорогу чи погоду, те, що речі роблять разом. Решту речей, їх крій, довжину й візерунок не переказуй; незручність і ризик — в advice. Перше речення почни з місця чи нагоди. Його день — f10, f11, f12, f13, f14: дня не переказуй, він — причина, і хоч раз стоїть в about поруч із річчю.\",\"advice — одна порада або дві: як вдягти й носити ці речі (заправити, застебнути, зав’язати, випустити поверх), щоб образ того дня краще виглядав чи служив, і що це дасть. Опора — знахідка або те, як річ зроблена чи носиться, з facts. Того, що він зробить і без тебе, та як річ доглядати, класти чи вішати, не радь. words у way_to_wear — твоя ж порада: скажи її просто, на «ти». Готова дія — f18: з неї починай.\",\"Кажи лише те, що є у facts, — словами, а не кодом чи назвою поля; about — номери цих фактів, числа — лише звідти. Обставин, яких він не назвав (лід, слизько, дощ), не додавай. Не обіцяй, що йому буде тепло. Не кажи про його тіло й мірки, про каталог, крамницю, фото, інші варіанти й заміни та про те, чого ти не перевірила.\",\"Його власну річ — f1, f2, f3, f4 — назви в text. «Твій», «твоя» — лише про його речі: f1, f2, f3, f4.\",\"Кольоровий акцент — лише речі з items факту f16; називаєш його — додай цей номер в about.\",\"Назву речі, що має forms, став знаком {номер:форма}: форма — одна з її forms дослівно, у відмінку, якого просить речення, наприклад «з {f1:темно-синіми чиносами}». Іншу річ чи факт познач номером у дужках після слова.\",\"style_rules дотримай, але не згадуй.\",\"Поверни один JSON-об’єкт за answer_schema.\",\"Звір надіслані фото з фактами відповідних речей. У wrong_photos назви нові невідповідності номерами їхніх фактів. Спостереження з фото до речень не додавай.\"],\"states\":[\"- his_words — що ще він сказав про себе, свій день чи образ (quote — його слова).\",\"- stylist_choice — свідомий хід стилістки (reason — причина): поясни його з огляду на обрані речі; є finding — кажучи про ту знахідку, скажи й цю причину.\",\"- item — річ цього складу.\",\"- outfit_accent_carriers — суд підтвердив кольоровий акцент на речах з items.\",\"- finding_action — що йому зробити з речами з items за знахідкою finding (label — сама дія): це опора поради в advice; порада називає в about річ і цей факт.\",\"- known — відомий факт його ситуації (field — поле, value — значення): про нього не питай; це опора, а не новина.\",\"- palette_base_missing_on_big_items — знахідка про речі з items (без items — про весь образ); label — що саме, вже його словами: скажи це про ці речі.\",\"- no_thermal_layer_under_trousers_in_frost — знахідка про речі з items (без items — про весь образ); label — що саме, вже його словами: скажи це про ці речі.\"]},\"style_rules\":[{\"id\":\"T6-4\",\"rule\":\"A reason says what in the piece does it and what that gives him on this day; add a condition only when it holds under no other. Say it in short plain sentences, one thought each. Name a weak point only with what he can do about it. Never cite a rule.\"},{\"id\":\"K-SIG-01\",\"rule\":\"Confidence, status, mood, looking costly, fit and staying warm cannot be known, nor fashion past a dated note given here. Do not claim or announce it: say what is visible in the piece and what it gives him. No figure or colour type; his body has no flaws.\"},{\"id\":\"R-PP-01\",\"rule\":\"Say how a look may be read only when he wants an impression: as a possibility, for the people, place and occasion he named, and as an option he can decline. If he does not, say nothing of what people will think.\"},{\"id\":\"K-CRA-03\",\"rule\":\"How it is worn shifts the look: tucked or buttoned is stricter; an open collar, rolled sleeves or turned-up hems easier: at most two of them, toward his occasion.\"}],\"answer_schema\":{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"advice\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false},\"minItems\":0},\"left_out\":{\"type\":\"array\",\"minItems\":0,\"items\":{\"type\":\"object\",\"properties\":{\"about\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"pattern\":\"^f[0-9]+$\"},\"minItems\":1},\"says\":{\"type\":\"string\",\"minLength\":1}},\"required\":[\"about\",\"says\"],\"additionalProperties\":false}},\"wrong_photos\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"minLength\":1},\"minItems\":0}},\"required\":[\"text\",\"advice\",\"wrong_photos\"],\"additionalProperties\":false},\"photos\":[\"f5\",\"f6\",\"f7\",\"f8\"],\"confirmed_wrong_photos\":[],\"facts\":{\"f1\":{\"state\":\"item\",\"slot\":\"bottom\",\"label\":\"темно-сині чиноси\",\"forms\":{\"nominative\":\"темно-сині чиноси\",\"genitive\":\"темно-синіх чиносів\",\"dative\":\"темно-синім чиносам\",\"accusative\":\"темно-сині чиноси\",\"instrumental\":\"темно-синіми чиносами\",\"locative\":\"темно-синіх чиносах\"},\"color\":\"темно-синій\"},\"f2\":{\"state\":\"item\",\"slot\":\"top\",\"label\":\"біла сорочка\",\"forms\":{\"nominative\":\"біла сорочка\",\"genitive\":\"білої сорочки\",\"dative\":\"білій сорочці\",\"accusative\":\"білу сорочку\",\"instrumental\":\"білою сорочкою\",\"locative\":\"білій сорочці\"},\"color\":\"білий\"},\"f3\":{\"state\":\"item\",\"slot\":\"shoes\",\"label\":\"чорні черевики\",\"forms\":{\"nominative\":\"чорні черевики\",\"genitive\":\"чорних черевиків\",\"dative\":\"чорним черевикам\",\"accusative\":\"чорні черевики\",\"instrumental\":\"чорними черевиками\",\"locative\":\"чорних черевиках\"},\"color\":\"чорний\",\"material\":\"шкіра / лакова шкіра / замша\"},\"f4\":{\"state\":\"item\",\"slot\":\"outerwear\",\"label\":\"темно-зелена парка\",\"forms\":{\"nominative\":\"темно-зелена парка\",\"genitive\":\"темно-зеленої парки\",\"dative\":\"темно-зеленій парці\",\"accusative\":\"темно-зелену парку\",\"instrumental\":\"темно-зеленою паркою\",\"locative\":\"темно-зеленій парці\"},\"color\":\"темно-зелений\"},\"f5\":{\"state\":\"item\",\"slot\":\"bag\",\"label\":\"коньячний рюкзак\",\"forms\":{\"nominative\":\"коньячний рюкзак\",\"genitive\":\"коньячного рюкзака\",\"dative\":\"коньячному рюкзаку\",\"accusative\":\"коньячний рюкзак\",\"instrumental\":\"коньячним рюкзаком\",\"locative\":\"коньячному рюкзаку\"},\"color\":\"коньячний\",\"material\":\"шкіра (натуральне)\"},\"f6\":{\"state\":\"item\",\"slot\":\"gloves\",\"label\":\"чорні рукавички\",\"forms\":{\"nominative\":\"чорні рукавички\",\"genitive\":\"чорних рукавичок\",\"dative\":\"чорним рукавичкам\",\"accusative\":\"чорні рукавички\",\"instrumental\":\"чорними рукавичками\",\"locative\":\"чорних рукавичках\"},\"color\":\"чорний\",\"material\":\"шкіра (натуральне)\",\"surface\":\"гладка / зерниста\",\"insulation\":\"светрова в'язка\",\"warmth\":\"добре\"},\"f7\":{\"state\":\"item\",\"slot\":\"scarf\",\"label\":\"шоколадний шарф\",\"forms\":{\"nominative\":\"шоколадний шарф\",\"genitive\":\"шоколадного шарфа\",\"dative\":\"шоколадному шарфу\",\"accusative\":\"шоколадний шарф\",\"instrumental\":\"шоколадним шарфом\",\"locative\":\"шоколадному шарфі\"},\"color\":\"шоколадний\",\"material\":\"светрова в'язка\",\"fiber\":\"віскоза, еластан, поліамід\",\"surface\":\"рубчик\"},\"f8\":{\"state\":\"item\",\"slot\":\"headwear\",\"label\":\"сіра шапка\",\"forms\":{\"nominative\":\"сіра шапка\",\"genitive\":\"сірої шапки\",\"dative\":\"сірій шапці\",\"accusative\":\"сіру шапку\",\"instrumental\":\"сірою шапкою\",\"locative\":\"сірій шапці\"},\"color\":\"сірий\",\"material\":\"светрова в'язка\",\"fiber\":\"вовна, акрил\",\"surface\":\"рубчик\",\"warmth\":\"добре\"},\"f9\":{\"state\":\"item\",\"slot\":\"інше\",\"label\":\"темно-сині теплі шкарпетки\",\"item_type\":\"шкарпетки\",\"addition\":true},\"f10\":{\"state\":\"known\",\"field\":\"подія\",\"value\":{\"значення\":\"день народження тещі в ресторані … з пʼятої до десятої\",\"джерело\":\"її_слова\",\"уривок\":\"день народження тещі в ресторані … з пʼятої до десятої\",\"з_чого\":[],\"межі\":null}},\"f11\":{\"state\":\"known\",\"field\":\"етапи\",\"value\":{\"значення\":\"потім додому пішки … до десятої\",\"джерело\":\"її_слова\",\"уривок\":\"потім додому пішки … до десятої\"}},\"f12\":{\"state\":\"known\",\"field\":\"смуга_погоди\",\"value\":{\"значення\":\"мінус два\",\"джерело\":\"її_слова\",\"уривок\":\"мінус два\",\"з_чого\":[],\"межі\":null,\"градуси\":-2}},\"f13\":{\"state\":\"known\",\"field\":\"опади\",\"value\":{\"значення\":\"сніг\",\"джерело\":\"її_слова\",\"уривок\":\"сніг\",\"з_чого\":[],\"межі\":null}},\"f14\":{\"state\":\"known\",\"field\":\"рух\",\"value\":{\"значення\":\"потім додому пішки\",\"джерело\":\"її_слова\",\"уривок\":\"потім додому пішки\",\"з_чого\":[],\"межі\":null}},\"f15\":{\"state\":\"his_words\",\"quote\":\"мені 44\"},\"f16\":{\"state\":\"outfit_accent_carriers\",\"items\":[\"f5\"]},\"f17\":{\"state\":\"no_thermal_layer_under_trousers_in_frost\",\"items\":[\"f1\"],\"label\":\"у такий холод на ногах тут лише штани\"},\"f18\":{\"state\":\"finding_action\",\"items\":[\"f1\"],\"label\":\"вдягни під них термобілизну й товсті довгі шкарпетки\",\"finding\":\"f17\"},\"f19\":{\"state\":\"palette_base_missing_on_big_items\",\"items\":[\"f2\",\"f4\"],\"label\":\"основним кольором палітри я взяла графітовий, але великі речі цього образу іншого кольору\"},\"f20\":{\"state\":\"stylist_choice\",\"items\":[\"f2\",\"f4\"],\"reason\":\"Графітової великої речі серед ваших немає, а ви хочете образ зі своїх речей, тому основою стає темно-зелена парка.\",\"finding\":\"f19\"},\"f22\":{\"state\":\"known\",\"items\":[\"f5\"],\"field\":\"details\",\"value\":\"silver-toned metal zip arching over the top and down the sides; rounded leather piping outlining the whole front panel; blind-embossed \\\"NV\\\" monogram, upper centre of front; short leather top carry handle fixed with silver rivets\"},\"f23\":{\"state\":\"known\",\"items\":[\"f6\"],\"field\":\"details\",\"value\":\"two long lengthwise stitched seam lines on back, running from fingers to opening\"},\"f24\":{\"state\":\"known\",\"items\":[\"f8\"],\"field\":\"pattern\",\"value\":\"grey and white flecked yarn\"},\"f25\":{\"state\":\"known\",\"items\":[\"f8\"],\"field\":\"details\",\"value\":\"deep folded ribbed cuff; small black vertical woven tab with white \\\"OPIUM\\\" lettering on the cuff\"},\"f26\":{\"state\":\"known\",\"items\":[\"f2\"],\"field\":\"way_to_wear\",\"value\":{\"hem_visible\":\"no\",\"visible_under_coat\":\"yes\",\"words\":\"Заправте в чиноси, верхній ґудзик розстебніть.\"}},\"f27\":{\"state\":\"known\",\"items\":[\"f7\"],\"field\":\"way_to_wear\",\"value\":{\"near_face\":\"yes\",\"visible_under_coat\":\"yes\",\"words\":\"Надворі обгорніть навколо шиї та заправте кінці під парку.\"}},\"f28\":{\"state\":\"known\",\"items\":[\"f8\"],\"field\":\"way_to_wear\",\"value\":{\"words\":\"Одягніть на вулиці, відворот опустіть на вуха.\"}}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet",
+   "x-images-dropped": "0"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"text\\\":[{\\\"about\\\":[\\\"f10\\\",\\\"f2\\\",\\\"f1\\\"],\\\"says\\\":\\\"На день народження тещі в ресторані {f2:біла сорочка} дає твоїм {f1:темно-синім чиносам} світлий і охайний верх.\\\"},{\\\"about\\\":[\\\"f20\\\",\\\"f19\\\",\\\"f4\\\"],\\\"says\\\":\\\"Я взяла основним графітовий, але ти хотів образ зі своїх речей без великої графітової, тож основою стала {f4:темно-зелена парка}.\\\"},{\\\"about\\\":[\\\"f5\\\",\\\"f16\\\"],\\\"says\\\":\\\"А {f5:коньячний рюкзак} додає сюди кольоровий акцент.\\\"}],\\\"advice\\\":[{\\\"about\\\":[\\\"f18\\\",\\\"f17\\\",\\\"f1\\\",\\\"f9\\\",\\\"f12\\\",\\\"f14\\\"],\\\"says\\\":\\\"Вдягни під {f1:темно-сині чиноси} термобілизну й товсті довгі шкарпетки (f9), бо додому ти йдеш пішки в мінус два.\\\"},{\\\"about\\\":[\\\"f27\\\",\\\"f7\\\",\\\"f4\\\",\\\"f11\\\"],\\\"says\\\":\\\"Коли підеш додому, обгорни {f7:шоколадний шарф} навколо шиї й заправ кінці під {f4:темно-зелену парку}, щоб шия була прикрита.\\\"}],\\\"wrong_photos\\\":[]}\"}],\"usage\":{\"input_tokens\":13768,\"output_tokens\":1780},\"stop_reason\":\"end_turn\"}",
+  "секунд": 14.528
+ }
+}

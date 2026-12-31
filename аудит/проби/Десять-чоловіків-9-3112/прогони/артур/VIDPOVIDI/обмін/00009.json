@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"his_day_in_words\": \"He is a guest at a friend's wedding. The wedding is on Saturday. The invitation sets a cocktail dress code. The invitation rules out black. He wears clothing size 54. His shoe size is 44. The marriage registration is at three o'clock. Afterwards there is a restaurant until night. He is going there by taxi. It is minus four degrees outside. He has a beard. He is asking which shirt collar to choose. He does not want a tie.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"речі\": [{\"colours.family\": [\"black\"]}, {\"kind\": [\"necktie\", \"bow tie\"], \"place\": [\"neckwear\"]}]}, \"source\": \"his_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"shirt\"]}, \"name\": \"сорочки\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"his_words\"}], \"day\": {\"occasion\": {\"value\": \"wedding_guest\", \"source\": \"his_words\"}, \"role\": {\"value\": \"guest\", \"source\": \"his_words\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"saturday\", \"source\": \"his_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"formality\": {\"value\": \"smart\", \"source\": \"his_words\"}, \"movement\": {\"value\": \"sit\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"formality_range\": {\"value\": \"smart\", \"source\": \"computed\", \"from\": [\"formality\", \"dress_code\"]}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": {\"value\": \"cocktail\", \"source\": \"his_words\"}, \"weather_band_range\": \"-8 to below 2 C\", \"formality_branch\": {\"value\": \"social\", \"source\": \"his_words\"}, \"stages\": [{\"place\": \"wedding\", \"outdoors\": \"unknown\", \"part_of_day\": \"day\", \"source\": \"his_words\", \"occasion\": \"wedding_guest\"}, {\"place\": \"festive_dinner\", \"outdoors\": \"unknown\", \"part_of_day\": \"evening\", \"source\": \"his_words\", \"occasion\": \"wedding_guest\"}], \"place\": \"wedding\", \"unknown\": [\"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Shirt: slim-regular dress shirt with a semi-spread collar that has firm points and is worn open by one button, long sleeves with single cuffs, hip length, white (#F7F6F2), cotton twill\\nJacket: single-breasted, two-button, softly structured suit jacket with notch lapels, classic length covering the seat, deep navy (#1F2A44), wool flannel\\nTrousers: straight, gently tapered suit trousers with a flat front, full length with a slight break, deep navy (#1F2A44), matching wool flannel\\nOvercoat: single-breasted tailored coat with a notch collar, knee length, mid charcoal grey (#4A4D52), heavy wool and cashmere blend\\nShoes: plain-toe or cap-toe Derby in your size 44, ankle-low, dark brown (#4A2C20), polished leather with a thin grippy rubber sole\\nSocks: fine ribbed dress socks, mid-calf, deep navy (#1F2A44), merino wool\\nBelt: slim dress belt with a simple silver-tone buckle, standard width, dark brown (#4A2C20), smooth leather\\nPocket square: neatly folded, small visible edge, burgundy (#6E1F2F), silk\\nScarf: long flat scarf, mid-chest length when draped, burgundy (#6E1F2F), wool\\nGloves: close-fitting, wrist length, dark brown (#4A2C20), lined leather\\n\\nChoose a semi-spread collar: it stands neatly under the jacket without a tie and leaves clear space below your beard, while a button-down would look more casual than the invitation asks. The navy flannel suit meets the cocktail code without any black and stays comfortable from the registration through a long seated dinner. The white shirt and burgundy accents give the look a festive lift for a wedding. The heavy coat, scarf, gloves and rubber soles cover the frosty trips to and from the taxi, and you can take the outer layers off indoors.\"}],\"usage\":{\"input_tokens\":2488,\"output_tokens\":658},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.954
+ }
+}
