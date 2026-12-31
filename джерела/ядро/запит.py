@@ -2476,6 +2476,13 @@ def запит_розмови(ситуація, репліки, *, модель=
             "colours keys alone, hers no) and request set_palette without base or accent. reply then says that you keep this "
             "colour for her looks and that the colour sets appear once she adds those colours to her profile; never say that "
             "you are choosing, opening or preparing colours.")
+    if про_день and (бракує := інструменти.get("бракує_для_збору")):
+        тіло["build_needs"] = list(бракує)
+        правила.append(
+            "build_needs is what her profile still lacks: no looks are put together without it. With need build, and when you "
+            "say that you can start, name it as a friend and say what it is for: colours of skin, hair and eyes — which "
+            "colours suit her; measurements — that things fit. The form for it opens by itself; she may say there "
+            "that she does not know her measurements. Do not promise looks before that.")
     if про_день and "looks_on_screen" in переліки:
         правила.extend(задача["on_screen_rules"])
     if про_день and "her_things" in переліки:
@@ -2605,6 +2612,18 @@ def запит_зведення(ситуація, репліки, *, модел�
                               **_контекст_репліки(р), **({"photos": р["фото"]} if р.get("фото") else {})}
                              for р in репліки]}
     return _запит_мови("зведення", тіло, ситуація, модель, спроба)
+
+
+def запит_слова(репліки, результат, ситуація, *, модель=None, спроба=1, повтор=None):
+    """Короткий запит після дії, наслідок якої відомий лише по ній (`слово_після`): кінець розмови, факти й той самий
+    голос, що в розмові. Дня, речей і договору він не несе, тож відповідь іде за секунди."""
+    задача, голос = _ЗАДАЧІ["слово"], _ЗАДАЧІ["розмова"]["rules"]
+    тіло = {"task": {"role": задача["role"], "rules": [*(голос[н] for н in задача["keep"]), *задача["rules"]]},
+            "conversation": [{"who": "her" if р.get("хто") == "вона" else "stylist", "text": р.get("текст", "")}
+                             for р in репліки],
+            "result": результат,
+            **({"retry": {"previous_answer": повтор[0], "rejected": повтор[1]}} if повтор else {})}
+    return _запит_мови("слово", тіло, ситуація, модель, спроба)
 
 
 def контекст_палітри(ситуація):

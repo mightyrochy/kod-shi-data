@@ -2311,6 +2311,12 @@ def _опис_keep_by():
                                       "colour family codes, one per item). Repair: for an item named, "
                                       "items for the same place that surely remove it, each already tried in this outfit; "
                                       "taking one is your choice",
+    "outfit_saturated_hues_with_hair": "her own vividly dyed hair is one loud colour of every outfit, and two or more visible "
+                                       "items here carry a strongly saturated colour too, accessories included; a set in one "
+                                       "colour counts once (values: families — colour family codes, one per item). The hair "
+                                       "is hers: never call it a fault. Repair: for an item named, "
+                                       "items for the same place that surely remove it, each already tried in this outfit; "
+                                       "taking one is your choice",
     "scheme_accent_colour_absent": "the scheme of the day is neutrals plus an accent, and no visible item of this outfit, "
                                    "accessories included, nor one under the coat carries the accent colour, not even in a print (values: families "
                                    "— the accent colour families of the plan; additions — \"not_checked\" when the outfit also "
