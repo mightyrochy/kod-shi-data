@@ -347,6 +347,12 @@ class СловаВерхньогоШару(unittest.TestCase):
                 self.assertEqual(("shoulder edge" in слово, "at the hips" in слово), (шов, стегна))
                 self.assertLessEqual(len(слово), 260)
         та_сама = сорочка(fit_top="fitted")
+        # «ні» під верхнім шаром каже лише, що край під ним: чи заправлена, не знаємо
+        просто, посадка = ({п["id"]: п["rule"] for п in слова_правил.для_образів(
+            "опис", день, {1: (річ, _річ(відповіді=ПАЛЬТО))}, {1: {річ.ід: {"hem_visible": "no"}}})}
+            for річ in (навипуск, та_сама))
+        self.assertNotIn("K-MEN-06", просто)
+        self.assertNotIn("at the hips", посадка["K-MEN-06"])
         for порядок in (("no", "yes"), ("yes", "no")):
             слова = [п for п in слова_правил.для_образів("опис", день, dict.fromkeys((1, 2), (та_сама,)), {
                 н: {та_сама.ід: {"hem_visible": край}} for н, край in enumerate(порядок, 1)}) if п["id"] == "K-MEN-06"]

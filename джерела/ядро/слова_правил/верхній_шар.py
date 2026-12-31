@@ -15,6 +15,7 @@ from сценарій import МОРОЗНІ_СМУГИ, СИЛЬНИЙ_ВІТЕ�
 from .. import придатність
 from ..величини import краї_шарів, шар_під_шаром
 from ..мета_дня import мета_дня
+from ..поверхні import може_мати_верхній_шар
 from ..правила_речі.основа import розгорнути
 from ..правила_речі.погода import прикраса_шиї
 from ..річ import частини
@@ -253,15 +254,18 @@ def _сорочка_з_довгим_рукавом(річ):
             and з["sleeve"].від("wrist") is True and not є_пункт(з.матеріали, *_ТРИКОТАЖ, where=("outside",)))
 
 
-def _навипуск(д, річ):
-    """Чи носять її поверх низу. Складений образ називає край заправленої речі схованим, а мовчить про видимий; доки
-    образу нема, каже крій."""
+def _заправлена(д, річ, речі):
+    """Чи заправлена вона в низ; None — не знаємо. Складений образ мовчить про видимий край, а схованим зве і заправлений, і
+    той, що під верхнім шаром: під шаром і доки образу нема, каже крій."""
     if д.вдягнено:
-        return (д.вдягнено.get(річ.ід) or {}).get("hem_visible") != "no"
-    return запис(річ)["shirt hem"].є("to wear out") is True
+        if (д.вдягнено.get(річ.ід) or {}).get("hem_visible") != "no":
+            return False
+        if not any(може_мати_верхній_шар(р) for р in речі):
+            return True
+    return False if запис(річ)["shirt hem"].є("to wear out") is True else None
 
 
-def _сорочка_до_застібання(д, річ):
+def _сорочка_до_застібання(д, річ, речі):
     """K-MEN-06: сорочка, яку застібають під шию й на зап'ястку. Курортний комір, запонки, вільна навипуск і та, що
     спереду не розстібається, — поза правилом."""
     з = запис(річ)
@@ -271,17 +275,17 @@ def _сорочка_до_застібання(д, річ):
             and з["sleeve"].від("wrist") is True and not є_пункт(з.матеріали, *_ТРИКОТАЖ, where=("outside",))
             and з["closure.front"].є("does not open") is not True and з["closure.top point"].до("upper chest") is not False
             and з["shirt cuff"].є("for cufflinks") is not True
-            and not (з["fit.top"].від("loose") is True and _навипуск(д, річ)))
+            and not (з["fit.top"].від("loose") is True and _заправлена(д, річ, речі) is False))
 
 
 def _посадка_сорочки(д, речі):
-    """K-MEN-06: шва на краю плеча не радять спущеному плечу, запасу на стегнах — ні просторій сорочці, ні тій, що
-    навипуск."""
-    сорочки = [р for р in речі if _сорочка_до_застібання(д, р)]
+    """K-MEN-06: шва на краю плеча не радять спущеному плечу, запас на стегнах — лише тій, що прилягає й
+    певно заправлена."""
+    сорочки = [р for р in речі if _сорочка_до_застібання(д, р, речі)]
     шов = " seams sit on the shoulder edge," * all(
         запис(р)["shoulder"].є("natural", "padded") is not False for р in сорочки)
     стегна = "; room at the hips keeps it tucked" * any(
-        запис(р)["fit.top"].є("fitted") is True and (д.вдягнено.get(р.ід) or {}).get("hem_visible") == "no" for р in сорочки)
+        запис(р)["fit.top"].є("fitted") is True and _заправлена(д, р, речі) is True for р in сорочки)
     return (f"A shirt fits when two fingers go inside the closed collar,{шов} the front does not gape seated, snug cuffs "
             f"hold sleeves slightly longer than the arm; if only the neck is tight, another fit or brand{стегна}.")
 
@@ -504,7 +508,7 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
           "length size or another model, since a tailor cannot lengthen it.",
           _свій_короткий, (РЕМОНТ, ВИБІР, ОПИС)),
     Слово("K-MEN-02.casual", "On this casual cloth a stiff, sharp-shouldered build looks borrowed: prefer a softer blazer.", _шар_чи_костюм(_буденний_жакет), (РЕМОНТ, ВИБІР)),
-    Слово("K-MEN-06", _посадка_сорочки, lambda д, речі: any(_сорочка_до_застібання(д, р) for р in речі), (ОПИС,), з_речей=True),
+    Слово("K-MEN-06", _посадка_сорочки, lambda д, речі: any(_сорочка_до_застібання(д, р, речі) for р in речі), (ОПИС,), з_речей=True),
     Слово("K-MEN-04", "Show a strip of shirt cuff under the blazer, jacket sleeve at the wrist bone or pushed up; "
           "collar points under the lapels unless out on purpose.",
           усі(_шар(_жакет), _на(("верх",), _сорочка_з_довгим_рукавом)), (ОПИС,)),
