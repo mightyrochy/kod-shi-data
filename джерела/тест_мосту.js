@@ -106,6 +106,38 @@ const пнг = байтів => {
   тест("x-provider=anthropic, x-thinking=effort",
        в.headers.get("x-provider") === "anthropic" && в.headers.get("x-thinking") === "effort",
        [в.headers.get("x-provider"), в.headers.get("x-thinking")]);
+  {
+    /* ПОТІК (#7766): лише коли сторінка просить його заголовком; без нього — той самий цілий JSON */
+    const шматки = ['event: content_block_delta\ndata: {"type":"content_block_delta"}\n\n', 'event: message_stop\ndata: {"type":"message_stop"}\n\n'];
+    const звичайна = відповідач;
+    const тіло = обрив => new ReadableStream({pull(к){
+      if (шматки.length > this.н) return к.enqueue(new TextEncoder().encode(шматки[this.н++]));
+      return обрив ? к.error(new Error("socket")) : к.close();
+    }, н: обрив ? 1 : 0});
+    const просить = (модель, прийме) => М.fetch(new Request("https://w.workers.dev/", {method:"POST",
+      headers:{"content-type":"application/json", "Origin":"https://mightyrochy.github.io", "x-lyusterko-token":"tok-a1",
+               ...(прийме ? {Accept:"text/event-stream, application/json"} : {})},
+      body:JSON.stringify({model:модель, messages:[{role:"user", content:"x"}]})}), env);
+    відповідач = () => new Response(тіло(false), {status:200, headers:{"content-type":"text/event-stream"}});
+    вихідні.length = 0;
+    в = await просить("claude-sonnet-5-6", true);
+    тест("сторінка просить потік → stream:true провайдеру, події доходять як є, заголовки моста на місці",
+         вихідні[0].body.stream === true && /text\/event-stream/.test(в.headers.get("content-type"))
+         && в.headers.get("x-model") === "claude-sonnet-5-6" && await в.text() === шматки.join(""), [...в.headers]);
+    відповідач = () => new Response(тіло(true), {status:200, headers:{"content-type":"text/event-stream"}});
+    const обірвана = await (await просить("claude-sonnet-5-6", true)).text();
+    тест("обрив посеред потоку → подія error і кінець, а не завислий запит",
+         /event: error\ndata: .*timeout_error/.test(обірвана), обірвана);
+    відповідач = () => new Response(JSON.stringify({type:"error", error:{type:"overloaded_error"}}), {status:529});
+    в = await просить("claude-sonnet-5-6", true);
+    тест("відмова до потоку — звичайний JSON зі своїм кодом",
+         в.status === 529 && /json/.test(в.headers.get("content-type")), [в.status, в.headers.get("content-type")]);
+    відповідач = звичайна;
+    вихідні.length = 0;
+    в = await просить("claude-sonnet-5-6", false);
+    тест("стара сторінка без прохання дістає цілий JSON", !("stream" in вихідні[0].body)
+         && (await в.json()).content[0].text === "ок", вихідні[0].body);
+  }
   вихідні.length = 0;
   в = await М.fetch(new Request("https://w.workers.dev/", {method:"POST",
       headers:{"content-type":"application/json", "Origin":"https://mightyrochy.github.io", "x-lyusterko-token":"tok-a1"},

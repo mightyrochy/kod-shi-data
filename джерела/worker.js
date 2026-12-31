@@ -198,7 +198,7 @@ const з_кешем = т => {
    сторінка, і воно видно в помилці, якщо не існує. */
 const ПРОВАЙДЕРИ = [
   {
-    ім: "anthropic", префікс: "claude-", ключ: "ANTHROPIC_API_KEY",
+    ім: "anthropic", префікс: "claude-", ключ: "ANTHROPIC_API_KEY", потік: true,
     адреса: () => "https://api.anthropic.com/v1/messages",
     шапка: k => ({"content-type":"application/json", "x-api-key":k,
                   "anthropic-version":"2023-06-01"}),
@@ -660,6 +660,26 @@ function заголовки(п) {
   };
 }
 
+/** Відповідь моделі потоком до сторінки. Обрив і стеля часу — подією `error`, як її пише сам Anthropic: сторінка
+    складає з потоку ту саму відповідь і не лишається чекати на обірваному з'єднанні. */
+function потік(тіло, стеля_с, скинути, обірвати) {
+  const читач = тіло.getReader();
+  return new ReadableStream({
+    async pull(вихід) {
+      try {
+        const {done, value} = await читач.read();
+        if (!done) return вихід.enqueue(value);
+      } catch (e) {
+        вихід.enqueue(new TextEncoder().encode("\n\nevent: error\ndata: " + JSON.stringify({type:"error",
+          error:{type:"timeout_error", message:"міст: відповідь обірвалась (стеля " + стеля_с + " с): " + String(e).slice(0, 80)}}) + "\n\n"));
+      }
+      скинути();
+      вихід.close();
+    },
+    cancel() { скинути(); обірвати(); },
+  });
+}
+
 const відмова = (код, чому, п) =>
   new Response(JSON.stringify({error:{type:"міст", message:чому}}),
                {status:код, headers:{...заголовки(п), "content-type":"application/json"}});
@@ -775,16 +795,24 @@ async function обробити(запит, env) {
     const драбина = [тіло.model].concat(
       (пров.ім === "gemini" && !_картинкова ? (env.GEMINI_FALLBACK || "") : "").split(",")
         .map(s => s.trim()).filter(s => s && s !== тіло.model && s.startsWith(пров.префікс)));
+    /* Потоком — лише коли сторінка про це просить (`Accept`) і провайдер його має: стара сторінка дістає цілий JSON. */
+    const потоком = !!пров.потік && /text\/event-stream/.test(запит.headers.get("Accept") || "");
     const стук = async (модель) => {
       const ctrl = new AbortController();
       const таймер = setTimeout(() => ctrl.abort(), стеля_с * 1000);
+      let відкрито = false;   // потік читає сторінка: стеля часу лишається за ним
       try {
         const відповідь = await fetch(пров.адреса(модель), {
           method:"POST", headers:пров.шапка(ключ),
-          body:JSON.stringify(пров.запит(Object.assign({}, тіло, {model: модель}))),
+          body:JSON.stringify(Object.assign(пров.запит(Object.assign({}, тіло, {model: модель})), потоком ? {stream: true} : {})),
           signal: ctrl.signal, redirect:пров.ім === "anthropic" ? "manual" : "follow",
         });
         if (відповідь.status >= 300 && відповідь.status < 400) throw new Error("Переспрямування API");
+        if (потоком && відповідь.ok) {
+          відкрито = true;
+          return new Response(потік(відповідь.body, стеля_с, () => clearTimeout(таймер), () => ctrl.abort()),
+                              {status: відповідь.status, headers: відповідь.headers});
+        }
         const тіло_байти = await відповідь.arrayBuffer();
         return new Response(тіло_байти, {status: відповідь.status,
           statusText: відповідь.statusText, headers: відповідь.headers});
@@ -792,7 +820,7 @@ async function обробити(запит, env) {
         // стеля часу або мережа — синтетична відповідь, щоб драбина йшла далі
         return new Response("міст: провайдер не відповів за " + стеля_с + " с (" + String(e).slice(0, 80) + ")",
                             {status: 504});
-      } finally { clearTimeout(таймер); }
+      } finally { if (!відкрито) clearTimeout(таймер); }
     };
     // ── КАСКАД ФОРМ, А НЕ ОДИН ЗДОГАД (виміряно живим прогоном) ──
     // `thinkingLevel` розуміє покоління 3, `thinkingBudget` — 2.5, і надіслати
@@ -870,6 +898,11 @@ async function обробити(запит, env) {
     вих.set("x-temperature", тіло._без_темп ? "dropped"
                             : (пров.без_температури || температура_тіла(тіло) === null ? "n/a" : String(температура_тіла(тіло))));
 
+    if (потоком && відп.ok) {
+      вих.set("content-type", "text/event-stream; charset=utf-8");
+      вих.set("cache-control", "no-store");
+      return new Response(відп.body, {status:200, headers:вих});
+    }
     const сире = await відп.text();
     if (пров.ім === "anthropic" && відп.status === 403) {
       let дані;
