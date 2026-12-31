@@ -67,3 +67,29 @@ class НазванаБарва(unittest.TestCase):
             с = ситуація.з_профілем(день, план, риси, знання.хто_обрав_палітру(вхід))
             текст = _слово("K-MEN-68", під_день.день(с, профіль=вхід["профіль"]))
             self.assertEqual("One accent in the chosen palette" in текст, один)
+
+    def test_барва_на_першому_місці_для_десятьох_з_каталогом(self):
+        from unittest.mock import patch
+        from ядро import готовий_каталог, кольори_каталогу
+        from ядро.тести.тест_наявність_палітри import ДАНІ
+
+        люди = json.loads((ДАНІ / "портрети.json").read_text(encoding="utf-8"))
+        with patch.object(кольори_каталогу, "ФАЙЛ", ДАНІ / "каталог_кольори.json"), \
+                patch.object(готовий_каталог, "чоловічий", return_value=True):
+            for ім_я, р in люди.items():
+                if not ім_я.startswith("чо"):
+                    continue
+                п = dict(профіль(р["колорит"]), sex="man")
+                п["колір"].update(шкіра=р["skin"], волосся=р["hair"], очі=р["eyes"], очі_кільце=р["ring"])
+                for колір in ("blue", "red", "green"):
+                    with self.subTest(хто=ім_я, колір=колір):
+                        день = назвав(родини(колір))
+                        вибір = гп.для_неї(п, день)["готові"][0]["вибір"]
+                        self.assertIn(вибір["база" if колір == "blue" else "акцент"], гп._названі(день))
+
+    def test_притлумлене_червоне_й_чорне_з_червоним(self):
+        він = dict(профіль(ТЕМНА, skin_depth="light", hair_depth="mid_deep", eye_family="grey",
+                           eye_depth="mid_lightness", clarity="soft"), sex="man")
+        for день in (назвав(родини("red")), назвав(родини("black"), родини("red"))):
+            вибір = гп.для_неї(він, день)["готові"][0]["вибір"]
+            self.assertIn(вибір["акцент"], гп._названі(назвав(родини("red"))))
