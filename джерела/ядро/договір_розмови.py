@@ -231,7 +231,8 @@ _ПОЛЯ = {
                                                                "looks_on_screen, her_things or an item already recorded"),
                                     "words": _СЛОВА}, "words")),
     "advised": {**_список(_ЗАПИС),
-                "description": "Items you firmly advise in reply for the looks: new ones, or a named one made more exact by you"},
+                "description": ("Whenever reply firmly advises something for the looks: the item as you mean it, and for a thing she "
+                                "named, its place too")},
     "profile_notes": {**_перелік(НОТАТКИ), "description": (
         "Only when her latest message asks the app to remember something about herself for good, or to change or forget it "
         "(«запамʼятай, що я не ношу…», «більше ніколи не пропонуй…») — change; when she asks what is remembered about her "
