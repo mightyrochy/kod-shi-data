@@ -262,7 +262,8 @@ def _заправлена(д, річ, речі):
             return False
         if not any(може_мати_верхній_шар(р) for р in речі):
             return True
-    return False if запис(річ)["shirt hem"].є("to wear out") is True else None
+    край = запис(річ)["shirt hem"]
+    return False if край.є("to wear out") is True else True if край.є("to tuck in") is True else None
 
 
 def _сорочка_до_застібання(д, річ, речі):

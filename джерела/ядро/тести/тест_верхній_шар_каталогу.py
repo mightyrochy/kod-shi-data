@@ -75,6 +75,11 @@ class ПравилаРечі(TestCase):
         for решта, лишилось in (((), "sleeves_and_neck"), (("place shoes | kind pumps",), "sleeves_and_neck"),
                                 ((шарф,), "sleeves"), ((рукавички,), "neck"), ((шарф, рукавички), None), ((гольф,), None),
                                 (("place top | kind sweater | collar type stand | sleeve wrist | sleeve volume wide",), "sleeves"),
+                                # низька стійка шиї під відкритими лацканами не закриває
+                                (("place top | kind shirt | collar type stand; height low | sleeve wrist | sleeve volume wide",),
+                                 "sleeves_and_neck"),
+                                (("place top | kind sweater | collar type stand; height to chin | sleeve wrist | sleeve volume wide",),
+                                 "sleeves"),
                                 (("place top | kind blouse | collar type none | sleeve elbow | sleeve volume narrow",),
                                  "sleeves_and_neck")):
             with self.subTest(решта=решта):
