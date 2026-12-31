@@ -365,10 +365,8 @@ window.createMirrorPair = function(R) {
     const before=seen>=0?tileTop():null;
     place(target,попередження+spread+stampButton+recent+нестача+'<div class="pair-outfit-grid pair-reverse-pieces" aria-label="Речі образу">'+tiles.join('')+'</div>'+
       (testing?action('pair-result','До мого образу'):''));
-    if(!sameCard&&freshLooks()&&ЗБ?.хід_збору?.length){
-      const grid=target.querySelector('.pair-reverse-pieces');
-      grid?.classList.add('assembly-open');
-      MirrorAssembly.cascade(grid,2050);
+    if(freshLooks()&&ЗБ?.хід_збору?.length){
+      MirrorAssembly.open(ЗБ,i,target.querySelector('.pair-reverse-pieces'));
     }
     const nextArt=target.querySelector('[data-reveal-art]');
     if(carryArt&&nextArt&&oldArt!==nextArt)nextArt.replaceWith(oldArt);

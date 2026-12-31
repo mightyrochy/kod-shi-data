@@ -31,6 +31,7 @@ class ХідЗбору(TestCase):
         self.assertEqual(події[0]["каталог"], len(каталог))
         self.assertEqual(len(події[1]["образи"]), 1)
         self.assertTrue(події[2]["образ"]["речі"])
+        self.assertTrue(all(р["слот"] for о in події[1]["образи"] for р in о["речі"]))
 
     def test_приклади_за_жеребом(self):
         рядки = {str(і): _запис(str(і), "верх" if і < 10 else "низ", фото=[f"https://example.org/{і}"])

@@ -3490,6 +3490,46 @@ async function звіритиМалюнокЗбору(){
           хід_збору: +рука === 1 ? [{крок:'відсів', каталог:132, залишено:7, розглядає:3, приклади:[]}] : []};
         return {сесія: 's', запити: [], картки: [картка(+рука)], відмови: [], ...(++готові === 4 ? {кінець: true, звіт: []} : {})};
       };`);
+    const проба = d.createElement('div');
+    d.body.append(проба);
+    const хід = {кольори:['#af9b83','#5c524c','#36795f'], хід_збору:[]};
+    const намалювати = () => w.MirrorAssembly.render(проба,хід,{day:'Театр',tones:[]});
+    намалювати();
+    const палітра = () => [...проба.querySelectorAll('.assembly-palette i')].map(i => i.style.backgroundColor).join();
+    const одразу = палітра();
+    хід.хід_збору.push({крок:'відсів', кольори:[...хід.кольори].reverse(), приклади:
+      ['outerwear_not_warm','outerwear_not_closed','warmth_off_temperature','warmth_off_temperature']
+        .map(причина => ({причина, назва:'Довга назва магазину'}))});
+    намалювати();
+    тест('кольори до відсіву й після у порядку смужки', одразу.startsWith('rgb(175, 155, 131)') && палітра() === одразу);
+    тест('причини різні й без назви магазину', [...проба.querySelectorAll('figure')].map(x=>x.textContent).join('|') ===
+      'Не досить тепле|Не застібається|Не для цієї температури');
+    const речі = ['сережки','брошка','верх','низ','верхній_шар','взуття','сумка'].map(слот=>({слот,назва:'Текст крамниці'}));
+    хід.хід_збору.push({крок:'начерки', образи:[{ід:'lace-hem', речі},{ід:'інший', речі}]});
+    намалювати();
+    const начерки = [...проба.querySelectorAll('.assembly-look')];
+    тест('п’ять основних речей, без написів на місці фото', начерки[0].childElementCount === 5 && !начерки[0].textContent);
+    хід.хід_збору.push({крок:'вибір', образ:{ід:'lace-hem:ремонт',речі:[]}, текст:'Це на картці'});
+    намалювати();
+    тест('після ремонту гаснуть лише зайві начерки на місці', начерки.every(x=>x.isConnected)
+      && !начерки[0].classList.contains('assembly-faded') && начерки[1].classList.contains('assembly-faded')
+      && !проба.textContent.includes('Це на картці'));
+    хід.хід_збору.push({крок:'вибір', образ:{ід:'інший номер'}});
+    намалювати();
+    тест('невідомий номер не залишає випадкового начерку', начерки.every(x=>x.classList.contains('assembly-faded')));
+    const сітка = поз => {
+      проба.innerHTML = '<div><button></button><button></button></div>';
+      w.MirrorAssembly.open(хід,поз,проба.firstChild);
+      return проба.firstChild;
+    };
+    const перша = сітка(0);
+    await new Promise(так => setTimeout(так, 25));
+    const оновлена = сітка(0);
+    тест('перемальовування продовжує розкриття з минулого часу', оновлена.classList.contains('assembly-open')
+      && parseFloat(оновлена.lastChild.style.getPropertyValue('--arrive')) < parseFloat(перша.lastChild.style.getPropertyValue('--arrive')));
+    тест('на кожній картці раз за збір', [1,2,3].every(i => сітка(i).classList.contains('assembly-open'))
+      && !сітка(0).classList.contains('assembly-open') && !сітка(0).classList.contains('assembly-open'));
+    проба.remove();
     const малюнок = () => d.querySelector("#mirror-making [data-reveal-art] svg");
     const стадія = () => w.eval("зрізЗбиранняП().стадія");
     const відповісти = async рука => {
