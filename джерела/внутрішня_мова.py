@@ -4192,6 +4192,7 @@ if _спільні:
     "low_rise_against_longer_line": "the waistband of this bottom sits low, below the natural waist, and she asked for a "
                                     "longer line",
     "rise_unknown": "the item record does not give the rise of the bottom",
+    "swim_shorts_out_of_place": "the item is swim shorts and his day is work, theatre, church, a farewell or a celebration",
     "sleepwear_off_home": "the item is sleepwear and her day is not at home (values: purpose — the item's purpose "
                           "codes)",
     "swimwear_off_beach": "the item is swimwear and her day is neither a beach nor a trip",
