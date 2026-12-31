@@ -272,7 +272,7 @@ function сторінка({url, запитМоста, фід = "каталог_b
   const помилки = [];
   const дом = new JSDOM(html, {runScripts: "dangerously", pretendToBeVisual: true, url,
     beforeParse(w) {
-      if (телефон) w.matchMedia = q => ({matches: q === "(max-width: 999px)", addEventListener(){}});
+      w.matchMedia = q => ({get matches(){ return телефон ? q === "(max-width: 999px)" : !!w.__низьке && /max-height/.test(q); }, addEventListener(){}});
       for (const [ключ, вибір] of Object.entries(сховище)) w.localStorage.setItem(ключ, вибір);
       // jsdom has no modal dialog implementation; browser tests cover the actual top layer.
       w.HTMLDialogElement.prototype.showModal = function(){ this.setAttribute('open',''); };
@@ -7125,6 +7125,24 @@ async function звіритиЛюдинуПісляОбразуП(){
         тест("довга відповідь — стрічка на її початку; коротка й її репліка — кінець стрічки; гортала вгору — без стрибка",
              довга === 1192 && їїРепліка === 1700 && коротка === 1700 && гортаєСама === 100,
              {довга, їїРепліка, коротка, гортаєСама});
+        /* Низьке вікно комп'ютера: під відповіддю смужка (1310) і «Зібрати образ» (1370–1420), вікно стрічки — 160. */
+        const зібрати = $("чат-зібрати"), барви = $("чат-барви"), було = [зібрати.hidden, барви.hidden];
+        const стрічкаНад = {[зібрати.id]: [1370, 1420], [барви.id]: [1310, 1354]}, звичайна = w.Element.prototype.getBoundingClientRect;
+        w.Element.prototype.getBoundingClientRect = function(){
+          const місце = стрічкаНад[this.id];
+          return місце ? {top: 100 + місце[0] - лист.scrollTop, bottom: 100 + місце[1] - лист.scrollTop} : звичайна.call(this);
+        };
+        верхРепліки = 1200; лист.clientHeight = 160;
+        лист.scrollTop = 1192; лист.dispatchEvent(new w.Event("scroll"));
+        const стати = (низьке, верхСмужки) => {
+          w.__низьке = низьке; стрічкаНад[барви.id][0] = верхСмужки; зібрати.hidden = барви.hidden = false;
+          $("чат-поле").dispatchEvent(new w.Event("input")); return лист.scrollTop;
+        };
+        const звичайне = стати(false, 1310), низьке = стати(true, 1310), розгорнута = стати(true, 1230);
+        w.__низьке = false; [зібрати.hidden, барви.hidden] = було; лист.clientHeight = 300;
+        w.Element.prototype.getBoundingClientRect = звичайна;
+        тест("низьке вікно комп'ютера: відповідь стоїть так, що видно «Зібрати образ», а розгорнутої смужки кольорів не сховано",
+             звичайне === 1192 && низьке === 1268 && розгорнута === 1222, {звичайне, низьке, розгорнута});
         /* Схована стрічка втрачає прокрутку, і після повернення браузер шле про це подію. Це не її рука (#7711). */
         лист.scrollTop = 1192; лист.dispatchEvent(new w.Event("scroll"));
         const екран = w.eval("екранЖінки()");
