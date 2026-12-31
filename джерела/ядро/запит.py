@@ -2506,6 +2506,13 @@ def запит_розмови(ситуація, репліки, *, модель=
         тіло["her_wardrobe_items"] = речі_гардероба
         правила.append("her_wardrobe_items are her own things she attached from her wardrobe, by the photo id in her "
                        "message. Their records are ready. An item with has_photo false has only its record.")
+    if про_день and інструменти.get("без_кольорів"):
+        правила.append(
+            "The colours of her skin, hair and eyes are not in her profile yet: until she adds them there are no colour sets, and "
+            "no looks are put together. When she asks for a colour, for a base too, record it in named_items (record with the "
+            "colours keys alone, hers no) and request set_palette without base or accent. reply then says that you keep this "
+            "colour for her looks and that the colour sets appear once she adds those colours to her profile; never say that "
+            "you are choosing, opening or preparing colours.")
     if про_день and "looks_on_screen" in переліки:
         правила.extend(задача["on_screen_rules"])
     if про_день and "her_things" in переліки:
