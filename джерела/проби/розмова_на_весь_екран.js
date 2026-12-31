@@ -12,6 +12,8 @@ module.exports = async ({сторінка, чекатиСтарт, чекати�
   try {
     w.eval('підняти_міст_показу = async () => {};');
     await чекатиСтарт(w);
+    // розмова на головній — для людини, що вже пройшла знайомство
+    w.eval("ДАНІ_ПРОФІЛЮ_П.знайомство = null; показатиПрофіль()");
     if (вузол('mirror-intro')?.open) вузол('mirror-intro').querySelector('button').click();
     вузол('mirror-home').click();
     const адреса = w.location.href + '#bridge=https://lyusterko-mist.mighty-rochy.workers.dev&t=tok-fixture';

@@ -516,7 +516,7 @@
     window.addEventListener('pagehide',()=>{if(hiddenAt===null)hiddenAt=Date.now();});
     window.addEventListener('pageshow',event=>{if(event.persisted)resumeIntro();});
     playIntro();
-    Екран.малювач('дзеркало-робота',['режим','вхід','крок','запущено','панель','розмова','випадок','сценарій','профілі','мірки','колір','поля','аркуш','збирання','образ','образи','палітра','фото','бібліотека','кошик','заміна','картка','примірка','полотно_картки','статус_збирання','стан_палітри','оцінка'],schedule);
+    Екран.малювач('дзеркало-робота',['режим','вхід','знайомство','запущено','панель','розмова','випадок','сценарій','профілі','мірки','колір','поля','аркуш','збирання','образ','образи','палітра','фото','бібліотека','кошик','заміна','картка','примірка','полотно_картки','статус_збирання','стан_палітри','оцінка'],schedule);
   }
   const handlers={talk:()=>goTalk(),speak:()=>editWords(true),write:()=>editWords(),face:goFace,cases:()=>route('сценарії'),assess:()=>route('оцінка'),library:()=>pair.dailyShelf(),profile:()=>route('профіль'),access,'edit-note':editNote,'save-note':saveNote,hand:k=>{M.set(k);close();},'close-sheet':close,occasion:chooseOccasion,
     'context-question':()=>typeof contextWords==='function'?contextWords():contextWords&&startWords(contextWords),'my-colors':personalColors, collapse:()=>{setDrawer(false);node('pair-handle').focus({preventScroll:true});},
@@ -545,6 +545,6 @@
     if(id!=='write')closeDrawer();
     return reached.назва;
   }
-  window.MirrorRoom={go,guard,screens,openScreen,pair,ik,escape,modelReady,button,money,tone,dialog,close,route,showExtra,startWords,say,currentExtra:extraKey,activeProfile,available,register:(k,fn)=>actions.set(k,fn),refresh:schedule};
+  window.MirrorRoom={go,guard,openChat,screens,openScreen,pair,ik,escape,modelReady,button,money,tone,dialog,close,route,showExtra,startWords,say,currentExtra:extraKey,activeProfile,available,register:(k,fn)=>actions.set(k,fn),refresh:schedule};
   start();
 })();
