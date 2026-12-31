@@ -219,6 +219,7 @@ function намалюватиБарвиЧатуП(стан){
   блок.replaceChildren();
   блок.hidden = !день;
   if (!день) return;
+  запамʼятатиСмужкуП(день);
   const ряд = ел('button', 'барви-ряд');
   ряд.type = 'button';
   ряд.setAttribute('aria-label', 'Змінити кольори. ' + кольориПалітриП(день).map(к => к.назва).join(', '));
