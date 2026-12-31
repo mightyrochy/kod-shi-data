@@ -3738,13 +3738,13 @@ class Е2_ВибірПалітриВРозмові(unittest.TestCase):
         браузер = r'''
 const fs = require('node:fs');
 const vm = require('node:vm');
-const к = vm.createContext({ВИБІР: {}});
+const к = vm.createContext({ВИБІР: {}, ПАЛІТРА: null});
 vm.runInContext(fs.readFileSync('показ/палітра.js', 'utf8'), к);
 к.ключСтилісткиП = () => '';
 к.безВідтінківП = () => [];
 к.дані = JSON.parse(fs.readFileSync(0, 'utf8'));
 process.stdout.write(vm.runInContext(
-  'запамʼятатиСмужкуП(дані.набір, дані.меню); JSON.stringify(рішенняЗіСмужкиП(смужкаДняП()))', к));
+  'запамʼятатиСмужкуП(дані.набір, дані.меню); JSON.stringify(набірДоЗборуП().р)', к));
 '''
         for стать, волосся, сивина, очі, глибина in (("man", "mid_deep", "none", "grey", "mid_lightness"),
                                                       ("woman", "light", "full", "blue", "light")):
