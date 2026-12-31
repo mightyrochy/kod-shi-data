@@ -1,0 +1,175 @@
+{
+ "жінка": {
+  "запит": "Завтра в офіс, а ввечері вечеря з подругами. Надворі +10, може дощити.",
+  "вхід_застосунку": {
+   "в": "ВХІД-V1",
+   "джерело": "показ",
+   "імʼя": "Проба РВ-6",
+   "згода": true,
+   "колір": {
+    "шкіра": [
+     "#cba484"
+    ],
+    "волосся": [
+     "#785f3c"
+    ],
+    "очі": "#4a6b4b",
+    "колір_очей": "green",
+    "кільце": null,
+    "слова": null,
+    "освітлення": null,
+    "колорит": {
+     "поля": {
+      "skin_depth": "light",
+      "skin_undertone": "warm",
+      "hair_depth": "mid_deep",
+      "hair_tone": "golden",
+      "hair_grey": "none",
+      "eye_family": "green",
+      "eye_depth": "mid_lightness",
+      "clarity": "clear",
+      "hair_more": [
+       {
+        "depth": "mid_light",
+        "tone": "copper",
+        "place": "near_face"
+       }
+      ]
+     },
+     "невідомо": {},
+     "слово": []
+    }
+   },
+   "мірки": {
+    "зріст": 167,
+    "обхвати": {
+     "плечі": 98,
+     "груди": 94,
+     "талія": 76,
+     "високе_стегно": 90,
+     "стегна": 102,
+     "коліно": 37,
+     "литка": 36,
+     "щиколотка": 22
+    },
+    "аксесуарні": {
+     "довжина_стопи_мм": 245,
+     "голова_см": 56
+    },
+    "розмір": "М або 46, взуття 38"
+   },
+   "палітра": {
+    "гілка": null,
+    "схема": null,
+    "вибір_кольору": null,
+    "збірка_показу": "7909d3bf01b28cb15235c26471c5fa13c4246788",
+    "відбиток": "42d689e2a9b2"
+   },
+   "драп": {
+    "білий": null,
+    "метал": null,
+    "нейтралі": null,
+    "барви": null
+   },
+   "сценарій": {
+    "нагода": null,
+    "місце": null,
+    "дрес_код": null,
+    "пора": null,
+    "смуга_погоди": null
+   },
+   "слова": ""
+  },
+  "відповіді": {
+   "розмір": "{\"sizes\": [{\"in\": \"letters\", \"is\": \"M\"}, {\"in\": \"ua\", \"is\": 46}, {\"in\": \"shoes\", \"is\": 38}]}",
+   "уподобання": "{\"rows\":[{\"act\":\"like\",\"words\":[1,2,3],\"kind\":\"item\",\"record\":{\"colours.family\":[\"green\",\"olive\"]}},{\"act\":\"dislike\",\"words\":[4,5,6,7],\"kind\":\"item\",\"record\":{\"place\":[\"earrings\",\"necklace\",\"bracelet\",\"ring\",\"brooch\"],\"metal\":[\"gold\",\"rose gold\"]}},{\"act\":\"never\",\"words\":[8,9,10],\"kind\":\"item\",\"record\":{\"kind\":[\"skirt\",\"skort\"]}},{\"act\":\"never\",\"words\":[11,12,13],\"kind\":\"no_heels\"},{\"act\":\"never\",\"words\":[14,15,16,17,18,19,20,21],\"kind\":\"heel_height\",\"max_cm\":3},{\"act\":\"never\",\"words\":[22,23,24,25,26],\"kind\":\"item\",\"record\":{\"composition\":[\"wool\",\"cashmere\",\"alpaca\",\"mohair\",\"angora\"],\"composition.where\":[\"any part\"]}},{\"act\":\"never\",\"words\":[27,28,29],\"kind\":\"zone\",\"value\":\"belly\"},{\"act\":\"habit\",\"words\":[30,31,32],\"kind\":\"item\",\"record\":{\"kind\":[\"backpack\"]}},{\"act\":\"habit\",\"words\":[33,34,35,36],\"kind\":\"other\"}]}",
+   "розмова": "{\"reply\":\"О, такий день має приємне завершення! Що для тебе завтра найважливіше в образі? А якщо хочеш, можу вже й збирати.\",\"need\":\"case\",\"app_action\":{\"intent\":\"not_requested\"},\"facts\":{\"occasion\":{\"value\":\"work\",\"words\":[3],\"derived\":true},\"role\":null,\"month\":null,\"weekday\":{\"value\":\"tomorrow\",\"words\":[1]},\"weather_band\":{\"value\":\"cool\",\"degrees\":10,\"words\":[9,10]},\"precipitation\":{\"value\":\"possible_rain\",\"words\":[11,12]},\"formality\":{\"value\":\"neat\",\"branch\":\"business\",\"words\":[3],\"derived\":true},\"dress_code\":null,\"movement\":null,\"surface\":null,\"duration_h\":null,\"walk_min\":null,\"goal\":null,\"goal_extra\":null,\"goal_zones\":null,\"palette\":null,\"shopping\":null,\"clothes_size\":null,\"shoe_size\":null,\"intent\":null,\"makeup\":null},\"stages\":[{\"place\":\"office\",\"occasion\":\"work\",\"formality\":\"neat\",\"formality_branch\":\"business\",\"formality_derived\":true,\"words\":[1,2,3]},{\"part_of_day\":\"evening\",\"occasion\":\"everyday\",\"formality\":\"neat\",\"formality_branch\":\"social\",\"formality_derived\":true,\"words\":[4,5,6,7,8]}],\"story\":[{\"text\":\"Tomorrow she is going to the office.\",\"about\":\"stages\",\"words\":[1,2,3]},{\"text\":\"In the evening she has dinner with her friends.\",\"about\":\"stages\",\"words\":[5,6,7,8]},{\"text\":\"It is +10 outside.\",\"about\":\"weather_band\",\"words\":[9,10]},{\"text\":\"It may rain.\",\"about\":\"precipitation\",\"words\":[11,12]}]}",
+   "палітра": "{\"palette\": \"tonal-deep_green\", \"other_palettes\": [\"analogous-deep_greenish_blue-moderate_green\", \"neutrals_plus_accent-grayish_yellowish_brown-strong_yellowish_green\", \"triad-dark_purplish_red-grayish_reddish_orange\"], \"scheme\": null, \"scheme_reasons\": [\"why_occasion\", \"why_weather\"], \"base\": null, \"base_reasons\": [\"why_her_eyes\", \"why_occasion\", \"why_weather\"], \"accent\": null, \"saturation\": null, \"accent_place\": null}"
+  }
+ },
+ "чоловік": {
+  "запит": "Завтра в офіс, а ввечері день народження друга. Надворі +8, сухо.",
+  "вхід_застосунку": {
+   "в": "ВХІД-V1",
+   "джерело": "показ",
+   "імʼя": "Проба РВ-6",
+   "sex": "man",
+   "згода": true,
+   "колір": {
+    "шкіра": [
+     "#b58e6e"
+    ],
+    "волосся": [
+     "#493922"
+    ],
+    "очі": "#5d6088",
+    "колір_очей": "blue",
+    "кільце": null,
+    "слова": null,
+    "освітлення": null,
+    "колорит": {
+     "поля": {
+      "skin_depth": "mid_light",
+      "skin_undertone": "warm",
+      "hair_depth": "deep",
+      "hair_tone": "golden",
+      "hair_grey": "none",
+      "eye_family": "blue",
+      "eye_depth": "mid_lightness",
+      "clarity": "clear",
+      "beard": "full",
+      "beard_depth": "deep",
+      "beard_tone": "neutral"
+     },
+     "невідомо": {},
+     "слово": []
+    }
+   },
+   "мірки": {
+    "зріст": 182,
+    "обхвати": {
+     "плечі": 116,
+     "груди": 104,
+     "талія": 90,
+     "високе_стегно": 96,
+     "стегна": 102,
+     "коліно": 40,
+     "литка": 39,
+     "щиколотка": 24
+    },
+    "аксесуарні": {
+     "довжина_стопи_мм": 280,
+     "голова_см": 59
+    },
+    "розмір": "L або 52, взуття 44"
+   },
+   "палітра": {
+    "гілка": null,
+    "схема": null,
+    "вибір_кольору": null,
+    "збірка_показу": "7909d3bf01b28cb15235c26471c5fa13c4246788",
+    "відбиток": "42d689e2a9b2"
+   },
+   "драп": {
+    "білий": null,
+    "метал": null,
+    "нейтралі": null,
+    "барви": null
+   },
+   "сценарій": {
+    "нагода": null,
+    "місце": null,
+    "дрес_код": null,
+    "пора": null,
+    "смуга_погоди": null
+   },
+   "слова": ""
+  },
+  "відповіді": {
+   "розмір": "{\"sizes\": [{\"in\": \"letters\", \"is\": \"L\"}, {\"in\": \"ua\", \"is\": 52}, {\"in\": \"shoes\", \"is\": 44}]}",
+   "уподобання": "{\"rows\":[{\"act\":\"like\",\"words\":[1,2,3],\"kind\":\"item\",\"record\":{\"colours.family\":[\"blue\"]}},{\"act\":\"dislike\",\"words\":[4,5,6,7,8],\"kind\":\"item\",\"record\":{\"pattern\":[\"any\"]}},{\"act\":\"never\",\"words\":[9,10,11],\"kind\":\"item\",\"record\":{\"kind\":[\"shorts\",\"bike shorts\",\"swim shorts\",\"shorts suit\"]}},{\"act\":\"never\",\"words\":[12,13,14],\"kind\":\"no_heels\"},{\"act\":\"never\",\"words\":[15,16,17,18,19,20,21,22],\"kind\":\"heel_height\",\"max_cm\":3},{\"act\":\"never\",\"words\":[23,24,25,26,27],\"kind\":\"item\",\"record\":{\"composition\":[\"wool\",\"cashmere\",\"alpaca\",\"mohair\",\"angora\"],\"composition.where\":[\"any part\"]}},{\"act\":\"never\",\"words\":[28,29,30],\"kind\":\"zone\",\"value\":\"belly\"},{\"act\":\"habit\",\"words\":[31,32,33],\"kind\":\"item\",\"record\":{\"kind\":[\"backpack\"]}},{\"act\":\"habit\",\"words\":[34,35,36,37],\"kind\":\"other\"}]}",
+   "розмова": "{\"reply\":\"Насичений у тебе день, і добре, що хоч без дощу. Яким хочеш у ньому бути: невимушеним, підтягнутим чи помітним? Можу вже й починати збирати.\",\"need\":\"case\",\"app_action\":{\"intent\":\"not_requested\"},\"facts\":{\"occasion\":{\"value\":\"work\",\"words\":[3]},\"role\":null,\"month\":null,\"weekday\":{\"value\":\"tomorrow\",\"words\":[1]},\"weather_band\":{\"value\":\"cold\",\"degrees\":8,\"words\":[9,10]},\"precipitation\":{\"value\":\"none\",\"words\":[11]},\"formality\":{\"value\":\"neat\",\"words\":[3,6,7],\"derived\":true},\"dress_code\":null,\"movement\":null,\"surface\":null,\"duration_h\":null,\"walk_min\":null,\"goal\":null,\"goal_extra\":null,\"goal_zones\":null,\"palette\":null,\"shopping\":null,\"clothes_size\":null,\"shoe_size\":null,\"intent\":null,\"makeup\":null},\"stages\":[{\"place\":\"office\",\"occasion\":\"work\",\"formality\":\"neat\",\"formality_branch\":\"business\",\"formality_derived\":true,\"words\":[1,2,3]},{\"part_of_day\":\"evening\",\"occasion\":\"celebration\",\"formality\":\"neat\",\"formality_branch\":\"social\",\"formality_derived\":true,\"words\":[4,5,6,7,8]}],\"story\":[{\"text\":\"The day he is dressing for is tomorrow.\",\"about\":\"weekday\",\"words\":[1]},{\"text\":\"He is going to the office.\",\"about\":\"stages\",\"words\":[2,3]},{\"text\":\"In the evening it is a friend's birthday.\",\"about\":\"stages\",\"words\":[4,5,6,7,8]},{\"text\":\"It is +8 °C outside.\",\"about\":\"weather_band\",\"words\":[9,10]},{\"text\":\"It is dry.\",\"about\":\"precipitation\",\"words\":[11]}]}",
+   "палітра": "{\"palette\":\"neutrals_plus_accent-dark_gray-vivid_blue\",\"other_palettes\":[\"neutrals_plus_accent-dark_blue-strong_purple\",\"neutrals_plus_accent-light_gray-brilliant_blue\"],\"scheme\":null,\"scheme_reasons\":[\"why_occasion\"],\"base\":null,\"base_reasons\":[\"why_occasion\",\"why_weather\"],\"accent\":null,\"saturation\":null}"
+  }
+ }
+}
