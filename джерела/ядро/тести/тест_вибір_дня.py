@@ -212,6 +212,8 @@ class ПрийманняВідповіді(unittest.TestCase):
                 ("turquoise", ["blue_green"], {"accent_family": "blue_green"}, True),
                 ("grey", [], {"id": "black"}, False), (None, ["blue"], {"id": "strong_blue"}, True)):
             self.assertEqual(причина(очі, сім_ї, **обране), так, (очі, обране))
+        сірі = {"особа": {"eyes": {"family": "grey", "families": [], "lightness": 42}}}   # K-ECHO-01: важить світлота
+        self.assertEqual([ВД._очі("base", {"id": к}, сірі)[0] for к in ("dark_gray", "light_gray", "black")], [True, False, False])
 
     def test_без_моделі_нічого_не_обрано_а_не_вгадано(self):
         р = ВД.вибір_палітри(dict(_вхід(), без_моделі="мережа"))

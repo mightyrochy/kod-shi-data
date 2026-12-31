@@ -74,7 +74,10 @@ class ВідПалітриДоКартки(TestCase):
         for барви, так in ((("pale_blue", "light_grayish_yellowish_brown"), False), (("deep_yellowish_pink",), False),
                            (("moderate_brown",), True)):
             self.assertIs(повторює(читати(_річ("р", *барви)), волосся), так, барви)
-        self.assertNotIn("eyes", її_риси(особа("grey", [])))
+        self.assertNotIn("eyes", її_риси(особа("grey", [])), "світлоти не знаємо")
+        сірі = особа("grey", [])
+        сірі["eyes"]["lightness"] = 74
+        self.assertEqual(її_риси(сірі)["eyes"], ("light_gray", frozenset()))
 
 
 class РисунокІЇїБарви(TestCase):

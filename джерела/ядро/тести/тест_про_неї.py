@@ -4,7 +4,7 @@ from dataclasses import replace
 from types import SimpleNamespace
 
 from колорит_коду import lab_волосся
-from ядро import про_неї, уподобання
+from ядро import запит, про_неї, уподобання
 from ядро.вимір_кольору import lch
 from ядро.річ import читати
 from ядро.поняття import Факт, Ситуація
@@ -27,9 +27,9 @@ def _особа(очі=None, волосся=(), борода=None):
                if борода else {})}
 
 
-def _портрет(глибина):
-    """Волосся портрета за кодом глибини й теплим тоном."""
-    lab = lab_волосся({"hair_depth": глибина, "hair_tone": "golden", "hair_grey": "none"})
+def _портрет(глибина, тон="golden"):
+    """Волосся портрета за кодом глибини й тону."""
+    lab = lab_волосся({"hair_depth": глибина, "hair_tone": тон, "hair_grey": "none"})
     return {"волосся": dict(zip(("L", "C", "h"), lch(lab)), a=lab[1], b=lab[2])}
 
 
@@ -59,6 +59,39 @@ class БарваРиси(unittest.TestCase):
         for портрет, є in ((_портрет("deep"), ("hair", "верх")), (_портрет("light"), None), (None, None)):
             with self.subTest(портрет=портрет):
                 self.assertEqual(про_неї.відлуння(речі, про_неї.риси(особа, портрет)), є)
+
+    def test_сірі_очі_повторює_лише_сіра_їхньої_світлоти(self):
+        """K-ECHO-01: риса без тону важить світлотою. Графіт поруч зі світло-сірими очима — не їхній колір."""
+        for глибина, свій in (("light", "medium_gray"), ("deep", "dark_gray"), (None, None)):
+            особа = {**_особа("grey"), "eyes": {"family": "grey", "families": [], "depth": {"value": глибина}}}
+            for колір in ("white", "light_gray", "medium_gray", "dark_gray", "black", "pale_blue"):
+                with self.subTest(глибина=глибина, колір=колір):
+                    self.assertEqual(про_неї.відлуння([_річ("верх", "верх", колір)], про_неї.риси(особа)),
+                                     ("eyes", "верх") if колір == свій else None)
+
+    def test_про_чорне_волосся_каже_лише_носій_основи_від_волосся(self):
+        """K-PAL-02: «hair as neutral». Чорне пальто саме по собі ні про кого не говорить; сивого й фарбованого не звемо чорним."""
+        речі, чорне = [_річ("верх", "верх", "black")], _портрет("very_deep", "neutral")
+        її = про_неї.риси(_особа(), чорне)
+        self.assertIsNone(про_неї.відлуння(речі, її))
+        self.assertIsNone(про_неї.відлуння(речі, її, основа_від_волосся={"низ"}))
+        self.assertEqual(про_неї.відлуння(речі, її, основа_від_волосся={"верх"}), ("hair", "верх"))
+        self.assertIsNone(про_неї.відлуння([_річ("верх", "верх", "dark_gray")], її, основа_від_волосся={"верх"}))
+        for змінене in ("grey", "dyed"):
+            особа = {**_особа(), "hair": {"families": [], "re_measure": змінене}}
+            self.assertIsNone(про_неї.відлуння(речі, про_неї.риси(особа, чорне), основа_від_волосся={"верх"}))
+
+    def test_основу_взято_від_волосся(self):
+        def план(код, **ще):
+            return {"повідомлення": {"statements": [{"code": код, "values": {}, **ще}]}}
+
+        від = запит._основа_від_волосся
+        self.assertTrue(від(план("why_her_hair", part="base")))
+        for код in ("palette_base_echoes_hair", "palette_base_hair_lightness"):
+            self.assertTrue(від(план(код, values={"role": "base", "feature": "hair"})))
+        for чужий in ({}, план("why_her_hair", part="scheme"), план("palette_base_her_word", values={"role": "base"}),
+                      план("palette_dark", values={"role": "dark", "feature": "hair"})):
+            self.assertFalse(від(чужий))
 
     def test_борода_має_свій_колір(self):
         """Борода інша за волосся; срібної чи без названого тону не повторюємо, як і сивого волосся."""
