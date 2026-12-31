@@ -5,7 +5,7 @@ from unittest import TestCase
 import колорит_коду as кк
 import міст_вхід
 from портрет_вхід import прийняти_колір
-from ядро import її_барви
+from ядро import палітра_дня, ситуація, її_барви
 from ядро.стать import ЖІНКА, ЧОЛОВІК
 from ядро.тести.тест_без_волосся import _портрет
 from ядро.тести.тест_борода import _меню, _прочитати, _профіль
@@ -75,11 +75,51 @@ class КольориВолосся(TestCase):
                 self.assertEqual(її_барви.переміряти_волосся(портрет["колорит"]), "dyed")
                 self.assertTrue(_меню(_профіль(hair_tone=тон, стать=ЖІНКА)))
 
-    def test_поради_поки_за_головним_кольором(self):
+    def test_контраст_за_кожним_кольором_а_палітра_від_головного(self):
+        """т2 §6.3, K-CON-01: темне волосся зі світлими кінцями не має одного середнього контрасту, тож порад за ним нема."""
         for стать in (ЖІНКА, ЧОЛОВІК):
             рівне, два = _профіль(стать=стать), _профіль(стать=стать, hair_more=[КІНЦІ])
             self.assertEqual(_меню(рівне), _меню(два))
-            self.assertEqual(_прочитати(рівне), _прочитати(два))
+            (особа, контраст, _), (особа_2, контраст_2, слова) = _прочитати(рівне), _прочитати(два)
+            self.assertEqual(особа, особа_2)
+            self.assertEqual((контраст, контраст_2), (["medium", "high"], ["low", "medium", "high"]))
+            self.assertNotIn("K-CON-01", слова)
+        світле = dict(hair_depth="light", hair_tone="golden")
+        коріння = {"depth": "very_deep", "tone": "neutral", "place": "roots"}
+        self.assertEqual(_прочитати(_профіль(**світле))[1], ["low"])
+        self.assertEqual(_прочитати(_профіль(**світле, hair_more=[коріння]))[1], ["low", "high"])
+        близьке = {"depth": "mid_light", "tone": "golden", "place": "strands"}
+        self.assertEqual(_прочитати(_профіль(**світле, hair_more=[близьке]))[1], ["low"], "контраст той самий")
+
+    def test_гучне_лише_яскраве_й_насичене(self):
+        """K-COL-02, «counting hair»: блідо-рожеве — пастель, дуже темне синє майже чорне, мідне природне."""
+        кінці = {"depth": "mid_light", "tone": "pink", "place": "ends"}
+        for поля, гучне in ((dict(hair_depth="mid_light", hair_tone="pink"), True),
+                            (dict(hair_depth="mid_deep", hair_tone="blue"), True), (dict(hair_more=[кінці]), True),
+                            (dict(hair_more=[{**кінці, "place": "strands"}, КІНЦІ]), True),
+                            (dict(hair_depth="very_light", hair_tone="pink"), False),
+                            (dict(hair_more=[{**кінці, "depth": "very_light"}]), False),
+                            (dict(hair_depth="very_deep", hair_tone="blue"), False),
+                            (dict(hair_depth="mid_light", hair_tone="copper"), False),
+                            (dict(hair_grey="full", hair_tone=None, hair_more=[кінці]), True),
+                            (dict(hair_more=[СКРОНІ]), False), ({}, False)):
+            for стать in (ЖІНКА, ЧОЛОВІК):
+                with self.subTest(поля=поля, стать=стать):
+                    с = ситуація.порожня(None)
+                    риси, план = палітра_дня.портрет_і_палітра({"профіль": _профіль(стать=стать, **поля)}, с)
+                    self.assertIs(її_барви.гучне_волосся(ситуація.з_профілем(с, план, риси)), гучне)
+        self.assertFalse(її_барви.гучне_волосся(ситуація.порожня(None)))
+
+    def test_фарбованого_не_повторюємо(self):
+        """K-ECHO-01 — про природний колір: рожеве волосся не рудо-буре й не привід для рожевої речі."""
+        def риси(**поля):
+            прочитане = її_барви.прочитати(_профіль(**поля), ситуація.порожня(None))
+            return її_барви.її_риси(її_барви.колорит(прочитане.риси), прочитане.риси)
+
+        self.assertNotIn("hair", риси(hair_depth="mid_light", hair_tone="pink"))
+        кінці = {"depth": "mid_light", "tone": "pink", "place": "ends"}
+        природне = dict(hair_depth="mid_light", hair_tone="golden")
+        self.assertEqual(риси(**природне, hair_more=[кінці])["hair"], риси(**природне)["hair"])
 
     def test_запит_питає_про_кольори_обох(self):
         for стать, запит in міст_вхід.промпти_кольору().items():
