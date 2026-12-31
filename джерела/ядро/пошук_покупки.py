@@ -565,7 +565,11 @@ def від_крамниці(рядок, запис):
     склад = list(рядок_запису.склад(запис)) if запис is not None else []
     вода = запис.крамниця.водостійкість if запис is not None else None
     слово = рядок.get("матеріал") if not (запис is not None and запис.крамниця.склад) and "param" in str(рядок.get("матеріал_за_чим")) else None
+    к = запис.крамниця if запис is not None else None
+    if к and not слово:
+        слово = к.матеріал
     return {**({"composition": склад} if склад else {}), **({"shop_material": слово} if слово else {}),
+            **({"shop_dimensions": к.габарити} if к and к.габарити else {}),
             **сезон_крамниці(запис), **({"shop_water": вода} if вода else {})}
 
 
