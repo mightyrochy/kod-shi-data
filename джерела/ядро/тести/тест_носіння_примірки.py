@@ -1,4 +1,5 @@
 """Та сама заміна взуття у пропозиції, на картці й у відповіді ремонту."""
+from dataclasses import replace
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -106,3 +107,17 @@ class НосінняПримірки(TestCase):
         очікуване = ({"item-top": {"visible_line": "defined_waist", "visible_under_coat": "yes", "hem_visible": "no"},
                       "item-bottom": {"visible_under_coat": "yes"}}, "суджено", None)
         self.assertEqual(виміри, [очікуване])
+
+    def test_зміна_за_її_словом_лишає_видиме_а_поради_словами_знімає(self):
+        """«Трохи розстебни комір» лишалося під метеликом, що став замість краватки (#7742)."""
+        образ = replace(self.старий, носіння=(
+            {"item": self.верх, "hem_visible": "yes", "visible_under_coat": "yes", "words": "комір трохи розстебни"},
+            {"item": self.низ, "words": "підкоти на раз"}), додатки=({"ід": "a1", "н": "a1"},))
+        заміна = розбір.замінити(образ, self.добір, self.туфлі, self.чоботи, "заміна")
+        зняття = розбір.без_доповнення(образ, "a1")
+        for новий in (заміна, зняття):
+            with self.subTest(ід=новий.ід, речі=len(новий.речі)):
+                self.assertEqual(розбір.записане_носіння(новий.носіння),
+                                 ({"item": self.верх, "hem_visible": "yes", "visible_under_coat": "yes"},))
+        ремонт = розбір.замінити(образ, self.добір, self.туфлі, self.чоботи, "вибір")
+        self.assertIn("words", розбір.носіння_за_номером(ремонт.носіння)[self.низ])
