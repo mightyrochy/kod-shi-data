@@ -1,7 +1,9 @@
 """#7861. Справжній запит кнопки до стилістки, без моделі."""
+import json
+from dataclasses import replace
 from unittest import TestCase
 
-from .тест_заміна_на_інший_вид import _заміна, _рядок, _тіло
+from .тест_заміна_на_інший_вид import _заміна, _образ, _рядок, _тіло
 
 
 class Вартість(TestCase):
@@ -23,6 +25,43 @@ class Вартість(TestCase):
                 self.assertIn(номери["s-1"], ряд)
                 self.assertNotIn(номери["s-0"], ряд)
                 self.assertIn("budget", " ".join(тіло["task"]["rules"]))
+
+    def test_пояснення_отримує_ціну_лише_вибраної_речі(self):
+        from .. import руки
+        from .тест_не_ця_з_причиною import МОДЕЛЬ
+        from ..поняття import Факт
+
+        каталог = [_рядок("dress-1", "сукня", "dress"),
+                   dict(_рядок("shoes-1", "взуття", "shoes"), ціна=450),
+                   dict(_рядок("shoes-2", "взуття", "shoes"), ціна=750)]
+        образ, звичайний, _, номери = _образ(("dress-1", "shoes-1"), каталог)
+        for слова in ("на взуття до 500 гривень", "хочу на прогулянку"):
+            опис_дня = Факт(({"текст": слова, "про": "other", "уривок": слова},), "вивела", (слова,))
+            день = replace(звичайний, сказала=dict(звичайний.сказала, опис_дня=опис_дня))
+            хід = руки.заміна(образ, день, 37, каталог, {}, МОДЕЛЬ, [], "shoes-1", ())
+            вибір = _тіло(next(хід))
+            опис = _тіло(хід.send({"текст": json.dumps({"item": номери["shoes-2"]})}))
+            self.assertIn(слова, json.dumps(опис["facts"], ensure_ascii=False))
+            self.assertEqual([ф["replacement_price_uah"] for ф in опис["facts"].values()
+                              if "replacement_price_uah" in ф], [750])
+            self.assertIn("не назвала", " ".join(опис["task"]["rules"]))
+            self.assertNotIn("explain the overrun", " ".join(вибір["task"]["rules"]))
+
+        точна = руки.заміна(образ, день, 37, каталог, {}, МОДЕЛЬ, [], "shoes-1", (), нове={"id": "shoes-2"})
+        запит = next(точна)
+        self.assertEqual(запит.вид, "опис")
+        self.assertNotIn("replacement_price_uah", запит.модель["messages"][0]["content"])
+
+    def test_пояснення_пари_має_обидві_ціни(self):
+        каталог = [dict(_рядок(ід, слот, вид), ціна=ціна) for ід, слот, вид, ціна in (
+            ("dress-1", "сукня", "dress", 1800), ("shoes-1", "взуття", "shoes", 900),
+            ("jacket-1", "верхній_шар", "jacket", 600), ("shirt-1", "верх", "shirt", 320),
+            ("trousers-1", "низ", "trousers", 970))]
+        _, хід, номери = _заміна(("dress-1", "shoes-1", "jacket-1"), "dress-1", "низ", каталог)
+        вибір = {"item": номери["trousers-1"], "also": номери["shirt-1"]}
+        опис = _тіло(хід.send({"текст": json.dumps(вибір)}))
+        self.assertCountEqual([ф["replacement_price_uah"] for ф in опис["facts"].values()
+                               if "replacement_price_uah" in ф], [320, 970])
 
     def test_мінімум_суми(self):
         каталог = [_рядок("d", "сукня", "dress"), _рядок("s", "взуття", "shoes"), _рядок("j", "верхній_шар", "jacket")]

@@ -481,8 +481,8 @@ def вибір(образ, пул, рядки, ситуація, профіль,
                          "together: also is the number (n) of one item from completing.fits for your candidate."]
                         if пари else []),
                       *_правила_причини(слова, відмови),
-                      *(["Price alone never warrants null: if none fits her stated budget choose the closest and "
-                         "explain the overrun; never mention price if she gave no budget."] if просить is None and номери and not автоматично else []),
+                      *(["Price alone never warrants null: if none fits her stated budget choose the closest."]
+                        if просить is None and номери and not автоматично else []),
                       *([_ПРАВИЛО_ПРОСИМИХ] if просить else []),
                       *([_ПРАВИЛО_МОВЧАННЯ] if просить and просить.мовчать else []),
                       "Return a JSON object with the exact number (n) of one candidate, or null if none suits her."],
