@@ -174,3 +174,55 @@ class Смужка(unittest.TestCase):
                                      гп.для_неї(п, ТЕАТР, для_чату=True)["готові"])
             with patch.object(гп, "відмовлені", lambda *_: frozenset(коди)):
                 self.assertNotIn(смужка(стать, [], день)[0]["вибір"]["база"], коди)
+
+    def test_барва_без_світлоти(self):
+        from ядро import її_барви, кольори_схеми as кс
+
+        for стать, вид in (("woman", "dress"), ("man", "suit")):
+            портрет = її_барви.прочитати(dict(профіль(ТЕМНА), sex=стать), ТЕАТР)
+            вона = гп._Вона(портрет.риси, портрет.самозвіт)
+            for родина in ("black", "white", "grey", "blue", "red", "green"):
+                названа = НазванаРіч("сукню" if вид == "dress" else "костюм",
+                                    {"kind": [вид], "colours.family": [родина]})
+                день = replace(ТЕАТР, сказала={**ТЕАТР.сказала, "названі_речі": (названа,)})
+                for шафа in ([], [річ("shirt", "top")]):
+                    with self.subTest(стать=стать, шафа=bool(шафа), родина=родина):
+                        код = смужка(стать, шафа, день)[0]["вибір"]["база"]
+                        if родина in ("black", "white"):
+                            self.assertEqual(код, родина)
+                        elif родина == "grey":
+                            self.assertIn(код, кс.СІРИЙ_РЯД)
+                        else:
+                            self.assertEqual(кс.тон_коду(код), родина)
+                            точні = [к for _, група in гп._названі_речі(день) for к in група if кс.тон_коду(к) == родина]
+                            if родина == "blue":
+                                точні = [к for к in точні if кс._модифікатор(к) not in ("light", "very_light", "pale", "very_pale")]
+                                self.assertIn(код, точні)
+                            if any(вона.вирок(к) == "так" for к in точні):
+                                self.assertEqual(вона.вирок(код), "так")
+
+    def test_блакитна_сорочка_дає_світлий_акцент(self):
+        for стать in ("woman", "man"):
+            названа = НазванаРіч("блакитна сорочка", {"kind": ["shirt"], "colours.family": ["blue"],
+                                                     "colours.lightness": ["light"]})
+            день = replace(ТЕАТР, сказала={**ТЕАТР.сказала, "названі_речі": (названа,)})
+            self.assertEqual(смужка(стать, [], день)[0]["вибір"]["акцент"], "light_blue")
+
+    def test_світлота_перед_вироком(self):
+        from ядро.тести.тест_готові_палітри import СВІТЛА
+        from ядро import її_барви, кольори_схеми as кс
+
+        for стать, вид in (("woman", "dress"), ("man", "suit")):
+            п = dict(профіль(СВІТЛА), sex=стать)
+            портрет = її_барви.прочитати(п, ТЕАТР)
+            self.assertEqual(гп._Вона(портрет.риси, портрет.самозвіт).вирок("light_blue"), "так")
+            for слова, колір in (("синє", {"colours.family": ["blue"]}),
+                                  ("дуже темно-червоне", {"colours.family": ["red"], "colours.lightness": ["very dark"]})):
+                р = НазванаРіч(слова, {"kind": [вид], **колір})
+                день = replace(ТЕАТР, сказала={**ТЕАТР.сказала, "названі_речі": (р,)})
+                код = гп.для_неї(п, день, для_чату=True)["готові"][0]["вибір"]["база"]
+                if слова == "синє":
+                    self.assertEqual(кс.тон_коду(код), "blue")
+                    self.assertNotIn(кс._модифікатор(код), ("light", "very_light", "pale", "very_pale"))
+                else:
+                    self.assertEqual(код, "very_dark_red")
