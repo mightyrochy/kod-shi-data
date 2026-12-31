@@ -47,7 +47,7 @@ with tempfile.TemporaryDirectory() as т:
     for _, зразок in модуль.ПРИВЯЗКИ:
         assert модуль.ПРИВЯЗКА.search(зразок), зразок
     кінець_ходу = {'type': 'assistant', 'message': {'stop_reason': 'end_turn', 'content': [{'type': 'text', 'text': 'Зараз зроблю.'}]}}
-    блок = 'GEMINI ОБГОРТКА: ЗАБЛОКОВАНО GPU: вільно 6152 з потрібних 8925 MiB; навантаження 0 %'
+    блок = 'ЗАБЛОКОВАНО GPU: вільно 6152 з потрібних 8925 MiB; навантаження 0 %'
     збій = {'type': 'user', 'message': {'content': [{'type': 'text', 'text': блок}]}}
     лист = {'type': 'user', 'isMeta': True, 'origin': {'kind': 'task-notification'},
             'message': {'role': 'user', 'content': '<task-notification>\nx\n</task-notification>'}}

@@ -19,7 +19,6 @@ import документ_без_коду as д  # noqa: E402
 # Важкі job, яких на чернетці нема. Решта PR-процесів і job — і є коротка частина.
 ВАЖКІ = {
     "zbirka.yml": {"dosiazhnist", "pokaz", "stend", "yadro", "bazovyi", "pryimannia", "rozdily"},
-    "obhortka.yml": {"obhortka_parts", "obhortka"},
     "testy-prylad.yml": set(),
     "perevirialnyk.yml": set(),
 }

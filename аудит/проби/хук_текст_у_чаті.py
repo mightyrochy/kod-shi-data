@@ -19,7 +19,7 @@ import tempfile
         "message": {"role": "user", "content": "<task-notification>\n<task-type>queued-remote-notifications</task-type>"}}
 ВЛАСНИК = {"type": "user", "origin": {"kind": "human"}, "message": {"role": "user", "content": "Як справи з нарядом?"}}
 ОБГОРТКА = {"type": "user", "origin": {"kind": "human"},
-            "message": {"role": "user", "content": "GEMINI ОБГОРТКА: ГОТОВО gemini/наряд-1 abc"}}
+            "message": {"role": "user", "content": "ЗАПУСКАЧ: ГОТОВО gemini/наряд-1 abc"}}
 ПОСЕРЕД = {"type": "attachment", "attachment": {"type": "queued_command", "prompt": "А що з ноутбуком?",
                                                 "origin": {"kind": "human"}}}
 НАГАДУВАННЯ = {"type": "attachment", "attachment": {"type": "silent_turn_reminder",
