@@ -3505,6 +3505,7 @@ async function звіритиМалюнокЗбору(){
       const стадії = [стадія()];
       for (const рука of [3, 3, 4, 4, 1]) await відповісти(рука);
       стадії.push(стадія());
+      await чекатиНа(() => d.querySelector('#mirror-making .assembly-counts'), збір + ': не показано відсів');
       const екран = d.querySelector('#mirror-making .assembly');
       тест(збір + " збір: показано числа з ядра", екран?.querySelector('.assembly-counts strong')?.textContent === '132');
       екран.querySelector('button').click();
