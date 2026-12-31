@@ -784,8 +784,15 @@ class Черга(unittest.TestCase):
         self.assertGreater(втрат_до, 0, "ті самі послідовності зі сталою групою мали б губити запуски від PR")
 
 
+def відповідь_тредів(голова, вузли=()):
+    """Відповідь GraphQL з тредами PR на `голова` (одна сторінка)."""
+    треди = {"pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": list(вузли)}
+    return {"data": {"repository": {"pullRequest": {"headRefOid": голова, "readyForReview": {"nodes": []},
+                                                    "reviewThreads": треди}}}}
+
+
 class ФальшивийAPI:
-    """Записані відповіді API для `злити`: PR, злиття й коміт злиття."""
+    """Записані відповіді API для `злити`: PR, треди, злиття й коміт злиття."""
 
     def __init__(self, pr, злиття, мітка=None):
         self.р, self.pr, self.злиття, self.виклики = "mightyrochy/kod-shi-data", pr, злиття, []
@@ -806,6 +813,8 @@ class ФальшивийAPI:
             return 200, self.мітка.get("активність", []), ""
         if метод == "PUT":
             return self.злиття
+        if метод == "POST" and шлях == "/graphql":
+            return 200, відповідь_тредів(self.pr["head"]["sha"]), ""
         if метод in {"DELETE", "POST"}:
             return 200, {}, ""
         if метод == "GET" and "/commits/" in шлях:
@@ -1336,6 +1345,8 @@ class ОбхідAPI:
             ключі = urllib.parse.parse_qs(urllib.parse.urlsplit(шлях).query)
             assert ключі == {"ref": [f"refs/heads/{self.п['pr']['head']['ref']}"], "direction": ["desc"], "per_page": ["1"]}
             return 200, self.п["активність"], ""
+        if метод == "POST" and шлях == "/graphql":
+            return 200, відповідь_тредів(self.п["pr"]["head"]["sha"]), ""
         return 200, self.п["pr"], ""
 
 
@@ -1605,6 +1616,91 @@ class Код(unittest.TestCase):
         for подія, тип in (("pull_request_review", "submitted"), ("pull_request_review_comment", "created")):
             self.assertIn(f"  {подія}:\n    types: [{тип}", сигнал)
         self.assertRegex(процес, r"(?m)^    workflows: \[.*рецензія для самозлиття\]$")
+
+
+class ТредВласника(unittest.TestCase):
+    """Задача #7721: відкритий тред, який почав `mightyrochy` («чекає приймання»), стримує самозлиття на кожному шляху —
+    документ, код і мітка — і при рішенні, і перед злиттям."""
+
+    ПОСИЛАННЯ = "https://github.com/mightyrochy/kod-shi-data/pull/7719#discussion_r1"
+    ЧАС = datetime.datetime.fromisoformat("2026-11-28T03:35:00Z")
+
+    @classmethod
+    def setUpClass(cls):
+        Мітка.setUpClass()
+        Код.setUpClass()
+
+    def тред(self, логін=None, розвязано=False, тип="User"):
+        автор = {"__typename": тип, "login": логін or д.АВТОР}
+        return {"isResolved": розвязано, "firstComment": {"nodes": [{"author": автор, "url": self.ПОСИЛАННЯ}]},
+                "lastComment": {"nodes": [{"author": автор}]}}
+
+    def стани(self):
+        """Три шляхи самозлиття, кожен — готовий до злиття без тредів."""
+        документ = copy.deepcopy(Мітка.база)
+        документ["pr"].update(state="open", merged=False)
+        return (("документ", документ), ("мітка", Мітка().стан()), ("код", Код().стан()))
+
+    def api(self, п, *треди):
+        голова = п["pr"]["head"]["sha"]
+        class Запис(ЗаписAPIКоду):
+            def запит(self, метод, шлях, тіло=None):
+                if шлях == "/graphql":
+                    return 200, відповідь_тредів(голова, треди), ""
+                return super().запит(метод, шлях, тіло)
+
+            def усі(self, шлях, ключ=None, межа=30, *, повністю=False):
+                if "/pulls?state=open" in шлях:
+                    return [self.п["pr"]]
+                if шлях.endswith("/reviews"):
+                    return self.п.get("рецензії", [])
+                return super().усі(шлях, ключ, межа, повністю=повністю)
+        return Запис(п)
+
+    def перевірити(self, треди, злити):
+        for спосіб, п in self.стани():
+            with self.subTest(шлях=спосіб), mock.patch.object(д, "_зараз", return_value=self.ЧАС):
+                api = self.api(п, *треди)
+                (н, голова, так, чому, як), = д.обійти(api)
+                self.assertEqual((так, як), (злити, спосіб), чому)
+                # Перед злиттям треди читаються знову: кандидат із рішення без тредів проти тих самих тредів.
+                злито, _, рядки = д.злити(api, [{"номер": н, "голова": голова, "спосіб": спосіб}])
+                self.assertEqual(bool(злито), злити, рядки)
+                self.assertEqual(bool(api.записи_злиття), злити)
+                if not злити:
+                    for текст in (чому, рядки[0]):
+                        self.assertIn(f"відкритий тред mightyrochy: {self.ПОСИЛАННЯ}", текст)
+
+    def test_відкритий_тред_власника_не_зливати(self):
+        self.перевірити([self.тред()], False)
+
+    def test_розвязаний_тред_власника_зливати(self):
+        self.перевірити([self.тред(розвязано=True)], True)
+
+    def test_чужий_відкритий_тред_як_досі(self):
+        self.перевірити([self.тред(логін="chuzhyi"), self.тред(логін="dependabot", тип="Bot")], True)
+
+    def test_тред_видно_до_строку_рецензії_без_таймера(self):
+        п = Код().стан()
+        п["рецензії"] = []
+        строки = []
+        with mock.patch.object(д, "_зараз", return_value=self.ЧАС):
+            (_, _, так, чому, _), = д.обійти(self.api(п, self.тред()), строки=строки)
+        self.assertEqual((так, строки), (False, []))
+        self.assertIn("відкритий тред mightyrochy", чому)
+
+    def test_непрочитані_треди_не_зливати(self):
+        for спосіб, п in self.стани():
+            with self.subTest(шлях=спосіб), mock.patch.object(д, "_зараз", return_value=self.ЧАС):
+                api = self.api(п)
+                справний = api.запит
+                api.запит = lambda м, ш, т=None: (502, None, "") if ш == "/graphql" else справний(м, ш, т)
+                (н, голова, так, чому, _), = д.обійти(api)
+                self.assertFalse(так, чому)
+                злито, _, рядки = д.злити(api, [{"номер": н, "голова": голова, "спосіб": спосіб}])
+                self.assertEqual((злито, api.записи_злиття), ([], []))
+                for текст in (чому, рядки[0]):
+                    self.assertIn("не вдалося прочитати треди", текст)
 
 
 class _Значення:
