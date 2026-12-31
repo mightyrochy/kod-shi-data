@@ -56,6 +56,10 @@ _РОЗМІР = "size"
 # `about` речення → поле її Ситуації, яке воно описує.
 ПОЛЯ_ОПИСУ = {**{к: о["поле"] for к, о in ДАНІ["факти"].items()},
               "refusals": "відмови", "stages": "етапи", "wishes": "бажання", "named_items": "названі_речі"}
+# `about` речення, якому поля нема: прохання на цей день («чорний лак», «щоб рукави не заважали») картка мусить назвати
+# (`сказане_на_картці.додати_інші_прохання`), решту — може.
+ІНШЕ_ПРОХАННЯ = "other_wish"
+ПОЗА_ПОЛЯМИ = ("other", ІНШЕ_ПРОХАННЯ)
 
 
 # Ключ етапу у відповіді → поле етапу, яке жінка ставить і прибирає рукою на картці.
@@ -227,7 +231,7 @@ _ПОЛЯ = {
                                                                "looks_on_screen, her_things or an item already recorded"),
                                     "words": _СЛОВА}, "words")),
     "advised": {**_список(_ЗАПИС),
-                "description": "Items you firmly advise in reply for the looks and she has not named"},
+                "description": "Items you firmly advise in reply for the looks: new ones, or a named one made more exact by you"},
     "profile_notes": {**_перелік(НОТАТКИ), "description": (
         "Only when her latest message asks the app to remember something about herself for good, or to change or forget it "
         "(«запамʼятай, що я не ношу…», «більше ніколи не пропонуй…») — change; when she asks what is remembered about her "
@@ -236,7 +240,7 @@ _ПОЛЯ = {
         "is saved, answer the rest of her message as usual")},
     "story_ended": _список({"type": "integer", "minimum": 1}),
     "story": _список(_обʼєкт({"text": _рядок(maxLength=400, description="One short English sentence"),
-                               "about": _перелік((*ПОЛЯ_ОПИСУ, "other")), "words": _СЛОВА}, "text", "about", "words")),
+                               "about": _перелік((*ПОЛЯ_ОПИСУ, *ПОЗА_ПОЛЯМИ)), "words": _СЛОВА}, "text", "about", "words")),
 }
 
 # Річ, яку вона називає лише в питанні («а бежевий тренч мені пасуватиме?»): її записує модель у самому виклику
