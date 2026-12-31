@@ -430,6 +430,8 @@ _СТОВПЦІ_СІТКИ = {
               "обхват талии, см", "Обхват талії", "Обхват талии", "ОБ'ЄМ ТАЛІЇ", "Об'єм талії", "Талія [2]"),
     "hips": ("Стегна, см", "Обхват стегон, см", "обхват стегон, см", "Обхват по стегнам (см)", "Окружність стегон",
              "обхват бедер, см", "Обхват бедер", "Обхват стегон", "ОБ'ЄМ СТЕГОН", "Об'єм стегон", "Стегна [3]"),
+    "waist, at rest to fully stretched": ("Обхват талії від вільної до розтягнутої, см",),
+    "waist, elastic at rest": ("Обхват талії без розтягування резинки, см",),
     "bust (A)": ("Груди, см (A)",), "waist (B)": ("Талія, см (B)",), "hips (C)": ("Стегна, см (C)",),
     "hips France Italy UK US Japan": ("Стегна, см France Italy UK US Japan Замі",),
     "France France Italy UK US Japan": ("France France Italy UK US Japan Заміри,",),
@@ -440,6 +442,8 @@ _СТОВПЦІ_СІТКИ = {
     "foot or insole length, the shop does not say which": ("Довжина стопи чи устілки, см",),
     "body height": ("Зріст, см", "зріст, см", "РІСТ"), "neck": ("ОБ'ЄМ ШИЇ",), "thigh": ("Обхват бедра",),
     "sleeve circumference": ("Обхват рукава",), "shoulder width": ("Ширина плечей",), "length": ("Довжина, см",),
+    "front length": ("Довжина спереду, см",), "back length": ("Довжина ззаду, см",),
+    "length of the top": ("Довжина верху, см",), "length of the bottom": ("Довжина низу, см",),
     "garment length": ("Довжина виробу, см", "Довжина виробу"), "garment width": ("Ширина виробу, см",),
     "width at the bust": ("Ширина по грудях, см",), "width at the waist": ("Ширина по талії, см",),
     "width at the hips": ("Ширина по стегнах, см",), "sleeve length": ("Довжина рукава, см", "Довжина рукава"),
@@ -484,7 +488,8 @@ def _сітка_дротом(річ):
 
 _ОБХВАТИ = {"palm": "palm circumference", "neck": "neck", "bust": "chest", "waist": "waist", "hips": "hips"}
 _ОБХВАТ_СІТКИ = {"neck": "neck", **{f"{зона}{хвіст}": зона for зона, хвости in (
-    ("bust", ("", " (A)")), ("waist", ("", " (B)")), ("hips", ("", " (C)", " France Italy UK US Japan"))) for хвіст in хвости}}
+    ("bust", ("", " (A)")), ("waist", ("", " (B)", ", at rest to fully stretched", ", elastic at rest")),
+    ("hips", ("", " (C)", " France Italy UK US Japan"))) for хвіст in хвости}}
 
 
 def _обхвати_дротом(річ, зони):
