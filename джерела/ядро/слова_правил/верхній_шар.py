@@ -277,8 +277,8 @@ def _посадка_сорочки(д, речі):
     сорочки = [запис(р) for р in речі if _сорочка_до_застібання(д, р)]
     шов = " seams sit on the shoulder edge," * all(з["shoulder"].є("natural", "padded") is not False for з in сорочки)
     стегна = "; room at the hips keeps it tucked" * any(з["fit.top"].є("fitted") is True for з in сорочки)
-    return (f"A shirt fits when two fingers go inside the closed collar,{шов} the front does not gape seated and snug cuffs "
-            f"hold sleeves a little longer than the arm; if only the neck is tight, another fit or brand{стегна}.")
+    return (f"A shirt fits when two fingers go inside the closed collar,{шов} the front does not gape seated, snug cuffs "
+            f"hold sleeves slightly longer than the arm; if only the neck is tight, another fit or brand{стегна}.")
 
 
 def _піджак(з):
