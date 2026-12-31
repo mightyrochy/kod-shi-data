@@ -105,6 +105,15 @@ class ЧиннаПорада(TestCase):
         self.assertIsNone(self._чинна(named_items=[{"record": _МЕТЕЛИК, "quote": "до сорочки"}]))
         self.assertIsNone(self._чинна(refusals=[{"kind": "item", "record": _КРАВАТКА, "quote": "до сорочки"}]))
 
+    def test_відмова_знімає_кожну_пораду_а_не_лише_першу(self):
+        сорочка = {"kind": ["shirt"], "colours.family": ["white"]}
+        for поради in ((сорочка, _КРАВАТКА), (_КРАВАТКА, сорочка)):
+            день = _хід(_весілля(*поради, refusals=[{"kind": "item", "record": _КРАВАТКА, "quote": "до сорочки"}]))
+            self.assertEqual(len(_види(день)), 2)
+            чинні = пул.зібрати(день, 1, 37, _СКЛАД["man"], профіль=ЧОЛОВІК).порада
+            with self.subTest(перша=поради[0]["kind"]):
+                self.assertEqual([з["kind"] for з in чинні], [("shirt",)])
+
     def test_проханням_не_стає(self):
         день = _хід(_весілля(_КРАВАТКА))
         self.assertEqual(вимоги.бажання(день), ())
