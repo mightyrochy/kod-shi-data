@@ -765,6 +765,19 @@ class ПіджакЗаГрудьми(unittest.TestCase):
             with self.subTest(запис=запис, стать=стать):
                 self.assertNotIn("waist_open", self.вирок(запис, стать).слово)
 
+    def test_костюм_різних_розмірів_називає_обидва(self):
+        """Названий власний розмір нічого тут не міняє: піджак 60 і штани 66 кажемо й тоді, коли людина дала самі мірки."""
+        костюм = ("place set | kind suit\n+\nplace outer layer | kind suit jacket\nfit top fitted; waist fitted\nstretch no\n"
+                  "+\nplace bottom | kind trousers\nfit waist fitted; hips fitted\nstretch no")
+        таблиця = [*self.ТАБЛИЦЯ, *([н, "size", "hips", 2 * м - 4, 2 * м - 4, м] for н, м in enumerate((56, 60, 66)))]
+        частини = [[місце, м, None, None] for місце in ("outer layer", "bottom") for м in (56, 60, 66)]
+        for названі in ([], [{"in": "ua", "is": 60}]):
+            with self.subTest(названі=названі):
+                вирок = вирок_розміру.підходить(річ(костюм, розміри=[56, 60, 66], обхвати=таблиця, частини=частини),
+                                                людина(ЧОЛОВІК, {**self.ЮХИМ, "стегна": 128}, названі))
+                self.assertTrue(вирок.сумнів and вирок.слово["waist_open"])
+                self.assertEqual(вирок.слово["take"], {"outer layer": "60", "bottom": "66"})
+
     def test_картка_каже_про_річ_а_не_про_тіло(self):
         слово = {"waist_open": True, "take": {"outer layer": "60", "bottom": "66"}}
         self.assertEqual(примірка.міра(слово), "за мірками тобі тут піджак 60, низ 66, у талії піджак може не зійтися: носи його розстебнутим або віддай підігнати")
