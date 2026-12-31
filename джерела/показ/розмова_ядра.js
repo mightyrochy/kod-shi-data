@@ -461,7 +461,9 @@ async function ходЯдромП(текст, фото, репліка, живи
   const інструмент = ч.результат || підготовка
     || (ч.tool && !ІНСТРУМЕНТИ_ЯДРА_П.includes(ч.tool.name) ? await інструментомП(ч.tool, запис, смугаПалітри, екран, сказати) : null);
   const наслідок = ч.результат ? null
-    : безОснови ? {action: 'set_palette', done: false, why: 'the colour asked for could not be set for the looks'} : наслідокДіїП(інструмент);
+    : безОснови ? {action: 'set_palette', done: false, why: 'the colour asked for could not be set for the looks'}
+    : запис.підготовка_палітри && !ч.tool ? {action: 'set_palette', done: false, why: 'no colour was chosen for her: she can name one or leave it to you'}
+    : наслідокДіїП(інструмент);
   const післяДії = наслідок ? await сказати(наслідок) : '';
   /* відкрита нагода чи профіль міняють розмову самі: відповідь лягає вже в неї */
   if (наслідок && !живий()) return;
