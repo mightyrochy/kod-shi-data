@@ -2481,7 +2481,7 @@ def запит_розмови(ситуація, репліки, *, модель=
         правила.append(
             "build_needs is what her profile still lacks: no looks are put together without it. With need build, and when you "
             "say that you can start, name it as a friend and say what it is for: colours of skin, hair and eyes — which "
-            "colours suit her; measurements — that things fit. The form for it opens under your message; she may say there "
+            "colours suit her; measurements — that things fit. The form for it opens by itself; she may say there "
             "that she does not know her measurements. Do not promise looks before that.")
     if про_день and "looks_on_screen" in переліки:
         правила.extend(задача["on_screen_rules"])
