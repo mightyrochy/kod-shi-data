@@ -496,6 +496,14 @@ class Осі(TestCase):
         for д in (_день(), _день(подія="walk"), _стиль(_день(подія="work"), "workwear"), _стиль(_день(подія="work"), "streetwear")):
             self.assertIsNone(_вісь("K-MEN-43", штани_карго, д))
         self._пари("K-MEN-44", _день(подія="theatre"), ("place bottom | kind shorts", "shorts_out_of_place"))
+        плавальні = "place bottom | kind shorts / swim shorts | purpose workout / beach and water / ordinary"   # так запис каже про «Corsica»
+        for день in ({"подія": "work"}, {"подія": "theatre"}, {"подія": "church"}, {"етапи": (Етап("е", місце="office"),)}):
+            with self.subTest(день):
+                вирок = під_день.судити(_його(плавальні), _день(**день))
+                self.assertEqual((вирок.вирок, вирок.правило, вирок.причина), ("не", "K-PUR-04", "swim_shorts_out_of_place"))
+        for день, річ in ((_день(подія="walk"), плавальні), (_день(), плавальні), (_день(подія="theatre"), "place bottom | kind shorts"),
+                          (_день(етапи=(Етап("е", місце="office"), Етап("п", місце="beach"))), плавальні)):
+            self.assertIsNone(_вісь("K-PUR-04", річ, день, _його))
         self._пари("K-MEN-47", _день(подія="date"), ("place bottom | kind joggers", "joggers_out_of_place"))
         # Запис вагається між джогерами й штанами: вирішує зібраний низ чи спортивна тканина.
         for вид, решта, причина in (("joggers / trousers", " | material technical sports; where outside", "joggers_out_of_place"),

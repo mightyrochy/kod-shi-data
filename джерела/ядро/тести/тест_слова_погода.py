@@ -80,9 +80,10 @@ class ЙогоПогода(unittest.TestCase):
 
     def test_шорти_й_джогери(self):
         прогулянка, офіс, холод = self._він("hot", подія="walk"), self._він("hot", подія="work"), self._він("cool", подія="walk")
-        self._звірити("K-MEN-44", [(офіс, self.ШОРТИ), (холод, self.ШОРТИ), (офіс, self.ДЖОГЕРИ),
+        плавальні = річ_запису("place bottom | kind shorts / swim bottoms")
+        self._звірити("K-MEN-44", [(офіс, self.ШОРТИ), (офіс, плавальні), (холод, self.ШОРТИ), (офіс, self.ДЖОГЕРИ),
                                    (self._він("mild", подія="date"), self.ДЖОГЕРИ)],
-                      [(прогулянка, self.ШОРТИ, self.ДЖОГЕРИ), (холод, self.ДЖОГЕРИ), (офіс, self.ШТАНИ),
+                      [(прогулянка, self.ШОРТИ, self.ДЖОГЕРИ), (прогулянка, плавальні), (холод, self.ДЖОГЕРИ), (офіс, self.ШТАНИ),
                        (_день("hot", подія="work"), self.ШОРТИ, self.ДЖОГЕРИ)])
         слово, = (п["rule"] for п in слова_правил.для("складання", офіс, (self.ДЖОГЕРИ,)) if п["id"] == "K-MEN-44")
         self.assertEqual(слово, "For this day he takes long trousers, not joggers.")
