@@ -445,10 +445,12 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
     # K-OUT-43 до розміру (K-OUT-42, `розмова`): довжину кравець лише забирає.
     Слово("K-OUT-43", "Unsure of a coat's or sleeve's length: the longer one, since it can be shortened but hardly lengthened "
           "(not a puffer, fur or shearling).", запити=(РОЗМОВА,)),
-    Слово("K-MEN-02", "If this blazer looks short, its high button and short lapels are one fault, not three.",
+    Слово("K-MEN-02", "If this blazer looks short, its high button and short lapels are one fault, not three: a longer "
+          "length size or another model, since a tailor cannot lengthen it.",
           _шар(_короткий_жакет), (РЕМОНТ, ВИБІР, ОПИС)),
     Слово("K-MEN-02.casual", "On this casual cloth a stiff, sharp-shouldered build looks borrowed: prefer a softer blazer.", _шар(_буденний_жакет), (РЕМОНТ, ВИБІР)),
-    Слово("K-MEN-06", "Shirt cuffs stay put fastened snugly, on sleeves a little longer than the arm.", _на(("верх",), _сорочка_з_довгим_рукавом), (ОПИС,)),
+    Слово("K-MEN-06", "A shirt fits when two fingers go inside the closed collar and the front does not gape seated; its cuffs "
+          "stay put fastened snugly, on sleeves a little longer than the arm.", _на(("верх",), _сорочка_з_довгим_рукавом), (ОПИС,)),
     Слово("K-MEN-04", "Show a strip of shirt cuff under the blazer, jacket sleeve at the wrist bone or pushed up; "
           "collar points under the lapels unless out on purpose.",
           усі(_шар(_жакет), _на(("верх",), _сорочка_з_довгим_рукавом)), (ОПИС,)),
