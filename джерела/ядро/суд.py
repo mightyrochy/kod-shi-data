@@ -313,7 +313,7 @@ _ОПИС_СКЛАДЕНОГО = frozenset((
     "outer_length_state_chosen_for_warmth", "outfit_gap_between_hem_and_shoes",
     "outfit_visible_division_relative_to_midpoint", "scheme_colour_roles", "outfit_lone_bright_accent",
     "outfit_shine_surfaces"))
-# Порада, як носити складене («вдягни шарф і довгі рукавички»): її каже картка, а складом на неї не відповідають.
+# Порада, як носити складене («вдягни шарф і рукавички»): її каже картка, а складом на неї не відповідають.
 _ПОРАДА_НОСІННЯ = frozenset(("oversize_lets_wind_in", "ears_open_in_frost"))
 
 

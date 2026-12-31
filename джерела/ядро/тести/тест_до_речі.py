@@ -170,6 +170,21 @@ class ДоРечі(unittest.TestCase):
                 self.assertEqual({self.слот[в["id"]] for в in названі if self.слот[в["id"]] in картки}, картки)
                 self.assertIn(модель.названі[-1]["name"], [в["назва"] for в in названі])
 
+    def test_незрозумілий_розмір_не_спиняє_пошуку_7741(self):
+        """Через «21» у розмірі рукавичок Платон не дістав і сорочки: пошук падав увесь."""
+        незрозумілий = [{"in": "gloves", "is": "велика"}]
+        for перша, друга in ((незрозумілий, None), (None, незрозумілий)):
+            опис = {"record": {"place": ["shoes"]}, "also": [{"record": {"place": ["bag"]}}]}
+            for де, розмір in ((опис, перша), (опис["also"][0], друга)):
+                де.update({"size": розмір} if розмір else {})
+            with self.subTest(опис=опис):
+                модель, _, збій, _ = _до(опис, кого=lambda р: [])
+                self.assertIsNone(збій)
+                self.assertTrue(модель.результат["done"] and модель.результат["items"])
+                self.assertTrue(модель.результат["also"][0]["matches"])
+                self.assertEqual((модель.результат.get("size_not_read"), модель.результат["also"][0].get("size_not_read")),
+                                 (перша, друга))
+
     def test_другої_речі_нема_каже_порожній_перелік(self):
         каталог = [р for р in _каталог_стенда() if р["слот"] != "сумка"]
         модель, _, збій, _ = _до({"record": {"place": ["shoes"]}, "also": [{"record": {"place": ["bag"]}}]}, каталог=каталог,
