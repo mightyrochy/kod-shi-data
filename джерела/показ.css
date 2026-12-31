@@ -2096,35 +2096,46 @@ html[data-знайомство] #mirror-conversation { display:none; }
 html[data-знайомство] #проф-блок :is(.згода,.підказка) { display:none; }
 #знай-стрічка { display:grid; gap:18px; padding-bottom:6px; }
 #знайомство .pair-chat-head { min-height:49px; }
-.знай-крок { display:grid; gap:14px; min-width:0; }
-#знай-стрічка .репліка.ші { white-space:normal; }
-#знай-стрічка .репліка p { margin:0 0 8px; }
-#знай-стрічка .репліка strong { display:block; font-weight:600; outline:0; }
+#знай-стрічка>* { transition:opacity .4s ease; }
+#знай-стрічка>.минуле { opacity:.5; }
+#знай-стрічка>.минуле:is(:hover,:focus-within) { opacity:1; }
 #знай-стрічка .репліка.вона { justify-self:end; margin:0 0 0 41px; }
 #знай-стрічка .репліка.вона .фото-репліки { margin:0; }
-.знай-відповідь { display:grid; gap:12px; min-width:0; margin-left:41px; }
+#знай-стрічка .фото-репліки.постать img { width:76px; height:128px; object-position:top; }
+.знай-слова { white-space:pre-line; }
+.studio .знай-тиха { min-height:44px; padding:0; border:0; background:none; font:inherit; color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+.знай-стать { margin:4px 0 0; font-size:.88rem; color:var(--muted); }
+.знай-крапки { display:inline-flex; gap:6px; align-items:center; height:1.5em; }
+.знай-крапки i { width:7px; height:7px; border-radius:50%; background:var(--accent); animation:знай-слухає 1.2s ease-in-out infinite; }
+.знай-крапки i:nth-child(2) { animation-delay:.16s; }
+.знай-крапки i:nth-child(3) { animation-delay:.32s; }
+@keyframes знай-слухає { 0%,70%,100% { opacity:.25; } 35% { opacity:1; } }
+@media (prefers-reduced-motion:reduce) { .знай-крапки i { animation:none; opacity:.6; } #знай-стрічка>* { transition:none; } }
+.знай-відповідь { display:grid; gap:14px; justify-items:start; min-width:0; margin-left:41px; }
 .знай-відповідь:empty { display:none; }
 .знай-відповідь p { margin:0; font-size:.94rem; line-height:1.45; }
 .знай-відповідь :is(.pair-chat-tools,.ряд,.диптих,.мітка) { margin:0; }
 .знай-відповідь .pair-chat-tools button { font-size:1rem; padding:8px 18px; }
-.знай-слот { width:min(190px,60%); }
+.знай-відповідь :is(.диптих,.список,.записи-уподобань,.знай-форма) { width:100%; }
+.знай-стовп { display:grid; gap:8px; justify-items:start; }
+.знай-стовп small { font-size:.84rem; color:var(--muted); }
+.studio label.знай-фото { position:relative; display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:10px 24px; background:var(--ink); color:var(--bg); border:1px solid var(--ink); border-radius:var(--radius); font:560 1rem/1.2 var(--body-font); cursor:pointer; }
+.знай-фото input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.знай-фото:focus-within { outline:2px solid var(--accent); outline-offset:3px; }
 .знай-відповідь .стулка .поле-тло { height:190px; }
 .знай-відповідь .стулка .вікно { width:min(116px,84%); }
-.знай-кадр summary { min-height:44px; display:flex; align-items:center; font-size:.91rem; color:var(--accent); cursor:pointer; }
-.знай-кольори { display:grid; grid-template-columns:repeat(auto-fit,minmax(64px,1fr)); gap:10px; width:100%; }
-.studio .знай-колір { display:grid; padding:0; min-height:0; border:0; background:none; gap:2px; align-content:start; text-align:left; min-width:0; font:400 .84rem/1.25 var(--body-font); }
-.знай-колір i { display:block; height:64px; margin-bottom:4px; border:1px solid var(--hair); border-radius:var(--radius); }
-.знай-колір[aria-expanded=true] i { box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 4px var(--bg); }
-.знай-колір b { font-weight:600; }
-.знай-колір small { font-size:.8rem; color:var(--muted); overflow-wrap:anywhere; }
-.репліка .знай-кольори { grid-auto-flow:column; grid-template-columns:none; grid-auto-columns:minmax(52px,74px); }
-.репліка .знай-колір i { height:38px; }
-.знай-вибір { display:grid; gap:8px; }
-.знай-форма { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-.знай-форма .поле { margin:0; }
-.знай-відповідь .список { margin-left:-41px; padding:6px 12px 6px 14px; }
+.знай-кола { display:flex; align-items:center; gap:14px; }
+.знай-кола img { width:96px; height:96px; object-fit:cover; object-position:50% 25%; border-radius:50%; }
+.studio .знай-коло { display:block; flex:none; box-sizing:border-box; width:46px; height:46px; min-height:0; padding:0; border:1px solid var(--hair); border-radius:50%; }
+.знай-коло.нема { background:linear-gradient(135deg,transparent 48%,var(--muted) 48% 52%,transparent 52%); }
+.studio button.знай-коло[aria-expanded] { box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--accent); }
+.studio button.знай-коло:is([aria-expanded=true],[aria-pressed=true]) { box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink); }
+.знай-сусідні { display:flex; flex-wrap:wrap; gap:8px; padding:5px; margin:-5px; }
+.studio .знай-сусідні .знай-коло { width:43px; height:43px; }
+.знай-риса { font-weight:600; }
+.знай-форма { display:grid; grid-template-columns:1fr 1fr; gap:16px; justify-items:start; }
+.знай-форма .поле { margin:0; width:100%; }
+.знай-форма :is(p,button) { grid-column:1/-1; }
 .знай-відповідь .рядок .прев:not(.фото)>span:not(.зразки) { display:block; }
-#знай-стрічка .фото-репліки.постать img { width:76px; height:128px; object-position:top; }
 .знай-відповідь .записи-уподобань li { grid-template-columns:minmax(0,1fr) auto auto; }
 .знай-геть { min-width:44px; min-height:44px; font-size:22px; }
-.репліка .записи-уподобань { margin:0; }
