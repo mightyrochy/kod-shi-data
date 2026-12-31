@@ -6,7 +6,7 @@
 import json
 from pathlib import Path
 
-from .назва_речі import ВИДИ, слово_кольору
+from .назва_речі import вид_назви, слово_кольору
 from .річ_таблиці import ІНШЕ, лицьові_тканини
 from .слова_запису import українською
 
@@ -51,7 +51,7 @@ def _без_порожнього(факти):
 
 
 def _вид(запис):
-    код = next((в for в in запис["kind"].точні if в in ВИДИ), None)
+    код = вид_назви(запис)
     return українською("kind", код) if код else "річ"
 
 
