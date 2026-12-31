@@ -411,7 +411,11 @@ async function клікЗБібліотеки() {
       }
       показатиПрофіль();
     });
-    await стор.evaluate(() => завершитиОнбординг());
+    /* зі знайомства — тією самою кнопкою, що й людина: стать названо, а мірки й кольори вже в профілі */
+    await стор.evaluate(async () => { await обратиСтатьП('woman'); await записатиЗнайомствоП({тема: 'finish'}); });
+    await стор.locator('.знай-відповідь button', {hasText: 'Куди збираюся'}).click();
+    await стор.waitForFunction(() => ПРОФІЛЬ_СТВОРЕНО && document.documentElement.dataset.pairPage === 'occasion');
+    await стор.click('#mirror-home');
     await стор.waitForFunction(() => document.documentElement.dataset.pairPage === 'mirror');
     await стор.evaluate(async () => {
       const речі = ['a', 'b', 'c'].map((id, i) => ({id, name: ['Сорочка', 'Спідниця', 'Штани'][i],

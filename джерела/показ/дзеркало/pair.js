@@ -117,7 +117,8 @@ window.createMirrorPair = function(R) {
   function enter(name){forced=true;modeSeen='сценарій';setPage(name);}
   function stage(name){
     if(!stages.has(name))return;
-    R.go({mode:'сценарій',page:name,top:true});
+    /* доки знайомство триває, «до люстерка» — це назад у нього */
+    R.go(name==='mirror'?{mode:домашнійРежим(),page:name,top:true}:{mode:'сценарій',page:name,top:true});
   }
   function openEdit(key){
     if(!fields.some(([k])=>k===key))return;

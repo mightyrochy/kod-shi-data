@@ -243,6 +243,7 @@ async function застосуватиКодП(код, зміна, чинне = (
   if (стан === 'прийнято'){
     зберегтиМістП(адреса, код);
     void window.MirrorOwnRecord?.resume();
+    void прочитатиСмакП();
   }
   return стан;
 }
