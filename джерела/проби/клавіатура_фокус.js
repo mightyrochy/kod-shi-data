@@ -16,8 +16,10 @@ module.exports = async ({сторінка, чекатиСтарт, чекати�
     тест('Пейджер на краю: фокус переходить на сусідню кнопку, а не губиться',
       далі.disabled && d.activeElement === назад, d.activeElement?.outerHTML.slice(0, 120));
     назад.dispatchEvent(new w.MouseEvent('click', {bubbles: true, detail: 1}));
-    await new Promise(готово => w.setTimeout(готово, 500));
-    тест('Мишею натиснута кнопка фокуса не переносить', назад.disabled && d.activeElement !== далі);
+    назад.blur();   /* браузер сам знімає фокус із погаслої кнопки, jsdom — ні */
+    await new Promise(готово => w.setTimeout(готово, 1800));   /* довше за відкладене повернення від клавіатури */
+    тест('Після натиску мишею фокус не перескакує — ні одразу, ні від давнішої дії клавіатурою',
+      назад.disabled && !далі.disabled && d.activeElement === d.body, d.activeElement?.id);
     тест('Фокус після пейджера без винятків', помилки.length === 0, помилки);
   } finally { w.close(); }
 };
