@@ -332,16 +332,20 @@ class СловаВерхньогоШару(unittest.TestCase):
                            {"collar": "type camp"}, {"shirt_cuff": "for cufflinks"}, {"fit_top": "loose", "shirt_hem": "to wear out"},
                            {"closure": "front does not open"}, {"sleeve": "elbow"})])
         вільна, навипуск = сорочка(fit_top="loose"), сорочка(fit_top="loose", shirt_hem="to wear out")
-        for річ, край, є in ((вільна, "yes", False), (вільна, "no", True), (навипуск, "no", True), (навипуск, None, False)):
+        for річ, край, є in ((вільна, "yes", False), (вільна, "no", True), (навипуск, "no", True), (вільна, None, False)):
             образ = replace(день, вдягнено={річ.ід: {"hem_visible": край}})
             with self.subTest(край=край, крій=річ.ід):
                 self.assertEqual("K-MEN-06" in _коди(образ, річ), є)
-        for річ, шов, стегна in ((сорочка(), True, False), (сорочка(shoulder="dropped"), False, False),
-                                 (сорочка(fit_top="fitted"), True, True)):
-            слово, = (п["rule"] for п in слова_правил.для("опис", день, (річ,)) if п["id"] == "K-MEN-06")
-            self.assertIn("two fingers", слово)
-            self.assertEqual(("shoulder edge" in слово, "at the hips" in слово), (шов, стегна))
-            self.assertLessEqual(len(слово), 260)
+        спущена = сорочка(fit_top="loose", shoulder="dropped", shirt_hem="to wear out")
+        for річ, край, шов, стегна in ((сорочка(), "no", True, False), (спущена, "no", False, False),
+                                       (сорочка(fit_top="fitted"), "no", True, True),
+                                       (сорочка(fit_top="fitted"), "yes", True, False)):
+            слово, = (п["rule"] for п in слова_правил.для_образів("опис", день, {1: (річ,)}, {1: {річ.ід: {"hem_visible": край}}})
+                      if п["id"] == "K-MEN-06")
+            with self.subTest(край=край, крій=річ.ід):
+                self.assertIn("two fingers", слово)
+                self.assertEqual(("shoulder edge" in слово, "at the hips" in слово), (шов, стегна))
+                self.assertLessEqual(len(слово), 260)
 
     def test_комір_на_ґудзиках_без_краватки(self):
         """K-MEN-06: під піджаком без краватки він не падає під лацкани."""

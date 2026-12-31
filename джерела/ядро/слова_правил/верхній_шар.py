@@ -254,9 +254,11 @@ def _сорочка_з_довгим_рукавом(річ):
 
 
 def _навипуск(д, річ):
-    """Чи носять її поверх низу: каже складений образ, а без нього — крій."""
-    край = (д.вдягнено.get(річ.ід) or {}).get("hem_visible")
-    return край == "yes" or край != "no" and запис(річ)["shirt hem"].є("to wear out") is True
+    """Чи носять її поверх низу. Складений образ називає край заправленої речі схованим, а мовчить про видимий; доки
+    образу нема, каже крій."""
+    if д.вдягнено:
+        return (д.вдягнено.get(річ.ід) or {}).get("hem_visible") != "no"
+    return запис(річ)["shirt hem"].є("to wear out") is True
 
 
 def _сорочка_до_застібання(д, річ):
@@ -273,10 +275,13 @@ def _сорочка_до_застібання(д, річ):
 
 
 def _посадка_сорочки(д, речі):
-    """K-MEN-06: шва на краю плеча не радять спущеному плечу, запасу на стегнах — нетісній сорочці."""
-    сорочки = [запис(р) for р in речі if _сорочка_до_застібання(д, р)]
-    шов = " seams sit on the shoulder edge," * all(з["shoulder"].є("natural", "padded") is not False for з in сорочки)
-    стегна = "; room at the hips keeps it tucked" * any(з["fit.top"].є("fitted") is True for з in сорочки)
+    """K-MEN-06: шва на краю плеча не радять спущеному плечу, запасу на стегнах — ні просторій сорочці, ні тій, що
+    навипуск."""
+    сорочки = [р for р in речі if _сорочка_до_застібання(д, р)]
+    шов = " seams sit on the shoulder edge," * all(
+        запис(р)["shoulder"].є("natural", "padded") is not False for р in сорочки)
+    стегна = "; room at the hips keeps it tucked" * any(
+        запис(р)["fit.top"].є("fitted") is True and (д.вдягнено.get(р.ід) or {}).get("hem_visible") == "no" for р in сорочки)
     return (f"A shirt fits when two fingers go inside the closed collar,{шов} the front does not gape seated, snug cuffs "
             f"hold sleeves slightly longer than the arm; if only the neck is tight, another fit or brand{стегна}.")
 
