@@ -556,7 +556,7 @@ def фото_речей():
                                    "«" + _ЗП.ПІДПИС_КАДРУ_EN % "<id>" + ":»", треба=True),
                 # «Оціни мій образ»: вона може показати поруч річ, яку думає вдягти НАТОМІСТЬ (`ядро.образ_з_фото.в_образі`)
                 _ЗП.Поле("outfit", "true: the photos show an outfit she has put together herself; now and then another photo shows a different outfit",
-                         вихід=("items[].in_outfit", "items[].hem_visible", "items[].visible_line", "items[].print_visible"),
+                         вихід=("items[].in_outfit", "items[].hem_visible", "items[].visible_line", "items[].print_visible", "items[].legs"),
                          вихід_без=("items[].owner",),
                          як="\"in_outfit\" is true for items worn together in the outfit; false for an item shown as "
                             "an alternative to one of them; \"outfit_2\" for items worn together in a different outfit "
@@ -572,7 +572,11 @@ def фото_речей():
                             "item are fully visible and you can see that every applicable line is absent. Use unknown or null when cropping, "
                             "covering or uncertainty prevents that observation, or when the item is not worn. "
                             "For a worn item with a single print, give print_visible on its stated photo: yes if the print "
-                            "itself is visible, no if you can tell it is hidden, null when uncertain."),
+                            "itself is visible, no if you can tell it is hidden, null when uncertain. "
+                            "For a worn skirt, dress, shorts or trousers, give \"legs\": what is seen between its lower edge and "
+                            "the shoes on the stated photo. \"bare\" only when skin itself is plainly visible there; \"covered\" "
+                            "when tights, socks, leggings or a boot shaft cover it; \"none\" when the garment reaches the shoes; "
+                            "\"unknown\" when it is cropped, hidden, or sheer tights cannot be told from skin."),
                 # Р-1: на фото її речі стоять і чужі — знімок крамниці на моделі, вбрання, у якому
                 # сфотографовано її спідницю. Свідком «річ її» для коду є саме `owner` (`чи_її`), тож модель має право
                 # сказати «не знаю, чия»; без її слів «mine» не читається зовсім (`речі_з_відповіді_фото`).
@@ -614,6 +618,7 @@ def фото_речей():
                 "hem_visible": "<yes | no | unknown>",
                 "visible_line": "<" + " | ".join((*коди_лінії(), "unknown", "null")) + ">",
                 "print_visible": "<yes | no | null>",
+                "legs": "<bare | covered | none | unknown | null>",
                 "owner": "<code from codes.owner>",
                 "frame": {"left": "<0–1000>", "top": "<0–1000>", "right": "<0–1000>", "bottom": "<0–1000>"},
             }]},

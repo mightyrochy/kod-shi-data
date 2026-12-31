@@ -10,7 +10,7 @@ import фід_збагачення as _ФЗ
 from читання_запису import зі_збереженого
 from річ_з_фото import _ФОТО_ІД, _НОВА_ІД, ід_на_дріт, ід_з_дроту
 
-from . import слово_кольору as _СЛК
+from . import краї_низу, слово_кольору as _СЛК
 from .барви_складу import позначка
 from .вимір_кольору import hex_з_lab
 from .лінія_носіння import МІСЦЯ_ЛІНІЇ, лінія
@@ -92,7 +92,7 @@ def _вбрання_фото(записи):
     return {ф: max(sorted(set(номери)), key=номери.count) for ф, номери in лік.items()}
 
 
-_НЕВІДОМЕ_НОСІННЯ = {"hem_visible": "unknown", "visible_line": None, "print_visible": None}
+_НЕВІДОМЕ_НОСІННЯ = {"hem_visible": "unknown", "visible_line": None, "print_visible": None, "legs": None}
 
 
 def _спостереження_носіння(дані, слот, вдягнена):
@@ -106,6 +106,8 @@ def _спостереження_носіння(дані, слот, вдягне�
     if "print_visible" in дані and вдягнена is True:
         рисунок = дані["print_visible"]
         ознаки["print_visible"] = рисунок if рисунок in ("yes", "no") else None
+    if "legs" in дані and вдягнена is True and слот in краї_низу.НИЗОМ:
+        ознаки["legs"] = краї_низу.ГОЛІ if дані["legs"] == краї_низу.ГОЛІ else None
     return ознаки
 
 
