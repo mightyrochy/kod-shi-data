@@ -756,7 +756,7 @@ def _відлуння_її_барв(межа, картка, ситуація, з
     особа = план.get("особа") or {}
     її = її_риси(особа, getattr(ситуація, "риси_портрета", None))
     риси = [(_ВІДЛУННЯ_ОЧЕЙ, її.get("eyes"))]
-    if "why_her_hair" in причини:
+    if причини & {"why_her_hair", "palette_base_echoes_hair"}:
         риси.append(("item_echoes_her_hair", її.get("hair")))
     її_тони = set()
     if "why_her_metal" in причини:
