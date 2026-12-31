@@ -45,7 +45,8 @@ class ЗамінаНаІншийВид(TestCase):
         for рука in (1, 2):
             with self.subTest(рука=рука):
                 запит, хід, номери = _заміна(("dress-1", "shoes-1", "jacket-1"), "dress-1", "низ", рука=рука,
-                                             носіння=[{"item": "dress-1", "words": "з паском"}])
+                                             носіння=[{"item": "dress-1", "words": "з паском"},
+                                                      {"item": "jacket-1", "words": "не застібай, хай видно пасок"}])
                 тіло = _тіло(запит)
                 верхи = {номери["blouse-1"], номери["shirt-1"]}
                 self.assertEqual(тіло["completing"]["kind"], "top")
@@ -57,6 +58,8 @@ class ЗамінаНаІншийВид(TestCase):
                 self.assertEqual(_тіло(повтор)["retry"]["field"], "also")
                 далі = хід.send({"текст": json.dumps({"item": номери["trousers-1"], "also": номери["shirt-1"]})})
                 self.assertEqual(далі.вид, "опис")
+                # Поради писано про образ зі старою сукнею: на картку нового складу вони не переходять (#7742).
+                self.assertNotIn("пасок", далі.модель["messages"][0]["content"])
 
     def test_сукня_замість_штанів_чи_спідниці_знімає_верх_під_нею(self):
         for стара, каталог in (("trousers-1", КАТАЛОГ), ("skirt-1", [*КАТАЛОГ, _рядок("skirt-1", "низ", "skirt")])):
