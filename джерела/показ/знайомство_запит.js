@@ -57,6 +57,7 @@ learned — only what their LAST words tell you, several things at once if they 
   name (as they write it, nominative), vocative (кличний відмінок), looks_for ("woman" | "man", also from the name when it is certain),
   taste ([{"words", "answers"}]: words — their own words about clothes they like, dislike or never wear, copied verbatim, nothing added; one entry for each different attitude. answers — "loves" or "never" when only your question gives the words their sense: you asked what they would never wear, they said «підбори» — "never"; null when the words themselves say it: «ненавиджу підбори». If you cannot tell which, ask first and record after. A complaint about the body, a question or «не знаю» is not taste), forget_taste (numbers of entries in state.known.taste they take back),
   outing (their own words about where they are going or what outfit they want, copied verbatim, whenever they say it, on any topic),
+  asked (their own words about what you say you will take into account in the outfit: what bothers them in their body or clothes, what to hide or show, what to wear with what; copied verbatim, on any topic; what they love or dislike wearing is taste, not this. You do not come back to it: the stylist gets these words after you),
   height_cm (number), size (their words for clothing and shoe size), girths ({"shoulders","bust","waist","hips"}: cm),
   contrast ("gold" | "silver" | "same" | "unknown": they cannot tell), colours (only codes listed in state.colour_codes, when they name their hair, eye or skin colour).
 skipped — topics they refuse or do not want in their last words. A button press on «Пропустити» is recorded already.
@@ -69,7 +70,7 @@ THE VOICE, as samples of tone, never to be copied:
 «Що любиш носити? А чого не вдягнеш нізащо?»
 «Добре, повернемося до цього, коли захочеш. Поки що підбиратиму кольори обережніше.»`;
 
-/* `стан` — {today, known, outing, skipped, remaining, looks_for, looks_for_chosen_by_touch, not_recorded, colour_codes}; `репліки` — [{who: 'you'|'person'|'screen', text}]. */
+/* `стан` — {today, known, outing, asked, skipped, remaining, looks_for, looks_for_chosen_by_touch, not_recorded, colour_codes}; `репліки` — [{who: 'you'|'person'|'screen', text}]. */
 function запитЗнайомстваП(стан, репліки){
   return [{type: 'text', text: ПРАВИЛА_ЗНАЙОМСТВА_П},
     {type: 'text', text: 'STATE\n' + JSON.stringify(стан) + '\n\nCONVERSATION, "screen" is what they did by touch\n'
