@@ -10,7 +10,7 @@
   const money = amount => new Intl.NumberFormat('uk-UA',{maximumFractionDigits:2}).format(amount)+' ₴';
   const tone = v => typeof v === 'string' && /^#[\da-f]{3}([\da-f]{3})?$/i.test(v) ? v : '';
   const sheet = node('mirror-sheet'), work=node('mirror-work');
-  let following=true, lastTurn=null, drawerOpen=false, askedFrom='';
+  let following=true, lastTurn=null, lastWriting=false, drawerOpen=false, askedFrom='';
   let contextWords='', originator=null, pageMode='', lastScreen='', headerKey='', scheduled=false, other=false;
   const extraKey=()=>Екран.стан.додатковий;
   const titles={'сценарій':'Образ','профіль':'Мій профіль','старт':'Мій профіль','оцінка':'Оцінити вбрання','сценарії':'Мої нагоди','образи':'Образ','бібліотека':'Мої образи','палітра':'Барви','очікування':'Збираю образи'};
@@ -383,10 +383,11 @@
       else if(mobile.matches&&askedFrom===screen)setDrawer(true);
       askedFrom='';
     }
-    if(last!==lastTurn&&last&&following&&(!mobile.matches||drawerOpen||екранЖінки()==='mirror')){
+    // Показана до кінця ходу відповідь дістає свої кнопки пізніше: вони теж мають бути видні.
+    if((last!==lastTurn||lastWriting&&!last?.пишеться)&&last&&following&&(!mobile.matches||drawerOpen||екранЖінки()==='mirror')){
       showLatest();
     }
-    lastTurn=last;decorateChoices();renderPerson();
+    lastTurn=last;lastWriting=!!last?.пишеться;decorateChoices();renderPerson();
   }
   function schedule(){if(!scheduled){scheduled=true;queueMicrotask(sync);}}
   function goTalk(focus=false){if(available())setDrawer(true,focus);}

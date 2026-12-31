@@ -296,7 +296,8 @@ def схема(інструменти=None, стать=ЖІНКА):
             "words": {**_НОМЕРИ, "description": "Numbers of her words asking for this action, from her latest message"},
             "tool": {"oneOf": варіанти},
         }, "intent", "words", "tool"))
-    поля["app_action"] = {"oneOf": наміри}
+    # Перші три поля кажуть, чи репліку вже можна показати, поки модель пише решту (`ситуація.готова_репліка`)
+    поля = {"reply": поля.pop("reply"), "need": поля.pop("need"), "app_action": {"oneOf": наміри}, **поля}
     if інструменти and інструменти.get(ЛИШЕ_ПОШУК):
         return {**_обʼєкт({к: поля[к] for к in ("reply", "app_action")}, "reply", "app_action"), "$defs": _спільне(стать)}
     return {**_обʼєкт(поля, "reply", "facts", "app_action"), "$defs": _спільне(стать)}
