@@ -197,7 +197,7 @@ class Н4(unittest.TestCase):
         текст = json.dumps(межа.схема, ensure_ascii=False)
         self.assertEqual(list(межа.схема["$defs"]),
                          [договір_розмови.ЗАПИС_РЕЧІ, "body_scale", "colour_families", договір_розмови.НОМЕРИ_СЛІВ, "size", "colour_name"])
-        self.assertEqual(текст.count(f'"#/$defs/{договір_розмови.ЗАПИС_РЕЧІ}"'), 3)
+        self.assertEqual(текст.count(f'"#/$defs/{договір_розмови.ЗАПИС_РЕЧІ}"'), 4)
         self.assertEqual(текст.count(договір_розмови.СЛОВА["description"]), 1)
         self.assertEqual(текст.count('"short pile"'), 1)
         відповідь = ситуації.повна_відповідь({

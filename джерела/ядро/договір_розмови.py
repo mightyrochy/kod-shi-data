@@ -226,6 +226,8 @@ _ПОЛЯ = {
                                                                "situation_so_far.items_from_photos, found_items, "
                                                                "looks_on_screen, her_things or an item already recorded"),
                                     "words": _СЛОВА}, "words")),
+    "advised": {**_список(_ЗАПИС),
+                "description": "Items you firmly advise in reply for the looks and she has not named"},
     "profile_notes": {**_перелік(НОТАТКИ), "description": (
         "Only when her latest message asks the app to remember something about herself for good, or to change or forget it "
         "(«запамʼятай, що я не ношу…», «більше ніколи не пропонуй…») — change; when she asks what is remembered about her "
@@ -296,8 +298,10 @@ def схема(інструменти=None, стать=ЖІНКА):
             "words": {**_НОМЕРИ, "description": "Numbers of her words asking for this action, from her latest message"},
             "tool": {"oneOf": варіанти},
         }, "intent", "words", "tool"))
-    # Перші три поля кажуть, чи репліку вже можна показати, поки модель пише решту (`ситуація.готова_репліка`)
-    поля = {"reply": поля.pop("reply"), "need": поля.pop("need"), "app_action": {"oneOf": наміри}, **поля}
+    # Перші три поля кажуть, чи репліку вже можна показати, поки модель пише решту (`ситуація.готова_репліка`); порада —
+    # одразу за ними, доки репліка перед очима
+    поля = {"reply": поля.pop("reply"), "need": поля.pop("need"), "app_action": {"oneOf": наміри},
+            "advised": поля.pop("advised"), **поля}
     if інструменти and інструменти.get(ЛИШЕ_ПОШУК):
         return {**_обʼєкт({к: поля[к] for к in ("reply", "app_action")}, "reply", "app_action"), "$defs": _спільне(стать)}
     return {**_обʼєкт(поля, "reply", "facts", "app_action"), "$defs": _спільне(стать)}
@@ -308,14 +312,14 @@ def схема(інструменти=None, стать=ЖІНКА):
 # речення `story` і номери записаних, що більше не чинні, `story_ended`).
 ЗАПИСИ = {"reply": ЦІЛЕ, "need": ЦІЛЕ, "question": ЦІЛЕ, "facts": ПОЛЯ, "facts_ended": ЦІЛЕ, "stages": ЦІЛЕ,
           "refusals": ЦІЛЕ, "wishes": ЦІЛЕ, "named_items": ЦІЛЕ, "story_ended": ЦІЛЕ, "story": ЦІЛЕ,
-          "app_action": ЦІЛЕ, "profile_notes": ЦІЛЕ}
+          "app_action": ЦІЛЕ, "advised": ЦІЛЕ, "profile_notes": ЦІЛЕ}
 
 
 def межа(інструменти=None, стать=ЖІНКА):
     """Межа розмови для читача: договір цього ходу і його записи. `need` і `question` кажуть, що робить застосунок
-    після тексту їй, — самі по собі ходу не дають."""
+    після тексту їй, а `advised` — що в тому тексті пораджено: самі по собі ходу не дають."""
     договір = схема(інструменти, стать)
-    return Межа("розмова", договір, {к: ЗАПИСИ[к] for к in договір["properties"]}, frozenset(("need", "question")))
+    return Межа("розмова", договір, {к: ЗАПИСИ[к] for к in договір["properties"]}, frozenset(("need", "question", "advised")))
 
 
 # ── ЇЇ СЛОВА З НОМЕРАМИ ────────────────────────────────────────────────────────────────────────────────────────────
