@@ -1481,11 +1481,16 @@ html.mirror-ready .паспорт::after{display:none}
 [data-hand=vytynanka] :is(.studio button.studio-primary,.studio-sheet .studio-primary,#mirror-input #чат-слати:not(:disabled):not(.порожньо)){background:#930111;border-color:#930111;color:#faf6ea}
 .rack-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .rack-search{display:flex;align-items:center;gap:10px;padding:4px 4px 4px 12px;border:1px solid var(--hair);background:var(--surface);border-radius:var(--radius)}
-.rack-search>.мі-ік{color:var(--accent)}.rack-search input{flex:1;min-width:0;font-size:1rem;background:transparent;border:none;color:var(--ink);padding:8px 0;min-height:40px}.rack-search:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.rack-search>.мі-ік{color:var(--accent)}.rack-search input{flex:1;min-width:0;font-size:1rem;background:transparent;border:none;color:var(--ink);padding:8px 0;min-height:40px}.rack-search:focus-within{outline:2px solid var(--золото);outline-offset:2px}
 .rack-count,.rack-empty{font-size:.94rem;color:var(--muted);margin:14px 0}
 .rack-grid,.rack-saved{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px 14px;margin:20px 0}
 /* плитка під підписом «Варіант N» — на всю колонку; відповідь стилістки над сіткою — з відступом від поля */
 .rack-grid>div>.rack-tile{width:100%}
+/* прохання стилістки — під своєю річчю: плитки ряду рівні, прохання стоять окремим рядком */
+.rack-grid:has(>.rack-own){row-gap:0}
+.rack-own{display:grid;grid-row:span 2;grid-template-rows:subgrid;margin-bottom:20px}
+.rack-ask{display:grid;gap:8px;align-content:start;padding-top:8px;font-size:.88rem;line-height:1.3;overflow-wrap:anywhere}.rack-ask[hidden]{display:none}.rack-ask p{margin:0}
+.rack-ask .rack-file{gap:8px;font-size:inherit;cursor:pointer}.rack-own .rack-ask label:has(:focus-visible) .rack-file{outline:2px solid var(--золото);outline-offset:2px}.rack-ask .studio-text{justify-self:start;text-align:start}
 #rack-results>p:first-child{margin:16px 0 0}
 .studio .rack-tile{display:flex;align-items:stretch;flex-direction:column;min-width:0;padding:0 0 8px;border-bottom:1px solid var(--hair);text-align:start;line-height:1.22;overflow-wrap:anywhere}
 .rack-tile small,.rack-detail small,.rack-mini small,.rack-saved small,.rack-pair small{display:block;color:var(--muted);font-size:.83rem}.rack-tile small{margin:8px 0 3px}.rack-tile b,.rack-mini b,.rack-saved b{font-weight:650}.rack-tile b{flex:1}.rack-tile>span:last-of-type{margin-top:6px;color:var(--accent);font-weight:600}
