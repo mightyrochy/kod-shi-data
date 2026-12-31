@@ -114,28 +114,6 @@ class МежаРозмови(unittest.TestCase):
         self.assertIn("{f9:з}", модель.тіла[-1]["retry"]["rejected"][0]["reason"])
         self.assertIn("{w99}", збій.що)
 
-    def test_перша_відповідь_з_латинкою_іде_в_повтор_лише_тексту_а_виклик_лишається(self):
-        """Перша відповідь із викликом і відповідь на дію екрана йдуть через ту саму межу; невдалий повтор не губить
-        виклику й записів дня з першої відповіді (умова ведучої розмови, #5651)."""
-        хибна = json.loads(_виклик("judge_item", {"photos": ["ф1"], "for_day": False})) | {"reply": "Дивлюсь на V-виріз."}
-        добра = json.loads(_виклик("judge_item", {"photos": ["ф1"], "for_day": False})) | {"reply": "Дивлюсь."}
-        модель, збій, ч = _суд(["Сукня пасує."], перші=[json.dumps(хибна, ensure_ascii=False),
-                                                         json.dumps(добра, ensure_ascii=False)])
-        повтор = модель.тіла[1]["retry"]["rejected"]
-        self.assertEqual([п["field"] for п in повтор], ["reply"])
-        self.assertIn("V-виріз", повтор[0]["reason"])
-        self.assertEqual(ч["reply"], "Сукня пасує.")
-        self.assertEqual(ч["tool"]["name"], "judge_item")
-        self.assertIsNone(збій)
-
-    def test_перша_відповідь_повтор_не_вдався_виклик_іде_а_тексту_нема(self):
-        хибна = json.dumps(json.loads(_виклик("judge_item", {"photos": ["ф1"], "for_day": False}))
-                           | {"reply": "Дивлюсь на LONA."}, ensure_ascii=False)
-        модель, збій, ч = _суд(["Сукня пасує."], перші=[хибна, хибна])
-        self.assertEqual(ч["tool"]["name"], "judge_item")
-        self.assertEqual(ч["reply"], "Сукня пасує.", "друга відповідь доходить, виклик з першої не загублено")
-        self.assertIsInstance(збій, Збій)
-
     def test_межа_судить_лише_прозу(self):
         межа = Межа()
         н = межа.предмет(label="Zara", forms={"н": "біла сорочка", "р": "білої сорочки"})

@@ -102,3 +102,33 @@ class Люди(unittest.TestCase):
                 assert.throws(() => вибрати(пара, '--решта'));
                 for (const о of план) assert.equal(вхід(тека, о).DEN_7813, тека + '/' + о.ід);
             """, str(тека)], cwd=день.ТУТ, check=True)
+
+class Хвиля(unittest.TestCase):
+    def test_три_групи(self):
+        from collections import Counter, defaultdict
+        участь = defaultdict(set)
+        with TemporaryDirectory() as т, redirect_stdout(StringIO()):
+            for номер in range(10, 13):
+                тека = Path(т) / str(номер)
+                день.підготувати(тека, номер)
+                групи = Counter()
+                for л, п in день.склад(номер):
+                    ід = л['ід']
+                    д = json.loads(день.читати(тека / ід / 'день.json'))
+                    self.assertIn('на цей день', д['оцінка'])
+                    self.assertNotIn('вовна', день.профіль(л, п)['про_себе'].split('алергія на ')[-1].split('.')[0])
+                    if л.get("новий"):
+                        continue
+                    група = д['кольори']['вибір']
+                    участь[ід].add(група)
+                    групи[л['стать'], група] += 1
+                    if 'основу' in д['кольори']['слова']:
+                        групи[л['стать'], 'пара'] += 1
+                    слоти = {'чо1':'низ','чо2':'верх','жі1':'взуття','жі6':'верх','жі9':'верхній_шар'}
+                    if ід in слоти:
+                        self.assertEqual(д['заміна'], слоти[ід])
+                for група in ('показаний','інший','словами'):
+                    self.assertEqual(групи['чоловік', група], групи['жінка', група])
+                    self.assertIn(групи['жінка', група], (3, 4))
+                self.assertEqual((групи['чоловік','пара'], групи['жінка','пара']), (1,1))
+        self.assertTrue(all(len(г) == 3 for г in участь.values()))

@@ -12,7 +12,7 @@ function вхід(тека, особа){
     ZHINKA: path.join(тека, особа.ід, день.знайомство), CHAT_TEXT: день.розмова[0],
     DEN_7813: path.join(тека, особа.ід),
     OTSINKA_FOTO: особа.оцінити.map(ф => path.join(тека, ф)).join(','), OTSINKA_PYTANNIA: день.оцінка,
-    ROZMOVA_HODY: JSON.stringify([...день.розмова.slice(1), день.кольори]), ZAMINA_RUK: '1', OTSINKA: '0'
+    ROZMOVA_HODY: JSON.stringify([...день.розмова.slice(1), день.кольори.слова ?? день.кольори]), ZAMINA_RUK: '1', OTSINKA: '0'
   };
   if (особа.портрет) змінні.PORTRET = path.join(__dirname, особа.портрет);
   if (особа.повний_зріст) змінні.FOTO_ZRIST_PROFIL = path.join(__dirname, особа.повний_зріст);

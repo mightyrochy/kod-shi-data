@@ -43,7 +43,7 @@ async function відкрити(стор, образ){
   const вхід = 'manual:' + образ;
   const стан = await стор.evaluate(ід => Rack.openManual(ід), вхід);
   if (!стан?.відкрито || стан.ід !== вхід) throw Error('Не відкрито ' + вхід);
-  return стан;
+  return {...стан, текст: await стор.locator('#mirror-extras').innerText()};
 }
 
 module.exports = {наповнити, відкрити};
