@@ -1,4 +1,4 @@
-/* #7811 має шлях від знайомства до заміни. Той самий набір входів для запису й точного повтору. */
+/* #7811 має шлях від знайомства до збереженого образу. Той самий набір входів для запису й точного повтору. */
 const fs = require('node:fs');
 const path = require('node:path');
 const {spawnSync} = require('node:child_process');
@@ -10,7 +10,9 @@ function вхід(тека, особа){
   const день = json(path.join(тека, особа.ід, 'день.json'));
   const змінні = {
     ZHINKA: path.join(тека, особа.ід, день.знайомство), CHAT_TEXT: день.розмова[0],
-    ROZMOVA_HODY: JSON.stringify(день.розмова.slice(1)), ZAMINA_RUK: '1', OTSINKA: '0'
+    DEN_7813: path.join(тека, особа.ід),
+    OTSINKA_FOTO: особа.оцінити.map(ф => path.join(тека, ф)).join(','), OTSINKA_PYTANNIA: день.оцінка,
+    ROZMOVA_HODY: JSON.stringify([...день.розмова.slice(1), день.кольори]), ZAMINA_RUK: '1', OTSINKA: '0'
   };
   if (особа.портрет) змінні.PORTRET = path.join(__dirname, особа.портрет);
   if (особа.повний_зріст) змінні.FOTO_ZRIST_PROFIL = path.join(__dirname, особа.повний_зріст);
@@ -24,6 +26,20 @@ function прогін(режим, тека, збірка, кеш, вихід, з
   if (fs.existsSync(вихід)) throw Error('Тека результату вже існує');
   if (!fs.existsSync(path.join(збірка, 'index.html')) || !fs.statSync(кеш).isDirectory())
     throw Error('Перевір збірку і теку Pyodide');
+  // До першого виклику перевірити всю хвилю, навіть коли бракує тільки останньої фотографії.
+  for (const особа of план){
+    const шафа = json(path.join(тека, особа.ід, 'шафа.json'));
+    const фото = new Set();
+    for (const р of шафа.closet){
+      const файл = path.join(тека, р.фото);
+      const jpeg = fs.readFileSync(файл);
+      if (jpeg[0] !== 255 || jpeg[1] !== 216) throw Error('Потрібне JPEG фото ' + файл);
+      фото.add(jpeg.toString('base64'));
+    }
+    if (фото.size < 2) throw Error('У шафі копії одного фото ' + особа.ід);
+    if (!особа.оцінити.length || !особа.оцінити.every(ф => шафа.closet.some(р => р.фото === ф)))
+      throw Error('Фотографій образу немає у шафі ' + особа.ід);
+  }
   let збоїв = 0;
   for (const особа of план){
     const шлях = path.join(вихід, особа.ід), змінні = вхід(тека, особа);
@@ -51,7 +67,7 @@ function прогін(режим, тека, збірка, кеш, вихід, з
       } finally { fs.closeSync(лог); }
     }
     if (результат.status !== 0) збоїв++;
-    console.log(особа.ід, 'стенд до заміни', результат.error?.message || результат.status);
+    console.log(особа.ід, 'день до збереженого образу', результат.error?.message || результат.status);
   }
   return збоїв ? 1 : 0;
 }
