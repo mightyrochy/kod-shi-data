@@ -45,7 +45,8 @@ _НЕ_ІМЕННИК = frozenset(
 _ВИСЛОВИ = (
     "help her choose", "suits her chooses",
     "serves her better", "serve her better", "suits her best", "best for her first", "let her step", "keep her warm",
-    "give her warmth", "answers her right after", "made for her last", "suits her fills", "asks her nothing", "shows her dressed")
+    "give her warmth", "answers her right after", "made for her last", "suits her fills", "asks her nothing", "shows her dressed",
+    "answers her itself", "asks her something")
 _УКР_ВИСЛОВИ = {
     **{в: в for в in ("в ній таке", "з чого вона", "скажи її", "з неї починай", "з її forms", "advice її не повторюй",
                       "її власний текст про цей образ", "вона його складала",

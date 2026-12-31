@@ -135,9 +135,12 @@
     return cache.get(p)||handles.get(p);
   }
   // Звіряємо показаний стан і змінюємо запис лише після успішного читання в транзакції.
+  // Те, з чого рахують набори кольорів (`палітра.js`, `вхідНаборівП`): змінилось — смужку рахуємо наново.
+  const forPalette=d=>JSON.stringify(d.closet.map(p=>wardrobeId(p)?attachedOwn(p):{id:p.id,...herWord(p)}));
   async function change(edit,p,expected=cache.get(p),pack=null){
     if(!p)throw Error('Профіль ще завантажується.');
     expected ||= await load(p);
+    const before=forPalette(expected);
     const updated=await storage(p,(state,store)=>{
       if(p!==R.activeProfile())throw Error('Профіль змінився.');
       if(state.revision!==expected.revision||absent.has(state)!==absent.has(expected))
@@ -145,13 +148,14 @@
       edit(state,store);
     },false,pack);
     cache.set(p,updated);
+    if(before!==forPalette(updated))моїРечіЗмінилисьП(p);
     return updated;
   }
   // Запис речі робить `own-record.js`; показаний стан дістає його на місці.
   // Опису чекають її речі й речі з фото, про які вона питає в «Купити чи ні?»: читання й запис — ті самі.
   const readable=d=>[...d.closet.filter(wardrobeId),...[d.compare.left,d.compare.right].filter(shopPhoto)];
   function takeRecords(p,state){
-    const shown=cache.get(p),fresh=readable(state);
+    const shown=cache.get(p),fresh=readable(state),before=shown&&forPalette(shown);
     for(const it of shown?readable(shown):[]){
       const saved=fresh.find(q=>q.id===it.id);
       if(!saved)continue;
@@ -160,6 +164,7 @@
       const {name,slot,slotLabel}=saved;
       describe(cache.get(p),it,{name,slot,slotLabel});
     }
+    if(shown&&before!==forPalette(shown))моїРечіЗмінилисьП(p);
     return state;
   }
   function showRecords(){

@@ -18,7 +18,7 @@ def хід(репліки, названі=None, день=None, опис=None):
     вхід = {"дата": ДАТА, "репліки": [{"хто": "вона", "текст": т} for т in репліки]}
     if день:
         вхід["ситуація"] = json.loads(json.dumps(день.в_json(), sort_keys=True))
-    г = ситуація.хід(вхід)
+    г = ситуація.хід({"сказано": "Гаразд.", **вхід})
     next(г)
     відповідь = {"reply": "Добре.", "need": "none", "facts": {}, "app_action": {"intent": "not_requested"},
                  **({"named_items": названі} if названі is not None else {}),

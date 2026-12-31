@@ -959,6 +959,8 @@ def _опис_keep_by():
     "palette_base_hair_lightness": "the base is as light or dark as her hair",
     "palette_base_echoes_eyes": "the base repeats her eye colour",
     "palette_base_her_family": "the base is a shade that suits her own colouring",
+    "palette_base_her_item": "the base repeats the main colour of an item she named or owns",
+    "palette_accent_her_item": "the accent repeats the main colour of an item she named or owns",
     "palette_base_her_word": "she named the base colour herself",
     "palette_accent_echoes_eyes": "the accent repeats her eye colour",
     "palette_accent_scheme_partner": "the accent is the partner colour that this palette's scheme gives to the base. "
