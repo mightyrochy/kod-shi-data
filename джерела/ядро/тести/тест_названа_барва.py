@@ -38,9 +38,15 @@ class НазванаБарва(unittest.TestCase):
                     self.assertNotIn(перша["база"], гп._названі(день))
 
     def test_одна_родина_навіть_коли_названа_двічі_чи_з_білим(self):
-        for інша in ("red", "white"):
+        for інша in ("red", "white", "black", "grey", "beige", "brown", "olive"):
             день = назвав(родини("red"), родини(інша))
             self.assertEqual(гп.слова_дня(self.він, день).основа_чоловіка, "буденне")
+
+    def test_одна_барвна_родина_тримає_основу_нейтраль_лишає_всі_схеми(self):
+        for колір in ("blue", "red", "green", "pink", "yellow", "orange", "purple", "turquoise"):
+            self.assertEqual(гп.слова_дня(self.він, назвав(родини(колір))).основа_чоловіка, "буденне", колір)
+        for колір in ("black", "white", "grey", "beige", "brown", "olive"):
+            self.assertIsNone(гп.слова_дня(self.він, назвав(родини(колір))).основа_чоловіка, колір)
 
     def test_дві_барви_яскраве_подія_й_стиль_мають_власну_палітру(self):
         for день in (назвав(родини("red", "green")), назвав(родини("red"), родини("green")),
