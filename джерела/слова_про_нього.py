@@ -43,7 +43,7 @@ _НЕ_ІМЕННИК = frozenset(
     "they this those through to today under until was were what when where whether which while who why will with without would you your "
     "yourself".split())
 _ВИСЛОВИ = (
-    "help her choose",
+    "help her choose", "suits her chooses",
     "serves her better", "serve her better", "suits her best", "best for her first", "let her step", "keep her warm",
     "give her warmth", "answers her right after", "made for her last", "suits her fills", "asks her nothing", "shows her dressed")
 _УКР_ВИСЛОВИ = {
