@@ -2936,8 +2936,8 @@ def _опис_keep_by():
                                   "of the same conflict, and it needs no other item",
     "ease_ladder_off_unbuttoned": "ease ladder does not apply: worn unbuttoned",
     "layer_test_over_real_layers": "fit the outer layer over the layers really worn",
-    "cover_wrists_and_neck_not_warmer_than_close": "do not call it warmer than a closer coat; cover what is open: long "
-                                                   "gloves for the sleeves, a scarf for the neck",
+    "cover_wrists_and_neck_not_warmer_than_close": "do not call it warmer than a closer coat; cover what is open: "
+                                                   "gloves over the wrists for the sleeves, a scarf for the neck",
     "belt_makes_ease_interval": "a belt makes the ease a range: the item passes the ladder of eases at "
                                 "several levels",
     "outer_will_not_fit_over_bulky": "the outer layer has less room than the loose item under it, so when fastened it will "

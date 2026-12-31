@@ -15,8 +15,10 @@ from сценарій import МОРОЗНІ_СМУГИ, СИЛЬНИЙ_ВІТЕ�
 from .. import придатність
 from ..величини import краї_шарів, шар_під_шаром
 from ..мета_дня import мета_дня
+from ..поверхні import може_мати_верхній_шар
 from ..правила_речі.основа import розгорнути
 from ..правила_речі.погода import прикраса_шиї
+from ..річ import частини
 from ..стать import ЖІНКА, ЧОЛОВІК
 from . import ВИБІР, ОПИС, РЕМОНТ, РОЗМОВА, СКЛАДАННЯ, Позначка, Слово
 from .нагода import _співбесіда
@@ -38,8 +40,8 @@ _СУКНІ_Й_СПІДНИЦІ = ("dress", "sundress", "shirt dress", "blazer d
                      "skort")
 _ПИШНИЙ_РУКАВ = ("puffed at top", "puffed throughout")
 _ШИРОКИЙ_РУКАВ = (*_ПИШНИЙ_РУКАВ, "wide", "flared to wrist")
-# K-MEN-02: тканини, з яких жакет буденний.
-_БУДЕННА_ТКАНИНА = ("denim", "corduroy", "flannel", "sweatshirt fabric", "fleece", "suede")
+# K-MEN-02: тканини, з яких жакет буденний; фланель тут не названо: з неї шиють і костюми.
+_БУДЕННА_ТКАНИНА = ("denim", "corduroy", "suede")
 _ТРИКОТАЖ = ("fine jersey", "sweater knit", "sweatshirt fabric", "fleece")
 # K-MEN-46: гладка костюмна тканина, з якою піджак — верх від костюма.
 _КОСТЮМНА_ТКАНИНА = ("wool suiting", "smooth suiting")
@@ -90,6 +92,16 @@ def _хоче_довшої_лінії(д, _речі):
 
 def _шар(вимога):
     return lambda _д, речі: any(р.слот == _ШАР and вимога(р) for р in речі)
+
+
+def _шар_чи_костюм(вимога):
+    """Верхній шар — окремий або той, що в комплекті."""
+    return lambda _д, речі: any(ч.слот == _ШАР and вимога(ч) for р in речі for ч in частини(р) or (р,))
+
+
+def _свій_короткий(д, речі):
+    """K-MEN-02: крамниця шиє короткий жакет таким за задумом, тож куцим буває лише власний."""
+    return _шар_чи_костюм(_короткий_жакет)(д, [р for р in речі if р.чия is not None])
 
 
 def _на(місця, вимога):
@@ -220,15 +232,19 @@ def _жакет(річ):
 
 
 def _короткий_жакет(річ):
-    """K-MEN-02: куці пропорції — жакет певно трохи нижче талії або її власний; до талії й вище — уже задуманий крій."""
+    """K-MEN-02: жакет до найширшого місця стегон чи вище або без записаного краю; край, який запис бачить і на
+    талії, — укорочений за задумом."""
     край = запис(річ)["hem"]
-    return _жакет(річ) and край.до("waist") is not True and (річ.чия is not None or край.є("hip bones") is True)
+    return _піджак(запис(річ)) and край.до("waist") is not True and "waist" not in край.слова and (
+        not край.знаємо or край.до("widest hips") is True)
 
 
 def _буденний_жакет(річ):
-    """K-MEN-02: жорстка будова чужа жакетові з буденної тканини; костюмну й ошатну тканину слово не чіпає."""
-    return (_жакет(річ) and not певно(річ, "holds shape", "drapes")
-            and є_пункт(запис(річ).матеріали, *_БУДЕННА_ТКАНИНА, where=("outside",)))
+    """K-MEN-02: жорстка будова й гостре плече чужі жакетові з буденної тканини; м'який і зі спущеним плечем уже такий."""
+    плече = запис(річ)["shoulder"].слова
+    return (_піджак(запис(річ)) and "padded" in плече and "dropped" not in плече
+            and "holds" in запис(річ)["holds shape"].слова
+            and not є_пункт(запис(річ).матеріали, *_КОСТЮМНА_ТКАНИНА, where=("outside",)) and є_пункт(запис(річ).матеріали, *_БУДЕННА_ТКАНИНА, where=("outside",)))
 
 
 def _сорочка_з_довгим_рукавом(річ):
@@ -238,9 +254,40 @@ def _сорочка_з_довгим_рукавом(річ):
             and з["sleeve"].від("wrist") is True and not є_пункт(з.матеріали, *_ТРИКОТАЖ, where=("outside",)))
 
 
-def _сорочка_до_застібання(річ):
-    """K-MEN-06: курортного коміра під шию не застібають."""
-    return _сорочка_з_довгим_рукавом(річ) and запис(річ)["collar.type"].є("camp") is not True
+def _заправлена(д, річ, речі):
+    """Чи заправлена вона в низ; None — не знаємо. Складений образ мовчить про видимий край, а схованим зве і заправлений, і
+    той, що під верхнім шаром: під шаром і доки образу нема, каже крій."""
+    if д.вдягнено:
+        if (д.вдягнено.get(річ.ід) or {}).get("hem_visible") != "no":
+            return False
+        if not any(може_мати_верхній_шар(р) for р in речі):
+            return True
+    return False if запис(річ)["shirt hem"].є("to wear out") is True else None
+
+
+def _сорочка_до_застібання(д, річ, речі):
+    """K-MEN-06: сорочка, яку застібають під шию й на зап'ястку. Курортний комір, запонки, вільна навипуск і та, що
+    спереду не розстібається, — поза правилом."""
+    з = запис(річ)
+    return (річ.слот == "верх" and з["kind"].є("shirt", "blouse", "tunic", "shirt jacket") is True
+            and з["kind"].є("shirt jacket") is not True
+            and з["collar.type"].є("shirt", "stand") is True and з["collar.type"].є("camp") is not True
+            and з["sleeve"].від("wrist") is True and not є_пункт(з.матеріали, *_ТРИКОТАЖ, where=("outside",))
+            and з["closure.front"].є("does not open") is not True and з["closure.top point"].до("upper chest") is not False
+            and з["shirt cuff"].є("for cufflinks") is not True
+            and not (з["fit.top"].від("loose") is True and _заправлена(д, річ, речі) is False))
+
+
+def _посадка_сорочки(д, речі):
+    """K-MEN-06: шва на краю плеча не радять спущеному плечу, запас на стегнах — лише тій, що прилягає й
+    певно заправлена."""
+    сорочки = [р for р in речі if _сорочка_до_застібання(д, р, речі)]
+    шов = " seams sit on the shoulder edge," * all(
+        запис(р)["shoulder"].є("natural", "padded") is not False for р in сорочки)
+    стегна = "; room at the hips keeps it tucked" * any(
+        запис(р)["fit.top"].є("fitted") is True and _заправлена(д, р, речі) is True for р in сорочки)
+    return (f"A shirt fits when two fingers go inside the closed collar,{шов} the front does not gape seated, snug cuffs "
+            f"hold sleeves slightly longer than the arm; if only the neck is tight, another fit or brand{стегна}.")
 
 
 def _піджак(з):
@@ -297,6 +344,12 @@ def _буденний_низ_до_піджака(_д, речі):
     return bool(_піджаки(речі)) and any(р.слот == "низ" and _буденний_низ(запис(р)) for р in речі)
 
 
+def _комір_на_ґудзиках(_д, речі):
+    """K-MEN-06: без краватки під піджаком комір на ґудзиках не падає під лацкани."""
+    return (bool(_піджаки(речі)) and not any(певно(р, "kind", "necktie", "bow tie") for р in речі)
+            and any(р.слот == "верх" and певно(р, "collar.type", "button-down") for р in речі))
+
+
 def _куртка_на_піджак(д, речі):
     """K-MEN-20: у мороз куртку поверх костюма вдягають заради тепла. Просту куртку судить край: до стегон — коротка."""
     return (д.погода not in МОРОЗНІ_СМУГИ and bool(_піджаки(речі))
@@ -316,6 +369,7 @@ def _светр_до_піджака(види, *товщина):
 _ПІДЖАК = ((усі(_костюмний_із_джинсами, не(_БЕЗ_ДЖИНСІВ)), "with jeans a textured tailored jacket, not a suit jacket"),
            (усі(_буденний_низ_до_піджака, не(назвала_стиль("streetwear", "sporty"))), "no elastic waist or cargo pockets"),
            (_літня_сорочка_під_піджаком, "under it a long-sleeved shirt, no camp collar"),
+           (усі(_комір_на_ґудзиках, не(_БЕЗ_ДЖИНСІВ), не(_співбесіда)), "with no tie a button-down collar stays under the lapels"),
            (_куртка_на_піджак, "over it a coat, no short jacket"),
            (_светр_до_піджака(("sweater",), "thick"), "a chunky sweater replaces it"),
            (_светр_до_піджака(("fine roll-neck",)), "a fine roll-neck stands in for shirt and tie"))
@@ -452,11 +506,9 @@ _ТАЛІЯ = усі(_хоче_лінії_талії, _шар(_об_ємне_б�
           "(not a puffer, fur or shearling).", запити=(РОЗМОВА,)),
     Слово("K-MEN-02", "If this blazer looks short, its high button and short lapels are one fault, not three: a longer "
           "length size or another model, since a tailor cannot lengthen it.",
-          _шар(_короткий_жакет), (РЕМОНТ, ВИБІР, ОПИС)),
-    Слово("K-MEN-02.casual", "On this casual cloth a stiff, sharp-shouldered build looks borrowed: prefer a softer blazer.", _шар(_буденний_жакет), (РЕМОНТ, ВИБІР)),
-    Слово("K-MEN-06", "A shirt fits when two fingers go inside the closed collar and the front does not gape seated; its cuffs "
-          "stay put fastened snugly, on sleeves a little longer than the arm.",
-          _на(("верх",), _сорочка_до_застібання), (ОПИС,)),
+          _свій_короткий, (РЕМОНТ, ВИБІР, ОПИС)),
+    Слово("K-MEN-02.casual", "On this casual cloth a stiff, sharp-shouldered build looks borrowed: prefer a softer blazer.", _шар_чи_костюм(_буденний_жакет), (РЕМОНТ, ВИБІР)),
+    Слово("K-MEN-06", _посадка_сорочки, lambda д, речі: any(_сорочка_до_застібання(д, р, речі) for р in речі), (ОПИС,), з_речей=True),
     Слово("K-MEN-04", "Show a strip of shirt cuff under the blazer, jacket sleeve at the wrist bone or pushed up; "
           "collar points under the lapels unless out on purpose.",
           усі(_шар(_жакет), _на(("верх",), _сорочка_з_довгим_рукавом)), (ОПИС,)),
