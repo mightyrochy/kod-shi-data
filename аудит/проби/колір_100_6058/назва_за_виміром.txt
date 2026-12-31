@@ -1,0 +1,34 @@
+exec(open('/tmp/ch/kol.py').read())
+from ядро.відтінки import ділянки_точки,ВІДТІНКИ,центр
+from ядро.клітинка_кольору import клітинка
+from ядро.вимір_кольору import de00
+from ядро import назва_речі as Н
+from читання_запису import прочитати
+W="red burgundy marsala cherry pink|powder pink|raspberry fuchsia coral peach orange terracotta rust copper yellow lemon mustard olive khaki green|dark green|emerald lime mint sage turquoise blue navy|light blue|cobalt purple aubergine plum lilac lavender brown chocolate cognac caramel camel beige sand nude cream off-white grey charcoal black white"
+G=json.load(open('ядро/дані/слова_кольору_блоки.json'))['слова']
+# код словника → plain name таблиці
+П={'cream':'cream','milky':'off-white','sand':'sand','camel':'camel','cherry':'cherry','raspberry':'raspberry','terracotta':'terracotta','coral':'coral','peach':'peach','lemon':'lemon','mustard':'mustard','khaki':'khaki','mint':'mint','navy':'navy','lilac':'lilac','plum':'plum','fuchsia':'fuchsia','powder_pink':'powder pink','emerald':'emerald','black':'black','white':'white','grey':'grey','graphite':'charcoal','beige':'beige','brown':'brown','chocolate':'chocolate','red':'red','burgundy':'burgundy','light_blue':'light blue','blue':'blue','pink':'pink','orange':'orange','yellow':'yellow','olive':'olive','green':'green','turquoise':'turquoise','purple':'purple','sage':'sage','pine_green':'dark green'}
+def імʼя(lab):
+    б=ділянки_точки(tuple(lab))[0]; к=клітинка(б)
+    канд=[(len(G[c]),c) for c in П if б in G[c]]
+    return б,(П[min(канд)[1]] if канд else None),к
+K=[x for x in json.load(open('/tmp/zh/poza2.json')) if not x['рис'] and not x['дв'] and x['виз_е'] in('однотонний',None) and (x['частка'] or 0)>=.85]
+рр={}
+for ч,r in рядки_(): рр[r['id']]=r
+V={x['n']:x['id'] for x in json.load(open('/tmp/zh/key50.json'))}
+c=0
+for x in K:
+    r=рр[x['id']]; o=x['сл'][0] if x['сл'] else None
+    if not o or 'white' in o[1]: continue
+    б,н,к=імʼя(r['колір_вимір']['lab']); c+=1
+    print(x['назва'][:44],'|',o[0],o[3],'→',б,н,к.родина,к.світлота,к.чистота,x['hex'])
+print(len(K),c)
+print('=====')
+Т=collections.Counter(); пр=collections.Counter(); W50={x['id'] for x in json.load(open('/tmp/zh/key50.json')) if x['г']=='правило'}
+for x in K:
+    r=рр[x['id']]; o=x['сл'][0] if x['сл'] else None
+    if not o or 'white' in o[1] or not o[1]: continue
+    _,н,к=імʼя(r['колір_вимір']['lab']); інша=not set(к.родина)&set(o[1]); Т['інша родина' if інша else 'та сама']+=1
+    if x['id'] in W50: Т['з 50: '+('інша' if інша else 'та сама')]+=1
+    if інша: пр[o[1][0],к.родина[0]]+=1
+print(Т,пр.most_common())
