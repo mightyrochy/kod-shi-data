@@ -93,3 +93,34 @@ class Вартість(TestCase):
         пари, дешева = _для_кнопки([0, 1, 2], [3, 4, 5], lambda а, б: а + 3 == б, записи, {}, {5})
         self.assertEqual(пари, {0: (3,), 1: (4,)})
         self.assertEqual(дешева, 1)
+
+    def test_одна_стеля_для_ціни_жеребу_й_запасу(self):
+        from types import SimpleNamespace
+        from ..зміна_образу import _для_кнопки
+
+        перші, другі = range(100), range(100, 170)
+        записи = {н: SimpleNamespace(ціна=200 - н) for н in (*перші, *другі)}
+        for допустити in (None, 98, 99):
+            спроби = []
+
+            def годиться(а, б):
+                спроби.append((а, б))
+                return а == допустити
+
+            пари, дешева = _для_кнопки(перші, другі, годиться, записи, {}, {99})
+            self.assertLessEqual(len(спроби), len(перші) + len(другі))
+            self.assertEqual(len(спроби), len(set(спроби)))
+            self.assertEqual(дешева, допустити)
+            if допустити is not None:
+                self.assertIn(169, пари[допустити])
+                self.assertLessEqual(len(пари[допустити]), 3)
+
+    def test_ціна_не_вичерпує_примірки_для_жеребу(self):
+        from types import SimpleNamespace
+        from ..зміна_образу import _для_кнопки
+
+        записи = {н: SimpleNamespace(ціна=100 - н) for н in range(60)}
+        пари, дешева = _для_кнопки(range(30), range(30, 60), lambda а, б: а < 8, записи, {}, set())
+        self.assertEqual(len(пари), 8)
+        self.assertEqual(дешева, 7)
+        self.assertTrue(all(1 <= len(верх) <= 3 for верх in пари.values()))
