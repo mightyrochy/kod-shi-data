@@ -1919,6 +1919,8 @@ html[data-pair-page=mirror] .studio.pair-app .pair-drawer { grid-area:2/1; posit
     width:min(100% - 2 * var(--pair-pad),740px); margin-inline:auto;
   }
 }
+/* Місце в стрічці веде `room.js`: власне підсування браузера він прийняв би за її прокрутку й не підвів би до відповіді. */
+#mirror-letter { overflow-anchor:none; }
 html[data-pair-page=mirror] #mirror-letter { display:block; flex:1; }
 #pair-chat-welcome p { margin:5px 0 12px; }
 html[data-pair-page=mirror] :is(#pair-handle,.pair-chat-head [data-ux=collapse],.pair-topline) { display:none; }
@@ -2083,7 +2085,7 @@ html:is([data-full-chat],[data-знайомство]), html:is([data-full-chat],
 #pair-chat-back { min-height:50px; }
 #pair-chat-back svg { width:48px; height:48px; padding:11px; border-radius:50%; background:var(--ink); color:var(--bg); }
 :is(#mirror-conversation,#знайомство)[data-full] :is(#mirror-letter,#знай-лист) {
-  display:block; min-height:0; padding-block:12px; overflow-anchor:none; overscroll-behavior:contain;
+  display:block; min-height:0; padding-block:12px; overscroll-behavior:contain;
 }
 :is(#mirror-conversation,#знайомство)[data-full] :is(#mirror-input,#знай-низ) :is(#чат-поле,#знай-поле) { min-height:48px; }
 #mirror-conversation[data-full] #чат-вкладення { flex-wrap:nowrap; overflow-x:auto; }
@@ -2095,6 +2097,8 @@ html[data-знайомство] #mirror-conversation { display:none; }
 /* згоди на запис у знайомстві нема — вона в «Профілі» */
 html[data-знайомство] #проф-блок :is(.згода,.підказка) { display:none; }
 #знай-стрічка { display:grid; gap:18px; padding-bottom:6px; }
+/* стрічку знайомства ставить `прокрутитиЗнайомствоП`, браузер її не притримує */
+#знай-лист { overflow-anchor:none; }
 #знайомство .pair-chat-head { min-height:49px; }
 #знай-стрічка>* { transition:opacity .4s ease; }
 #знай-стрічка>.минуле { opacity:.5; }
