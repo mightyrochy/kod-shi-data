@@ -2098,42 +2098,67 @@ html:is([data-full-chat],[data-знайомство]), html:is([data-full-chat],
 #mirror-conversation[data-full] #чат-вкладення { flex-wrap:nowrap; overflow-x:auto; }
 #mirror-conversation[data-full] #чат-вкладення>* { flex:none; }
 
-/* Спільний екран збирання й запису. */
-.assembly { max-width:560px; margin:auto; color:var(--ink); text-align:center }
-.assembly-day { font:550 clamp(1.35rem,5vw,2.65rem)/1.15 var(--body-font); text-wrap:balance }
-.assembly-day small { display:block; font:400 .94rem/1.45 var(--body-font); margin-top:6px; color:var(--muted) }
-.assembly-body[hidden] { display:none }
-.assembly-face { display:grid; justify-items:center; align-items:center; gap:16px; padding:24px 0 }
-.assembly-photo { overflow:hidden; display:grid; place-items:center; min-width:0; border-radius:var(--radius); background:color-mix(in srgb,var(--ink) 6%,var(--surface)) }
-.assembly .assembly-photo img { display:block; width:100%; height:100%; object-fit:contain; min-height:0 }
-.assembly-face .assembly-photo { width:min(48vw,27svh); aspect-ratio:4/5; border-radius:50% }
-.assembly-face .assembly-photo img { object-fit:cover }
-.assembly-tones { display:flex; gap:5px; justify-content:center }
-.assembly-tones i { display:block; height:40px; width:40px; border-radius:50%; box-shadow:inset 0 0 0 1px #0002 }
-.assembly[data-step] .assembly-face { display:flex; justify-content:center; padding:6px 0 }
-.assembly[data-step] .assembly-face .assembly-photo { width:35px; aspect-ratio:1 }
-.assembly[data-step] .assembly-face i { width:26px; height:26px }
-.assembly-palette .assembly-tones { gap:0; overflow:hidden; border-radius:var(--radius); margin:0 auto 7px }
-.assembly-palette i { flex:1; height:17px; border-radius:0 }
-.assembly-counts { display:grid; grid-auto-columns:minmax(0,1fr); grid-auto-flow:column; align-items:end; font-size:.82rem; line-height:1.25; color:var(--muted); margin:8px 0 }
-.assembly-counts div+div { border-left:1px solid var(--hair) }
-.assembly-counts strong { display:block; font:550 clamp(1.25rem,6.3vw,2.1rem)/1.2 var(--body-font); color:var(--ink); font-variant-numeric:tabular-nums }
-.assembly-stage h3 { font:550 1.08rem/1.25 var(--body-font); margin:7px auto }
-.assembly-stage :is(.assembly-rejected,.assembly-drafts) { display:grid; gap:5px; grid-template-columns:repeat(2,minmax(0,1fr)) }
-.assembly-rejected figure { margin:0; font-size:.82rem; line-height:1.25; color:var(--muted) }
-.assembly-rejected .assembly-photo { height:min(10svh,105px); margin-bottom:4px }
-.assembly-drafts .assembly-look { display:flex; gap:1px; height:clamp(45px,6.8svh,90px); padding-bottom:3px; border-bottom:1px solid var(--fine) }
-.assembly-drafts .assembly-photo { flex:1 }
-.assembly-faded { opacity:.15 }
-.assembly-words { margin:.4rem 0; font-size:.9rem; line-height:1.3 }
-.pair-app #mirror-making:has(.assembly) { margin:4px 0 }
-.assembly>button { margin:7px auto; min-height:44px }
+/* Один повноекранний показ і для збору, і для запису. Шухляда розмови відкривається над ним. */
+.pair-app:has(#mirror-work:not([inert]) .assembly-body:not([hidden])) :is(.pair-mast,.pair-topline,#mirror-conversation) { display:none }
+.pair-app #е-очікування:has(.assembly) :is(.вступ,#оч-мета) { display:none }
+.assembly { color:var(--ink); text-align:center }
+.assembly:has(.assembly-body:not([hidden])) {
+  position:fixed; inset:0; z-index:6; background:var(--surface); display:grid; grid-template-rows:auto minmax(0,1fr);
+  padding:max(6px,env(safe-area-inset-top)) 5vw max(12px,env(safe-area-inset-bottom)); overflow:auto;
+}
+.assembly>.studio-text { min-height:44px; justify-self:end }
+.assembly-body:not([hidden]) { display:grid; grid-template-rows:auto minmax(180px,1fr) auto; gap:2vh; width:min(100%,620px); margin:0 auto }
+.assembly-day { font:550 clamp(1.4rem,5vw,2.45rem)/1.15 var(--body-font); text-wrap:balance }
+.assembly-day small { display:block; font:400 .94rem/1.4 var(--body-font); margin-top:6px; color:var(--muted) }
+.assembly-stage { display:grid; justify-items:center; grid-template-rows:minmax(0,1fr); align-items:center; min-height:0 }
+.assembly-stage img { display:block; height:100%; width:100%; min-height:0; min-width:0; object-fit:contain; border-radius:var(--radius) }
+.assembly-face { display:grid; width:100%; height:100%; grid-auto-rows:minmax(0,auto); justify-items:center; align-content:center; gap:3vh }
+.assembly-face img { width:min(50vw,32vh); aspect-ratio:4/5; border-radius:50%; object-fit:cover }
+.assembly-tones,.assembly-palette { display:flex; justify-content:center; gap:8px; width:100% }
+.assembly-face i { display:block; height:min(12vw,8vh); aspect-ratio:1; border-radius:50%; box-shadow:inset 0 0 0 1px #0002 }
+.assembly-palette { gap:0; overflow:hidden; border-radius:var(--radius); width:86% }
+.assembly-palette i { border-radius:0; flex:1; height:min(16vw,10vh); aspect-ratio:auto }
+.assembly-live { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.pair-app .assembly-words { display:block; width:100%; padding:14px 4%; min-height:54px; max-height:25dvh; overflow:auto;
+  font:450 clamp(1.1rem,4.6vw,1.45rem)/1.36 var(--body-font); text-wrap:balance; color:var(--ink);
+  background:color-mix(in srgb,var(--accent) 8%,var(--surface)); border-radius:var(--radius) }
+.pair-app .assembly-words:empty { display:none }
+[data-step="відсів"] .assembly-stage { grid-template-rows:auto auto minmax(0,1fr) }
+.assembly-count { font:500 clamp(2.8rem,8vh,5.5rem)/1.05 var(--body-font); font-variant-numeric:tabular-nums; letter-spacing:-.045em }
+.assembly-label { color:var(--muted); padding:4px 0 2vh }
+.assembly-stream,.assembly-rejected { min-height:0; width:100%; height:100%; margin:0 }
+.assembly-rejected { display:grid; grid-template-rows:minmax(0,1fr) auto; justify-items:center; gap:2vh }
+.assembly-rejected figcaption { font:550 clamp(1.1rem,5vw,1.6rem)/1.3 var(--body-font) }
+[data-step="начерки"] .assembly-stage { grid-template-rows:minmax(0,1fr) 12%; gap:2vh }
+.assembly-look { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr); gap:5px; height:100%; width:100% }
+.assembly-look img:only-child { grid-area:1/1/2/3 }
+.assembly-look:has(img:nth-child(3)):not(:has(img:nth-child(4))) img:first-child,
+.assembly-look:has(img:nth-child(5)):not(:has(img:nth-child(6))) img:first-child { grid-row:span 2 }
+.assembly-history { display:flex; gap:1%; justify-content:center; height:100%; width:100%; grid-row:2 }
+.assembly-history .assembly-look { width:10%; gap:1px }
+.assembly-history img { border-radius:1px }
+.assembly-faded { opacity:0 }
+.assembly-cards { display:grid; grid-template-columns:repeat(2,1fr); width:min(72vw,44vh); gap:12px }
+.assembly-cards i { display:grid; place-items:center; aspect-ratio:4/5; border-radius:var(--radius); border:1px solid var(--hair);
+  background:color-mix(in srgb,var(--ink) 5%,var(--surface)) }
+.assembly-cards i::before { content:''; width:48%; aspect-ratio:3/4; border:1px solid var(--hair); border-radius:50% }
+.assembly-cards i.ready { background:var(--accent) }
+.assembly-cards i.ready::before { border-color:var(--surface); box-shadow:0 0 0 5px var(--accent),0 0 0 6px var(--surface) }
 @keyframes assembly-arrive { from { opacity:0; transform:translateY(12px) scale(.94) } }
-@keyframes assembly-pigment { from { opacity:0; transform:translateY(-28px) scale(.5) } }
+@keyframes assembly-pigment { from { opacity:0; transform:translateY(8vh) scale(.3) } }
+@keyframes assembly-wait { from { opacity:.25; transform:scale(.6) } to { opacity:1; transform:scale(1) } }
+@keyframes assembly-pass {
+  from { opacity:0; transform:translateX(15%) rotate(3deg) }
+  20%,82% { opacity:1; transform:none }
+  to { opacity:0; transform:translateX(-15%) rotate(-3deg) }
+}
 @media (prefers-reduced-motion:no-preference) {
-  .assembly-look { transition:opacity .65s ease-out }
-  .assembly-tones i { animation:assembly-pigment .65s ease-out backwards }
-  .assembly :is(figure,.assembly-look),
+  .assembly-stage { transition:opacity .5s ease-out }
+  .assembly-face i { animation:assembly-pigment 1s ease-out var(--arrive) backwards }
+  .assembly-face img { grid-row:2 }
+  .assembly-cards i:not(.ready)::before { animation:assembly-wait 18s ease-out backwards }
+  .assembly-rejected { animation:assembly-pass 1.05s ease-in-out }
+  .assembly-stage>.assembly-look,.assembly-history>.assembly-look:last-child,.assembly-cards .ready { animation:assembly-arrive .55s ease-out backwards }
   .pair-app .assembly-open>button { animation:assembly-arrive .45s ease-out backwards; animation-delay:var(--arrive,0ms) }
   .pair-app .assembly-fitting img { animation:assembly-arrive .85s ease-out backwards }
 }
@@ -2199,6 +2224,3 @@ html[data-знайомство] #проф-блок :is(.згода,.підказ
 .знай-відповідь .рядок .прев:not(.фото)>span:not(.зразки) { display:block; }
 .знай-відповідь .записи-уподобань li { grid-template-columns:minmax(0,1fr) auto auto; }
 .знай-геть { min-width:44px; min-height:44px; font-size:22px; }
-.pair-app #mirror-making:has(.assembly-host) .pair-making-art { height:90px }
-.pair-app #mirror-making:has(.assembly[data-step],.assembly-body[hidden]) .pair-making-art,
-.pair-app #е-очікування:has(.assembly) :is(.вступ,#оч-мета) { display:none }

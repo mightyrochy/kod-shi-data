@@ -3497,26 +3497,44 @@ async function звіритиМалюнокЗбору(){
     намалювати();
     const палітра = () => [...проба.querySelectorAll('.assembly-palette i')].map(i => i.style.backgroundColor).join();
     const одразу = палітра();
-    хід.хід_збору.push({крок:'відсів', кольори:[...хід.кольори].reverse(), приклади:
-      ['outerwear_not_warm','outerwear_not_closed','warmth_off_temperature','warmth_off_temperature']
-        .map(причина => ({причина, назва:'Довга назва магазину'}))});
+    тест('кольори у порядку смужки без вигаданого портрета', одразу.startsWith('rgb(175, 155, 131)') && !проба.querySelector('img'));
+    const слова = () => проба.querySelector('.assembly-words')?.textContent;
+    w.MirrorAssembly.say(хід,'відсів','На вулиці');
+    тест('слова чекають свого кроку', !слова());
+    const декодувати = w.HTMLImageElement.prototype.decode;
+    w.HTMLImageElement.prototype.decode = function() {
+      return this.src.endsWith('429') ? Promise.reject(new Error('429')) : Promise.resolve();
+    };
+    хід.хід_збору.push({крок:'відсів', каталог:132, розглядає:3, приклади:
+      ['outerwear_not_warm','outerwear_not_closed','warmth_off_temperature']
+        .map((причина,i) => ({причина, назва:'Довга назва магазину', фото:'https://example.org/'+(i||429)}))});
     намалювати();
-    тест('кольори до відсіву й після у порядку смужки', одразу.startsWith('rgb(175, 155, 131)') && палітра() === одразу);
-    тест('причини різні й без назви магазину', [...проба.querySelectorAll('figure')].map(x=>x.textContent).join('|') ===
-      'Не досить тепле|Не застібається|Не для цієї температури');
-    const речі = ['сережки','брошка','верх','низ','верхній_шар','взуття','сумка'].map(слот=>({слот,назва:'Текст крамниці'}));
-    хід.хід_збору.push({крок:'начерки', образи:[{ід:'lace-hem', речі},{ід:'інший', речі}]});
+    w.MirrorAssembly.say(хід,'відсів','На вулиці дощ.');
+    await чекатиНа(() => проба.querySelector('figure'),'немає фото відсіву');
+    тест('одна декодована річ із причиною, без назви магазину', проба.querySelectorAll('figure').length === 1
+      && проба.querySelector('figure').textContent === 'Не застібається' && слова() === 'На вулиці дощ.');
+    const речі = ['сережки','брошка','верх','низ','верхній_шар','взуття','сумка']
+      .map((слот,i)=>({слот,назва:'Текст крамниці',фото:'https://example.org/'+i}));
+    хід.хід_збору.push({крок:'начерки', образи:[{ід:'порожній',речі:[]},{ід:'lace-hem', речі},{ід:'інший', речі}]},
+                      {крок:'вибір', образ:{ід:'lace-hem:ремонт',речі:[]}, текст:'Це на картці'});
     намалювати();
-    const начерки = [...проба.querySelectorAll('.assembly-look')];
-    тест('п’ять основних речей, без написів на місці фото', начерки[0].childElementCount === 5 && !начерки[0].textContent);
-    хід.хід_збору.push({крок:'вибір', образ:{ід:'lace-hem:ремонт',речі:[]}, текст:'Це на картці'});
+    w.HTMLImageElement.prototype.decode = декодувати;
+    const кадр = () => проба.querySelector('.assembly-stage > .assembly-look');
+    await чекатиНа(кадр,'немає першого начерку');
+    w.MirrorAssembly.say(хід,'відсів','Запізнилася');
+    тест('вибір не обриває показ, запізніла фраза не з’являється', кадр().childElementCount === 5
+      && !кадр().textContent && !слова() && кадр().dataset.look === 'lace-hem');
+    await чекатиНа(() => кадр()?.dataset.look === 'інший','немає другого начерку');
+    тест('попередній лишився в ряду', проба.querySelector('.assembly-history .assembly-look')?.dataset.look === 'lace-hem');
+    await чекатиНа(() => проба.querySelector('.assembly-faded'),'начерки не погасли');
+    тест('гаснуть обидва, без переможця', проба.querySelectorAll('.assembly-faded .assembly-look').length === 2);
+    await чекатиНа(() => проба.querySelector('.assembly-cards'),'немає закритих карток');
+    хід.картки = [null,{},{},null];
     намалювати();
-    тест('після ремонту гаснуть лише зайві начерки на місці', начерки.every(x=>x.isConnected)
-      && !начерки[0].classList.contains('assembly-faded') && начерки[1].classList.contains('assembly-faded')
-      && !проба.textContent.includes('Це на картці'));
-    хід.хід_збору.push({крок:'вибір', образ:{ід:'інший номер'}});
-    намалювати();
-    тест('невідомий номер не залишає випадкового начерку', начерки.every(x=>x.classList.contains('assembly-faded')));
+    тест('картки оживають на своїх місцях, вмісту ще немає',
+      [...проба.querySelectorAll('.assembly-cards i')].map(x=>+x.classList.contains('ready')).join('') === '0110'
+      && !проба.querySelector('img') && !проба.textContent.includes('Це на картці'));
+    w.MirrorAssembly.stop(проба);
     const сітка = поз => {
       проба.innerHTML = '<div><button></button><button></button></div>';
       w.MirrorAssembly.open(хід,поз,проба.firstChild);
@@ -3530,7 +3548,7 @@ async function звіритиМалюнокЗбору(){
     тест('на кожній картці раз за збір', [1,2,3].every(i => сітка(i).classList.contains('assembly-open'))
       && !сітка(0).classList.contains('assembly-open') && !сітка(0).classList.contains('assembly-open'));
     проба.remove();
-    const малюнок = () => d.querySelector("#mirror-making [data-reveal-art] svg");
+    const малюнок = () => d.querySelector("#mirror-making .assembly[data-step='кольори']");
     const стадія = () => w.eval("зрізЗбиранняП().стадія");
     const відповісти = async рука => {
       const {вид, так} = w.__чекають[рука]; delete w.__чекають[рука]; так({текст: "{}"});
@@ -3541,22 +3559,21 @@ async function звіритиМалюнокЗбору(){
       await чекатиНа(() => Object.keys(w.__чекають).length === 4, збір + ": руки не почали");
       await new Promise(так => setTimeout(так, 60));
       тест(збір + " збір: малюнок на екрані", !!малюнок(), d.getElementById("mirror-making")?.innerHTML.slice(0, 200));
-      const було = Number(малюнок()?.closest("[data-reveal-art]").dataset.reveal);
       const стадії = [стадія()];
       for (const рука of [3, 3, 4, 4, 1]) await відповісти(рука);
       стадії.push(стадія());
-      await чекатиНа(() => d.querySelector('#mirror-making .assembly-counts'), збір + ': не показано відсів');
+      await чекатиНа(() => d.querySelector('#mirror-making .assembly-count'), збір + ': не показано відсів');
       const екран = d.querySelector('#mirror-making .assembly');
-      тест(збір + " збір: показано числа з ядра", [...екран.querySelectorAll('.assembly-counts strong')].map(е => е.textContent).join() === '132,7,3');
+      тест(збір + " збір: один лічильник до числа з ядра", екран.querySelectorAll('.assembly-count').length === 1
+        && екран.querySelector('.assembly-live').textContent === 'Дивиться стилістка · 3');
       екран.querySelector('button').click();
       тест(збір + " збір: згортання не зупинило збору", екран.querySelector('.assembly-body').hidden);
       await відповісти(2);
       стадії.push(стадія());
       тест(збір + " збір: стадія — найповільнішої руки", JSON.stringify(стадії) === "[1,1,3]", стадії);
-      await чекатиНа(() => Number(малюнок()?.closest("[data-reveal-art]").dataset.reveal) > 0.4, збір + ": малюнок не пішов за стадією");
-      тест(збір + " збір: малюнок дійшов за руками до своєї частини", було < 0.31, було);
       for (const рука of [1, 2, 3, 4]) await відповісти(рука);
       await роботу;
+      await чекатиНа(() => !екран.isConnected, збір + ": показ затримав картки");
       await чекатиНа(() => w.eval("Екран.стан.режим") === "образи" && w.eval("ЗБ.готово"), збір + ": картки не показано");
       await new Promise(так => setTimeout(так, 60));
     }

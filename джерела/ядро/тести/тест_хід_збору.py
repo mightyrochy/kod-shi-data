@@ -34,9 +34,9 @@ class ХідЗбору(TestCase):
         self.assertTrue(all(р["слот"] for о in події[1]["образи"] for р in о["речі"]))
 
     def test_приклади_за_жеребом(self):
-        рядки = {str(і): _запис(str(і), "верх" if і < 10 else "низ", фото=[f"https://example.org/{і}"])
-                 for і in range(20)}
-        відкинуто = [{"ід": ід, "межа": "її_розмір", "причина": "not_in_her_size" if int(ід) < 10 else "size_now_out"}
+        рядки = {str(і): _запис(str(і), "верх" if і < 30 else "низ", фото=[f"https://example.org/{і}"])
+                 for і in range(60)}
+        відкинуто = [{"ід": ід, "межа": "її_розмір", "причина": "not_in_her_size" if int(ід) < 30 else "size_now_out"}
                      for ід in рядки]
         відкинуто.extend({"ід": "1", "межа": м, "причина": м} for м in ("K-WEA-04-M", "K-OCC-01-M"))
 
@@ -45,4 +45,14 @@ class ХідЗбору(TestCase):
 
         self.assertEqual(показ(7), показ(7))
         self.assertNotEqual(показ(7), показ(19))
-        self.assertEqual([р["причина"] for р in показ(7)], ["not_in_her_size", "size_now_out"])
+        self.assertEqual([р["причина"] for р in показ(7)], ["not_in_her_size", "size_now_out"] * 20)
+        self.assertEqual(len({р["ід"] for р in показ(7)}), 40)
+        self.assertTrue(all(р["фото"] for р in показ(7)))
+
+    def test_повтори_та_речі_без_фото_не_займають_чергу(self):
+        рядки = {"а": _запис("а", "верх", фото=["https://example.org/a"]),
+                 "б": _запис("б", "низ", фото=[])}
+        відкинуто = [{"ід": ід, "межа": причина, "причина": причина}
+                     for ід in ("а", "б", "в") for причина in ("K-OCC-01", "K-WEA-04")]
+        приклад, = руки._приклади_відсіву(рядки, відкинуто, 7)
+        self.assertEqual((приклад["ід"], приклад["фото"]), ("а", "https://example.org/a"))

@@ -172,18 +172,21 @@ window.createMirrorPair = function(R) {
     const target=node('mirror-making');if(!target)return;
     if(!failed && ЗБ?.хід_збору){
       if(target.querySelector('.assembly-host')?._assembly!==ЗБ) {
-        target.innerHTML='<div class="assembly-host"></div><div class="pair-making-art" data-reveal-art aria-hidden="true"></div>';
+        MirrorAssembly.stop(target.querySelector('.assembly-host'));
+        target.innerHTML='<div class="assembly-host"></div>';
       }
       const host=target.querySelector('.assembly-host');
       MirrorAssembly.render(host,ЗБ,{day:occasionLabel(),portrait:photoURL(node('ф-портрет')?.querySelector('img')?.src),
         tones:family().map(([color])=>color)});
       return;
     }
+    MirrorAssembly.stop(target.querySelector('.assembly-host'));
     place(target,failed?'<div class="pair-making-art">'+M.error()+'</div>':'<div class="pair-making-art" data-reveal-art aria-label="Збираю образ"></div>');
   }
   // Сама приміряється лише відкрита картка, кожен її склад — один раз: зі свіжого збору або змінена. Збережений запис, якого
   // вона не міняла, і сліпий перегляд — без автозапуску.
   function advance(mode,extra){
+    if (extra || mode!=='очікування') MirrorAssembly.stop(node('mirror-making')?.querySelector('.assembly-host'));
     const s=зрізЗбиранняП();
     if(mode==='очікування'&&s.є&&!s.готово){
       pendingBuild=Number(s.почато)||Date.now();buildStarted=pendingBuild;freshPack=null;
