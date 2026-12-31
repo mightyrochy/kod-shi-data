@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"It is a friend's birthday. It is on Saturday. First there is bowling, then a bar. She wears clothing size 44. Her shoe size is 39. She wants a skirt. It is minus four degrees outside. She is getting there by metro and on foot.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"skirt\", \"skort\"]}, \"name\": \"спідницю\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"her_words\"}], \"day\": {\"occasion\": {\"value\": \"celebration\", \"source\": \"her_words\"}, \"role\": {\"value\": \"guest\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"saturday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"sport\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"celebration\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"social\"}, {\"place\": \"bar\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"celebration\", \"stage\": 1, \"formality_range\": \"neat\", \"formality_branch\": \"social\"}], \"place\": \"sport\", \"unknown\": [\"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#e6bfa4\", \"hair_hex\": \"#875839\", \"eyes_hex\": \"#4a6b4b\", \"height_cm\": 170, \"girths_cm\": {\"shoulders\": 94, \"bust\": 88, \"waist\": 68, \"hips\": 94}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Skirt: A-line with soft flare and a comfortable high waist, midi length ending just below mid-calf's widest point, chocolate brown (#4E3426), wool-blend twill\\nSweater: fine-gauge crew neck, close but not tight, hip length worn with the front tucked in, deep emerald (#1F5C46), merino wool\\nTights: opaque warm tights with a smooth finish, full length, dark chocolate (#3B2A22), fleece-lined knit\\nCoat: straight wrap coat with a tie belt and notched collar, long enough to cover the skirt, warm camel (#B08256), insulated wool blend\\nBoots: lace-up ankle boots with a rounded toe, low block heel and ridged sole, ankle height, dark brown (#3E2A20), water-resistant leather with warm lining\\nSocks: ribbed socks worn over the tights, crew length, cream (#EFE4D0), wool blend\\nScarf: long rectangular scarf, generous length, cream (#EFE4D0), brushed wool\\nHat: ribbed beanie with a turned-up cuff, covering the ears, cream (#EFE4D0), merino wool\\nGloves: simple fitted gloves, wrist length, dark brown (#3E2A20), lined leather\\nBag: small crossbody with a zip top, compact size, cognac (#8A4B2A), smooth leather\\nEarrings: small hoops, short, warm gold (#C9A24B), gold-plated metal\\n\\nThe flared skirt moves freely when you step and bend to bowl, and still looks festive at the bar. Emerald brings out your green eyes, while the chocolate, camel and cream shades sit warmly with your hair and skin. The long coat, lined tights and grippy boots keep you comfortable on the frosty walk to and from the metro. The socks are ready for bowling shoes, and once your coat and hat come off, the neat sweater, skirt and gold hoops make a polished birthday look.\"}],\"usage\":{\"input_tokens\":2455,\"output_tokens\":1037},\"stop_reason\":\"end_turn\"}",
+  "секунд": 8.715
+ }
+}

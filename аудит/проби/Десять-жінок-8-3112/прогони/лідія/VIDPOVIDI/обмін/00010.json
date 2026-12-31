@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"main_color\\\" — her colour choice from the form or conversation. With role accent it is the single accent among neutrals. Otherwise it is the base colour; respect the chosen colour in its stated role\"]}, \"case\": {\"her_day_in_words\": \"She is meeting the in-laws (the other parents) to get acquainted. It is on Sunday. They are going to the in-laws' home for lunch. She is 57. She wants to look decent and proper. She does not want the look to make her seem older. It is zero degrees outside. Wet snow is falling. They are going by car.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"celebration\", \"source\": \"derived\"}, \"role\": {\"value\": \"guest\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"sunday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"sleet\", \"source\": \"her_words\"}, \"movement\": {\"value\": \"sit\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"daylight\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": {\"value\": true, \"source\": \"computed\", \"from\": [\"weather_band\", \"precipitation\"]}, \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"festive_dinner\", \"outdoors\": false, \"part_of_day\": \"day\", \"source\": \"her_words\", \"occasion\": \"celebration\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"social\"}], \"place\": \"festive_dinner\", \"unknown\": [\"month\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"dress_code\"]}}, \"main_color\": {\"colour\": \"бордо #732a33\", \"chosen_by\": \"conversation\", \"role\": \"accent\"}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Jumper: fine-gauge, softly fitted with a clean V-neck and slightly pushed-up sleeves, hip length, burgundy #732a33, merino wool.\\nTrousers: straight leg with a mid-rise and pressed front crease, ankle-grazing length, charcoal #3b3d42, wool blend with a little stretch.\\nCoat: single-breasted with a stand collar and relaxed straight cut, knee length, warm camel #b08d64, water-repellent wool blend with an insulating lining.\\nBoots: sleek Chelsea boots with a rounded toe and grippy low block sole, ankle height, black #1f1f1f, waterproof treated leather.\\nIndoor shoes, carried in a bag: pointed-toe loafers with a low heel, low-cut, black #1f1f1f, smooth leather.\\nEarrings: small sculpted hoops, close to the ear, soft gold #c8a96a, gold-tone metal.\\nScarf: long rectangular wrap worn loosely, mid-thigh length when hanging, oatmeal #d8cdb9, wool and cashmere blend.\\nBag: structured top-handle shape, medium size with a short handle, black #1f1f1f, grained leather.\\n\\nThe burgundy jumper is the one rich accent against calm neutrals, so you look warm and festive at the table without seeming overdressed for a family lunch. The V-neck, straight trousers and small sculpted hoops feel current and fresh while staying proper. The insulated coat and waterproof boots handle the frost and wet snow between the car and the door, and the loafers keep your look polished indoors. Everything is comfortable for sitting through a long, relaxed conversation.\"}],\"usage\":{\"input_tokens\":2360,\"output_tokens\":830},\"stop_reason\":\"end_turn\"}",
+  "секунд": 7.332
+ }
+}
