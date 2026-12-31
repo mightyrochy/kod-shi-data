@@ -186,6 +186,8 @@ class ОтвориОверсайзу(unittest.TestCase):
                 self.assertIsNotNone(self._каже("sleeve volume wide | collar type stand\nd turn-up at cuff, at once: відворот", вид))
         self.assertIsNone(self._каже("sleeve volume straight | collar type shawl; height to chin"))
         self.assertIsNone(self._каже("sleeve volume wide | collar type stand\nd tab or half-belt at sleeve, at once: ремінець"))
+        self.assertEqual(self._каже("sleeve volume wide | collar type stand\nd tab or half-belt at sleeve, at once: хлястик підкоту"
+                                    "\nd turn-up at cuff, at once: відворот"), (ТАК, "oversize_lets_wind_in", {"open": "sleeves"}))
         self.assertIsNotNone(self._каже("sleeve volume wide | collar type stand\nd wide cuff at sleeve, at once: край"))
 
     def test_запис_без_рукава_й_коміра_не_знає(self):
