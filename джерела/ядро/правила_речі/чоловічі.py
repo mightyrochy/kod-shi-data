@@ -30,6 +30,7 @@ _УРОЧИСТЕ = {"theatre", "church", "mourning", "formal_event", "wedding_g
              "opera_premiere", "church_service", "funeral", "wedding"}
 _ВЕЧЕРЯ = {"date", "restaurant_upscale", "fine_dining", "festive_dinner"}
 _РОБОТА = {*ДІЛОВІ_НАГОДИ, *ДІЛОВІ_МІСЦЯ}
+НЕ_ДЛЯ_ШОРТІВ = _УРОЧИСТЕ | _РОБОТА
 _ПРОЩАННЯ = {"mourning", "funeral"}
 _ВЕСІЛЛЯ = {"wedding_guest", "wedding"}
 _СПОРТ_І_ДІМ = {"sport", "home"}
@@ -125,7 +126,7 @@ def _карго(річ, д):
 
 def _шорти(річ, д):
     """K-MEN-44."""
-    if _дня(д)["де"] & (_УРОЧИСТЕ | _РОБОТА) and _вада(річ, д, ("bottom",), ({"kind": ["shorts", "bike shorts", "swim shorts"]},)):
+    if _дня(д)["де"] & НЕ_ДЛЯ_ШОРТІВ and _вада(річ, д, ("bottom",), ({"kind": ["shorts", "bike shorts", "swim shorts", "swim bottoms"]},)):
         return НЕ, "shorts_out_of_place"
     карго = {"kind": ["shorts"], "details.what": ["cargo pocket"]}
     if _вада(річ, д, ("bottom",), (карго,), ("streetwear", "workwear", "outdoor")):
