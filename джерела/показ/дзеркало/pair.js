@@ -337,7 +337,8 @@ window.createMirrorPair = function(R) {
       const shop=/^https?:\/\//i.test(p.урл||'')?'<a class="studio-link" href="'+e(p.урл)+'" target="_blank" rel="noopener noreferrer">До крамниці</a>':'';
       const replace=!testing&&замінюванаРічП(p);
       const native=node('к-'+i)?.querySelectorAll('.список>.річ .н')[j]?.innerHTML;
-      return (безФото(p)?деталіРечі(p,'p'):pieceImage(j,'pair-swap-photo'))+(withoutName(native)||((typeof p.ціна==='number'?'<small>'+e(money(p.ціна))+'</small>':'')+shop))+(!testing?'<div class="pair-inline">'+(replace?action('pair-native-replace','Не ця · замінити',i+'|'+j):'')+(знімнаРічП(c,p)?action('pair-take-off','Зняти',i+'|'+j):'')+(її(p)?'':action('pair-own-piece','Маю свою',i+'|'+j))+'</div>':'');
+      return (безФото(p)?деталіРечі(p,'p'):pieceImage(j,'pair-swap-photo'))+(withoutName(native)||((typeof p.ціна==='number'?'<small>'+e(money(p.ціна))+'</small>':'')+shop))+(!testing?'<div class="pair-inline">'+(replace?action('pair-native-replace',p.розмір_нема?.мала?'Показати схожу':'Не ця · замінити',i+'|'+j)
+        :p.розмір_нема?.мала?action('pair-similar','Показати схожу',i+'|'+j):'')+(знімнаРічП(c,p)?action('pair-take-off','Зняти',i+'|'+j):'')+(її(p)?'':action('pair-own-piece','Маю свою',i+'|'+j))+'</div>':'');
     });
     const oldArt=reveal?.host;
     const carryArt=oldArt?.isConnected&&(target._card===c||node('mirror-making')?.contains(oldArt));
@@ -546,6 +547,12 @@ window.createMirrorPair = function(R) {
     'pair-fit':value=>{const i=Number(value),card=П?.картки?.[i];if(card)void приміряти(i);},
     'pair-piece':value=>{const [i,j]=value.split('|').map(Number),host=node('mirror-look-sides'),p=host._pieces?.[j],html=host._itemDetails?.[j];if(П?.картки?.[i]!==host._card||!p||!html)return;R.dialog(p.назва||'Річ','<div class="pair-piece-detail">'+html+'</div>');bindPiecePhotos(node('mirror-sheet-content'),host._pieces);if(купівельна(p))catalogNotes(p.id,undefined,x=>таСамаРічКаталогуП(річОбразуП(p),x));},
     'pair-native-replace':value=>changePiece(value),
+    // Замалу річ вона обрала сама, тож образ її не міняє: схожі за її розміром шукає розмова.
+    'pair-similar':value=>{
+      const [i,j]=value.split('|').map(Number),host=node('mirror-look-sides'),p=host._pieces?.[j];
+      if(!p||П?.картки?.[i]!==host._card||СТАН_РОЗМОВИ_П.хід)return;
+      R.close();R.openDrawer();слатиРеплікуП('Знайди схожу річ, що на мене сяде: '+p.назва).catch(err=>збійЖінціП(null,'chat_reply_failed',err));
+    },
     // Картка тримає кадр не вищим за екран; тут він — на весь екран, дотик по ньому закриває.
     'pair-full':pos=>{
       const card=П?.картки?.[Number(pos)],url=photoURL(кадрПоказуП(card)),words=заОписомП(card);

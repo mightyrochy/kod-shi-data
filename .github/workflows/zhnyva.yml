@@ -104,7 +104,7 @@ jobs:
     # Збій крамниці — не причина лишити решту без оновлення: її речі зведення не чіпає.
     if: ${{ !cancelled() && needs.harvest.result != 'skipped' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 280
     permissions:
       contents: write
       actions: read
@@ -137,6 +137,13 @@ jobs:
           python3 zhnyvarka/зведення.py --журнали "${RUNNER_TEMP}/журнали" --звіт "${RUNNER_TEMP}/звіт.txt" --секунд-на-кадри 10800
           python3 джерела/прилади/власник_кадру.py --писати
           { echo '```'; cat "${RUNNER_TEMP}/звіт.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: ціна, наявність і розміри чоловічих речей
+        # Не вийшло — чоловічі записи лишаються, як були, а жіночий каталог іде далі
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python3 zhnyvarka/чоловічі_записи.py --перечитати 2100 | tee "${RUNNER_TEMP}/чоловічі.txt"
+          { echo '```'; cat "${RUNNER_TEMP}/чоловічі.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: каталог у main
         id: komit
         run: |
