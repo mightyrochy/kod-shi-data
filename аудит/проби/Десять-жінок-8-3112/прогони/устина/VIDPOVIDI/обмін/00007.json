@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"It is a friend's birthday. It is on Saturday. First there is bowling, then a bar. She wears clothing size 44. Her shoe size is 39. She wants a skirt. It is minus four degrees outside. She is getting there by metro and on foot.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"skirt\", \"skort\"]}, \"name\": \"спідницю\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"her_words\"}], \"day\": {\"occasion\": {\"value\": \"celebration\", \"source\": \"her_words\"}, \"role\": {\"value\": \"guest\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"saturday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"sport\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"celebration\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"social\"}, {\"place\": \"bar\", \"outdoors\": \"unknown\", \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"celebration\", \"stage\": 1, \"formality_range\": \"neat\", \"formality_branch\": \"social\"}], \"place\": \"sport\", \"unknown\": [\"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Skirt: A-line, midi length ending mid-calf with enough swing to step and lunge at the lane, deep burgundy #6E1F33, heavyweight wool blend\\nSweater: fine-gauge crew neck, hip length, worn with the front loosely tucked, warm ivory #EFE6D6, merino wool\\nTights: opaque thermal, full length, black #141414, fleece-lined knit\\nCoat: straight single-breasted, below the knee and longer than the skirt, camel #B08455, wool with an insulated lining\\nBoots: ankle boots with a flat grippy sole and side zip, size 39, black #141414, leather with a warm lining\\nSocks: thin crew socks worn over the tights for bowling shoes, black #141414, cotton blend\\nScarf: long and wide, soft wrap, dusty rose #B9828A, wool\\nHat: ribbed beanie, close fit, camel #B08455, wool\\nGloves: wrist length, black #141414, leather with a knit lining\\nBag: small crossbody, black #141414, leather\\nEarrings: medium hoops, gold #C9A24A, gold-tone metal\\n\\nThis outfit keeps you warm on the walk and the metro, then comes down to a light merino sweater and skirt once you are indoors. The A-line skirt moves freely when you bowl, and its midi length means you can bend without fuss. Burgundy, ivory and gold feel festive for a birthday while staying relaxed enough for a bowling alley and polished enough for the bar. The flat boots are steady on frosty pavements and easy to swap for bowling shoes.\"}],\"usage\":{\"input_tokens\":2312,\"output_tokens\":532},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.225
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about him from his photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\", \"\\\"main_color\\\" — his colour choice from the form or conversation. With role accent it is the single accent among neutrals. Otherwise it is the base colour; respect the chosen colour in its stated role\"]}, \"case\": {\"his_day_in_words\": \"He is just walking around the city with his girlfriend. It is on Saturday. There will be coffee. They will go to a bookshop. They may go to the cinema. He is 28. He wears clothing size 46. His shoe size is 40. The outing runs from about twelve o'clock until evening. He gets around on foot and by metro. It is minus one degree Celsius outside. It is dry. He wants the bright colour to be mustard, which he loves.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": {\"value\": \"neutrals_plus_accent\", \"source\": \"hand\"}, \"named_items\": [{\"record\": {\"colours.family\": [\"yellow\"]}, \"name\": \"гірчичний\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"his_words\"}], \"day\": {\"occasion\": {\"value\": \"date\", \"source\": \"derived\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"saturday\", \"source\": \"his_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"none\", \"source\": \"his_words\"}, \"movement\": {\"value\": \"walk\", \"source\": \"his_words\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"daylight\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"walk\", \"outdoors\": true, \"part_of_day\": \"day\", \"source\": \"his_words\", \"occasion\": \"date\", \"stage\": 0, \"formality_range\": \"everyday\"}, {\"place\": \"cafe\", \"outdoors\": \"unknown\", \"part_of_day\": \"day\", \"source\": \"his_words\", \"occasion\": \"date\", \"stage\": 1, \"formality_range\": \"everyday\"}], \"place\": \"walk\", \"unknown\": [\"role\", \"month\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#e6bfa4\", \"hair_hex\": \"#9a8878\", \"eyes_hex\": \"#4a6b4b\", \"height_cm\": 163, \"girths_cm\": {\"shoulders\": 102, \"bust\": 95, \"waist\": 83, \"hips\": 97}}, \"main_color\": {\"colour\": \"grey #878686\", \"chosen_by\": \"conversation\"}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"T-shirt: slim crew neck, hip length, off-white #EDE8DF, cotton jersey\\nSweater: regular-fit crew neck with ribbed hem and cuffs, ending at the hip, mustard #C99A2E, merino wool\\nTrousers: mid-rise, straight with a gentle taper, full length with no bunching at the ankle, grey #878686, brushed wool flannel\\nCoat: single-breasted, clean straight cut with a notched collar, ending at mid-thigh, grey #878686, wool-cashmere blend with a quilted lining\\nBoots: round-toe lace-up, ankle height, dark charcoal #35353A, leather with a warm lining and grippy rubber sole\\nSocks: ribbed, mid-calf, charcoal grey #4A4A4D, wool blend\\nScarf: plain, medium width, ends falling to the waist, light grey #B9B7B4, soft lambswool\\nBeanie: close-fitting with a turned-up cuff, covering the ears, charcoal grey #4A4A4D, merino wool\\nGloves: slim fit, wrist length, dark charcoal #35353A, leather with wool lining\\n\\nMustard, the colour you love, sits in the sweater as the one bright note, so it glows when you open your coat over coffee and stays with you through the bookshop and the cinema. The matching grey coat and trousers make a calm, unbroken line that looks put together for a date without feeling formal. Wool layers and lined, grippy boots keep you comfortable walking in the frost, and you can shed the coat, scarf and beanie once you are indoors.\"}],\"usage\":{\"input_tokens\":2623,\"output_tokens\":959},\"stop_reason\":\"end_turn\"}",
+  "секунд": 9.294
+ }
+}

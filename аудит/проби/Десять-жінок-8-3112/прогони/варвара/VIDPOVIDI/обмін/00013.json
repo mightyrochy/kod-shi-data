@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Blouse: wrap-front with an asymmetric drape and softly gathered long sleeves, hip length, worn tucked in, deep teal #0F5E63, silk satin\\nTrousers: high-waisted, wide straight leg with a pressed front crease, full length, emerald #008058, velvet\\nCoat: single-breasted wrap style with a wide shawl collar and tie belt, mid-calf length, dark pine #173F35, wool with cashmere\\nBoots: sleek pointed toe with a mid block heel, ankle length, worn under the trousers, dark pine #173F35, suede\\nEarrings: sculptural elongated drops, shoulder-grazing, antique gold #B08D57, brushed brass with green-blue stones #1F7A75\\nCuff: wide open shape, worn over the blouse sleeve, antique gold #B08D57, brushed brass\\nBag: small soft pouch clutch with a gathered top, compact size, moss green #5E7A3A, suede\\nScarf: long rectangular wrap for the ride there, long length, blue-green #2A6F6B, fine wool\\n\\nEmerald velvet trousers give you the green you want in a rich, festive way that feels less expected than a party dress. Teal satin and moss suede sit close to emerald, so the look reads as one thought-through palette, while the contrast between velvet, satin and suede keeps it interesting. The asymmetric drape and sculptural earrings add personality that shows well at the table. The long wool coat and scarf keep you warm to and from the taxi, and once they come off, the outfit is comfortable for sitting in a warm room.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"темно-бірюзова атласна блуза на запах\\\",\\\"details\\\":\\\"запах з асиметричним драпіруванням, м'яко зібрані довгі рукави, довжина до стегон, заправлена, шовковий атлас\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#0F5E63\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"смарагдові оксамитові штани\\\",\\\"details\\\":\\\"висока посадка, широкі прямі штанини з запрасованою стрілкою, повна довжина, оксамит\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#008058\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-хвойне пальто на запах\\\",\\\"details\\\":\\\"однобортне, крій на запах, широкий шалевий комір і пояс-зав'язка, довжина до середини литки, вовна з кашеміром\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#173F35\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-хвойні замшеві ботильйони\\\",\\\"details\\\":\\\"витончений гострий носок, середній блочний підбор, довжина до щиколотки, носяться під штанами, замша\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#173F35\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"сережки-підвіски кольору античного золота\\\",\\\"details\\\":\\\"скульптурні видовжені краплі, що торкаються плечей, матована латунь із зелено-блакитними каменями\\\",\\\"slot\\\":\\\"earrings\\\",\\\"color_hex\\\":\\\"#B08D57\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"браслет-манжета кольору античного золота\\\",\\\"details\\\":\\\"широка відкрита форма, носиться поверх рукава блузи, матована латунь\\\",\\\"slot\\\":\\\"bracelet\\\",\\\"color_hex\\\":\\\"#B08D57\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"мохово-зелений замшевий клатч\\\",\\\"details\\\":\\\"маленький м'який клатч-мішечок зі зібраним верхом, компактний розмір, замша\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#5E7A3A\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"синьо-зелений вовняний шарф\\\",\\\"details\\\":\\\"довгий прямокутний шарф-накидка для дороги туди, тонка вовна\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#2A6F6B\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2327,\"output_tokens\":715},\"stop_reason\":\"end_turn\"}",
+  "секунд": 5.098
+ }
+}

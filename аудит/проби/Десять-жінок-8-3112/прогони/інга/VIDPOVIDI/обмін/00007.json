@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\"]}, \"case\": {\"her_day_in_words\": \"She is going to the philharmonic. The outing is on Saturday. She is going with her boyfriend. It is minus one degree Celsius outside. She will travel by metro and walk a little.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [], \"day\": {\"occasion\": {\"value\": \"theatre\", \"source\": \"her_words\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"saturday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"walk\", \"source\": \"her_words\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"theatre\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"theatre\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"social\"}], \"place\": \"theatre\", \"unknown\": [\"role\", \"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"saved_preferences\": {\"never\": [\"не ношу натуральну шкіру\", \"не ношу хутро\"], \"dislikes\": [\"Золоті прикраси не люблю\"], \"likes\": [\"прикраси тільки срібні\"], \"habits\": [\"Я вегетаріанка\"], \"use\": \"never: offer no such thing unless it is asked for now. dislikes: take such a thing only for a reason, and say that reason. likes: choose it among equals; not required, not in every look. habits: only know them. What is said about this day is stronger. When the dress code or the weather goes against these words, say so.\"}, \"skin_hex\": \"#9d7e5c\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#472911\", \"height_cm\": 160, \"girths_cm\": {\"shoulders\": 86, \"bust\": 82, \"waist\": 62, \"hips\": 88}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Dress: fitted through the bodice with a softly flared skirt, long sleeves, small stand-up collar, midi length, deep emerald #0F4D3F, dense viscose-blend knit\\nCoat: single-breasted, softly tailored with a defined waist and tall collar, long below the dress hem, dark chocolate #3B2A24, warm wool blend with an insulating lining\\nTights: opaque, full length, black #141414, warm fleece-lined knit\\nAnkle boots: rounded almond toe, close-fitting shaft, low block heel with a grippy sole, black #171515, water-resistant faux suede\\nScarf: long and soft, draped loosely, warm ivory #EFE6D5, wool blend\\nGloves: short, close-fitting, dark chocolate #3B2A24, wool-blend knit\\nHat: soft beret, worn slightly to one side, dark chocolate #3B2A24, wool felt\\nBag: small structured shoulder bag with a slim strap, black #171515, faux leather\\nEarrings: small drops, short length, silver #C0C0C0, polished silver-tone metal or sterling silver\\nBracelet: slim chain, close to the wrist, silver #C0C0C0, sterling silver\\n\\nDeep emerald looks rich against your warm skin and dark hair, and it feels festive for the philharmonic without being too formal. The long coat, warm tights and grippy low heels will keep you comfortable on the walk to the metro in the frost. Once the coat is in the cloakroom, the dress makes a complete, elegant look on its own, with silver adding a quiet shine. The ivory scarf brings light to your face, and everything is free of natural leather and fur.\"}],\"usage\":{\"input_tokens\":2481,\"output_tokens\":939},\"stop_reason\":\"end_turn\"}",
+  "секунд": 8.799
+ }
+}
