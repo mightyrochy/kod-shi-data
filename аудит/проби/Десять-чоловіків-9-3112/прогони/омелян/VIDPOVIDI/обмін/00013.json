@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is his.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory|neckwear|waistcoat|pocket square|cufflinks|tie clip\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Charcoal crew-neck sweater, regular fit, hip length, charcoal grey (#3A3C3F), merino wool\\nWhite crew-neck T-shirt worn underneath, slim fit, hip length, off-white (#F1EEE7), heavyweight cotton\\nStraight-leg trousers, mid-rise, full length with a slight break, dark navy (#1F2A3C), brushed cotton twill with a warm lining\\nSingle-breasted overcoat, relaxed straight cut, just above the knee, mid grey (#6E6F72), wool blend with a quilted lining\\nChunky ribbed scarf, long enough to loop once, mustard (#C99A1E), lambswool\\nRibbed beanie, fold-up brim, mustard (#C99A1E), wool\\nLace-up boots, round toe, ankle height, size 40, dark brown (#3E2A20), water-resistant leather with a lugged rubber sole\\nWarm crew socks, mid-calf, charcoal (#3A3C3F), wool blend\\nLeather gloves, close fit, wrist length, dark brown (#3E2A20), leather with fleece lining\\n\\nThe mustard scarf and beanie give your favourite colour a clear, cheerful place near your face, while calm greys and navy let it stand out. The coat, scarf, hat and gloves keep you warm while walking at minus one, and you can take them off in the café or cinema and still look put together in the sweater. The lugged boots are comfortable for a long day on foot and on the metro. It is relaxed but considered, which suits a Saturday date in the city.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"темно-сірий светр із круглим вирізом\\\",\\\"details\\\":\\\"звичайний крій, довжина до стегон, мериносова вовна\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#3A3C3F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"молочно-біла футболка з круглим вирізом\\\",\\\"details\\\":\\\"під светр, приталений крій, довжина до стегон, щільна бавовна\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#F1EEE7\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-сині прямі штани\\\",\\\"details\\\":\\\"середня посадка, повна довжина з легким заломом, начісана бавовняна саржа з теплою підкладкою\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#1F2A3C\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"сіре однобортне пальто\\\",\\\"details\\\":\\\"вільний прямий крій, трохи вище коліна, вовняна суміш зі стьобаною підкладкою\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#6E6F72\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"гірчичний шарф у рубчик\\\",\\\"details\\\":\\\"об’ємна в’язка, довжина на один оберт, вовна ягняти\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#C99A1E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"гірчична шапка-біні в рубчик\\\",\\\"details\\\":\\\"з відворотом, вовна\\\",\\\"slot\\\":\\\"headwear\\\",\\\"color_hex\\\":\\\"#C99A1E\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-коричневі черевики на шнурівці\\\",\\\"details\\\":\\\"круглий носок, висота до щиколотки, розмір 40, водостійка шкіра, рифлена гумова підошва\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#3E2A20\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-сірі теплі шкарпетки\\\",\\\"details\\\":\\\"до середини литки, вовняна суміш\\\",\\\"slot\\\":\\\"socks\\\",\\\"color_hex\\\":\\\"#3A3C3F\\\",\\\"worn\\\":true},{\\\"name\\\":\\\"темно-коричневі шкіряні рукавички\\\",\\\"details\\\":\\\"щільна посадка, довжина до зап’ястя, шкіра з флісовою підкладкою\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#3E2A20\\\",\\\"worn\\\":true}]}\"}],\"usage\":{\"input_tokens\":2350,\"output_tokens\":713},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.667
+ }
+}
