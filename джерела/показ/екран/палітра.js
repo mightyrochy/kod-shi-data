@@ -251,8 +251,10 @@ function кнопкаБарвиП(к, ряд){
       const вибір = елЖінціП('button', null, напис); вибір.type = 'button';
       вибір.onclick = async () => {
         ПАЛ_ДІЇ_КОЛЬОРУ = null;
-        if (await дія() === false) збійЖінціП(дії, 'palette_choice_gone', 'palette: ' + к.ключ);
-        else показатиПалітру();
+        try{
+          if (await дія() === false) збійЖінціП(дії, 'palette_choice_gone', 'palette: ' + к.ключ);
+          else показатиПалітру();
+        }catch(e){ збійЖінціП(дії, 'palette_failed', e); }
       };
       дії.appendChild(вибір);
     }

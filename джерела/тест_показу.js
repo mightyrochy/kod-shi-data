@@ -10428,6 +10428,16 @@ async function звіритиЛюдинуПісляОбразуП(){
       $("пал-її").querySelector("button.пал-барва").click();
       тест("дотик до кольору відкриває ті самі три дії", [...$("пал-її").querySelectorAll(".пал-дії-барви button")]
           .map(кн => кн.textContent).join("/") === "Зробити основою/Зробити яскравим/Знайти речі цього кольору");
+      const ядроНабору = w.__барваНабору, доЗбою = JSON.stringify(w.eval("ВИБІР"));
+      w.__барваНабору = () => { throw new Error("міст не відповів"); };
+      [...$("пал-її").querySelectorAll(".пал-дії-барви button")].find(кн => кн.textContent === "Зробити яскравим").click();
+      await new Promise(г => setTimeout(г, 30));
+      тест("міст не порахував набору з кольором — екран каже про це, вибір лишається",
+        $("пал-її").textContent.includes(w.eval("ШАБЛОНИ_ЗБОЮ_П.palette_failed")) && JSON.stringify(w.eval("ВИБІР")) === доЗбою,
+        $("пал-її").textContent);
+      w.__барваНабору = ядроНабору;
+      w.eval("показатиПалітру()");
+      $("пал-її").querySelector("button.пал-барва").click();
       $("пал-її").querySelector("button.пал-барва").click();
       $("пал-змінити").click();
       await відповісти({w}, ПОВНИЙ);
