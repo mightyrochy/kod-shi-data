@@ -201,7 +201,7 @@ class Посадка(unittest.TestCase):
         for зріст, очікую in ((163, НІ), (167, НЕ_ЗНАЄМО), (169, ТАК), (173, ТАК), (177, ТАК), (178, НЕ_ЗНАЄМО), (183, НІ), (None, ТАК)):
             with self.subTest(зріст=зріст):
                 є = _суд(пальто, _він({}, свій, зріст=зріст))
-                self.assertEqual(є, (очікую, {} if очікую is ТАК else {"height": зріст}))
+                self.assertEqual(є, (очікую, {"size": "48"} if очікую is ТАК else {"height": зріст}))
         self.assertEqual(примірка.звір_розмір([("пальто", (ТАК, "size_to_check", {"check": {"bust": 98}, "height": 178}))]),
                          "Звір розмір перед купівлею: пальто — твої груди 98, зріст 178.")
         self.assertEqual(підходить(пальто, _він({}, свій, зріст=163)).слово, {"height": 163})
@@ -347,7 +347,7 @@ class Посадка(unittest.TestCase):
             return _запис("низ", "trousers", "50", рядки="fit waist fitted; hips loose\nstretch no", **{"~Напівобхват талії": str(півобхват)})
 
         self.assertEqual(_суд(штани(40), _він(None, ("ua", 50))), (НІ, {"girths": {"waist": None}}))
-        self.assertEqual(_суд(штани(43), _він(None, ("ua", 50))), (ТАК, {}))
+        self.assertEqual(_суд(штани(43), _він(None, ("ua", 50))), (ТАК, {"size": "50"}))
         self.assertEqual(_суд(штани(43), _він({"талія": 88}, ("ua", 50))), (НІ, {"girths": {"waist": 88}}))
         сорочка = _запис("верх", "shirt", "41", рядки="fit top fitted\nstretch no", **{"~Напівобхват грудей": "40"})
         self.assertIsNot(підходить(сорочка, _він(None, ("collar", 41))).збіг, НІ)
