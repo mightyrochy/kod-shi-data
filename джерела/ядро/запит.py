@@ -2411,12 +2411,124 @@ _ПОШУК_У_ПЕРЕЛІКУ = "- find_item:"
 _РЕЧІ_ПОШУКУ = ("looks_on_screen", "last_looks", "found_items", "her_things")
 
 
+_РЕЧІ_ГАРДЕРОБА = ("her_wardrobe_items are her own things she attached from her wardrobe, by the photo id in her "
+                   "message. Their records are ready. An item with has_photo false has only its record.")
+_ДОВІДКОВЕ = ("Use context_only and result for references, never as day requirements or new actions. "
+              "Trust result.done over intentions. Only numbered words can supply facts.")
+
+
+def _є_довідкове(репліки, від):
+    return any(р.get("довідка") or р.get("результат") for р in репліки[від:])
+
+
+def _розмова_моделі(репліки, від, слова, *, непрочитані):
+    """Репліки вікна так, як їх бачить модель: її слова пронумеровано, фото — за ід, речі й дії — при своїй репліці."""
+    from . import договір_розмови
+
+    def репліка(номер, р):
+        if р.get("хто") != "вона":
+            return {"who": "stylist", "text": р.get("текст", "")}
+        нумеровані = договір_розмови.нумеровані(слова, номер)
+        фото = [ф for ф in (р.get("фото") or ()) if isinstance(ф, str) and ф]
+        return {"who": "her", "text": р.get("текст", ""), **({"words": нумеровані} if нумеровані else {}),
+                **({"photos": фото} if фото else {}),
+                **({"found_items": list(товари)} if (товари := товари_розмови((р,))) else {}),
+                **({"unread": True} if непрочитані and договір_розмови.без_відповіді(р) else {})}
+
+    return [{**репліка(від + і, р), **_контекст_репліки(р)} for і, р in enumerate(репліки[від:])]
+
+
+def _слова_корпусу(види, ситуація, стать):
+    from . import під_день
+
+    день = під_день.день(ситуація, стать=стать)
+    return [слово["rule"] for вид in види for слово in слова_правил.для(вид, день, ())]
+
+
+# Переліки екрана, про які вона питає словами; решта — для дій, а їх обирає `запит_розмови`.
+_РЕЧІ_ГОЛОСУ = ("looks_on_screen", "last_looks", "look_totals", "found_items", "her_things")
+
+
+def _звичайна_погода(ситуація):
+    """Смуга, на яку складено образи, коли погоди вона не назвала, чи None."""
+    from . import під_день
+
+    погода = ситуація.смуга_погоди_дня
+    if погода is ситуація.сказала["смуга_погоди"] or погода.значення == НЕВІДОМО or not під_день.надворі(ситуація):
+        return None
+    return _значення(погода.значення)
+
+
+def переліки_голосу(інструменти):
+    """(`Межа` з назвами, переліки першого слова): номери фактів у тексті звіряють із тими самими переліками."""
+    from . import межа_розмови
+
+    наявні = (інструменти or {}).get("переліки") or {}
+    межа, (переліки,) = межа_розмови.факти({ім: наявні[ім] for ім in _РЕЧІ_ГОЛОСУ if ім in наявні})
+    return межа, переліки
+
+
+def запит_голосу(ситуація, репліки, *, модель=None, спроба=1, повтор=None, зведення=None, від=0, інструменти=None,
+                 людина=None, стать=ЖІНКА):
+    """Перше слово ходу (#7841): стилістка відповідає до запису дня й до дії. Роздуми над записом тримали її слова 6–8 с,
+    а без них відповідь починається за секунду. Запит несе розмову, день, профіль і речі перед нею; кодів, договору й
+    інструментів у ньому нема. З її фото — лише кадри цієї репліки. `повтор` — (попередній текст, чому не прийнято)."""
+    from . import договір_розмови, теми_поради
+
+    інструменти = інструменти or {}
+    задача = _ЗАДАЧІ["голос"]
+    слова = договір_розмови.слова_її(репліки)
+    _, переліки = переліки_голосу(інструменти)
+    екран, речі = переліки.get("looks_on_screen", ()), переліки.get("her_things", ())
+    пошук = інструменти.get("поле_пошуку")
+    правила = [*задача["manner"].values(), *(задача["rules"][:2] if пошук else задача["rules"]),
+               *(задача[ключ] for ключ, треба in (
+                   ("on_screen", екран), ("last_looks", "last_looks" in переліки), ("money", "look_totals" in переліки),
+                   ("no_shop", any("price" not in р for р in екран)),
+                   ("made_of", any("made_of" in р or "shop_fibres" in р for р in екран)),
+                   ("her_things", речі), ("unfit_for_weather", any("unfit_for_weather" in р for р in речі)),
+                   ("no_colours", інструменти.get("без_кольорів")), ("build_needs", інструменти.get("бракує_для_збору")),
+               ) if треба)]
+    тіло = {"task": {"role": задача["role"], "stylist_words": _слова_корпусу((слова_правил.РОЗМОВА,), ситуація, стать),
+                     "rules": правила},
+            **переліки, "situation_so_far": _записано(ситуація),
+            **({} if пошук else {"still_unknown": теми_поради.для_моделі(ситуація)}),
+            "conversation": _розмова_моделі(репліки, від, слова, непрочитані=True)}
+    if пошук:
+        тіло["conversation"][-1]["typed_into"] = задача["search_field"]
+    if any(хід.get("unread") for хід in тіло["conversation"]):
+        правила.append(задача["unread"])
+    if _є_довідкове(репліки, від):
+        правила.append(_ДОВІДКОВЕ)
+    if бракує := інструменти.get("бракує_для_збору"):
+        тіло["build_needs"] = list(бракує)
+    if переліки.keys() & {"looks_on_screen", "last_looks"} and (звичайна := _звичайна_погода(ситуація)):
+        тіло["usual_weather"] = звичайна
+        правила.append(задача["usual_weather"])
+    речі_гардероба, без_фото = знання.речі_гардероба(ситуація)
+    if речі_гардероба:
+        тіло["her_wardrobe_items"] = речі_гардероба
+        правила.append(_РЕЧІ_ГАРДЕРОБА)
+    if людина:
+        тіло["her_profile"] = людина
+    if зведення:
+        тіло["summary_of_earlier_messages"] = зведення
+    з_фото = [{**р, "фото": [ф for ф in р.get("фото") or () if ф not in без_фото]} for р in репліки[від:]]
+    кадри = сторони_кадрів(з_фото[-1:], (модель or {}).get("межа_повідомлень"))
+    if без_кадру := [ід for ід in фото_розмови(з_фото) if ід not in кадри]:
+        тіло["photos_not_attached"] = без_кадру
+    if повтор:
+        тіло["retry"] = {"previous_answer": повтор[0], "rejected": повтор[1], "instruction": _ЗАДАЧІ["розмова"]["second_retry"]}
+    return _запит_мови("розмова", тіло, ситуація, модель, спроба, фото=кадри_чату(кадри), ключ="розмова-голос", текстом=True)
+
+
 def запит_розмови(ситуація, репліки, *, модель=None, спроба=1, повтор=None, зведення=None, від=0, інструменти=None,
-                  попередня_відповідь=None, людина=None, результат=None, стать=ЖІНКА):
-    """Запит розмови — один на її репліку (наряд Розмова-одне-розуміння; Ч1 його кличе, Ч4 будує): розмова, записане
+                  попередня_відповідь=None, людина=None, результат=None, сказано=None, стать=ЖІНКА):
+    """Запит розмови, що записує її репліку (наряд Розмова-одне-розуміння; Ч1 його кличе, Ч4 будує): розмова, записане
     в Ситуації зі значенням, уривком і джерелом, що на екрані (переліки інструментів), інструменти й договір
-    відповіді — текст їй і зміни Ситуації разом. `інструменти` — дані мосту (`conversation_tools.для_ядра`):
-    перелік, схема виклику, переліки цього ходу; ядро старого модуля не імпортує.
+    відповіді — зміни Ситуації й дія. Словами їй уже відповів `запит_голосу`: `сказано` — той текст. `інструменти` —
+    дані мосту (`conversation_tools.для_ядра`): перелік, схема виклику, переліки цього ходу; ядро старого модуля не
+    імпортує.
 
     Міряється проти вікна мовної моделі до виклику тією самою мірою, що й решта запитів (`_вікно`, `_розмір`).
     `зведення` — текст, який про старші репліки написала мовна модель, `від` — з якої репліки йде вікно (ПРОДУКТ,
@@ -2433,23 +2545,21 @@ def запит_розмови(ситуація, репліки, *, модель=
     from . import договір_розмови, межа_розмови, під_день, теми_поради
 
     інструменти = інструменти or {}
-    задача = _ЗАДАЧІ["розмова"]
+    задача, голос = _ЗАДАЧІ["розмова"], _ЗАДАЧІ["голос"]["manner"]
     # поле пошуку крамниць: дня цей хід не записує, тож правил про день, образи й палітру модель не читає
     пошук = результат is None and інструменти.get(договір_розмови.ЛИШЕ_ПОШУК) is True
     про_день = результат is None and not пошук
     if пошук:
         роль = задача["role"]
-        правила = [*(задача["rules"][номер] for номер in задача["search_keep"]), *задача["search_rules"]]
+        правила = [*задача["rules"][:2], голос["loose"], голос["photos"], *задача["search_rules"]]
     elif результат is None:
         роль = задача["role"]
-        правила = [*задача["rules"], "weather_band is the band of the Celsius she states; degrees, that number, "
+        правила = [*задача["rules"], голос["loose"], голос["photos"], "weather_band is the band of the Celsius she states; degrees, that number, "
                    "is absent for a range: " + МЕЖІ_СМУГ_ДЛЯ_МОДЕЛІ]
     else:
         # друга відповідь ходу — звичайний текст їй, без договору й без JSON: правила стилю тексту ті самі, що в першої
         роль = задача["second_role"]
-        правила = [*задача["second_rules"],
-                   *(задача["rules"][номер] for номер in задача["second_keep"]),
-                   *задача["tool_result"]]
+        правила = [*голос.values(), *задача["tool_result"]]
     слова = договір_розмови.слова_її(репліки)
     # назви речей, брендів і крамниць у запиті — з номером факту: модель пише на їхньому місці знак (`межа_розмови`)
     наявні = інструменти.get("переліки") or {}
@@ -2457,20 +2567,9 @@ def запит_розмови(ситуація, репліки, *, модель=
         наявні = {ім: наявні[ім] for ім in _РЕЧІ_ПОШУКУ if ім in наявні}
     _, (переліки, результат) = межа_розмови.факти(наявні, результат)
 
-    def репліка(номер, р):
-        if р.get("хто") != "вона":
-            return {"who": "stylist", "text": р.get("текст", "")}
-        нумеровані = договір_розмови.нумеровані(слова, номер)
-        фото = [ф for ф in (р.get("фото") or ()) if isinstance(ф, str) and ф]
-        return {"who": "her", "text": р.get("текст", ""), **({"words": нумеровані} if нумеровані else {}),
-                **({"photos": фото} if фото else {}),
-                **({"found_items": list(товари)} if (товари := товари_розмови((р,))) else {}),
-                **({"unread": True} if результат is None and договір_розмови.без_відповіді(р) else {})}
-
     # те, що стилістка знає з корпусу, — у кожній відповіді їй, крім довідки про застосунок: воно стале, тож стоїть на початку
-    види_слів = (слова_правил.РОЗМОВА, *(() if результат is None else (слова_правил.РОЗМОВА_З_ФАКТАМИ,)))
-    слова_корпусу = {} if пошук or (результат or {}).get("tool") == "app_help" else {"stylist_words": [
-        слово["rule"] for вид in види_слів for слово in слова_правил.для(вид, під_день.день(ситуація, стать=стать), ())]}
+    слова_корпусу = {} if результат is None or результат.get("tool") == "app_help" else {
+        "stylist_words": _слова_корпусу((слова_правил.РОЗМОВА, слова_правил.РОЗМОВА_З_ФАКТАМИ), ситуація, стать)}
     тіло = {"task": {"role": роль, **слова_корпусу, "rules": правила,
                      **({} if результат is not None else {"answer_schema": _схема_розмови(інструменти, стать)})},
             **({"formality_ladder": _драбина()} if про_день else {}),
@@ -2478,15 +2577,13 @@ def запит_розмови(ситуація, репліки, *, модель=
                if інструменти.get("перелік") and результат is None else {}),
             **переліки,
             "situation_so_far": _записано(ситуація),
-            **({} if пошук else {"still_unknown": теми_поради.для_моделі(ситуація)}),
-            "conversation": [{**репліка(від + і, р), **_контекст_репліки(р)}
-                             for і, р in enumerate(репліки[від:])]}
+            "conversation": _розмова_моделі(репліки, від, слова, непрочитані=результат is None),
+            **({"said_to_her": сказано} if сказано else {})}
     if результат is None and інструменти.get("поле_пошуку"):
         # при самій репліці: серед правил модель цього не бачила й на «спідниця» розпитувала про день (#5653)
         тіло["conversation"][-1]["typed_into"] = _ПОЛЕ_ПОШУКУ
-    if any(р.get("довідка") or р.get("результат") for р in репліки[від:]):
-        правила.append("Use context_only and result for references, never as day requirements or new actions. "
-                       "Trust result.done over intentions. Only numbered words can supply facts.")
+    if _є_довідкове(репліки, від):
+        правила.append(_ДОВІДКОВЕ)
     if any(хід.get("unread") for хід in тіло["conversation"]):
         правила.append(
             "Her messages marked unread got no answer, and nothing in them is recorded yet: read them together with her "
@@ -2497,8 +2594,7 @@ def запит_розмови(ситуація, репліки, *, модель=
     речі_гардероба, без_фото = знання.речі_гардероба(ситуація)
     if речі_гардероба:
         тіло["her_wardrobe_items"] = речі_гардероба
-        правила.append("her_wardrobe_items are her own things she attached from her wardrobe, by the photo id in her "
-                       "message. Their records are ready. An item with has_photo false has only its record.")
+        правила.append(_РЕЧІ_ГАРДЕРОБА)
     if про_день and інструменти.get("палітра_підготовлена"):
         правила.append(
             "palette_options now list every colour. The colour asked for in the latest message is recorded but not set yet: "
@@ -2507,16 +2603,7 @@ def запит_розмови(ситуація, репліки, *, модель=
         правила.append(
             "The colours of her skin, hair and eyes are not in her profile yet: until she adds them there are no colour sets, and "
             "no looks are put together. When she asks for a colour, for a base too, record it in named_items (record with the "
-            "colours keys alone, hers no) and request set_palette without base or accent. reply then says that you keep this "
-            "colour for her looks and that the colour sets appear once she adds those colours to her profile; never say that "
-            "you are choosing, opening or preparing colours.")
-    if про_день and (бракує := інструменти.get("бракує_для_збору")):
-        тіло["build_needs"] = list(бракує)
-        правила.append(
-            "build_needs is what her profile still lacks: no looks are put together without it. With need build, and when you "
-            "say that you can start, name it as a friend and say what it is for: colours of skin, hair and eyes — which "
-            "colours suit her; measurements — that things fit. The form for it opens by itself; she may say there "
-            "that she does not know her measurements. Do not promise looks before that.")
+            "colours keys alone, hers no) and request set_palette without base or accent.")
     if про_день and "looks_on_screen" in переліки:
         правила.extend(задача["on_screen_rules"])
     if про_день and "her_things" in переліки:
@@ -2526,62 +2613,48 @@ def запит_розмови(ситуація, репліки, *, модель=
             "of the list). If it is there: a thing she will wear, or wants the looks to go with, stands in named_items with "
             "item its id; for her question about it request judge_item with her_things; to put it into a look she sees request change_look "
             "with her_thing, and nothing of it in named_items (her cardigan, blazer or vest goes instead of the one the look already "
-            "has: replace with that item; else add); reply only says that you are trying it on in that look. If several "
-            "fit her words, ask which. The name of a thing with cases true is the sign with the case the sentence needs, in "
-            "English: {f<its number>:accusative} (nominative, genitive, dative, accusative, instrumental or locative); it "
-            "stands in small letters. When she says that one of them does not fit her, how worn it is or that "
+            "has: replace with that item; else add). When she says that one of them does not fit her, how worn it is or that "
             "it is of another colour, material or kind than the app has, request "
             "mark_her_thing, even if she only mentions it: it is about the thing and not about the day, so nothing of it in "
-            "refusals, wishes, named_items or facts. After a correction reply says that from now on you take the thing as she "
-            "said. A thing she no longer has (gave away, sold, threw out) stays in the app until she takes it out herself: "
-            "record it in story about other, never offer it, and say in reply that «Прибрати з гардероба» on its tile in the "
-            "wardrobe takes it out. reply says that a thing that does not fit no longer goes into looks, and "
-            "when it stands in a look on her screen, offers to put another there. A thing with fit no does not go into looks: "
-            "never offer it, and when she asks for it, say it is marked as not fitting her and ask whether it fits now.")
+            "refusals, wishes, named_items or facts. A thing she no longer has (gave away, sold, threw out) stays in the app until she takes it out herself: "
+            "record it in story about other. A thing with fit no does not go into looks.")
         if any("unfit_for_weather" in р for р in переліки["her_things"]):
             правила.append(
                 "A thing with unfit_for_weather is never put into a look: that day she would freeze (cold) or be too hot "
-                "(heat) in it. When she asks to put it on, do not request change_look and never promise to try it on: say in "
-                "reply that you will not put it in and why, and name what of the look or of her_things does instead.")
+                "(heat) in it: when she asks to put it on, do not request change_look.")
     if про_день and "last_looks" in переліки:
         правила.append(
-            "last_looks are the looks made for her last, and the app has the record of each item: never say you cannot see "
-            "them and never ask for their photos. When she asks about them or an item of them (will she get wet, is it warm "
+            "last_looks are the looks made for her last, and the app has the record of each item. When she asks about them or an item of them (will she get wet, is it warm "
             "enough, does it suit her), request judge_item with look_items; about rain or cold with no item named — the "
             "outerwear and the shoes. changed marks the look she last changed herself: when she names no look, «те, що ми "
             "вибрали» is that one — request its items only.")
     if про_день and "look_totals" in переліки:
         правила.append(
             "look_totals is what the priced items of each look cost together, in hryvnias, and price is what an item costs. Her "
-            "question about money (how much it is, how much without the coat, what costs most) you answer yourself with the "
-            "sum: need none, no tool. Never send her to the card to look it up or to count.")
+            "question about money (how much it is, how much without the coat, what costs most) is answered already: need none, "
+            "no tool.")
     її_опори = {р.get("only") for р in переліки.get("looks_on_screen", ())} & set(договір_розмови.ЇЇ_ОПОРА)
     if про_день and її_опори:
         правила.append(
             "An item of looks_on_screen with new_looks in only is hers and the looks are made around it: change_look cannot "
             "swap it" + ("; action remove takes it off this look when only is remove_or_new_looks" if договір_розмови.ЇЇ_ЗНІМНА in її_опори
                          else " or take it out") + ". When she wants something else instead of it, that is new looks: need "
-            "build, no tool, named_items without it, what she wants instead in wishes; say in reply that you put new looks together.")
+            "build, no tool, named_items without it, what she wants instead in wishes.")
     if про_день and any("made_of" in р or "shop_fibres" in р for р in переліки.get("looks_on_screen", ())):
         # Здогад про річ («шуба з тварин?») міняв її наосліп: хутро штучне, чоботи дощ витримують (#5651)
         правила.append(
             "made_of (seen in the photos), shop_fibres (the shop's words) and rain and snow (the app's estimate) are what the "
             "record of a shown item says. When her words about it rest on a guess or doubt (what it is made of, whether it "
-            "stands something), check that first. Her guess is wrong: do not change the item, reply says how it is. Her guess is right "
+            "stands something), check that first. Her guess is wrong: do not change the item. Her guess is right "
             "and she does not want such a thing, or she plainly tells you to change it: request change_look for the item she "
             "speaks of and for no other. These entries do "
-            "not answer it: request judge_item with screen_items; never say it is not known before that.")
-    if про_день and any("price" not in р for р in переліки.get("looks_on_screen", ())):
-        правила.append(
-            "An item of looks_on_screen without price has no shop: it is described for the look, or it is hers. Asked what it "
-            "costs or where to buy it, say so, never that its price is on the card, and offer to find a real one like it.")
+            "not answer it: request judge_item with screen_items.")
     if про_день and переліки.keys() & {"looks_on_screen", "last_looks"}:
         # Погоди вона не назвала — образи складено на звичайну для дати (`Ситуація.смуга_погоди_дня`). Без неї модель на
         # «буде холодно» записувала «холодно» поверх морозу й казала, що образи складено без цієї погоди.
-        погода = ситуація.смуга_погоди_дня
-        звичайна = погода is not ситуація.сказала["смуга_погоди"] and погода.значення != НЕВІДОМО and під_день.надворі(ситуація)
+        звичайна = _звичайна_погода(ситуація)
         if звичайна:
-            тіло["usual_weather"] = _значення(погода.значення)
+            тіло["usual_weather"] = звичайна
         правила.append(
             ("She has not named the weather, so the looks are put together for usual_weather, the band usual for her date. "
              if звичайна else "")
@@ -2651,8 +2724,8 @@ def запит_зведення(ситуація, репліки, *, модел�
 def запит_слова(репліки, результат, ситуація, *, модель=None, спроба=1, повтор=None):
     """Короткий запит після дії, наслідок якої відомий лише по ній (`слово_після`): кінець розмови, факти й той самий
     голос, що в розмові. Дня, речей і договору він не несе, тож відповідь іде за секунди."""
-    задача, голос = _ЗАДАЧІ["слово"], _ЗАДАЧІ["розмова"]["rules"]
-    правила = [*(голос[н] for н in задача["keep"]), *задача["rules"]]
+    задача, голос = _ЗАДАЧІ["слово"], _ЗАДАЧІ["голос"]["manner"]
+    правила = [голос["reply"], голос["samples"], *задача["rules"]]
     if результат.get("checked"):
         правила.append(задача["checked_rule"])
     тіло = {"task": {"role": задача["role"], "rules": правила},

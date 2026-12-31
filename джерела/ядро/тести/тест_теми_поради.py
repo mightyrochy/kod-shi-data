@@ -2,7 +2,7 @@
 import json
 from unittest import TestCase
 
-from ядро import ситуація, теми_поради
+from ядро import запит, ситуація, теми_поради
 from ядро.поняття import НЕВІДОМО, Етап, Факт
 from ядро.тести.ситуації import _в, прогнати
 
@@ -101,22 +101,21 @@ class Теми(TestCase):
 
     def test_чоловіка_про_клуб_питаємо_про_враження_а_не_про_тіло(self):
         import слова_про_нього
-        from ядро import запит
 
         def отримати(стать, **поля):
             с = день(етап("club"), подія="celebration", смуга_погоди="warm", **поля)
-            зап = запит.запит_розмови(с, [{"хто": "вона", "текст": "Іду в клуб"}], стать=стать)
+            зап = запит.запит_голосу(с, [{"хто": "вона", "текст": "Іду в клуб"}], стать=стать)
             модель = слова_про_нього.запит("розмова", зап.модель) if стать == "man" else зап.модель
             тіло = json.loads(модель["messages"][0]["content"])
             return тіло["still_unknown"], next(р for р in тіло["task"]["rules"] if "still_unknown" in р)
 
         вона, запрошення = отримати("woman")
         self.assertEqual(вона[0], {"topic": ВАЖЛИВЕ, "for": "what the look brings out, what is left out"})
-        self.assertIn("her latest message", запрошення)
+        self.assertIn("ask about it, one question a turn: with neither occasion nor place, where she is going", запрошення)
         він, запрошення = отримати("man")
         self.assertEqual(він[0]["topic"], "how_he_wants_to_look_and_what_he_will_not_wear")
         self.assertIn("relaxed, polished or noticeable", він[0]["for"])
-        self.assertIn("his latest message", запрошення)
+        self.assertIn("ask about it, one question a turn: with neither occasion nor place, where he is going", запрошення)
         self.assertIn("never ask what to reveal", він[0]["for"])
         self.assertIn("dancing", [т["topic"] for т in він])
         self.assertEqual(отримати("man", мета_важливо=("comfort",))[0][0]["topic"], "what_he_will_not_wear")
@@ -158,7 +157,8 @@ class Теми(TestCase):
 def хід(тексти, до=None, **записи):
     с, збій, запити = прогнати([{"хто": "вона", "текст": т} for т in тексти], [{"текст": _в(**записи)}], до, ЛІТО)
     assert збій is None, збій
-    return с, json.loads(запити[0].модель["messages"][0]["content"])
+    день = до or ситуація.порожня(ЛІТО)
+    return с, json.loads(запит.запит_голосу(день, [{"хто": "вона", "текст": т} for т in тексти]).модель["messages"][0]["content"])
 
 
 СКАЗАЛА = "завтра плюс тридцять, гуляю центром"
