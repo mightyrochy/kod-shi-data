@@ -5,6 +5,7 @@ import unittest
 import zipfile
 
 import build_артефакт
+import таблиці_картинок
 from обхвати_крамниці import обхвати
 from сітки_крамниць import _СТОВПЦІ, ФАЙЛ, паспорти, сітка
 from фід_мірки import таблиця_крамниці
@@ -48,10 +49,10 @@ class ПаспортиРозмірів(unittest.TestCase):
             self.assertEqual(max(до for _, _, зона, _, до, *_ in обхвати(сукня, "сукня", купальники) if зона == "bust"), груди)
 
     def test_файл_їде_у_вантаж_сторінки(self):
-        тека, імя = os.path.split(ФАЙЛ)
-        сирі, _ = build_артефакт._зібрати_zip_показу(тека)
-        with zipfile.ZipFile(io.BytesIO(сирі)) as вантаж, open(ФАЙЛ, "rb") as ф:
-            self.assertEqual(вантаж.read(імя), ф.read())
+        сирі, _ = build_артефакт._зібрати_zip_показу(os.path.dirname(ФАЙЛ))
+        for файл in (ФАЙЛ, таблиці_картинок.ФАЙЛ):
+            with self.subTest(файл=файл), zipfile.ZipFile(io.BytesIO(сирі)) as вантаж, open(файл, "rb") as ф:
+                self.assertEqual(вантаж.read(os.path.basename(файл)), ф.read())
 
 
 if __name__ == "__main__":
