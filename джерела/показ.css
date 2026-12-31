@@ -2140,7 +2140,8 @@ html[data-знайомство] #проф-блок :is(.згода,.підказ
 .знай-риса { font-weight:600; }
 .знай-форма { display:grid; grid-template-columns:1fr 1fr; gap:16px; justify-items:start; }
 .знай-форма .поле { margin:0; width:100%; }
-.знай-форма :is(p,button) { grid-column:1/-1; }
+.знай-форма :is(p,.pair-chat-tools,.studio-primary) { grid-column:1/-1; }
+#знай-стрічка .репліка:focus { outline:none; }
 .знай-відповідь .рядок .прев:not(.фото)>span:not(.зразки) { display:block; }
 .знай-відповідь .записи-уподобань li { grid-template-columns:minmax(0,1fr) auto auto; }
 .знай-геть { min-width:44px; min-height:44px; font-size:22px; }
