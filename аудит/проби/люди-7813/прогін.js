@@ -19,15 +19,35 @@ function вхід(тека, особа){
   return змінні;
 }
 
-function прогін(режим, тека, збірка, кеш, вихід, записи){
-  if (!['запис', 'повтор'].includes(режим) || !вихід || (режим === 'повтор' && !записи))
-    throw Error('прогін.js запис|повтор <підготовлені дні> <сайт> <Pyodide> <нова тека результату> [тека запису]');
-  const план = json(path.join(тека, 'план.json'));
-  if (fs.existsSync(вихід)) throw Error('Тека результату вже існує');
+function вибрати(усі, група){
+  if (!група) return усі;
+  const пара = усі.filter(о => о.пара);
+  if (пара.length !== 2) throw Error('Підготуй план із парою заново');
+  if (група === '--пара') return пара;
+  if (група === '--решта' && усі.length === 24) return усі.filter(о => !о.пара);
+  throw Error('Потрібна --пара або --решта повної хвилі');
+}
+
+function прогін(режим, група, тека, збірка, кеш, вихід, записи, ...зайве){
+  if (!['запис', 'повтор'].includes(режим) || !вихід || (режим === 'повтор') !== !!записи || зайве.length)
+    throw Error('прогін.js запис|повтор [--пара|--решта] <підготовлені дні> <сайт> <Pyodide> <нова тека результату> [тека запису]');
+  const усі = json(path.join(тека, 'план.json'));
+  const план = вибрати(усі, група);
+  if (режим === 'запис' && група === '--решта'){
+    for (const о of вибрати(усі, '--пара')){
+      const початок = json(path.join(вихід, о.ід, 'початок.json'));
+      if (початок.сід !== о.сід || !fs.readdirSync(path.join(вихід, о.ід, 'VIDPOVIDI', 'обмін')).length)
+        throw Error('Немає запису пари цієї хвилі');
+    }
+    if (план.some(о => fs.existsSync(path.join(вихід, о.ід)))) throw Error('Решту вже почали записувати');
+  } else if (fs.existsSync(вихід)) throw Error('Тека результату вже існує');
   if (!fs.existsSync(path.join(збірка, 'index.html')) || !fs.statSync(кеш).isDirectory())
     throw Error('Перевір збірку і теку Pyodide');
-  // До першого виклику перевірити всю хвилю, навіть коли бракує тільки останньої фотографії.
+  // До першого виклику перевірити всю вибрану групу, навіть коли бракує тільки останньої фотографії.
   for (const особа of план){
+    const дані = вхід(тека, особа);
+    json(дані.ZHINKA);
+    for (const файл of [дані.PORTRET, дані.FOTO_ZRIST_PROFIL]) if (файл) fs.accessSync(файл, fs.constants.R_OK);
     const шафа = json(path.join(тека, особа.ід, 'шафа.json'));
     const фото = new Set();
     for (const р of шафа.closet){
@@ -53,12 +73,15 @@ function прогін(режим, тека, збірка, кеш, вихід, з
     const env = середовищеСцени({змінні, обмін}, шлях);
     let результат;
     if (режим === 'повтор'){
-      env.REPLAY_DATE = json(path.join(записи, особа.ід, 'початок.json')).дата;
+      const початок = json(path.join(записи, особа.ід, 'початок.json'));
+      if (початок.сід != null && початок.сід !== особа.сід) throw Error('Запис з іншої хвилі ' + особа.ід);
+      env.REPLAY_DATE = початок.дата;
       результат = запуститиСтенд(збірка, кеш, особа.сід, env, шлях);
     } else {
       delete env.REPLAY_RECORDINGS;
       Object.assign(env, {ZHYVA: 'sonnet', ZHYVA_EFFORT: 'low', VIDPOVIDI: path.join(шлях, 'VIDPOVIDI')});
-      fs.writeFileSync(path.join(шлях, 'початок.json'), JSON.stringify({дата: new Date().toISOString()}));
+      fs.writeFileSync(path.join(шлях, 'початок.json'),
+        JSON.stringify({сід: особа.сід, дата: new Date().toISOString()}), {flag:'wx'});
       const лог = fs.openSync(path.join(шлях, 'лог.txt'), 'wx');
       try {
         результат = spawnSync(process.execPath, ['аудит/проби/рв6_стенд.js', 'http://127.0.0.1:8765',
@@ -72,6 +95,9 @@ function прогін(режим, тека, збірка, кеш, вихід, з
   return збоїв ? 1 : 0;
 }
 
-if (require.main === module)
-  process.exitCode = прогін(process.argv[2], ...process.argv.slice(3).map(п => path.resolve(п)));
-module.exports = {вхід};
+if (require.main === module){
+  const [режим, ...шляхи] = process.argv.slice(2);
+  const група = шляхи[0]?.startsWith('--') ? шляхи.shift() : null;
+  process.exitCode = прогін(режим, група, ...шляхи.map(п => path.resolve(п)));
+}
+module.exports = {вхід, вибрати};

@@ -29,6 +29,7 @@ class Люди(unittest.TestCase):
                 if л.get("повний_зріст"):
                     self.assertTrue((день.ТУТ / л["повний_зріст"]).is_file())
                 ж = день.профіль(л, п)
+                self.assertEqual(ж["імʼя"], л["ім'я"])
                 self.assertIn(л["розмір"], ж["розмір_профілю"])
                 self.assertEqual(len(ж["мірки"]), 11)
                 for к in ("робота", "побут", "люблю", "не_люблю", "не_ношу", "алергія", "метал", "білий"):
@@ -69,3 +70,35 @@ class Люди(unittest.TestCase):
         for пара, наступна in zip(а[20:], б[20:]):
             self.assertNotEqual(пара[0]["ід"], наступна[0]["ід"])
             self.assertNotEqual(день.профіль(*пара), день.профіль(*наступна))
+
+    def test_портрети_обох_статей(self):
+        import міст_вхід
+        import subprocess
+
+        subprocess.run(["node", "-e", """
+            const {відповідьЗадачі} = require('../види_речей.js');
+            const промпти = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));
+            for (const стать of ['woman', 'man']) {
+              const задача = відповідьЗадачі(JSON.parse(промпти[стать]));
+              require('node:assert').strictEqual(задача, 'PORTRAIT_COLOURS', стать);
+            }
+        """], cwd=день.ТУТ, input=json.dumps(міст_вхід.промпти_кольору()), text=True, check=True)
+
+    def test_одна_хвиля_для_пари_і_решти(self):
+        import subprocess
+
+        with TemporaryDirectory() as т, redirect_stdout(StringIO()):
+            тека = Path(т) / "хвиля"
+            день.підготувати(тека, 10)
+            subprocess.run(["node", "-e", """
+                const {вибрати, вхід} = require('./прогін.js');
+                const assert = require('node:assert/strict');
+                const тека = process.argv[1], план = require(тека + '/план.json');
+                const пара = вибрати(план, '--пара'), решта = вибрати(план, '--решта');
+                assert.deepEqual(пара.map(о => о.ід).sort(), ['жі1','чо1']);
+                assert.equal(решта.length, 22);
+                assert.deepEqual(new Set([...пара,...решта]), new Set(план));
+                assert.throws(() => вибрати(план, '--пра'));
+                assert.throws(() => вибрати(пара, '--решта'));
+                for (const о of план) assert.equal(вхід(тека, о).DEN_7813, тека + '/' + о.ід);
+            """, str(тека)], cwd=день.ТУТ, check=True)

@@ -14,7 +14,7 @@ function промптПовторуП(основа, причина){
 const ЗАДАЧІ_ЗА_СХЕМОЮ_П = [['outfits', 'OUTFITS_V1'], ['chosen', 'CHOICE_V1'], ['verdict', 'OUTFIT_REVIEW_V1'],
   ['ratings', 'ITEM_RATINGS_V1'], ['winners', 'TOURNAMENT_V1'], ['fixes', 'COMPLETION_V1'],
   ['how_to_wear', 'DESCRIPTION_V1'], ['need', 'ХІД_РОЗМОВИ'], ['invite_topics', 'ПОРАДА_ХОДУ'],
-  ['actions', 'review_items_fix'], ['skin', 'PORTRAIT_COLOURS'], ['item_type', 'CATALOG_PARSE_V3'],
+  ['actions', 'review_items_fix'], ['skin_depth', 'PORTRAIT_COLOURS'], ['skin', 'PORTRAIT_COLOURS'], ['item_type', 'CATALOG_PARSE_V3'],
   ['подія', 'ПАСПОРТ'], ['scheme', 'PALETTE_CHOICE'], ['is_outfit', 'ITEM_LIST']];
 const ЗАДАЧІ_ЗА_ДАНИМИ_П = [['her_comment', 'verdict_comment'], ['her_question', 'question']];
 const ЗАДАЧІ_ЗА_РОЛЛЮ_П = [[/^Photo 1 is a woman/, 'TRY_ON_IMAGE'], [/ Help her with /, 'APP_ANSWER'],
