@@ -66,21 +66,33 @@ def довідник(_вхід=None):
 _КК_ПЕРЕЛІК = {п: "|".join(_КК.ПЕРЕЛІКИ[п]) for п in _КК.ПЕРЕЛІКИ}
 # K-MEN-15. Колір біля обличчя й на голові буває різним. Обидва читаємо за однаковою шкалою.
 _ВОЛОССЯ_ПОРТРЕТА = {
-    ЖІНКА: "Hair: the main mass near the face.",
+    ЖІНКА: "Hair: the hair on her head.",
     ЧОЛОВІК: "Hair: scalp hair only. On a shaved or bald head all hair fields are null, "
              f"reason {_КК.НЕМА_ВОЛОССЯ}, even with a beard. Use hidden for covered hair. "
              "Read facial hair separately, including when scalp hair is visible. If it is absent, beard is none "
              "and beard_depth and beard_tone are null. If covered, use null with reason hidden. "
              "Never copy the colour of one area to the other or infer skin undertone from either.",
 }
+# Природну різницю модель називає окремим словом, а код її відкидає: сама заборона «не пиши» світліших від сонця кінців
+# не спиняла (#7802).
+ПРИРОДНА_РІЗНИЦЯ = "natural"
+# Рівне волосся лишається одним кольором: другий пишуть, лише коли його видно з першого погляду (#7802).
+_КОЛЬОРИ_ВОЛОССЯ = (
+    "Read hair as worn now, natural or dyed: vivid hair in an ordinary photo is dye, not a filter. hair_depth and hair_tone are its main colour, the one that covers most of "
+    "the visible hair. \"hair_more\" lists its other colours, the larger first: at most two, and only a colour that is "
+    "seen at a glance, covers its own clear area or repeats in many strands, and is at least one hair_depth step or "
+    "another tone away from the main one. A difference that undyed hair has by itself is natural: say so in its place. "
+    "Shine and shadow are not a colour. Most hair is one colour: then hair_more is [].")
 _ПРО_БОРОДУ = {
     "beard": "none / moustache (no beard) / short (stubble or close cut) / full (covers the chin) / "
              "long (extends over the neck); include a moustache with any beard",
     "beard_depth": "visible lightness of the beard or moustache alone, including grey, on the hair_depth scale",
-    "beard_tone": "its own visible tone on the hair_tone scale, or silver when predominantly grey or white",
+    "beard_tone": "its own visible tone, ash to copper on the hair_tone scale, or silver when predominantly grey or white",
 }
+# «dyed» лишилось у давніх профілях: тепер фарбоване читаємо таким, яким його видно.
+_ПИТАНІ_ПРИЧИНИ = tuple(п for п in _КК.ПРИЧИНИ if п != "dyed")
 # Причину «волосся нема» бачить лише запит про чоловіка: у жіночому вона нічого не пояснює.
-_ПРИЧИНИ_ПОРТРЕТА = {ЖІНКА: _КК.ПРИЧИНИ, ЧОЛОВІК: (*_КК.ПРИЧИНИ, _КК.НЕМА_ВОЛОССЯ)}
+_ПРИЧИНИ_ПОРТРЕТА = {ЖІНКА: _ПИТАНІ_ПРИЧИНИ, ЧОЛОВІК: (*_ПИТАНІ_ПРИЧИНИ, _КК.НЕМА_ВОЛОССЯ)}
 ЧИТАННЯ_ПОРТРЕТА = _ЗП.Оголошення(
     задача="колір_портрета",
     роль="You read a woman's visible colouring from her portrait photo.",
@@ -96,19 +108,22 @@ _ПРИЧИНИ_ПОРТРЕТА = {ЖІНКА: _КК.ПРИЧИНИ, ЧОЛОВ
         "skin or hair it shows.",
         "Skin: an evenly lit patch of cheek, forehead or jaw. " + _ВОЛОССЯ_ПОРТРЕТА[ЖІНКА] + " Eyes: the iris body "
         "(not pupil, rim or glint). Take colours from her, not from the background or clothes.",
+        _КОЛЬОРИ_ВОЛОССЯ,
         "Pick the closest code at a boundary between two readable steps.",
         "Every value is one code from its list, or null when it cannot be told from this frame; then put the reason "
         "for that field in \"unknown\" (field name -> reason). Reasons: light (colour cast, shadow, blown or "
         "underexposed), filter (black-and-white or strong filter), makeup (foundation, blush, bronzer or coloured "
-        "lenses hide the natural trait), dyed (visible dye hides natural depth, tone or grey and roots do not show "
-        "them), grey (mostly grey hair hides the pigment needed for tone), hidden (out of frame, covered, too small).",
+        "lenses hide the natural trait), grey (mostly grey hair hides the pigment needed for tone), hidden (out of frame, covered, too small).",
         "Do not output hex colours or any contrast value; contrast is computed elsewhere.",
     ),
     вихід="PORTRAIT_COLOURS",
     скелет={"photo": "|".join((ПОРТРЕТ_ПРИДАТНИЙ,) + ПРИЧИНИ_ПОРТРЕТА),
             "skin_depth": _КК_ПЕРЕЛІК["skin_depth"], "skin_undertone": _КК_ПЕРЕЛІК["skin_undertone"],
             "hair_depth": _КК_ПЕРЕЛІК["hair_depth"], "hair_tone": _КК_ПЕРЕЛІК["hair_tone"],
-            "hair_grey": _КК_ПЕРЕЛІК["hair_grey"], "eye_family": "|".join(_ОЗ.КОДИ_ОЧЕЙ),
+            "hair_grey": _КК_ПЕРЕЛІК["hair_grey"],
+            _КК.ІНШІ_КОЛЬОРИ: [{"depth": _КК_ПЕРЕЛІК["hair_depth"], "tone": "|".join(_КК.ТОН_ЧАСТИНИ),
+                                "place": "|".join((*_КК.МІСЦЕ_КОЛЬОРУ, ПРИРОДНА_РІЗНИЦЯ))}],
+            "eye_family": "|".join(_ОЗ.КОДИ_ОЧЕЙ),
             "eye_depth": _КК_ПЕРЕЛІК["eye_depth"], "clarity": _КК_ПЕРЕЛІК["clarity"],
             "unknown": {"<field>": "|".join(_ПРИЧИНИ_ПОРТРЕТА[ЖІНКА])}},
     поля_виходу={
@@ -128,10 +143,16 @@ _ПРИЧИНИ_ПОРТРЕТА = {ЖІНКА: _КК.ПРИЧИНИ, ЧОЛОВ
                       "(dark blonde, mousy, mid grey) / mid_deep (medium brown, chestnut, equally light copper) / "
                       "deep (dark brown like espresso) / very_deep (black or near black)",
         "hair_tone": "ash (cool, smoky, grey-brown cast) / neutral (no readable ash, golden or copper cast) / golden "
-                     "(yellow or honey cast) / copper (orange or red cast, copper to red chestnut); null with reason "
-                     "grey if the hair is entirely white",
+                     "(yellow or honey cast) / copper (orange or red cast, copper to red chestnut) / red, pink, purple, blue, "
+                     "green (vivid dye no natural hair has; cherry or wine is red); null with reason grey if the hair is "
+                     "entirely white",
         "hair_grey": "none / partial (grey and pigmented areas visible together) / full (grey or silver all over the "
                      "visible mass)",
+        _КК.ІНШІ_КОЛЬОРИ + "[].tone": "on the hair_tone scale, or silver for grey and white",
+        _КК.ІНШІ_КОЛЬОРИ + "[].place": "near_face (locks framing the face or the temples) / strands (highlights or streaks through the "
+                                       "hair) / ends (lower lengths at least two hair_depth steps away, or "
+                                       "vivid) / roots (a band at the scalp or parting) / natural (lengths one step lighter "
+                                       "or warmer than the top; greys of several shades mixed all through the hair)",
         "eye_family": "the colour family of the iris body (grey-blue with blue prevailing is blue; grey-green with "
                       "green prevailing is green; olive is muted green-brown)",
         "eye_depth": "light (watery, light blue, green, grey or amber; easy to tell from the pupil) / mid_lightness "
