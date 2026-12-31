@@ -3,6 +3,7 @@
   const node = id => document.getElementById(id);
   const M = window.MirrorMaterial;
   const mobile = window.matchMedia?.("(max-width: 999px)") || {matches:false,addEventListener(){}};
+  const low = window.matchMedia?.("(min-width: 1000px) and (max-height: 820px)") || {matches:false};
   const ik = (id, size=22) => '<svg class="мі-ік" width="'+size+'" height="'+size+'" aria-hidden="true"><use href="#мі-'+id+'"/></svg>';
   const escape = text => String(text ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const button = (action, title, symbol='', value='', cls='studio-text') => '<button type="button" class="'+cls+'" data-ux="'+action+'" data-value="'+escape(value)+'">'+(symbol?ik(symbol):'')+'<span>'+escape(title)+'</span></button>';
@@ -50,14 +51,20 @@
   function say(text){node('mirror-chat-status').textContent=text;}
   /* Де стояти біля найновішої репліки: відповідь стилістки — з її початку, а коротку, що влазить у вікно, видно разом
      із кінцем стрічки (поле вводу під нею); її репліка — кінець; розмову ще не почато — початок, де
-     стоїть вітання. Вона «тримається кінця» (`following`), поки сама не прокрутила
+     стоїть вітання. У низькому вікні комп'ютера довша відповідь стоїть так, щоб було видно «Зібрати образ», але смужки
+     кольорів над нею не ховає. Вона «тримається кінця» (`following`), поки сама не прокрутила
      стрічку вгору чи в середину довгої відповіді. */
   function latestTop(letter){
     const end=letter.scrollHeight-letter.clientHeight;
     const thread=letter.querySelector('#чат-стрічка'),last=thread.lastElementChild;
     if(!last)return 0;
     if(!last.matches('.репліка.ші'))return end;
-    return Math.min(end,letter.scrollTop+last.getBoundingClientRect().top-letter.getBoundingClientRect().top-8);
+    const box=letter.getBoundingClientRect(),place=y=>letter.scrollTop+y-box.top;
+    const start=place(last.getBoundingClientRect().top)-8,build=node('чат-зібрати');
+    if(!low.matches||build.hidden)return Math.min(end,start);
+    const strip=node('чат-барви').hidden?build:node('чат-барви');
+    const toBuild=place(build.getBoundingClientRect().bottom)+8-letter.clientHeight;
+    return Math.min(end,Math.max(start,Math.min(toBuild,place(strip.getBoundingClientRect().top)-8)));
   }
   function placeLetter(top){
     letter.scrollTop=top;
