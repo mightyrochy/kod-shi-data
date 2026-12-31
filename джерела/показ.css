@@ -630,6 +630,9 @@ button.як-слово{min-height:24px;background:none;border:0;padding:0;font:i
 /* метал має полиск, а не рівну фарбу */
 .стулка[data-метал=золото]{background:linear-gradient(104deg,#b98a1f,#d9b142 20%,#f3dc8c 33%,#d3a634 46%,#b98b22 62%,#e6c668 80%,#c0932a)}
 .стулка[data-метал=срібло]{background:linear-gradient(104deg,#9aa0a7,#c0c5ca 20%,#f0f3f5 33%,#bcc2c8 46%,#9ea5ac 62%,#dadee2 80%,#a7adb4)}
+.стулка .вікно{position:absolute;inset:0;overflow:hidden}
+/* сам знімок — овалом: колір видно довкола; масштаб рухає знімок у вікні, а не вікно */
+.стулка.знімок .вікно{inset:9% 14% 24%;border-radius:50%}
 .стулка img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .стулка img:not([src]){visibility:hidden}
 .стулка .назва{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:6px 14px;font:560 15px/1.25 var(--body-font,var(--текст));white-space:nowrap;
