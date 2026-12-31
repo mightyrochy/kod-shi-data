@@ -1470,8 +1470,7 @@ html.mirror-ready .паспорт::after{display:none}
 .барви-набір .барви-плитки{flex:0 0 37%}
 .барви-набір .барви-плитки i{height:30px}
 #чат-барви .пал-до-вибору{justify-content:center;margin-top:5px;border:1px solid currentColor;border-radius:5px}
-.studio #чат-пропозиція{margin:-10px 0 12px 41px;font:400 17px/1.45 var(--body-font)}
-.studio :is(#чат-пропозиція,#чат-зібрати,#чат-повторити)[hidden]{display:none}
+.studio :is(#чат-зібрати,#чат-повторити)[hidden]{display:none}
 .studio-thread .studio-note-edit{display:block;font-size:13px;min-height:30px;padding:4px 0 0;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 .studio-sheet textarea{width:100%;min-height:110px;resize:vertical;background:var(--surface);color:var(--ink);font:400 17px/1.45 var(--body-font);border:1.5px solid var(--ink);border-radius:4px 18px 18px;padding:10px 12px}
 
@@ -1941,11 +1940,10 @@ html[data-pair-page=mirror] #mirror-letter { display:block; flex:1; }
 html[data-pair-page=mirror] :is(#pair-handle,.pair-chat-head [data-ux=collapse],.pair-topline) { display:none; }
 html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-height:70px; }
 /* Низьке вікно комп'ютера: відповідь і «Зібрати образ» під нею видно разом. Кнопки — поруч із полем, як на телефоні;
-   рядка «Можу зібрати образ…» нема, бо те саме каже кнопка; у ще нижчому вікні дії під розмовою стоять щільніше. */
+   у ще нижчому вікні дії під розмовою стоять щільніше. */
 @media(min-width:1000px) and (max-height:820px){
   html[data-pair-page=mirror] .pair-app .pair-drawer #mirror-input #чат-ввід { grid-template-columns:minmax(0,1fr) auto; }
   html[data-pair-page=mirror] .pair-app #mirror-input #чат-поле { min-height:50px; }
-  html[data-pair-page=mirror] #mirror-conversation:not([data-full]) #чат-пропозиція { display:none; }
 }
 @media(min-width:1000px) and (max-height:710px){
   html[data-pair-page=mirror] .studio.pair-app .studio-work { max-height:197px; }
