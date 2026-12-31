@@ -580,6 +580,10 @@ def фото_речей():
                 # Р-1: на фото її речі стоять і чужі — знімок крамниці на моделі, вбрання, у якому
                 # сфотографовано її спідницю. Свідком «річ її» для коду є саме `owner` (`чи_її`), тож модель має право
                 # сказати «не знаю, чия»; без її слів «mine» не читається зовсім (`речі_з_відповіді_фото`).
+                _ЗП.Поле("outfit_description", "the person's own words about the outfit",
+                         як="When they name what they plan to wear, include those items in the outfit even if shown "
+                            "separately or beside them. The model wearing the garment may wear different accessories. "
+                            "Do not add items absent from the photos. Respect alternatives and explicit exclusions."),
                 _ЗП.Поле("her_items_in_words", "her own items as she described them in words",
                          як="an item on a photo that is one of those with status \"has\" has owner \"mine\"; any other "
                             "item on her photos — a shop photo on a model, the outfit she wore for the shot — is not "
@@ -691,7 +695,7 @@ def підписи_фото(фото):
 #     бордову спідницю ф1 записано на ф2 3 рази з 5 (картка: «штани»), бо кадри йшли поспіль без підпису.
 
 
-def промпт_речей(фото, стать=ЖІНКА):
+def промпт_речей(фото, стать=ЖІНКА, слова=None):
     """Промпт речей на фото оцінки рядком — спільна задача «речі з фото» (`фото_речей`) з полем «outfit»: фото — ід і
     розмір (самі зображення їдуть блоками, кожне під підписом `підписи_фото`)."""
     import json as _json
@@ -699,7 +703,7 @@ def промпт_речей(фото, стать=ЖІНКА):
     ф = [dict(id=str(х.get("ід")), width=х.get("ширина"), height=х.get("висота"))
          for х in (фото or []) if isinstance(х, dict) and х.get("ід")]
     коди = коди_полів(стать)
-    дані = {"photos": ф, "outfit": True, "codes": {к: коди[к] for к in ("slot", "item_type")}}
+    дані = {"photos": ф, "outfit": True, "outfit_description": слова or None, "codes": {к: коди[к] for к in ("slot", "item_type")}}
     return _json.dumps(_ЗП.зібрати(фото_речей(), дані), ensure_ascii=False)
 
 
@@ -718,7 +722,34 @@ def _чистий_запис(о):
     return з
 
 
-def речі_образу_з_відповіді(відповідь, фото):
+def названі_речі(сценарій, слова):
+    """Лише власні речі, про які є уривок цього питання."""
+    from паспорт_поля import цитата_тримає
+    return [р for р in (сценарій or {}).get("own_items") or () if isinstance(р, dict) and р.get("status") == "has"
+            and р.get("quote") and слова and цитата_тримає(р["quote"], слова)]
+
+
+def _назване_вбрання(речі, названі):
+    """Однозначний вид на окремому кадрі старший за здогад про запасну річ. Далі людина може змінити перелік."""
+    for назва in названі:
+        слот = _ВМ.ключ("slot", назва.get("slot"))
+        свої = [р for р in речі if р.get("слот") == слот]
+        точні = [р for р in свої if р.get("вид") == назва.get("item_type")]
+        if not (слот and назва.get("item_type") and len(точні) == 1):
+            continue
+        if sum(н.get("slot") == назва["slot"] for н in названі) != 1:
+            continue
+        річ = точні[0]
+        if річ.get("в_образі") or (len(свої) > 1 and sum(р["фото"] == річ["фото"] for р in речі) != 1):
+            continue
+        річ["в_образі"] = True
+        if слот in ("взуття", "низ", "сукня"):
+            for інша in свої:
+                if інша is not річ:
+                    інша["в_образі"] = False
+
+
+def речі_образу_з_відповіді(відповідь, фото, сценарій=None, слова=None):
     """Відповідь задачі `РЕЧІ` → {речі, незнайомі, без_речей, інші_вбрання, причина, нотатки}."""
     import схема_відповіді as _СВ
     from ядро.образ_з_фото import ід_фото, скласти_речі
@@ -728,7 +759,10 @@ def речі_образу_з_відповіді(відповідь, фото):
     if not isinstance(об, dict) or not isinstance(об.get("items"), list):
         return dict(речі=[], незнайомі=[], без_речей=ід_фото(фото), інші_вбрання=[],
                     причина=причина or "відповідь без списку «items»", нотатки=нотатки)
-    return скласти_речі([_чистий_запис(о) for о in об["items"]], фото, нотатки=нотатки)
+    вихід = скласти_речі([_чистий_запис(о) for о in об["items"]], фото, нотатки=нотатки)
+    if not вихід["інші_вбрання"]:
+        _назване_вбрання(вихід["речі"], названі_речі(сценарій, слова))
+    return вихід
 
 
 _ПОЛЯ_ФОТО = (("slot", "слот"), ("color", "колір"), ("fabric", "матеріал"), ("cut", "крій"),
