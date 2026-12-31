@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You read the description of an outfit and list its items as data.\", \"rules\": [\"One object per item — garment, shoes, bag, accessory, jewelry — in the order of the description, with its words and hex.\", \"One item carries one thing — of two alternatives list the first; a note in brackets is not an item.\", \"Slot \\\"accessory\\\" is for an item no other slot fits.\", \"\\\"is_outfit\\\" says whether the description is an outfit: no — when in place of items it has a refusal, a question or a note.\", \"\\\"name\\\" is a short name of the item with its colour, as a shop tag would print it, starting with a lowercase letter. It has no possessive word (\\\"your\\\", «ваші»), even when the item is hers.\"], \"limits\": [\"Rely only on the input: do not invent what it does not contain.\", \"The answer is one JSON object following \\\"answer_schema\\\", without explanations and without ```.\"], \"language\": \"Ukrainian\", \"answer\": \"ITEM_LIST\", \"answer_schema\": {\"is_outfit\": \"yes|no\", \"items\": [{\"name\": \"<what the item is>\", \"details\": \"<its cut, length and fabric>\", \"slot\": \"top|bottom|dress|set|outerwear|shoes|bag|scarf|headwear|belt|tights|socks|jewelry|earrings|collar_necklace|necklace|brooch|bracelet|ring|glasses|gloves|watch|swimwear|underwear|accessory\", \"color_hex\": \"<#rrggbb or null>\", \"worn\": \"<true, or false when the description says the outfit goes without it>\"}]}, \"input\": [\"\\\"description\\\" — the outfit description\"]}, \"description\": \"Blouse: softly straight with a low, close stand collar and long sleeves, hip length, deep plum (#4E2244), matte silk crepe\\nJacket: collarless, open front, lightly shaped, hip length, deep plum (#4E2244), fine velvet\\nTrousers: straight and fluid with a comfortable waist, full length, black (#141414), heavy crepe\\nCoat: single-breasted, clean straight cut with a flat, simple collar, below the knee, charcoal (#36363A), wool and cashmere blend\\nBoots: sleek ankle boots with a low block heel and non-slip sole, ankle length, black (#141414), smooth leather\\nScarf: thin and narrow, draped once loosely around the neck with both ends falling straight down the front, long, deep plum (#4E2244), silk chiffon\\nBrooch: elongated leaf shape, small to medium, pinned low on the jacket front, well below the chest, antique gold (#B08D57), metal with small clear crystals\\nGloves: close-fitting, wrist length, black (#141414), soft lined leather\\nBag: small structured clutch, compact, black (#141414), satin\\n\\nThe velvet and the golden brooch make the look festive for the opera while staying comfortable for an evening in your seat. The low collar and airy chiffon in one shade cover your neck softly without adding bulk. The long scarf ends and open jacket create a clean vertical line, and the low brooch leads the eye downward. The warm coat, gloves and non-slip boots see you through the frost between the car and the theatre.\"}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"is_outfit\\\":\\\"yes\\\",\\\"items\\\":[{\\\"name\\\":\\\"блузка глибокого сливового кольору\\\",\\\"details\\\":\\\"м'який прямий крій, низький прилеглий комір-стійка, довгі рукави, довжина до стегон, матовий шовковий креп\\\",\\\"slot\\\":\\\"top\\\",\\\"color_hex\\\":\\\"#4E2244\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"жакет глибокого сливового кольору\\\",\\\"details\\\":\\\"без коміра, відкритий перед, злегка приталений, довжина до стегон, тонкий оксамит\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#4E2244\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"чорні штани\\\",\\\"details\\\":\\\"прямі, струменисті, зручна талія, повна довжина, щільний креп\\\",\\\"slot\\\":\\\"bottom\\\",\\\"color_hex\\\":\\\"#141414\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"темно-сіре пальто\\\",\\\"details\\\":\\\"однобортне, чіткий прямий крій, плаский простий комір, нижче коліна, суміш вовни та кашеміру\\\",\\\"slot\\\":\\\"outerwear\\\",\\\"color_hex\\\":\\\"#36363A\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"чорні ботильйони\\\",\\\"details\\\":\\\"лаконічні, низький стійкий каблук, неслизька підошва, довжина до щиколотки, гладка шкіра\\\",\\\"slot\\\":\\\"shoes\\\",\\\"color_hex\\\":\\\"#141414\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"шарф глибокого сливового кольору\\\",\\\"details\\\":\\\"тонкий і вузький, вільно один раз обгорнутий навколо шиї, обидва кінці спадають прямо спереду, довгий, шовковий шифон\\\",\\\"slot\\\":\\\"scarf\\\",\\\"color_hex\\\":\\\"#4E2244\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"брошка кольору античного золота\\\",\\\"details\\\":\\\"видовжена форма листка, від малої до середньої, приколота низько на жакеті, значно нижче грудей, метал із дрібними прозорими кристалами\\\",\\\"slot\\\":\\\"brooch\\\",\\\"color_hex\\\":\\\"#B08D57\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"чорні рукавички\\\",\\\"details\\\":\\\"прилеглі, довжина до зап'ястя, м'яка шкіра на підкладці\\\",\\\"slot\\\":\\\"gloves\\\",\\\"color_hex\\\":\\\"#141414\\\",\\\"worn\\\":\\\"true\\\"},{\\\"name\\\":\\\"чорний клатч\\\",\\\"details\\\":\\\"невеликий, структурований, компактний, атлас\\\",\\\"slot\\\":\\\"bag\\\",\\\"color_hex\\\":\\\"#141414\\\",\\\"worn\\\":\\\"true\\\"}]}\"}],\"usage\":{\"input_tokens\":2314,\"output_tokens\":770},\"stop_reason\":\"end_turn\"}",
+  "секунд": 6.606
+ }
+}

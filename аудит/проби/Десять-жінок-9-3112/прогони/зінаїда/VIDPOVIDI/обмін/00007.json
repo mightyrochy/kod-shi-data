@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is going to the opera theatre. It is on Sunday. Her granddaughter and the granddaughter's fiancé are taking her. She is being driven there. She is 66. She wants to look festive. She feels her neck is not what it used to be and would like to cover it. It is minus one degree outside. They are going by car. It is warm there. She wants what covers her neck not to make her look bulkier. She agrees to a thin long silk or chiffon scarf worn loosely. She also wants a brooch.\", \"goal\": {\"value\": \"conceal\", \"source\": \"her_words\"}, \"goal_priorities\": \"not_said\", \"goal_zones\": {\"value\": [\"neckline\"], \"source\": \"her_words\"}, \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"long scarf\"], \"material.what\": [\"satin or silk\", \"chiffon\"], \"thickness\": [\"thin\"]}, \"name\": \"unknown\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"her_words\"}, {\"record\": {\"kind\": [\"brooch\"]}, \"name\": \"брошку\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"her_words\"}], \"day\": {\"occasion\": {\"value\": \"theatre\", \"source\": \"her_words\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"sunday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"sit\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"theatre\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"theatre\", \"stage\": 0, \"formality_range\": \"smart\", \"formality_branch\": \"social\"}], \"place\": \"theatre\", \"unknown\": [\"role\", \"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Blouse: softly straight with a low, close stand collar and long sleeves, hip length, deep plum (#4E2244), matte silk crepe\\nJacket: collarless, open front, lightly shaped, hip length, deep plum (#4E2244), fine velvet\\nTrousers: straight and fluid with a comfortable waist, full length, black (#141414), heavy crepe\\nCoat: single-breasted, clean straight cut with a flat, simple collar, below the knee, charcoal (#36363A), wool and cashmere blend\\nBoots: sleek ankle boots with a low block heel and non-slip sole, ankle length, black (#141414), smooth leather\\nScarf: thin and narrow, draped once loosely around the neck with both ends falling straight down the front, long, deep plum (#4E2244), silk chiffon\\nBrooch: elongated leaf shape, small to medium, pinned low on the jacket front, well below the chest, antique gold (#B08D57), metal with small clear crystals\\nGloves: close-fitting, wrist length, black (#141414), soft lined leather\\nBag: small structured clutch, compact, black (#141414), satin\\n\\nThe velvet and the golden brooch make the look festive for the opera while staying comfortable for an evening in your seat. The low collar and airy chiffon in one shade cover your neck softly without adding bulk. The long scarf ends and open jacket create a clean vertical line, and the low brooch leads the eye downward. The warm coat, gloves and non-slip boots see you through the frost between the car and the theatre.\"}],\"usage\":{\"input_tokens\":2414,\"output_tokens\":1136},\"stop_reason\":\"end_turn\"}",
+  "секунд": 9.983
+ }
+}
