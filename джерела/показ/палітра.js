@@ -149,9 +149,13 @@ function наслідокПалітриП(р){
   if (р.збій) return ['порожня', 'бракує'].includes(р.збій) ? null
     : {done: false, why: 'the colour sets could not be worked out; asking again may help'};
   const base = р.застосовано?.base;
-  const барва = base && р.палітра?.кольори.find(к => к.ключ === base && к.роль === 'акцент' && к.назва);
+  const кольори = р.палітра?.кольори || [];
+  const барва = base && кольори.find(к => к.ключ === base && к.роль === 'акцент' && к.назва);
+  const основа = кольори.find(к => к.роль === 'основа' && к.назва)?.назва;
   if (!барва && !р.не_обрано?.length && !р.змінено) return null;
-  return {done: р.done, ...(барва ? {colour: барва.назва, becomes: 'the one bright colour of the looks, the rest stay calm'} : {}),
+  return {done: р.done, ...(барва ? {colour: барва.назва, becomes: 'the accent, not the base',
+            ...(основа ? {base_is: основа} : {}),
+            ...(р.палітра.вибір?.схема === 'нейтрали+акцент' ? {the_rest: 'calm neutrals'} : {})} : {}),
           ...(р.змінено ? {changed_with_it: р.змінено.map(з => ({part: з.частина, now: з.назва}))} : {}),
           ...(р.не_обрано?.length ? {not_set: р.не_обрано, why: 'it is not among the colours that suit together here'} : {})};
 }
