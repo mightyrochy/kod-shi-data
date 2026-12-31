@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for his case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — his case: the occasion, where and when, the weather, the dress code, his wishes and refusals — as codes, his own words as quotes; do not take an item that goes against his refusals or his words\", \"\\\"goal_zones\\\" — the body zones he wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"his_day_in_words\": \"It is on Saturday. He is just walking around the city with his girlfriend. Coffee, a bookshop and maybe a film are on the way. He is 28. He wears size 46. His shoe size is 40. He is out from about noon until the evening. He gets around on foot and by metro. It is minus one degree outdoors. It is dry. He wants the bright colour to be mustard, which he loves.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": {\"value\": \"neutrals_plus_accent\", \"source\": \"hand\"}, \"named_items\": [{\"record\": {\"colours.family\": [\"yellow\"]}, \"name\": \"гірчичний\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"his_words\"}], \"day\": {\"occasion\": {\"value\": \"date\", \"source\": \"derived\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"saturday\", \"source\": \"his_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"his_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"none\", \"source\": \"his_words\"}, \"movement\": {\"value\": \"walk\", \"source\": \"his_words\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"walk\", \"outdoors\": true, \"part_of_day\": \"day\", \"source\": \"his_words\", \"occasion\": \"date\", \"stage\": 0, \"formality_range\": \"everyday\"}, {\"place\": \"cafe\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"his_words\", \"occasion\": \"date\", \"stage\": 1, \"formality_range\": \"everyday\"}, {\"place\": \"theatre\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"his_words\", \"occasion\": \"date\", \"stage\": 2, \"formality_range\": \"everyday\"}], \"place\": \"walk\", \"unknown\": [\"role\", \"month\", \"wind_band\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Charcoal crew-neck sweater, regular fit, hip length, charcoal grey (#3A3C3F), merino wool\\nWhite crew-neck T-shirt worn underneath, slim fit, hip length, off-white (#F1EEE7), heavyweight cotton\\nStraight-leg trousers, mid-rise, full length with a slight break, dark navy (#1F2A3C), brushed cotton twill with a warm lining\\nSingle-breasted overcoat, relaxed straight cut, just above the knee, mid grey (#6E6F72), wool blend with a quilted lining\\nChunky ribbed scarf, long enough to loop once, mustard (#C99A1E), lambswool\\nRibbed beanie, fold-up brim, mustard (#C99A1E), wool\\nLace-up boots, round toe, ankle height, size 40, dark brown (#3E2A20), water-resistant leather with a lugged rubber sole\\nWarm crew socks, mid-calf, charcoal (#3A3C3F), wool blend\\nLeather gloves, close fit, wrist length, dark brown (#3E2A20), leather with fleece lining\\n\\nThe mustard scarf and beanie give your favourite colour a clear, cheerful place near your face, while calm greys and navy let it stand out. The coat, scarf, hat and gloves keep you warm while walking at minus one, and you can take them off in the café or cinema and still look put together in the sweater. The lugged boots are comfortable for a long day on foot and on the metro. It is relaxed but considered, which suits a Saturday date in the city.\"}],\"usage\":{\"input_tokens\":2408,\"output_tokens\":523},\"stop_reason\":\"end_turn\"}",
+  "секунд": 4.802
+ }
+}
