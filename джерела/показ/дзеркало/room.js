@@ -49,12 +49,14 @@
   sheet.addEventListener('click',ev=>{if(ev.target===sheet){const r=sheet.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)close();}});
   function say(text){node('mirror-chat-status').textContent=text;}
   /* Де стояти біля найновішої репліки: відповідь стилістки — з її початку, а коротку, що влазить у вікно, видно разом
-     із кінцем стрічки (поле вводу під нею); її репліка — кінець. Вона «тримається кінця» (`following`), поки сама не прокрутила
+     із кінцем стрічки (поле вводу під нею); її репліка — кінець; розмову ще не почато — початок, де
+     стоїть вітання. Вона «тримається кінця» (`following`), поки сама не прокрутила
      стрічку вгору чи в середину довгої відповіді. */
   function latestTop(letter){
     const end=letter.scrollHeight-letter.clientHeight;
-    const last=letter.querySelector('#чат-стрічка>.репліка:last-child');
-    if(!last?.classList.contains('ші'))return end;
+    const thread=letter.querySelector('#чат-стрічка'),last=thread.lastElementChild;
+    if(!last)return 0;
+    if(!last.matches('.репліка.ші'))return end;
     return Math.min(end,letter.scrollTop+last.getBoundingClientRect().top-letter.getBoundingClientRect().top-8);
   }
   function placeLetter(top){

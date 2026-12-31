@@ -1520,6 +1520,8 @@ html.mirror-ready .паспорт::after{display:none}
 .rack-first-print{width:min(100%,280px);height:clamp(165px,28dvh,240px);display:block}
 .rack-first-look>span:last-child{display:flex;align-items:center;gap:8px;border-bottom:1px solid currentColor;min-height:39px}
 .rack-saved{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,156px),1fr));gap:0 14px}
+/* На широкому екрані один збережений комплект — картка у свій стовпець, а не смуга на всю сторінку. */
+@media(min-width:1000px){.rack-saved{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
 .studio .rack-saved-card{display:grid;grid-template-rows:1fr auto;justify-items:center;gap:13px;padding:14px 4px;text-align:center;min-height:150px;border-block:1px solid var(--hair);background:none}
 .rack-saved-card>span{display:block}.rack-saved-card small{margin-top:4px}
 .rack-print{justify-content:space-between;background:transparent;padding:16px 4px;border-block:1.5px solid var(--ink)}
