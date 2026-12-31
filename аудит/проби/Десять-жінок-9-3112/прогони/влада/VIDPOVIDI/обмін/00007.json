@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\", \"\\\"person\\\" — facts about her from her photo and measurements, without conclusions: colors in hex (one per measurement), sizes in cm\", \"\\\"main_color\\\" — her colour choice from the form or conversation. With role accent it is the single accent among neutrals. Otherwise it is the base colour; respect the chosen colour in its stated role\"]}, \"case\": {\"her_day_in_words\": \"It is a company party. It is on Friday. The party is in a loft. She is 34. She is tall. She does not want heels. She does not want a dress. It is minus four degrees outside. She is going there and back by taxi. It is warm inside. She wants raspberry as the bright colour.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": \"not_said\", \"refusals\": {\"value\": {\"речі\": [{\"place\": [\"shoes\"], \"shoe.heel\": [\"wedge\", \"block\", \"tapered\", \"stiletto\"]}, {\"kind\": [\"dress\", \"sundress\", \"shirt dress\", \"blazer dress\", \"sweater dress\", \"sheath dress\", \"slip dress\"]}]}, \"source\": \"her_words\"}, \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": {\"value\": \"muted_complementary\", \"source\": \"hand\"}, \"named_items\": [{\"record\": {\"colours.family\": [\"pink\", \"red\"], \"colours.purity\": [\"vivid\"]}, \"name\": \"малиновий\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"her_words\"}], \"day\": {\"occasion\": {\"value\": \"celebration\", \"source\": \"her_words\"}, \"role\": \"unknown\", \"month\": \"unknown\", \"weekday\": {\"value\": \"friday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": \"unknown\", \"movement\": {\"value\": \"sit\", \"source\": \"derived\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": \"unknown\", \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": \"unknown\", \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"-8 to below 2 C\", \"stages\": [{\"place\": \"unknown\", \"outdoors\": false, \"part_of_day\": \"unknown\", \"source\": \"her_words\", \"occasion\": \"celebration\", \"stage\": 0, \"formality_range\": \"neat\", \"formality_branch\": \"social\"}], \"unknown\": [\"role\", \"month\", \"wind_band\", \"precipitation\", \"walk_min\", \"surface\", \"duration_hours\", \"light\", \"salt\", \"dress_code\"]}}, \"person\": {\"skin_hex\": \"#9d7e5c\", \"hair_hex\": \"#221f1c\", \"eyes_hex\": \"#472911\", \"height_cm\": 178, \"girths_cm\": {\"shoulders\": 96, \"bust\": 92, \"waist\": 74, \"hips\": 98}}, \"main_color\": {\"colour\": \"raspberry #ba3e70\", \"chosen_by\": \"conversation\"}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Blouse: relaxed straight cut with a soft V-neck and long sleeves, hip length, worn half-tucked, raspberry #ba3e70, silk satin\\nTrousers: high-rise, wide straight leg with a front pleat, full length to the top of the foot, muted dark olive #4f5541, wool blend\\nCoat: single-breasted straight coat with a notched collar, mid-calf length, charcoal #36363a, thick wool with a warm lining\\nShoes: sleek ankle boots with an almond toe and completely flat sole, ankle height, black #1c1b1a, smooth leather with a grippy rubber outsole\\nSocks: fine ribbed, mid-calf length, black #1c1b1a, merino wool\\nBelt: slim with a small rounded buckle, narrow width, black #1c1b1a, smooth leather\\nEarrings: sculptural drops, short length, warm gold #b89556, gold-plated brass\\nBag: compact soft clutch, small size, black #1c1b1a, suede\\nScarf: long plain scarf, worn loosely draped, warm taupe #8a7a6a, wool and cashmere blend\\n\\nRaspberry silk is the one bright note, placed near your face, where it stands out beautifully against your dark hair and warm skin. Muted olive gives it a soft complementary contrast, so the colour looks festive and still refined. The fluid blouse and long, wide trousers feel dressed up for a loft party and stay comfortable when you sit, with no heels or dress needed. The long coat and flat boots cover the frosty trips by taxi, and once the coat and scarf come off you are dressed just right for the warm room.\"}],\"usage\":{\"input_tokens\":2610,\"output_tokens\":994},\"stop_reason\":\"end_turn\"}",
+  "секунд": 8.207
+ }
+}

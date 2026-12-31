@@ -1,0 +1,64 @@
+{
+ "формат": 1,
+ "прилад": "рв6_стенд",
+ "run_id": "run-mybioe8l-f409aabb",
+ "почато": "2026-12-31T12:05:08.757Z",
+ "код": {
+  "дерево": "2b48dda7dddd8ac98417de1b094f7fb2c3574461",
+  "збірка": "2b48dda7dddd8ac98417de1b094f7fb2c3574461",
+  "відбиток": "2d0fac18f2cc",
+  "каталог": null
+ },
+ "режим": {
+  "FOTO": "1",
+  "CHAT_TEXT": "мені 23, у пʼятницю премʼєра вистави, грає в ній мій друг, потім фуршет. хочу нитку перлів на шию і чорний лак на нігтях, я так ходжу. ношу 46, взуття 42",
+  "ZHINKA": "/home/user/kod-shi-data/аудит/проби/Десять-чоловіків-9-3112/чоловіки/тимофій.json",
+  "ROZMOVA": "/home/user/kod-shi-data/аудит/проби/Десять-чоловіків-9-3112/чоловіки/тимофій.дія.json",
+  "ROZMOVA_HODY": "[\"з сьомої до одинадцятої, туди автобусом, мінус один, сухо\"]",
+  "ZNIMKY": "/home/user/kod-shi-data/аудит/проби/Десять-чоловіків-9-3112/прогони/тимофій/знімки",
+  "ZHYVA": "sonnet",
+  "ZHYVA_BIN": "/home/user/kod-shi-data/аудит/проби/Десять-чоловіків-9-3112/claude_обгортка.py",
+  "OTSINKA": "0",
+  "VIDPOVIDI": "/home/user/kod-shi-data/аудит/проби/Десять-чоловіків-9-3112/прогони/тимофій/VIDPOVIDI",
+  "ZHYVA_EFFORT": "low",
+  "CHROMIUM": "/opt/pw-browsers/chromium",
+  "ZVIT_OUT": "/home/user/kod-shi-data/аудит/проби/Десять-чоловіків-9-3112/прогони/тимофій/вердикти.txt",
+  "сід": 2093
+ },
+ "модель": {
+  "стилістка": "claude:sonnet",
+  "мова": null,
+  "версії": [
+   "sonnet"
+  ]
+ },
+ "входи": {
+  "сторінка": {
+   "шлях": "/tmp/sait/index.html",
+   "sha256": "a9a0b0a6c4458461980580ae1454e31b5f79c42e7d2c8440fd7197b2ac4a225f"
+  },
+  "жінка": {
+   "шлях": "/home/user/kod-shi-data/аудит/проби/Десять-чоловіків-9-3112/чоловіки/тимофій.json",
+   "sha256": "a5aa84329317a3a3c504ae15eef4d4db2abff1b526fec521dfa2682bebc1d318"
+  },
+  "розмова": {
+   "sha256": "d90e35fe950b730796fa49e5ea868f8832a8bb0b66de2f1c9e5ecbf3f398314e",
+   "символів": 85
+  }
+ },
+ "очікувано": {
+  "мережа_фото": "так"
+ },
+ "факт": {
+  "мережа_фото": "так"
+ },
+ "подія": null,
+ "кінець": null,
+ "обрив": "кидок: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#чат-слати')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" id=\"чат-слати\" title=\"Надіслати\" class=\"слати поро",
+ "вердикт": {
+  "доведено": false,
+  "чому": [
+   "нема події завершення (кидок: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#чат-слати')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" id=\"чат-слати\" title=\"Надіслати\" class=\"слати поро)"
+  ]
+ }
+}

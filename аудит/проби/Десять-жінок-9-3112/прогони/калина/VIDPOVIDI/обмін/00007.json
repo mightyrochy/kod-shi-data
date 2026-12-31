@@ -1,0 +1,28 @@
+{
+ "версія": 1,
+ "запит": {
+  "model": "sonnet",
+  "max_tokens": 4000,
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"task\": {\"role\": \"You are a personal stylist. Put together one outfit for her case.\", \"rules\": [\"Items one per line, garments first, then shoes and accessories: what it is, cut, length, color with its hex code, fabric.\", \"An outer layer only when the weather needs it; in the warm or hot band there is none.\", \"Last, why this outfit works, in 3–4 sentences.\"], \"limits\": [\"Do not name lightness numbers, body measurements or height in numbers, or body-type labels, and do not say you had limits.\", \"The answer is plain text laid out as the rules say, not JSON.\"], \"language\": \"English\", \"answer\": \"OUTFIT_TEXT\", \"input\": [\"\\\"case\\\" — her case: the occasion, where and when, the weather, the dress code, her wishes and refusals — as codes, her own words as quotes; do not take an item that goes against her refusals or her words\", \"\\\"goal_zones\\\" — the body zones she wants to draw the eye away from, with any goal; keep these zones quiet; the rest of the look follows goal\"]}, \"case\": {\"her_day_in_words\": \"She is 41. On Saturday. She will be selling honey and candles at a fair. She will be standing. She will be outdoors the whole day. She needs to be warm. She wants people to come up to her. She needs gloves in which she can count money. It will be minus nineteen degrees. It will be snowing. She will be standing for about six hours.\", \"goal\": \"not_said\", \"goal_priorities\": \"not_said\", \"goal_zones\": \"not_said\", \"intent\": [], \"wishes\": {\"value\": [{\"warms\": [\"well\", \"strongly\"]}], \"source\": \"her_words\"}, \"refusals\": \"not_said\", \"jewelry\": \"not_said\", \"makeup\": \"not_said\", \"palette_scheme\": \"not_said\", \"named_items\": [{\"record\": {\"kind\": [\"gloves\", \"fingerless gloves\"]}, \"name\": \"рукавички\", \"shop\": \"unknown\", \"owned\": false, \"source\": \"her_words\"}], \"day\": {\"occasion\": {\"value\": \"work\", \"source\": \"derived\"}, \"role\": {\"value\": \"worker\", \"source\": \"derived\"}, \"month\": \"unknown\", \"weekday\": {\"value\": \"saturday\", \"source\": \"her_words\"}, \"weather_band\": {\"value\": \"deep_frost\", \"source\": \"her_words\"}, \"wind_band\": \"unknown\", \"precipitation\": {\"value\": \"snow\", \"source\": \"her_words\"}, \"movement\": {\"value\": \"stand\", \"source\": \"her_words\"}, \"walk_min\": \"unknown\", \"surface\": \"unknown\", \"duration_hours\": {\"value\": 6, \"source\": \"her_words\"}, \"season\": {\"value\": \"winter\", \"source\": \"date\"}, \"light\": {\"value\": \"daylight\", \"source\": \"computed\", \"from\": [\"stages.part_of_day\"]}, \"salt\": \"unknown\", \"dress_code\": \"unknown\", \"weather_band_range\": \"below -8 C\", \"stages\": [{\"place\": \"unknown\", \"outdoors\": true, \"part_of_day\": \"day\", \"source\": \"her_words\", \"occasion\": \"work\", \"stage\": 0, \"formality_range\": \"everyday\"}], \"unknown\": [\"month\", \"wind_band\", \"walk_min\", \"surface\", \"salt\", \"dress_code\"]}}}"
+     }
+    ]
+   }
+  ],
+  "temperature": 1
+ },
+ "відповідь": {
+  "status": 200,
+  "contentType": "application/json",
+  "headers": {
+   "x-model": "claude:sonnet"
+  },
+  "body": "{\"content\":[{\"type\":\"text\",\"text\":\"Thermal top: slim fit with a high neck and long sleeves, hip length, warm ivory (#EFE6D2), heavyweight merino wool\\n\\nThermal leggings: close fit with a high waist, ankle length, charcoal (#36363A), heavyweight merino wool\\n\\nSweater: relaxed turtleneck, long enough to cover the hips, honey gold (#C98A1B), thick lambswool\\n\\nTrousers: straight insulated pull-on trousers with room for the leggings, full length to cover the boot tops, deep chocolate (#4A2F23), windproof shell with fleece lining\\n\\nCoat: hooded puffer parka with a two-way zip, storm cuffs and deep lined pockets, below-the-knee length, cranberry red (#9B1B30), water-resistant shell with down filling\\n\\nSocks: cushioned boot socks, mid-calf length, oatmeal (#CBBBA0), thick wool blend, loose enough to let you wiggle your toes\\n\\nBoots: insulated winter boots with a roomy rounded toe, thick lugged sole and removable felt liner, mid-calf height, dark brown (#3B261C), waterproof leather and rubber\\n\\nHat: ribbed beanie with a deep fold that covers the ears, snug fit, cream (#F3E9D2), wool with fleece lining\\n\\nScarf: wide wrap scarf, long enough to loop twice and pull up over the chin, cream with honey-gold check (#F3E9D2, #C98A1B), brushed wool\\n\\nGloves: fingerless gloves with a fold-back mitten flap, long cuffs that tuck under the coat sleeves, chocolate (#4A2F23), thick wool with fleece lining\\n\\nMoney apron: short waist apron with zipped pockets, tied over the coat, mustard brown (#8A5A19), waxed cotton canvas\\n\\nHand and toe warmers: slim air-activated heat packs for the coat pockets, glove backs and boots, white (#FFFFFF), nonwoven fabric, with spares\\n\\nThe cranberry coat stands out warmly against the snow, while the honey and cream tones echo what you're selling and give your face a friendly frame that invites people over. Wool layers under down, with thick soles between you and the frozen ground, are built for hours of standing still at minus nineteen. The mitten flaps fold back when you count money and close again right after, so keep your fingers bare only briefly and warm them on the heat packs between customers.\"}],\"usage\":{\"input_tokens\":2307,\"output_tokens\":1193},\"stop_reason\":\"end_turn\"}",
+  "секунд": 9.506
+ }
+}

@@ -464,6 +464,76 @@ class ПалітраЇї(unittest.TestCase):
         self.assertEqual(гілки, {кс.СХЕМА_АКЦЕНТ, "тональна"})
 
 
+class НазванийКолір(unittest.TestCase):
+    """#7785: колір, який людина назвала про весь образ, несе хоч один набір, а названа барва набору міняє лише себе."""
+
+    ЛЮДИ = tuple({**профіль(поля), **стать} for поля in (СВІТЛА, ТЕМНА) for стать in ({}, {"sex": "man"}))
+    ГРАФІТ = {"схема": "нейтрали+акцент", "база": "dark_gray", "гама": "насичені", "сім_я_акценту": "green",
+              "темне": "dark_blue", "акцент": "deep_green"}
+    ПРОТИЛЕЖНІ = {"схема": "приглушена_комплементарна", "база": "dark_grayish_yellow", "гама": "насичені",
+                  "темне": "dark_grayish_olive_green", "світле": "pale_yellow", "акцент": "deep_purplish_blue"}
+
+    @staticmethod
+    def день(**запис):
+        from ядро.ситуація import НазванаРіч
+
+        запис = {к.replace("__", "."): (в,) for к, в in запис.items()}
+        return Ситуація(1, {"названі_речі": (НазванаРіч("щось синє", запис, джерело="її_слова"),)})
+
+    def test_названий_колір_є_в_першому_наборі(self):
+        for п in self.ЛЮДИ:
+            for родина in ("blue", "red", "green", "turquoise", "yellow", "purple", "brown", "black", "white", "beige"):
+                with self.subTest(п=п["колір"]["колорит"]["поля"]["hair_depth"], стать=п.get("sex"), родина=родина):
+                    день = self.день(colours__family=родина)
+                    блоки = гп._названі(день)
+                    перша, *решта = гп.для_неї(п, день)["готові"]
+                    ролі = {к["роль"] for к in перша["кольори"] if к["ключ"] in блоки}
+                    self.assertTrue(ролі)
+                    if родина in ("blue", "red", "green", "turquoise", "yellow", "purple"):
+                        self.assertTrue(ролі & {"основа", "акцент"}, "темне тло кольором образу не робить")
+                    self.assertTrue(решта)
+
+    def test_колір_самої_речі_палітри_не_міняє(self):
+        for п in self.ЛЮДИ:
+            без, з_річчю = (гп.для_неї(п, д)["готові"] for д in (Ситуація(1), self.день(kind="dress", colours__family="red")))
+            self.assertEqual(без, з_річчю)
+
+    def test_відмова_від_того_самого_кольору_старша(self):
+        день = self.день(colours__family="blue")
+        червоні = гп._названі(self.день(colours__family="red"))
+        with patch.object(гп, "відмовлені", lambda *_: гп._названі(день)):
+            готові = гп.для_неї(self.ЛЮДИ[0], день)["готові"]
+        self.assertTrue(готові)
+        self.assertTrue(червоні)
+        self.assertFalse({к["ключ"] for п in готові for к in п["кольори"]} & гп._названі(день))
+
+    def test_названий_яскравий_міняє_лише_яскравий(self):
+        """Омелян: графітовий, нейві, смарагд — «а яскравим хай буде гірчичний»."""
+        for п in self.ЛЮДИ:
+            вибір = гп.з_барвою(п, Ситуація(1), self.ГРАФІТ, "акцент", "dark_orange_yellow")["вибір"]
+            self.assertEqual(("dark_gray", "dark_blue", "dark_orange_yellow", "нейтрали+акцент"),
+                             tuple(вибір[к] for к in ("база", "темне", "акцент", "схема")))
+
+    def test_яскравий_якого_схема_не_тримає_стає_на_нейтралі_набору(self):
+        """Влада: протилежні кольори — «а яскравим хочу малиновий»."""
+        for п in self.ЛЮДИ:
+            вибір = гп.з_барвою(п, Ситуація(1), self.ПРОТИЛЕЖНІ, "акцент", "strong_purplish_red")["вибір"]
+            self.assertEqual("strong_purplish_red", вибір["акцент"])
+            self.assertEqual("нейтрали+акцент", вибір["схема"])
+            self.assertEqual(("dark_grayish_olive_green", "pale_yellow"), (вибір["база"], вибір["світле"]))
+            self.assertNotIn("deep_purplish_blue", вибір.values())
+
+    def test_набору_ще_нема_чи_він_без_основи(self):
+        for вибір in (None, {}, {"схема": "тональна"}):
+            набір = гп.з_барвою(self.ЛЮДИ[0], Ситуація(1), вибір, "акцент", "strong_purplish_red")
+            self.assertEqual("strong_purplish_red", набір["вибір"]["акцент"])
+            self.assertEqual("так", кс.нейтраль_коду(набір["вибір"]["база"]).роль)
+
+    def test_відмовленої_барви_не_ставить(self):
+        with patch.object(гп, "відмовлені", lambda *_: frozenset({"strong_purplish_red"})):
+            self.assertIsNone(гп.з_барвою(self.ЛЮДИ[0], Ситуація(1), self.ГРАФІТ, "акцент", "strong_purplish_red"))
+
+
 def _портрет(п):
     from ядро.її_барви import прочитати
 

@@ -59,6 +59,8 @@ def _запит_видалення(що, перелік, дія):
 
 
 _ЧАСТИНИ_ПАЛІТРИ = ("scheme", "gamut", "base", "accent")
+# Колір стоїть у `palette_options` раз (частина `hue`) і годиться і для основи, і для яскравого.
+_ЗАПИСИ_ЧАСТИНИ = {"base": ("base", "hue"), "accent": ("accent", "hue")}
 
 
 ІНСТРУМЕНТИ = {
@@ -288,7 +290,7 @@ _ЧАСТИНИ_ПАЛІТРИ = ("scheme", "gamut", "base", "accent")
         "вхід": {"type": "object", "additionalProperties": False, "properties": {
             к: {"type": "string", "minLength": 1} for к in _ЧАСТИНИ_ПАЛІТРИ}},
         "переліки": dict.fromkeys(_ЧАСТИНИ_ПАЛІТРИ, "palette_options"),
-        "частини": {к: к for к in _ЧАСТИНИ_ПАЛІТРИ},
+        "частини": {к: _ЗАПИСИ_ЧАСТИНИ.get(к, (к,)) for к in _ЧАСТИНИ_ПАЛІТРИ},
         "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи палітру пораховано й обрано все назване"},
             "палітра": {"type": "object", "description": "знімок кольорів та схеми на час репліки"},
@@ -430,7 +432,8 @@ _ЧАСТИНИ_ПАЛІТРИ = ("scheme", "gamut", "base", "accent")
                                    "wear — the signs of wear she named)"},
             "palette_options": {"вхід": "палітра", "поля": {"id": "ід", "part": "частина", "name": "мітка",
                                                              "advised": "радимо", "chosen": "обрано"},
-                                "опис": "schemes, gamuts, available bases and accents"}}
+                                "опис": "schemes, gamuts and colours; any colour can be the base or the accent. advised — one of her "
+                                        "own colours, chosen — set now"}}
 
 
 def _без_посилань(схема):
@@ -631,7 +634,7 @@ def звірити_переліки(результат, d):
         # спільний перелік кількох аргументів (`palette_options`) ділить записи частиною: ід гами — не ід основи
         частина = ІНСТРУМЕНТИ[виклик["name"]].get("частини", {}).get(арг)
         є = [з[ПЕРЕЛІКИ[один]["поля"]["id"]] for один in _імена(ім) for з in _перелік(d, один)
-             if частина is None or з.get(ПЕРЕЛІКИ[один]["поля"]["part"]) == частина]
+             if частина is None or з.get(ПЕРЕЛІКИ[один]["поля"]["part"]) in частина]
         for один in ід if isinstance(ід, list) else () if ід is None else (ід,):
             if один not in є:
                 вади.append("tool.args.%s: %s is not an id of %s; ids: %s"
@@ -652,7 +655,7 @@ def для_ядра(d, стать=_ЖІНКА):
         for арг, перелік in (о.get("переліки") or {}).items():
             частина = (о.get("частини") or {}).get(арг)
             ід.setdefault(ім, {})[арг] = [з[ПЕРЕЛІКИ[один]["поля"]["id"]] for один in _імена(перелік) for з in _перелік(d, один)
-                                          if частина is None or з.get(ПЕРЕЛІКИ[один]["поля"].get("part")) == частина]
+                                          if частина is None or з.get(ПЕРЕЛІКИ[один]["поля"].get("part")) in частина]
     палітра = _перелік(d, "palette_options")
     підготовлено = isinstance(d, dict) and d.get("палітра_підготовлена") is True
     # Кольорів у профілі нема — ряду основ готувати нема з чого
@@ -686,6 +689,8 @@ def для_ядра(d, стать=_ЖІНКА):
             # список «Мої речі»; None — не прочитано
             "гардероб": d.get("гардероб") if isinstance(d, dict) else None,
             **({"без_кольорів": True} if без_кольорів else {}),
+            # без цього збір не почнеться: стилістка каже про це сама, а не обіцяє образи (#7796)
+            **({"бракує_для_збору": d["бракує_для_збору"]} if isinstance(d, dict) and d.get("бракує_для_збору") else {}),
             # репліку написано в полі пошуку крамниць («Знайти річ»), а не в чаті
             **({"поле_пошуку": True} if isinstance(d, dict) and d.get("поле_пошуку") is True else {}),
             # перший із двох ходів цієї репліки вже прочитав, що записати про неї
