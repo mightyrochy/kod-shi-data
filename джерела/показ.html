@@ -222,7 +222,7 @@
     <h2 id="пр-уподобання-назва" tabindex="-1">Твої уподобання</h2>
     <div id="пр-уподобання-огляд">
       <p class="підказка" id="пр-уподобання-порожньо">Що ти любиш, а що не носиш? Збережені записи діють і в нових розмовах.</p>
-      <ul id="пр-уподобання-список" hidden></ul>
+      <ul id="пр-уподобання-список" class="записи-уподобань" hidden></ul>
       <div class="ряд">
         <button type="button" class="мал studio-primary" id="пр-розкажи">Розкажи про себе</button>
         <button type="button" class="текст" id="пр-уподобання-правити" hidden>Змінити записи</button>
@@ -637,6 +637,19 @@
 </div><div id="mirror-chat-status" role="status"></div>
   <div id="pair-review-chat" hidden><button type="button" data-ux="ask-review">Моє питання про вбрання</button></div>
  </aside>
+ <!-- ЗНАЙОМСТВО (режим «старт»): перша розмова на весь екран, вигляд і поле — розмови (`екран/знайомство.js`). -->
+ <section id="знайомство" class="pair-drawer" data-full aria-label="Знайомство з Люстерком" hidden>
+  <div class="pair-chat-head"><strong>Знайомство</strong><button type="button" id="знай-пропустити">Пропустити</button></div>
+  <div id="знай-лист" class="studio-talk-scroll"><div id="знай-стрічка" class="studio-thread" role="log" aria-live="polite"></div></div>
+  <div id="знай-низ">
+   <div class="чат-ввід" id="знай-ввід">
+    <textarea id="знай-поле" rows="1" aria-label="Відповісти Люстерку" enterkeyhint="send"></textarea>
+    <div class="чат-низ"><button type="button" id="знай-мікрофон" class="мікрофон" aria-pressed="false" aria-label="Сказати голосом"><svg class="і"><use href="#і-мікрофон"/></svg></button><button type="button" id="знай-слати" class="порожньо" aria-label="Надіслати"><svg class="мі-ік" width="22" height="22" aria-hidden="true"><use href="#мі-далі"/></svg></button></div>
+   </div>
+   <div id="знай-голос" class="статус"></div>
+   <div id="знай-нота" class="статус" role="status"></div>
+  </div>
+ </section>
 </div>
 <dialog id="mirror-sheet" class="studio-sheet" aria-labelledby="mirror-sheet-title">
  <div class="studio-sheet-head"><h2 id="mirror-sheet-title"></h2><button type="button" data-ux="close-sheet" aria-label="Закрити">×</button></div>
@@ -729,6 +742,7 @@
 <script src="показ/інструменти.js"></script>
 <script src="показ/профілі.js"></script>
 <script src="показ/стать.js"></script>
+<script src="показ/знайомство.js"></script>
 <script src="показ/кольори.js"></script>
 <script src="показ/випадок.js"></script>
 <script src="показ/паспорт.js"></script>
@@ -757,6 +771,7 @@
 <script src="показ/екран/сценарій.js"></script>
 <script src="показ/екран/голос.js"></script>
 <script src="показ/екран/розмова.js"></script>
+<script src="показ/екран/знайомство.js"></script>
 <script src="показ/екран/збережені.js"></script>
 <script src="показ/екран/інструмент.js"></script>
 <script src="показ/екран/збирання.js"></script>

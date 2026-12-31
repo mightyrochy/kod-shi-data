@@ -421,9 +421,9 @@ html.аркуш-відкрито{overflow:hidden}
 .профіль-уподобання .підказка{margin:8px 0 0}
 .профіль-уподобання .підказка:empty{margin:0}
 .профіль-уподобання .поле{margin:8px 0 4px}
-#пр-уподобання-список{margin:4px 0 0;padding:0;list-style:none;overflow-wrap:anywhere}
-#пр-уподобання-список li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:4px 0}
-#пр-уподобання-список li+li{border-top:1px solid var(--межа)}
+.записи-уподобань{margin:4px 0 0;padding:0;list-style:none;overflow-wrap:anywhere}
+.записи-уподобань li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:4px 0}
+.записи-уподобань li+li{border-top:1px solid var(--межа)}
 .дія-запису{min-height:44px;padding:4px 0;border:0;background:none;color:var(--олівець);font:400 14px/1.3 var(--текст);
   text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .дія-запису.ні{color:var(--чорнило);font-weight:600}
@@ -1297,25 +1297,25 @@ html.mirror-ready :is(button,input,select,textarea,h1,h2,h3){font-family:var(--b
 .studio-thread .репліка.ші{justify-self:start;padding:1px 0 0 41px;min-height:30px;margin:0}
 .studio-thread .репліка.ші::before{display:block;content:"";position:absolute;top:0;left:0;width:30px;height:30px;background:var(--speaker-mark) center/contain no-repeat}
 .studio-thread .репліка .і{width:16px;height:16px}
-#mirror-input #чат-ввід{display:grid;grid-template-columns:1fr;position:relative;margin:0 32px 0 0;padding:10px 12px 7px;box-shadow:none;clip-path:none;border:1.5px solid var(--ink);border-radius:4px 18px 18px 18px;background:transparent;color:var(--ink)}
-[data-hand=klyny] :is(#mirror-input #чат-ввід,.studio-thread .репліка.вона){border-radius:2px 12px 12px 12px}
-#mirror-input #чат-ввід:focus-within{box-shadow:0 0 0 .7px var(--ink)}
-#mirror-input #чат-поле{display:block;background:none;width:100%;min-height:55px;max-height:230px;padding:1px 1px 6px;border:none;border-radius:0;box-shadow:none;color:var(--ink);font:400 17px/1.45 var(--body-font);resize:none}
-#mirror-input #чат-поле:focus{outline:0}#mirror-input #чат-поле::placeholder{color:var(--muted);opacity:1}
-#mirror-input #чат-ввід::before,#mirror-input #чат-ввід::after{display:none}
-#mirror-input #чат-вкладення:empty{display:none}
-#mirror-input #чат-ввід .чат-низ{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0}
-#mirror-input .чат-низ .тихо-слово{display:none}
-#mirror-input #чат-мікрофон{display:none!important}
-#mirror-input .чат-низ :is(#чат-фото,#чат-слати){position:relative;display:grid;place-items:center;cursor:pointer;height:40px;min-height:40px;width:40px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);box-shadow:none;clip-path:none}
-#mirror-input .чат-низ #чат-фото{margin-left:-6px}
-#mirror-input .чат-низ #чат-слати{border:1px solid var(--ink);color:var(--ink);margin-left:auto}
-#mirror-input #чат-слати:not(:disabled):not(.порожньо){background:var(--ink);color:var(--bg)}
-#mirror-input .чат-низ svg{width:19px;height:19px}
-#mirror-input #чат-фото input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;display:block}
-#mirror-input #чат-фото:focus-within{outline:2px solid var(--ink)}
-#mirror-input :is(#чат-голос,#чат-стан):empty,#mirror-chat-status:empty{display:none}
-#mirror-input :is(#чат-голос,#чат-стан),#mirror-chat-status{font-size:.84rem;line-height:1.4;color:var(--muted);margin-block:6px}
+:is(#mirror-input,#знай-низ) :is(#чат-ввід,#знай-ввід){display:grid;grid-template-columns:1fr;position:relative;margin:0 32px 0 0;padding:10px 12px 7px;box-shadow:none;clip-path:none;border:1.5px solid var(--ink);border-radius:4px 18px 18px 18px;background:transparent;color:var(--ink)}
+[data-hand=klyny] :is(:is(#mirror-input,#знай-низ) :is(#чат-ввід,#знай-ввід),.studio-thread .репліка.вона){border-radius:2px 12px 12px 12px}
+:is(#mirror-input,#знай-низ) :is(#чат-ввід,#знай-ввід):focus-within{box-shadow:0 0 0 .7px var(--ink)}
+:is(#mirror-input,#знай-низ) :is(#чат-поле,#знай-поле){display:block;background:none;width:100%;min-height:55px;max-height:230px;padding:1px 1px 6px;border:none;border-radius:0;box-shadow:none;color:var(--ink);font:400 17px/1.45 var(--body-font);resize:none}
+:is(#mirror-input,#знай-низ) :is(#чат-поле,#знай-поле):focus{outline:0}:is(#mirror-input,#знай-низ) :is(#чат-поле,#знай-поле)::placeholder{color:var(--muted);opacity:1}
+:is(#mirror-input,#знай-низ) :is(#чат-ввід,#знай-ввід)::before,:is(#mirror-input,#знай-низ) :is(#чат-ввід,#знай-ввід)::after{display:none}
+:is(#mirror-input,#знай-низ) #чат-вкладення:empty{display:none}
+:is(#mirror-input,#знай-низ) :is(#чат-ввід,#знай-ввід) .чат-низ{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0}
+:is(#mirror-input,#знай-низ) .чат-низ .тихо-слово{display:none}
+:is(#mirror-input,#знай-низ) :is(#чат-мікрофон,#знай-мікрофон){display:none!important}
+:is(#mirror-input,#знай-низ) .чат-низ :is(#чат-фото,:is(#чат-слати,#знай-слати)){position:relative;display:grid;place-items:center;cursor:pointer;height:40px;min-height:40px;width:40px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);box-shadow:none;clip-path:none}
+:is(#mirror-input,#знай-низ) .чат-низ #чат-фото{margin-left:-6px}
+:is(#mirror-input,#знай-низ) .чат-низ :is(#чат-слати,#знай-слати){border:1px solid var(--ink);color:var(--ink);margin-left:auto}
+:is(#mirror-input,#знай-низ) :is(#чат-слати,#знай-слати):not(:disabled):not(.порожньо){background:var(--ink);color:var(--bg)}
+:is(#mirror-input,#знай-низ) .чат-низ svg{width:19px;height:19px}
+:is(#mirror-input,#знай-низ) #чат-фото input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;display:block}
+:is(#mirror-input,#знай-низ) #чат-фото:focus-within{outline:2px solid var(--ink)}
+:is(#mirror-input,#знай-низ) :is(:is(#чат-голос,#знай-голос),:is(#чат-стан,#знай-нота)):empty,#mirror-chat-status:empty{display:none}
+:is(#mirror-input,#знай-низ) :is(:is(#чат-голос,#знай-голос),:is(#чат-стан,#знай-нота)),#mirror-chat-status{font-size:.84rem;line-height:1.4;color:var(--muted);margin-block:6px}
 .studio-reply{display:flex;align-items:center;gap:10px;padding:11px var(--pad);border-top:1px solid var(--hair);background:var(--bg)}
 .studio .studio-reply button{min-height:48px;flex:1;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:580;border:1.5px solid var(--ink);border-radius:26px}
 .studio-reply i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink)}
@@ -1440,7 +1440,7 @@ html.mirror-ready .аркуш .плитка[data-paint]::after{display:block;bac
 html.mirror-ready .аркуш{z-index:60}
 @media(min-width:1000px){html.mirror-ready .аркуш{padding-inline:24px;border-radius:var(--radius)}}
 
-html[data-hand=klyny] :is(body,.studio-choices button,.studio-prompt,.studio-thread .репліка,#mirror-input #чат-поле){font-variation-settings:"SHRP" 100}
+html[data-hand=klyny] :is(body,.studio-choices button,.studio-prompt,.studio-thread .репліка,:is(#mirror-input,#знай-низ) :is(#чат-поле,#знай-поле)){font-variation-settings:"SHRP" 100}
 .studio .studio-brand .hand-wordmark{color:inherit}
 html.mirror-ready .паспорт::after{display:none}
 .studio .studio-theme-list button,.studio-sheet .studio-theme-list button{clip-path:none}
@@ -1448,8 +1448,8 @@ html.mirror-ready .паспорт::after{display:none}
  @media(max-width:999px){.studio .studio-style{grid-template-columns:minmax(116px,.95fr) minmax(80px,1.05fr);grid-template-rows:55px 43px}}
 }
 
-#mirror-input #чат-слати.порожньо{visibility:hidden}
-#mirror-input #чат-ввід .чат-низ #чат-слати.studio-note-action{width:auto;min-width:42px;border-radius:22px;gap:6px;padding:5px 11px;display:flex;align-items:center;font-size:13px;font-weight:550}
+:is(#mirror-input,#знай-низ) :is(#чат-слати,#знай-слати).порожньо{visibility:hidden}
+:is(#mirror-input,#знай-низ) :is(#чат-ввід,#знай-ввід) .чат-низ :is(#чат-слати,#знай-слати).studio-note-action{width:auto;min-width:42px;border-radius:22px;gap:6px;padding:5px 11px;display:flex;align-items:center;font-size:13px;font-weight:550}
 .studio-note-action .мі-ік{width:16px!important;height:16px!important}
 .studio :is(#чат-зібрати,#чат-повторити){justify-self:start;margin:0 0 4px 41px}
 .studio #чат-барви{margin:-6px 0 12px 41px;max-width:380px}
@@ -1477,8 +1477,8 @@ html.mirror-ready .паспорт::after{display:none}
 
 .studio-voice-hint{display:block;font-size:.83rem;color:var(--muted)}.studio-voice-hint:empty{display:none}
 
-[data-hand=klyny] .studio .studio-reply button,[data-hand=klyny] #mirror-input #чат-ввід .чат-низ #чат-слати.studio-note-action{border-radius:5px}
-[data-hand=vytynanka] :is(.studio button.studio-primary,.studio-sheet .studio-primary,#mirror-input #чат-слати:not(:disabled):not(.порожньо)){background:#930111;border-color:#930111;color:#faf6ea}
+[data-hand=klyny] .studio .studio-reply button,[data-hand=klyny] :is(#mirror-input,#знай-низ) :is(#чат-ввід,#знай-ввід) .чат-низ :is(#чат-слати,#знай-слати).studio-note-action{border-radius:5px}
+[data-hand=vytynanka] :is(.studio button.studio-primary,.studio-sheet .studio-primary,:is(#mirror-input,#знай-низ) :is(#чат-слати,#знай-слати):not(:disabled):not(.порожньо)){background:#930111;border-color:#930111;color:#faf6ea}
 .rack-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .rack-search{display:flex;align-items:center;gap:10px;padding:4px 4px 4px 12px;border:1px solid var(--hair);background:var(--surface);border-radius:var(--radius)}
 .rack-search>.мі-ік{color:var(--accent)}.rack-search input{flex:1;min-width:0;font-size:1rem;background:transparent;border:none;color:var(--ink);padding:8px 0;min-height:40px}.rack-search:focus-within{outline:2px solid var(--золото);outline-offset:2px}
@@ -1675,12 +1675,12 @@ html[data-room=сценарій] #mirror-native,html[data-pair-looks=compare] :i
 .pair-chat-tools:empty{display:none}
 .pair-chat-tools button{font-size:.92rem;min-height:44px;padding:8px 13px;border:1px solid var(--fine);border-radius:var(--radius)}
 .pair-drawer .studio-talk-scroll{padding:1px 0 10px;flex:1}.pair-drawer .studio-talk-scroll>*{max-width:none}
-.pair-drawer #mirror-input #чат-ввід{margin:0;padding:0 2px 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0;border:1px solid var(--hair);border-radius:var(--radius)}
-.pair-drawer #mirror-input #чат-поле{min-height:46px;max-height:100px;padding:11px 0;font-size:16px;line-height:1.28}
-.pair-drawer #mirror-input #чат-вкладення{grid-column:1/-1}
-.pair-drawer #mirror-input #чат-ввід .чат-низ{gap:0;display:flex}
-.pair-drawer #mirror-input .чат-низ :is(#чат-фото,#чат-слати,#чат-мікрофон){display:grid!important;place-items:center;opacity:1;min-width:44px;width:44px;min-height:44px;height:44px;margin:0!important;padding:0!important;border:0;background:transparent;color:var(--ink);box-shadow:none;clip-path:none}
-.pair-drawer #mirror-input #чат-слати.порожньо{visibility:visible;opacity:.4}.pair-drawer #mirror-input #чат-мікрофон[aria-pressed=true]{background:var(--wash)}
+.pair-drawer :is(#mirror-input,#знай-низ) :is(#чат-ввід,#знай-ввід){margin:0;padding:0 2px 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0;border:1px solid var(--hair);border-radius:var(--radius)}
+.pair-drawer :is(#mirror-input,#знай-низ) :is(#чат-поле,#знай-поле){min-height:46px;max-height:100px;padding:11px 0;font-size:16px;line-height:1.28}
+.pair-drawer :is(#mirror-input,#знай-низ) #чат-вкладення{grid-column:1/-1}
+.pair-drawer :is(#mirror-input,#знай-низ) :is(#чат-ввід,#знай-ввід) .чат-низ{gap:0;display:flex}
+.pair-drawer :is(#mirror-input,#знай-низ) .чат-низ :is(#чат-фото,:is(#чат-слати,#знай-слати),:is(#чат-мікрофон,#знай-мікрофон)){display:grid!important;place-items:center;opacity:1;min-width:44px;width:44px;min-height:44px;height:44px;margin:0!important;padding:0!important;border:0;background:transparent;color:var(--ink);box-shadow:none;clip-path:none}
+.pair-drawer :is(#mirror-input,#знай-низ) :is(#чат-слати,#знай-слати).порожньо{visibility:visible;opacity:.4}.pair-drawer :is(#mirror-input,#знай-низ) :is(#чат-мікрофон,#знай-мікрофон)[aria-pressed=true]{background:var(--wash)}
 .pair-drawer #mirror-chat-status{margin:2px 0;text-align:start;font-size:.76rem}.pair-drawer #pair-review-chat button{min-height:41px;font-size:.85rem}
 .studio #pair-curtain{position:absolute;inset:0;z-index:7;background:#251b1945;padding:0}
 @media(max-width:999px){
@@ -1698,7 +1698,7 @@ html[data-room=сценарій] #mirror-native,html[data-pair-looks=compare] :i
  .pair-chat-head{padding-bottom:4px;border-bottom:1px solid var(--hair)}
  .pair-topline{margin:12px 0}.pair-hand-frame .pair-image{height:clamp(190px,29vh,300px)}
 }
-@media(max-width:355px){.pair-app{--pair-pad:13px!important}.pair-mast{gap:7px}.pair-drawer #mirror-input .чат-низ :is(#чат-фото,#чат-слати,#чат-мікрофон){width:44px}.pair-shortcuts{gap:0 8px}.pair-start-actions,.pair-actions{gap:7px}:is(.pair-app,.studio-sheet) .studio-primary,.pair-app .studio-text{line-height:1.18}}
+@media(max-width:355px){.pair-app{--pair-pad:13px!important}.pair-mast{gap:7px}.pair-drawer :is(#mirror-input,#знай-низ) .чат-низ :is(#чат-фото,:is(#чат-слати,#знай-слати),:is(#чат-мікрофон,#знай-мікрофон)){width:44px}.pair-shortcuts{gap:0 8px}.pair-start-actions,.pair-actions{gap:7px}:is(.pair-app,.studio-sheet) .studio-primary,.pair-app .studio-text{line-height:1.18}}
 @media(prefers-reduced-motion:no-preference){
  [data-drawer=open] .pair-drawer{animation:drawer-rise .23s ease-out}
  [data-hand=kahlia] .pair-hand-frame{animation:hand-glaze .48s ease-out}
@@ -1724,9 +1724,9 @@ html[data-room=сценарій] #mirror-native,html[data-pair-looks=compare] :i
 .pair-variant-lead small{margin-top:5px}
 .pair-drawer #pair-chat-context button{display:inline-block;margin-block:7px;padding:5px 0;min-height:44px;font-size:.9rem;text-decoration:underline;text-underline-offset:4px}
 @media(min-width:1000px){
- .pair-drawer #mirror-input #чат-ввід{grid-template-columns:1fr;padding:1px 8px 3px 10px}
- .pair-drawer #mirror-input #чат-поле{max-height:150px;min-height:50px}
- .pair-drawer #mirror-input #чат-ввід .чат-низ{justify-content:flex-end}
+ .pair-drawer :is(#mirror-input,#знай-низ) :is(#чат-ввід,#знай-ввід){grid-template-columns:1fr;padding:1px 8px 3px 10px}
+ .pair-drawer :is(#mirror-input,#знай-низ) :is(#чат-поле,#знай-поле){max-height:150px;min-height:50px}
+ .pair-drawer :is(#mirror-input,#знай-низ) :is(#чат-ввід,#знай-ввід) .чат-низ{justify-content:flex-end}
 }
 @media(max-width:999px){
  .studio.pair-app{height:min(100dvh,var(--pair-height,100dvh))}
@@ -1831,13 +1831,13 @@ html[data-hand=klyny] {
   box-shadow:inset 0 4px 0 var(--bg),inset 0 5px 0 var(--pair-line);
   padding-top:5px;
 }
-.pair-drawer #mirror-input #чат-ввід {
+.pair-drawer :is(#mirror-input,#знай-низ) :is(#чат-ввід,#знай-ввід) {
   background:var(--pair-ground); border:1.5px solid var(--ink);
   border-radius:4px 21px 21px 21px; padding-right:5px;
 }
-.pair-drawer #mirror-input #чат-поле { padding-block:12px; }
-.pair-drawer #mirror-input #чат-слати:not(.порожньо):not(:disabled) { background:var(--ink); color:var(--bg); border-radius:50%; }
-.pair-drawer #mirror-input #чат-мікрофон[aria-pressed=true] { box-shadow:inset 0 0 0 2px var(--ink); border-radius:50%; }
+.pair-drawer :is(#mirror-input,#знай-низ) :is(#чат-поле,#знай-поле) { padding-block:12px; }
+.pair-drawer :is(#mirror-input,#знай-низ) :is(#чат-слати,#знай-слати):not(.порожньо):not(:disabled) { background:var(--ink); color:var(--bg); border-radius:50%; }
+.pair-drawer :is(#mirror-input,#знай-низ) :is(#чат-мікрофон,#знай-мікрофон)[aria-pressed=true] { box-shadow:inset 0 0 0 2px var(--ink); border-radius:50%; }
 .studio #pair-handle { color:var(--ink); min-height:38px; }
 #pair-handle i { background:var(--ink); opacity:.65; }
 .pair-drawer .studio-thread .репліка.вона { background:var(--pair-ground); }
@@ -1877,8 +1877,8 @@ html[data-hand=klyny] {
 [data-hand=vytynanka] :is(.pair-app,.studio-sheet) :is(.studio-primary,.pair-start-actions .studio-text,.pair-actions .studio-text) { border-radius:2px 17px 2px 17px; }
 [data-hand=vytynanka] :is(.pair-app,.studio-sheet) .studio-primary { background:var(--accent); border-color:var(--accent); }
 [data-hand=vytynanka] .pair-app .pair-drawer { border-color:var(--accent); box-shadow:inset 0 4px 0 var(--bg),inset 0 5px 0 var(--accent); }
-[data-hand=vytynanka] .pair-drawer #mirror-input #чат-ввід { border-color:var(--accent); border-radius:3px 15px 3px 15px; }
-[data-hand=vytynanka] .pair-drawer #mirror-input #чат-слати:not(.порожньо):not(:disabled) { background:var(--accent); border-radius:0 11px 0 11px; }
+[data-hand=vytynanka] .pair-drawer :is(#mirror-input,#знай-низ) :is(#чат-ввід,#знай-ввід) { border-color:var(--accent); border-radius:3px 15px 3px 15px; }
+[data-hand=vytynanka] .pair-drawer :is(#mirror-input,#знай-низ) :is(#чат-слати,#знай-слати):not(.порожньо):not(:disabled) { background:var(--accent); border-radius:0 11px 0 11px; }
 
 /* Площини утворюють пару, а діагональ відділяє вибір і зміну. */
 [data-hand=klyny] .pair-understanding,
@@ -1895,8 +1895,8 @@ html[data-hand=klyny] {
 [data-hand=klyny] .pair-intent>button { border-radius:0; }
 [data-hand=klyny] :is(.pair-app,.studio-sheet) .studio-primary { background:var(--accent); border-color:var(--accent); box-shadow:inset 4px 0 0 var(--pair-color); }
 [data-hand=klyny] .pair-app .pair-drawer { box-shadow:inset 0 4px 0 var(--pair-line),inset 0 5px 0 var(--ink); }
-[data-hand=klyny] .pair-drawer #mirror-input #чат-ввід { border-radius:0; }
-[data-hand=klyny] .pair-drawer #mirror-input #чат-слати:not(.порожньо):not(:disabled) { background:var(--accent); border-radius:0; }
+[data-hand=klyny] .pair-drawer :is(#mirror-input,#знай-низ) :is(#чат-ввід,#знай-ввід) { border-radius:0; }
+[data-hand=klyny] .pair-drawer :is(#mirror-input,#знай-низ) :is(#чат-слати,#знай-слати):not(.порожньо):not(:disabled) { background:var(--accent); border-radius:0; }
 
 @media(min-width:1000px) {
   .pair-app .studio-heading { margin-block:13px 25px; }
@@ -2070,7 +2070,7 @@ html[data-pair-looks=product] .pair-app #картки :is(.ряд:has([id^="пр
 
 .hand-building .kl-ch { transform-box:fill-box; transform-origin:center; }
 
-.pair-chat-head #розмова-нова{width:auto;height:auto;margin-left:auto;margin-right:6px;min-height:42px;padding:6px 12px;font-size:.82rem;white-space:nowrap;border:1px solid var(--fine);border-radius:20px;background:none;clip-path:none}.pair-chat-head #розмова-нова::after{display:none}
+.pair-chat-head :is(#розмова-нова,#знай-пропустити){width:auto;height:auto;margin-left:auto;margin-right:6px;min-height:42px;padding:6px 12px;font-size:.82rem;white-space:nowrap;border:1px solid var(--fine);border-radius:20px;background:none;clip-path:none}.pair-chat-head :is(#розмова-нова,#знай-пропустити)::after{display:none}
 
 .питання-видалення{margin-top:12px;overflow-wrap:anywhere;line-height:1.45}
 .питання-видалення p{margin:8px 0;font-size:.94rem}
@@ -2081,9 +2081,9 @@ html.mirror-ready .дії-видалення button{min-height:44px}
 .pair-chat-head :is(#pair-chat-expand,#pair-chat-back) {
   display:flex; align-items:center; gap:8px; width:auto; padding:0; flex:none;
 }
-.pair-chat-head #розмова-нова { white-space:normal; min-height:44px; line-height:1.15; }
-html[data-full-chat], html[data-full-chat] body { overflow:hidden; overscroll-behavior:none; }
-.studio.pair-app #mirror-conversation[data-full] {
+.pair-chat-head :is(#розмова-нова,#знай-пропустити) { white-space:normal; min-height:44px; line-height:1.15; }
+html:is([data-full-chat],[data-знайомство]), html:is([data-full-chat],[data-знайомство]) body { overflow:hidden; overscroll-behavior:none; }
+.studio.pair-app :is(#mirror-conversation,#знайомство)[data-full] {
   --chat-side:max(var(--pair-pad), (100% - 740px) / 2);
   position:fixed; inset:var(--pair-top,0px) 0 auto; z-index:10;
   height:min(100dvh,var(--pair-height,100dvh)); min-height:0;
@@ -2092,14 +2092,48 @@ html[data-full-chat], html[data-full-chat] body { overflow:hidden; overscroll-be
           max(10px,env(safe-area-inset-bottom)) max(var(--chat-side),env(safe-area-inset-left));
 }
 #mirror-conversation[data-full] :is(#pair-handle,[data-ux=collapse]) { display:none; }
-#mirror-conversation[data-full] .pair-chat-head {
+:is(#mirror-conversation,#знайомство)[data-full] .pair-chat-head {
   margin:0; padding:0 0 4px; border-bottom:1px solid var(--pair-line);
 }
 #pair-chat-back { min-height:50px; }
 #pair-chat-back svg { width:48px; height:48px; padding:11px; border-radius:50%; background:var(--ink); color:var(--bg); }
-#mirror-conversation[data-full] #mirror-letter {
+:is(#mirror-conversation,#знайомство)[data-full] :is(#mirror-letter,#знай-лист) {
   display:block; min-height:0; padding-block:12px; overflow-anchor:none; overscroll-behavior:contain;
 }
-#mirror-conversation[data-full] #mirror-input #чат-поле { min-height:48px; }
+:is(#mirror-conversation,#знайомство)[data-full] :is(#mirror-input,#знай-низ) :is(#чат-поле,#знай-поле) { min-height:48px; }
 #mirror-conversation[data-full] #чат-вкладення { flex-wrap:nowrap; overflow-x:auto; }
 #mirror-conversation[data-full] #чат-вкладення>* { flex:none; }
+
+/* ЗНАЙОМСТВО — та сама повна розмова; своє тут лише те, чим відповідають. Під ним решта сторінки не видна й не береться. */
+html[data-знайомство] .studio>:not(#знайомство,.studio-icons) { visibility:hidden; }
+#знай-стрічка { display:grid; gap:18px; padding-bottom:6px; }
+#знайомство .pair-chat-head { min-height:49px; }
+.знай-крок { display:grid; gap:14px; min-width:0; }
+#знай-стрічка .репліка.ші { white-space:normal; }
+#знай-стрічка .репліка p { margin:0 0 8px; }
+#знай-стрічка .репліка strong { display:block; font-weight:600; outline:0; }
+#знай-стрічка .репліка.вона { justify-self:end; margin:0 0 0 41px; }
+#знай-стрічка .репліка.вона .фото-репліки { margin:0; }
+.знай-відповідь { display:grid; gap:12px; min-width:0; margin-left:41px; }
+.знай-відповідь:empty { display:none; }
+.знай-відповідь p { margin:0; font-size:.94rem; line-height:1.45; }
+.знай-відповідь :is(.pair-chat-tools,.ряд,.диптих,.мітка) { margin:0; }
+.знай-відповідь .pair-chat-tools button { font-size:1rem; padding:8px 18px; }
+.знай-слот { width:min(190px,60%); }
+.знай-відповідь .стулка .поле-тло { height:190px; }
+.знай-відповідь .стулка .вікно { width:min(116px,84%); }
+.знай-кадр summary { min-height:44px; display:flex; align-items:center; font-size:.91rem; color:var(--accent); cursor:pointer; }
+.знай-кольори { display:grid; grid-template-columns:repeat(auto-fit,minmax(64px,1fr)); gap:10px; width:100%; }
+.studio .знай-колір { display:grid; padding:0; min-height:0; border:0; background:none; gap:2px; align-content:start; text-align:left; min-width:0; font:400 .84rem/1.25 var(--body-font); }
+.знай-колір i { display:block; height:64px; margin-bottom:4px; border:1px solid var(--hair); border-radius:var(--radius); }
+.знай-колір[aria-expanded=true] i { box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 4px var(--bg); }
+.знай-колір b { font-weight:600; }
+.знай-колір small { font-size:.8rem; color:var(--muted); overflow-wrap:anywhere; }
+.репліка .знай-кольори { grid-auto-flow:column; grid-template-columns:none; grid-auto-columns:minmax(52px,74px); }
+.репліка .знай-колір i { height:38px; }
+.знай-вибір { display:grid; gap:8px; }
+.знай-форма { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.знай-форма .поле { margin:0; }
+.знай-відповідь .записи-уподобань li { grid-template-columns:minmax(0,1fr) auto auto; }
+.знай-геть { min-width:44px; min-height:44px; font-size:22px; }
+.репліка .записи-уподобань { margin:0; }
