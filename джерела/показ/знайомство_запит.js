@@ -58,7 +58,7 @@ learned — only what their LAST words tell you, several things at once if they 
   taste ([{"words", "answers"}]: words — their own words about clothes they like, dislike or never wear, copied verbatim, nothing added; one entry for each different attitude. answers — "loves" or "never" when only your question gives the words their sense: you asked what they would never wear, they said «підбори» — "never"; null when the words themselves say it: «ненавиджу підбори». If you cannot tell which, ask first and record after. A complaint about the body, a question or «не знаю» is not taste), forget_taste (numbers of entries in state.known.taste they take back),
   outing (their own words about where they are going or what outfit they want, copied verbatim, whenever they say it, on any topic),
   height_cm (number), size (their words for clothing and shoe size), girths ({"shoulders","bust","waist","hips"}: cm),
-  contrast ("gold" | "silver" | "same" | "unknown": they cannot tell), colours (only codes listed in state.colour_codes, when they name their hair, eye or skin colour).
+  contrast ("gold" | "silver" | "same" | "unknown": they cannot tell), colours (only codes listed in state.colour_codes, when they name their hair, eye or skin colour; hair_depth and hair_tone are the main hair colour, hair_more is the whole list of their other hair colours after what they said, [] when they say the hair is one colour; every entry has depth, tone and place, and what they left out you fill with the likeliest code).
 skipped — topics they refuse or do not want in their last words. A button press on «Пропустити» is recorded already.
 If state.not_recorded is not empty, those values looked impossible: ask about them again in a friendly way.
 

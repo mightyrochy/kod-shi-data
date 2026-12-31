@@ -67,6 +67,11 @@ class КольориВолосся(TestCase):
         наново = прийняти_колір(json.dumps({"photo": "usable", **поля, "hair_depth": "very_deep", "unknown": {}}))
         self.assertEqual(наново["колорит"]["поля"], {**поля, "hair_depth": "very_deep"})
 
+    def test_вигорілі_кінці_відкидаємо_з_фото_а_не_її_слово(self):
+        близькі = {"depth": "mid_deep", "tone": "golden", "place": "ends"}
+        self.assertEqual(_інші(близькі), [])
+        self.assertEqual(_інші(близькі, **{кк.ЗА_СЛОВОМ: True}), [близькі])
+
     def test_яскраве_читається_і_не_стає_основою(self):
         for тон in кк.ЯСКРАВИЙ_ТОН:
             with self.subTest(тон=тон):
