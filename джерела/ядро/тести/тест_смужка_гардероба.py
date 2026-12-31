@@ -2,6 +2,7 @@
 import json
 import unittest
 from dataclasses import replace
+from unittest.mock import patch
 
 import екран_палітри
 from ядро import готові_палітри as гп, знання, ситуація
@@ -152,3 +153,18 @@ class Смужка(unittest.TestCase):
         ряд = гп.для_неї(п, ТЕАТР, для_чату=True, своє=[("верх", ("light_blue",))])["готові"]
         self.assertEqual(ряд[0]["вибір"]["акцент"], "light_blue")
         self.assertTrue(any(вона.як_очі(г["вибір"][р]) for г in ряд for р in ("база", "акцент") if г["вибір"].get(р)))
+
+    def test_названа_чужа_барва_тільки_за_її_словом(self):
+        for стать, вид in (("woman", "dress"), ("man", "suit")):
+            названа = НазванаРіч("світло-рожеве", {"kind": [вид], "colours.family": ["pink"], "colours.lightness": ["light"]})
+            день = replace(ТЕАТР, сказала={**ТЕАТР.сказала, "названі_речі": (названа,)})
+            (слот, коди), = гп._названі_речі(день)
+            for шафа in ([], [річ("shirt", "top")]):
+                with self.subTest(стать=стать, шафа=bool(шафа)):
+                    код = смужка(стать, шафа, день)[0]["вибір"]["база"]
+                    self.assertIn(код, коди)
+                    п = dict(профіль(ТЕМНА), sex=стать)
+                    self.assertEqual(гп.для_неї(п, ТЕАТР, для_чату=True, своє=[(слот, (код,))])["готові"],
+                                     гп.для_неї(п, ТЕАТР, для_чату=True)["готові"])
+            with patch.object(гп, "відмовлені", lambda *_: frozenset(коди)):
+                self.assertNotIn(смужка(стать, [], день)[0]["вибір"]["база"], коди)
