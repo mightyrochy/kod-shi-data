@@ -1,0 +1,1024 @@
+{
+  "андрій": {
+    "джерело": "Десять-чоловіків-2712/прогони/андрій/VIDPOVIDI/seed541",
+    "слова": [
+      "на суботу щось нормальне: кавʼярня з друзями і потім кіно. сорочку беру по коміру 41, джинси W33 L32, взуття 43. мені 31. і хочу нитку перлів на шию, я так ношу, норм буде",
+      "вдень, трамваєм і трохи пішки, плюс шість, сухо"
+    ],
+    "відповіді": [
+      {
+        "reply": "Кавʼярня з друзями, потім кіно, і з тобою твоя нитка перлів. Щоб визначитися з верхнім одягом і взуттям, спитаю: якою буде погода надворі?",
+        "need": "case",
+        "facts": {
+          "occasion": {
+            "value": "everyday",
+            "words": [
+              5,
+              6,
+              7,
+              9,
+              10
+            ],
+            "derived": true
+          },
+          "role": null,
+          "month": null,
+          "weekday": {
+            "value": "saturday",
+            "words": [
+              2
+            ]
+          },
+          "weather_band": null,
+          "precipitation": null,
+          "formality": {
+            "value": "neat",
+            "branch": "social",
+            "words": [
+              5,
+              6,
+              7,
+              9,
+              10
+            ],
+            "derived": true
+          },
+          "dress_code": null,
+          "movement": null,
+          "surface": null,
+          "duration_h": null,
+          "walk_min": null,
+          "goal": null,
+          "goal_extra": null,
+          "goal_zones": null,
+          "palette": null,
+          "shopping": null,
+          "clothes_size": {
+            "value": [
+              {
+                "in": "collar",
+                "is": 41
+              },
+              {
+                "in": "jeans",
+                "is": "W33"
+              },
+              {
+                "in": "length",
+                "is": 32
+              }
+            ],
+            "words": [
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          "shoe_size": {
+            "value": [
+              {
+                "in": "shoes",
+                "is": 43
+              }
+            ],
+            "words": [
+              19,
+              20
+            ]
+          },
+          "intent": null,
+          "makeup": null
+        },
+        "stages": [
+          {
+            "place": "cafe",
+            "outdoors": false,
+            "occasion": "everyday",
+            "formality": "neat",
+            "formality_branch": "social",
+            "formality_derived": true,
+            "words": [
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "outdoors": false,
+            "occasion": "everyday",
+            "formality": "neat",
+            "formality_branch": "social",
+            "formality_derived": true,
+            "words": [
+              9,
+              10
+            ]
+          }
+        ],
+        "named_items": [
+          {
+            "record": {
+              "kind": [
+                "beads"
+              ],
+              "material.what": [
+                "pearls"
+              ]
+            },
+            "call_words": [
+              25,
+              26
+            ],
+            "his": "yes",
+            "words": [
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33
+            ]
+          }
+        ],
+        "story": [
+          {
+            "text": "The outing is on Saturday.",
+            "about": "weekday",
+            "words": [
+              1,
+              2
+            ]
+          },
+          {
+            "text": "He wants something decent to wear.",
+            "about": "other",
+            "words": [
+              3,
+              4
+            ]
+          },
+          {
+            "text": "He is going to a cafe with friends.",
+            "about": "stages",
+            "words": [
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "text": "Then he is going to the cinema.",
+            "about": "stages",
+            "words": [
+              8,
+              9,
+              10
+            ]
+          },
+          {
+            "text": "He takes a shirt in collar size 41 and jeans in W33 L32.",
+            "about": "clothes_size",
+            "words": [
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ]
+          },
+          {
+            "text": "His shoe size is 43.",
+            "about": "shoe_size",
+            "words": [
+              19,
+              20
+            ]
+          },
+          {
+            "text": "He will wear a string of pearls around his neck, as he usually does.",
+            "about": "named_items",
+            "words": [
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33
+            ]
+          }
+        ],
+        "app_action": {
+          "intent": "not_requested"
+        }
+      },
+      {
+        "reply": "Кавʼярня й кіно з друзями серед дня — приємний план на суботу. Що для тебе тоді найважливіше в образі і чого точно не вдягнеш, щоб я знала, що підкреслити, а що прибрати?",
+        "need": "case",
+        "facts": {
+          "occasion": null,
+          "role": null,
+          "month": null,
+          "weekday": null,
+          "weather_band": {
+            "value": "cold",
+            "words": [
+              39,
+              40
+            ]
+          },
+          "precipitation": {
+            "value": "none",
+            "words": [
+              41
+            ]
+          },
+          "formality": null,
+          "dress_code": null,
+          "movement": {
+            "value": "walk",
+            "words": [
+              35,
+              36,
+              37,
+              38
+            ],
+            "derived": true
+          },
+          "surface": null,
+          "duration_h": null,
+          "walk_min": null,
+          "goal": null,
+          "goal_extra": null,
+          "goal_zones": null,
+          "palette": null,
+          "shopping": null,
+          "clothes_size": null,
+          "shoe_size": null,
+          "intent": null,
+          "makeup": null
+        },
+        "stages": [
+          {
+            "place": "cafe",
+            "outdoors": false,
+            "part_of_day": "day",
+            "occasion": "everyday",
+            "formality": "neat",
+            "formality_branch": "social",
+            "formality_derived": true,
+            "words": [
+              5,
+              6,
+              7,
+              34
+            ]
+          },
+          {
+            "outdoors": false,
+            "part_of_day": "day",
+            "occasion": "everyday",
+            "formality": "neat",
+            "formality_branch": "social",
+            "formality_derived": true,
+            "words": [
+              9,
+              10,
+              34
+            ]
+          }
+        ],
+        "story": [
+          {
+            "text": "He is going out during the day.",
+            "about": "stages",
+            "words": [
+              34
+            ]
+          },
+          {
+            "text": "He is getting there by tram and walking a little.",
+            "about": "movement",
+            "words": [
+              35,
+              36,
+              37,
+              38
+            ]
+          },
+          {
+            "text": "It is plus six degrees outside.",
+            "about": "weather_band",
+            "words": [
+              39,
+              40
+            ]
+          },
+          {
+            "text": "It is dry.",
+            "about": "precipitation",
+            "words": [
+              41
+            ]
+          }
+        ],
+        "app_action": {
+          "intent": "not_requested"
+        }
+      }
+    ],
+    "каталог": [
+      {
+        "назва": "Піджак вільного крою сірий в смужку",
+        "запис": {
+          "редакція": 7,
+          "рядки": "photos show this item\nd visible buttons at closure, at once: two dark four-hole buttons on a single-breasted front\nd pocket at bust, at once: slanted-free narrow welt breast pocket on the left chest\nd pocket at hips, up close: two side pockets, barely visible in the cloth\nd visible buttons at cuff, up close: four buttons on each sleeve cuff\nd slit at back, up close: two back vents, top height not shown\nd patch at front, up close: tiny black woven label on the front edge by the upper button\nd pocket at closure, up close: two inner pockets in the dark lining\nc base, main, charcoal, grey, very dark / dark, ?, neutral / cool: heathered charcoal grey\nc pattern, small, grey, grey, medium, ?, neutral: faded light grey stripes\nplace outer layer | kind tailored jacket / suit jacket | worn as as outerwear / over a thin top\nmetal none\nhem widest hips | sleeve wrist | neckline shape V; lowest under bust / waist | back closed | see-through no | skin shown none | waistline none\nfit top loose; waist straight / loose; belly straight / loose; hips straight | toward hem even | sleeve volume straight | shoulder padded | holds shape holds | stretch no | collar type lapels\nclosure front single-breasted; with buttons; top point under bust / waist | own belt none | fits under thin top | removable none | adds width shoulders | vertical lines yes\nmaterial flannel; where outside | composition shell: wool 100% | origin wool natural | thickness medium | surface short pile | relief faint | shine amount matte; sparkles no\npattern stripe; name thin widely spaced light grey chalk stripes on charcoal; what stripe; size medium; contrast quiet; lines straight; density sparse; direction lengthwise; where all over\nlogo none | presence strength noticeable; eye goes to whole item\ndressiness neat / smart | character restrained | purpose ordinary | warms moderately / well | season any / winter | rain and snow withstands | wind lets through\nstyle classic clearly / vintage slightly\nmore: roomy, broad-shouldered soft flannel jacket with notch lapels",
+          "крамниця": {
+            "склад": [
+              [
+                "shell",
+                "wool",
+                100
+              ]
+            ],
+            "розміри": [
+              46,
+              48,
+              50,
+              52,
+              54
+            ],
+            "розміри_нема": [
+              44,
+              56,
+              58,
+              60,
+              62,
+              64,
+              66,
+              68,
+              70,
+              72
+            ],
+            "зріст": [
+              [
+                46,
+                null,
+                170
+              ],
+              [
+                48,
+                null,
+                175
+              ],
+              [
+                50,
+                null,
+                180
+              ],
+              [
+                52,
+                null,
+                185
+              ],
+              [
+                54,
+                null,
+                190
+              ],
+              [
+                56,
+                null,
+                195
+              ],
+              [
+                58,
+                null,
+                200
+              ]
+            ],
+            "обхвати": [
+              [
+                0,
+                "size",
+                "bust",
+                95,
+                98,
+                48
+              ],
+              [
+                1,
+                "size",
+                "bust",
+                99,
+                102,
+                50
+              ],
+              [
+                2,
+                "size",
+                "bust",
+                103,
+                106,
+                52
+              ],
+              [
+                3,
+                "size",
+                "bust",
+                107,
+                108,
+                54
+              ]
+            ]
+          }
+        },
+        "ціна": 10500.0,
+        "id": "ж53-e0aeabf315cc8d50d1fe@begentle.ua",
+        "слот": "верхній_шар"
+      },
+      {
+        "назва": "Зимова куртка LUNGS | чорний",
+        "запис": {
+          "редакція": 7,
+          "рядки": "photos show this item\nd other at collar, at once: deep padded hood with stand-up front that closes up over the mouth, hook-and-loop tabs\nd insert at front, at once: smoother, slightly sheened chest panels framed by two diagonal seams running from shoulders toward the sides\nd tie or cord at bust, at once: two hanging black elastic drawcords with stoppers below the hood\nd pocket at waist, at once: two slanted zip pockets low on the front, microfleece inside per shop\nd flap at closure, at once: wide storm flap covering the front zip, fastened with hook-and-loop\nd pocket at bust, up close: two chest zip pockets hidden along the diagonal panel seams\nd visible zip at closure, up close: two-way main front zip under the flap\nd tie or cord at pocket, up close: black cord zip pulls with grey flecks on the pockets\nd tab or half-belt at cuff, up close: elasticated sleeve cuffs with hook-and-loop adjuster tabs\nd elastic at bottom edge, up close: elasticated hem adjustable with cord stoppers\nd lettering or emblem at sleeve, up close: small black-on-black embroidered logo on upper sleeve\nd pocket at front, up close: inner zip pocket in the lining\nc base, main, black, black, very dark, -, neutral: matte black\nc second base, noticeable, black, black, very dark, -, neutral: smoother sheened black panels\nplace outer layer | kind puffer | hem widest hips | sleeve wrist | neckline shape high neck; lowest neck | back closed | skin shown none | metal dark\nwaistline none | fit top voluminous; waist loose; belly loose; hips straight | toward hem even | sleeve volume wide | shoulder dropped | holds shape holds / between | stretch no\ncollar type hood; type stand; height to chin | closure front single-breasted; with zip / snaps; top point neck | fits under chunky sweater | removable ? | adds width shoulders | vertical lines yes\nmaterial technical sports; where outside | material padding; where inside | composition shell: polyester 100%; filling: synthetic fill | thickness thick | relief faint | shine amount matte / faint; sparkles no; where all over\npattern none | logo small | presence strength noticeable; eye goes to upper chest | dressiness everyday | character ordinary\nwarms strongly | season winter | rain and snow protects | wind protects\nstyle outdoor clearly / streetwear slightly / sporty slightly\nmore: bulky black winter jacket, tonal panels; shop states comfort down to -25 °C",
+          "крамниця": {
+            "розміри": [
+              "S"
+            ],
+            "розміри_нема": [
+              "M",
+              "L",
+              "XL",
+              "XXL"
+            ],
+            "обхвати": [
+              [
+                0,
+                "item",
+                "bust",
+                114,
+                114,
+                "S"
+              ],
+              [
+                1,
+                "item",
+                "bust",
+                118,
+                118,
+                "M"
+              ],
+              [
+                2,
+                "item",
+                "bust",
+                122,
+                122,
+                "L"
+              ],
+              [
+                3,
+                "item",
+                "bust",
+                126,
+                126,
+                "XL"
+              ],
+              [
+                4,
+                "item",
+                "bust",
+                130,
+                130,
+                "XXL"
+              ]
+            ]
+          }
+        },
+        "ціна": 2488.0,
+        "id": "ж53-e819bbe9c2e75022cc64@gard.com.ua",
+        "слот": "верхній_шар"
+      }
+    ]
+  },
+  "олена": {
+    "джерело": "Десять-жінок-5-2812/прогони/олена/VIDPOVIDI/seed141_01_мовний_шар_хід_розмови.txt",
+    "слова": [
+      "в четвер у нас новорічний корпоратив в ресторані, мені 41. дрес-код: чорний і золотий, джинси не можна. хочу бути ефектна але щоб живіт не випирав"
+    ],
+    "відповіді": [
+      {
+        "reply": "Чорний із золотом дають де розгулятися: золотий акцент біля обличчя приверне погляд угору, а довга вертикальна лінія, як-от розстібнутий жакет чи довге намисто, поведе його вздовж постаті, повз живіт. Як буде надворі в четвер, холодно чи мокро? Від цього залежать верхній одяг і взуття.",
+        "need": "case",
+        "facts": {
+          "occasion": {
+            "value": "celebration",
+            "words": [
+              5,
+              6
+            ],
+            "derived": true
+          },
+          "role": null,
+          "month": null,
+          "weekday": {
+            "value": "thursday",
+            "words": [
+              2
+            ]
+          },
+          "weather_band": null,
+          "precipitation": null,
+          "formality": {
+            "value": "smart",
+            "branch": "social",
+            "words": [
+              5,
+              6,
+              8,
+              11
+            ],
+            "derived": true
+          },
+          "dress_code": null,
+          "movement": null,
+          "surface": null,
+          "duration_h": null,
+          "walk_min": null,
+          "goal": {
+            "value": "conceal",
+            "words": [
+              22,
+              23,
+              24,
+              25
+            ]
+          },
+          "goal_extra": null,
+          "goal_zones": {
+            "value": [
+              "belly"
+            ],
+            "words": [
+              23,
+              24,
+              25
+            ]
+          },
+          "palette": null,
+          "shopping": null,
+          "clothes_size": null,
+          "shoe_size": null,
+          "intent": {
+            "value": "statement",
+            "words": [
+              18,
+              19,
+              20
+            ],
+            "derived": true
+          },
+          "makeup": null
+        },
+        "stages": [
+          {
+            "place": "festive_dinner",
+            "outdoors": false,
+            "occasion": "celebration",
+            "formality": "smart",
+            "formality_branch": "social",
+            "formality_derived": true,
+            "words": [
+              5,
+              6,
+              7,
+              8
+            ]
+          }
+        ],
+        "refusals": [
+          {
+            "kind": "item",
+            "record": {
+              "kind": [
+                "jeans"
+              ]
+            },
+            "words": [
+              15,
+              16,
+              17
+            ]
+          }
+        ],
+        "wishes": [
+          {
+            "record": {
+              "colours.family": [
+                "black",
+                "gold"
+              ]
+            },
+            "words": [
+              11,
+              12,
+              13,
+              14
+            ]
+          }
+        ],
+        "story": [
+          {
+            "text": "It is a New Year office party.",
+            "about": "occasion",
+            "words": [
+              5,
+              6
+            ]
+          },
+          {
+            "text": "The party is on Thursday.",
+            "about": "weekday",
+            "words": [
+              1,
+              2
+            ]
+          },
+          {
+            "text": "It is held at a restaurant.",
+            "about": "stages",
+            "words": [
+              7,
+              8
+            ]
+          },
+          {
+            "text": "She is 41.",
+            "about": "other",
+            "words": [
+              9,
+              10
+            ]
+          },
+          {
+            "text": "The dress code is black and gold.",
+            "about": "wishes",
+            "words": [
+              11,
+              12,
+              13,
+              14
+            ]
+          },
+          {
+            "text": "Jeans are not allowed.",
+            "about": "refusals",
+            "words": [
+              15,
+              16,
+              17
+            ]
+          },
+          {
+            "text": "She wants to look striking.",
+            "about": "intent",
+            "words": [
+              18,
+              19,
+              20
+            ]
+          },
+          {
+            "text": "She does not want her belly to stick out.",
+            "about": "goal_zones",
+            "words": [
+              21,
+              22,
+              23,
+              24,
+              25
+            ]
+          }
+        ],
+        "app_action": {
+          "intent": "not_requested"
+        }
+      }
+    ],
+    "каталог": [
+      {
+        "назва": "Спідниця міді приталеного крою з анімалістичним принтом",
+        "запис": {
+          "редакція": 6,
+          "рядки": "photos show this item\nd shaping seam at front, at once: single long seam down the centre front from waist to hem\nd slit at bottom edge, at once: centre back vent with an underlap, its highest point above knee\nd visible zip at back, up close: short centre back zip at the waist\nd tucks or darts at waist, up close: darts shaping the waist at the back and sides\nc base, main, burgundy, red, dark, muted, cool / neutral: deep wine burgundy\nplace bottom | kind skirt | hem widest calf / below calf | skin shown none | rise high\nfit waist fitted; belly fitted; hips fitted | toward hem even / tapers | holds shape holds / between | stretch no / slightly\nown belt is none | adds width nowhere | vertical lines yes | stride restricted\nmaterial leather; where outside\ncomposition none\norigin leather imitation | metal ? | thickness medium\nsurface embossed | relief visible | shine amount shiny\npattern animal skin; name embossed burgundy crocodile scales, tone on tone; size small; contrast quiet; lines straight / round; density dense; where all over\nlogo none | presence strength lead; eye goes to whole item\ndressiness neat / smart | character ordinary / festive\nwarms slightly / moderately | season any / winter\nstyle dramatic slightly / classic slightly / rock slightly\nreal military uniform or insignia no\nmore: sleek long pencil column, glossy croc-effect faux leather catching the light",
+          "крамниця": {
+            "розміри_нема": [
+              "XS",
+              "S",
+              "M",
+              "L",
+              "XL"
+            ],
+            "обхвати": [
+              [
+                0,
+                "size",
+                "bust",
+                80,
+                84,
+                "XS"
+              ],
+              [
+                0,
+                "size",
+                "waist",
+                60,
+                64,
+                "XS"
+              ],
+              [
+                0,
+                "size",
+                "hips",
+                86,
+                90,
+                "XS"
+              ],
+              [
+                1,
+                "size",
+                "bust",
+                84,
+                88,
+                "S"
+              ],
+              [
+                1,
+                "size",
+                "waist",
+                64,
+                68,
+                "S"
+              ],
+              [
+                1,
+                "size",
+                "hips",
+                90,
+                94,
+                "S"
+              ],
+              [
+                2,
+                "size",
+                "bust",
+                88,
+                92,
+                "M"
+              ],
+              [
+                2,
+                "size",
+                "waist",
+                68,
+                72,
+                "M"
+              ],
+              [
+                2,
+                "size",
+                "hips",
+                94,
+                98,
+                "M"
+              ],
+              [
+                3,
+                "size",
+                "bust",
+                92,
+                96,
+                "L"
+              ],
+              [
+                3,
+                "size",
+                "waist",
+                72,
+                76,
+                "L"
+              ],
+              [
+                3,
+                "size",
+                "hips",
+                98,
+                102,
+                "L"
+              ],
+              [
+                4,
+                "size",
+                "bust",
+                96,
+                100,
+                "XL"
+              ],
+              [
+                4,
+                "size",
+                "waist",
+                76,
+                80,
+                "XL"
+              ],
+              [
+                4,
+                "size",
+                "hips",
+                102,
+                106,
+                "XL"
+              ]
+            ]
+          }
+        },
+        "ціна": 4200.0,
+        "id": "ж-05578@cooshwear.com",
+        "слот": "низ"
+      },
+      {
+        "назва": "Спідниця сатинова смарагд",
+        "запис": {
+          "редакція": 6,
+          "рядки": "photos show this item\nd elastic at waist, up close: elasticated insert in the narrow waist edge, giving soft small gathers\nd visible zip at side, up close: slim concealed zip in the side seam from the waist\nd tucks or darts at back, up close: short vertical darts below the back waist\nc base, main, emerald, green, medium, clear, cool: rich emerald green\nplace bottom | kind skirt | metal none | hem below knee / widest calf | skin shown none | rise high\nfit waist fitted; belly straight; hips fitted / straight | toward hem flares | holds shape drapes | stretch no\nadds width nowhere | vertical lines none\nmaterial satin or silk; where outside\ncomposition shell: viscose 60%, polyester 40%\nthickness thin | relief flat | shine amount shiny | pattern none\npresence strength lead; eye goes to whole item\ndressiness neat / smart | character ordinary / festive | warms slightly | season summer / any\nstyle minimalism slightly / romantic slightly\nmore: fluid slip-style midi, smooth over hips, gentle swing and moving highlights",
+          "доповнення": "origin satin or silk imitation",
+          "крамниця": {
+            "склад": [
+              [
+                "shell",
+                "polyester",
+                40
+              ],
+              [
+                "shell",
+                "viscose",
+                60
+              ]
+            ],
+            "розміри": [
+              "XL",
+              "L",
+              "M",
+              "S",
+              "XS"
+            ],
+            "обхвати": [
+              [
+                0,
+                "size",
+                "bust",
+                80,
+                84,
+                "XS"
+              ],
+              [
+                0,
+                "size",
+                "waist",
+                62,
+                66,
+                "XS"
+              ],
+              [
+                0,
+                "size",
+                "hips",
+                88,
+                92,
+                "XS"
+              ],
+              [
+                1,
+                "size",
+                "bust",
+                84,
+                88,
+                "S"
+              ],
+              [
+                1,
+                "size",
+                "waist",
+                66,
+                70,
+                "S"
+              ],
+              [
+                1,
+                "size",
+                "hips",
+                92,
+                96,
+                "S"
+              ],
+              [
+                2,
+                "size",
+                "bust",
+                88,
+                92,
+                "M"
+              ],
+              [
+                2,
+                "size",
+                "waist",
+                70,
+                76,
+                "M"
+              ],
+              [
+                2,
+                "size",
+                "hips",
+                96,
+                100,
+                "M"
+              ],
+              [
+                3,
+                "size",
+                "bust",
+                92,
+                96,
+                "L"
+              ],
+              [
+                3,
+                "size",
+                "waist",
+                76,
+                82,
+                "L"
+              ],
+              [
+                3,
+                "size",
+                "hips",
+                100,
+                104,
+                "L"
+              ],
+              [
+                4,
+                "size",
+                "bust",
+                96,
+                100,
+                "XL"
+              ],
+              [
+                4,
+                "size",
+                "waist",
+                82,
+                88,
+                "XL"
+              ],
+              [
+                4,
+                "size",
+                "hips",
+                104,
+                108,
+                "XL"
+              ]
+            ]
+          }
+        },
+        "ціна": 1600.0,
+        "id": "ж-05591@likeangel.com.ua",
+        "слот": "низ"
+      }
+    ]
+  }
+}
