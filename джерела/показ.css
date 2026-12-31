@@ -2091,6 +2091,9 @@ html:is([data-full-chat],[data-знайомство]), html:is([data-full-chat],
 
 /* ЗНАЙОМСТВО — та сама повна розмова; своє тут лише те, чим відповідають. Під ним решта сторінки не видна й не береться. */
 html[data-знайомство] .studio>:not(#знайомство,.studio-icons) { visibility:hidden; }
+html[data-знайомство] #mirror-conversation { display:none; }
+/* згоди на запис у знайомстві нема — вона в «Профілі» */
+html[data-знайомство] #проф-блок :is(.згода,.підказка) { display:none; }
 #знай-стрічка { display:grid; gap:18px; padding-bottom:6px; }
 #знайомство .pair-chat-head { min-height:49px; }
 .знай-крок { display:grid; gap:14px; min-width:0; }

@@ -401,7 +401,7 @@ function вНовийКрокП(крок){
 }
 function прокрутитиЗнайомствоП(){
   requestAnimationFrame(() => {
-    const лист = $('знай-лист'), крок = $('знай-стрічка').lastElementChild;
+    const лист = $('знай-лист'), крок = лист?.querySelector('.знай-крок:last-child');
     if (!крок || !лист.clientHeight) return;
     const верх = крок.getBoundingClientRect().top - лист.getBoundingClientRect().top + лист.scrollTop - 12;
     лист.scrollTop = Math.min(лист.scrollHeight - лист.clientHeight, верх);
