@@ -555,8 +555,8 @@ _пк = json.loads(_МВ4.промпт_кольору())
        _К["відповідь"] not in _з(_пк, "завдання") and not _кир(_пк) and _пк.get("photo_of_her") is True
        and all(к in _ВМ4.ЗАЯВИ for к in _МВ4.ПРИЧИНИ_ПОРТРЕТА) and "portrait_unreadable" in _ВМ4.ВИДИ_ПОВІДОМЛЕНЬ
        and set(_з(_пк, "завдання", "схема_відповіді")) == {"photo", "skin_depth", "skin_undertone", "hair_depth",
-                                                            "hair_tone", "hair_grey", "eye_family", "eye_depth",
-                                                            "clarity", "unknown"},
+                                                            "hair_tone", "hair_grey", "hair_more", "eye_family",
+                                                            "eye_depth", "clarity", "unknown"},
        str(_з(_пк, "завдання"))[:300])
 
 print("── Річ-ознаки-обличчя-колорит-кодом: модель читає колорит з фото закритими кодами, код рахує з них осі й контраст")
