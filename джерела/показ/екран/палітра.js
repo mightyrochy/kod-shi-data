@@ -249,9 +249,9 @@ function кнопкаБарвиП(к, ряд){
       ['Зробити яскравим', () => обратиАкцентП(к.ключ, 'her')],
       ['Знайти речі цього кольору', () => Rack.searchColour(к.назва)]]){
       const вибір = елЖінціП('button', null, напис); вибір.type = 'button';
-      вибір.onclick = () => {
+      вибір.onclick = async () => {
         ПАЛ_ДІЇ_КОЛЬОРУ = null;
-        if (дія() === false) збійЖінціП(дії, 'palette_choice_gone', 'palette: ' + к.ключ);
+        if (await дія() === false) збійЖінціП(дії, 'palette_choice_gone', 'palette: ' + к.ключ);
         else показатиПалітру();
       };
       дії.appendChild(вибір);
