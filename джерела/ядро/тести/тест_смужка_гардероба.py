@@ -172,7 +172,7 @@ class Смужка(unittest.TestCase):
                     п = dict(профіль(ТЕМНА), sex=стать)
                     self.assertEqual(гп.для_неї(п, ТЕАТР, для_чату=True, своє=[(слот, (код,))])["готові"],
                                      гп.для_неї(п, ТЕАТР, для_чату=True)["готові"])
-            with patch.object(гп, "відмовлені", lambda *_: frozenset(коди)):
+            with patch.object(гп, "відмовлені", lambda *_, к=frozenset(коди): к):
                 self.assertNotIn(смужка(стать, [], день)[0]["вибір"]["база"], коди)
 
     def test_барва_без_світлоти(self):
