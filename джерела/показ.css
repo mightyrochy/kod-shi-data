@@ -2130,35 +2130,59 @@ html:is([data-full-chat],[data-знайомство]), html:is([data-full-chat],
 .assembly-rejected { display:grid; grid-template-rows:minmax(0,1fr) auto; justify-items:center; gap:2vh }
 .assembly-rejected figcaption { font:550 clamp(1.1rem,5vw,1.6rem)/1.3 var(--body-font) }
 [data-step="начерки"] .assembly-stage { grid-template-rows:minmax(0,1fr) 12%; gap:2vh }
-.assembly-look { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr); gap:5px; height:100%; width:100% }
-.assembly-look img:only-child { grid-area:1/1/2/3 }
-.assembly-look:has(img:nth-child(3)):not(:has(img:nth-child(4))) img:first-child,
-.assembly-look:has(img:nth-child(5)):not(:has(img:nth-child(6))) img:first-child { grid-row:span 2 }
+.assembly-body { position:relative }
+.assembly-face,.assembly-stage { grid-column:1; grid-row:2 }
+.assembly-words { grid-column:1; grid-row:3 }
+.assembly-face img { grid-row:2; max-height:38vh; align-self:center }
+.assembly:not([data-step="кольори"]) .assembly-day { padding-right:78px; min-height:70px }
+.assembly:not([data-step="кольори"]) .assembly-face {
+  position:absolute; grid-area:auto; top:0; right:0; width:66px; height:auto; gap:3px; pointer-events:none;
+}
+.assembly:not([data-step="кольори"]) .assembly-face img { width:42px; height:46px }
+.assembly:not([data-step="кольори"]) .assembly-tones { gap:3px }
+.assembly:not([data-step="кольори"]) .assembly-face i { height:11px }
+.assembly:not([data-step="кольори"]) .assembly-palette { width:100% }
+.assembly[data-step="збій"] .assembly-face { display:none }
+.assembly-look {
+  display:grid; grid-template-columns:37% 35% 1fr; grid-template-rows:40% 18% 1fr; gap:5px;
+  height:100%; width:100%; min-height:0; min-width:0; grid-row:1;
+}
+.assembly-look [data-slot="верхній_шар"] { grid-area:1/1/4/2 }
+.assembly-look [data-slot="верх"] { grid-area:1/2/2/3 }
+.assembly-look [data-slot="низ"] { grid-area:2/2/4/3 }
+.assembly-look :is([data-slot="сукня"],[data-slot="комплект"]) { grid-area:1/2/4/3 }
+.assembly-look [data-slot="взуття"] { grid-area:3/3/4/4 }
+.assembly-look [data-slot="сумка"] { grid-area:1/3/3/4 }
+.assembly-stage :is(.assembly-rejected,.assembly-look) img { mix-blend-mode:multiply; border-radius:0 }
 .assembly-history { display:flex; gap:1%; justify-content:center; height:100%; width:100%; grid-row:2 }
 .assembly-history .assembly-look { width:10%; gap:1px }
-.assembly-history img { border-radius:1px }
-.assembly-faded { opacity:0 }
-.assembly-cards { display:grid; grid-template-columns:repeat(2,1fr); width:min(72vw,44vh); gap:12px }
+.assembly-faded img { opacity:0 }
+.assembly-cards { display:grid; grid-template-columns:repeat(2,1fr); width:min(72vw,44vh); gap:12px; perspective:800px }
 .assembly-cards i { display:grid; place-items:center; aspect-ratio:4/5; border-radius:var(--radius); border:1px solid var(--hair);
-  background:color-mix(in srgb,var(--ink) 5%,var(--surface)) }
-.assembly-cards i::before { content:''; width:48%; aspect-ratio:3/4; border:1px solid var(--hair); border-radius:50% }
-.assembly-cards i.ready { background:var(--accent) }
-.assembly-cards i.ready::before { border-color:var(--surface); box-shadow:0 0 0 5px var(--accent),0 0 0 6px var(--surface) }
+  overflow:hidden; background:color-mix(in srgb,var(--accent) 8%,var(--surface)); transform-origin:center }
+.assembly-cards i > svg { width:92%; height:auto }
+.assembly-cards i.ready { border-color:var(--accent); box-shadow:0 3px 9px #0002; background:var(--surface) }
 @keyframes assembly-arrive { from { opacity:0; transform:translateY(12px) scale(.94) } }
 @keyframes assembly-pigment { from { opacity:0; transform:translateY(8vh) scale(.3) } }
-@keyframes assembly-wait { from { opacity:.25; transform:scale(.6) } to { opacity:1; transform:scale(1) } }
+@keyframes assembly-wait { 50% { transform:scale(.958) rotateY(4deg) } }
+@keyframes assembly-ready { 45% { transform:rotateY(24deg) } }
+@keyframes assembly-corner { from { transform:translate(-24vw,20vh) scale(2) } }
 @keyframes assembly-pass {
   from { opacity:0; transform:translateX(15%) rotate(3deg) }
   20%,82% { opacity:1; transform:none }
   to { opacity:0; transform:translateX(-15%) rotate(-3deg) }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .assembly-stage { transition:opacity .5s ease-out }
+  .assembly-stage img { transition:opacity .5s ease-out }
   .assembly-face i { animation:assembly-pigment 1s ease-out var(--arrive) backwards }
-  .assembly-face img { grid-row:2 }
-  .assembly-cards i:not(.ready)::before { animation:assembly-wait 18s ease-out backwards }
-  .assembly-rejected { animation:assembly-pass 1.05s ease-in-out }
-  .assembly-stage>.assembly-look,.assembly-history>.assembly-look:last-child,.assembly-cards .ready { animation:assembly-arrive .55s ease-out backwards }
+  .assembly:not([data-step="кольори"]) .assembly-face { animation:assembly-corner .55s ease-out }
+  .assembly-cards i:not(.ready) { animation:assembly-wait 3s ease-in-out infinite }
+  .assembly-cards i:nth-child(2) { animation-delay:-.85s }
+  .assembly-cards i:nth-child(3) { animation-delay:-1.7s }
+  .assembly-cards i:nth-child(4) { animation-delay:-2.3s }
+  .assembly-cards i.ready { animation:assembly-ready .64s ease-out }
+  .assembly-rejected>* { animation:assembly-pass 1.05s ease-in-out }
+  .assembly-stage>.assembly-look img,.assembly-history>.assembly-look:last-child img { animation:assembly-arrive .55s ease-out backwards }
   .pair-app .assembly-open>button { animation:assembly-arrive .45s ease-out backwards; animation-delay:var(--arrive,0ms) }
   .pair-app .assembly-fitting img { animation:assembly-arrive .85s ease-out backwards }
 }

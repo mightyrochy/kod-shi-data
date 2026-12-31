@@ -366,7 +366,9 @@ window.createMirrorPair = function(R) {
       const r=x.getBoundingClientRect(),box=scroll.getBoundingClientRect();return r.height&&r.top>=box.top&&r.bottom<=box.bottom;});
     const tileTop=()=>tilesNow()[seen]?.getBoundingClientRect().top;
     const before=seen>=0?tileTop():null;
-    place(target,попередження+spread+stampButton+recent+нестача+'<div class="pair-outfit-grid pair-reverse-pieces" aria-label="Речі образу">'+tiles.join('')+'</div>'+
+    const below=fitState.код==='нема_фото'&&!fitted&&!fitting&&reverseKey!==key;
+    const note=spread+stampButton;
+    place(target,попередження+(below?'':note)+recent+нестача+'<div class="pair-outfit-grid pair-reverse-pieces" aria-label="Речі образу">'+tiles.join('')+'</div>'+(below?note:'')+
       (testing?action('pair-result','До мого образу'):''));
     if(freshLooks()&&ЗБ?.хід_збору?.length){
       MirrorAssembly.open(ЗБ,i,target.querySelector('.pair-reverse-pieces'));

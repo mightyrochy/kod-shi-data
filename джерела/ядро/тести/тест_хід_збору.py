@@ -1,6 +1,8 @@
 """#7847. Події справжньої руки видно тільки показові."""
 import json
+from types import SimpleNamespace
 from unittest import TestCase
+from unittest.mock import patch
 
 from ядро import протокол, руки
 from ядро.тести.тест_н2 import _запис
@@ -32,6 +34,18 @@ class ХідЗбору(TestCase):
         self.assertEqual(len(події[1]["образи"]), 1)
         self.assertTrue(події[2]["образ"]["речі"])
         self.assertTrue(all(р["слот"] for о in події[1]["образи"] for р in о["речі"]))
+
+    def test_причина_саме_для_цієї_погоди(self):
+        верх = SimpleNamespace(слот="верх")
+        with patch.object(руки.придатність, "смуги_запису", return_value={"warmth": ("cool", "mild")}):
+            for погода, очікую in [("deep_frost", {"тепло": "cold"}), ("hot", {"тепло": "hot"}), (None, {})]:
+                self.assertEqual(руки._погода_прикладу(верх, "K-WEA-04", "warmth_off_temperature",
+                                                       SimpleNamespace(погода=погода)), очікую)
+        for опади, замша in [("snow", True), ("rain", False)]:
+            with patch("ядро.правила_речі.основа.замшева", return_value=замша):
+                self.assertEqual(руки._погода_прикладу(верх, "K-WEA-08", "pile_on_wet_road",
+                                                       SimpleNamespace(опади=опади)),
+                                 {"опади": опади, "замша": замша})
 
     def test_приклади_за_жеребом(self):
         рядки = {str(і): _запис(str(і), "верх" if і < 30 else "низ", фото=[f"https://example.org/{і}"])

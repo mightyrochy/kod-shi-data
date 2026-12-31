@@ -4,16 +4,24 @@
 window.MirrorAssembly = (() => {
   const reasons = new Map([
     ['not_in_her_size','Не твій розмір'], ['size_now_out','Твій розмір розкупили'],
-    ['not_protected_from_wet','Промокне'], ['warmth_off_temperature','Не для цієї температури'],
+    ['not_protected_from_wet','Промокне'], ['warmth_off_temperature','Не на цю погоду'],
     ['smooth_sole_on_ice','Слизька підошва'], ['mesh_pair_in_frost','Сітка на морозі'],
-    ['low_warm_pair_in_frost','Закоротке для морозу'], ['pile_on_wet_road','Ворс на мокрій дорозі'],
-    ['outerwear_not_warm','Не досить тепле'], ['outerwear_not_closed','Не застібається'],
+    ['low_warm_pair_in_frost','Закоротке для морозу'], ['pile_on_wet_road','Зіпсується від вологи'],
+    ['outerwear_not_warm','Замерзнеш'], ['outerwear_not_closed','Не застібається'],
+    ['swimwear_off_beach','Для пляжу'], ['swim_shorts_out_of_place','Для пляжу'],
+    ['shoes_not_warm','Замерзнеш'], ['shoes_not_boots','Замерзнеш'],
     ['її_розмір','Не твій розмір'], ['її_відмова','Ти це виключаєш'],
-    ['K-OCC-01','Не для цієї нагоди'], ['K-WEA-01','Не захистить від негоди'],
-    ['K-WEA-04','Не для цієї температури'], ['K-WEA-05','Зіпсується від вологи'],
+    ['K-OCC-01','Не пасує до жалоби'], ['K-WEA-01','Не захистить від негоди'],
+    ['K-WEA-04','Не на цю погоду'], ['K-WEA-05','Зіпсується від вологи'],
     ['K-WEA-06','Слизька підошва'], ['K-WEA-08','Зіпсується від вологи'], ['K-OUT-20','Не гріє']
   ]);
-  const reasonFor = item => reasons.get(item.причина) || reasons.get(item.межа);
+  function reasonFor(item) {
+    if (item.тепло === 'cold') return 'Замерзнеш';
+    if (item.тепло === 'hot') return 'Буде спекотно';
+    if (item.опади === 'snow') return item.замша ? 'Сніг зіпсує замшу' : 'Зіпсується від снігу';
+    if (item.опади === 'rain') return item.замша ? 'Дощ зіпсує замшу' : 'Зіпсується від дощу';
+    return reasons.get(item.причина) || reasons.get(item.межа);
+  }
   const element = (tag, cls, text) => {
     const el = document.createElement(tag);
     el.className = cls;
@@ -39,7 +47,7 @@ window.MirrorAssembly = (() => {
     for (const value of colors.filter(Boolean)) {
       const dot = element('i','');
       dot.style.backgroundColor = value;
-      dot.style.setProperty('--arrive',delay + row.childElementCount * 1800 + 'ms');
+      dot.style.setProperty('--arrive',delay + row.childElementCount * (cls === 'assembly-tones' ? 1450 : 850) / Math.max(1,colors.length-1) + 'ms');
       if (dot.style.backgroundColor) row.append(dot);
     }
     return row;
@@ -130,7 +138,11 @@ window.MirrorAssembly = (() => {
       const left_out = [];
       for (const row of sieve.причини || []) {
         const reason = reasonFor(row);
-        if (reason) left_out.push({reason,count:row.кількість,...(row.приклад ? {example:row.приклад} : {})});
+        if (!reason) continue;
+        let group = left_out.find(x => x.reason === reason);
+        if (!group) left_out.push(group = {reason,count:0});
+        group.count += row.кількість;
+        if (row.приклад && !group.example) group.example = row.приклад;
       }
       const looks = events.find(x=>x.крок === 'начерки')?.образи;
       const next = {...facts};
@@ -180,10 +192,10 @@ window.MirrorAssembly = (() => {
 
     const face = element('div','assembly-face');
     const tones = swatches(info.tones || [],'assembly-tones',350);
-    const palette = swatches(info.colors || [],'assembly-palette',tones.childElementCount*1800+900);
+    const palette = swatches(info.colors || [],'assembly-palette',tones.childElementCount ? 1800 : 450);
     const portrait = info.portrait && photo({фото:info.portrait,назва:'Портрет'});
     face.append(tones,palette);
-    stage.append(face);
+    body.insertBefore(face,stage);
     const phrases = voices.get(run)?.pending || new Map();
     function change(step, label) {
       root.dataset.step = step;
@@ -191,10 +203,21 @@ window.MirrorAssembly = (() => {
       words.textContent = phrases.get(step) || '';
     }
     change('кольори','Кольори');
-    let timer, frame, filter, drafts, choiceDeadline, cards, playing, read = 0;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const hold = reduced ? 0 : palette.childElementCount || tones.childElementCount ? 4400 : 0;
+    const startAt = performance.now() + hold;
+    let filter, drafts, choice, cards, playing, read = 0, closing = false;
+    const timers = new Map();
+    function cancel(fn) {
+      clearTimeout(timers.get(fn));
+      timers.delete(fn);
+    }
     function later(fn, ms) {
-      clearTimeout(timer);
-      timer = setTimeout(() => { if (root.isConnected) fn(); },ms);
+      cancel(fn);
+      timers.set(fn,setTimeout(() => {
+        timers.delete(fn);
+        if (root.isConnected) fn();
+      },ms));
     }
     function showPortrait() {
       if (portrait.pending) later(showPortrait,80);
@@ -202,56 +225,57 @@ window.MirrorAssembly = (() => {
     }
     if (portrait) showPortrait();
 
-    // Лічба між двома відомими числами. Новий зріз уточнює кінцеве число.
-    function count(event) {
-      const {каталог,розглядає,залишено} = event;
+    // Знімки відмов, які не відкрились, не сповільнюють лічбу й не займають кадру.
+    function count(done = false) {
+      const {каталог,розглядає,залишено} = filter.event;
       const end = розглядає ?? залишено;
       if (!Number.isFinite(end)) return;
-      const label = розглядає == null ? 'Підходить сьогодні' : 'Дивиться стилістка';
-      live.textContent = label + ' · ' + end;
+      const left = done ? 0 : filter.items.filter(x => x.pending || x.img).length;
       const start = filter.value ?? каталог ?? end;
-      const began = performance.now();
-      cancelAnimationFrame(frame);
-      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-      function tick() {
-        const part = reduced ? 1 : Math.min(1,(performance.now()-began)/3200);
-        filter.value = Math.round(end+(start-end)*(1-part)**2);
-        filter.number.textContent = filter.value.toLocaleString('uk-UA');
-        filter.label.textContent = part < 1 ? 'Відсів' : label;
-        if (part < 1 && root.isConnected) frame = requestAnimationFrame(tick);
-      }
-      tick();
+      filter.value = left ? end + Math.ceil((start-end)*left/(left+1)) : end;
+      filter.number.textContent = filter.value.toLocaleString('uk-UA');
+      const label = left ? 'Відсів' : розглядає == null ? 'Підходить сьогодні' : 'Дивиться стилістка';
+      filter.label.textContent = label;
+      live.textContent = left ? label : label + ' · ' + end;
     }
     function nextItem() {
       const i = filter.items.findIndex(x => x.img);
       if (i < 0) {
         if (filter.items.some(x => x.pending)) later(nextItem,100);
+        else count(true);
         return;
       }
       const [entry] = filter.items.splice(i,1);
       const tile = element('figure','assembly-rejected');
       tile.append(entry.img,element('figcaption','',entry.reason));
       filter.slot.replaceChildren(tile);
+      count();
       later(nextItem,1050);
+    }
+    function startFilter() {
+      if (cards || closing) return;
+      change('відсів','Відсів');
+      stage.replaceChildren(filter.number,filter.label,filter.slot);
+      filter.started = true;
+      filter.number.textContent = filter.event.каталог?.toLocaleString('uk-UA') || '';
+      filter.label.textContent = 'Відсів';
+      nextItem();
     }
     function filtering(event) {
       if (filter) {
-        if (!drafts) count(event);
+        filter.event = event;
+        if (root.dataset.step === 'відсів' && !filter.items.some(x => x.pending || x.img)) count(true);
         return;
       }
-      change('відсів','Відсів');
-      const number = element('strong','assembly-count');
-      const label = element('div','assembly-label');
-      const slot = element('div','assembly-stream');
-      stage.replaceChildren(number,label,slot);
       const items = [];
-      for (const item of event.приклади) {
+      for (const item of event.приклади || []) {
         const reason = reasonFor(item);
         if (reason) items.push(Object.assign(photo(item),{reason}));
       }
-      filter = {number,label,slot,items};
-      count(event);
-      nextItem();
+      filter = {event,items,number:element('strong','assembly-count'),label:element('div','assembly-label'),
+        slot:element('div','assembly-stream')};
+      if (performance.now() >= startAt) startFilter();
+      else later(startFilter,startAt-performance.now());
     }
     function markCards() {
       if (!cards) return;
@@ -261,32 +285,55 @@ window.MirrorAssembly = (() => {
       if (live.textContent !== label) live.textContent = label;
     }
     function closeLooks() {
-      if (cards || !choiceDeadline || playing) return;
+      if (closing || cards || !choice || playing) return;
+      closing = true;
+      cancel(startFilter);
+      cancel(nextItem);
       stage.classList.add('assembly-faded');
       later(() => {
         change('вибір','Картки');
         cards = element('div','assembly-cards');
-        for (let i=0;i<4;i++) cards.append(element('i',''));
+        for (let i=0;i<4;i++) {
+          const card = element('i','');
+          card.innerHTML = window.Hand.cover(window.MirrorMaterial.get());
+          cards.append(card);
+        }
         stage.replaceChildren(cards);
         stage.classList.remove('assembly-faded');
         markCards();
       },550);
     }
     function nextLook() {
-      const i = drafts.findIndex(look => look.items.some(x => x.img));
-      if (i < 0) {
-        // Подія вибору не обриває готових начерків. На зависле фото після неї не чекаємо.
-        if ((!choiceDeadline || performance.now() < choiceDeadline) && drafts.some(look => look.items.some(x => x.pending))) {
-          later(nextLook,100);
+      if (performance.now() < startAt || (performance.now() < readyBy &&
+            drafts.some(look => look.items.some(item => item.photo.pending)))) {
+        later(nextLook,60);
+        return;
+      }
+      if (!ordered) {
+        // На межі очікування фіксуємо склад кожного кадру. Запізніле фото не пересуває вже видиму річ.
+        for (const look of drafts) {
+          look.items = look.items.filter(item => item.photo.img);
+          look.clothed = look.items.some(item => ['сукня','комплект','верх','низ'].includes(item.slot));
+        }
+        const clothed = drafts.some(look => look.clothed);
+        drafts = drafts.filter(look => look.items.length && (!clothed || look.clothed))
+          .sort((a,b) => b.items.length/b.total-a.items.length/a.total || b.items.length-a.items.length);
+        ordered = true;
+        cancel(startFilter);
+        cancel(nextItem);
+        if (filter?.started && root.dataset.step === 'відсів') {
+          count(true);
+          later(nextLook,180);
           return;
         }
+      }
+      const look = drafts.shift();
+      if (!look) {
         playing = false;
         closeLooks();
         return;
       }
-      const [look] = drafts.splice(i,1);
       if (root.dataset.step !== 'начерки') {
-        cancelAnimationFrame(frame);
         change('начерки','Начерки');
         stage.replaceChildren(element('div','assembly-history'));
       }
@@ -294,24 +341,31 @@ window.MirrorAssembly = (() => {
       if (previous) stage.firstChild.append(previous);
       const group = element('div','assembly-look');
       group.dataset.look = look.id;
-      for (const item of look.items) if (item.img) group.append(item.img);
+      for (const item of look.items) {
+        item.photo.img.dataset.slot = item.slot;
+        group.append(item.photo.img);
+      }
       stage.append(group);
       later(nextLook,1950);
     }
+    let readyBy, ordered;
     function receive(event) {
       if (!event || !root.isConnected) return;
       if (event.крок === 'відсів') filtering(event);
       if (event.крок === 'начерки') {
         const main = ['сукня','комплект','верх','низ','верхній_шар','взуття','сумка'];
         playing = true;
+        ordered = false;
+        readyBy = performance.now()+2500;
         drafts = event.образи.map(look => {
           const pieces = main.map(slot => look.речі.find(item => item.слот === slot)).filter(Boolean);
-          return {id:look.ід,items:(pieces.length ? pieces : look.речі.slice(0,4)).map(photo)};
+          const items = pieces.map(item => ({slot:item.слот, photo:photo(item)}));
+          return {id:look.ід,total:items.length,items};
         });
-        later(nextLook,150);
+        later(nextLook,50);
       }
       if (event.крок === 'вибір') {
-        choiceDeadline = performance.now() + 2000;
+        choice = true;
         closeLooks();
       }
       if (event.крок === 'збій') {
@@ -325,8 +379,8 @@ window.MirrorAssembly = (() => {
       }
     }
     function stopTimers() {
-      clearTimeout(timer);
-      cancelAnimationFrame(frame);
+      for (const handle of timers.values()) clearTimeout(handle);
+      timers.clear();
     }
     shows.set(run,{
       say(step,text) {
