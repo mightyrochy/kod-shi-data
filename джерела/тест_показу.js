@@ -10460,6 +10460,18 @@ async function звіритиЛюдинуПісляОбразуП(){
               && в.вибір_кольору.обрала.base === 'conversation' && в.автори.акцент === 'conversation', {відповідь, в});
           }
         }
+        const тло = {...взятий, вибір: {...взятий.вибір, темне: 'black', світле: 'white'},
+          кольори: [['основа', 'dark_gray'], ['темне', 'black'], ['світле', 'white'], ['акцент', 'deep_green']]
+            .map(([роль, ключ]) => ({роль, ...к(ключ)}))};
+        for (const [автори, гама] of [[{темне: 'her', світле: 'her'}, {}],
+                                       [{темне: 'conversation', світле: 'stylist'}, {gamut: 'stylist'}]]){
+          await сказати(`записатиГотовуП(${JSON.stringify(тло)}, 'her', ПАЛІТРА, ${JSON.stringify(автори)});`,
+            {base: 'dark_gray', accent: 'moderate_red', ...гама});
+          const в = стан(w).вхід;
+          тест('#7849: названа пара зберігає у вході збору авторів незміненого тла ' + JSON.stringify(автори),
+            в.темне === 'black' && в.світле === 'white' && в.автори?.темне === автори.темне
+            && в.автори.світле === автори.світле && в.автори.акцент === 'conversation', в);
+        }
         for (const base of ['strong_blue', 'dark_brown']){
           const відповідь = await w.eval(`інструментомП({name:'set_palette', args:{base:'${base}'}})`);
           const в = стан(w).вхід;
