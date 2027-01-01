@@ -83,6 +83,8 @@ window.MirrorMaterial = (() => {
   let paintId=0;
   function reveal(host, {startedAt=Date.now(), stage=0, complete=false}={}) {
     const theme=active;
+    if (theme==='vytynanka' && host.closest('#mirror-making') && !complete)
+      return MirrorAssembly.paper(host, {startedAt,stage,theme});
     host.innerHTML=window.Hand.art(theme,'building');
     const svg=host.querySelector('svg'), reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
     const cuts=[...svg.querySelectorAll('.vt-pr')];
