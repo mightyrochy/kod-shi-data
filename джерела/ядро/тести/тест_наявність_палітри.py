@@ -23,6 +23,20 @@ class НаявністьПалітри(TestCase):
         self.addCleanup(файл.stop)
         self.addCleanup(кольори_каталогу._з_вантажу.cache_clear)
 
+    def test_пасма_як_друга_основа(self):
+        """#7869. Портрет 882 з проби #6853. Для світлих кінців у тлі місця немає."""
+        from ядро.тести.тест_готові_палітри import палітри, профіль
+
+        поля = dict(skin_depth="light", skin_undertone="olive", hair_depth="mid_deep", hair_tone="copper",
+                    hair_grey="none", eye_depth="light", eye_family="grey", clarity="mid_chroma",
+                    hair_more=[dict(depth="light", tone="golden", place="ends")])
+        меню = палітри(профіль(поля, {"метал": "золото"}))["готові"]
+        self.assertEqual(len(меню), 4)
+        self.assertEqual(меню[0]["вибір"]["база"], "grayish_brown")
+        self.assertEqual(меню[-1]["вибір"]["база"], "light_grayish_yellowish_brown")
+        self.assertEqual(меню[-1]["вибір"]["схема"], кс.СХЕМА_АКЦЕНТ)
+        self.assertEqual(меню[-1]["чому"][0]["код"], "palette_base_echoes_hair")
+
     def test_двадцятеро_з_прогону(self):
         портрети = json.loads((ДАНІ / "портрети.json").read_text(encoding="utf-8"))
         for хто, р in портрети.items():
