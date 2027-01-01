@@ -1342,9 +1342,9 @@
     });
   }
   // «Ця спідниця тисне», сказане в розмові, — те саме, що форми «Посадка й стан» і «Змінити річ». Повертає річ, як її записано, а
-  // null — речі за номером уже нема чи нема що записати.
+  // null — речі за ід уже нема чи нема що записати.
   async function markThing(id,said){
-    const ctx=scope(),thing=(await ownThings()).find(p=>p.ід===id);
+    const ctx=scope(),thing=(await ownThings()).find(p=>p.запис?.id===id);
     if(!thing||!['fit','wear','colour','record','name'].some(k=>said[k]))return null;
     const same=p=>p.id===thing.запис.id;
     const d=await change(d=>{
