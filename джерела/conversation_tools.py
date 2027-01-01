@@ -25,6 +25,7 @@ from ядро.місце_речі import ЙОГО_СЛОТИ as _ЙОГО_СЛО
 from ядро.пошук_покупки import НЕ_ЇЙ, ПАРАМЕТРИ as ПАРАМЕТРИ_ПОШУКУ, ЩЕ as _ЩЕ
 from ядро.слова_правил.розмова import ТЕМИ as _ТЕМИ_ПИТАННЯ
 from ядро.стать import ЖІНКА as _ЖІНКА
+from ядро.поняття import ЧАСТИНИ_ПАЛІТРИ
 
 # Якою має бути нова річ образу: місце — коли просить іншого виду, решта — тими самими ключами, що й у пошуку.
 # лише місця, на які складання має речі (`місце_речі.місця_зміни`); чоловікові його місця дає `схема_виклику`
@@ -58,9 +59,11 @@ def _запит_видалення(що, перелік, дія):
     }
 
 
-_ЧАСТИНИ_ПАЛІТРИ = ("scheme", "gamut", "base", "accent")
-# Колір стоїть у `palette_options` раз (частина `hue`) і годиться і для основи, і для яскравого.
-_ЗАПИСИ_ЧАСТИНИ = {"base": ("base", "hue"), "accent": ("accent", "hue")}
+_ЧАСТИНИ_ПАЛІТРИ = ("scheme", "gamut", *ЧАСТИНИ_ПАЛІТРИ)
+# Колір стоїть у `palette_options` раз (частина `hue`) і годиться для всіх ролей.
+_ЗАПИСИ_ЧАСТИНИ = {к: (к, "hue") for к in ЧАСТИНИ_ПАЛІТРИ}
+_РОЛІ_БАРВ = {"base": "Main hue", "accent": "Bright detail", "light": "Additional lighter hue",
+              "dark": "Additional darker hue"}
 
 
 ІНСТРУМЕНТИ = {
@@ -286,25 +289,33 @@ _ЗАПИСИ_ЧАСТИНИ = {"base": ("base", "hue"), "accent": ("accent", "h
     # основи показаної гами — лише порахованої палітри; `stylist` — чип «хай обере стилістка» своєї частини. Частину
     # ключа звіряє показ (`обратиПалітруП`). Схема з дії стає тим самим фактом дня, що й `facts.palette`.
     "set_palette": {
-        "робить": "показати її палітру в розмові (порахувати, коли ще нема) і обрати схему, гаму, основу чи акцент або лишити їх "
+        "робить": "показати її палітру в розмові (порахувати, коли ще нема) і обрати схему, гаму й барви або лишити їх "
                   "стилістці — як дотик чипа на екрані «Палітра»",
         "для_моделі": "shows her palette or sets parts (calmer: tonal, stylist clears). Item search: find_item",
         "коли": "",
         "вхід": {"type": "object", "additionalProperties": False, "properties": {
-            к: {"type": "string", "minLength": 1} for к in _ЧАСТИНИ_ПАЛІТРИ}},
+            к: {"type": "string", "minLength": 1, **({"description": _РОЛІ_БАРВ[к]} if к in _РОЛІ_БАРВ else {})}
+            for к in _ЧАСТИНИ_ПАЛІТРИ}},
         "переліки": dict.fromkeys(_ЧАСТИНИ_ПАЛІТРИ, "palette_options"),
         "частини": {к: _ЗАПИСИ_ЧАСТИНИ.get(к, (к,)) for к in _ЧАСТИНИ_ПАЛІТРИ},
         "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи палітру пораховано й обрано все назване"},
             "палітра": {"type": "object", "description": "знімок кольорів та схеми на час репліки"},
             "збій": {"type": "string", "description": "чому палітри нема: кольорів профілю нема чи бракує, збій"},
-            "не_обрано": {"type": "array", "items": {"enum": ["base", "gamut", "scheme", "accent"]},
-                          "description": "частини, чийого ключа вже нема в ряду"},
+            "не_обрано": {"type": "array", "items": {"enum": list(_ЧАСТИНИ_ПАЛІТРИ)},
+                          "description": "частини, яких не вдалося поставити"},
+            "пропущені": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                "required": ["причина"], "oneOf": [{"required": ["назва"]}, {"required": ["частина"]}],
+                "properties": {"назва": {"type": "string", "minLength": 1}, "частина": {"enum": ["scheme", "gamut"]},
+                               "причина": {"enum": ["поєднання", "відмова", "немає"]}}}},
+            "відмовлено": {"type": "array", "items": {"type": "string", "minLength": 1},
+                           "description": "ключі барв, від яких людина відмовилася на цей день"},
+            "змінено": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                "required": ["частина", "було", "назва"], "properties": {
+                    "частина": {"enum": list(_ЧАСТИНИ_ПАЛІТРИ)}, "було": {"type": "string"},
+                    "назва": {"type": ["string", "null"]}}}},
             "застосовано": {"type": "object", "additionalProperties": False, "properties": {
-                "base": {"type": "string", "minLength": 1},
-                "scheme": {"type": "string", "minLength": 1},
-                "accent": {"type": "string", "minLength": 1},
-                "gamut": {"type": "string", "minLength": 1}},
+                к: {"type": "string", "minLength": 1} for к in _ЧАСТИНИ_ПАЛІТРИ},
                 "description": "застосовані ключі названих частин; stylist передає вибір стилістці"}}},
         "показ": "картка під реплікою з кольорами й кнопкою «Змінити», за браку даних — той самий напис, що на екрані",
         "функція": "обратиПалітруП",
@@ -444,7 +455,7 @@ _ЗАПИСИ_ЧАСТИНИ = {"base": ("base", "hue"), "accent": ("accent", "h
                                    "wear — the signs of wear she named)"},
             "palette_options": {"вхід": "палітра", "поля": {"id": "ід", "part": "частина", "name": "мітка",
                                                              "advised": "радимо", "chosen": "обрано"},
-                                "опис": "schemes, gamuts and colours; any colour can be the base or the accent. advised — one of her "
+                                "опис": "schemes, gamuts and colours; any hue fits any role. advised — one of her "
                                         "own colours, chosen — set now"}}
 
 
@@ -485,8 +496,7 @@ def _вхід(ім, підготувати_основи, з_записом=False
     if ім != "set_palette" or not підготувати_основи:
         return вхід
     підготовка = {"type": "boolean", "const": True, "description":
-                  "For unlisted base or accent or another gamut, send true and any chosen gamut, "
-                  "omitting base and accent until IDs arrive."}
+                  "For unlisted hues or another gamut, send true and any chosen gamut. Wait for hue IDs."}
     return {**вхід, "properties": {**вхід["properties"], "prepare_base": підготовка}}
 
 

@@ -11,6 +11,8 @@ from functools import cached_property, wraps
 from types import MappingProxyType
 from dataclasses import InitVar, dataclass, field, fields
 
+# Ролі кольорів на дроті, у порядку чергування добору.
+ЧАСТИНИ_ПАЛІТРИ = ("base", "accent", "dark", "light")
 НЕВІДОМО = "невідомо"
 НЕ_ПЕВНИЙ = "не_певний"
 # Дріт: чого вона не казала (прикраси, побажання, мета, схема), — не «unknown» (факту нема), а «not_said»: стилістка
@@ -379,7 +381,7 @@ class Ситуація(_Поняття):
             }) if self.не_прийнято else None)
         if self.слова_барв is not None:
             if not isinstance(self.слова_барв, (list, tuple)) or any(
-                not isinstance(з, (list, tuple)) or len(з) != 4 or з[0] not in ("base", "accent", "")
+                not isinstance(з, (list, tuple)) or len(з) != 4 or з[0] not in (*ЧАСТИНИ_ПАЛІТРИ, "")
                 or з[2] not in ("названі_речі", "бажання", "опис_дня") or not all(isinstance(ч, str) for ч in з)
                 for з in self.слова_барв
             ):

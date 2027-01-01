@@ -6594,11 +6594,23 @@
           },
           "base": {
            "type": "string",
-           "minLength": 1
+           "minLength": 1,
+           "description": "Main hue"
           },
           "accent": {
            "type": "string",
-           "minLength": 1
+           "minLength": 1,
+           "description": "Bright detail"
+          },
+          "dark": {
+           "type": "string",
+           "minLength": 1,
+           "description": "Additional darker hue"
+          },
+          "light": {
+           "type": "string",
+           "minLength": 1,
+           "description": "Additional lighter hue"
           }
          }
         }

@@ -10682,6 +10682,128 @@ async function звіритиЛюдинуПісляОбразуП(){
           window._р = await обратиПалітруП(${JSON.stringify(а)});
           return JSON.stringify({р: window._р, слова: JSON.stringify(наслідокПалітриП(window._р) || ''), вибір: ВИБІР}); })()`));
         const взяти = `записатиГотовуП(${JSON.stringify(взятий)}, 'her', ПАЛІТРА);`;
+        {
+          const виклик = args => w.eval(`інструментомП({name:'set_palette', args:${JSON.stringify(args)}})`);
+          for (const кроки of [[{base:'black', light:'white', accent:'strong_purple'}],
+                               [{base:'black'}, {light:'white'}, {accent:'strong_purple'}],
+                               [{accent:'strong_purple', base:'black'}, {light:'white'}]]){
+            w.eval("ПАЛІТРА = window._відповідьПалітр; готовуЛишитиСтилістціП(); " + взяти);
+            let р;
+            for (const а of кроки) р = await виклик(а);
+            const в = стан(w).вхід;
+            тест('#7883: чорне з білим і фіолетовим ' + JSON.stringify(кроки),
+              р.done && р.палітра?.кольори.some(к => к.роль === 'світле' && к.ключ === 'white')
+              && в.вибір_кольору.база === 'black' && в.акцент === 'strong_purple'
+              && в.світле === 'white' && в.автори?.світле === 'conversation', {в, р});
+          }
+          const р = await виклик({base:'black', light:'white', accent:'strong_purple', dark:'vivid_yellow'});
+          const факт = w.eval('наслідокПалітриП')(р);
+          тест('#7883: несумісна барва названа, решта є',
+            !р.done && р.застосовано?.light === 'white' && !р.застосовано.dark && р.не_обрано.join() === 'dark'
+            && факт.not_set[0].colour === к('vivid_yellow').назва && факт.not_set[0].why === 'does not fit this combination', {р, факт});
+          const картка = w.eval('карткаІнструментаП')(р);
+          тест('#7883: без слова стилістки картка називає відсутній колір без назви ролі',
+            картка.textContent.includes('«' + к('vivid_yellow').назва + '»') && !картка.textContent.includes('темне'), картка.textContent);
+          const заміна = await виклик({light:'strong_red'});
+          тест('#7883: невдала заміна лишає білий', !заміна.done && стан(w).вхід.світле === 'white', заміна);
+          const інша = await виклик({base:'strong_blue', accent:'vivid_yellow'});
+          тест('#7883: зміна пари зберігає названий білий',
+            інша.done && стан(w).вхід.світле === 'white' && !w.eval('наслідокПалітриП')(інша)?.not_set, інша);
+          const всі = await виклик({base:'medium_gray', light:'white', dark:'black', accent:'strong_purple'});
+          тест('#7883: чотири барви стали разом', всі.done && всі.застосовано.dark === 'black'
+            && стан(w).вхід.автори.темне === 'conversation' && всі.палітра.кольори.length === 4, всі);
+          // Слова вже потрапили в день, коли сторінка довідується, чи став колір.
+          const початок = await виклик({base:'black', accent:'strong_blue', light:'light_purple', dark:'stylist'});
+          тест('#7883: початковий фіолетовий став', початок.done && стан(w).вхід.світле === 'light_purple', початок);
+          const міст = w.eval('містП'), було = w.eval('СИТУАЦІЯ_ЯДРА_П');
+          const порожня = () => обєктПітона('import json, sys; from ядро import ситуація; '
+            + 'print(json.dumps(ситуація.порожня(json.loads(sys.argv[1])).в_json()))', w.eval('датаЯдраП()'));
+          const правка = w.правкаЯдромП, розмова = w.eval('розмоваЯдраП()');
+          for (const інша of [false, true]){
+            const правки = [];
+            w.правкаЯдромП = (поле, зміни) => { if (поле === 'барви_набору') правки.push(зміни); };
+            const день = порожня();
+            день.слова_барв = [['base','black','опис_дня','чорний'], ['accent','strong_purple','опис_дня','фіолетовий']];
+            w.eval('СИТУАЦІЯ_ЯДРА_П = {розмова: розмоваЯдраП(), ситуація: ' + JSON.stringify(день) + '}');
+            w.містП = async (ім, дані) => {
+              const відповідь = await міст(ім, дані);
+              if (ім === 'барва_набору'){
+                if (інша) w.eval('РОЗМОВА_ЯДРА_П = новаРозмоваЯдраП()');
+                w.eval('СИТУАЦІЯ_ЯДРА_П = {розмова: розмоваЯдраП(), ситуація: {...СИТУАЦІЯ_ЯДРА_П.ситуація}}');
+              }
+              return відповідь;
+            };
+            const р = await w.eval("обратиПалітруП({base:'strong_purple', dark:'black', light:'white', accent:'vivid_yellow'})");
+            тест('#7883: поки складався набір, ' + (інша ? 'змінили розмову' : 'надійшла правка тієї ж розмови'),
+              !р.не_обрано.length && (інша ? !правки.length : правки.length === 1 && правки[0].dark === 'black'
+                && правки[0].base === 'strong_purple' && правки[0].accent === 'vivid_yellow'), {р, правки});
+            w.eval('РОЗМОВА_ЯДРА_П = ' + JSON.stringify(розмова));
+          }
+          w.правкаЯдромП = правка;
+          w.містП = async (ім, дані) => ім === 'ядро' && дані.дія === 'правка'
+            ? обєктПітона('import sys, bridge; print(bridge.виклик("ядро", sys.argv[1]))', дані) : міст(ім, дані);
+          w.__доБарв = було;
+          w.eval('СИТУАЦІЯ_ЯДРА_П = window.__доБарв');
+          await виклик({base:'black', accent:'strong_blue', light:'light_purple', dark:'stylist'});
+          for (const [роль, код, слово, родина] of [['dark', 'vivid_yellow', 'жовтий', 'yellow'],
+                                                  ['light', 'strong_green', 'зелений', 'green']]){
+            const день = порожня();
+            день.сказала.бажання = {значення: [{'colours.family':[родина]}], джерело:'її_слова', уривок:[слово]};
+            день.сказала.опис_дня = {значення: [{текст:'She wants purple.', про:'palette', уривок:'фіолетовий'}],
+                                     джерело:'вивела', уривок:['фіолетовий']};
+            день.слова_барв = [['light','light_purple','опис_дня','фіолетовий'], [роль,код,'бажання',слово]];
+            w.eval('СИТУАЦІЯ_ЯДРА_П = {розмова: розмоваЯдраП(), ситуація: ' + JSON.stringify(день) + '}');
+            const відповідь = await виклик({[роль]:код});
+            await w.eval('ЧЕРГА_РОЗМОВИ_ЯДРА_П');
+            const випадок = обєктПітона('import sys, json; from ядро import ситуація, запит; '
+              + 'print(json.dumps(запит._випадок(ситуація.з_json(json.loads(sys.argv[1])))))', w.eval('ситуаціяЯдраП()'));
+            тест('#7883: ' + слово + ' не став, у запиті лишився фіолетовий',
+              !відповідь.done && відповідь.не_обрано.join() === роль && стан(w).вхід.світле === 'light_purple'
+              && випадок.wishes === 'not_said' && випадок.her_day_in_words === 'She wants purple.',
+              {відповідь, побажання: випадок.wishes, опис: випадок.her_day_in_words});
+          }
+          const доСкасувань = стан(w).вибір;
+          for (const [барви, роль] of [
+            [{base:'black', light:'white', accent:'strong_purple'}, 'accent'],
+            [{base:'black', light:'white', accent:'strong_purple'}, 'base'],
+            [{base:'black', light:'white', accent:'strong_purple'}, 'light'],
+            [{base:'dark_blue', light:'white', dark:'black'}, 'base'],
+            [{base:'dark_blue', light:'white', dark:'black'}, 'dark']
+          ]){
+            w.eval("СИТУАЦІЯ_ЯДРА_П = window.__доБарв; ПАЛІТРА = window._відповідьПалітр; готовуЛишитиСтилістціП(); " + взяти);
+            await w.eval('ЧЕРГА_РОЗМОВИ_ЯДРА_П');
+            const поставлено = await виклик(барви);
+            await w.eval('ЧЕРГА_РОЗМОВИ_ЯДРА_П');
+            const день = порожня(), записи = Object.entries(барви);
+            const родина = код => ({strong_purple:'purple',dark_blue:'blue'})[код] || код;
+            день.сказала.бажання = {значення: записи.map(([,код]) => ({'colours.family':[родина(код)]})),
+              джерело:'її_слова', уривок:записи.map(([,код]) => к(код).назва)};
+            день.слова_барв = записи.map(([ч,код]) => [ч,код,'бажання',к(код).назва]);
+            w.eval('СИТУАЦІЯ_ЯДРА_П = {розмова: розмоваЯдраП(), ситуація: ' + JSON.stringify(день) + '}');
+            const відповідь = await виклик({[роль]:'stylist'});
+            await w.eval('ЧЕРГА_РОЗМОВИ_ЯДРА_П');
+            const запит = обєктПітона('import sys, json; from ядро import ситуація, запит; '
+              + 'print(json.dumps(запит._випадок(ситуація.з_json(json.loads(sys.argv[1])))))', w.eval('ситуаціяЯдраП()'));
+            const решта = записи.filter(([ч]) => ч !== роль);
+            const поле = {base:'база',light:'світле',dark:'темне',accent:'акцент'};
+            const в = стан(w).вхід;
+            const автор = ч => ч === 'base' ? в.вибір_кольору?.обрала?.base : в.автори?.[поле[ч]];
+            const ключ = ч => ч === 'base' ? в.вибір_кольору?.база : в[поле[ч]];
+            тест('#7883: віддати стилістці лише ' + роль + ' з ' + JSON.stringify(барви),
+              поставлено.done && відповідь.done && відповідь.застосовано?.[роль] === 'stylist'
+              && !відповідь.пропущені?.length && !['conversation','her'].includes(автор(роль))
+              && решта.every(([ч,код]) => ключ(ч) === код && автор(ч) === 'conversation'
+                && відповідь.палітра?.кольори.some(к => к.ключ === код && к.роль === (ч === 'base' ? 'основа' : поле[ч])))
+              && запит.wishes.value?.flatMap(р => р['colours.family']).sort().join() === решта.map(([,код]) => родина(код)).sort().join(),
+              {в, поставлено, відповідь, бажання:запит.wishes});
+          }
+          w.eval('ВИБІР = ' + JSON.stringify(доСкасувань));
+          w.містП = міст;
+          w.eval('СИТУАЦІЯ_ЯДРА_П = window.__доБарв');
+          const пара = await виклик({base:'strong_blue', accent:'vivid_yellow'});
+          тест('#7883: зміна пари повідомляє про втрату несумісного фіолетового',
+            пара.done && w.eval('наслідокПалітриП')(пара).not_set.some(п => п.colour === к('light_purple').назва), пара);
+        }
         /* #7849. Обидві відповіді set_palette з дня Соломії й Остапа, потім інші пари. */
         for (const [base, accent, підготовка] of [
           ['light_grayish_yellowish_brown', 'moderate_green', {scheme: 'neutrals_plus_accent'}],

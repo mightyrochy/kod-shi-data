@@ -481,6 +481,76 @@ class Н4(unittest.TestCase):
                 self.assertIsNone(збій)
                 self.assertEqual(частини["tool"]["args"], аргументи)
 
+    def test_чотири_кольори_в_розмові_й_заміна_тла(self):
+        import conversation_tools
+
+        дата = "2026-12-20"
+        барви = {"base": "medium_gray", "light": "white", "dark": "black", "accent": "strong_purple"}
+        екран = {"палітра": [{"ід": к, "частина": "hue"} for к in барви.values()]}
+        г = ч1.хід({"сказано": "Гаразд.", "дата": дата, "репліки": її("Сіре з білим, чорним і фіолетовим"),
+                    "ситуація": None, "інструменти": conversation_tools.для_ядра(екран)})
+        self.assertEqual(next(г).вид, "розмова")
+        слова = [1, 2, 3, 4, 5, 6]
+        в = {"reply": "Гаразд.", "need": "none", "facts": {}, "app_action": {
+            "intent": "requested", "words": слова, "tool": {"name": "set_palette", "args": барви}},
+            "story": [{"text": "Grey with black, white and purple.", "about": "palette", "words": слова}]}
+        with self.assertRaises(StopIteration) as кінець:
+            г.send({"текст": json.dumps(в)})
+        день, збій, частини = кінець.exception.value
+        self.assertIsNone(збій)
+        self.assertEqual(частини["tool"]["args"], барви)
+        self.assertEqual({р: к for р, к, *_ in день.слова_барв}, барви)
+        новий = ч1.правка(день, "барви_набору", {"light": "stylist", "dark": "deep_blue"}, дата)
+        self.assertEqual({р for р, *_ in новий.слова_барв}, {"base", "accent"})
+
+    def test_слова_йдуть_за_кольором_на_інше_місце(self):
+        import conversation_tools
+        from ядро import запит
+
+        перші = {"base": "black", "light": "white", "accent": "strong_purple"}
+        разом = {"base": "strong_purple", "dark": "black", "light": "white", "accent": "vivid_yellow"}
+        екран = {"палітра": [{"ід": к, "частина": "hue"} for к in разом.values()]}
+
+        def хід(день, текст, барви, поле, групи):
+            г = ч1.хід({"сказано": "Гаразд.", "дата": "2026-12-20", "репліки": її(текст),
+                        "ситуація": день.в_json() if день else None, "інструменти": conversation_tools.для_ядра(екран)})
+            next(г)
+            в = {"reply": "Гаразд.", "need": "none", "facts": {}, "app_action": {
+                "intent": "requested", "words": list(range(1, len(текст.split()) + 1)),
+                "tool": {"name": "set_palette", "args": барви}},
+                поле: [{"record": {"colours.family": к}, "words": н} for к, н, _ in групи],
+                "story": [{"text": т, "about": "palette", "words": н} for _, н, т in групи]}
+            with self.assertRaises(StopIteration) as кінець:
+                г.send({"текст": json.dumps(в)})
+            с, збій, частини = кінець.exception.value
+            self.assertIsNone(збій)
+            self.assertEqual(частини["tool"]["args"], барви)
+            return с
+
+        день = хід(None, "чорне з білим і фіолетовий", перші, "wishes",
+                   [(["black", "white"], [1, 2, 3], "Black and white."), (["purple"], [5], "Purple.")])
+        for роль, колір in (("base", "white"), ("light", "black")):
+            новий = ч1.правка(день, "барви_набору", {роль: "stylist"}, None)
+            self.assertEqual(запит._випадок(новий)["wishes"]["value"],
+                             ({"colours.family": (колір,)}, {"colours.family": ("purple",)}))
+            self.assertEqual(запит._випадок(новий)["her_day_in_words"], "Purple.")
+        пара = хід(None, "чорне з білим", {"base": "black", "light": "white"},
+                   "named_items", [(["black", "white"], [1, 2, 3], "Black and white.")])
+        решта = ч1.правка(пара, "барви_набору", {"base": "stylist"}, None)
+        self.assertEqual(list(решта.сказала["названі_речі"][0].запис["colours.family"]), ["white"])
+        день = хід(день, "і ще жовтий додай", {"accent": "vivid_yellow"}, "named_items", [(["yellow"], [3], "Yellow.")])
+        новий = ч1.правка(день, "барви_набору", разом, None)
+        self.assertEqual(запит._випадок(новий)["her_day_in_words"], "Black and white. Purple. Yellow.")
+        self.assertEqual({р: к for р, к, *_ in новий.слова_барв}, разом)
+        self.assertEqual(новий.сказала["бажання"], день.сказала["бажання"])
+        self.assertEqual(новий.сказала["названі_речі"], день.сказала["названі_речі"])
+        заміна = ч1.правка(новий, "барви_набору", {"base": "strong_green"}, None)
+        self.assertEqual(запит._випадок(заміна)["her_day_in_words"], "Black and white. Yellow.")
+        self.assertEqual(заміна.сказала["бажання"].уривок, ("чорне з білим",))
+        невдала = ч1.правка(день, "барви_набору", перші, None)
+        self.assertEqual(запит._випадок(невдала)["her_day_in_words"], "Black and white. Purple.")
+        self.assertEqual(невдала.сказала["названі_речі"], НЕВІДОМО)
+
     def test_підготовлений_хід_палітри_доповнює_записи(self):
         """Друга відповідь тієї самої репліки дістає вже прийнятий день і записує нові поля (#6671)."""
         import conversation_tools
