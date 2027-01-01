@@ -116,6 +116,14 @@ class Слова(TestCase):
             "facts": {"f1": {"why": слова}}, "retry": {"reason": "ask him", "previous_answer": {"his_wish": слова}},
             "pool": {"cols": ["name", "notes"], "rows": [["Her coat", ["warm for him"]]]}})
 
+    def test_інша_стать_це_інша_людина(self):
+        """Чого в каталозі профілю нема: у її профілі — речей чоловікові, у його — жінці."""
+        правило, = [т for ф, т in _сталі() if ф == "запити" and "Only two requests" in т]
+        її, його = правило, про_нього.вказівка(правило)
+        self.assertIn("any thing for a man, whoever he is to her (the shops here hold only women's things)", її)
+        self.assertIn("any thing for a woman, whoever she is to him (the shops here hold only men's things)", його)
+        self.assertIn("A single thing for another man is neither", його)
+
     def test_коди_вертаються(self):
         відповідь = json.dumps({"tool": "mark_her_thing", "hers": True, "who": "her", "her_wish": "she_means", "reply": "Ось"})
         про_нього_ = json.dumps(про_нього.тіло(json.loads(відповідь)))
@@ -203,7 +211,8 @@ class Запити(TestCase):
                 for вид, модель in чоловічі:
                     тіла = [json.loads(п["content"]) for п in модель["messages"]] + [модель.get("response_format")]
                     вказівки = (т.replace(про_нього.ВІН["en"], "") for т in _указівки(тіла))   # там і про саму стилістку
-                    лишилось = {т for т in вказівки if _ЖІНОЧЕ.search(т) or re.search("(?:^|_)(?:her|she)(?:_|$)", т)}
+                    # Річ іншій жінці (дружині, мамі) — не про нього: лише цей вислів
+                    лишилось = {т for т in вказівки if _ЖІНОЧЕ.search(т.replace(про_нього._ІНША_СТАТЬ[1], "")) or re.search("(?:^|_)(?:her|she)(?:_|$)", т)}
                     self.assertEqual((вид, лишилось), (вид, set()))
 
     def test_українською_до_нього_в_його_роді(self):
