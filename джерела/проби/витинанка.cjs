@@ -106,11 +106,23 @@ test('Різання, згин, пелюстки й рух до 104 с. Той �
   at(108);
   assert.equal(card.querySelectorAll('image')[1].getAttribute('href'),card.querySelector('img').src);
   assert.equal(card.querySelector('.paper-opening').getAttribute('ry'),'192');
-  const look=card.querySelectorAll('image')[1];
-  assert.equal(look.getAttribute('preserveAspectRatio'),'xMidYMid meet');
-  const aperture=card.querySelector('.paper-opening');
-  const corner=['x','y'].reduce((r,k)=>r+(Number(look.getAttribute(k))/Number(aperture.getAttribute('r'+k)))**2,0);
-  assert.ok(corner<=1,'чотири кути кадру всередині овалу');
+  const photo=card.querySelector('img'), aperture=card.querySelector('.paper-opening');
+  const height=Number(aperture.getAttribute('ry'))*2;
+  for(const [width,h] of [[3,4],[2,3],[9,16]]){
+    Object.defineProperties(photo,{naturalWidth:{value:width,configurable:true},naturalHeight:{value:h,configurable:true}});
+    photo.dispatchEvent(new w.Event('load'));
+    const frame=card.querySelector('.paper-photo');
+    assert.ok(frame,'окремий кадр постаті з м’якими краями');
+    const shown=Number(frame.getAttribute('height'));
+    assert.ok(Math.abs(shown/height-.86)<.001,'постать заповнює віконце');
+    assert.ok(Math.abs(Number(frame.getAttribute('width'))/shown-width/h)<.001,'пропорції фото збережено');
+    // Вужчі місця овалу біля голови й взуття. Перевіряємо середню половину ширини фото.
+    for(const u of [.25,.75])for(const v of [.05,.95]){
+      const x=Number(frame.getAttribute('x'))+u*Number(frame.getAttribute('width'));
+      const y=Number(frame.getAttribute('y'))+v*shown;
+      assert.ok((x/Number(aperture.getAttribute('rx')))**2+(y/(height/2))**2<=1,'голова й ступні в овалі');
+    }
+  }
   w.close();
 });
 

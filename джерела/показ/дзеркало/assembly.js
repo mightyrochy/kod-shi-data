@@ -264,16 +264,38 @@ window.MirrorAssembly = (() => {
     if(!photo || button.querySelector('svg'))return;
     const face=svg.querySelector('image'),rim=svg.querySelector('.paper-rim');
     const wings=svg.querySelector('.paper-wings'), aperture=svg.querySelector('.paper-opening');
-    const ns=svg.namespaceURI, look=document.createElementNS(ns,'image');
-    look.setAttribute('href',photo.src);
-    look.setAttribute('preserveAspectRatio','xMidYMid meet');
-    // М'яке продовження тла заповнює проміжок між прямокутним кадром і зрізом овалу.
-    const backdrop=document.createElementNS(ns,'use');
-    look.id='paperLook'+(++serial);
-    backdrop.setAttribute('href','#'+look.id);
-    backdrop.setAttribute('transform','scale(1.65)');
-    backdrop.style.filter='blur(19px)';
-    face.after(backdrop,look);
+    const id='paperLook'+(++serial);
+    // Той самий кадр у трьох вікнах. На тло йдуть тільки крайні 4% ліворуч і праворуч.
+    const look=document.createElementNS(svg.namespaceURI,'g');
+    function softEdge(axis){
+      const key=id+axis;
+      // Зверху й знизу швидше повертаємо непрозорість, щоб лишилися маківка й ступні.
+      const stops=axis==='y'?[[0,0],[.03,.88],[.07,1]]:[[0,0],[.016,.12],[.048,.94],[.07,1]];
+      const both=stops.concat(stops.slice().reverse().map(([at,alpha])=>[1-at,alpha]));
+      return '<linearGradient id="'+key+'" x2="'+(axis==='x'?1:0)+'" y2="'+(axis==='y'?1:0)+'">'+
+        both.map(([at,alpha])=>'<stop offset="'+at+'" stop-color="white" stop-opacity="'+alpha+'"/>').join('')+
+        '</linearGradient><mask id="edge'+key+'"><rect width="1000" height="1000" fill="url(#'+key+')"/></mask>';
+    }
+    const strip=(x,left)=>'<svg x="'+x+'" width="501" height="1000" viewBox="'+left+' 0 40 1000" '+
+      'preserveAspectRatio="none" overflow="hidden"><use href="#'+id+'"/></svg>';
+    look.innerHTML='<defs><image id="'+id+'" width="1000" height="1000" preserveAspectRatio="none"/>'+
+      softEdge('x')+softEdge('y')+'</defs>'+
+      '<g style="filter:blur(10px)"><svg class="paper-background" viewBox="0 0 1000 1000" preserveAspectRatio="none">'+
+      strip(0,0)+strip(499,960)+'</svg></g>'+
+      '<svg class="paper-photo" viewBox="0 0 1000 1000" preserveAspectRatio="none">'+
+      '<g mask="url(#edge'+id+'x)"><use href="#'+id+'" mask="url(#edge'+id+'y)"/></g></svg>';
+    look.querySelector('image').setAttribute('href',photo.src);
+    const background=look.querySelector('.paper-background'), frame=look.querySelector('.paper-photo');
+    function size(node,w,h){
+      node.setAttribute('x',-w);node.setAttribute('width',w*2);
+      node.setAttribute('y',-h);node.setAttribute('height',h*2);
+    }
+    function fit(){
+      const h=Number(aperture.getAttribute('ry'))*.86;
+      size(frame,h*photo.naturalWidth/photo.naturalHeight,h);
+    }
+    photo.addEventListener('load',fit);
+    face.after(look);
     svg.setAttribute('viewBox','0 -48 360 544');
     const colors=svg.parentElement.style;
     for(const key of ['ink','accent','stem','grain'])svg.style.setProperty('--'+key,colors.getPropertyValue('--'+key));
@@ -305,10 +327,9 @@ window.MirrorAssembly = (() => {
       face.setAttribute('y',-y);face.setAttribute('height',y*2);
       svg.querySelector('.paper-heart').style.opacity=1-fade;
       look.style.opacity=show;
-      // Прямокутник, вписаний в овал. Навіть кути фото лишаються у віконці.
-      const halfX=x*.7,halfY=y*.7;
-      look.setAttribute('x',-halfX);look.setAttribute('width',halfX*2);
-      look.setAttribute('y',-halfY);look.setAttribute('height',halfY*2);
+      size(background,x+28,y+28);
+      if(photo.naturalHeight)fit();
+      else size(frame,0,0);
       if(t<1)requestAnimationFrame(stretch);
     }
     stretch(start);
