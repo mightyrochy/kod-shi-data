@@ -83,8 +83,8 @@ _ЗАУВАЖЕННЯ_ФАКТУРИ = frozenset({"outfit_value_flat", "outfit_t
 КРОКІВ_НАЙБІЛЬШЕ = 3
 _ЧОРНЕ = ("black",)
 # Родини слів запису в порядку кола; рожеве — ще й сусід помаранчевого (персикове, коралове).
-_КОЛО_РОДИН = ("red", "orange", "yellow", "green", "turquoise", "blue", "purple", "pink")
-_СУСІДНІ_РОДИНИ = frozenset(map(frozenset, (*zip(_КОЛО_РОДИН, (*_КОЛО_РОДИН[1:], "red")), ("pink", "orange"),
+КОЛО_РОДИН = ("red", "orange", "yellow", "green", "turquoise", "blue", "purple", "pink")
+_СУСІДНІ_РОДИНИ = frozenset(map(frozenset, (*zip(КОЛО_РОДИН, (*КОЛО_РОДИН[1:], "red")), ("pink", "orange"),
                                             ("yellow", "olive"), ("olive", "green"))))
 
 
