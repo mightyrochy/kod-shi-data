@@ -1,0 +1,729 @@
+{
+  "профіль": "пф-rt-1",
+  "шафа": {
+    "речі": [
+      "own-чо1-1",
+      "own-чо1-2",
+      "own-чо1-3",
+      "own-чо1-4",
+      "own-чо1-5",
+      "own-чо1-6",
+      "own-чо1-7"
+    ],
+    "образи": [
+      "manual:чо1-1",
+      "manual:чо1-2"
+    ]
+  },
+  "кольори": {
+    "спосіб": "словами",
+    "показано": {
+      "ід": "neutrals_plus_accent-deep_blue-moderate_red",
+      "вибір": {
+        "схема": "нейтрали+акцент",
+        "база": "deep_blue",
+        "гама": "середні",
+        "сім_я_акценту": "red",
+        "світле": "light_purplish_gray",
+        "акцент": "moderate_red"
+      },
+      "кольори": [
+        {
+          "роль": "основа",
+          "ключ": "deep_blue",
+          "назва": "темно-синій",
+          "hex": "#00336b"
+        },
+        {
+          "роль": "світле",
+          "ключ": "light_purplish_gray",
+          "назва": "світлий бузково-сірий",
+          "hex": "#beb9bd"
+        },
+        {
+          "роль": "акцент",
+          "ключ": "moderate_red",
+          "назва": "цегляно-червоний",
+          "hex": "#b04c52"
+        }
+      ],
+      "чому": [
+        {
+          "код": "palette_base_her_word",
+          "роль": "основа",
+          "риса": "її_слово",
+          "джерело": "self_report"
+        },
+        {
+          "код": "palette_accent_next_family",
+          "роль": "акцент",
+          "риса": "очі",
+          "джерело": "model_hex"
+        },
+        {
+          "код": "palette_light_from_face",
+          "роль": "світле",
+          "риса": "шкіра",
+          "джерело": "model_code"
+        },
+        {
+          "код": "palette_saturation_from_clarity",
+          "роль": "акцент",
+          "риса": "ясність",
+          "джерело": "model_code"
+        },
+        {
+          "код": "palette_contrast_boundary",
+          "роль": "схема",
+          "риса": "контраст",
+          "джерело": "model_code"
+        }
+      ],
+      "повідомлення": {
+        "kind": "ready_palette_why",
+        "statements": [
+          {
+            "code": "palette_accent_next_family",
+            "values": {
+              "role": "accent",
+              "feature": "eyes"
+            },
+            "recipient": "woman",
+            "source": "unknown",
+            "choice": "unknown",
+            "rank": null,
+            "item_ids": [],
+            "key": "s_eda052071653a83a373af8f6"
+          },
+          {
+            "code": "palette_light_from_face",
+            "values": {
+              "role": "light",
+              "feature": "skin"
+            },
+            "recipient": "woman",
+            "source": "unknown",
+            "choice": "unknown",
+            "rank": null,
+            "item_ids": [],
+            "key": "s_b8ab652f7a364551624653aa"
+          },
+          {
+            "code": "palette_saturation_from_clarity",
+            "values": {
+              "role": "accent"
+            },
+            "recipient": "woman",
+            "source": "unknown",
+            "choice": "unknown",
+            "rank": null,
+            "item_ids": [],
+            "key": "s_7229f3c21400e2c1c0e05698"
+          },
+          {
+            "code": "palette_contrast_boundary",
+            "values": {
+              "role": "scheme"
+            },
+            "recipient": "woman",
+            "source": "unknown",
+            "choice": "unknown",
+            "rank": null,
+            "item_ids": [],
+            "key": "s_f52fdc310afe7705e5244482"
+          }
+        ]
+      },
+      "заміни": {
+        "основа": [
+          "dark_blue",
+          "blackish_blue",
+          "dark_purplish_blue",
+          "bluish_black",
+          "black",
+          "greenish_black",
+          "purplish_black",
+          "blackish_green",
+          "reddish_black",
+          "brownish_black",
+          "olive_black",
+          "dark_olive_brown",
+          "dark_brown",
+          "dark_olive_green",
+          "dark_olive",
+          "dark_grayish_blue",
+          "dark_bluish_gray",
+          "dark_gray",
+          "dark_grayish_green",
+          "dark_greenish_gray",
+          "dark_purplish_gray",
+          "dark_reddish_gray",
+          "dark_grayish_brown",
+          "brownish_gray",
+          "dark_grayish_yellowish_brown",
+          "dark_grayish_olive_green",
+          "olive_gray",
+          "grayish_brown",
+          "dark_grayish_olive",
+          "bluish_gray",
+          "dark_yellowish_brown",
+          "grayish_olive_green",
+          "moderate_brown",
+          "medium_gray",
+          "purplish_gray",
+          "grayish_yellowish_brown",
+          "greenish_gray",
+          "deep_brown",
+          "reddish_gray",
+          "grayish_olive",
+          "light_brownish_gray",
+          "deep_yellowish_brown",
+          "moderate_yellowish_brown",
+          "light_grayish_brown",
+          "strong_brown",
+          "light_olive_gray",
+          "moderate_olive_brown",
+          "light_brown",
+          "moderate_olive_green",
+          "light_grayish_olive",
+          "strong_yellowish_brown",
+          "light_olive_brown"
+        ],
+        "світле": [
+          "light_grayish_yellowish_brown",
+          "purplish_gray",
+          "moderate_pink",
+          "medium_gray",
+          "reddish_gray",
+          "moderate_yellowish_pink",
+          "light_brownish_gray",
+          "bluish_gray",
+          "moderate_purplish_pink",
+          "greenish_gray",
+          "light_grayish_brown",
+          "light_olive_gray",
+          "light_yellowish_brown",
+          "dark_pink",
+          "dark_yellowish_pink",
+          "dark_purplish_pink",
+          "light_reddish_brown",
+          "light_grayish_olive",
+          "light_brown",
+          "grayish_yellowish_brown",
+          "moderate_yellowish_brown",
+          "moderate_reddish_purple",
+          "light_olive_brown",
+          "strong_yellowish_brown",
+          "dark_purplish_gray",
+          "dark_gray",
+          "dark_reddish_gray",
+          "brownish_gray",
+          "dark_bluish_gray",
+          "dark_greenish_gray",
+          "olive_gray",
+          "grayish_brown",
+          "grayish_olive",
+          "moderate_brown",
+          "grayish_olive_green",
+          "moderate_olive_brown",
+          "strong_brown",
+          "moderate_olive_green",
+          "pinkish_gray",
+          "light_gray",
+          "light_bluish_gray",
+          "purplish_white",
+          "light_greenish_gray",
+          "pale_pink",
+          "yellowish_gray",
+          "pinkish_white",
+          "white",
+          "bluish_white",
+          "greenish_white",
+          "yellowish_white",
+          "light_pink",
+          "light_yellowish_pink",
+          "light_purplish_pink",
+          "pale_orange_yellow",
+          "pale_yellow"
+        ],
+        "акцент": [
+          "moderate_purplish_red",
+          "moderate_reddish_brown",
+          "dark_red",
+          "dark_purplish_red",
+          "dark_reddish_purple",
+          "light_reddish_brown",
+          "dark_yellowish_pink",
+          "moderate_purplish_pink",
+          "light_purplish_pink",
+          "light_yellowish_pink",
+          "dark_reddish_orange",
+          "moderate_reddish_purple",
+          "moderate_reddish_orange",
+          "dark_pink",
+          "dark_purplish_pink",
+          "moderate_pink",
+          "moderate_yellowish_pink",
+          "light_pink"
+        ]
+      },
+      "окремо": {
+        "base": "conversation",
+        "accent": "conversation"
+      }
+    },
+    "обрано": {
+      "ід": "neutrals_plus_accent-deep_blue-moderate_red",
+      "вибір": {
+        "схема": "нейтрали+акцент",
+        "база": "deep_blue",
+        "гама": "середні",
+        "сім_я_акценту": "red",
+        "світле": "light_purplish_gray",
+        "акцент": "moderate_red"
+      },
+      "кольори": [
+        {
+          "роль": "основа",
+          "ключ": "deep_blue",
+          "назва": "темно-синій",
+          "hex": "#00336b"
+        },
+        {
+          "роль": "світле",
+          "ключ": "light_purplish_gray",
+          "назва": "світлий бузково-сірий",
+          "hex": "#beb9bd"
+        },
+        {
+          "роль": "акцент",
+          "ключ": "moderate_red",
+          "назва": "цегляно-червоний",
+          "hex": "#b04c52"
+        }
+      ],
+      "чому": [
+        {
+          "код": "palette_base_her_word",
+          "роль": "основа",
+          "риса": "її_слово",
+          "джерело": "self_report"
+        },
+        {
+          "код": "palette_accent_next_family",
+          "роль": "акцент",
+          "риса": "очі",
+          "джерело": "model_hex"
+        },
+        {
+          "код": "palette_light_from_face",
+          "роль": "світле",
+          "риса": "шкіра",
+          "джерело": "model_code"
+        },
+        {
+          "код": "palette_saturation_from_clarity",
+          "роль": "акцент",
+          "риса": "ясність",
+          "джерело": "model_code"
+        },
+        {
+          "код": "palette_contrast_boundary",
+          "роль": "схема",
+          "риса": "контраст",
+          "джерело": "model_code"
+        }
+      ],
+      "повідомлення": {
+        "kind": "ready_palette_why",
+        "statements": [
+          {
+            "code": "palette_accent_next_family",
+            "values": {
+              "role": "accent",
+              "feature": "eyes"
+            },
+            "recipient": "woman",
+            "source": "unknown",
+            "choice": "unknown",
+            "rank": null,
+            "item_ids": [],
+            "key": "s_eda052071653a83a373af8f6"
+          },
+          {
+            "code": "palette_light_from_face",
+            "values": {
+              "role": "light",
+              "feature": "skin"
+            },
+            "recipient": "woman",
+            "source": "unknown",
+            "choice": "unknown",
+            "rank": null,
+            "item_ids": [],
+            "key": "s_b8ab652f7a364551624653aa"
+          },
+          {
+            "code": "palette_saturation_from_clarity",
+            "values": {
+              "role": "accent"
+            },
+            "recipient": "woman",
+            "source": "unknown",
+            "choice": "unknown",
+            "rank": null,
+            "item_ids": [],
+            "key": "s_7229f3c21400e2c1c0e05698"
+          },
+          {
+            "code": "palette_contrast_boundary",
+            "values": {
+              "role": "scheme"
+            },
+            "recipient": "woman",
+            "source": "unknown",
+            "choice": "unknown",
+            "rank": null,
+            "item_ids": [],
+            "key": "s_f52fdc310afe7705e5244482"
+          }
+        ]
+      },
+      "заміни": {
+        "основа": [
+          "dark_blue",
+          "blackish_blue",
+          "dark_purplish_blue",
+          "bluish_black",
+          "black",
+          "greenish_black",
+          "purplish_black",
+          "blackish_green",
+          "reddish_black",
+          "brownish_black",
+          "olive_black",
+          "dark_olive_brown",
+          "dark_brown",
+          "dark_olive_green",
+          "dark_olive",
+          "dark_grayish_blue",
+          "dark_bluish_gray",
+          "dark_gray",
+          "dark_grayish_green",
+          "dark_greenish_gray",
+          "dark_purplish_gray",
+          "dark_reddish_gray",
+          "dark_grayish_brown",
+          "brownish_gray",
+          "dark_grayish_yellowish_brown",
+          "dark_grayish_olive_green",
+          "olive_gray",
+          "grayish_brown",
+          "dark_grayish_olive",
+          "bluish_gray",
+          "dark_yellowish_brown",
+          "grayish_olive_green",
+          "moderate_brown",
+          "medium_gray",
+          "purplish_gray",
+          "grayish_yellowish_brown",
+          "greenish_gray",
+          "deep_brown",
+          "reddish_gray",
+          "grayish_olive",
+          "light_brownish_gray",
+          "deep_yellowish_brown",
+          "moderate_yellowish_brown",
+          "light_grayish_brown",
+          "strong_brown",
+          "light_olive_gray",
+          "moderate_olive_brown",
+          "light_brown",
+          "moderate_olive_green",
+          "light_grayish_olive",
+          "strong_yellowish_brown",
+          "light_olive_brown"
+        ],
+        "світле": [
+          "light_grayish_yellowish_brown",
+          "purplish_gray",
+          "moderate_pink",
+          "medium_gray",
+          "reddish_gray",
+          "moderate_yellowish_pink",
+          "light_brownish_gray",
+          "bluish_gray",
+          "moderate_purplish_pink",
+          "greenish_gray",
+          "light_grayish_brown",
+          "light_olive_gray",
+          "light_yellowish_brown",
+          "dark_pink",
+          "dark_yellowish_pink",
+          "dark_purplish_pink",
+          "light_reddish_brown",
+          "light_grayish_olive",
+          "light_brown",
+          "grayish_yellowish_brown",
+          "moderate_yellowish_brown",
+          "moderate_reddish_purple",
+          "light_olive_brown",
+          "strong_yellowish_brown",
+          "dark_purplish_gray",
+          "dark_gray",
+          "dark_reddish_gray",
+          "brownish_gray",
+          "dark_bluish_gray",
+          "dark_greenish_gray",
+          "olive_gray",
+          "grayish_brown",
+          "grayish_olive",
+          "moderate_brown",
+          "grayish_olive_green",
+          "moderate_olive_brown",
+          "strong_brown",
+          "moderate_olive_green",
+          "pinkish_gray",
+          "light_gray",
+          "light_bluish_gray",
+          "purplish_white",
+          "light_greenish_gray",
+          "pale_pink",
+          "yellowish_gray",
+          "pinkish_white",
+          "white",
+          "bluish_white",
+          "greenish_white",
+          "yellowish_white",
+          "light_pink",
+          "light_yellowish_pink",
+          "light_purplish_pink",
+          "pale_orange_yellow",
+          "pale_yellow"
+        ],
+        "акцент": [
+          "moderate_purplish_red",
+          "moderate_reddish_brown",
+          "dark_red",
+          "dark_purplish_red",
+          "dark_reddish_purple",
+          "light_reddish_brown",
+          "dark_yellowish_pink",
+          "moderate_purplish_pink",
+          "light_purplish_pink",
+          "light_yellowish_pink",
+          "dark_reddish_orange",
+          "moderate_reddish_purple",
+          "moderate_reddish_orange",
+          "dark_pink",
+          "dark_purplish_pink",
+          "moderate_pink",
+          "moderate_yellowish_pink",
+          "light_pink"
+        ]
+      },
+      "окремо": {
+        "base": "conversation",
+        "accent": "conversation"
+      }
+    },
+    "зібрано": {
+      "схема": "нейтрали+акцент",
+      "база": "deep_blue",
+      "гама": "середні",
+      "світле": "light_purplish_gray",
+      "акцент": "moderate_red",
+      "сім_я_акценту": "red"
+    }
+  },
+  "заміна": {
+    "рука": "1",
+    "позиція": 2,
+    "замінено": "ж53-00c8f6d4b29627e897d3@legendaclass.com",
+    "слот": "низ",
+    "нова": "ж53-fee7c8f1d8469aba3815@legendaclass.com",
+    "слотиПісля": [
+      "верхній_шар",
+      "верх",
+      "низ",
+      "взуття",
+      "сумка",
+      "інше"
+    ],
+    "викликівМоделі": 2,
+    "доправокТексту": 0,
+    "викликівСтенда": 2,
+    "решта_карток_без_змін": true,
+    "помилка": null,
+    "заміни_нема": null,
+    "кнопок": 5,
+    "вимкнених": 0,
+    "бачить": {
+      "до": {
+        "над_картками": "",
+        "під_переліком": "",
+        "біля_речі": "",
+        "кнопка_речі": {
+          "напис": "замінити",
+          "вимкнена": false
+        },
+        "назва_речі": "темно-сині штаниlegendaclass · 1 800 ₴",
+        "іде_у_стані": false
+      },
+      "під_час": {
+        "над_картками": "Міняю річ: «темно-сині штани» — шукаю іншу, це може тривати хвилину.",
+        "під_переліком": "Міняю річ: «темно-сині штани» — шукаю іншу, це може тривати хвилину.",
+        "біля_речі": "",
+        "кнопка_речі": {
+          "напис": "на заміну",
+          "вимкнена": true
+        },
+        "назва_речі": "темно-сині штаниlegendaclass · 1 800 ₴Крамниця дала фото цієї речі, але жодне з ",
+        "іде_у_стані": true
+      },
+      "після": {
+        "над_картками": "Тепер в образі «графітові штани», а не «темно-сині штани». Решта образу й інші образи — ті самі.",
+        "під_переліком": "Тепер в образі «графітові штани», а не «темно-сині штани». Решта образу й інші образи — ті самі.",
+        "біля_речі": "",
+        "кнопка_речі": null,
+        "назва_речі": null,
+        "іде_у_стані": false
+      }
+    },
+    "просили": "низ",
+    "картка": "Третій образ\nпіджак кольору марсала\nlegendaclass · 2 500 ₴\nЯкщо примірятимеш, глянь, чи шов рукава лежить на краю плеча, бо його переробити найважче.\nзамінити\nтемно-синя сорочка\npobedov · 1 100 ₴\nЯкщо примірятимеш, глянь, чи шов рукава лежить на краю плеча.\nзамінити\nграфітові штани\nlegendaclass · 1 500 ₴\nзамінити\nтемно-сині кеди\nтвоя річ\nзамінити\nчорна сумка-месенджер\nтвоя річ\nзамінити\nтемно-сині шкарпетки\nРазом\n5 100 ₴\nТепер в образі «графітові штани», а не «темно-сині штани». Решта образу й інші образи — ті самі.\nЧому замінити цю річ: «темно-сині штани»? необовʼязково\nколір\nфасон\nпоєднання\nстиль\nнагода\nпогода\nзручність\nціна\n\nЗвір розмір перед купівлею: штани — твої стегна 102.\n\nЧому цей образ\nПіджак кольору марсала помітний на тлі спокійних кольорів і дає акцент образу для зустрічі із замовниками.\nТемно-синю основу, яку ти обрав, тримають темно-синя сорочка і твої темно-сині кеди.\nКольору «цегляно-червоний» у цьому образі немає.\nЯк це носити\nЗаправ темно-синю сорочку в графітові штани, щоб на зустрічі вигляд був зібраніший.\nКоли пізно ввечері повертатимешся і буде вітер, застебни піджак кольору марсала на верхній ґудзик, щоб поли менше розліталися.\nПриміряти на себе\nДодати картинку вручну\nВдягнеш?\nвдягну як є\nзмінив би одну річ\nне вдягну\nЦе саме твоє — чи просто гарний образ?\nсаме моє\nпросто гарний\nне моє\nЩо скажеш про цей образ?\n\nКілька речень, як другові: що впало в око, що б змінив.\n\nабо скажи голосом — це швидше\nЗаписати вердикт"
+  },
+  "оцінка": {
+    "кадри": [
+      {
+        "крок": "речі",
+        "надіслано": 4,
+        "дійшло": 4
+      },
+      {
+        "крок": "оцінка",
+        "надіслано": 4,
+        "дійшло": 4
+      },
+      {
+        "крок": "оцінка · повтор",
+        "надіслано": 4,
+        "дійшло": 4
+      }
+    ],
+    "порядок": [
+      "§відповідь",
+      "Що вдало",
+      "Що змінити",
+      "Вдягнеш?",
+      "Це саме твоє — чи просто гарний образ?",
+      "Що скажеш про цей образ?"
+    ],
+    "помилка": null,
+    "картка": {
+      "відповідь": "Для зустрічі із замовниками образ годиться з однією правкою: зелена сорочка в смужку задає діловий тон, а чорний шнурок на поясі, коли його видно, тягне бежеві штани в бік спортивних. Твоє бажання темно-синьої основи підтримують лише темно-сині лофери, бо на сорочці й штанах глибокого синього, який ти обрав основою, нема, як і бажаного червоного акценту.",
+      "не_оцінено": [],
+      "вердикт": "wear_as_is",
+      "вдало": [
+        {
+          "речі": [
+            "ф1"
+          ],
+          "текст": "Зелена сорочка в смужку з рівними вертикальними смугами й чітким комірцем робить верх зібраним і яскравим біля обличчя, а цей колір входить до твоєї палітри."
+        },
+        {
+          "речі": [
+            "ф3",
+            "ф4"
+          ],
+          "текст": "Темно-сині лофери з гладкої шкіри зі світлою строчкою та чорна сумка-месенджер із зернистим клапаном виглядають охайно й не сперечаються зі смужкою."
+        }
+      ],
+      "змінити": [
+        {
+          "ід": "носити",
+          "текст": "Перед зустріччю сховай зав’язаний шнурок усередину пояса, щоб бежеві штани виглядали стриманіше й ближче до ділових.",
+          "зміна": null,
+          "речі": [
+            "ф2"
+          ]
+        }
+      ],
+      "не_знаю": [],
+      "речі_шару": [
+        {
+          "н": 1,
+          "тип": "сорочка",
+          "слот": "верх",
+          "код_кольору": "green"
+        },
+        {
+          "н": 2,
+          "тип": "штани",
+          "слот": "низ"
+        },
+        {
+          "н": 3,
+          "тип": "лофери",
+          "слот": "взуття",
+          "код_кольору": "blue"
+        },
+        {
+          "н": 4,
+          "тип": "кросбоді",
+          "слот": "сумка",
+          "код_кольору": "black"
+        },
+        {
+          "н": 5,
+          "тип": "футболка",
+          "слот": "верх"
+        },
+        {
+          "н": 6,
+          "тип": "кросівки",
+          "слот": "взуття",
+          "код_кольору": "white"
+        },
+        {
+          "н": 7,
+          "тип": "джинси",
+          "слот": "низ",
+          "код_кольору": "blue"
+        }
+      ],
+      "межа_образу": {
+        "показані": [
+          "ф1",
+          "ф2",
+          "ф3",
+          "ф4"
+        ],
+        "суджені": [
+          "ф1",
+          "ф2",
+          "ф3",
+          "ф4"
+        ],
+        "уточнити": []
+      },
+      "нема_на_фото": {
+        "коди": []
+      }
+    }
+  },
+  "пошук": {
+    "готово": true,
+    "відповідь": "Ескізам теж потрібен пристойний транспорт. Уже шукаю в крамницях сумку через плече, щоб їм було в ній вільно.\nДля ескізів я б узяла графітовий діловий портфель: теки А4 туди влазять, а довгий ремінь дає носити через плече. Якщо хочеться м'якшого, є чорна сумка, простора, 40×27×14 см.\n\nЧи фурнітура без нікелю, в жодної не сказано, тож перед купівлею запитай продавця: бронзовий колір цього не гарантує. А якщо аркуші більші за А4, напиши мені їхній розмір.",
+    "варіантів": 0,
+    "варіанти": [],
+    "названих": 2
+  },
+  "збережене": {
+    "ід": "manual:чо1-1",
+    "назва": "На щодень",
+    "вдягала": false,
+    "відкрито": true,
+    "текст": "Образ\nПро образ\n\nНа щодень\n\n1 грудня 2026 р.\n\nДо придбання: 0 ₴\n\nзелена сорочка в смужку\nбежеві чиноси\nтемно-сині кеди\nчорна сумка-месенджер\nПозначити «Вдягав»\nРедагувати\nВидалити образ"
+  }
+}
