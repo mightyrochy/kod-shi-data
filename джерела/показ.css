@@ -2160,3 +2160,7 @@ html[data-знайомство] #проф-блок :is(.згода,.підказ
 .знай-відповідь .рядок .прев:not(.фото)>span:not(.зразки) { display:block; }
 .знай-відповідь .записи-уподобань li { grid-template-columns:minmax(0,1fr) auto auto; }
 .знай-геть { min-width:44px; min-height:44px; font-size:22px; }
+
+.порада-поля:not([hidden]) { display:block; margin:.3rem .6rem; font-size:.8rem; line-height:1.35; color:var(--muted); }
+:is(#чат-поле,#знай-поле)[data-hint]:placeholder-shown { cursor:pointer; }
+.pair-drawer :is(#mirror-input,#знай-низ) :is(#чат-поле,#знай-поле):placeholder-shown { max-height:150px; }

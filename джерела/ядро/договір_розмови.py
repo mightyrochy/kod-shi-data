@@ -304,6 +304,9 @@ def схема(інструменти=None, стать=ЖІНКА):
     поля = {"need": поля.pop("need"), "app_action": {"oneOf": наміри}, **поля}
     if інструменти and інструменти.get(ЛИШЕ_ПОШУК):
         return {**_обʼєкт({"app_action": поля["app_action"]}, "app_action"), "$defs": _спільне(стать)}
+    поля["hint"] = _рядок(maxLength=72, description=(
+        "Optional short Ukrainian answer she or he could type in response to said_to_her. Match gender. "
+        "No invented personal facts. Prefix examples of names, sizes, health or money with ~. Omit for tool results."))
     return {**_обʼєкт(поля, "facts", "app_action"), "$defs": _спільне(стать)}
 
 
@@ -312,14 +315,14 @@ def схема(інструменти=None, стать=ЖІНКА):
 # речення `story` і номери записаних, що більше не чинні, `story_ended`).
 ЗАПИСИ = {"need": ЦІЛЕ, "question": ЦІЛЕ, "facts": ПОЛЯ, "facts_ended": ЦІЛЕ, "stages": ЦІЛЕ,
           "refusals": ЦІЛЕ, "wishes": ЦІЛЕ, "named_items": ЦІЛЕ, "story_ended": ЦІЛЕ, "story": ЦІЛЕ,
-          "app_action": ЦІЛЕ, "advised": ЦІЛЕ, "profile_notes": ЦІЛЕ}
+          "app_action": ЦІЛЕ, "advised": ЦІЛЕ, "profile_notes": ЦІЛЕ, "hint": ЦІЛЕ}
 
 
 def межа(інструменти=None, стать=ЖІНКА):
     """Межа розмови для читача: договір цього ходу і його записи. `need` і `question` кажуть, що робить застосунок
     після тексту їй, а `advised` — що в тому тексті пораджено: самі по собі ходу не дають."""
     договір = схема(інструменти, стать)
-    return Межа("розмова", договір, {к: ЗАПИСИ[к] for к in договір["properties"]}, frozenset(("need", "question", "advised")))
+    return Межа("розмова", договір, {к: ЗАПИСИ[к] for к in договір["properties"]}, frozenset(("need", "question", "advised", "hint")))
 
 
 # ── ЇЇ СЛОВА З НОМЕРАМИ ────────────────────────────────────────────────────────────────────────────────────────────
