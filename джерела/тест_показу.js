@@ -10682,6 +10682,37 @@ async function звіритиЛюдинуПісляОбразуП(){
           window._р = await обратиПалітруП(${JSON.stringify(а)});
           return JSON.stringify({р: window._р, слова: JSON.stringify(наслідокПалітриП(window._р) || ''), вибір: ВИБІР}); })()`));
         const взяти = `записатиГотовуП(${JSON.stringify(взятий)}, 'her', ПАЛІТРА);`;
+        {
+          const виклик = args => w.eval(`інструментомП({name:'set_palette', args:${JSON.stringify(args)}})`);
+          for (const кроки of [[{base:'black', light:'white', accent:'strong_purple'}],
+                               [{base:'black'}, {light:'white'}, {accent:'strong_purple'}],
+                               [{accent:'strong_purple', base:'black'}, {light:'white'}]]){
+            w.eval("ПАЛІТРА = window._відповідьПалітр; готовуЛишитиСтилістціП(); " + взяти);
+            let р;
+            for (const а of кроки) р = await виклик(а);
+            const в = стан(w).вхід;
+            тест('#7883: чорне з білим і фіолетовим ' + JSON.stringify(кроки),
+              р.done && р.палітра?.кольори.some(к => к.роль === 'світле' && к.ключ === 'white')
+              && в.вибір_кольору.база === 'black' && в.акцент === 'strong_purple'
+              && в.світле === 'white' && в.автори?.світле === 'conversation', {в, р});
+          }
+          const р = await виклик({base:'black', light:'white', accent:'strong_purple', dark:'dark_gray'});
+          const факт = w.eval('наслідокПалітриП')(р);
+          тест('#7883: несумісна барва названа, решта є',
+            !р.done && р.застосовано?.light === 'white' && !р.застосовано.dark && р.не_обрано.join() === 'dark'
+            && факт.not_set[0].colour === к('dark_gray').назва && факт.not_set[0].why, {р, факт});
+          const картка = w.eval('карткаІнструментаП')(р);
+          тест('#7883: без слова стилістки картка називає відсутній колір без назви ролі',
+            картка.textContent.includes('«' + к('dark_gray').назва + '»') && !картка.textContent.includes('темне'), картка.textContent);
+          const заміна = await виклик({light:'strong_red'});
+          тест('#7883: невдала заміна лишає білий', !заміна.done && стан(w).вхід.світле === 'white', заміна);
+          const інша = await виклик({base:'strong_blue', accent:'vivid_yellow'});
+          тест('#7883: зміна пари повідомляє й про втрату раніше названого білого',
+            інша.done && w.eval('наслідокПалітриП')(інша).not_set.some(п => п.colour === к('white').назва), інша);
+          const всі = await виклик({base:'medium_gray', light:'white', dark:'black', accent:'strong_purple'});
+          тест('#7883: чотири барви стали разом', всі.done && всі.застосовано.dark === 'black'
+            && стан(w).вхід.автори.темне === 'conversation' && всі.палітра.кольори.length === 4, всі);
+        }
         /* #7849. Обидві відповіді set_palette з дня Соломії й Остапа, потім інші пари. */
         for (const [base, accent, підготовка] of [
           ['light_grayish_yellowish_brown', 'moderate_green', {scheme: 'neutrals_plus_accent'}],

@@ -2603,13 +2603,13 @@ def запит_розмови(ситуація, репліки, *, модель=
         правила.append(_РЕЧІ_ГАРДЕРОБА)
     if про_день and інструменти.get("палітра_підготовлена"):
         правила.append(
-            "palette_options now list every colour. The colour asked for in the latest message is recorded but not set yet: "
-            "set it now with set_palette, the bright or accent colour as accent, the main one as base.")
+            "palette_options now list every colour. Her requested colours are recorded but not set yet: "
+            "set all now in one set_palette call.")
     if про_день and інструменти.get("без_кольорів"):
         правила.append(
             "The colours of her skin, hair and eyes are not in her profile yet: until she adds them there are no colour sets, and "
             "no looks are put together. When she asks for a colour, for a base too, record it in named_items (record with the "
-            "colours keys alone, hers no) and request set_palette without base or accent.")
+            "colours keys alone, hers no) and request set_palette without colour IDs.")
     if про_день and "looks_on_screen" in переліки:
         правила.extend(задача["on_screen_rules"])
     if про_день and "her_things" in переліки:
