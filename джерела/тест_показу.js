@@ -10762,6 +10762,42 @@ async function звіритиЛюдинуПісляОбразуП(){
               && випадок.wishes === 'not_said' && випадок.her_day_in_words === 'She wants purple.',
               {відповідь, побажання: випадок.wishes, опис: випадок.her_day_in_words});
           }
+          const доСкасувань = стан(w).вибір;
+          for (const [барви, роль] of [
+            [{base:'black', light:'white', accent:'strong_purple'}, 'accent'],
+            [{base:'black', light:'white', accent:'strong_purple'}, 'base'],
+            [{base:'black', light:'white', accent:'strong_purple'}, 'light'],
+            [{base:'dark_blue', light:'white', dark:'black'}, 'base'],
+            [{base:'dark_blue', light:'white', dark:'black'}, 'dark']
+          ]){
+            w.eval("СИТУАЦІЯ_ЯДРА_П = window.__доБарв; ПАЛІТРА = window._відповідьПалітр; готовуЛишитиСтилістціП(); " + взяти);
+            await w.eval('ЧЕРГА_РОЗМОВИ_ЯДРА_П');
+            const поставлено = await виклик(барви);
+            await w.eval('ЧЕРГА_РОЗМОВИ_ЯДРА_П');
+            const день = порожня(), записи = Object.entries(барви);
+            const родина = код => ({strong_purple:'purple',dark_blue:'blue'})[код] || код;
+            день.сказала.бажання = {значення: записи.map(([,код]) => ({'colours.family':[родина(код)]})),
+              джерело:'її_слова', уривок:записи.map(([,код]) => к(код).назва)};
+            день.слова_барв = записи.map(([ч,код]) => [ч,код,'бажання',к(код).назва]);
+            w.eval('СИТУАЦІЯ_ЯДРА_П = {розмова: розмоваЯдраП(), ситуація: ' + JSON.stringify(день) + '}');
+            const відповідь = await виклик({[роль]:'stylist'});
+            await w.eval('ЧЕРГА_РОЗМОВИ_ЯДРА_П');
+            const запит = обєктПітона('import sys, json; from ядро import ситуація, запит; '
+              + 'print(json.dumps(запит._випадок(ситуація.з_json(json.loads(sys.argv[1])))))', w.eval('ситуаціяЯдраП()'));
+            const решта = записи.filter(([ч]) => ч !== роль);
+            const поле = {base:'база',light:'світле',dark:'темне',accent:'акцент'};
+            const в = стан(w).вхід;
+            const автор = ч => ч === 'base' ? в.вибір_кольору?.обрала?.base : в.автори?.[поле[ч]];
+            const ключ = ч => ч === 'base' ? в.вибір_кольору?.база : в[поле[ч]];
+            тест('#7883: віддати стилістці лише ' + роль + ' з ' + JSON.stringify(барви),
+              поставлено.done && відповідь.done && відповідь.застосовано?.[роль] === 'stylist'
+              && !відповідь.пропущені?.length && !['conversation','her'].includes(автор(роль))
+              && решта.every(([ч,код]) => ключ(ч) === код && автор(ч) === 'conversation'
+                && відповідь.палітра?.кольори.some(к => к.ключ === код && к.роль === (ч === 'base' ? 'основа' : поле[ч])))
+              && запит.wishes.value?.flatMap(р => р['colours.family']).sort().join() === решта.map(([,код]) => родина(код)).sort().join(),
+              {в, поставлено, відповідь, бажання:запит.wishes});
+          }
+          w.eval('ВИБІР = ' + JSON.stringify(доСкасувань));
           w.містП = міст;
           w.eval('СИТУАЦІЯ_ЯДРА_П = window.__доБарв');
           const пара = await виклик({base:'strong_blue', accent:'vivid_yellow'});

@@ -529,6 +529,15 @@ class Н4(unittest.TestCase):
 
         день = хід(None, "чорне з білим і фіолетовий", перші, "wishes",
                    [(["black", "white"], [1, 2, 3], "Black and white."), (["purple"], [5], "Purple.")])
+        for роль, колір in (("base", "white"), ("light", "black")):
+            новий = ч1.правка(день, "барви_набору", {роль: "stylist"}, None)
+            self.assertEqual(запит._випадок(новий)["wishes"]["value"],
+                             ({"colours.family": (колір,)}, {"colours.family": ("purple",)}))
+            self.assertEqual(запит._випадок(новий)["her_day_in_words"], "Purple.")
+        пара = хід(None, "чорне з білим", {"base": "black", "light": "white"},
+                   "named_items", [(["black", "white"], [1, 2, 3], "Black and white.")])
+        решта = ч1.правка(пара, "барви_набору", {"base": "stylist"}, None)
+        self.assertEqual(list(решта.сказала["названі_речі"][0].запис["colours.family"]), ["white"])
         день = хід(день, "і ще жовтий додай", {"accent": "vivid_yellow"}, "named_items", [(["yellow"], [3], "Yellow.")])
         новий = ч1.правка(день, "барви_набору", разом, None)
         self.assertEqual(запит._випадок(новий)["her_day_in_words"], "Black and white. Purple. Yellow.")
