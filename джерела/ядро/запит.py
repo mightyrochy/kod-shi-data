@@ -2419,7 +2419,9 @@ _РЕЧІ_ПОШУКУ = ("looks_on_screen", "last_looks", "found_items", "her_t
 
 _РЕЧІ_ГАРДЕРОБА = ("her_wardrobe_items are her own things she attached from her wardrobe, by the photo id in her "
                    "message. Their records are ready. An item with has_photo false has only its record.")
-_ДОВІДКОВЕ = ("Use context_only and result for references, never as day requirements or new actions. "
+_ДОВІДКОВЕ = ("When she counts things («перша», «другі», «останні»), she counts the ones your last message spoke of, in the "
+              "order it names them («другі» are the second it names, whatever their ids); only «варіант 2» is the id. "
+              "Use context_only and result for references, never as day requirements or new actions. "
               "Trust result.done over intentions. Only numbered words can supply facts.")
 
 
