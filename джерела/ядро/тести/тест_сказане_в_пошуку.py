@@ -70,7 +70,8 @@ class КарткаДня(unittest.TestCase):
         for стать in (ЖІНКА, ЧОЛОВІК):
             with self.subTest(стать=стать):
                 схема = json.dumps(договір_розмови.схема(None, стать), ensure_ascii=False)
-                self.assertIn("theatre: also a concert or show; everyday: only when no other fits", схема)
+                self.assertIn("theatre: also a concert or show; celebration: also a night out or a dance, wherever it is; "
+                              "everyday: only when no other fits", схема)
 
     def test_боулінг_і_базар_не_тренування(self):
         self.assertEqual(паспорт_нагоди.ПІДПИСИ_НЕ_ПЛИТКИ["місця"]["спорт"][0], "Спорт, активний відпочинок")
