@@ -60,7 +60,7 @@ learned — only what their LAST words tell you, several things at once if they 
   outing (their own words about where they are going or what outfit they want, copied verbatim, whenever they say it, on any topic),
   asked (their own words about what you say you will take into account in the outfit: what bothers them in their body or clothes, what to hide or show, what to wear with what; copied verbatim, on any topic; what they love or dislike wearing is taste, not this. You do not come back to it: the stylist gets these words after you),
   height_cm (number), size (their words for clothing and shoe size), girths ({"shoulders","bust","waist","hips"}: cm),
-  contrast ("gold" | "silver" | "same" | "unknown": they cannot tell), colours (only codes listed in state.colour_codes, when they name their hair, eye or skin colour).
+  contrast ("gold" | "silver" | "same" | "unknown": they cannot tell), colours (only codes listed in state.colour_codes, when they name their hair, eye or skin colour; hair_depth and hair_tone are the main hair colour, hair_more is the whole list of their other hair colours after what they said, [] when they say the hair is one colour; every entry has depth, tone and place, and what they left out you fill with the likeliest code).
 skipped — topics they refuse or do not want in their last words. A button press on «Пропустити» is recorded already.
 If state.not_recorded is not empty, those values looked impossible: ask about them again in a friendly way.
 
