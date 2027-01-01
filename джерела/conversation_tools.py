@@ -91,7 +91,7 @@ _ЗАПИСИ_ЧАСТИНИ = {"base": ("base", "hue"), "accent": ("accent", "h
     },
     "save_scenario": {
         "робить": "зберегти сценарій цієї розмови в збережені сценарії: новим або оновити відкритий",
-        "для_моделі": "saves this case; another occasion named in the same message then begins at once, without a tap",
+        "для_моделі": "saves this case, not a look (the app keeps each look itself); another occasion named in the same message then begins at once, without a tap",
         "коли": "",
         # Назви аргументом нема: назва сценарію — її ввід у полі форми, а слова з відповіді моделі на екрані — не її
         # доведені слова (корінь Е2-текст-жінці); без назви оновлення лишає назву відкритого сценарію.
