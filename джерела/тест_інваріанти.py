@@ -3826,7 +3826,7 @@ vm.runInContext(`(async () => {
   const її = {хто: 'людина', текст: 'Що вдалося обрати?'};
   // Чернетка й бібліотека зберігають та відкривають стрічку через цю саму функцію.
   const відкрито = JSON.parse(JSON.stringify(чат.map(реплікаЗФотоП))).map(реплікаЗФотоП);
-  return {палітра, виклик, вибір, з_основою, вибір_двох, картки, репліки: історіяДіалогуП([...відкрито, її], її)};
+  return {палітра, виклик, вибір, з_основою, вибір_двох, картки, наслідок: наслідокПалітриП(частково), репліки: історіяДіалогуП([...відкрито, її], її)};
 })()`, к).then(в => process.stdout.write(JSON.stringify(в))).catch(помилка => {
   console.error(помилка);
   process.exitCode = 1;
@@ -3875,6 +3875,12 @@ vm.runInContext(`(async () => {
                 self.assertEqual([р["result"] for р in тіло["conversation"] if р["who"] == "stylist"], очікувано)
 
         схема = conversation_tools.ІНСТРУМЕНТИ["set_palette"]["вихід"]["properties"]
+        пропуск = дані["картки"][0]["пропущені"]
+        self.assertEqual(пропуск, [{"назва": основа["назва"], "причина": "поєднання"}])
+        поля = схема["пропущені"]["items"]["properties"]
+        self.assertLessEqual(пропуск[0].keys(), поля.keys())
+        self.assertIn(пропуск[0]["причина"], поля["причина"]["enum"])
+        self.assertEqual(дані["наслідок"]["not_set"], [{"colour": основа["назва"], "why": "does not fit this combination"}])
         for картка, результат in zip(дані["картки"][:-1], очікувано):
             self.assertLessEqual(картка.keys() - {"tool"}, схема.keys())
             self.assertEqual(картка.get("застосовано"), результат.get("applied"))

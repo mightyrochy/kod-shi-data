@@ -304,6 +304,16 @@ _РОЛІ_БАРВ = {"base": "Main hue", "accent": "Bright detail", "light": "A
             "збій": {"type": "string", "description": "чому палітри нема: кольорів профілю нема чи бракує, збій"},
             "не_обрано": {"type": "array", "items": {"enum": list(_ЧАСТИНИ_ПАЛІТРИ)},
                           "description": "частини, яких не вдалося поставити"},
+            "пропущені": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                "required": ["причина"], "oneOf": [{"required": ["назва"]}, {"required": ["частина"]}],
+                "properties": {"назва": {"type": "string", "minLength": 1}, "частина": {"enum": ["scheme", "gamut"]},
+                               "причина": {"enum": ["поєднання", "відмова", "немає"]}}}},
+            "відмовлено": {"type": "array", "items": {"type": "string", "minLength": 1},
+                           "description": "ключі барв, від яких людина відмовилася на цей день"},
+            "змінено": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                "required": ["частина", "було", "назва"], "properties": {
+                    "частина": {"enum": list(_ЧАСТИНИ_ПАЛІТРИ)}, "було": {"type": "string"},
+                    "назва": {"type": ["string", "null"]}}}},
             "застосовано": {"type": "object", "additionalProperties": False, "properties": {
                 к: {"type": "string", "minLength": 1} for к in _ЧАСТИНИ_ПАЛІТРИ},
                 "description": "застосовані ключі названих частин; stylist передає вибір стилістці"}}},

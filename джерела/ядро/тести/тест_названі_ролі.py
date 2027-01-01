@@ -61,20 +61,49 @@ class НазваніРолі(unittest.TestCase):
                         self.assertEqual((в["база"], в["світле"], в["акцент"]), (база, світле, акцент))
                         self.assertEqual(набір, вибрати(**dict(reversed(ролі.items()))))
                         if база == "black":
-                            self.assertEqual(набір, вибрати(**ролі, темне="dark_gray"))
+                            self.assertEqual(набір, вибрати(**ролі, темне="vivid_yellow"))
+                            усі = вибрати(**ролі, темне="dark_gray")
+                            self.assertEqual(усі["вибір"]["темне"], "dark_gray")
+                            self.перевірити_чотири_руки(п, усі, dict(ролі, темне="dark_gray"))
                         self.перевірити_чотири_руки(п, набір, ролі)
+
+    def test_названа_нейтраль_сильніша_за_схему_але_не_за_відмову(self):
+        for стать in ("woman", "man"):
+            п = dict(профіль(ТЕМНА), sex=стать)
+            for ролі in ({"основа": "black", "світле": "medium_gray", "темне": "dark_blue"},
+                         {"основа": "dark_red", "світле": "light_grayish_yellowish_brown", "темне": "dark_brown"},
+                         {"основа": "black", "акцент": "strong_purple", "світле": "dark_purple", "темне": "dark_blue"}):
+                with self.subTest(стать=стать, ролі=ролі):
+                    в = гп.з_барвами(п, _день(), {"акцент": "vivid_yellow"}, ролі)["вибір"]
+                    self.assertNotEqual(в["схема"], кс.КОЛОР_БЛОК)
+                    for р, к in ролі.items():
+                        if к != "dark_purple":
+                            self.assertEqual(в.get(гп.КЛЮЧ_РОЛІ[р]), к)
+                    self.assertNotEqual(в.get("акцент"), "vivid_yellow")
+                    with patch.object(гп, "відмовлені", return_value=frozenset({ролі["темне"]})):
+                        self.assertIsNone(гп.з_барвами(п, _день(), {}, ролі))
+
+    def test_дві_названі_нейтралі_біля_акценту_без_основи(self):
+        for стать in ("woman", "man"):
+            п = dict(профіль(ТЕМНА), sex=стать)
+            ролі = {"акцент": "dark_red", "світле": "light_grayish_yellowish_brown", "темне": "dark_brown"}
+            в = гп.з_барвами(п, _день(), {"база": "dark_brown"}, ролі)["вибір"]
+            self.assertNotIn(в["база"], ролі.values())
+            self.assertEqual(кс.нейтраль_коду(в["база"]).роль, "так")
+            self.assertEqual({р: в[р] for р in ролі}, ролі)
 
     def перевірити_чотири_руки(self, п, набір, ролі):
         from ядро import запит
 
         в = набір["вибір"]
-        база, акцент, світле = ролі["основа"], ролі["акцент"], ролі["світле"]
+        база, акцент = ролі["основа"], ролі["акцент"]
+        названі = {дріт: ролі[р] for р, дріт in (("світле", "light"), ("акцент", "accent"), ("темне", "dark")) if р in ролі}
         тло = {р: в[р] for р in ("акцент", "світле", "темне") if р in в}
         рішення = {"схема": в["схема"], "ід_палітри": набір["ід"], "палітра": тло}
         self.assertEqual(гп.показаний_набір(п, _день(), рішення)["вибір"], в)
         особа = КольориДня.людина(п["sex"], база, акцент, схема=в["схема"])
         особа["палітра"].update(тло, сім_я_акценту=в.get("сім_я_акценту"))
-        особа["палітра"]["автори"]["світле"] = "conversation"
+        особа["палітра"]["автори"].update({р: "conversation" for р in ролі if р != "основа"})
         особа["палітра"]["вибір_кольору"]["насиченість"] = в.get("гама")
         день = добір.день(особа)
         клони = добір.ВзятаПалітраВДоборі.клони
@@ -85,7 +114,7 @@ class НазваніРолі(unittest.TestCase):
             тіло = json.loads(з.модель["messages"][0]["content"])
             кольори = тіло["person"]["palette"]["value"]
             self.assertIn(гп.ВІДТІНКИ[база]["hex"], кольори["base"]["colour"])
-            for роль, код in (("light", світле), ("accent", акцент)):
+            for роль, код in названі.items():
                 барва = кольори["palette_colours"][роль]
                 self.assertEqual((барва["colour"].split()[0], барва["chosen_by"]), (код, "conversation"))
             н = тіло["pool"]["cols"].index("n")
@@ -94,8 +123,7 @@ class НазваніРолі(unittest.TestCase):
             з = запит.запит_без_коду("образ", рука, 7, день, особа, модель={"вікно": 200000})
             запитані = json.loads(з.модель["messages"][0]["content"])["main_color"]
             self.assertEqual({к["role"]: к["colour"].split()[-1] for к in запитані},
-                             {р: гп.ВІДТІНКИ[к]["hex"] for р, к in
-                              (("base", база), ("light", світле), ("accent", акцент))})
+                             {р: гп.ВІДТІНКИ[к]["hex"] for р, к in dict(названі, base=база).items()})
 
     def перевірити_добір(self, п, набір):
         в = набір["вибір"]
