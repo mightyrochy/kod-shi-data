@@ -3688,6 +3688,18 @@ async function звіритиРаннюПримірку(){
     try {
       await чекатиНа(() => w.MirrorRoom?.available(), "немає Люстерка");
       await чекатиСтарт(w);
+      let відкрито, розкрито = 0;
+      if (випадок === "готова"){
+        w.Image = class {
+          set src(значення){ w.queueMicrotask(() => this.onload?.()); }
+          async decode(){ розкрито++; }
+        };
+        const сторони = w.document.getElementById('mirror-look-sides');
+        new w.MutationObserver(() => {
+          if (!відкрито && сторони.querySelector('.pair-result-hero'))
+            відкрито = сторони.querySelector('.pair-fitted img') ? "кадр" : "чекання";
+        }).observe(сторони, {childList:true});
+      }
       w.__випадок = випадок;
       w.eval(`
         ДАНІ_ПРОФІЛЮ_П.sex = window.__випадок === 'пізніше' ? 'man' : 'woman';
@@ -3761,10 +3773,17 @@ async function звіритиРаннюПримірку(){
         if (випадок === "готова" && кадри.length){
           кадри[0].дати();
           await чекатиНа(() => w.eval("!!ЗБ.картки[0]?.картинка"), "кадр до відкриття");
+          await new Promise(так => setTimeout(так, 25));
+          тест("кадр розкритий до відкриття", розкрито === 1, розкрито);
         }
       }
       if (випадок !== "останньою") for (const р of [1,2,4]) дати(р);
       await робота;
+      if (випадок === "готова"){
+        w.MirrorRoom.refresh();
+        await new Promise(так => setTimeout(так, 0));
+        тест("готова примірка від першого показу без повторного розкриття", відкрито === "кадр" && розкрито === 1, [відкрито, розкрито]);
+      }
       if (без){
         тест(випадок + " · запитів нема", кадри.length === 0);
         continue;
