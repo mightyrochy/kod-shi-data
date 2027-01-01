@@ -264,7 +264,9 @@ class ВидимоРізні(unittest.TestCase):
                  "eye_depth": "light", "clarity": "clear"}
         готові = self.готові(жінка, {"метал": "золото"})
         self.різні(готові, жінка)
-        self.assertEqual([кольори(г).get("акцент") is None for г in готові], [True, False, False])
+        # #7905. У колишньої тріади тло було нейтральним, тому за чинною чергою стала друга тональна.
+        self.assertEqual([(г["вибір"]["схема"], кольори(г).get("акцент")) for г in готові],
+                         [("тональна", None), ("тональна", None), ("аналогова", "grayish_greenish_yellow")])
         жінка = {**self.КАРООКА, "skin_depth": "very_light", "hair_depth": "light", "hair_tone": "ash",
                  "eye_depth": "light", "clarity": "clear"}
         золото = {"метал": "золото"}
