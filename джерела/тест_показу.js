@@ -11155,11 +11155,13 @@ async function звіритиЛюдинуПісляОбразуП(){
     const {w, d, помилки} = сторінка({url:"https://mightyrochy.github.io/kod-shi-data/показ.html"});
     try {
       await чекатиСтарт(w);
-      const {товари, ...запис} = require("./фікстури/макет_7837.json");
+      const запис = w.eval("ІСТОРІЇ_П[0]"), запити = [];
       const $ = id => d.getElementById(id), поле = $("знай-поле");
       const початок = w.eval("JSON.stringify(станЗнайомстваП())");
-      w.MirrorIndex.get = ід => товари.find(р => р.id === ід);
-      w.eval("ІСТОРІЇ_П.splice(0, ІСТОРІЇ_П.length, " + JSON.stringify(запис) + "); Екран.перемалювати('знайомство')");
+      w.MirrorIndex.get = id => {
+        запити.push(id);
+        return {id, available:true, price:100, shop:"Крамниця"};
+      };
       const дії = () => [...d.querySelectorAll('#знай-стрічка .знай-відповідь button')];
       тест("приклад другим під питанням про ім’я", /Як тебе звати/.test($("знай-стрічка").textContent)
         && дії()[1]?.textContent === "Показати");
@@ -11167,7 +11169,11 @@ async function звіритиЛюдинуПісляОбразуП(){
       дії()[1].click();
       await чекатиНа(() => !!d.querySelector('.вистава-кадр'), "нема першого кроку показу");
       $("знай-пропустити").click();
-      тест("пропуск до картки Амари", d.querySelectorAll(".вистава-річ").length === 4);
+      тест("пропуск до записаної картки", d.querySelectorAll(".вистава-річ").length === 4);
+      тест("власна річ не потребує крамниці й не входить до ціни", запити.length === 3
+        && !запити.some(id => запис.власні.includes(id))
+        && d.querySelector(".вистава-сума").textContent.startsWith("300 грн")
+        && d.querySelector(".вистава-речі").textContent.includes("З її шафи"));
       $("знай-пропустити").click();
       тест("ознайомлення не змінило знайомства і не знищило чернетки", d.activeElement === поле && поле.value === "Чернетка"
         && !d.querySelector(".вистава") && початок === w.eval("JSON.stringify(станЗнайомстваП())") && !дії().length);
