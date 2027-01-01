@@ -5,7 +5,7 @@ import unittest
 
 from ядро import інструменти_розмови, ситуація, читач
 from ядро.тести.записи_проб import збережений
-from ядро.тести.тест_одне_вікно import Модель, _виклик, _профіль_ж3, _хід
+from ядро.тести.тест_одне_вікно import Модель, _виклик, _профіль_ж3, _хід, рядок_картки
 from ядро.тести.тест_річ_гардероба import СИНЯ, _у_розмову
 
 НАЗВА = "Сорочка бавовняна"
@@ -43,7 +43,7 @@ class ДвіРечі(unittest.TestCase):
         self.assertEqual([(р["id"], р["colour"], р["price"], р.get("hers")) for р in перелік],
                          [("a1", "білий", 1800, None), ("a2", "чорний", 2400, True)])
         self.assertNotIn("fixture.invalid/", json.dumps(модель.тіла, ensure_ascii=False), "доказів звірки модель не бачить")
-        self.assertEqual([(р["found_item"], р["name"], р["price"]) for р in модель.результат["items"]],
+        self.assertEqual([(р["found_item"], рядок_картки(р), р["price"]) for р in модель.результат["items"]],
                          [("a1", НАЗВА, 1800), ("a2", НАЗВА, 2400)])
 
     def test_нова_ціна_та_сама_річ_а_інший_варіант_названо(self):

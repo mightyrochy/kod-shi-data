@@ -29,11 +29,14 @@ async function запитСторінки(url, модель) {
     window: {createMirrorPair: () => ({handlers: {}})},
     document: {getElementById: () => ({value: 'мінус вісім, до офісу пішки', addEventListener() {}})},
     __ВИБІРКА_ПОКАЗУ__: {temperature: 1},
+    збійМоделіЗВинятку(e) { throw e; },
     підписатиКадри: кадри => кадри,
     блокиВТекст: () => '',
     fetch: (адреса, {body}) => { запит = {адреса, тіло: JSON.parse(body)}; },
   });
   for (const код of [...ДЖЕРЕЛА_ПОКАЗУ, КОД_КІМНАТИ]) vm.runInContext(код, контекст);
+  // Макет починає з уже підтвердженого доступу. Усі запити лишаються в підробному fetch.
+  vm.runInContext("зберегтиМістП(МІСТ_П.адреса, 'tok-rv6')", контекст);
   контекст.захистНадсилання({
     target: {closest: () => ({id: 'чат-слати'})},
     preventDefault: () => assert.fail('сторінка перехопила кнопку «Надіслати» до виклику моста'),
@@ -43,7 +46,7 @@ async function запитСторінки(url, модель) {
 модельП_блоки = (блоки, ім, _, з, ст, в, виб, сиг, стеля, ск, формат) =>
   _дзвінокП([{role: 'user', content: блоки}], ім, виб, стеля, сиг, формат);
 `, контекст);
-  await контекст.відповідьМоделіЯдруП({вид: 'розмова', модель});
+  await контекст.відповідьМоделіЯдруП({вид: 'розмова', модель}, {джерелаФото: []});
   assert.ok(запит, 'сторінка має викликати fetch');
   return запит;
 }
@@ -174,7 +177,9 @@ exports.chromium = {
           const маршрут = маршрути.find(р => р.умова(new URL(адреса)));
           const перехопити = async method => {
             let відп = null;
-            const req = {url: () => адреса, method: () => method, postDataJSON: () => method === 'POST' ? тіло : null};
+            const req = {url: () => адреса, method: () => method,
+              headers: () => ({'x-lyusterko-token': 'tok-rv6'}), postData: () => method === 'POST' ? JSON.stringify(тіло) : null,
+              postDataJSON: () => method === 'POST' ? тіло : null};
             await маршрут.обробник({
               request: () => req,
               async fulfill(р) { відп = {status: р.status, headers: р.headers || {}}; },
