@@ -98,7 +98,7 @@ function кадриМережі(фотоПодії){
   const відмовлені = new Set(), прийшли = new Set();
   for (const р of фотоПодії){
     const м = /^IMGRESP (\d+) (\S+)(?: (\S+))?/.exec(р), н = /^IMGFAIL (\S+)/.exec(р);
-    if (м) (/^2\d\d$/.test(м[1]) && !/^(application\/(json|xhtml))/i.test(м[3] || '') ? прийшли : відмовлені).add(м[2]);
+    if (м) (/^2\d\d$/.test(м[1]) && !/^(text|application\/(json|xhtml))/i.test(м[3] || '') ? прийшли : відмовлені).add(м[2]);
     else if (н) відмовлені.add(н[1]);
   }
   return {відмовлені, прийшли};
