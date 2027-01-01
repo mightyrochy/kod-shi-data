@@ -108,3 +108,27 @@ test('Різання, згин, пелюстки й рух до 104 с. Той �
   assert.equal(card.querySelector('.paper-opening').getAttribute('ry'),'192');
   w.close();
 });
+
+test('Під ножицями і після згину залишається та сама права половина з птахом',()=>{
+  const {w,host,at}=page();
+  const run=w.MirrorAssembly.paper(host,{startedAt:1000,stage:0,recording:sheet});
+  const wings=host.querySelector('.paper-wings'), right=wings.firstElementChild, left=wings.lastElementChild;
+  const visible=()=>assert.equal(Number(wings.style.opacity||1),1);
+  visible();
+  const guide=host.querySelector('.paper-trace');
+  const start=guide.getAttribute('d');
+  at(6);
+  assert.notEqual(guide.getAttribute('d'),start);
+  at(11.8);
+  visible();
+  assert.equal(host.querySelector('.paper-cut').style.display,'none');
+  assert.equal(left.getAttribute('transform'),'scale(0 1)');
+  for(const t of [12.5,13,14,15]){
+    at(t);
+    visible();
+    assert.equal(host.querySelector('.paper-wings').firstElementChild,right);
+    assert.equal(left.getAttribute('href'),right.getAttribute('href'));
+  }
+  assert.equal(left.getAttribute('transform'),'scale(-1 1)');
+  run.stop();w.close();
+});

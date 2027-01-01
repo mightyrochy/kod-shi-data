@@ -50,9 +50,11 @@ window.MirrorAssembly = (() => {
       '<linearGradient id="sun'+id+'"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#fff" stop-opacity=".17"/><stop offset=".54" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
       '<g id="half'+id+'" clip-path="url(#pane'+id+')">'+
       '<path fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-width="5" d="M0 393Q0 355 62 341C190 312 136 134 34 107L0 86M57 343Q105 351 148 309M100 323Q110 364 70 367L24 366M35 77Q89 87 116 144L133 192M89 140L115 125M115 190Q138 189 141 158M95 338L115 331M120 231Q145 311 81 332"/>'+
-      pieces.join('')+'</g></defs><g transform="translate(180 0)">'+
+      pieces.join('')+'</g><clipPath id="fold'+id+'"><rect class="paper-fold" width="360" height="438"/></clipPath>'+
+      '</defs><g transform="translate(180 0)"><g class="paper-page">'+
+      '<path class="paper-sheet" fill="var(--accent)" fill-opacity=".26"/>'+
       '<g class="paper-wings"><use href="#half'+id+'"/><use href="#half'+id+'" transform="scale(-1 1)"/></g>'+
-      '<g transform="translate(0 224)"><g class="paper-rim"><ellipse rx="102" ry="126" fill="var(--ink)"/>'+
+      '<g id="mirrorHalf'+id+'" clip-path="url(#fold'+id+')"><g transform="translate(0 224)"><g class="paper-rim"><ellipse rx="102" ry="126" fill="var(--ink)"/>'+
       '<g stroke="var(--grain,var(--paper))" stroke-width="4" fill="none">'+
       [1,-1].map(x=>'<path class="paper-seam" transform="scale('+x+' 1)" d="M0 -119A94 119 0 0 1 0 119" pathLength="100"/>').join('')+'</g></g>'+
       '<g clip-path="url(#portrait'+id+')"><ellipse rx="146" ry="212" fill="var(--paper)"/>'+
@@ -60,43 +62,67 @@ window.MirrorAssembly = (() => {
       '<g class="paper-heart" fill="var(--accent)">'+turn(8,()=>'<g><g transform="translate(0 -12) scale(1.25)">'+leaf+'</g></g>')+
       '<circle r="15"/><circle fill="var(--paper)" r="6"/></g>'+
       '<rect class="paper-light" y="-260" width="56" height="520" fill="url(#sun'+id+')"/></g></g>'+
-      cutting()+'</g></svg>';
+      '</g><use class="paper-back" href="#mirrorHalf'+id+'"/>'+cutting()+'</g></g></svg>';
   }
-  // Папір складено вдвоє. Відрізані трикутники відстають саме від кромки, де зійшлися леза.
-  const edge = Array.from({length:10},(_,i)=>[113+25*Math.sin(i*1.8),28+i*41]);
+  // Зовнішній обрис правої половини, від середини верхнього пуп'янка до основи.
+  // Кожен ряд — клаптик до наступного вістря. Пунктир, леза й зріз ідуть однією лінією.
+  const cuts = [
+    [[0,48],[8,66],[20,57],[20,70],[36,66],[49,70],[40,61],[35,49],[46,53],[54,60],[61,46]],
+    [[64,57],[69,57],[74,70],[79,68],[96,66]],
+    [[92,80],[97,80],[90,91],[74,94],[87,106],[99,122],[105,108],[124,91],[125,106],[143,98]],
+    [[135,115],[149,117],[140,126],[130,131],[114,131],[125,164],[138,154],[150,147],[166,144]],
+    [[161,168],[151,180],[135,188],[137,194],[130,196],[136,216],[151,220],[166,211],[179,197]],
+    [[176,216],[166,232],[180,233],[172,244],[158,250],[167,257],[154,259],[147,271],[134,273],[135,278],[149,275],[149,281],[157,279],[167,288],[171,295]],
+    [[160,299],[167,303],[150,309],[140,320],[120,334],[123,340],[117,341],[116,346],[104,347],[122,355],[137,379]],
+    [[114,374],[94,357],[81,362],[86,380],[88,392],[78,386],[72,395],[64,390],[57,377],[39,373],[23,399],[45,400],[64,414]],
+    [[0,414]]
+  ];
+  const lengths = [0], edge=cuts.flat();
+  for(let i=1;i<edge.length;i++){
+    lengths.push(lengths[i-1]+Math.hypot(edge[i][0]-edge[i-1][0],edge[i][1]-edge[i-1][1]));
+  }
   function cutting(){
-    return '<g class="paper-cut"><g transform="translate(-76 0)">'+
-      '<path fill="var(--ink)" d="M0 14H12V424H0Z"/>'+
-      '<path class="paper-sheet" fill="var(--accent)"/>'+
-      '<path stroke="var(--grain,var(--paper))" stroke-width="2" stroke-dasharray="4 5" d="M6 22V418"/>'+
-      '<g fill="var(--paper)" transform="translate(38 218)">'+turn(8,()=>'<g transform="translate(0 -6) scale(.43)">'+leaf+'</g>')+'</g>'+
-      '<path class="paper-trace" fill="none" stroke="var(--paper)" stroke-width="1.6" stroke-dasharray="3 5"/>'+
-      edge.map(()=>'<path class="paper-scrap" fill="var(--accent)"/>').join('')+
+    return '<g class="paper-cut">'+
+      '<path class="paper-crease" stroke="var(--ink)" opacity=".75" stroke-width="1.6" stroke-dasharray="4 5" d="M1 23V415"/>'+
+      '<path class="paper-trace" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="3 4"/>'+
+      cuts.map(()=>'<path class="paper-scrap" fill="var(--accent)" fill-opacity=".26"/>').join('')+
       '<g class="paper-shears">'+[1,-1].map(x=>'<g transform="scale('+x+' 1)"><g class="paper-blade">'+
       '<path fill="#e4dfca" stroke="#40221a" stroke-width="1.4" d="M0 -2L-4 -27L0 -26L5 9L0 33Z"/>'+
       '<ellipse rx="7" ry="11" cx="-5" cy="-35" fill="none" stroke="#a16a2c" stroke-width="4"/></g></g>').join('')+
-      '<circle r="3.6" fill="#40221a"/></g></g></g>';
+      '<circle r="3.6" fill="#40221a"/></g></g>';
   }
-  function snip(group,time){
-    const progress=clamp(time/11)*edge.length;
-    const sheet=group.querySelector('.paper-sheet'), trace=group.querySelector('.paper-trace');
-    let outline='M0 17L156 9',guide='M156 9';
-    group.querySelectorAll('.paper-scrap').forEach((part,i)=>{
-      const [x,y]=edge[i], t=progress-i, wedge='L'+x+' '+y+'L156 '+(y+22);
-      if(t<.85)guide+=wedge;
-      else guide='M156 '+(y+22);
-      outline+=t>=.85?wedge:'V'+(y+22);
-      const fall=clamp(t-.85);
-      part.setAttribute('d',t>=.85&&fall<1?'M156 '+(y-19)+wedge+'Z':'');
-      part.setAttribute('transform','translate('+(34*fall)+' '+(125*fall*fall)+') rotate('+(fall*81)+' 156 '+y+')');
+  function position(distance){
+    distance=Math.max(0,Math.min(lengths.at(-1),distance));
+    let index=1;
+    while(index<edge.length-1 && lengths[index]<distance)index++;
+    const t=(distance-lengths[index-1])/(lengths[index]-lengths[index-1]);
+    const [x,y]=edge[index].map((to,j)=>edge[index-1][j]*(1-t)+to*t);
+    return {x,y,index};
+  }
+  function snip(page,time){
+    const distance=lengths.at(-1)*time/11;
+    const {x,y,index}=position(distance);
+    let end=-1,top=22;
+    page.querySelectorAll('.paper-scrap').forEach((part,i)=>{
+      const start=Math.max(0,end);
+      end+=cuts[i].length;
+      const fall=clamp((distance-lengths[end])/64);
+      if(!fall){part.setAttribute('d','');return;}
+      const bottom=i===cuts.length-1?421:edge[end][1];
+      const path='M'+edge[start][0]+' '+top+'H180V'+bottom+'L'+edge.slice(start,end+1).reverse().join('L')+'Z';
+      part.setAttribute('d',fall===1?'':path);
+      part.setAttribute('transform','translate('+(48*fall)+' '+(120*fall*fall)+') rotate('+(fall*56)+' 180 '+top+')');
       part.style.opacity=1-fall;
+      top=bottom;
     });
-    sheet.setAttribute('d',outline+'V419H0Z');
-    trace.setAttribute('d',guide);
-    const index=Math.min(edge.length-1,Math.floor(progress)),t=progress-index;
-    const [x,y]=edge[index],step=Math.sin(Math.PI*t);
-    group.querySelector('.paper-shears').setAttribute('transform','translate('+(156+(x-156)*step)+' '+(y-34+41*t)+') rotate('+(30*Math.cos(Math.PI*t))+')');
-    for(const blade of group.querySelectorAll('.paper-blade'))blade.setAttribute('transform','rotate('+(3+14*Math.abs(Math.sin(2*Math.PI*t)))+')');
+    page.querySelector('.paper-crease').setAttribute('d',top>=415?'':'M1 '+top+'V415');
+    page.querySelector('.paper-sheet').setAttribute('d','M0 '+top+'H180V421H0Z');
+    page.querySelector('.paper-trace').setAttribute('d','M'+x+' '+y+'L'+edge.slice(index).join('L'));
+    const before=position(distance-14),after=position(distance+14);
+    const angle=Math.atan2(before.x-after.x,Math.max(6,after.y-before.y))*180/Math.PI;
+    page.querySelector('.paper-shears').style.display=time>=11?'none':'';
+    page.querySelector('.paper-shears').setAttribute('transform','translate('+x+' '+y+') rotate('+angle+')');
+    for(const blade of page.querySelectorAll('.paper-blade'))blade.setAttribute('transform','rotate('+(3+14*Math.abs(Math.sin(time*9)))+')');
   }
   async function speak(steps, facts, receive, signal, access = {}) {
     const alive = () => !signal.aborted;
@@ -142,8 +168,8 @@ window.MirrorAssembly = (() => {
     const parts = [...host.querySelectorAll('[data-fold]')];
     const image = host.querySelector('image'), heart = host.querySelector('.paper-heart');
     const svg=host.querySelector('svg');
-    const cut=host.querySelector('.paper-cut'), rim=host.querySelector('.paper-rim'), light=host.querySelector('.paper-light');
-    const mirror=rim.parentNode;
+    const cut=host.querySelector('.paper-cut'), back=host.querySelector('.paper-back'), light=host.querySelector('.paper-light');
+    const page=host.querySelector('.paper-page'), fold=host.querySelector('.paper-fold');
     let lastBox;
     const seams = host.querySelectorAll('.paper-seam');
     const caption = host.querySelector('p'), wings=host.querySelector('.paper-wings');
@@ -182,25 +208,22 @@ window.MirrorAssembly = (() => {
         host.dataset.reveal=String(advance);
         const stitches = reduced?.matches?32:Math.floor(32*(1-Math.exp(-time/38)));
         for (const seam of seams) seam.setAttribute('stroke-dasharray','1 2.125 '.repeat(stitches)+'0 101');
-        const still=reduced?.matches, open=still?1:ease(clamp((time-11)/4));
-        const unfolding=clamp((time-11)/2);
-        cut.style.display=open===1?'none':'';
-        if(open<1){
-          snip(cut,time);
-          cut.style.opacity=1-unfolding;
-          cut.setAttribute('transform','translate('+(76*open)+' 0)');
-        }
-        const paperWidth=.03+.97*open;
-        const crease=-76*(1-open);
-        wings.lastElementChild.setAttribute('transform','scale('+(1-2*open)+' 1)');
-        wings.style.opacity=still?1:unfolding;
-        mirror.style.opacity=still?1:clamp((open-.37)*2);
-        mirror.setAttribute('transform','translate('+crease+' 224) scale('+paperWidth+' 1)');
-        wings.setAttribute('transform','translate('+crease+' 0) scale('+(.88+.12*open)+' 1)');
+        const still=reduced?.matches, open=still?1:ease(clamp((time-12)/3));
+        const cutting=!still && time<11.75;
+        cut.style.display=cutting?'':'none';
+        if(cutting)snip(page,time);
+        else page.querySelector('.paper-sheet').setAttribute('d','');
+        page.setAttribute('transform','translate('+(-90*(1-open))+' 0)');
+        // До повного розгортання віддзеркалюємо й половину віконця. Портрет далі цілий.
+        const flip='scale('+(-open)+' 1)';
+        wings.lastElementChild.setAttribute('transform',flip);
+        back.setAttribute('transform',flip);
+        back.style.display=open===1?'none':'';
+        fold.setAttribute('x',open===1?-180:0);
         if(!still && open>0){
           for (const [i,part] of parts.entries()){
             const sway=Math.sin(time*.72+i*1.7)+.54*Math.sin(time*.39+i*.8);
-            part.setAttribute('transform','rotate('+(i===0?0:i===6?4*sway:5*sway)+')');
+            part.setAttribute('transform','rotate('+((i===0?0:i===6?4:5)*sway*open)+')');
           }
           light.setAttribute('transform','rotate(23) translate('+(-28+110*Math.sin(time*.41)+36*Math.sin(time*.23))+' 0)');
         }else{
@@ -210,7 +233,7 @@ window.MirrorAssembly = (() => {
         const spread=sheet?.portrait?(still?1:ease(clamp((time-15)/5))):0;
         for(const petal of heart.querySelectorAll(':scope > g > g'))petal.setAttribute('transform','translate(0 '+(-135*spread)+')');
         for(const centre of heart.querySelectorAll('circle'))centre.setAttribute('transform','scale('+(1-spread)+')');
-        heart.setAttribute('transform','rotate('+(still?0:time*3)+')');
+        heart.setAttribute('transform','rotate('+(still?0:Math.max(0,time-15)*3)+')');
         heart.style.display=spread===1?'none':'';
         image.style.opacity=spread===1?(still?1:ease(clamp((time-20)/3))):0;
         const box=svg.getBoundingClientRect();
@@ -242,8 +265,10 @@ window.MirrorAssembly = (() => {
     const colors=svg.parentElement.style;
     for(const key of ['ink','accent','stem','grain'])svg.style.setProperty('--'+key,colors.getPropertyValue('--'+key));
     wings.lastElementChild.setAttribute('transform','scale(-1 1)');
-    wings.style.opacity=rim.parentNode.style.opacity=1;
-    rim.parentNode.setAttribute('transform','translate(0 224)');
+    svg.querySelector('.paper-page').removeAttribute('transform');
+    svg.querySelector('.paper-fold').setAttribute('x',-180);
+    svg.querySelector('.paper-back').remove();
+    svg.querySelector('.paper-sheet').remove();
     svg.querySelector('.paper-cut').remove();
     svg.querySelector('.paper-light').remove();
     button.append(svg);
