@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const {цільЗаміни, барви, пошукДня} = require('./докази.js');
+const {цільЗаміни, барви, пошукДня, палітраЗбору} = require('./докази.js');
 const речі = [{id:'s', слот:'взуття'}, {id:'b', слот:'низ'}];
 assert.equal(цільЗаміни(речі, ['s','b'], 'низ').id, 'b');
 assert.equal(цільЗаміни(речі, ['s'], 'низ').id, 's');
@@ -24,3 +24,12 @@ async function смужка(){
   }
 }
 смужка().catch(e=>{console.error(e);process.exitCode=1;});
+
+const своя = {схема:'нейтрали+акцент', вибір_кольору:{база:'light_grayish_brown'},
+  акцент:'moderate_green', автори:{акцент:'conversation'}};
+assert.equal(палітраЗбору(null, своя).база, 'light_grayish_brown');
+assert.equal(палітраЗбору(null, своя).акцент, 'moderate_green');
+const записана = {база:'deep_blue', акцент:'moderate_red'};
+assert.equal(палітраЗбору(записана, своя), записана);
+for (const вхід of [null, {}, {...своя, схема:null}, {...своя, вибір_кольору:null}, {...своя, автори:{}}])
+  assert.equal(палітраЗбору(null, вхід), null);
