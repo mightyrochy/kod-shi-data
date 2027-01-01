@@ -3041,13 +3041,16 @@ def _особа(ситуація, профіль_сирий, рука=3):
 
 
 def _основа(ситуація):
-    """Її колір із того самого плану, що в рук 1–2, — лише коли її обрала вона (П-7: руки 3–4 бачать її вибір)."""
+    """Саму основу передаємо як раніше. Для решти її виборів називаємо роль кожного кольору."""
     план = getattr(ситуація, "план_палітри", None) or {}
     поля = план.get("поля_дроту") or {}
-    if акцент := поля.get("accent_colour"):
-        return dict(акцент, role="accent")
-    основа = поля.get("base")
-    return основа if isinstance(основа, dict) and основа.get("chosen_by") in ЇЇ_АВТОРИ else None
+    кольори = {"base": поля.get("base"), **(поля.get("palette_colours") or {})}
+    if поля.get("accent_colour"):
+        кольори["accent"] = поля["accent_colour"]
+    її = {роль: к for роль, к in кольори.items() if к and к.get("chosen_by") in ЇЇ_АВТОРИ}
+    if not її or її.keys() == {"base"}:
+        return її.get("base")
+    return [dict(к, role=роль) for роль, к in її.items()]
 
 
 _ПРОБІЛИ = frozenset(" \t\n\r\v\f\u00a0")
@@ -3080,6 +3083,12 @@ def _вхід_образу(дані):
                         далі.extend(в[ключ])
             вузли = далі
         рядок = п["рядок"] if any(_несе(в) for в in вузли) else п["без"]
+        барви = дані.get("main_color")
+        if isinstance(барви, list) and п["шлях"][0][0] == "main_color":
+            рядок = ('"main_color" lists her chosen colours. Include every one in its role: base is the main '
+                     'colour, dark and light are supporting colours.')
+            if any(к["role"] == "accent" for к in барви):
+                рядок += " Use the named accent as the single accent. Do not substitute another colour for it."
         if рядок and рядок not in рядки:
             рядки.append(рядок)
     return рядки

@@ -10602,6 +10602,44 @@ async function звіритиЛюдинуПісляОбразуП(){
           window._р = await обратиПалітруП(${JSON.stringify(а)});
           return JSON.stringify({р: window._р, слова: JSON.stringify(наслідокПалітриП(window._р) || ''), вибір: ВИБІР}); })()`));
         const взяти = `записатиГотовуП(${JSON.stringify(взятий)}, 'her', ПАЛІТРА);`;
+        /* #7849. Обидві відповіді set_palette з дня Соломії й Остапа, потім інші пари. */
+        for (const [base, accent, підготовка] of [
+          ['light_grayish_yellowish_brown', 'moderate_green', {scheme: 'neutrals_plus_accent'}],
+          ['deep_blue', 'moderate_red', {gamut: 'stylist'}], ['strong_blue', 'vivid_yellow'],
+          ['dark_brown', 'deep_purplish_red']]){
+          for (const args of [{base, accent}, {accent, base}]){
+            w.eval("ПАЛІТРА = window._відповідьПалітр; готовуЛишитиСтилістціП(); " + взяти);
+            const виклик = args => w.eval(`інструментомП({name:'set_palette', args:${JSON.stringify(args)}})`);
+            if (підготовка) await виклик({...підготовка, prepare_base:true});
+            const відповідь = await виклик(args), в = стан(w).вхід;
+            const кольори = відповідь.палітра?.кольори || [];
+            тест('#7849: смужка, відповідь і вхід збору тримають обидві ролі ' + JSON.stringify(args),
+              відповідь.done && відповідь.застосовано?.base === base && відповідь.застосовано.accent === accent
+              && кольори.some(к => к.роль === 'основа' && к.ключ === base)
+              && кольори.some(к => к.роль === 'акцент' && к.ключ === accent)
+              && в.вибір_кольору.база === base && в.акцент === accent
+              && (підготовка?.scheme || в.схема_стилістки === true)
+              && в.вибір_кольору.обрала.base === 'conversation' && в.автори.акцент === 'conversation', {відповідь, в});
+          }
+        }
+        const тло = {...взятий, вибір: {...взятий.вибір, темне: 'black', світле: 'white'},
+          кольори: [['основа', 'dark_gray'], ['темне', 'black'], ['світле', 'white'], ['акцент', 'deep_green']]
+            .map(([роль, ключ]) => ({роль, ...к(ключ)}))};
+        for (const [автори, гама] of [[{темне: 'her', світле: 'her'}, {}],
+                                       [{темне: 'conversation', світле: 'stylist'}, {gamut: 'stylist'}]]){
+          await сказати(`записатиГотовуП(${JSON.stringify(тло)}, 'her', ПАЛІТРА, ${JSON.stringify(автори)});`,
+            {base: 'dark_gray', accent: 'moderate_red', ...гама});
+          const в = стан(w).вхід;
+          тест('#7849: названа пара зберігає у вході збору авторів незміненого тла ' + JSON.stringify(автори),
+            в.темне === 'black' && в.світле === 'white' && в.автори?.темне === автори.темне
+            && в.автори.світле === автори.світле && в.автори.акцент === 'conversation', в);
+        }
+        for (const base of ['strong_blue', 'dark_brown']){
+          const відповідь = await w.eval(`інструментомП({name:'set_palette', args:{base:'${base}'}})`);
+          const в = стан(w).вхід;
+          тест('#7849: названо саму основу ' + base, відповідь.done && в.вибір_кольору?.база === base
+            && відповідь.палітра?.кольори.some(к => к.роль === 'основа' && к.ключ === base), {відповідь, в});
+        }
         const {р, слова, вибір} = await сказати(взяти, {accent: 'dark_orange_yellow'}), готова = вибір.готова?.вибір;
         тест("#7739: змінено лише названий яскравий — основа й темний лишились його, насиченості він не обирав",
              готова?.база === 'dark_gray' && готова.темне === 'dark_blue' && готова.акцент === 'dark_orange_yellow'
