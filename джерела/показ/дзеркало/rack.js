@@ -240,6 +240,12 @@
     if(wardrobeId(a)||wardrobeId(b))return a.id===b.id&&wardrobeId(a)&&wardrobeId(b);
     return catalogId(a)&&catalogId(b)&&таСамаРічКаталогуП(a,b);
   }
+  // Річ іде з гардероба разом із виправленнями; порівняння, де вона стояла, лишається без неї.
+  function takeOut(d,index){
+    const [p]=d.closet.splice(index,1);
+    if(sameThing(d.compare.left,p))d.compare.decision='';
+    if(sameThing(d.compare.right,p)&&!d.compare.right.shop)d.compare.right=null;
+  }
   const closetItem=(d,p)=>d.closet.find(it=>sameThing(it,p));
   const owned=(d,p)=>!!p&&(p.owned===true||!!closetItem(d,p));
   /* Її річ, яку вона прибрала з гардероба, не купують: ціни в неї не бракує, її вже нема. */
@@ -1100,11 +1106,7 @@
     'rack-delete-own':async value=>{
       const ctx=scope(),use=picker,draft=await load(ctx.profile),pos=position(draft,value);
       if(pos?.source!=='closet'||!current(ctx))return false;
-      await change(d=>{
-        const [p]=d.closet.splice(pos.index,1);
-        if(sameThing(d.compare.left,p))d.compare.decision='';
-        if(sameThing(d.compare.right,p)&&!d.compare.right.shop)d.compare.right=null;
-      },ctx.profile,draft);
+      await change(d=>takeOut(d,pos.index),ctx.profile,draft);
       if(current(ctx))await closet(use,ctx);
     },
     'rack-add-side':side=>setPicker(Number(side)), 'rack-set-store':()=>searchPage('set'),'rack-set-own':()=>closet('set'),'rack-add':chooseSetItem,'rack-edit':editPiece,
@@ -1340,9 +1342,9 @@
     });
   }
   // «Ця спідниця тисне», сказане в розмові, — те саме, що форми «Посадка й стан» і «Змінити річ». Повертає річ, як її записано, а
-  // null — речі за номером уже нема чи нема що записати.
+  // null — речі за ід уже нема чи нема що записати.
   async function markThing(id,said){
-    const ctx=scope(),thing=(await ownThings()).find(p=>p.ід===id);
+    const ctx=scope(),thing=(await ownThings()).find(p=>p.запис?.id===id);
     if(!thing||!['fit','wear','colour','record','name'].some(k=>said[k]))return null;
     const same=p=>p.id===thing.запис.id;
     const d=await change(d=>{
@@ -1356,6 +1358,15 @@
     return {name:p.name,...(said.fit?{fit:p.fit||'yes'}:{}),...(said.wear?{wear:p.wear||[],signs:(p.wear||[]).map(k=>WEAR[k].toLowerCase())}:{}),
       ...(said.colour?{colour:p.said.colour}:{}),...(said.record||said.name?{corrected:true}:{})};
   }
+  // «Вже продала» в розмові: дотик під відповіддю прибирає саме ці речі й лишає людину в розмові. → скількох прибрано.
+  async function removeThings(ids){
+    const ctx=scope(),draft=await load(ctx.profile),there=ids.filter(id=>draft.closet.some(p=>p.id===id));
+    if(!there.length)return 0;
+    await change(d=>there.forEach(id=>takeOut(d,d.closet.findIndex(p=>p.id===id))),ctx.profile,draft);
+    if(current(ctx)&&ctx.screen==='wardrobe'&&!$('mirror-sheet').open)await closet(picker,ctx);
+    return there.length;
+  }
+  const closetPhoto=async id=>{await load(R.activeProfile());return closetImage(id);};
   async function chatActions(){
     offered.clear();
     const ctx=scope(),host=surface(),turn=++ticket;
@@ -1470,7 +1481,7 @@
     }
     return result;
   }
-  window.Rack={searchColour:name=>searchPage('','Знайди речі цього кольору — '+name),eraseProfile,resumeErase,found,showFound,leaveReplacement,manualLooks,openManual,storageKey:key,savedForDeletion,changeLooks,refreshLooks,purpose:()=>picker,resetScreen,ownThings,markThing,chatActions,runAction,library,repaintArtwork,wardrobe,ownImage,closetImage,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
+  window.Rack={searchColour:name=>searchPage('','Знайди речі цього кольору — '+name),eraseProfile,resumeErase,found,showFound,leaveReplacement,manualLooks,openManual,storageKey:key,savedForDeletion,changeLooks,refreshLooks,purpose:()=>picker,resetScreen,ownThings,markThing,removeThings,closetPhoto,chatActions,runAction,library,repaintArtwork,wardrobe,ownImage,closetImage,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
   MirrorOwnRecord.start({profile:R.activeProfile,ready:R.modelReady,own:p=>wardrobeId(p)||shopPhoto(p),things:readable,show:showRecords,named:nameFromRecord,
     read:p=>storage(p).then(d=>takeRecords(p,d)),write:(p,edit)=>storage(p,edit,true).then(d=>takeRecords(p,d))});
 

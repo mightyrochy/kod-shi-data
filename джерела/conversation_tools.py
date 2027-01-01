@@ -371,11 +371,13 @@ _ЗАПИСИ_ЧАСТИНИ = {"base": ("base", "hue"), "accent": ("accent", "h
     # Те саме, що форми «Посадка й стан» і «Змінити річ» у гардеробі: про посадку й сліди носіння знає лише вона, а де фото
     # підвело, її слово заступає запис (`річ_гардероба._виправлена`).
     "mark_her_thing": {
-        "робить": "записати в її річ сказане про неї: сидить чи ні, які сліди носіння, який насправді колір, матеріал чи вид",
+        "робить": "записати в її річ сказане про неї: сидить чи ні, які сліди носіння, який насправді колір, матеріал чи вид; "
+                  "речі в неї вже нема — спитати, чи прибрати її з гардероба (прибирає лише дотик)",
         "для_моделі": "writes into her thing what she says of it: whether it fits her, what wear it shows, and what the app has "
-                      "wrong about it",
+                      "wrong about it; gone only shows a button that takes the thing out",
         "коли": "she says that a thing of her_things does not fit her (too tight, too big, rubs, uncomfortable) or fits again, "
-                "how worn it is, or that it is not what the app takes it for («it is not black but navy», «that is wool»). "
+                "how worn it is, that it is not what the app takes it for («it is not black but navy», «that is wool»), or "
+                "that she no longer has it. "
                 "Her request is not needed: saying it is enough",
         "вхід": {"type": "object", "additionalProperties": False, "required": ["id"], "properties": {
             "id": {"type": "string", "minLength": 1, "description": "from her_things"},
@@ -388,16 +390,23 @@ _ЗАПИСИ_ЧАСТИНИ = {"base": ("base", "hue"), "accent": ("accent", "h
                        "description": "what else she says the thing really is, only the keys she corrects; colour is not here"},
             "name": {"type": "string", "minLength": 1, "maxLength": 110,
                      "description": "the name in her_things put right, only when it says what she corrects («Чорні штани» → "
-                                    "«Темно-сині штани»)"}}},
-        "переліки": {"id": "her_things"},
+                                    "«Темно-сині штани»)"},
+            "gone": {"type": "boolean", "const": True,
+                     "description": "she no longer has it: sold, gave away, threw out, lost. Not for a plan to, nor for a loan"},
+            "more_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1},
+                         "description": "with gone: the other things she no longer has"}}},
+        "переліки": {"id": "her_things", "more_ids": "her_things"},
         "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи записано"},
             "name": {"type": "string", "description": "назва речі — її ввід"},
             "fit": {"type": "string", "description": "що записано про посадку: no | yes; не казала — поля нема"},
             "wear": {"type": "array", "description": "які сліди носіння тепер записано; не казала — поля нема"},
             "colour": {"type": "string", "description": "колір, який тепер записано; не казала — поля нема"},
-            "corrected": {"type": "boolean", "description": "чи виправлено в записі ще щось, крім кольору"}}},
-        "показ": "картка під реплікою: що записано про річ і чи йде вона в образи",
+            "corrected": {"type": "boolean", "description": "чи виправлено в записі ще щось, крім кольору"},
+            "чекає_підтвердження": {"type": "boolean", "description": "речі вже нема: картка з кнопкою «Так, прибрати» чекає дотику"},
+            "прибрати": {"type": "array", "description": "які речі прибере дотик: ід у гардеробі й назва"},
+            "знайдено": {"type": "boolean", "description": "false — такої речі в гардеробі вже нема"}}},
+        "показ": "картка під реплікою: що записано про річ і чи йде вона в образи; речі вже нема — її назва, фото й кнопка",
         "функція": "Rack.markThing",
     },
 }
