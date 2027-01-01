@@ -2186,3 +2186,75 @@ html[data-mirror-material="vytynanka"] .pair-app .pair-result-hero .paper-result
 html[data-mirror-material="vytynanka"] .pair-app .paper-result>img { position:absolute; opacity:0 }
 .paper-result>svg { display:none }
 html[data-mirror-material="vytynanka"] .paper-result>svg { display:block; height:clamp(330px,62svh,630px); width:100%; pointer-events:none }
+
+/* #7837. Показ живе між заголовком і полем знайомства. */
+#знайомство.триває-показ #знай-лист { display:none }
+.вистава { display:grid; grid-template-rows:3px minmax(0,1fr) auto; min-height:0; flex:1; gap:10px; padding-top:6px }
+.вистава progress { width:100%; height:3px; appearance:none; border:0; background:var(--pair-line); accent-color:var(--ink) }
+.вистава progress::-webkit-progress-bar { background:var(--pair-line) }
+.вистава progress::-webkit-progress-value { background:var(--ink); transition:width .6s ease }
+.вистава-полотно { position:relative; overflow:auto; min-height:0; text-align:center; cursor:pointer; outline-offset:-2px }
+#знайомство.триває-показ #знай-низ[hidden] { display:none }
+.вистава-полотно:focus:not(:focus-visible) { outline:none }
+.вистава-минає { position:absolute; inset:0; pointer-events:none }
+.вистава-голос { font-size:17px; line-height:1.35; max-height:5.4em; overflow:auto; text-wrap:pretty }
+.вистава-голос:empty { display:none }
+.вистава-кадр { width:min(100%,490px); margin:auto; display:flex; flex-direction:column; align-items:center;
+  justify-content:safe center; min-height:100%; gap:16px; padding:12px 0; line-height:1.4; text-wrap:balance }
+.вистава-кадр h2 { font:inherit; font-weight:600; font-size:clamp(24px,5vw,32px); margin:0 }
+.вистава-кадр>strong { font-size:21px; line-height:1.22 }
+.вистава-портрет { position:relative; width:min(68%,28svh); aspect-ratio:4/5; border-radius:50% 50% 47% 47%; overflow:hidden;
+  box-shadow:0 0 0 5px var(--bg),0 0 0 6px var(--ink); margin:8px auto }
+.вистава-портрет img { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; object-position:50% 32% }
+.вистава-зразки,.вистава-смуга,.вистава-пара { display:flex; align-items:start; justify-content:center; width:100%; gap:8px }
+.вистава-зразки span,.вистава-смуга span { flex:1; font-size:14px; line-height:1.2 }
+.вистава-зразки span::before,.вистава-смуга span::before {
+  content:""; display:block; margin:0 auto 8px; background:var(--зразок); border:1px solid var(--pair-line) }
+.вистава-зразки span::before { width:38px; height:38px; border-radius:50% }
+.вистава-смуга span::before { height:clamp(55px,12svh,136px); border-radius:18px 18px 4px 4px }
+.вистава-пара { gap:12px }
+.вистава-пара button { flex:1; padding:12px 0; border:2px solid transparent; background:transparent; border-radius:48% 48% 12px 12px }
+.вистава-пара .вистава-портрет { width:88%; padding:0; margin:0 auto 18px; box-shadow:none }
+.вистава-пара .вистава-портрет::after { content:""; position:absolute; inset:68% -25% -30%; border-radius:50%;
+  background:linear-gradient(115deg,#a06e29,#f4d48c 30%,#b27b22 57%,#ffe9b2 82%) }
+.вистава-пара button+button .вистава-портрет::after { background:linear-gradient(115deg,#717b8c,#f1f5f8 32%,#858e9c 62%,#e9edf0 84%) }
+.вистава-пара [aria-pressed=true] { background:color-mix(in srgb, var(--ink) 10%, transparent) }
+.вистава-пара .вистава-метал { border-color:var(--ink) }
+.вистава-пара .вистава-метал::after { content:" ✓" }
+.вистава-кадр .вистава-лічба { font-size:clamp(42px,14vw,88px); letter-spacing:-.045em; font-variant-numeric:tabular-nums }
+.вистава-відсів { display:grid; grid-template-columns:1fr auto; width:100%; align-items:center; gap:12px; border-block-end:1px solid var(--pair-line);
+  padding:16px 0; text-align:start }
+.вистава-відсів b { font-size:15px }
+.вистава-кадр .paper-stage { display:grid; width:100%; height:clamp(165px,62svh,600px); grid-template-rows:1fr }
+.вистава-кадр .paper-stage svg { width:100%; height:100%; min-height:0 }
+.вистава-кадр .paper-stage p { display:none }
+.вистава-кадр>img { max-height:38svh; max-width:100%; object-fit:contain }
+.вистава-речі { width:100%; text-align:start }
+.вистава-річ { display:flex; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--pair-line); font-size:15px }
+.вистава-річ div { flex:1; min-width:0 }
+.вистава-річ strong { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden }
+.вистава-річ small { display:block; margin-top:4px; overflow-wrap:anywhere }
+.вистава-товар { display:grid; place-items:center; position:relative; width:60px; height:74px; border-radius:9px; overflow:hidden; border:1px solid var(--pair-line) }
+.вистава-товар svg { padding:3px; border-radius:50%; background:var(--bg) }
+.вистава-товар img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.вистава-сума { align-self:end }
+.вистава-кадр>button { min-height:48px; min-width:180px; background:var(--ink); color:var(--bg); border-radius:10px }
+.вистава-кадр details { width:100%; text-align:start }
+.вистава-кадр summary { cursor:pointer; min-height:44px }
+@media (prefers-reduced-motion:no-preference) {
+  .вистава-кадр { animation:поява-показу .6s ease both }
+  .вистава-зразки span,.вистава-смуга span,.вистава-річ { animation:поява-показу .75s .5s both }
+  .вистава-смуга span { animation-delay:1.7s }
+  .вистава-зразки span::before { animation:від-портрета 1s .4s ease both }
+  @keyframes від-портрета { from { transform:translate(var(--ліворуч,0),-120px) scale(.35); opacity:0 } }
+  .вистава-зразки span:first-child { --ліворуч:80px }
+  .вистава-зразки span:last-child { --ліворуч:-80px }
+  .вистава-відсів { animation:вихід-з-відбору 2.9s calc(.25s + var(--черга) * .9s) both }
+  @keyframes поява-показу { from { opacity:0; transform:translateY(16px) } }
+  @keyframes вихід-з-відбору {
+    0% { opacity:0; transform:translateY(12px) }
+    25%,73% { opacity:1; transform:none }
+    100% { opacity:0; transform:translateX(-90%) }
+  }
+}
+@media (prefers-reduced-motion:reduce) { .вистава progress::-webkit-progress-value { transition:none } }

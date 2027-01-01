@@ -67,9 +67,9 @@ window.MirrorIndex = (() => {
       image:photos[0] || "",photos:[...photos],tags:tagText.split(" ").filter(Boolean),material,available,sourceDate,inEngine,
       ...(conditionNotice ? {conditionNotice} : {})};
   }
-  async function get(id) {
+  async function get(id, sex) {
     if (typeof id !== "string" || !id) return null;
-    const db=await store();
+    const db=await store(sex === "man" || sex === "woman" ? SHELVES[sex] : mine());
     return asProduct(db.byId.get(id));
   }
   // Без очікування: рядок каталогу, null — такого нема, undefined — індекс ще не прочитано.
