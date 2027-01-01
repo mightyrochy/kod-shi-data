@@ -75,3 +75,99 @@ class НазваніРолі(unittest.TestCase):
     def test_відмовлений_колір_не_беремо_і_в_парі(self):
         with patch.object(гп, "відмовлені", return_value=frozenset({"vivid_yellow"})):
             self.assertIsNone(гп.з_барвами(профіль(ТЕМНА), _день(), {}, {"основа": "strong_blue", "акцент": "vivid_yellow"}))
+
+
+class КольориДня(unittest.TestCase):
+    @staticmethod
+    def людина(стать, основа, акцент, автор="conversation", схема=кс.КОЛОР_БЛОК):
+        п = dict(профіль(ТЕМНА), sex=стать)
+        п["палітра"] = {"схема": схема, "схема_стилістки": True, "акцент": акцент, "автори": {"акцент": автор},
+                        "вибір_кольору": {"база": основа, "база_hex": гп.ВІДТІНКИ[основа]["hex"],
+                                          "насиченість": "насичені", "обрала": {"base": автор}}}
+        return п
+
+    def test_руки_бачать_лише_її_ролі(self):
+        from ядро import запит
+        for стать in ("woman", "man"):
+            for основа, акцент in (("deep_blue", "moderate_red"), ("strong_blue", "vivid_yellow")):
+                for автор in ("her", "conversation"):
+                    for база, яскравий in ((True, True), (False, True), (True, False), (False, False)):
+                        п = self.людина(стать, основа, акцент, автор)
+                        в = п["палітра"]
+                        if not база:
+                            в["вибір_кольору"]["обрала"]["base"] = "stylist"
+                        if not яскравий:
+                            в["автори"]["акцент"] = "stylist"
+                        с = добір.день(п)
+                        for рука in (3, 4):
+                            з = запит.запит_без_коду("образ", рука, 7, с, п, модель={"вікно": 200000})
+                            дані = json.loads(з.модель["messages"][0]["content"])
+                            поле = дані.get("main_color")
+                            if not яскравий:
+                                self.assertEqual(поле, с.план_палітри["поля_дроту"]["base"] if база else None)
+                                continue
+                            ролі = {к["role"]: к["colour"].split()[-1] for к in поле}
+                            очікувані = {"accent": гп.ВІДТІНКИ[акцент]["hex"]}
+                            if база:
+                                очікувані["base"] = гп.ВІДТІНКИ[основа]["hex"]
+                            self.assertEqual(ролі, очікувані)
+                            self.assertIn("single accent", str(дані["task"]["input"]))
+
+    def test_тло_назвала_сама(self):
+        from ядро import запит
+        п = self.людина("man", "deep_blue", "moderate_red", "stylist")
+        п["палітра"].update(темне="black", світле="white", автори={"темне": "her", "світле": "conversation"})
+        for рука in (3, 4):
+            з = запит.запит_без_коду("образ", рука, 7, добір.день(п), п, модель={"вікно": 200000})
+            дані = json.loads(з.модель["messages"][0]["content"])
+            self.assertEqual({к["role"] for к in дані["main_color"]}, {"dark", "light"})
+            self.assertNotIn("single accent", str(дані["task"]["input"]))
+
+    def test_названа_пара_і_сусідні_кольори(self):
+        from ядро import під_день, річ
+        from ядро.величини import річ_у_схемі
+        взуття = ("взуття", "kind boots | warms moderately")
+        for стать in ("woman", "man"):
+            п = self.людина(стать, "strong_blue", "vivid_yellow")
+            с = добір.день(п)
+            кольори = с.план_палітри["кольори"]
+            self.assertEqual(кс.клас_коду(кольори, "dark_brown"), кс.НЕЙТРАЛЬ)
+            self.assertIsNone(кольори["акцент"])
+            self.assertIsNone(кольори["гама"])
+            каталог = [добір.точної_барви(f"{код}/{слот[0]}-{і}", слот, код)
+                       for слот in (добір.ВЕРХ, добір.НИЗ, взуття)
+                       for код in ("strong_blue", "vivid_yellow", "black", "white", "dark_brown", "vivid_red", "vivid_green")
+                       for і in range(3 if код in ("strong_blue", "vivid_yellow") else 14)]
+            готовий, рядки, вибір = добір.ВзятаПалітраВДоборі.зріз(self, п, каталог)
+            self.assertFalse({"vivid_green", "vivid_red"} & {к for к, _ in рядки})
+            self.assertTrue(any(готовий.записи[р["n"]].ід.startswith("black/взуття") for к, р in рядки))
+            self.assertEqual(вибір["scheme_colours"]["neutrals"], "part_of_scheme")
+            for верх, вердикт in (("strong_blue", "так"), ("vivid_red", "ні")):
+                речі = [річ.читати(добір.точної_барви(код, слот, код))
+                        for слот, код in ((добір.ВЕРХ, верх), (добір.НИЗ, "vivid_yellow"), (взуття, "black"))]
+                ролі = річ_у_схемі.виміряти(речі, під_день.день(с))
+                self.assertEqual({к: р.вердикт for к, р in ролі.речі.items()},
+                                 {верх: вердикт, "vivid_yellow": "так", "black": "так"})
+
+    def test_власна_схема_й_гама(self):
+        п = self.людина("woman", "dark_green", "strong_pink")
+        план = lambda: добір.день(п).план_палітри["кольори"]
+        self.assertEqual(кс.клас_коду(план(), "light_green"), кс.СХЕМА)
+        п["палітра"]["вибір_кольору"]["обрала"]["saturation"] = "her"
+        self.assertEqual(план()["гама"], "насичені")
+        п["палітра"]["схема_стилістки"] = False
+        self.assertEqual(план()["сім_ї"], кс.СІМ_Ї)
+        пара = {"основа": "deep_blue", "акцент": "moderate_red"}
+        for явна in (False, True):
+            набір = гп.з_барвами(профіль(ТЕМНА), _день(), {"схема": "тріада", "явна_схема": явна}, пара)
+            self.assertEqual(набір["вибір"]["схема"] == "тріада", явна)
+
+    def test_лише_дві_родини_поки_вона_сама_не_обрала_схему(self):
+        п = self.людина("woman", "very_light_purple", "light_purplish_pink", схема="аналогова")
+        for явна in (False, True):
+            п["палітра"]["схема_стилістки"] = not явна
+            план = добір.день(п).план_палітри["кольори"]
+            self.assertEqual("blue" in план["сім_ї"], явна)
+        п = self.людина("man", "strong_blue", "vivid_yellow")
+        п["палітра"]["автори"]["акцент"] = "stylist"
+        self.assertEqual(добір.день(п).план_палітри["кольори"]["сім_ї"], кс.СІМ_Ї)
