@@ -149,6 +149,16 @@ class КольориДня(unittest.TestCase):
                 self.assertEqual({к: р.вердикт for к, р in ролі.речі.items()},
                                  {верх: вердикт, "vivid_yellow": "так", "black": "так"})
 
+    def test_тихого_дня_її_пари_не_ганимо_а_чужу_ганимо(self):
+        from ядро import під_день, річ
+        from ядро.величини import барви_образу
+        for автор, вада in (("conversation", False), ("stylist", True)):
+            д = під_день.день(добір.день(self.людина("woman", "strong_blue", "vivid_yellow", автор), мета="conceal"))
+            речі = [річ.читати(добір.точної_барви(код, слот, код))
+                    for слот, код in ((добір.ВЕРХ, "strong_blue"), (добір.НИЗ, "vivid_yellow"))]
+            коди = {з[0] for з in барви_образу.виміряти(речі, д).заяви}
+            self.assertEqual(барви_образу.ПРОТИЛЕЖНІ in коди, вада)
+
     def test_власна_схема_й_гама(self):
         п = self.людина("woman", "dark_green", "strong_pink")
         план = lambda: добір.день(п).план_палітри["кольори"]
