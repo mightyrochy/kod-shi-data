@@ -6051,6 +6051,10 @@
           "as_new": {
            "type": "boolean",
            "description": "true — a new one; else updates the open one"
+          },
+          "before": {
+           "type": "boolean",
+           "description": "true — the same message goes on to another occasion: the case is saved as it stood before this message, and the new occasion is recorded apart from it"
           }
          }
         }
