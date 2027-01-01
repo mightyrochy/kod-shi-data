@@ -151,6 +151,17 @@ window.createMirrorPair = function(R) {
     return automaticFittingCard(card)&&!кадрПоказуП(card)&&!іде&&код!=='нема_фото'&&
       (!tried||state.код==='нема_фото'&&attempt?.фото!==ЗМІНА_ФОТО_П);
   };
+  function startFitting(card,index,early){
+    buildingCards.add(card);
+    fittingAttempts.set(card,{речі:card.речі,фото:ЗМІНА_ФОТО_П});
+    void приміряти(index,{автоматично:true,рання:early});
+  }
+  // Та сама картка й спроба до перекладу, під час відкриття і після нього.
+  function fitFirst(early){
+    const card=early.прогін.картки[0];
+    if(testing||openingBlind||!ФОТО_Є.зріст||!automaticFittingCard(card))return;
+    startFitting(card,0,early);
+  }
   // Образ, який вона змінила, приміряється сам — хоч би звідки його відкрито. Міняє кілька речей підряд — примірка одна,
   // після останньої: чекаємо, доки йде заміна, відкрита річ і ще трохи після них.
   const FITTING_PAUSE=5000;
@@ -185,7 +196,7 @@ window.createMirrorPair = function(R) {
       if(automaticFittingCard(card)){
         if(freshLooks()){freshPack=pack;freshProfile=АКТИВНИЙ;pendingBuild=null;}
         if(awaitsFitting(card,index)&&!stillChanging(card,index)){
-          buildingCards.add(card);fittingAttempts.set(card,{речі:card.речі,фото:ЗМІНА_ФОТО_П});void приміряти(index,{автоматично:true});
+          startFitting(card,index);
         }
       }
     }else if(!['очікування','образи'].includes(mode))pendingBuild=null;
@@ -732,5 +743,5 @@ window.createMirrorPair = function(R) {
   }
   const dailyShelf=()=>{testingShelf=false;R.route('бібліотека');};
   document.addEventListener('click',event=>{if(event.target.closest('.біб-образ'))openingBlind=testingShelf;},true);
-  return {render,chatLook,screens,controls,advance,dailyShelf,blindShelf:()=>testingShelf,afterOccasion,stage,enter,handlers,person,relation,bodyPhoto,occasionLabel,swatches,tools,catalogNotes};
+  return {render,chatLook,screens,controls,advance,fitFirst,dailyShelf,blindShelf:()=>testingShelf,afterOccasion,stage,enter,handlers,person,relation,bodyPhoto,occasionLabel,swatches,tools,catalogNotes};
 };
