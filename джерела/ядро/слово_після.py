@@ -25,7 +25,9 @@ def _чому_нема(п):
     if п.get("потрібне") == "shirt" and п.get("через"):
         return f"the {п['через']} needs this shirt; take off the {п['через']} first"
     if "shirt" in бракує:
-        return "a tie or bow tie needs a shirt, and no such pair was found"
+        if п.get("шукали"):
+            return "a tie or bow tie needs a shirt; the search found no suitable pair for this look"
+        return "a tie or bow tie needs a shirt; keep the current top unless the wearer asks to replace it"
     if "colour" in бракує:
         return "no other colour of it fits this look"
     if п.get("погода"):

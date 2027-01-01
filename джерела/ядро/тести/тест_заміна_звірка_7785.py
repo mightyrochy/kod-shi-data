@@ -66,7 +66,10 @@ class _Заміна:
                     запит = хід.send(відп)
                     if запит.вид == "заміна":
                         self.вибори.append(запит)
-                        відп = {"текст": json.dumps({"item": запит.номери[0]})}
+                        н = запит.номери[0]
+                        тіло = json.loads(запит.модель["messages"][0]["content"])
+                        пари = тіло.get("completing", {}).get("fits", {})
+                        відп = {"текст": json.dumps({"item": н, **({"also": пари[н][0]} if н in пари else {})})}
                     else:
                         self.опис = запит
                         факти = json.loads(запит.модель["messages"][0]["content"])["facts"]
