@@ -151,6 +151,21 @@ window.createMirrorPair = function(R) {
     return automaticFittingCard(card)&&!кадрПоказуП(card)&&!іде&&код!=='нема_фото'&&
       (!tried||state.код==='нема_фото'&&attempt?.фото!==ЗМІНА_ФОТО_П);
   };
+  function startFitting(card,index,early){
+    buildingCards.add(card);
+    fittingAttempts.set(card,{речі:card.речі,фото:ЗМІНА_ФОТО_П});
+    void приміряти(index,{автоматично:true,рання:early});
+  }
+  // Та сама картка й спроба до перекладу, під час відкриття і після нього.
+  function fitFirst(early){
+    const card=early.прогін.картки[0];
+    if(testing||openingBlind||!ФОТО_Є.зріст||!automaticFittingCard(card))return;
+    early.розкрити=()=>{
+      const url=photoURL(кадрПоказуП(card));
+      if(url&&!early.готово&&!early.контролер.signal.aborted)imageState(card,url,early);
+    };
+    startFitting(card,0,early);
+  }
   // Образ, який вона змінила, приміряється сам — хоч би звідки його відкрито. Міняє кілька речей підряд — примірка одна,
   // після останньої: чекаємо, доки йде заміна, відкрита річ і ще трохи після них.
   const FITTING_PAUSE=5000;
@@ -185,7 +200,7 @@ window.createMirrorPair = function(R) {
       if(automaticFittingCard(card)){
         if(freshLooks()){freshPack=pack;freshProfile=АКТИВНИЙ;pendingBuild=null;}
         if(awaitsFitting(card,index)&&!stillChanging(card,index)){
-          buildingCards.add(card);fittingAttempts.set(card,{речі:card.речі,фото:ЗМІНА_ФОТО_П});void приміряти(index,{автоматично:true});
+          startFitting(card,index);
         }
       }
     }else if(!['очікування','образи'].includes(mode))pendingBuild=null;
@@ -204,22 +219,30 @@ window.createMirrorPair = function(R) {
     if(['повернення','мова','підпис','не_повернуто'].includes(state.код)||!state.іде)return 5;
     return state.малює||['за_фото','за_описом','повтор'].includes(state.код)?4:3;
   }
-  function imageState(card,url){
+  function imageState(card,url,early){
     let entry=decodedImages.get(card);if(entry?.url===url)return entry.state;
-    entry={url,state:'loading'};decodedImages.set(card,entry);
     const img=new Image();
-    const settle=state=>{if(decodedImages.get(card)!==entry)return;entry.state=state;R.refresh();};
+    entry={url,state:'loading',img};decodedImages.set(card,entry);
+    const settle=state=>{
+      if(decodedImages.get(card)!==entry)return;
+      entry.state=state;
+      img.onload=img.onerror=null;
+      entry.beforeOpen=state==='ready'&&early&&!early.готово&&!early.контролер.signal.aborted;
+      if(!early||early.готово)R.refresh();
+    };
     img.onload=()=>{Promise.resolve(img.decode?.()).then(()=>settle('ready'),()=>settle('error'));};
     img.onerror=()=>settle('error');img.src=url;
     return entry.state;
   }
   function fittingPicture(card,index,fitted,fitting,fitState,continuing){
     const track=!testing&&buildingCards.has(card);
-    const frame=track&&fitted&&!fitting?imageState(card,fitted):null;
+    const decoded=decodedImages.get(card);
+    const ready=track&&decoded?.beforeOpen&&decoded.url===fitted;
+    const frame=ready?'ready':track&&fitted&&!fitting?imageState(card,fitted):null;
     const art=reveal?.host;
-    const finishing=continuing&&frame==='ready'&&art?.isConnected&&!reveal.done;
+    const finishing=!ready&&continuing&&frame==='ready'&&art?.isConnected&&!reveal.done;
     if(finishing)reveal.finish(()=>R.refresh());
-    if(fitting||frame==='loading'||finishing){
+    if((fitting&&!ready)||frame==='loading'||finishing){
       const start=buildStarted||fitState.почато||Date.now();
       return '<div class="pair-fitting-placeholder"><div class="pair-making-art" data-reveal-art data-started="'+start+
         '" aria-label="Приміряю образ"></div><p role="status">Приміряю образ…</p></div>';
@@ -732,5 +755,5 @@ window.createMirrorPair = function(R) {
   }
   const dailyShelf=()=>{testingShelf=false;R.route('бібліотека');};
   document.addEventListener('click',event=>{if(event.target.closest('.біб-образ'))openingBlind=testingShelf;},true);
-  return {render,chatLook,screens,controls,advance,dailyShelf,blindShelf:()=>testingShelf,afterOccasion,stage,enter,handlers,person,relation,bodyPhoto,occasionLabel,swatches,tools,catalogNotes};
+  return {render,chatLook,screens,controls,advance,fitFirst,dailyShelf,blindShelf:()=>testingShelf,afterOccasion,stage,enter,handlers,person,relation,bodyPhoto,occasionLabel,swatches,tools,catalogNotes};
 };
