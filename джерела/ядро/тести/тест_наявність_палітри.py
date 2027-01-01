@@ -33,7 +33,7 @@ class НаявністьПалітри(TestCase):
         меню = палітри(профіль(поля, {"метал": "золото"}))["готові"]
         self.assertEqual(len(меню), 4)
         self.assertEqual(меню[0]["вибір"]["база"], "grayish_brown")
-        self.assertEqual(меню[-1]["вибір"]["база"], "light_grayish_yellowish_brown")
+        self.assertEqual(меню[-1]["вибір"]["база"], "light_yellowish_brown")
         self.assertEqual(меню[-1]["вибір"]["схема"], кс.СХЕМА_АКЦЕНТ)
         self.assertEqual(меню[-1]["чому"][0]["код"], "palette_base_echoes_hair")
 

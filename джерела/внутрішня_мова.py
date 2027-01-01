@@ -953,6 +953,8 @@ def _опис_keep_by():
                         "neutrals), name just that. No undertone in values: say only that telling which metal or white "
                         "suits her makes the list more precise",
     "palette_base_echoes_hair": "the base colour of this ready palette repeats her hair colour",
+    "palette_neutral_echoes_hair": "the dark (values.role: dark) or light colour repeats the second colour of her hair, "
+                                   "such as its ends, strands or roots",
     "palette_base_grey_hair": "the base is a grey neutral because her hair is grey: it is softer on her than black or brown",
     "palette_base_hair_lightness_undertone": "the base is as light or dark as her hair but without its warm tone, "
                                              "because her skin undertone is cool",
