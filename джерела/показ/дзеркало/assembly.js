@@ -154,7 +154,7 @@ window.MirrorAssembly = (() => {
   const records = new WeakMap();
   function record(run){
     if (records.has(run)) return records.get(run);
-    const strip = ВИБІР.готова || поточнаПалітраП();
+    const strip = ВИБІР.готова;
     const colors = strip?.кольори ? кольориПалітриП(strip).map(({hex,назва,роль})=>({hex,назва,роль})) : [];
     const portrait = ФОТО_Є.портрет && document.querySelector('#ф-портрет img')?.getAttribute('src');
     const day = (картаСценаріюЯдраП()?.рядки || []).map(x=>x.текст || x.уривок || значенняЯдраП(x)).filter(Boolean).join(' · ');
@@ -180,9 +180,14 @@ window.MirrorAssembly = (() => {
       controller = new AbortController();
       previous=run;
       sheet=recording||record(run);
-      const {colors,portrait,day,lines}=sheet;
+      const {portrait}=sheet;
       if (portrait) image.setAttribute('href',portrait);
       else image.removeAttribute('href');
+      paint(run);
+    };
+    const paint = run => {
+      if(!recording && run.барви_збору?.length)sheet.colors=run.барви_збору;
+      const {colors,day,lines}=sheet;
       const role = name => colors.find(c=>c.роль===name)?.hex;
       for (const [key,color] of [['ink',role('основа')],['accent',role('акцент')],['stem',role('темне')||role('світле')||sheet.eyes]]){
         host.style.removeProperty('--'+key);
@@ -192,7 +197,7 @@ window.MirrorAssembly = (() => {
       else host.style.removeProperty('--grain');
       if (!recording && !sheet.spoken && colors.length && day && !run.готово){
         sheet.spoken=true;
-        void speak(['colours','sketches'],{day,colours:colors.map(c=>c.назва).filter(Boolean)},
+        void speak(['colours','day'],{day,colours:colors.map(c=>c.назва).filter(Boolean)},
           (key,line)=>{lines[key]=line;},controller.signal);
       }
     };
@@ -202,6 +207,7 @@ window.MirrorAssembly = (() => {
         last=now;
         const run=recording||ЗБ;
         if (run && previous!==run) start(run);
+        else if (!recording && run?.барви_збору?.length && run.барви_збору!==sheet.colors) paint(run);
         const time=Math.max(0,Date.now()-(run?.почато || startedAt))/1000;
         const progress=.14+.86*(1-Math.exp(-time/42));
         const advance=Math.max(progress,.15*phase);
@@ -238,7 +244,7 @@ window.MirrorAssembly = (() => {
         image.style.opacity=spread===1?(still?1:ease(clamp((time-20)/3))):0;
         const box=svg.getBoundingClientRect();
         if(box.width)lastBox=box;
-        const words=time<16?sheet?.lines.colours:time<36?sheet?.lines.sketches:'';
+        const words=time<16?sheet?.lines.colours:time<36?sheet?.lines.day:'';
         if (caption.textContent!==(words||'')) caption.textContent=words||'';
       }
       frame=requestAnimationFrame(draw);
@@ -260,8 +266,15 @@ window.MirrorAssembly = (() => {
     const wings=svg.querySelector('.paper-wings'), aperture=svg.querySelector('.paper-opening');
     const ns=svg.namespaceURI, look=document.createElementNS(ns,'image');
     look.setAttribute('href',photo.src);
-    look.setAttribute('preserveAspectRatio','xMidYMid slice');
-    face.after(look);
+    look.setAttribute('preserveAspectRatio','xMidYMid meet');
+    // М'яке продовження тла заповнює проміжок між прямокутним кадром і зрізом овалу.
+    const backdrop=document.createElementNS(ns,'use');
+    look.id='paperLook'+(++serial);
+    backdrop.setAttribute('href','#'+look.id);
+    backdrop.setAttribute('transform','scale(1.65)');
+    backdrop.style.filter='blur(19px)';
+    face.after(backdrop,look);
+    svg.setAttribute('viewBox','0 -48 360 544');
     const colors=svg.parentElement.style;
     for(const key of ['ink','accent','stem','grain'])svg.style.setProperty('--'+key,colors.getPropertyValue('--'+key));
     wings.lastElementChild.setAttribute('transform','scale(-1 1)');
@@ -276,7 +289,7 @@ window.MirrorAssembly = (() => {
     const after=svg.getBoundingClientRect();
     const origin=before?.height?before:after;
     const dx=origin.x+origin.width/2-after.x-after.width/2, dy=origin.y+origin.height/2-after.y-after.height/2;
-    const scale=after.width&&after.height?Math.min(origin.width/360,origin.height/438)/Math.min(after.width/360,after.height/438):1;
+    const scale=after.width&&after.height?Math.min(origin.width/360,origin.height/438)/Math.min(after.width/360,after.height/544):1;
     const start=performance.now(), visible=Number(face.style.opacity);
     function stretch(now){
       if(!button.isConnected)return;
@@ -285,15 +298,17 @@ window.MirrorAssembly = (() => {
       const x=86+48*f,y=111+81*f;
       aperture.setAttribute('rx',x);aperture.setAttribute('ry',y);
       rim.setAttribute('transform','scale('+((x+12+4*(1-f))/102)+' '+((y+13+2*(1-f))/126)+')');
-      wings.setAttribute('transform','translate(0 224) scale('+(1+f*.24)+' '+(1+f*.55)+') translate(0 -224)');
+      wings.setAttribute('transform','translate(0 224) scale('+(1-f*.02)+' '+(1+f*.39)+') translate(0 -224)');
       const fade=ease(clamp(t/.32)),show=ease(clamp((t-.32)/.43));
       face.style.opacity=visible*(1-fade);
       face.setAttribute('x',-x);face.setAttribute('width',x*2);
       face.setAttribute('y',-y);face.setAttribute('height',y*2);
       svg.querySelector('.paper-heart').style.opacity=1-fade;
       look.style.opacity=show;
-      look.setAttribute('x',-x);look.setAttribute('width',x*2);
-      look.setAttribute('y',-y);look.setAttribute('height',y*2);
+      // Прямокутник, вписаний в овал. Навіть кути фото лишаються у віконці.
+      const halfX=x*.7,halfY=y*.7;
+      look.setAttribute('x',-halfX);look.setAttribute('width',halfX*2);
+      look.setAttribute('y',-halfY);look.setAttribute('height',halfY*2);
       if(t<1)requestAnimationFrame(stretch);
     }
     stretch(start);

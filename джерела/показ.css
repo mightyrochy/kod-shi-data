@@ -2163,6 +2163,9 @@ html[data-знайомство] #проф-блок :is(.згода,.підказ
 
 /* Витинанка. Слова живуть під аркушем, рядок очікування не змінює висоти. */
 #е-очікування:has(.paper-stage) > :is(.вступ,.мета) { display:none }
+@media (prefers-reduced-motion:no-preference) {
+  .paper-stage :is(g,path,ellipse,circle) { transition:fill .65s,stroke .65s }
+}
 .paper-stage,.paper-result {
   --paper:#fcf7eb; --ink:#890616; --accent:#bf2933; --stem:#742622;
 }
@@ -2182,4 +2185,4 @@ html[data-mirror-material="vytynanka"] .pair-fitting-placeholder [data-reveal-ar
 html[data-mirror-material="vytynanka"] .pair-app .pair-result-hero .paper-result { position:relative; overflow:visible }
 html[data-mirror-material="vytynanka"] .pair-app .paper-result>img { position:absolute; opacity:0 }
 .paper-result>svg { display:none }
-html[data-mirror-material="vytynanka"] .paper-result>svg { display:block; height:clamp(285px,54svh,600px); width:100%; pointer-events:none }
+html[data-mirror-material="vytynanka"] .paper-result>svg { display:block; height:clamp(330px,62svh,630px); width:100%; pointer-events:none }

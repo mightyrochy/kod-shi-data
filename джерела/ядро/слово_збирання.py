@@ -4,7 +4,7 @@
 from . import запит, ситуація
 from .поняття import Збій
 
-КРОКИ = ("colours", "sieve", "sketches")
+КРОКИ = ("colours", "day")
 
 
 def хід(вхід):

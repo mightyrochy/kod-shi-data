@@ -15,7 +15,7 @@ function page(){
   return {w,host,at:sec=>{now=1000+sec*1000;next?.(now);}};
 }
 const sheet = {colors:[{роль:'акцент',hex:'#6d1a2e'}], eyes:'#759087', hair:'#e5cd99',
-  lines:{colours:'Барви.',sketches:'Образ.'}};
+  lines:{colours:'Барви.',day:'Образ.'}};
 
 test('Запис Оксани: рух пари прорізів, дві фрази і її портрет',()=>{
   const {w,host,at}=page();
@@ -61,7 +61,7 @@ test('Без портрета, з обмеженням руху: лише кві
   at(11);
   late({кінець:true,слово:'Запізнилося.'});
   await new Promise(resolve=>setImmediate(resolve));
-  assert.deepEqual(calls,['colours,sketches','colours,sketches']);
+  assert.deepEqual(calls,['colours,day','colours,day']);
   assert.equal(w.MirrorAssembly.record(old).lines.colours,undefined);
   release({кінець:true,слово:['Барви.','Образ.'].join(String.fromCharCode(10))});
   await new Promise(resolve=>setImmediate(resolve));
@@ -106,6 +106,11 @@ test('Різання, згин, пелюстки й рух до 104 с. Той �
   at(108);
   assert.equal(card.querySelectorAll('image')[1].getAttribute('href'),card.querySelector('img').src);
   assert.equal(card.querySelector('.paper-opening').getAttribute('ry'),'192');
+  const look=card.querySelectorAll('image')[1];
+  assert.equal(look.getAttribute('preserveAspectRatio'),'xMidYMid meet');
+  const aperture=card.querySelector('.paper-opening');
+  const corner=['x','y'].reduce((r,k)=>r+(Number(look.getAttribute(k))/Number(aperture.getAttribute('r'+k)))**2,0);
+  assert.ok(corner<=1,'чотири кути кадру всередині овалу');
   w.close();
 });
 
@@ -131,4 +136,36 @@ test('Під ножицями і після згину залишається т
   }
   assert.equal(left.getAttribute('transform'),'scale(-1 1)');
   run.stop();w.close();
+});
+
+test('Палітра стилістки приходить після старту. Аркуш на місці, дві фрази одним запитом',async()=>{
+  const {w,host,at}=page();
+  w.ЗБ={почато:1000};
+  w.ВИБІР={}; w.ФОТО_Є={}; w.КОЛІР={};
+  w.поточнаПалітраП=()=>null;
+  w.картаСценаріюЯдраП=()=>({рядки:[{текст:'У театр'}]});
+  w.модельЯдраП=w.модельРозмовиЯдраП=w.статьПрофіляП=()=>({});
+  const calls=[];
+  w.містП=async (_,msg)=>{
+    calls.push(msg.вхід);
+    return {кінець:true,слово:'Пляшковий личить до очей.\nУ театрі сьогодні прем’єра.'};
+  };
+  const run=w.MirrorAssembly.paper(host,{startedAt:1000,stage:0});
+  const svg=host.querySelector('svg');
+  at(4);
+  assert.equal(calls.length,0);
+  w.ЗБ.барви_збору=[{роль:'основа',hex:'#194c40',назва:'пляшковий'}];
+  at(5);
+  await new Promise(resolve=>setImmediate(resolve));
+  at(8);
+  assert.equal(host.querySelector('svg'),svg);
+  assert.equal(host.style.getPropertyValue('--ink'),'#194c40');
+  assert.equal(host.querySelector('p').textContent,'Пляшковий личить до очей.');
+  at(19);
+  assert.equal(host.querySelector('p').textContent,'У театрі сьогодні прем’єра.');
+  assert.equal(calls.length,1);
+  assert.equal(calls[0].кроки.join(','),'colours,day');
+  assert.equal(calls[0].факти.day,'У театр');
+  assert.equal(calls[0].факти.colours.join(','),'пляшковий');
+  run.stop(); w.close();
 });
