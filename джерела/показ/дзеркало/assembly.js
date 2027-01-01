@@ -208,7 +208,7 @@ window.MirrorAssembly = (() => {
         const run=recording||ЗБ;
         if (run && previous!==run) start(run);
         else if (!recording && run?.барви_збору?.length && run.барви_збору!==sheet.colors) paint(run);
-        const time=Math.max(0,Date.now()-(run?.почато || startedAt))/1000;
+        const time=Math.max(0,Date.now()-(run?.почато || startedAt)) * (recording?.speed || 1) / 1000;
         const progress=.14+.86*(1-Math.exp(-time/42));
         const advance=Math.max(progress,.15*phase);
         host.dataset.reveal=String(advance);
