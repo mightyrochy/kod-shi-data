@@ -2622,8 +2622,8 @@ def запит_розмови(ситуація, репліки, *, модель=
             "has: replace with that item; else add). When she says that one of them does not fit her, how worn it is or that "
             "it is of another colour, material or kind than the app has, request "
             "mark_her_thing, even if she only mentions it: it is about the thing and not about the day, so nothing of it in "
-            "refusals, wishes, named_items or facts. A thing she no longer has (gave away, sold, threw out) stays in the app until she takes it out herself: "
-            "record it in story about other. A thing with fit no does not go into looks.")
+            "refusals, wishes, named_items or facts. When she no longer has one (sold, gave away, threw out), that goes there too, with gone; if several "
+            "of her_things fit her words, request nothing: the reply asks which. A thing with fit no does not go into looks.")
         if any("unfit_for_weather" in р for р in переліки["her_things"]):
             правила.append(
                 "A thing with unfit_for_weather is never put into a look: that day she would freeze (cold) or be too hot "

@@ -167,6 +167,12 @@ async function інструментомП(виклик, запис, смугаП
               old: змінено ? [].concat(підсумок.стара).join(', ') : своя && !стоїть ? '' : стара.назва || '',
               ...(р === 'замінено' ? {new: підсумок.нова.join(', ')} : {}), ...(р && підсумок ? {підсумок} : {})};
     }
+    if (ім === 'mark_her_thing' && а.gone){
+      const іди = [а.id, ...(а.more_ids || [])];
+      const речі = (await window.Rack.ownThings()).filter(р => іди.includes(р.ід)).map(р => ({ід: р.запис.id, назва: р.name}));
+      return речі.length ? {tool: ім, done: false, чекає_підтвердження: true, name: речі.map(р => р.назва).join(', '), прибрати: речі}
+        : {tool: ім, done: false, знайдено: false};
+    }
     if (ім === 'mark_her_thing'){
       const річ = await window.Rack.markThing(а.id, а);
       if (!річ) throw new Error('nothing_to_mark');

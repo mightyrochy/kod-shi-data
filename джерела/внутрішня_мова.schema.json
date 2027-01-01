@@ -6831,6 +6831,20 @@
            "minLength": 1,
            "maxLength": 110,
            "description": "the name in her_things put right, only when it says what she corrects («Чорні штани» → «Темно-сині штани»)"
+          },
+          "gone": {
+           "type": "boolean",
+           "const": true,
+           "description": "she no longer has it: sold, gave away, threw out, lost. Not for a plan to, nor for a loan"
+          },
+          "more_ids": {
+           "type": "array",
+           "minItems": 1,
+           "items": {
+            "type": "string",
+            "minLength": 1
+           },
+           "description": "with gone: the other things she no longer has"
           }
          }
         }
