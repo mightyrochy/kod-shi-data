@@ -74,3 +74,26 @@ jobs:
           { echo '```'; cat "${zhurnal}"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           if [ "${#testy[@]}" -eq 0 ]; then echo "перелік порожній — не зелений"; exit 1; fi
           if [ "${#vpaly[@]}" -ne 0 ]; then exit 1; fi
+
+      - name: залежності знімків стенда
+        working-directory: джерела
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: перевірки стенда без живої моделі
+        working-directory: аудит/проби
+        env:
+          NODE_PATH: ${{ github.workspace }}/джерела/node_modules
+        run: |
+          # Chromium для знімка надає образ ubuntu-latest. Тест запиту підставляє власний Playwright.
+          export CHROMIUM="$(command -v google-chrome)"
+          test -x "$CHROMIUM"
+          testy=(
+            тест_порядок_обміну.js
+            тест_стенд_модель_запиту.js
+            тест_стенд_холодний_виклик.js
+            тест_стенд_кадри.js
+            тест_знімок_вікнами.js
+            люди-7813/тест_доказів.js
+          )
+          printf 'Запуск %s\n' "${testy[@]}"
+          node --test "${testy[@]}"
