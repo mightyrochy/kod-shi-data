@@ -91,13 +91,16 @@ _ЗАПИСИ_ЧАСТИНИ = {"base": ("base", "hue"), "accent": ("accent", "h
     },
     "save_scenario": {
         "робить": "зберегти сценарій цієї розмови в збережені сценарії: новим або оновити відкритий",
-        "для_моделі": "saves this case",
+        "для_моделі": "saves this case; another occasion named in the same message then begins at once, without a tap",
         "коли": "",
         # Назви аргументом нема: назва сценарію — її ввід у полі форми, а слова з відповіді моделі на екрані — не її
         # доведені слова (корінь Е2-текст-жінці); без назви оновлення лишає назву відкритого сценарію.
         "вхід": {"type": "object", "additionalProperties": False, "properties": {
             "as_new": {"type": "boolean",
-                       "description": "true — a new one; else updates the open one"}}},
+                       "description": "true — a new one; else updates the open one"},
+            "before": {"type": "boolean",
+                       "description": "true — the same message goes on to another occasion: the case is saved as it stood "
+                                      "before this message, and the new occasion is recorded apart from it"}}},
         "вихід": {"type": "object", "additionalProperties": False, "required": ["done"], "properties": {
             "done": {"type": "boolean", "description": "чи збережено"},
             "as_new": {"type": "boolean", "description": "збережено новим, а не оновлено відкритий"},
