@@ -69,3 +69,42 @@ test('Без портрета, з обмеженням руху: лише кві
   assert.equal(host.querySelector('p').textContent,'Барви.');
   run.stop();w.close();
 });
+
+test('Різання, згин, пелюстки й рух до 104 с. Той самий аркуш лишається над речами та на готовій картці',()=>{
+  const {w,host,at}=page(), d=w.document;
+  d.documentElement.dataset.mirrorMaterial='vytynanka';
+  const run=w.MirrorAssembly.paper(host,{startedAt:1000,stage:0,recording:{...sheet,portrait:'blob:оксана'}});
+  const svg=host.querySelector('svg'), edge=svg.querySelector('.paper-sheet'), flower=svg.querySelector('.paper-heart');
+  const start=edge.getAttribute('d');
+  at(5);
+  assert.notEqual(edge.getAttribute('d'),start);
+  const other=svg.querySelector('.paper-wings').lastElementChild;
+  at(11);
+  const folded=other.getAttribute('transform');
+  at(15);
+  assert.notEqual(other.getAttribute('transform'),folded);
+  for(let i=16;i<=24;i+=.25){
+    at(i);
+    if(Number(svg.querySelector('image').style.opacity)>0)assert.equal(flower.style.display,'none');
+  }
+  const parts=['.paper-light','[data-fold="6"]','[data-fold="10"]'].map(q=>svg.querySelector(q));
+  const positions=parts.map(()=>new Set());
+  for(let i=38;i<=104;i++){
+    at(i);
+    parts.forEach((part,j)=>positions[j].add(part.getAttribute('transform')));
+  }
+  for(const path of positions)assert.equal(path.size,67);
+  d.documentElement.dataset.room='образи';
+  d.body.insertAdjacentHTML('beforeend','<div id="mirror-look-sides"><div class="pair-fitting-placeholder"></div><button>Речі</button></div>');
+  const card=d.querySelector('#mirror-look-sides');
+  card.firstChild.append(host);
+  at(105);
+  assert.equal(card.querySelector('image').getAttribute('href'),'blob:оксана');
+  card.innerHTML='<button class="pair-fitted"><img src="blob:образ"></button>';
+  run.stop();
+  assert.equal(card.querySelector('svg'),svg);
+  at(108);
+  assert.equal(card.querySelectorAll('image')[1].getAttribute('href'),card.querySelector('img').src);
+  assert.equal(card.querySelector('.paper-opening').getAttribute('ry'),'192');
+  w.close();
+});
