@@ -121,7 +121,7 @@ _ЗАПИСИ_ЧАСТИНИ = {"base": ("base", "hue"), "accent": ("accent", "h
     },
     "open_scenario": {
         "робить": "відкрити збережений сценарій: його паспорт і розмову замість поточних",
-        "для_моделі": "opens a saved case (unsaved is lost)",
+        "для_моделі": "opens a saved case (an unsaved day is saved apart first)",
         "коли": "",
         "вхід": {"type": "object", "additionalProperties": False, "required": ["id"], "properties": {
             "id": {"type": "string", "minLength": 1, "description": "from saved_cases"}}},
