@@ -244,7 +244,7 @@ _ЗАПИСИ_ЧАСТИНИ = {"base": ("base", "hue"), "accent": ("accent", "h
         "коли": "she asks to find an item in the catalogue, or what to buy, take or wear with a thing she has or sees",
         "вхід": {"type": "object", "additionalProperties": False,
                  "properties": {**ПАРАМЕТРИ_ПОШУКУ,
-                                НЕ_ЇЙ: {"type": "boolean", "const": True, "description": "it is for another person"},
+                                НЕ_ЇЙ: {"type": "boolean", "const": True, "description": "it is for another person of her own sex; the catalogue has nothing for the other, so no tool"},
                                 _ЩЕ: {"type": "array", "minItems": 1, "maxItems": 3, "items": {
                                     "type": "object", "additionalProperties": False, "required": ["record"], "properties": _ЩЕ_ШУКАНЕ},
                                     "description": "the other things she asks to find in the same message, one entry for each, "
