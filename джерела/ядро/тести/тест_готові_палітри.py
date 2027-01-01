@@ -643,13 +643,19 @@ class ЛічбаЗаСловамиЗапису(unittest.TestCase):
         колір = Факт({"lab": lab, "color": "blue"}, "фото") if lab else Факт()
         return Річ(номер, слот, поля={"колір": колір}, запис=запис)
 
-    def test_слово_рахує_відтінки_своєї_клітинки(self):
-        синій = "c base, main, blue, dark, muted, cool: темно-синій\nplace top | kind sweater"
-        наявність = кольори_каталогу.звести(кольори_каталогу.барви_речей(
-            (self._річ("1", "верх", синій), self._річ("2", "сумка", синій))))
-        несуть = {к for к, н in наявність.items() if н.речей}
-        self.assertEqual(несуть, set(відтінки(("blue",), ("dark",), ("muted",), ("cool",))))
-        self.assertEqual({наявність[к] for к in несуть}, {(2, 1, 1)})
+    _ТОЧНІ_СИНІ = {"dark_blue", "dark_grayish_blue", "grayish_purplish_blue"}
+
+    def test_слово_рахує_відтінки_своєї_клітинки_в_межах_назви(self):
+        усі = set(відтінки(("blue",), ("dark",), ("muted",), ("cool",)))
+        self.assertEqual(усі - self._ТОЧНІ_СИНІ, {"dark_greenish_blue", "very_dark_greenish_blue"})
+        for слова, очікувані in (("blue", self._ТОЧНІ_СИНІ), ("?, blue", усі)):
+            with self.subTest(слова=слова):
+                синій = f"c base, main, {слова}, dark, muted, cool: темно-синій\nplace top | kind sweater"
+                наявність = кольори_каталогу.звести(кольори_каталогу.барви_речей(
+                    (self._річ("1", "верх", синій), self._річ("2", "сумка", синій))))
+                несуть = {к for к, н in наявність.items() if н.речей}
+                self.assertEqual(несуть, очікувані)
+                self.assertEqual({наявність[к] for к in несуть}, {(2, 1, 1)})
 
     def test_вимір_у_межах_слова_старший_за_нього(self):
         синій = "c base, main, blue, dark, muted, cool: темно-синій\nplace top | kind sweater"
@@ -663,8 +669,7 @@ class ЛічбаЗаСловамиЗапису(unittest.TestCase):
         синій = "c base, main, blue, dark, muted, cool: темно-синій\nplace top | kind sweater"
         lab = ВІДТІНКИ["strong_red"]["lab"]
         наявність = кольори_каталогу.звести(кольори_каталогу.барви_речей((self._річ("1", "верх", синій, lab=lab),)))
-        self.assertEqual({к for к, н in наявність.items() if н.речей},
-                         set(відтінки(("blue",), ("dark",), ("muted",), ("cool",))))
+        self.assertEqual({к for к, н in наявність.items() if н.речей}, self._ТОЧНІ_СИНІ)
 
     def test_чорна_річ_не_дає_чорнувато_червоному_повтору(self):
         чорний = "c base, main, black, very dark: чорний\nplace top | kind sweater"

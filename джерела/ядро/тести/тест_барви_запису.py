@@ -169,6 +169,42 @@ class ВимірУточнюєСлово(unittest.TestCase):
         self.assertEqual(лічені, {код for код in ВІДТІНКИ if кольори_схеми.барва_несе(код, барва) is True})
 
 
+class НазваБарви(unittest.TestCase):
+    @staticmethod
+    def запис(назва, родина="green", чистота="muted"):
+        return f"c base, main, {назва}, {родина}, medium / dark, {чистота}, ?: колір\nplace top | kind t-shirt"
+
+    def test_нейтраль_незалежно_від_двох_записів_родини(self):
+        for назва in ("khaki", "olive"):
+            for родина in ("green", "olive"):
+                for чистота, роль, бік in (("muted", "так", "тепла"), ("vivid", "невідомо", None)):
+                    with self.subTest(назва=назва, родина=родина, чистота=чистота):
+                        барва, = б.барви_запису(річ(self.запис(назва, родина, чистота)))
+                        self.assertEqual(нейтраль_барви(барва), кольори_схеми.Нейтраль(роль, бік))
+
+    def test_назва_звужує_лише_певне_так_слів(self):
+        for назва, стан in (("khaki", None), ("olive", None), ("mint", True), ("green", True), ("?", True)):
+            with self.subTest(назва=назва):
+                барва, = б.барви_запису(річ(self.запис(назва)))
+                self.assertIs(кольори_схеми.барва_несе("light_green", барва), стан)
+                self.assertIs(кольори_схеми.несе_відтінок("light_green", барва.рядок), стан)
+        вимір = tuple(ВІДТІНКИ["dark_olive_green"]["lab"])
+        міряна, = б.барви_запису(річ(self.запис("khaki"), вимір=вимір))
+        self.assertIsNotNone(міряна.lab)
+        self.assertIs(кольори_схеми.барва_несе("dark_olive_green", міряна), True)
+
+    def test_відтінку_без_назви_в_словнику_назва_не_заперечує(self):
+        барва, = б.барви_запису(річ("c base, main, grey, grey, light, muted, cool: колір\nplace top | kind t-shirt"))
+        self.assertIs(кольори_схеми.барва_несе("light_bluish_gray", барва), True)
+
+    def test_лічба_розрізняє_назви_за_тих_самих_решти_слів(self):
+        речі = [Річ(н, "верх", запис=прочитати(self.запис(н), 3)) for н in ("khaki", "mint")]
+        for порядок in (речі, reversed(речі)):
+            лічба = кольори_каталогу.звести(кольори_каталогу.барви_речей(порядок))
+            self.assertEqual(лічба["light_green"].речей, 1)
+            self.assertEqual(лічба["moderate_olive_green"].речей, 1)
+
+
 class Нейтраль(unittest.TestCase):
     def test_слова_не_суперечать_нейтралям_блоків(self):
         """K-COL-06: слова клітинки кожного з 267 блоків дають ту саму роль, що й блок, або «не знаю». Виняток —
