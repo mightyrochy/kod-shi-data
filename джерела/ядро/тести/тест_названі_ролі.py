@@ -62,6 +62,16 @@ class НазваніРолі(unittest.TestCase):
         self.assertEqual(палітра["palette_colours"]["accent"]["chosen_by"], "conversation")
         self.assertEqual(палітра["palette_colours"]["accent"]["colour"].split()[0], акцент)
 
+    def test_колор_блок_лише_для_двох_різних_барв(self):
+        for основа, акцент, схема in (
+                ("strong_blue", "vivid_yellow", кс.КОЛОР_БЛОК), ("dark_green", "strong_pink", кс.КОЛОР_БЛОК),
+                ("black", "white", "тональна"), ("dark_blue", "black", "тональна"), ("strong_blue", "white", "тональна"),
+                ("dark_brown", "light_yellowish_brown", "тональна"), ("brilliant_purple", "deep_purple", "тональна"),
+                ("white", "pale_yellowish_pink", кс.СХЕМА_АКЦЕНТ), ("very_light_purple", "light_purplish_pink", "аналогова")):
+            with self.subTest(основа=основа, акцент=акцент):
+                в = гп.з_барвами(профіль(ТЕМНА), _день(), {}, {"основа": основа, "акцент": акцент})["вибір"]
+                self.assertEqual((в["база"], в["акцент"], в["схема"]), (основа, акцент, схема))
+
     def test_відмовлений_колір_не_беремо_і_в_парі(self):
         with patch.object(гп, "відмовлені", return_value=frozenset({"vivid_yellow"})):
             self.assertIsNone(гп.з_барвами(профіль(ТЕМНА), _день(), {}, {"основа": "strong_blue", "акцент": "vivid_yellow"}))
