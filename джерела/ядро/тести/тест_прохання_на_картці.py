@@ -148,8 +148,8 @@ class ПроханняБезПоля(TestCase):
         return м, [н for н, ф in м.факти.items() if ф["state"] == ПРОХАННЯ and ф.get("field") == "other_wish"]
 
     def test_картка_мусить_назвати_його(self):
-        м, (номер,) = self._межа(("other_wish", "чорний лак на нігтях"), ("other_wish", "зберу волосся"), ("other", "мені 23"))
-        self.assertEqual(м.факти[номер]["quote"], "«чорний лак на нігтях»; «зберу волосся»")
+        м, (номер, друге) = self._межа(("other_wish", "чорний лак на нігтях"), ("other_wish", "зберу волосся"), ("other", "мені 23"))
+        self.assertEqual([м.факти[н]["quote"] for н in (номер, друге)], ["«чорний лак на нігтях»", "«зберу волосся»"])
         self.assertEqual([ф["quote"] for ф in м.факти.values() if ф["state"] == ЇЇ_СЛОВА], ["мені 23"])
         self.assertIn(номер, м.судити({"text": []})["не_сказано"])
         self.assertTrue(any(номер in п and п.startswith("Прохання не про річ") for п in запит._правила_картки(м, "uk", False)))
