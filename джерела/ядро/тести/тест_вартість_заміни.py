@@ -146,7 +146,7 @@ class Вартість(TestCase):
 
 class СумаДня(TestCase):
     def test_зняти_суму_з_опису_дня(self):
-        from ..картка import кошти_образу
+        from ..кошти import порівняти, межі
         from .тест_зміна_дня import вона
         from .ситуації import прогнати, _в
 
@@ -154,7 +154,43 @@ class СумаДня(TestCase):
         запис = {"about": "outfit_budget", "text": "He has up to 3200 UAH to spend.", "quote": слова, "limit_uah": 3200}
         день, збій, _ = прогнати(вона(слова), [{"текст": _в(story=[запис])}])
         self.assertIsNone(збій)
-        self.assertEqual(кошти_образу(день, 3188), {"limit": 3200, "total": 3188, "over": 0})
+        self.assertEqual(порівняти(межі(день).get("outfit"), 3188), {"limit": 3200, "total": 3188, "over": 0})
         день, збій, _ = прогнати(вона(слова, "Межі більше немає"), [{"текст": _в(story_ended=[1])}], день)
         self.assertIsNone(збій)
-        self.assertIsNone(кошти_образу(день, 5108))
+        self.assertIsNone(порівняти(межі(день).get("outfit"), 5108))
+
+    def test_спільна_межа_й_окрема_на_взуття(self):
+        from .. import кошти, розбір, суд, руки, запит
+        from .тест_зміна_дня import вона
+        from .ситуації import прогнати, _в
+
+        запис = {"about": "outfit_budget", "text": "Shoes up to 700 UAH.", "quote": "Взуття до 700 грн",
+                 "limit_uah": 700, "limit_slot": "shoes"}
+        день, збій, _ = прогнати(вона(запис["quote"]), [{"текст": _в(story=[запис])}])
+        self.assertIsNone(збій)
+        межі = кошти.межі(день)
+        self.assertEqual(межі, {"shoes": 700})
+        self.assertEqual(кошти.для_пошуку(день, {"record": {"kind": ["loafers"]}})["max_price"], 700)
+        self.assertNotIn("max_price", кошти.для_пошуку(день, {"record": {"kind": ["dress"]}}))
+        каталог = [dict(_рядок("d", "сукня", "dress"), ціна=1200),
+                   *(dict(_рядок(ід, "взуття", "shoes"), ціна=ц)
+                     for ід, ц in (("s", 1600), ("a", 680), ("b", 400), ("c", 900)))]
+        о, порожній, п, н = _образ(("d", "s"), каталог)
+        self.assertEqual(запит._випадок(день)["limits_uah"], межі)
+        self.assertNotIn("limits_uah", запит._випадок(порожній))
+        ряд = tuple({"н": н[к]} for к in "abc")
+        self.assertEqual(кошти.на_заміну(день, о, п, н["s"], ряд), ряд[:2])
+        self.assertIs(кошти.на_заміну(порожній, о, п, н["s"], ряд), ряд)
+        образи = [розбір.замінити(о, п, н["s"], н[к], к) for к in "abc"]
+        self.assertEqual(кошти.кращі({"outfit": 1900}, образи, п), tuple(образи[:2]))
+        self.assertEqual(кошти.кращі({"outfit": 1300}, образи, п), (образи[1],))
+
+        день = replace(день, версія=о.версія_ситуації)
+
+        def звірити(образ):
+            return суд.судити(образ, день, п, {}, каталог=каталог)
+
+        вироки = {о.ід: звірити(о)}
+        новий = кошти.за_межею(межі, о, п, вироки, звірити)
+        self.assertEqual(кошти.понад(межі, кошти.покупки(новий, п)), 0)
+        self.assertEqual(руки._прийнятий_ремонт(новий, о, вироки, [], 1, день, п, {}, (), каталог).ід, новий.ід)

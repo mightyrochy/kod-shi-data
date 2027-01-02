@@ -10,6 +10,7 @@ from pathlib import Path
 
 from внутрішня_мова import ПОТРЕБИ
 from . import питання_речі, розміри, умови_речі
+from .місце_речі import СЛОТИ
 from .драбина import ДРАБИНА, ГІЛКИ, ЩАБЛІ
 from .стать import ЖІНКА
 from .читач import ЦІЛЕ, ПОЛЯ, БезПропусків, Межа, Хибне
@@ -239,6 +240,7 @@ _ПОЛЯ = {
         "it itself and shows it in a card: put it in no refusals and no wishes")},
     "story_ended": _список({"type": "integer", "minimum": 1}),
     "story": _список(_обʼєкт({"text": _рядок(maxLength=400, description="One short English sentence"),
+                               "limit_slot": _перелік(СЛОТИ.values()),
                                "limit_uah": {"type": "integer", "minimum": 0},
                                "about": _перелік((*ПОЛЯ_ОПИСУ, *ПОЗА_ПОЛЯМИ)), "words": _СЛОВА}, "text", "about", "words")),
 }

@@ -254,9 +254,10 @@ class _Записи:
                                  if any(self.слова.межі[н - 1][0] == self.слова.остання for н in вхід["words"])]
         elif ключ == "story":
             for і, р in enumerate(д):
-                if (р["about"] == "outfit_budget") != ("limit_uah" in р):
+                if (р["about"] == "outfit_budget") != ("limit_uah" in р) or "limit_slot" in р and "limit_uah" not in р:
                     raise Хибне(f"story[{і}]", "limit_uah is required for outfit_budget only")
             речення = tuple({**({"грн": р["limit_uah"]} if "limit_uah" in р else {}),
+                             **({"місце": р["limit_slot"]} if "limit_slot" in р else {}),
                              "текст": р["text"], "про": р["about"], "уривок": уривок(р["words"], f"story[{і}].words")}
                             for і, р in enumerate(д))
             прийняте = _опис(речення)
