@@ -450,6 +450,9 @@ class Факти:
                                                  if з.правило in зміна[звідки] and з.ід in м.реєстр))
                         for поле, звідки in (("solves", "знято"), ("eases", "зменшено"))}
             self.зміни[м.факт(ЗАМІНА, {**дія, **{к: з for к, з in знахідки.items() if з}})] = зміна
+        self.потрібен_шар = "верхній_шар" in суд_["нема_на_фото"] and not self.розмова
+        self.куртки = [н for н, з in self.зміни.items() if self.потрібен_шар and not з["ціль"]
+                       and з["нова"] and записи[з["нова"]].слот == "верхній_шар"]
         for хід in self.розмова:
             м.факт(СКАЗАНЕ, dict(question=_слова(хід.get("question")), answer=хід.get("answer")))
         # Перекладач міг лишити в question саме «що змінити?» без дороги туди й назад.
@@ -551,7 +554,14 @@ class Факти:
                            "фото. Не суди їх, не називай відсутніми й не суди про образ загалом.")
         if self.запасні:
             правила.append(f"Речей із worn «{_ЗАПАСНА}» на ній нема: частиною образу їх не називай.")
-        if self.нема:
+        if self.потрібен_шар:
+            правила.append(f"В answer з опорою на {self.нема} обов’язково скажи, що верхнього одягу на фото "
+                           "не видно, а на такий холод він потрібен. Можливо, вона просто його не зняла. "
+                           "Це не вада образу. Не кажи, що можна йти так або що слабке місце лише одне. "
+                           "Про решту невидимого кажи лише на її питання."
+                           + (f" Назви в answer перевірену теплу річ з її шафи, в about дай номер зміни з "
+                              f"{', '.join(self.куртки)}." if self.куртки else ""))
+        elif self.нема:
             правила.append(f"Чого нема на фото ({self.нема}) — не вада: вона могла цього просто не зняти. Не радь це "
                            "додати й не називай образ неповним; скажи про це, лише коли вона саме про це питає.")
         return правила, _СТАНИ
@@ -567,7 +577,7 @@ class Факти:
         if self.непевні:
             return "verdict — unknown: склад образу ще не підтверджено."
         варіанти = ["wear_with_change — іти, зробивши те, що в change"]
-        if not self.гейти:
+        if not self.гейти and not self.потрібен_шар:
             варіанти.insert(0, "wear_as_is — добре й так, покращення в change лише за бажанням")
         return ("verdict — код твого висновку: " + "; ".join([*варіанти, "do_not_wear — так не йти",
                                                              "unknown — сказати не можна"]) + "."
@@ -625,6 +635,12 @@ class Факти:
             вихід.add(("answer_missing", ()))
         if self.розмова:
             return вихід
+        if self.потрібен_шар:
+            сказано = {н for р in поля["answer"] for н in р["about"]}
+            if self.нема not in сказано:
+                вихід.add(("facts_not_told", (self.нема,)))
+            if self.куртки and сказано.isdisjoint(self.куртки):
+                вихід.add(("facts_not_told", tuple(self.куртки)))
         if self.опори and not поля["works"]:
             вихід.add(("works_missing", tuple(self.опори)))
         if вердикт == "wear_with_change" and not поля["change"]:
@@ -637,6 +653,8 @@ class Факти:
             return "unknown", None
         if код not in ВЕРДИКТИ:
             return None, dict(чому="verdict_outside_list")
+        if код == "wear_as_is" and self.потрібен_шар:
+            return None, dict(чому="contradicts_gate", про=[self.нема])
         if код == "wear_as_is" and self.гейти:
             return None, dict(чому="contradicts_gate", про=self.гейти)
         return код, None
