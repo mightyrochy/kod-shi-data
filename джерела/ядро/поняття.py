@@ -738,6 +738,7 @@ class СкладКартки(_Поняття):
     # Увесь вирок цього складу (заяви всім адресатам і чекліст): у файл вердиктів, щоб оцінювач бачив суд картки.
     суд: dict | None = None
     гардероб_поза_палітрою: bool | None = field(default=None, metadata={"пропустити_none": True})
+    кошти: dict | None = field(default=None, metadata={"пропустити_none": True})
 
     def __post_init__(self):
         _версія("СкладКартки", self.версія_ситуації)
