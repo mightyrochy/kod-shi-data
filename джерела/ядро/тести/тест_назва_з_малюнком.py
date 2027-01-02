@@ -50,7 +50,7 @@ class НазваЗМалюнком(TestCase):
     def test_коли_є_рисунок_другого_кольору_назва_не_каже(self):
         річ = річ_запису("place dress | kind dress\npattern what check; where all over\nc base, main, black, black: black\n"
                          "c second base, main, white, white: white")
-        self.assertEqual(назва_речі.назва(річ.запис)["н"], "чорна сукня в клітинку")
+        self.assertEqual(назва_речі.назва(річ.запис)["н"], "сукня в клітинку")
 
     def test_доповнення_з_каталогу_зветься_з_запису_з_відмінками(self):
         шкарпетки = рядок_запису("ш", "place hosiery | kind socks\nc base, main, black, black: black",

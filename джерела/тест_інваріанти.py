@@ -3325,7 +3325,7 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
                 for к in промпт["items"]:
                     self.assertTrue(к["findings"] or к["supports"] or к["missing"])
                     self.assertTrue({з["rule"] for з in к["findings"] if з["rule"]} <= суд.правила_речі())
-                self.assertEqual(промпт["pairings"][0]["name"], каталог[0]["назва"])
+                self.assertEqual(промпт["pairings"][0]["title"], каталог[0]["назва"])
                 self.assertEqual(промпт["pairings"][0]["for_items"], list(range(1, 6)))
 
     def test_опис_покупки_без_фото_йде_до_того_самого_суду(self):
@@ -3446,7 +3446,7 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
         вхід = {"дата": self._ДАТА, "каталог": каталог or self._пальта(), "профіль": {"мірки": self._ТІЛА[0]}}
         дані, картка, _ = до_кінця(інструменти_розмови._пошук(інструмент["args"], день or ситуація.порожня(self._ДАТА), вхід), модель)
         return (дані, [в["id"].partition("@")[0] for в in картка["варіанти"]],
-                [р["name"] for р in дані.get("closest", ())])
+                [р["title"] for р in дані.get("closest", ())])
 
     def test_без_точного_збігу_модель_дістає_найближчі_речі_і_чим_вони_не_такі(self):
         # #6978: «пошукай карамельне пальто» → «нема», хоч у крамниці чотири пальта. Найближче за кольором — першим
@@ -3456,7 +3456,7 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
         self.assertEqual(картки, [], "карткою стає лише названа моделлю")
         self.assertCountEqual(найближчі, ["т1", "т2", "т3", "т4"], "лише пальта")
         self.assertLess(найближчі.index("т2"), найближчі.index("т1"), "темно-коричневе — та сама родина, бежеве — інша")
-        self.assertEqual({р["name"]: (р.get("differs"), р.get("not_stated")) for р in дані["closest"]},
+        self.assertEqual({р["title"]: (р.get("differs"), р.get("not_stated")) for р in дані["closest"]},
                          {"т1": (["colours"], None), "т2": (["colours"], None), "т4": (["colours"], None),
                           "т3": (None, ["colours"])})
 
@@ -3471,7 +3471,8 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
         дані, *_ = до_кінця(інструменти_розмови._пошук({"record": {"kind": ["coat"], "colours.family": ["brown"]}}, с, вхід, товари))
         for річ in дані["closest"]:
             (рядок,) = інструменти_розмови.названі_картки(товари, [річ[КАРТКА]], с)
-            self.assertEqual(рядок["id"], f"{річ['name']}@shop.example")
+            self.assertEqual(рядок["id"], f"{річ['title']}@shop.example")
+            self.assertEqual(рядок["назва"], річ["name"])
 
     def test_нема_лише_коли_речей_цього_виду_нема_зовсім(self):
         дані, картки, найближчі = self._знайти_пальто(запис={"kind": ["skirt"], "colours.family": ["black"]})
@@ -3510,14 +3511,14 @@ vm.runInContext(fs.readFileSync('показ/розмова_ядра.js', 'utf8')
         дані, _, найближчі = self._знайти_пальто(запис=self._КАРАМЕЛЬНЕ, день=день)
         self.assertCountEqual(найближчі, ["т2", "т3", "т4"])
         self.assertEqual(дані["search"]["left_out_by_her_refusals"], 1)
-        мовчить = {р["name"]: р.get("not_stated") for р in дані["closest"]}
+        мовчить = {р["title"]: р.get("not_stated") for р in дані["closest"]}
         self.assertEqual(мовчить, {"т2": None, "т4": None, "т3": ["colours", "her_refusal"]})
 
     def test_пошук_відбирає_за_ціною_картки_а_дорожчі_й_без_ціни_йдуть_окремо(self):
         дані, картки, найближчі = self._знайти_пальто(max_price=3000)
         self.assertCountEqual(картки, ["т1", "т3"])
         self.assertEqual(дані["search"]["count"], 2)
-        чим = {р["name"]: (р.get("price"), р.get("differs"), р.get("not_stated")) for р in дані["closest"]}
+        чим = {р["title"]: (р.get("price"), р.get("differs"), р.get("not_stated")) for р in дані["closest"]}
         self.assertEqual(чим, {"т2": (4200.0, ["max_price"], None), "т4": (None, None, ["max_price"])})
         # у межі нема жодного пальта — найдешевше першим
         дані, картки, найближчі = self._знайти_пальто(max_price=100)
@@ -5521,7 +5522,7 @@ console.log(JSON.stringify(результат));
                    if к in межа.факти[межа.адреси_речей[н]]} for н in речі]
         self.assertEqual(ознаки, [
             {"fiber": "вовна, шовк, кашемір, поліамід", "material": "вовна пальтова", "warmth": "добре"},
-            {"material": "шкіра (натуральне)", "sole": "поліуретан, глибокий протектор", "insulation": "хутро",
+            {"material": "натуральна шкіра", "sole": "поліуретан, глибокий протектор", "insulation": "хутро",
              "warmth": "добре"},
             {"fiber": "бавовна, поліестер", "material": "хутро (штучне)", "surface": "пухнаста / петельки",
              "warmth": "добре"},
@@ -8559,11 +8560,15 @@ class Річ_УРозміріЛюдини(unittest.TestCase):
         from ядро.місце_речі import за_записом
         from ядро.річ import читати
 
+        from ядро.тести.тест_вирок_розміру import ІНАКШЕ
+
         with open(os.path.join(ТУТ, "ядро", "тести", "дані", "розмір_зі_сторінок.json"), encoding="utf-8") as файл:
             набір = json.load(файл)
         перевірено = {"ні": 0, "так": 0}
         for випадок in набір:
             хто, що, відповідь = випадок["людина"], випадок["річ"], випадок["відповідь"]
+            # Одна й та сама межа останнього рядка у вироку, пошуку й заміні (#7918).
+            відповідь = ІНАКШЕ.get(випадок["n"], (відповідь,))[0]
             if відповідь not in перевірено or хто.get("просить_вільне"):
                 continue
             мірки = {"обхвати": хто["обхвати"], "зріст": хто["зріст"], "розміри": {"є": хто["розміри"]}}

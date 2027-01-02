@@ -56,8 +56,8 @@ class НазваКольору(TestCase):
                                        # родина теж між двома — перше слово, а не річ без кольору
                                        ("black / charcoal", "black / grey, very dark", "чорна сорочка"),
                                        ("cream / off-white", "white / beige, very light", "кремова сорочка"),
-                                       ("other: taupe", "brown / grey, medium, muted", "коричнева сорочка"),
-                                       ("other: taupe", "brown / grey, medium, greyish", "сіро-коричнева сорочка"),
+                                       ("other: taupe", "brown / grey, medium, muted", "сорочка"),
+                                       ("other: taupe", "brown / grey, medium, greyish", "сорочка"),
                                        ("?", "?, medium", "сорочка")):
             with self.subTest(відтінки, решта=решта):
                 сорочка = річ_запису(f"place top | kind shirt\nc base, main, {відтінки}, {решта}: sample")

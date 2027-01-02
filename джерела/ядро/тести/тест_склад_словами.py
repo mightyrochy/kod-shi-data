@@ -217,3 +217,49 @@ class ОписКрамниці(unittest.TestCase):
             запит, _ = self._запит(опис)
             self.assertIn("only called", str(запит["composition"]))
             self.assertNotIn("shop_dimensions", запит)
+
+    def test_окремі_осі_та_матеріал_рюкзака(self):
+        шопер, _ = self._запит("", параметри={"~висота": "28", "~ширина": "39", "~глибина": "10", "~ручка": "77"})
+        self.assertEqual(шопер["shop_dimensions"], "height 28, width 39, depth 10 (units not stated)")
+        рюкзак, _ = self._запит("Матеріал рюкзака - натуральна шкіра, яка дозволить рюкзаку прослужити довгий час.")
+        self.assertEqual(рюкзак["shop_material"], "натуральна шкіра")
+        хибне, _ = self._запит("Матеріал рюкзака - натуральна шкіра.", параметри={"~матеріал": "штучна шкіра"})
+        self.assertNotIn("shop_material", хибне)
+
+    def test_уточнення_з_опису_діє_і_в_пошуку(self):
+        from ядро import умови_речі, пошук_покупки, факти_речі, річ
+        for місце, деталі, опис in (
+                ("верх", "d pocket at hips, up close: two slim welt pockets, one on each front",
+                 "Піджак застібається на ґудзики і не має кишень."),
+                ("верх", "material fine jersey; where outside", "Щільний трикотаж добре тримає форму та не просвічується.")):
+            запис = {"редакція": 6, "рядки": f"place {місце_слота(місце)}\n{деталі}"}
+            рядок, = вкласти([{"id": "р", "слот": місце}], {"р": запис}, [{"id": "р", "опис": опис}])
+            виріб = річ.читати(рядок)
+            запит = пошук_покупки.рядок_речі(виріб.запис, рядок=рядок, зблизька=True)
+            if "pocket" in деталі:
+                self.assertNotIn("d pocket", запит["record"])
+                self.assertFalse(запит["shop_pockets"])
+                self.assertNotEqual(умови_речі.звірити(виріб.запис, {"details.what": ["pocket"]}).name, "ТАК")
+            else:
+                self.assertNotIn("fine jersey", запит["record"])
+                self.assertEqual(факти_речі.для_картки(виріб, погода=True)[0]["material"], "щільний трикотаж")
+
+    def test_різні_речі_та_суперечності(self):
+        for опис in ("Пальто поверх светрів, жакетів чи щільного трикотажу.",
+                     "Штани мають гладкий передній бік без кишень.", "Гладкий перед без кишень."):
+            дані, _ = self._запит(опис, "верх")
+            self.assertNotIn("shop_pockets", дані)
+            self.assertNotIn("shop_material", дані)
+        дані, _ = self._запит("Піджак не має кишень.", "верх", параметри={"~кишені": "накладні"})
+        self.assertNotIn("shop_pockets", дані)
+        дані, _ = self._запит("Розмір: 10×15×18 см", параметри={"~висота": "28", "~ширина": "39", "~глибина": "10"})
+        self.assertNotIn("shop_dimensions", дані)
+        дані, _ = self._запит("", параметри={"~висота, см": "28", "~ширина": "i 39 cм"})
+        self.assertEqual(дані["shop_dimensions"], "height 28 cm, width 39 cm")
+
+    def test_розмірність_в_описі(self):
+        запит, _ = self._запит("Маломірить на 0,5 розміру; в зоні підйому ремінець забезпечує щільну фіксацію.",
+                              "взуття", "not stated")
+        self.assertIn("runs small by 0.5", запит["shop_fit"])
+        for опис in ("Деякі — маломірять або повномірять", "Не маломірить", "Маломірить або великомірить"):
+            self.assertNotIn("shop_fit", self._запит(опис, "взуття", "not stated")[0])

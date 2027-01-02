@@ -206,7 +206,7 @@ class ПошукЗаБрендом(unittest.TestCase):
         self.assertEqual(запит["she_names"], ["Vovk"])
         self.assertEqual([назва for _, назва in запит["names"]], ["VOVK", "a.ua", "Vovk Premium", "Gepur", "b.ua", "vovk.com"])
         self.assertCountEqual([в["id"] for в in картка["варіанти"]], ["своя", "премія", "крамниці"])
-        self.assertEqual({р["name"]: (р.get("differs", []), р.get("not_stated", [])) for р in дані["closest"]},
+        self.assertEqual({р["title"]: (р.get("differs", []), р.get("not_stated", [])) for р in дані["closest"]},
                          {"чужа": (["made_by"], []), "без бренду": ([], ["made_by"])})
 
     def test_бренду_в_каталозі_нема(self):
@@ -246,7 +246,7 @@ class ПошукПозаСловником(unittest.TestCase):
             ситуація.порожня("2026-12-25"),
             {"дата": "2026-12-25", "каталог": каталог, "профіль": {"мірки": {"зріст": 168}}}), модель)
         return запити, [в["id"] for в in картка["варіанти"]], {
-            р["name"]: (р.get("differs", []), р.get("not_stated", [])) for р in дані.get("closest", ())}
+            р["title"]: (р.get("differs", []), р.get("not_stated", [])) for р in дані.get("closest", ())}
 
     @staticmethod
     def вибір(так=(), близькі=()):

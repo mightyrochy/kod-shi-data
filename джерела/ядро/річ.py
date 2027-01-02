@@ -276,7 +276,11 @@ def _запис_таблиці(рядок, збої):
     if (збережене := рядок.get("запис")) is None:
         return None
     try:
-        return зі_збереженого(збережене)
+        запис = зі_збереженого(збережене)
+        к = запис.крамниця
+        if not (к.склад or к.матеріал) and рядок.get("матеріал") and "param" in str(рядок.get("матеріал_за_чим")):
+            запис = replace(запис, крамниця=replace(к, матеріал=рядок["матеріал"]))
+        return запис
     except (ValueError, TypeError, KeyError, IndexError, AttributeError) as помилка:
         збої.append(_заява("запис", збережене, помилка))
         return None
