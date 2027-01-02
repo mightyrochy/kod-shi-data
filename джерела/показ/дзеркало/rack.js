@@ -1481,7 +1481,7 @@
     }
     return result;
   }
-  window.Rack={searchColour:name=>searchPage('','Знайди речі цього кольору — '+name),eraseProfile,resumeErase,found,showFound,leaveReplacement,manualLooks,openManual,storageKey:key,savedForDeletion,changeLooks,refreshLooks,purpose:()=>picker,resetScreen,ownThings,markThing,removeThings,closetPhoto,chatActions,runAction,library,repaintArtwork,wardrobe,ownImage,closetImage,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
+  window.Rack={searchColour:name=>searchPage('','Знайди речі цього кольору — '+name),eraseProfile,resumeErase,found,showFound,leaveReplacement,manualLooks,openManual,storageKey:key,savedForDeletion,changeLooks,refreshLooks,purpose:()=>picker,resetScreen,ownThings,markThing,removeThings,closetPhoto,chatActions,runAction,library,repaintArtwork,wardrobe,ownImage,closetImage,localPhoto,nativeWorn,toggleNativeWorn:once(toggleNativeWorn),substituteNative:once(substituteNative)};
   MirrorOwnRecord.start({profile:R.activeProfile,ready:R.modelReady,own:p=>wardrobeId(p)||shopPhoto(p),things:readable,show:showRecords,named:nameFromRecord,
     read:p=>storage(p).then(d=>takeRecords(p,d)),write:(p,edit)=>storage(p,edit,true).then(d=>takeRecords(p,d))});
 

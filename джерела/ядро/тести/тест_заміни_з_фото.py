@@ -144,7 +144,10 @@ class ЗаміниЗФото(unittest.TestCase):
                      запис=збережений(f"place {місце_слота(слот)} | kind {вид} | dressiness {рівень}"))
                 for і, (слот, вид, рівень) in enumerate(
                     [("верх", "shirt", "home"), ("низ", "trousers", "formal"), ("верх", "shirt", "smart")], 1)]
-        вихід = оцінка_фото.суд(dict(речі=виправити_речі(фото, [dict(op="add", slot="bag")])["речі"]))
+        дописані = виправити_речі(фото, [dict(op="add", slot="bag")])["речі"]
+        self.assertFalse(оцінка_фото.суд(dict(речі=дописані))["зміни"])
+        свої = виправити_речі(дописані, [dict(op="set", item="ф3", in_outfit=False)])
+        вихід = оцінка_фото.суд(dict(речі=свої["речі"]))
         self.assertEqual(вихід["образ"], ["ф1", "ф2", "н1"])
         self.assertEqual([(з["образ"], з["знято"]) for з in вихід["зміни"]], [(["ф3", "ф2", "н1"], [])])
         self.assertIn("K-KOH-02", вихід["зміни_звіт"]["правила"])
@@ -172,6 +175,18 @@ if __name__ == "__main__":
 class ГардеробНаФото(unittest.TestCase):
     def вхід(self, хто):
         return json.loads(Path(__file__).with_name("оцінка_7914.json").read_text(encoding="utf-8"))[хто]
+
+    def test_серія_фото_з_шафи(self):
+        д = self.вхід("1ж")
+        д["речі"].append(dict(д["речі"][-1], ід="ф5", фото="ф5"))
+        д["кадри_шафи"]["ф5"] = д["кадри_шафи"]["ф4"]
+        вихід = оцінка_фото.суд(д)
+        self.assertEqual(вихід["образ"], ["ф1", "ф2", "ф3", "ф4"])
+        self.assertFalse(вихід["запасні"])
+        self.assertFalse(вихід["зміни"])
+        self.assertFalse(вихід["гардероб"])
+        self.assertEqual([р.get("з_гардероба") for р in вихід["речі"] if р["ід"] in вихід["образ"]],
+                         list(д["кадри_шафи"].values())[:4])
 
     def test_свої_джинси_вже_вдягнені(self):
         д = self.вхід("6")

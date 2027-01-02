@@ -559,7 +559,9 @@ def фото_речей():
                          вихід=("items[].in_outfit", "items[].hem_visible", "items[].visible_line", "items[].print_visible", "items[].legs"),
                          вихід_без=("items[].owner",),
                          як="\"in_outfit\" is true for items worn together in the outfit; false for an item shown as "
-                            "an alternative to one of them; \"outfit_2\" for items worn together in a different outfit "
+                            "an alternative to one of them. For separate product photos take only the featured garment "
+                            "of each as worn. Omit other clothes on the shop model, other people and background items. "
+                            "List the same piece just once across views of the same outfit. \"outfit_2\" for items worn together in a different outfit "
                             "on another photo (\"outfit_3\" for a third one): the outfit is the one on the first photo that shows her "
                             "dressed, and a photo where most of what she wears is different shows a different outfit; an item worn "
                             "in two outfits is listed once in each, with a photo of that outfit; \"unknown\" when the photo "
