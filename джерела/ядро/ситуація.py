@@ -253,7 +253,11 @@ class _Записи:
             self.про_останню += [річ for річ, вхід in zip(прийняте, д)
                                  if any(self.слова.межі[н - 1][0] == self.слова.остання for н in вхід["words"])]
         elif ключ == "story":
-            речення = tuple({"текст": р["text"], "про": р["about"], "уривок": уривок(р["words"], f"story[{і}].words")}
+            for і, р in enumerate(д):
+                if (р["about"] == "outfit_budget") != ("limit_uah" in р):
+                    raise Хибне(f"story[{і}]", "limit_uah is required for outfit_budget only")
+            речення = tuple({**({"грн": р["limit_uah"]} if "limit_uah" in р else {}),
+                             "текст": р["text"], "про": р["about"], "уривок": уривок(р["words"], f"story[{і}].words")}
                             for і, р in enumerate(д))
             прийняте = _опис(речення)
         elif ключ == "story_ended":

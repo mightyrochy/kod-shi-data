@@ -59,7 +59,7 @@ _РОЗМІР = "size"
 # `about` речення, якому поля нема: прохання на цей день («чорний лак», «щоб рукави не заважали») картка мусить назвати
 # (`сказане_на_картці.додати_інші_прохання`), решту — може.
 ІНШЕ_ПРОХАННЯ = "other_wish"
-ПОЗА_ПОЛЯМИ = ("other", ІНШЕ_ПРОХАННЯ)
+ПОЗА_ПОЛЯМИ = ("other", ІНШЕ_ПРОХАННЯ, "outfit_budget")
 
 
 # Ключ етапу у відповіді → поле етапу, яке жінка ставить і прибирає рукою на картці.
@@ -239,6 +239,7 @@ _ПОЛЯ = {
         "it itself and shows it in a card: put it in no refusals and no wishes")},
     "story_ended": _список({"type": "integer", "minimum": 1}),
     "story": _список(_обʼєкт({"text": _рядок(maxLength=400, description="One short English sentence"),
+                               "limit_uah": {"type": "integer", "minimum": 0},
                                "about": _перелік((*ПОЛЯ_ОПИСУ, *ПОЗА_ПОЛЯМИ)), "words": _СЛОВА}, "text", "about", "words")),
 }
 

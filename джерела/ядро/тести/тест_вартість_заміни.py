@@ -7,6 +7,25 @@ from .тест_заміна_на_інший_вид import _заміна, _обр
 
 
 class Вартість(TestCase):
+    def test_ціна_заміни_і_всього_образу(self):
+        from .. import руки
+        from ..поняття import Факт
+        from .тест_не_ця_з_причиною import МОДЕЛЬ
+
+        каталог = [dict(_рядок("dress-1", "сукня", "dress"), ціна=3188),
+                   dict(_рядок("shoes-1", "взуття", "shoes"), ціна=450),
+                   dict(_рядок("shoes-2", "взуття", "shoes"), ціна=1920)]
+        образ, початок, _, номери = _образ(("dress-1", "shoes-1"), каталог)
+        for текст in ("He has up to 3200 UAH to spend.", "His budget is 3200 hryvnias."):
+            слова = "Маю до 3200 грн"
+            опис = Факт(({"текст": текст, "про": "outfit_budget", "грн": 3200, "уривок": слова},), "вивела", (слова,))
+            день = replace(початок, сказала=dict(початок.сказала, опис_дня=опис))
+            хід = руки.заміна(образ, день, 37, каталог, {}, МОДЕЛЬ, [], "shoes-1", ())
+            next(хід)
+            тіло = _тіло(хід.send({"текст": json.dumps({"item": номери["shoes-2"]})}))
+            self.assertEqual([ф["value"] for ф in тіло["facts"].values() if ф.get("field") == "outfit_cost_uah"],
+                             [{"limit": 3200, "total": 5108, "over": 1908}])
+
     def test_вибір_взуття(self):
         for скільки in (20, 2, 0):
             with self.subTest(скільки=скільки):
@@ -124,3 +143,18 @@ class Вартість(TestCase):
         self.assertEqual(len(пари), 8)
         self.assertEqual(дешева, 7)
         self.assertTrue(all(1 <= len(верх) <= 3 for верх in пари.values()))
+
+class СумаДня(TestCase):
+    def test_зняти_суму_з_опису_дня(self):
+        from ..картка import кошти_образу
+        from .тест_зміна_дня import вона
+        from .ситуації import прогнати, _в
+
+        слова = "Маю до 3200 грн"
+        запис = {"about": "outfit_budget", "text": "He has up to 3200 UAH to spend.", "quote": слова, "limit_uah": 3200}
+        день, збій, _ = прогнати(вона(слова), [{"текст": _в(story=[запис])}])
+        self.assertIsNone(збій)
+        self.assertEqual(кошти_образу(день, 3188), {"limit": 3200, "total": 3188, "over": 0})
+        день, збій, _ = прогнати(вона(слова, "Межі більше немає"), [{"текст": _в(story_ended=[1])}], день)
+        self.assertIsNone(збій)
+        self.assertIsNone(кошти_образу(день, 5108))
