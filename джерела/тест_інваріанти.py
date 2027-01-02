@@ -2810,7 +2810,7 @@ class Фото_МежаОцінки(unittest.TestCase):
         # Коли є перевірена заміна, зберігаємо і пораду стилістки, і прив'язку до фото цієї пари.
         пара = ("place shoes | kind flat ankle boots | warms well | season winter | dressiness neat\n"
                 "shoe top ends at ankle; toes closed; heel back closed; sole deep tread")
-        речі.append(dict(ід="ф2", фото="ф2", в_образі=False, слот="взуття", запис=dict(рядки=пара, редакція=ЧОЛОВІЧА.РЕДАКЦІЯ)))
+        речі.append(dict(ід="ф2", фото="ф2", в_образі=False, чия="моя", слот="взуття", запис=dict(рядки=пара, редакція=ЧОЛОВІЧА.РЕДАКЦІЯ)))
         база["суд"] = виклик("оцінка", dict(крок="суд", речі=речі, **вхід["день"]))
         факти = json.loads(виклик("оцінка", dict(крок="оцінка_промпт", **база))["промпт"])["facts"]
         заміна, = [н for н, ф in факти.items() if ф.get("replace") == ["f5"] and ф.get("solves")]
@@ -2870,6 +2870,9 @@ class Фото_МежаОцінки(unittest.TestCase):
             return [ф["value"] for ф in промпт["facts"].values() if ф.get("field") == "подія"]
 
         на_ній, запасна, непевна = "на ній", "запасна, не на ній", "ще не підтверджено, чи на ній"
+        тло = крок("суд", речі=перелік, пікселі=основні, пікселі_фото=кадри, **база)
+        self.assertNotIn(запасна, носіння(запит(тло)))
+        перелік = крок("виправити", речі=перелік, дії=[{"op": "set", "item": пара, "in_outfit": False}])["речі"]
         до = крок("суд", речі=перелік, пікселі=основні, пікселі_фото=кадри, **база)
         промпт = запит(до)
         self.assertEqual(носіння(промпт), [на_ній, запасна, непевна])
@@ -2912,7 +2915,7 @@ class Фото_МежаОцінки(unittest.TestCase):
         річ = lambda ід, слот, на_ній, рядки: dict(ід=ід, слот=слот, в_образі=на_ній, фото="ф1", запис=збережений(рядки))
         речі = [річ("ф1", "верх", True, "place top | kind shirt | dressiness home"),
                 річ("ф2", "низ", True, "place bottom | kind trousers | dressiness formal"),
-                річ("ф3", "верх", False, "place top | kind shirt | dressiness smart")]
+                dict(річ("ф3", "верх", False, "place top | kind shirt | dressiness smart"), чия="моя")]
         return виклик("оцінка", dict(dict(крок="суд", дата="2026-12-12", речі=речі), **день))
 
     def _факти(self, суд, питання=None):

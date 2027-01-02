@@ -75,7 +75,7 @@ class ЛініяФото(TestCase):
                           dict(НИЗ, photo="ф3", visible_line="none"))
         вихід, носіння = self._суд(речі)
         self.assertEqual(вихід["образ"], ["ф1", "ф1·2"])
-        self.assertCountEqual(вихід["запасні"], ["ф2", "ф2·2"])
+        self.assertEqual(вихід["запасні"], [], "тло не підтверджене як своє (#7919)")
         self.assertTrue(носіння.keys() <= set(вихід["образ"]))
         self.assertTrue(all("visible_line" not in з for з in носіння.values()))
 

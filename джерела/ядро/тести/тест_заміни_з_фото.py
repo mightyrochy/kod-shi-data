@@ -3,6 +3,7 @@
 самий день суд не відкидає; котру радити, вирішує стилістка. Те, що вона обрала сама, не міняється. Суд справжній, моделі
 нема."""
 import json
+from pathlib import Path
 import unittest
 from dataclasses import replace
 from unittest.mock import patch
@@ -143,7 +144,10 @@ class ЗаміниЗФото(unittest.TestCase):
                      запис=збережений(f"place {місце_слота(слот)} | kind {вид} | dressiness {рівень}"))
                 for і, (слот, вид, рівень) in enumerate(
                     [("верх", "shirt", "home"), ("низ", "trousers", "formal"), ("верх", "shirt", "smart")], 1)]
-        вихід = оцінка_фото.суд(dict(речі=виправити_речі(фото, [dict(op="add", slot="bag")])["речі"]))
+        дописані = виправити_речі(фото, [dict(op="add", slot="bag")])["речі"]
+        self.assertFalse(оцінка_фото.суд(dict(речі=дописані))["зміни"])
+        свої = виправити_речі(дописані, [dict(op="set", item="ф3", in_outfit=False)])
+        вихід = оцінка_фото.суд(dict(речі=свої["речі"]))
         self.assertEqual(вихід["образ"], ["ф1", "ф2", "н1"])
         self.assertEqual([(з["образ"], з["знято"]) for з in вихід["зміни"]], [(["ф3", "ф2", "н1"], [])])
         self.assertIn("K-KOH-02", вихід["зміни_звіт"]["правила"])
@@ -166,3 +170,53 @@ class ОпориВдалого(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ГардеробНаФото(unittest.TestCase):
+    def вхід(self, хто):
+        return json.loads(Path(__file__).with_name("оцінка_7914.json").read_text(encoding="utf-8"))[хто]
+
+    def test_серія_фото_з_шафи(self):
+        д = self.вхід("1ж")
+        д["речі"].append(dict(д["речі"][-1], ід="ф5", фото="ф5"))
+        д["кадри_шафи"]["ф5"] = д["кадри_шафи"]["ф4"]
+        вихід = оцінка_фото.суд(д)
+        self.assertEqual(вихід["образ"], ["ф1", "ф2", "ф3", "ф4"])
+        self.assertFalse(вихід["запасні"])
+        self.assertFalse(вихід["зміни"])
+        self.assertFalse(вихід["гардероб"])
+        self.assertEqual([р.get("з_гардероба") for р in вихід["речі"] if р["ід"] in вихід["образ"]],
+                         list(д["кадри_шафи"].values())[:4])
+
+    def test_свої_джинси_вже_вдягнені(self):
+        д = self.вхід("6")
+        self.assertNotIn("own-чо6-3", оцінка_фото.суд(д)["гардероб"])
+        запис = д["гардероб"][0]["record"]
+        запис["рядки"] = запис["рядки"].replace("blue, blue, medium", "black, black, dark")
+        self.assertIn("own-чо6-3", оцінка_фото.суд(д)["гардероб"])
+
+    def test_куртки_не_видно_в_мороз(self):
+        for хто in ("5", "9"):
+            д = self.вхід(хто)
+            суд_ = оцінка_фото.суд(д)
+            ф = оцінка_фото.Факти(суд_, д["слова"])
+            self.assertIsNone(ф.вердикт("wear_as_is")[0])
+            self.assertIn("верхній_шар", суд_["нема_на_фото"])
+            self.assertFalse(ф.куртки)
+            self.assertIn(("facts_not_told", (ф.нема,)), ф.прогалини([]))
+            д["сценарій_слів"]["weather_band"] = "warm"
+            self.assertNotIn("верхній_шар", оцінка_фото.суд(д)["нема_на_фото"])
+
+    def test_придатна_куртка_з_шафи(self):
+        д = self.вхід("5")
+        запис = д["гардероб"][0]["record"]
+        запис["рядки"] = запис["рядки"].replace("warms slightly / moderately", "warms well")
+        суд_ = оцінка_фото.суд(д)
+        ф = оцінка_фото.Факти(суд_, д["слова"])
+        self.assertIn("own-чо5-7", суд_["гардероб"])
+        self.assertEqual([ф.зміни[н]["нова"] for н in ф.куртки], ["own-чо5-7"])
+        д["речі"].append(dict(фото="ф1", вид="jacket", назва="Black jacket", слот="верхній_шар",
+                               в_образі=True, ід="ф7", запис=запис, з_гардероба="own-чо5-7"))
+        суд_ = оцінка_фото.суд(д)
+        self.assertNotIn("верхній_шар", суд_["нема_на_фото"])
+        self.assertFalse(оцінка_фото.Факти(суд_, д["слова"]).потрібен_шар)
